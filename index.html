@@ -109,6 +109,101 @@ permalink: /
     </div>
   </section>
 
+  <section class="living-guide__section living-guide__recent living-guide__backpackers" aria-labelledby="backpackers-recent-title">
+    <div class="living-guide__section-heading">
+      <div>
+        <p class="living-guide__eyebrow">BACKPACKERS ECONOMY</p>
+        <h2 id="backpackers-recent-title">백패커스 경제길잡이 새 글</h2>
+      </div>
+      <a class="living-guide__text-link" href="https://backpackers.tistory.com" target="_blank" rel="noopener noreferrer">티스토리 전체 보기 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="living-guide__recent-list" id="backpackers-recent" data-endpoint="/api/backpackers-latest">
+      <a class="living-guide__recent-link" href="https://backpackers.tistory.com/79" target="_blank" rel="noopener noreferrer">
+        <span class="living-guide__recent-category">주식시황&amp;이슈</span>
+        <span class="living-guide__recent-title">다음주 증시 전망, 고용보고서와 FOMC가 가른다</span>
+        <span class="living-guide__recent-date">2026.11.28</span>
+      </a>
+      <a class="living-guide__recent-link" href="https://backpackers.tistory.com/78" target="_blank" rel="noopener noreferrer">
+        <span class="living-guide__recent-category">주식시황&amp;이슈</span>
+        <span class="living-guide__recent-title">코스피 4,900 회복한 한 주, 하루 6%씩 흔들린 이유</span>
+        <span class="living-guide__recent-date">2026.11.28</span>
+      </a>
+      <a class="living-guide__recent-link" href="https://backpackers.tistory.com/77" target="_blank" rel="noopener noreferrer">
+        <span class="living-guide__recent-category">종목분석</span>
+        <span class="living-guide__recent-title">삼성SDI(006400) 주가, 1.4조 자사주 소각에도 보합인 이유</span>
+        <span class="living-guide__recent-date">2026.11.27</span>
+      </a>
+    </div>
+  </section>
+  <script>
+  /* 백패커스 경제길잡이 새 글 — /api/backpackers-latest(티스토리 RSS, 30분 엣지 캐시)로 갱신.
+     API가 실패하면 위 정적 3건을 그대로 둔다. */
+  (function () {
+    var list = document.getElementById('backpackers-recent');
+    if (!list || !window.fetch) return;
+    var endpoint = list.getAttribute('data-endpoint') || '/api/backpackers-latest';
+
+    function shortCategory(category) {
+      var text = String(category || '').replace(/\s+/g, ' ').trim();
+      if (!text) return '경제';
+      var parts = text.split('/');
+      var tail = parts[parts.length - 1].trim();
+      return tail || text;
+    }
+
+    function buildLink(item) {
+      var link = document.createElement('a');
+      link.className = 'living-guide__recent-link';
+      link.href = item.link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      var category = document.createElement('span');
+      category.className = 'living-guide__recent-category';
+      category.textContent = shortCategory(item.category);
+
+      var title = document.createElement('span');
+      title.className = 'living-guide__recent-title';
+      title.textContent = item.title;
+
+      var date = document.createElement('span');
+      date.className = 'living-guide__recent-date';
+      date.textContent = item.date || item.pubDate || '';
+
+      link.appendChild(category);
+      link.appendChild(title);
+      link.appendChild(date);
+      return link;
+    }
+
+    function render(items) {
+      var rows = [];
+      for (var i = 0; i < items.length && rows.length < 3; i += 1) {
+        var item = items[i];
+        if (!item || !item.title || !/^https?:\/\//.test(String(item.link || ''))) continue;
+        rows.push(buildLink(item));
+      }
+      if (!rows.length) return;
+      if (typeof list.replaceChildren === 'function') {
+        list.replaceChildren.apply(list, rows);
+      } else {
+        while (list.firstChild) list.removeChild(list.firstChild);
+        for (var j = 0; j < rows.length; j += 1) list.appendChild(rows[j]);
+      }
+    }
+
+    fetch(endpoint, { headers: { Accept: 'application/json' }, credentials: 'omit' })
+      .then(function (response) {
+        if (!response.ok) return null;
+        return response.json();
+      })
+      .then(function (data) {
+        if (data && data.ok && data.items && data.items.length) render(data.items);
+      })
+      .catch(function () { /* RSS 실패 시 정적 3건 유지 */ });
+  })();
+  </script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
