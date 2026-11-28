@@ -1713,14 +1713,8 @@ img { max-width: 100%; }
     font-size: 12px;
   }
   body[data-air-page="mileage"] .air-table-wrap .air-table.hotpick-table tbody th { font-size: 12px; }
-  /* 핫픽 노선 카드의 마일리지도 한 줄로 — 좁은 칸에 맞춰 크기를 줄인다 */
-  body[data-air-page="mileage"] .hotpick-cabin .chart-card__cell b {
-    white-space: nowrap;
-    font-size: 12.5px;
-    letter-spacing: -.02em;
-  }
-  body[data-air-page="mileage"] .hotpick-cabin .chart-card__cell b .hotpick-base { font-size: 12px; }
-  /* 가로로 밀어 볼 때 첫 열(권역·월·구간)은 왼쪽에 고정 */
+  /* 가로로 밀어 볼 때 첫 열(권역·월·구간)은 왼쪽에 고정 — 배경은 행 줄무늬와 같은 불투명 색으로 두어
+     밀어 볼 때 옆 열 글자가 비쳐 보이지 않게 한다. */
   body[data-air-page="mileage"] .air-table-wrap .air-table tr > :first-child {
     position: sticky;
     left: 0;
@@ -1728,10 +1722,122 @@ img { max-width: 100%; }
     background: #fff;
     box-shadow: inset -1px 0 0 var(--line-2);
   }
+  body[data-air-page="mileage"] .air-table-wrap .air-table tbody tr:nth-child(even) > :first-child {
+    background: #fafcff;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table tbody tr:hover > :first-child {
+    background: var(--blue-50);
+  }
   body[data-air-page="mileage"] .air-table-wrap .air-table thead th:first-child {
     background: #f8fafc;
     z-index: 3;
   }
+  /* 보너스 핫픽 — 모바일에서는 카드형을 숨기고 위쪽 표 하나만 남긴다(표+카드 중복 표시 방지). */
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-cards { display: none; }
+  /* 5열 핫픽 노선표를 360px 화면에도 가로 스크롤 없이 담는다 — 열 폭 고정 + 글자 압축 */
+  body[data-air-page="mileage"] .hotpick-cabin .air-table-wrap { overflow-x: visible; }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table th,
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td {
+    padding: 6px 4px;
+    font-size: 11px;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    vertical-align: middle;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table thead th {
+    padding: 5px 3px;
+    font-size: 10px;
+    text-align: center;
+    position: static;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table thead th:first-child { text-align: left; }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table thead th:nth-child(1) { width: 29%; }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table thead th:nth-child(2) { width: 16%; }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table thead th:nth-child(3) { width: 19.5%; }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table thead th:nth-child(4),
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table thead th:nth-child(5) { width: 17.75%; }
+  /* 공백에서만 끊기는 편명·기간 칸은 한 단계 작게 — 편명이 쉼표에서 쪼개지지 않게 */
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td:nth-child(2) { font-size: 10px; }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td:nth-child(3) {
+    font-size: 10px;
+  }
+  /* 표가 화면 폭 안에 들어오므로 첫 열 고정(sticky)은 끈다 — 밀어 볼 때 옆 열이 잘려 보이던 문제 제거 */
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table tr > :first-child {
+    position: static;
+    box-shadow: none;
+    text-align: left;
+    background: transparent;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table tbody th { font-size: 11px; }
+  /* 마일리지 칸은 '정상 → 할인'을 위아래 두 줄로 — 좁은 칸에서도 숫자가 잘리지 않는다 */
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td.num {
+    padding: 5px 3px;
+    text-align: right;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td.num .hotpick-arrow { display: none; }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td.num .hotpick-base {
+    display: block;
+    font-size: 9px;
+    line-height: 1.15;
+    text-decoration: line-through;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td.num .hotpick-deal {
+    display: block;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .air-table.hotpick-table td.cell-muted {
+    font-size: 9.5px;
+    line-height: 1.2;
+  }
+  /* 핫픽 상단 권역 요약도 카드 대신 표로 — 4열을 화면 폭에 맞춘다 */
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .chart-table--compact {
+    display: block;
+    max-width: 100%;
+  }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table-wrap { overflow-x: visible; }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table th,
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table td {
+    padding: 7px 5px;
+    font-size: 11px;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    vertical-align: middle;
+  }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table thead th {
+    padding: 6px 4px;
+    font-size: 10px;
+    text-align: center;
+    position: static;
+  }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table thead th:first-child { text-align: left; }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table thead th:nth-child(1) { width: 38%; }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table thead th:nth-child(2) { width: 19%; }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table thead th:nth-child(3) { width: 19%; }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table thead th:nth-child(4) { width: 24%; }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table tr > :first-child {
+    position: static;
+    box-shadow: none;
+    background: transparent;
+  }
+  body[data-air-page="mileage"] #air-mileage-hotpick .chart-compact .air-table .chart-region { font-size: 11px; }
   .chart-region { font-size: 12.5px; }
   .chart-region__dest { font-size: 10.5px; }
   .peak-range { font-size: 11px; }
