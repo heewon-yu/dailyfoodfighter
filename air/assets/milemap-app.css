@@ -1660,6 +1660,71 @@ img { max-width: 100%; }
   .hotpick-region__discount { font-size: 11px; }
   .hotpick-table-wrap { overflow-x: auto; }
   .chart-table .air-table { min-width: 0; }
+
+  /* 공제표 — 모바일에서도 표의 권역·편명·기간·마일리지가 줄바꿈으로 쪼개지지 않게
+     한 줄(nowrap)로 두고, 표가 화면보다 넓으면 표 영역만 가로로 스와이프한다. */
+  body[data-air-page="mileage"] .air-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table th,
+  body[data-air-page="mileage"] .air-table-wrap .air-table td,
+  body[data-air-page="mileage"] .air-table-wrap .air-table td.num {
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table th,
+  body[data-air-page="mileage"] .air-table-wrap .air-table td {
+    padding: 8px 10px;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table .chart-region__dest {
+    white-space: nowrap;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak {
+    table-layout: auto;
+    width: max-content;
+    min-width: 100%;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak th,
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak td,
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak td.peak-cell {
+    white-space: nowrap;
+  }
+  /* 성수기 표는 360px 폭에서도 잘림 없이 한 화면에 들어오게 압축 */
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak th,
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak td { padding: 7px 6px; }
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak td:first-of-type,
+  body[data-air-page="mileage"] .air-table-wrap .air-table--peak th:first-of-type { width: 48px; }
+  body[data-air-page="mileage"] .peak-range {
+    font-size: 11.5px;
+    padding: 1px 4px;
+    margin: 1px 3px 1px 0;
+  }
+  /* 핫픽 노선표는 열이 다섯 개라 모바일에서 조금 더 좁게 - 한 줄은 유지 */
+  body[data-air-page="mileage"] .air-table-wrap .air-table.hotpick-table th,
+  body[data-air-page="mileage"] .air-table-wrap .air-table.hotpick-table td {
+    padding: 7px;
+    font-size: 12px;
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table.hotpick-table tbody th { font-size: 12px; }
+  /* 가로로 밀어 볼 때 첫 열(권역·월·구간)은 왼쪽에 고정 */
+  body[data-air-page="mileage"] .air-table-wrap .air-table tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fff;
+    box-shadow: inset -1px 0 0 var(--line-2);
+  }
+  body[data-air-page="mileage"] .air-table-wrap .air-table thead th:first-child {
+    background: #f8fafc;
+    z-index: 3;
+  }
   .chart-region { font-size: 12.5px; }
   .chart-region__dest { font-size: 10.5px; }
   .peak-range { font-size: 11px; }
