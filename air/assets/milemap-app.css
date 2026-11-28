@@ -1713,6 +1713,13 @@ img { max-width: 100%; }
     font-size: 12px;
   }
   body[data-air-page="mileage"] .air-table-wrap .air-table.hotpick-table tbody th { font-size: 12px; }
+  /* 핫픽 노선 카드의 마일리지도 한 줄로 — 좁은 칸에 맞춰 크기를 줄인다 */
+  body[data-air-page="mileage"] .hotpick-cabin .chart-card__cell b {
+    white-space: nowrap;
+    font-size: 12.5px;
+    letter-spacing: -.02em;
+  }
+  body[data-air-page="mileage"] .hotpick-cabin .chart-card__cell b .hotpick-base { font-size: 12px; }
   /* 가로로 밀어 볼 때 첫 열(권역·월·구간)은 왼쪽에 고정 */
   body[data-air-page="mileage"] .air-table-wrap .air-table tr > :first-child {
     position: sticky;
