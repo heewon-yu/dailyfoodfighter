@@ -13,7 +13,7 @@ layout: null
     제외 기준: noindex가 걸린 페이지, 내부 문서·검증 파일, HTML이 아닌 출력(.xml/.txt/.json/.md), /404.
     정적 페이지의 lastmod는 내용이 바뀔 때 아래 static_lastmod를 함께 갱신한다.
   {%- endcomment -%}
-  {%- assign static_lastmod = '2026-11-28T10:30:00+09:00' -%}
+  {%- assign static_lastmod = '2026-11-29T08:30:00+09:00' -%}
   <url><loc>{{ '/' | absolute_url }}</loc><lastmod>{{ static_lastmod }}</lastmod></url>
   {%- for p in site.pages -%}
     {%- assign page_url = p.url -%}

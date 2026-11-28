@@ -90,6 +90,55 @@ dialog{max-height:90dvh}#place-dialog{overscroll-behavior:contain}.dialog-head{m
 })();
 </script>
 <!-- ANALYTICS-END -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://dailyfoodfighter.com/map/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "한입지도는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유튜브에서 소개된 국내 맛집을 영상과 함께 지도에서 찾는 서비스입니다. 구독자 10만 명 이상 채널의 방문 영상을 수록하고, 같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 보여줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미슐랭(미쉐린) 맛집도 볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 미슐랭 가이드 등재 식당을 함께 수록해 유튜브 맛집과 미슐랭 식당을 같은 지도에서 비교할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한밤지도는 어떤 서비스인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영상에 소개된 국내 호텔·리조트·펜션 등 숙소를 지도에서 찾는 서비스입니다. 가격대와 지역으로 좁혀 볼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해외지도에서는 무엇을 찾을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해외 체인 호텔과 미쉐린 레스토랑을 지도에서 찾아 여행 동선을 짤 때 참고할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영업시간이나 예약 정보도 알 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영업시간·지점·예약 정보는 제공하지 않고 구글 지도에서 확인하도록 안내합니다. 이 지도는 위치와 원본 영상을 함께 보여 주는 데 목적이 있습니다."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body><header><div class="top"><a class="brand" href="./"><b aria-hidden="true">●</b> <span id="brand-name">한입지도</span></a><nav class="map-switch" aria-label="지도 선택"><button class="tab" id="food-view" type="button" aria-pressed="true">한입지도</button><button class="tab" id="stay-view" type="button" aria-pressed="false">한밤지도</button><button class="tab" id="abroad-view" type="button" aria-pressed="false">해외지도</button></nav><button id="saved" class="tab" aria-pressed="false">☆ 저장한 장소</button></div></header>
 <main><a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
@@ -99,7 +148,37 @@ dialog{max-height:90dvh}#place-dialog{overscroll-behavior:contain}.dialog-head{m
 <div class="chips" id="regions" role="group" aria-label="전국 17개 시·도 필터"></div>
 <div class="map-layout"><iframe id="google-map" class="google-map" title="대한민국 구글 지도" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <div class="map-sidebar"><h3 id="map-region" aria-live="polite"></h3><a class="result-shortcut" id="results-jump" href="#results-title">장소 카드 보기</a><div id="map-places"></div></div></div></div></section>
-<section aria-labelledby="results-title"><div class="toolbar"><div class="chips types" id="types" role="group" aria-label="장소 유형" hidden></div><div class="selects"><select id="channel" aria-label="소개 채널"><option value="">모든 채널</option></select> <select id="kind" aria-label="음식 종류"><option value="">모든 음식</option></select></div></div><div class="section-title"><h2 id="results-title">장소 둘러보기</h2><span class="count" id="count" aria-live="polite"></span></div><div class="grid" id="grid"></div><p class="hint" id="hint">구독자 10만 명 이상 채널의 방문 영상을 수록합니다. 같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 표시합니다. 영업시간과 지점은 구글 지도에서 확인하세요.</p></section></main><footer class="foot" style="text-align:center;color:#826b64;font-size:12px;margin:42px 0 20px;line-height:1.8">
+<section aria-labelledby="results-title"><div class="toolbar"><div class="chips types" id="types" role="group" aria-label="장소 유형" hidden></div><div class="selects"><select id="channel" aria-label="소개 채널"><option value="">모든 채널</option></select> <select id="kind" aria-label="음식 종류"><option value="">모든 음식</option></select></div></div><div class="section-title"><h2 id="results-title">장소 둘러보기</h2><span class="count" id="count" aria-live="polite"></span></div><div class="grid" id="grid"></div><p class="hint" id="hint">구독자 10만 명 이상 채널의 방문 영상을 수록합니다. 같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 표시합니다. 영업시간과 지점은 구글 지도에서 확인하세요.</p></section>
+<style>
+/* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
+.svc-faq{--svc-ink:#332323;--svc-line:#efdcd6;--svc-muted:#765b57;--svc-body:#5b403b;--svc-accent:#b73832;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
+.svc-faq *{box-sizing:border-box}
+.svc-faq__inner{border-top:1px solid var(--svc-line,#e2e8f0);padding-top:26px}
+.svc-faq h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;color:var(--svc-ink,#202c36);letter-spacing:-.01em}
+.svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
+.svc-faq__list{display:grid;gap:10px}
+.svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
+.svc-faq__item h3{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
+.svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
+.svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
+.svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.svc-faq{margin-top:34px;padding:0 16px;font-size:14.5px}.svc-faq__item{padding:12px 13px}}
+</style>
+<section class="svc-faq" id="svc-faq" aria-labelledby="svc-faq-title">
+  <div class="svc-faq__inner">
+    <h2 id="svc-faq-title">한입지도·한밤지도·해외지도 — 자주 묻는 질문</h2>
+    <p class="svc-faq__lead">지도 서비스에 담긴 장소와 보는 방법입니다.</p>
+    <div class="svc-faq__list">
+      <div class="svc-faq__item"><h3>Q. 한입지도는 무엇인가요?</h3><p>유튜브에서 소개된 국내 맛집을 영상과 함께 지도에서 찾는 서비스입니다. 구독자 10만 명 이상 채널의 방문 영상을 수록하고, 같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 보여줍니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 미슐랭(미쉐린) 맛집도 볼 수 있나요?</h3><p>네. 미슐랭 가이드 등재 식당을 함께 수록해 유튜브 맛집과 미슐랭 식당을 같은 지도에서 비교할 수 있습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 한밤지도는 어떤 서비스인가요?</h3><p>영상에 소개된 국내 호텔·리조트·펜션 등 숙소를 지도에서 찾는 서비스입니다. 가격대와 지역으로 좁혀 볼 수 있습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 해외지도에서는 무엇을 찾을 수 있나요?</h3><p>해외 체인 호텔과 미쉐린 레스토랑을 지도에서 찾아 여행 동선을 짤 때 참고할 수 있습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 영업시간이나 예약 정보도 알 수 있나요?</h3><p>영업시간·지점·예약 정보는 제공하지 않고 구글 지도에서 확인하도록 안내합니다. 이 지도는 위치와 원본 영상을 함께 보여 주는 데 목적이 있습니다.</p></div>
+    </div>
+    <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/map/restaurants/">유튜브 맛집 지도</a><a href="/map/stays/">국내 숙소 지도</a><a href="/map/overseas/">해외 호텔·미쉐린 지도</a><a href="/hotel/">힐튼 포인트 숙박</a></nav>
+  </div>
+</section>
+</main><footer class="foot" style="text-align:center;color:#826b64;font-size:12px;margin:42px 0 20px;line-height:1.8">
   <p style="margin:0 0 4px"><strong>쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>
   <p style="margin:0;font-size:11px">수록된 장소 정보는 공개 영상과 지도 주소를 기준으로 정리한 참고 자료입니다. 방문 전 영업시간·지점을 확인하세요.</p>
 </footer>

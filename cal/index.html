@@ -73,6 +73,55 @@ body{--coral:#e87968;--coral-dark:#a93d30;--coral-action:#b74637;--coral-soft:#f
 })();
 </script>
 <!-- ANALYTICS-END -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://dailyfoodfighter.com/cal/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "한번에 계산기에서는 어떤 계산기를 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본·공학용, 날짜·디데이, 부동산 세금·비용, 예금·적금·대출 이자, 환율, 급여·퇴직·실업급여, 시간, 나이, 단위 변환, 건강·체중, 대한항공 마일리지 가치, 호텔 포인트 가치까지 12종을 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연봉 실수령액은 어디서 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "급여·퇴직·실업급여 계산기에서 연봉 또는 월급과 부양가족 수를 입력하면 소득세·지방소득세와 4대보험 공제를 반영한 예상 실수령액을 확인할 수 있습니다. 시급·주휴수당, 퇴직금, 실업급여도 같은 계산기에서 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대한항공 마일리지 가치나 호텔 포인트 가치는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "마일리지 가치 계산기는 같은 노선·좌석의 현금 항공권 가격과 필요한 마일리지를 비교해 1마일 가치를 계산합니다. 호텔 포인트 계산기는 세금 포함 현금가와 필요 포인트로 1포인트 가치(원/P)를 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회원가입이나 결제가 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "필요 없습니다. 12종 모두 무료이며 로그인 없이 바로 계산합니다. 입력한 값은 브라우저 안에서만 계산되고 서버에 저장되지 않으며, 환율 계산만 통화 코드를 외부 API로 보냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과를 계약이나 신고에 그대로 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계산 결과는 입력 조건에 따른 참고값입니다. 세율·보험료율·급여 기준과 법령은 바뀌므로, 신고나 계약 전에는 국세청·근로복지공단 등 공식 자료와 실제 고지 금액을 확인하세요."
+      }
+    }
+  ]
+}
+</script>
 </head><body><main class="cal-main"><a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a><header class="cal-head"><span style="margin-left:auto">TOOLS / CALCULATORS</span></header><section class="air-hero"><p class="air-hero__eyebrow">DAILY TOOLS · 12 CALCULATORS</p><h1>한번에 계산기</h1><p>일상, 금융, 여행, 건강에 필요한 계산기를 한 곳에서.</p><p class="air-hero__meta">카드를 선택해 펼치고 바로 계산하세요.</p><p class="air-hero__meta"><a href="/cal/guides/">계산기별 사용법과 계산 조건 안내</a></p></section><div class="tools"><input type="search" id="search" placeholder="계산기 검색 (예: 마일리지, 취득세)" aria-label="계산기 검색"><div class="filters" role="group" aria-label="카테고리"><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">생활</button><button type="button" aria-pressed="false">금융</button><button type="button" aria-pressed="false">여행</button></div></div><p class="note" id="count" aria-live="polite">12개 계산기</p><div class="calc-grid"><details class="calc-card" id="basic" data-category="생활" data-search="기본·공학용 계산기 사칙연산 · 퍼센트(%) · 삼각함수 · 로그 · 제곱근"><summary><span class="glyph" aria-hidden="true">🧮</span><span class="card-title"><strong>기본·공학용 계산기</strong><small>사칙연산 · 퍼센트(%) · 삼각함수 · 로그 · 제곱근</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="basic-body"></div></details>
 <details class="calc-card" id="date" data-category="생활" data-search="날짜·디데이 계산기 날짜 차이 · 날짜 더하기 · 양력/음력"><summary><span class="glyph" aria-hidden="true">📅</span><span class="card-title"><strong>날짜·디데이 계산기</strong><small>날짜 차이 · 날짜 더하기 · 양력/음력</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="date-body"></div></details>
 <details class="calc-card" id="estate" data-category="금융" data-search="부동산 계산기 취득세 · 양도세 · 보유세 · 중개보수 · 등기비"><summary><span class="glyph" aria-hidden="true">🏠</span><span class="card-title"><strong>부동산 계산기</strong><small>취득세 · 양도세 · 보유세 · 중개보수 · 등기비</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="estate-body"></div></details>
@@ -84,7 +133,37 @@ body{--coral:#e87968;--coral-dark:#a93d30;--coral-action:#b74637;--coral-soft:#f
 <details class="calc-card" id="fx" data-category="금융" data-search="환율 계산기 통화 환전 · 기준일 · 수수료"><summary><span class="glyph" aria-hidden="true">💱</span><span class="card-title"><strong>환율 계산기</strong><small>통화 환전 · 기준일 · 수수료</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="fx-body"></div></details>
 <details class="calc-card" id="interest" data-category="금융" data-search="이자 계산기 예금 · 적금 · 대출이자 · 상환"><summary><span class="glyph" aria-hidden="true">💵</span><span class="card-title"><strong>이자 계산기</strong><small>예금 · 적금 · 대출이자 · 상환</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="interest-body"></div></details>
 <details class="calc-card" id="salary" data-category="금융" data-search="급여·퇴직·실업급여 계산기 실수령액 · 시급 · 주휴수당 · 퇴직금 · 퇴직연금 · 실업급여"><summary><span class="glyph" aria-hidden="true">💰</span><span class="card-title"><strong>급여·퇴직·실업급여 계산기</strong><small>실수령액 · 주휴수당 · 퇴직금</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="salary-body"></div></details>
-<details class="calc-card" id="health" data-category="생활" data-search="건강 체중 몸무게 키 BMI 비만 적정 체중 체지방률 체지방량 제지방량 기초대사량 BMR RMR TDEE 칼로리 허리둘레 복부비만 허리 키 비율 목표 체중 운동 심박수"><summary><span class="glyph" aria-hidden="true">💪</span><span class="card-title"><strong>건강·체중 계산기</strong><small>BMI · 적정체중 · 체지방 · 대사량 · 건강 지표</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="health-body"></div></details></div><noscript>계산기를 사용하려면 JavaScript가 필요합니다.</noscript><footer class="cal-footer"><p>입력하신 개인정보 및 계산값은 저장하지 않으며, 계산은 브라우저에서 이루어집니다. 환율 조회 시 통화 코드만 외부 API로 전송됩니다.</p><p>세금·보험·건강 관련 계산 결과는 참고용이며 실제 고지·신고액 또는 의료적 판단과 다를 수 있습니다.</p><p><strong>쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p></footer></main><script>
+<details class="calc-card" id="health" data-category="생활" data-search="건강 체중 몸무게 키 BMI 비만 적정 체중 체지방률 체지방량 제지방량 기초대사량 BMR RMR TDEE 칼로리 허리둘레 복부비만 허리 키 비율 목표 체중 운동 심박수"><summary><span class="glyph" aria-hidden="true">💪</span><span class="card-title"><strong>건강·체중 계산기</strong><small>BMI · 적정체중 · 체지방 · 대사량 · 건강 지표</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="content" id="health-body"></div></details></div><noscript>계산기를 사용하려면 JavaScript가 필요합니다.</noscript>
+<style>
+/* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
+.svc-faq{--svc-ink:#382c2a;--svc-line:#ebddd7;--svc-muted:#75645e;--svc-body:#5c4944;--svc-accent:#a93d30;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
+.svc-faq *{box-sizing:border-box}
+.svc-faq__inner{border-top:1px solid var(--svc-line,#e2e8f0);padding-top:26px}
+.svc-faq h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;color:var(--svc-ink,#202c36);letter-spacing:-.01em}
+.svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
+.svc-faq__list{display:grid;gap:10px}
+.svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
+.svc-faq__item h3{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
+.svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
+.svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
+.svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.svc-faq{margin-top:34px;padding:0 16px;font-size:14.5px}.svc-faq__item{padding:12px 13px}}
+</style>
+<section class="svc-faq" id="svc-faq" aria-labelledby="svc-faq-title">
+  <div class="svc-faq__inner">
+    <h2 id="svc-faq-title">자주 묻는 질문</h2>
+    <p class="svc-faq__lead">한번에 계산기 12종의 이용 방법과 결과를 대할 때의 기준입니다.</p>
+    <div class="svc-faq__list">
+      <div class="svc-faq__item"><h3>Q. 한번에 계산기에서는 어떤 계산기를 쓸 수 있나요?</h3><p>기본·공학용, 날짜·디데이, 부동산 세금·비용, 예금·적금·대출 이자, 환율, 급여·퇴직·실업급여, 시간, 나이, 단위 변환, 건강·체중, 대한항공 마일리지 가치, 호텔 포인트 가치까지 12종을 제공합니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 연봉 실수령액은 어디서 계산하나요?</h3><p>급여·퇴직·실업급여 계산기에서 연봉 또는 월급과 부양가족 수를 입력하면 소득세·지방소득세와 4대보험 공제를 반영한 예상 실수령액을 확인할 수 있습니다. 시급·주휴수당, 퇴직금, 실업급여도 같은 계산기에서 계산합니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 대한항공 마일리지 가치나 호텔 포인트 가치는 어떻게 계산하나요?</h3><p>마일리지 가치 계산기는 같은 노선·좌석의 현금 항공권 가격과 필요한 마일리지를 비교해 1마일 가치를 계산합니다. 호텔 포인트 계산기는 세금 포함 현금가와 필요 포인트로 1포인트 가치(원/P)를 계산합니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 회원가입이나 결제가 필요한가요?</h3><p>필요 없습니다. 12종 모두 무료이며 로그인 없이 바로 계산합니다. 입력한 값은 브라우저 안에서만 계산되고 서버에 저장되지 않으며, 환율 계산만 통화 코드를 외부 API로 보냅니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 계산 결과를 계약이나 신고에 그대로 써도 되나요?</h3><p>계산 결과는 입력 조건에 따른 참고값입니다. 세율·보험료율·급여 기준과 법령은 바뀌므로, 신고나 계약 전에는 국세청·근로복지공단 등 공식 자료와 실제 고지 금액을 확인하세요.</p></div>
+    </div>
+    <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/air/">대한항공 마일지도</a><a href="/card/">이달의 카드지도</a><a href="/macro/">경제지표지도</a><a href="/benefits/">정책·복지 혜택</a></nav>
+  </div>
+</section>
+<footer class="cal-footer"><p>입력하신 개인정보 및 계산값은 저장하지 않으며, 계산은 브라우저에서 이루어집니다. 환율 조회 시 통화 코드만 외부 API로 전송됩니다.</p><p>세금·보험·건강 관련 계산 결과는 참고용이며 실제 고지·신고액 또는 의료적 판단과 다를 수 있습니다.</p><p><strong>쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p></footer></main><script>
 "use strict";
 function progressive(x,brackets=[[14000000,.06],[50000000,.15],[88000000,.24],[150000000,.35],[300000000,.38],[500000000,.40],[1000000000,.42],[Infinity,.45]],extra=0){let t=0,p=0;for(const [b,r] of brackets){t+=Math.max(0,Math.min(x,b)-p)*(r+extra);p=b;if(x<=b)break}return t}
 function acquisition(p,n,z,large){let r=n>=4||z&&n>=3?.12:n===3||z&&n===2?.08:p<=6e8?.01:p>=9e8?.03:Math.round((p/1e8*2/3-3)*100)/10000;let ed=r>=.08?.004:r*.1;let rural=large?(r===.12?.01:r===.08?.006:.002):0;return [p*r,p*ed,p*rural,r]}

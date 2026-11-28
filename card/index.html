@@ -206,6 +206,63 @@ body{
 })();
 </script>
 <!-- ANALYTICS-END -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://dailyfoodfighter.com/card/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이달의 카드지도는 무엇을 보여주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네이버페이·카카오페이·아정당·카드고릴라 4개 플랫폼에서 이번 달 진행 중인 카드 발급 캐시백을 카드사별로 비교하고, 실수령(캐시백 − 연회비) 기준으로 정리합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유형별 추천 카드 TOP 5는 어떤 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "마일리지·호텔·여행·주유·쇼핑·간편결제·교통·프리미엄·공과금 9개 유형으로 나눠 연회비·전월실적과 핵심 혜택을 비교해 5장씩 추천합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전월실적은 어떻게 봐야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드마다 실적에 포함되는 항목이 달라 표에 포함·제외 항목을 함께 표시합니다. 실적 제외 항목까지 더해 계산하면 혜택을 받지 못할 수 있으니 실제 결제 내역으로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "캐시백이 가장 큰 카드가 항상 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 연회비를 뺀 실수령, 전월실적 조건, 혜택 한도와 적용 기간을 함께 비교해야 합니다. 실적을 채우지 못하면 캐시백보다 손해가 날 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "카드 발급을 대행하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대행하지 않습니다. 카드 발급·결제 대행 없이 비교 정보만 제공하며, 신청과 심사는 카드사 공식 채널에서 진행됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정보는 언제 갱신되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매달 카드 플랫폼 이벤트 페이지와 카드사 공지를 확인해 갱신하며, 화면 상단에 최종 확인일을 표시합니다. 신청 전 카드사 공식 안내의 최신 조건을 확인하세요."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <main class="card-main">
@@ -1124,6 +1181,37 @@ body{
     <p>관련 서비스: <a href="/air/">✈ 마일지도</a> · <a href="/hotel/">🏨 힐튼포숙지도</a> · <a href="/cal/">🧮 한번에 계산기</a> · <a href="/macro/">📊 경제지표지도</a></p>
     <p><strong>쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>
   </footer>
+
+<style>
+/* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
+.svc-faq{--svc-ink:#2f2418;--svc-line:#ecdfcc;--svc-muted:#8a7355;--svc-body:#57483a;--svc-accent:#b45309;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
+.svc-faq *{box-sizing:border-box}
+.svc-faq__inner{border-top:1px solid var(--svc-line,#e2e8f0);padding-top:26px}
+.svc-faq h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;color:var(--svc-ink,#202c36);letter-spacing:-.01em}
+.svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
+.svc-faq__list{display:grid;gap:10px}
+.svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
+.svc-faq__item h3{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
+.svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
+.svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
+.svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.svc-faq{margin-top:34px;padding:0 16px;font-size:14.5px}.svc-faq__item{padding:12px 13px}}
+</style>
+<section class="svc-faq" id="svc-faq" aria-labelledby="svc-faq-title">
+  <div class="svc-faq__inner">
+    <h2 id="svc-faq-title">이달의 카드지도 — 자주 묻는 질문</h2>
+    <p class="svc-faq__lead">카드 발급 캐시백과 추천 카드를 비교할 때의 기준입니다.</p>
+    <div class="svc-faq__list">
+      <div class="svc-faq__item"><h3>Q. 이달의 카드지도는 무엇을 보여주나요?</h3><p>네이버페이·카카오페이·아정당·카드고릴라 4개 플랫폼에서 이번 달 진행 중인 카드 발급 캐시백을 카드사별로 비교하고, 실수령(캐시백 − 연회비) 기준으로 정리합니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 유형별 추천 카드 TOP 5는 어떤 기준인가요?</h3><p>마일리지·호텔·여행·주유·쇼핑·간편결제·교통·프리미엄·공과금 9개 유형으로 나눠 연회비·전월실적과 핵심 혜택을 비교해 5장씩 추천합니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 전월실적은 어떻게 봐야 하나요?</h3><p>카드마다 실적에 포함되는 항목이 달라 표에 포함·제외 항목을 함께 표시합니다. 실적 제외 항목까지 더해 계산하면 혜택을 받지 못할 수 있으니 실제 결제 내역으로 확인하세요.</p></div>
+      <div class="svc-faq__item"><h3>Q. 캐시백이 가장 큰 카드가 항상 유리한가요?</h3><p>아닙니다. 연회비를 뺀 실수령, 전월실적 조건, 혜택 한도와 적용 기간을 함께 비교해야 합니다. 실적을 채우지 못하면 캐시백보다 손해가 날 수 있습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 카드 발급을 대행하나요?</h3><p>대행하지 않습니다. 카드 발급·결제 대행 없이 비교 정보만 제공하며, 신청과 심사는 카드사 공식 채널에서 진행됩니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 정보는 언제 갱신되나요?</h3><p>매달 카드 플랫폼 이벤트 페이지와 카드사 공지를 확인해 갱신하며, 화면 상단에 최종 확인일을 표시합니다. 신청 전 카드사 공식 안내의 최신 조건을 확인하세요.</p></div>
+    </div>
+    <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/macro/">경제지표지도</a><a href="/benefits/">정책·복지 혜택</a><a href="/air/">대한항공 마일지도</a><a href="/hotel/">힐튼 포인트 숙박</a></nav>
+  </div>
+</section>
 </main>
 
 <script>

@@ -23,6 +23,7 @@
 <title>대한항공 마일리지 보너스 좌석 조회 | 프레스티지·일등석 마일지도</title>
 <meta name="description" content="로그인 없이 대한항공 국제선 보너스 좌석을 노선·날짜별로 조회합니다. 프레스티지·일등석 잔여 좌석과 마일리지 공제표 기준 성수기·평수기 마일, 보너스 핫픽 할인까지 마일지도에서 확인하세요.">
 <meta name="theme-color" content="#0f2340">
+<style>.air-hero__h1kw{display:block;margin-top:5px;font-size:.44em;font-weight:700;letter-spacing:0;color:rgba(255,255,255,.8)}</style>
 <link rel="stylesheet" href="/air/assets/milemap-app.css?v=16">
 <script src="/air/assets/app.js?v=19" defer></script>
 <script src="/air/assets/award.js?v=7" defer></script>
@@ -91,6 +92,63 @@
 })();
 </script>
 <!-- ANALYTICS-END -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://dailyfoodfighter.com/air/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "대한항공 보너스 좌석은 어떻게 조회하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "출발·도착 공항과 여정(편도·왕복), 조회 월을 고르면 노선별로 프레스티지(P)·일등석(F) 보너스 좌석이 있는지 표시됩니다. 대한항공 로그인 없이 조회할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "마일지도 데이터는 언제 갱신되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매일 오전 9시 5분(KST)에 예약 가능일이 열리는 360일 후의 보너스 좌석을 새로 조회해 반영합니다. 좌석 변동은 마지막 조회 후 2시간 이상 지난 노선·월부터 순차적으로 다시 조회합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "P·F 표식과 NEW 표식은 무슨 뜻인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "P는 프레스티지(비즈니스) 보너스 좌석, F는 일등석 보너스 좌석입니다. NEW는 이전 갱신에서는 좌석이 없다가 이번 갱신에서 생긴 경우에만 붙고, 최초 수집이나 미조회 상태에서 바뀐 기록에는 붙지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조회 결과가 실제 예약 가능 여부와 같은가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "마지막 수집 시점의 현황이라 실제 예약 가능 여부를 보장하지 않습니다. 보너스 좌석은 수시로 풀리고 회수되므로 발권 전 대한항공 공식 사이트에서 다시 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "필요한 마일리지는 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공제표(/air/mileage/)에서 권역·좌석 등급별 평수기·성수기 공제 마일을 확인하고, 보너스 핫픽 대상 노선·날짜는 적용 마일리지를 함께 표시합니다. 현금가와 비교한 1마일 가치는 마일리지 가치 계산기(/cal/miles/)에서 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일등석 좌석만 따로 볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 일등석 전용 페이지(/air/first/)에서 일등석 보너스 좌석이 확인된 노선과 날짜만 날짜순으로 볼 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body data-air-page="search">
 <main id="air-main" class="air-main">
@@ -98,7 +156,7 @@
 
   <section class="air-hero">
     <p class="air-hero__eyebrow">대한항공 SKYPASS · 국제선 보너스 좌석</p>
-    <h1>마일지도</h1>
+    <h1>마일지도<span class="air-hero__h1kw">대한항공 보너스 좌석 조회</span></h1>
     <p>로그인 없이 대한항공 프레스티지·일등석 보너스 좌석을 찾아보고, 날짜와 공제 마일리지를 확인하세요.</p>
     <p class="air-hero__meta">
       <span>대한항공 국제선 전용</span>
@@ -283,6 +341,37 @@
     </div>
   </section>
 
+
+<style>
+/* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
+.svc-faq{--svc-ink:#0f2340;--svc-line:#e2e8f0;--svc-muted:#64748b;--svc-body:#334155;--svc-accent:#1d4ed8;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
+.svc-faq *{box-sizing:border-box}
+.svc-faq__inner{border-top:1px solid var(--svc-line,#e2e8f0);padding-top:26px}
+.svc-faq h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;color:var(--svc-ink,#202c36);letter-spacing:-.01em}
+.svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
+.svc-faq__list{display:grid;gap:10px}
+.svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
+.svc-faq__item h3{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
+.svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
+.svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
+.svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.svc-faq{margin-top:34px;padding:0 16px;font-size:14.5px}.svc-faq__item{padding:12px 13px}}
+</style>
+<section class="svc-faq" id="air-faq" aria-labelledby="air-faq-title">
+  <div class="svc-faq__inner">
+    <h2 id="air-faq-title">대한항공 보너스 좌석 조회 — 자주 묻는 질문</h2>
+    <p class="svc-faq__lead">마일지도에서 보너스 좌석을 조회할 때 가장 많이 나오는 질문입니다.</p>
+    <div class="svc-faq__list">
+      <div class="svc-faq__item"><h3>Q. 대한항공 보너스 좌석은 어떻게 조회하나요?</h3><p>출발·도착 공항과 여정(편도·왕복), 조회 월을 고르면 노선별로 프레스티지(P)·일등석(F) 보너스 좌석이 있는지 표시됩니다. 대한항공 로그인 없이 조회할 수 있습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 마일지도 데이터는 언제 갱신되나요?</h3><p>매일 오전 9시 5분(KST)에 예약 가능일이 열리는 360일 후의 보너스 좌석을 새로 조회해 반영합니다. 좌석 변동은 마지막 조회 후 2시간 이상 지난 노선·월부터 순차적으로 다시 조회합니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. P·F 표식과 NEW 표식은 무슨 뜻인가요?</h3><p>P는 프레스티지(비즈니스) 보너스 좌석, F는 일등석 보너스 좌석입니다. NEW는 이전 갱신에서는 좌석이 없다가 이번 갱신에서 생긴 경우에만 붙고, 최초 수집이나 미조회 상태에서 바뀐 기록에는 붙지 않습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 조회 결과가 실제 예약 가능 여부와 같은가요?</h3><p>마지막 수집 시점의 현황이라 실제 예약 가능 여부를 보장하지 않습니다. 보너스 좌석은 수시로 풀리고 회수되므로 발권 전 대한항공 공식 사이트에서 다시 확인하세요.</p></div>
+      <div class="svc-faq__item"><h3>Q. 필요한 마일리지는 어떻게 확인하나요?</h3><p>공제표(/air/mileage/)에서 권역·좌석 등급별 평수기·성수기 공제 마일을 확인하고, 보너스 핫픽 대상 노선·날짜는 적용 마일리지를 함께 표시합니다. 현금가와 비교한 1마일 가치는 마일리지 가치 계산기(/cal/miles/)에서 계산합니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 일등석 좌석만 따로 볼 수 있나요?</h3><p>네. 일등석 전용 페이지(/air/first/)에서 일등석 보너스 좌석이 확인된 노선과 날짜만 날짜순으로 볼 수 있습니다.</p></div>
+    </div>
+    <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/air/mileage/">대한항공 마일리지 공제표</a><a href="/air/first/">일등석 보너스 좌석</a><a href="/air/calendar/">노선 지도·달력으로 보기</a><a href="/cal/miles/">마일리지 가치 계산기</a></nav>
+  </div>
+</section>
 <footer style="max-width:1120px;margin:36px auto 0;padding:20px 20px 32px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.85">
   <p style="margin:0 0 4px"><strong style="color:#0f2340">쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>
   <p style="margin:0">표시되는 보너스 좌석은 수집 시점 기준이며 실제 예약 가능 여부를 보장하지 않습니다. 마일리지·좌석 최종 확인과 예약은 대한항공 공식 사이트에서 하세요.</p>
