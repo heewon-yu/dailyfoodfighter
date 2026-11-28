@@ -99,7 +99,7 @@
 
     return Air.el("div", { class: "chart-compact" }, [
       Air.el("div", { class: "air-table-wrap chart-table chart-table--compact" }, [
-        Air.el("table", { class: "air-table air-table--chart" }, [head, body])
+        Air.el("table", { class: "air-table air-table--chart chart-table--regions" }, [head, body])
       ]),
       cards
     ]);
@@ -461,6 +461,341 @@
     return root;
   }
 
+  /* ------------------------------------------------ 내 마일리지 계산기 */
+
+  /* 보유 마일리지 · 인원으로 권역별 보너스 항공권 매수를 계산한다.
+     값은 모두 award-chart.json의 권역별 평수기 편도 공제(P·F) × 2(왕복)만 쓴다. */
+  const CALC_DEFAULT = { miles: 300000, people: 2 };
+  const CALC_MILE_CHIPS = [100000, 200000, 300000, 500000, 1000000];
+  const CALC_PEOPLE_CHIPS = [1, 2, 3, 4];
+  const CALC_MAX_MILES = 99999999;
+  const CALC_MAX_PEOPLE = 99;
+
+  const calcState = { miles: CALC_DEFAULT.miles, people: CALC_DEFAULT.people };
+  const calcNodes = { miles: null, people: null, summary: null, results: null, chips: [], peopleChips: [] };
+
+  const nfKo = new Intl.NumberFormat("ko-KR");
+  const fmtNum = value => nfKo.format(value);
+
+  function chipMilesLabel(value) {
+    if (value >= 10000 && value % 10000 === 0) return `${value / 10000}만`;
+    return fmtNum(value);
+  }
+
+  function clampMiles(value) {
+    if (!Number.isFinite(value) || value < 0) return 0;
+    return Math.min(Math.floor(value), CALC_MAX_MILES);
+  }
+
+  function clampPeople(value) {
+    if (!Number.isFinite(value)) return 1;
+    return Math.min(Math.max(Math.floor(value), 1), CALC_MAX_PEOPLE);
+  }
+
+  /** 권역별 1인 평수기 왕복 공제 마일 (편도 평수기 × 2). 일등석 미운영 권역은 state: "none". */
+  function calcRegionRows() {
+    const regions = Air.award ? Air.award.regionTable() : [];
+
+    return regions.map(region => {
+      const all = [...new Set(region.destinations || [])]
+        .map(code => Air.airport(code))
+        .filter(Boolean);
+
+      const cabins = new Map();
+      for (const cabin of Air.CABINS) {
+        const values = region.miles ? region.miles[cabin.letter] : null;
+        const offpeak = Array.isArray(values) ? values[0] : null;
+        cabins.set(cabin.key, offpeak > 0 ? { state: "ok", oneRound: offpeak * 2 } : { state: "none" });
+      }
+
+      return {
+        label: region.label,
+        destinations: all.slice(0, 3).map(entry => entry.name).join(" · ") +
+          (all.length > 3 ? ` 외 ${all.length - 3}곳` : ""),
+        cabins
+      };
+    });
+  }
+
+  /** 한 권역·등급의 계산 결과. 최대 매수는 내림, 인원 기준 판정은 필요 마일과 비교한다. */
+  function calcVerdict(entry) {
+    if (!entry || entry.state === "none") return { state: "none" };
+
+    const total = calcState.miles;
+    const people = calcState.people;
+    const need = entry.oneRound * people;
+
+    return {
+      state: "ok",
+      oneRound: entry.oneRound,
+      max: Math.floor(total / entry.oneRound),
+      need,
+      enough: total >= need,
+      diff: total - need
+    };
+  }
+
+  const VERDICT_NONE = "미운영";
+
+  function verdictText(verdict) {
+    if (verdict.state === "none") return VERDICT_NONE;
+    if (verdict.enough) return `${calcState.people}명 가능 · 잔여 ${fmtNum(verdict.diff)}마일`;
+    return `${calcState.people}명 기준 ${fmtNum(-verdict.diff)}마일 부족`;
+  }
+
+  function verdictClass(verdict) {
+    if (verdict.state === "none") return "calc-verdict is-none";
+    return verdict.enough ? "calc-verdict is-ok" : "calc-verdict is-short";
+  }
+
+  /** 계산 결과 표 (PC). 라벨은 모바일에서만 보인다. */
+  function calcTable(cabin, rows) {
+    const head = Air.el("div", { class: "calc-grid__head", role: "row" }, [
+      Air.el("span", { role: "columnheader", text: "권역" }),
+      Air.el("span", { class: "is-num", role: "columnheader", text: "1인 평수기 왕복" }),
+      Air.el("span", { class: "is-num", role: "columnheader", text: "최대" }),
+      Air.el("span", { role: "columnheader", text: `${calcState.people}명 기준` })
+    ]);
+
+    const body = rows.map((row, index) => {
+      const verdict = calcVerdict(row.cabins.get(cabin.key));
+
+      return Air.el("div", { class: `calc-row${index % 2 ? " is-alt" : ""}`, role: "row" }, [
+        Air.el("span", { class: "calc-row__region", role: "rowheader" }, [
+          Air.el("b", { text: row.label }),
+          row.destinations ? Air.el("small", { text: row.destinations }) : null
+        ]),
+        Air.el("span", { class: "calc-row__miles", role: "cell" }, [
+          Air.el("span", { class: "calc-row__label", text: "1인 왕복" }),
+          Air.el("span", { class: "calc-row__value", text: verdict.state === "none" ? "—" : fmtNum(verdict.oneRound) })
+        ]),
+        Air.el("span", { class: "calc-row__max", role: "cell" }, [
+          Air.el("span", { class: "calc-row__label", text: "최대" }),
+          Air.el("span", { class: "calc-row__value" }, verdict.state === "none"
+            ? "—"
+            : [Air.el("b", { text: String(verdict.max) }), "장"])
+        ]),
+        Air.el("span", { class: "calc-row__verdict", role: "cell" }, [
+          Air.el("span", { class: verdictClass(verdict), text: verdictText(verdict) })
+        ])
+      ]);
+    });
+
+    return Air.el("div", { class: "calc-block" }, [
+      Air.el("div", { class: "calc-block__head" }, [
+        Air.cabinChip(cabin.key),
+        Air.el("strong", { text: cabin.name }),
+        Air.el("span", { class: "calc-block__hint", text: "1인 평수기 왕복 공제 마일 기준" })
+      ]),
+      Air.el("div", { class: "calc-grid", role: "table", "aria-label": `${cabin.name} 보유 마일리지 계산 결과` }, [head, ...body])
+    ]);
+  }
+
+  function calcSummaryText(rows) {
+    if (!calcState.miles) return "총 마일리지를 입력하면 권역별로 몇 장까지 가능한지 계산합니다.";
+
+    const count = key => rows.filter(row => {
+      const verdict = calcVerdict(row.cabins.get(key));
+      return verdict.state === "ok" && verdict.enough;
+    }).length;
+
+    const business = count("business");
+    const first = count("first");
+
+    if (!business && !first) {
+      return `${fmtNum(calcState.miles)}마일 · ${calcState.people}명 왕복 기준 — 이 마일리지로는 인원 전원이 갈 수 있는 권역이 없습니다.`;
+    }
+
+    return `${fmtNum(calcState.miles)}마일 · ${calcState.people}명 왕복 기준 — `
+      + `프레스티지 ${business}개 권역 · 일등석 ${first}개 권역 가능 (전체 ${rows.length}개 권역)`;
+  }
+
+  function syncCalcChips() {
+    for (const chip of calcNodes.chips) {
+      const active = Number(chip.dataset.miles) === calcState.miles;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+
+    for (const chip of calcNodes.peopleChips) {
+      const active = Number(chip.dataset.people) === calcState.people;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+  }
+
+  function renderCalcResults() {
+    if (!calcNodes.results) return;
+
+    const rows = calcRegionRows();
+
+    if (calcNodes.summary) calcNodes.summary.textContent = calcSummaryText(rows);
+
+    calcNodes.results.replaceChildren(
+      ...(rows.length
+        ? Air.CABINS.map(cabin => calcTable(cabin, rows))
+        : [Air.el("p", { class: "air-inline-note", text: "공제표 데이터를 불러오지 못해 계산할 수 없습니다." })])
+    );
+
+    syncCalcChips();
+  }
+
+  function setCalcMiles(value, syncInput) {
+    calcState.miles = clampMiles(value);
+    if (syncInput && calcNodes.miles) calcNodes.miles.value = calcState.miles ? fmtNum(calcState.miles) : "";
+    renderCalcResults();
+  }
+
+  function setCalcPeople(value, syncInput) {
+    calcState.people = clampPeople(value);
+    if (syncInput && calcNodes.people) calcNodes.people.value = String(calcState.people);
+    renderCalcResults();
+  }
+
+  /** 천 단위 콤마를 유지하면서 커서를 입력한 자리에 둔다. */
+  function onCalcMilesInput(event) {
+    const input = event.currentTarget;
+    const raw = input.value;
+    const caret = input.selectionStart === null ? raw.length : input.selectionStart;
+    const digitsBefore = raw.slice(0, caret).replace(/\D/g, "").length;
+    const digits = raw.replace(/\D/g, "").slice(0, 8);
+    const value = digits ? Number(digits) : 0;
+
+    calcState.miles = clampMiles(value);
+
+    const formatted = calcState.miles ? fmtNum(calcState.miles) : "";
+    input.value = formatted;
+
+    let position = 0;
+    let seen = 0;
+    while (position < formatted.length && seen < digitsBefore) {
+      if (/\d/.test(formatted[position])) seen += 1;
+      position += 1;
+    }
+    input.setSelectionRange(position, position);
+
+    renderCalcResults();
+  }
+
+  function onCalcPeopleInput(event) {
+    const raw = event.currentTarget.value;
+    if (raw === "") {
+      calcState.people = 1;
+      renderCalcResults();
+      return;
+    }
+
+    calcState.people = clampPeople(Number(raw));
+    renderCalcResults();
+  }
+
+  function milesCalcSection() {
+    const root = Air.el("section", { class: "air-calc", "aria-labelledby": "air-calc-title" });
+
+    root.append(Air.el("div", { class: "air-calc__head" }, [
+      Air.el("h2", { class: "air-calc__title", id: "air-calc-title", text: "내 마일리지로 어디 갈 수 있을까?" }),
+      Air.el("span", { class: "air-calc__badge", text: "평수기 왕복 기준" })
+    ]));
+
+    root.append(Air.el("p", { class: "air-calc__desc" }, [
+      Air.el("strong", { text: "대한항공 프레스티지·일등석 보너스 항공권의 1인 평수기 왕복 공제 마일" }),
+      "로 계산합니다. 총 마일리지와 인원을 바꾸면 바로 다시 계산됩니다. 성수기 날짜에는 성수기 공제가 적용되고, 세금·유류할증료는 별도입니다."
+    ]));
+
+    /* 총 마일리지 */
+    calcNodes.miles = Air.el("input", {
+      type: "text",
+      inputmode: "numeric",
+      autocomplete: "off",
+      spellcheck: "false",
+      class: "air-calc__input",
+      id: "air-calc-miles",
+      value: fmtNum(calcState.miles),
+      "aria-describedby": "air-calc-miles-hint"
+    });
+    calcNodes.miles.addEventListener("input", onCalcMilesInput);
+
+    const milesField = Air.el("div", { class: "air-calc__field" }, [
+      Air.el("label", { class: "air-calc__label", for: "air-calc-miles", text: "총 마일리지" }),
+      Air.el("div", { class: "air-calc__input-wrap" }, [
+        calcNodes.miles,
+        Air.el("span", { class: "air-calc__unit", text: "마일" })
+      ]),
+      Air.el("div", { class: "air-calc__chips" }, calcNodes.chips = CALC_MILE_CHIPS.map(value => {
+        const chip = Air.el("button", {
+          type: "button",
+          class: "air-calc__chip",
+          dataset: { miles: String(value) },
+          "aria-pressed": "false",
+          text: chipMilesLabel(value)
+        });
+        chip.addEventListener("click", () => setCalcMiles(value, true));
+        return chip;
+      })),
+      Air.el("p", { class: "air-calc__hint", id: "air-calc-miles-hint", text: "예시값이 채워져 있습니다. 본인 보유 마일리지로 바꿔 보세요." })
+    ]);
+
+    /* 인원 */
+    calcNodes.people = Air.el("input", {
+      type: "number",
+      inputmode: "numeric",
+      min: "1",
+      max: String(CALC_MAX_PEOPLE),
+      step: "1",
+      class: "air-calc__people-input",
+      id: "air-calc-people",
+      value: String(calcState.people),
+      "aria-label": "인원"
+    });
+    calcNodes.people.addEventListener("input", onCalcPeopleInput);
+    calcNodes.people.addEventListener("blur", () => {
+      calcNodes.people.value = String(calcState.people);
+    });
+
+    const stepButton = (label, delta, ariaLabel) => {
+      const button = Air.el("button", { type: "button", class: "air-calc__step", "aria-label": ariaLabel, text: label });
+      button.addEventListener("click", () => setCalcPeople(calcState.people + delta, true));
+      return button;
+    };
+
+    const peopleField = Air.el("div", { class: "air-calc__field" }, [
+      Air.el("label", { class: "air-calc__label", for: "air-calc-people", text: "인원" }),
+      Air.el("div", { class: "air-calc__stepper" }, [
+        stepButton("−", -1, "인원 줄이기"),
+        calcNodes.people,
+        stepButton("+", 1, "인원 늘리기")
+      ]),
+      Air.el("div", { class: "air-calc__chips" }, calcNodes.peopleChips = CALC_PEOPLE_CHIPS.map(value => {
+        const chip = Air.el("button", {
+          type: "button",
+          class: "air-calc__chip",
+          dataset: { people: String(value) },
+          "aria-pressed": "false",
+          text: `${value}명`
+        });
+        chip.addEventListener("click", () => setCalcPeople(value, true));
+        return chip;
+      })),
+      Air.el("p", { class: "air-calc__hint", text: "최대 99명까지 직접 입력할 수 있습니다." })
+    ]);
+
+    root.append(Air.el("div", { class: "air-calc__form" }, [milesField, peopleField]));
+
+    calcNodes.summary = Air.el("p", { class: "air-calc__summary", "aria-live": "polite" });
+    root.append(calcNodes.summary);
+
+    calcNodes.results = Air.el("div", { class: "air-calc__results" });
+    root.append(calcNodes.results);
+
+    root.append(Air.el("p", { class: "air-calc__note" }, [
+      "계산은 공제 마일만 따진 결과입니다. 실제 보너스 좌석이 남아 있는지는 ",
+      Air.el("a", { href: "/air/", text: "검색" }),
+      "에서 날짜별로 확인하세요. 일등석 공제가 없는 권역은 ‘미운영’으로 표시합니다."
+    ]));
+
+    return root;
+  }
+
   /* ---------------------------------------------------------------- init */
 
   async function init() {
@@ -483,6 +818,12 @@
     ]));
 
     $("air-mileage-chart").replaceChildren(chartSection());
+
+    const calcSlot = $("air-mileage-calc");
+    if (calcSlot) {
+      calcSlot.replaceChildren(milesCalcSection());
+      renderCalcResults();
+    }
 
     const hotpickSlot = $("air-mileage-hotpick");
     const hotpick = hotpickSection();

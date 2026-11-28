@@ -1350,7 +1350,10 @@ img { max-width: 100%; }
 .chart-block__head .air-count { font-size: 12.5px; color: var(--ink-3); font-weight: 700; }
 .chart-table { margin-bottom: 6px; }
 .chart-region { font-weight: 800; color: var(--navy); font-size: 13.5px; }
-.chart-region__dest { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-top: 2px; }
+.chart-region__dest {
+  display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-top: 2px;
+  white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+}
 .chart-table td.num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy); }
 .chart-table thead th.num { text-align: right; }
 .chart-table tbody td.num { text-align: right; }
@@ -1369,6 +1372,166 @@ img { max-width: 100%; }
 }
 .price-sub { color: var(--ink-4) !important; }
 
+/* 공제표 — 내 마일리지 계산기 */
+.air-calc {
+  margin: 0 0 20px;
+  border: 1px solid #cfdcf0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #f3f8ff 0%, #fff 58%);
+  box-shadow: var(--shadow);
+  padding: 18px 20px 16px;
+}
+.air-calc__head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin-bottom: 6px;
+}
+.air-calc__title {
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 800; color: var(--navy); letter-spacing: -.02em;
+}
+.air-calc__badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 800; letter-spacing: -.01em;
+  color: #fff; background: var(--navy);
+  border-radius: 999px; padding: 4px 11px;
+  white-space: nowrap;
+}
+.air-calc__badge::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: #7dd3a0; flex: 0 0 auto;
+}
+.air-calc__desc {
+  font-size: 13px; color: var(--ink-2); line-height: 1.6;
+  max-width: 82ch; margin-bottom: 14px;
+}
+.air-calc__desc strong { color: var(--navy); font-weight: 800; }
+
+.air-calc__form {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px 18px; align-items: start;
+}
+.air-calc__field { min-width: 0; }
+.air-calc__label {
+  display: block; font-size: 12.5px; font-weight: 800;
+  color: var(--ink-2); margin-bottom: 6px;
+}
+.air-calc__input-wrap { position: relative; display: flex; align-items: center; }
+.air-calc__input {
+  width: 100%; min-height: 46px;
+  border: 1px solid #cfdae8; border-radius: var(--radius-sm);
+  padding: 9px 46px 9px 13px;
+  font-family: inherit; font-size: 19px; font-weight: 800;
+  color: var(--navy); background: #fff;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.air-calc__input:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+.air-calc__unit {
+  position: absolute; right: 13px; font-size: 13px; font-weight: 700;
+  color: var(--ink-3); pointer-events: none;
+}
+.air-calc__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.air-calc__chip {
+  border: 1px solid #d8e0ec; background: #fff; color: var(--ink-2);
+  border-radius: 999px; padding: 6px 13px;
+  font-family: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; min-height: 32px;
+}
+.air-calc__chip:hover { background: var(--blue-50); border-color: #bfd3f5; color: var(--blue-700); }
+.air-calc__chip.is-active {
+  background: var(--navy); border-color: var(--navy); color: #fff;
+}
+.air-calc__hint { margin-top: 6px; font-size: 11.5px; color: var(--ink-4); }
+
+.air-calc__stepper {
+  display: inline-flex; align-items: stretch; gap: 0;
+  border: 1px solid #cfdae8; border-radius: var(--radius-sm);
+  background: #fff; overflow: hidden;
+}
+.air-calc__step {
+  width: 46px; min-height: 46px; border: 0; background: #f6f9fd;
+  color: var(--navy); font-size: 20px; font-weight: 800; line-height: 1;
+  cursor: pointer;
+}
+.air-calc__step:hover { background: var(--blue-50); color: var(--blue-700); }
+.air-calc__people-input {
+  width: 64px; min-height: 46px; border: 0;
+  border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  text-align: center; font-family: inherit; font-size: 18px; font-weight: 800;
+  color: var(--navy); background: #fff;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.air-calc__people-input::-webkit-outer-spin-button,
+.air-calc__people-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.air-calc__people-input:focus { outline: none; box-shadow: inset 0 0 0 2px rgba(37, 99, 235, .35); }
+
+.air-calc__summary {
+  margin: 16px 0 12px; padding: 10px 14px;
+  background: var(--blue-50); border: 1px solid #d6e4ff;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px; font-weight: 800; color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.air-calc__results { display: flex; flex-direction: column; gap: 16px; }
+.calc-block__head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  margin-bottom: 8px;
+}
+.calc-block__head strong { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+.calc-block__hint { font-size: 11.5px; color: var(--ink-4); font-weight: 700; }
+
+.calc-grid {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: #fff; overflow: hidden;
+}
+.calc-grid__head,
+.calc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px 78px 250px;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 9px 14px;
+}
+.calc-grid__head {
+  background: #f8fafc; border-bottom: 1px solid var(--line);
+  font-size: 12px; font-weight: 800; color: var(--ink-2);
+}
+.calc-grid__head .is-num { text-align: right; }
+.calc-row { border-bottom: 1px solid var(--line-2); }
+.calc-row:last-child { border-bottom: 0; }
+.calc-row.is-alt { background: #fafcff; }
+.calc-row__region b { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.calc-row__region small {
+  display: block; margin-top: 2px;
+  font-size: 11.5px; color: var(--ink-3); font-weight: 400; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.calc-row__miles,
+.calc-row__max {
+  text-align: right; white-space: nowrap;
+  font-size: 13.5px; font-weight: 800; color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.calc-row__max b { font-size: 15px; }
+.calc-row__value { display: inline-block; }
+.calc-row__label { display: none; }
+.calc-row__verdict { min-width: 0; }
+.calc-verdict {
+  display: inline-block; max-width: 100%;
+  border-radius: 999px; padding: 4px 11px;
+  font-size: 12.5px; font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.calc-verdict.is-ok { background: var(--green-50); color: var(--green); border: 1px solid #c7ebd6; }
+.calc-verdict.is-short { background: var(--red-50); color: var(--red); border: 1px solid #f7d2cd; }
+.calc-verdict.is-none { background: #f8fafc; color: var(--ink-4); border: 1px solid var(--line); }
+
+.air-calc__note {
+  margin-top: 12px; font-size: 12px; color: var(--ink-4); line-height: 1.6;
+}
+
 /* 공제표 — 밀착 비교표(PC) + 카드형(모바일) */
 .chart-compact { margin-bottom: 6px; }
 .chart-table--compact { display: inline-block; max-width: 100%; }
@@ -1381,6 +1544,12 @@ img { max-width: 100%; }
 .air-table--chart .chart-th-group.is-peak { background: #ffe4e6; color: #be123c; }
 .air-table--chart .chart-th-region { width: 250px; text-align: left; }
 .air-table--chart .chart-cell-region { width: 250px; max-width: 250px; vertical-align: middle; }
+/* 공제표 권역 칸: 국가·도시 설명이 길어도 평수기 칸을 침범하지 않도록 칸을 넓히고 줄바꿈을 허용한다 */
+.air-table--chart.chart-table--regions .chart-th-region { width: 306px; }
+.air-table--chart.chart-table--regions .chart-cell-region {
+  width: 306px; max-width: 306px;
+  white-space: normal; vertical-align: middle;
+}
 .air-table--chart tbody tr:nth-child(even) { background: #fafcff; }
 .air-table--chart tbody tr:hover { background: var(--blue-50); }
 .air-table--chart tbody th { border-right: 1px solid var(--line-2); }
@@ -1659,4 +1828,50 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .air-refresh[data-state="queued"] .air-refresh__dot,
   .air-refresh[data-state="processing"] .air-refresh__dot { animation: none; }
+}
+
+/* --------------------------------------------- 내 마일리지 계산기 (반응형) */
+
+@media (max-width: 980px) {
+  .air-calc { padding: 16px 16px 14px; }
+  .air-calc__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .calc-grid__head,
+  .calc-row { grid-template-columns: minmax(0, 1fr) 112px 66px 232px; padding: 9px 12px; }
+  .calc-verdict { font-size: 12px; padding: 4px 9px; }
+}
+
+@media (max-width: 720px) {
+  .air-calc { padding: 15px 13px 13px; border-radius: var(--radius); }
+  .air-calc__title { font-size: 18px; }
+  .air-calc__badge { font-size: 11.5px; padding: 3px 10px; }
+  .air-calc__desc { font-size: 12.5px; margin-bottom: 12px; }
+  .air-calc__form { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .air-calc__chip { min-height: 36px; padding: 7px 14px; }
+  .air-calc__input { font-size: 18px; }
+  .air-calc__summary { font-size: 12.5px; padding: 9px 11px; line-height: 1.55; }
+
+  .calc-grid__head { display: none; }
+  .calc-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 10px;
+    padding: 11px 12px;
+    align-items: start;
+  }
+  .calc-row__region { grid-column: 1 / -1; }
+  .calc-row__miles,
+  .calc-row__max { text-align: left; display: flex; flex-direction: column; gap: 1px; }
+  .calc-row__max { text-align: right; align-items: flex-end; }
+  .calc-row__max .calc-row__value { display: inline-flex; align-items: baseline; gap: 1px; }
+  .calc-row__label {
+    display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-4);
+  }
+  .calc-row__miles { font-size: 14px; }
+  .calc-row__verdict { grid-column: 1 / -1; }
+  .calc-verdict { display: block; text-align: center; padding: 6px 10px; }
+}
+
+@media (max-width: 400px) {
+  .air-calc__chip { padding: 6px 10px; font-size: 12px; }
+  .air-calc__step { width: 42px; }
+  .air-calc__people-input { width: 56px; }
 }
