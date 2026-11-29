@@ -1,3 +1,5 @@
+import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
+
 /**
  * 마일지도 (MILEMAP · /air/) — 재조회 큐 워커용 엔드포인트 (집 PC 전용)
  *
@@ -122,24 +124,8 @@ async function counts(db) {
 
 /** 그 노선-월의 D1 수집 시각 — 이미 최신이면 워커가 수집을 건너뛴다. */
 async function freshness(db, origin, destination, month) {
-  try {
-    const row = await db
-      .prepare(
-        `SELECT COUNT(*) AS n, MAX(collected_at) AS latest
-           FROM air_award_dates
-          WHERE program = ? AND origin = ? AND destination = ? AND month = ?`
-      )
-      .bind(PROGRAM, origin, destination, month)
-      .first();
-
-    const rows = row && Number.isFinite(row.n) ? row.n : 0;
-    const collectedAt = (row && row.latest) || null;
-    const at = isoToMs(collectedAt);
-    const hours = at === null ? null : Math.round(((Date.now() - at) / 36e5) * 10) / 10;
-    return { rows, collected_at: collectedAt, hours, fresh: rows > 0 && hours !== null && hours <= 2 };
-  } catch (err) {
-    return { rows: null, collected_at: null, hours: null, fresh: null };
-  }
+  try { return await routeMonthFreshness(db, PROGRAM, origin, destination, month); }
+  catch (err) { return { rows: null, collected_at: null, hours: null, fresh: null }; }
 }
 
 /** 30분 넘게 processing 인 행을 pending 으로 되돌린다(워커 중단 복구). */

@@ -1599,263 +1599,134 @@
     ]);
   }
 
-  /* ------------------------------------------- 재조회 요청 큐 (2026-11-28)
-     사용자가 노선-월을 조회했을 때 그 노선-월의 D1 collected_at 이 2시간보다 오래됐거나
-     아직 기록이 없으면, 조용히 POST /api/air/refresh-request 로 큐에 한 번 넣고
-     상태 배지(대기/처리/완료)를 보여 준다. 집 PC 의 queue_worker.py 가 pending 을 가져가
-     그 노선-월만 다시 수집·D1 업서트하고 결과를 보고한다. 버튼으로 직접 요청할 수도 있다. */
-
-  const REFRESH = {
-    freshHours: 2,
-    pollMs: 20000,          /* 상태 확인 주기 */
-    pollTries: 9,           /* 최대 3분 */
-    sessionTtlMs: 30 * 60 * 1000  /* 같은 세션에서 같은 노선-월 자동 요청은 30분에 1회 */
-  };
-
-  /* key → { status, item, fresh } — 화면을 다시 그려도 상태를 유지한다. */
+  /* 두 화면 공통: 노선·월 전체 자동 갱신, 실제 확인 후 2시간 재사용. 수동 요청 버튼 없음. */
+  const REFRESH = { freshHours: 2, pollMs: 20000, pollTries: 9, sessionTtlMs: 2 * 3600000 };
   const refreshMemory = new Map();
-
-  function refreshKey(scope) {
-    return `${scope.origin}-${scope.destination}-${scope.month}`;
+  const refreshKey = scope => `${scope.origin}-${scope.destination}-${scope.month}`;
+  function refreshStored(key) {
+    try { return Number(localStorage.getItem(key)) || 0; } catch (error) { return 0; }
   }
-
-  /** 노선-월의 마지막 수집 시각과 신선도(2시간 이내). 데이터가 없으면 fresh=false. */
+  function refreshStore(key, value) {
+    try { localStorage.setItem(key, String(value)); } catch (error) { /* 서버에서도 중복을 검사한다. */ }
+  }
+  function refreshChecked(scope, value) {
+    const at = Date.parse(value || "");
+    if (Number.isFinite(at) && at <= Date.now() + 60000) refreshStore("milemap-checked:" + refreshKey(scope), at);
+  }
+  function refreshQuotaUntil() {
+    const at = refreshStored("milemap-refresh-quota-until");
+    return at > Date.now() ? at : 0;
+  }
   function refreshFreshness(rows, origin, destination, month) {
-    let latest = null;
-    let count = 0;
-
+    let latest = null; let count = 0;
     for (const row of rows || []) {
       if (row.origin !== origin || row.destination !== destination || row.month !== month) continue;
       count += 1;
-      if (row.collectedAt) {
-        const at = new Date(row.collectedAt).getTime();
-        if (!Number.isNaN(at) && (latest === null || at > latest)) latest = at;
-      }
+      const at = Date.parse(row.collectedAt || "");
+      if (Number.isFinite(at) && (latest === null || at > latest)) latest = at;
     }
-
+    const checked = refreshStored("milemap-checked:" + refreshKey({origin, destination, month}));
+    if (checked > 0 && checked <= Date.now() + 60000 && (latest === null || checked > latest)) latest = checked;
     const hours = latest === null ? null : (Date.now() - latest) / 36e5;
-    return {
-      rows: count,
-      collectedAt: latest === null ? null : new Date(latest).toISOString(),
-      hours,
-      fresh: count > 0 && hours !== null && hours <= REFRESH.freshHours
-    };
+    return { rows: count, collectedAt: latest === null ? null : new Date(latest).toISOString(), hours,
+      fresh: hours !== null && hours <= REFRESH.freshHours };
   }
-
-  function refreshAskedAt(key) {
-    try {
-      const value = Number(sessionStorage.getItem("milemap-refresh:" + key));
-      return Number.isFinite(value) ? value : 0;
-    } catch (error) {
-      return 0;
+  async function refreshResponse(response) {
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(`HTTP ${response.status}`);
+      if (/daily row (read|write) limit/.test(String(payload.detail || payload.message || ""))) {
+        error.code = "DAILY_QUOTA";
+        const reset = new Date(); reset.setUTCDate(reset.getUTCDate() + 1); reset.setUTCHours(0, 0, 0, 0);
+        refreshStore("milemap-refresh-quota-until", reset.getTime());
+      }
+      throw error;
     }
+    return payload;
   }
-
-  function refreshMarkAsked(key) {
-    try {
-      sessionStorage.setItem("milemap-refresh:" + key, String(Date.now()));
-    } catch (error) {
-      /* 사생활 보호 모드 등 저장소가 막혀도 요청 자체는 계속한다. */
-    }
-  }
-
   async function refreshPost(scope) {
-    const response = await fetch(API_ROOT + "refresh-request", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(scope),
-      cache: "no-store"
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
+    return refreshResponse(await fetch(API_ROOT + "refresh-request", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(scope), cache: "no-store" }));
   }
-
   async function refreshGet(scope) {
-    const query = new URLSearchParams(scope).toString();
-    const response = await fetch(API_ROOT + "refresh-request?" + query, { cache: "no-store" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
+    return refreshResponse(await fetch(API_ROOT + "refresh-request?" + new URLSearchParams(scope), { cache: "no-store" }));
   }
-
-  /**
-   * 재조회 상태 줄 — [상태 점] 설명 [재조회 버튼].
-   * @param {{origin:string, dst?}} options
-   *   origin, destination, month, rows(지금 읽은 행), auto(자동 요청 여부, 기본 true)
-   */
   function refreshBar(options) {
-    const scope = {
-      origin: String(options.origin || "").toUpperCase(),
-      destination: String(options.destination || "").toUpperCase(),
-      month: String(options.month || "")
-    };
-
-    if (!/^[A-Z]{3}$/.test(scope.origin) || !/^[A-Z]{3}$/.test(scope.destination) ||
-        !/^\d{4}-\d{2}$/.test(scope.month)) {
-      return null;
-    }
-
+    const scope = {origin: String(options.origin || "").toUpperCase(),
+      destination: String(options.destination || "").toUpperCase(), month: String(options.month || "")};
+    if (!/^[A-Z]{3}$/.test(scope.origin) || !/^[A-Z]{3}$/.test(scope.destination) || !/^\d{4}-\d{2}$/.test(scope.month)) return null;
     const key = refreshKey(scope);
-    const info = refreshFreshness(options.rows, scope.origin, scope.destination, scope.month);
-
-    const dot = el("span", { class: "air-refresh__dot", "aria-hidden": "true" });
-    const text = el("span", { class: "air-refresh__text" });
-    const button = el("button", {
-      type: "button",
-      class: "air-btn air-btn--ghost air-btn--sm air-refresh__btn"
-    });
-    const bar = el("div", { class: "air-refresh", role: "status", "aria-live": "polite" }, [
-      dot, text, button
-    ]);
-
-    let timer = null;
-    let tries = 0;
-
-    function stopPolling() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
-
+    const dot = el("span", {class: "air-refresh__dot", "aria-hidden": "true"});
+    const text = el("span", {class: "air-refresh__text"});
+    const bar = el("div", {class: "air-refresh", role: "status", "aria-live": "polite"}, [dot, text]);
+    let timer = null; let tries = 0;
+    const stop = () => { if (timer) clearInterval(timer); timer = null; };
     function paint() {
-      const saved = refreshMemory.get(key) || null;
-      const status = saved ? saved.status : null;
-      const itemStatus = saved && saved.item ? saved.item.status : null;
-      const waiting = itemStatus === "processing" ? "processing" : "queued";
-      const queueState = status === "queued" || status === "pending" ? waiting :
-        status === "deduped" ? waiting :
-        status === "processing" ? "processing" :
-        status === "done" ? "done" :
-        status === "failed" || status === "failed_cooldown" ? "failed" :
-        status === "daily_limit_reached" || status === "rate_limited" ? "limited" :
-        info.fresh ? "fresh" : info.rows ? "stale" : "missing";
-
-      bar.dataset.state = queueState;
-      dot.dataset.state = queueState;
-
-      if (queueState === "fresh") {
-        text.textContent = `최근 ${REFRESH.freshHours}시간 내 최신 데이터 · ${fmtDateTime(info.collectedAt) || "방금"} 조회`;
-        button.textContent = "🔄 재조회 요청";
-        button.title = "이미 최근 데이터입니다. 눌러도 다시 수집하지 않습니다.";
-        button.disabled = false;
-      } else if (queueState === "stale") {
-        text.textContent = `${fmtAge(info.collectedAt) || "오래됨"} 조회 · ${fmtDateTime(info.collectedAt) || "시각 없음"}`;
-        button.textContent = "🔄 최신 좌석 재조회 요청";
-        button.title = "집 PC 수집기가 이 노선-월을 다시 조회해 좌석 데이터를 갱신합니다.";
-        button.disabled = false;
-      } else if (queueState === "missing") {
-        text.textContent = "이 노선·월은 아직 조회 기록이 없습니다";
-        button.textContent = "🔄 최신 좌석 재조회 요청";
-        button.title = "집 PC 수집기가 이 노선-월을 처음 조회합니다.";
-        button.disabled = false;
-      } else if (queueState === "queued") {
-        text.textContent = "실시간 재조회 대기 중 · 수집되면 자동으로 반영됩니다";
-        button.textContent = "요청됨";
-        button.disabled = true;
-      } else if (queueState === "processing") {
-        text.textContent = "실시간 재조회 중입니다…";
-        button.textContent = "진행 중";
-        button.disabled = true;
-      } else if (queueState === "done") {
-        text.textContent = "재조회 완료 · 새로고침하면 최신 좌석이 반영됩니다";
-        button.textContent = "새로고침";
-        button.disabled = false;
-      } else if (queueState === "failed") {
-        text.textContent = "재조회가 잠시 실패했습니다 · 잠시 후 다시 시도해 주세요";
-        button.textContent = "다시 요청";
-        button.disabled = false;
-      } else {
-        text.textContent = "오늘 재조회 요청이 많습니다 · 잠시 후 다시 시도해 주세요";
-        button.textContent = "잠시 후";
-        button.disabled = true;
-      }
+      const info = refreshFreshness(options.rows, scope.origin, scope.destination, scope.month);
+      const saved = refreshMemory.get(key) || {};
+      const stamp = info.collectedAt ? `마지막 확인: ${fmtDateTime(info.collectedAt)} · ${fmtAge(info.collectedAt)}` : "아직 확인한 좌석 정보가 없습니다";
+      let state = "stale"; let message;
+      if (info.fresh) { state = "fresh"; message = "최근 2시간 내 확인한 좌석 정보입니다"; }
+      else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
+      else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "최신 좌석 확인 중"; }
+      else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "최신 좌석 확인 대기 중"; }
+      else if (saved.status === "done") { state = "done"; message = "월 전체 최신 좌석 확인이 완료되었습니다"; }
+      else if (["failed", "failed_cooldown", "error", "daily_limit_reached", "rate_limited"].includes(saved.status)) { state = "failed"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
+      else if (saved.status === "submitting") { state = "processing"; message = "최신 좌석 확인을 자동 요청하고 있습니다"; }
+      else message = "조회 시, 마지막 확인 후 2시간이 지난 정보는 최신 좌석 확인을 자동으로 요청합니다";
+      bar.dataset.state = state; dot.dataset.state = state;
+      text.textContent = `${stamp} · ${message}`;
     }
-
     function remember(payload) {
-      if (!payload || payload.ok !== true) return null;
-      const saved = { status: payload.status || "unknown", item: payload.item || null,
-        fresh: payload.fresh || null, queue: payload.queue || null };
-      refreshMemory.set(key, saved);
-      return saved;
+      if (!payload || payload.ok !== true) throw new Error("REFRESH_FAILED");
+      refreshMemory.set(key, {status: payload.status, item: payload.item || null, fresh: payload.fresh || null});
+      if (payload.fresh && payload.fresh.fresh) refreshChecked(scope, payload.fresh.collected_at);
+      if (payload.status === "done" && payload.item) refreshChecked(scope, payload.item.finished_at);
+      if (["queued", "deduped", "pending", "processing"].includes(payload.status)) refreshStore("milemap-requested:" + key, Date.now());
+      paint();
+      return payload;
     }
-
+    function failed(error) {
+      stop(); refreshMemory.set(key, {status: error.code === "DAILY_QUOTA" ? "quota" : "error"}); paint();
+    }
     function poll() {
-      stopPolling();
-      if (!refreshMemory.has(key)) return;
-      tries = 0;
+      if (timer) return;
       timer = setInterval(async () => {
-        tries += 1;
-        if (tries > REFRESH.pollTries) {
-          stopPolling();
-          return;
-        }
+        if (++tries > REFRESH.pollTries || refreshQuotaUntil()) { stop(); paint(); return; }
         try {
-          const payload = await refreshGet(scope);
-          if (!payload || payload.ok !== true) return;
-          refreshMemory.set(key, { status: payload.status, item: payload.item,
-            fresh: payload.fresh, queue: payload.queue });
-          paint();
-          if (!["pending", "processing"].includes(payload.status)) stopPolling();
+          const payload = remember(await refreshGet(scope));
+          if (!["pending", "processing"].includes(payload.status)) stop();
+          if (payload.status === "done") location.reload();
         } catch (error) {
-          /* 상태 확인 실패는 조용히 넘긴다 — 배지는 마지막 상태를 유지한다. */
+          if (error.code === "DAILY_QUOTA") failed(error);
+          // The accepted queue item remains valid across transient status errors.
+          else if (tries >= REFRESH.pollTries) stop();
         }
       }, REFRESH.pollMs);
     }
-
-    async function ask(manual) {
-      if (button.disabled && !manual) return;
-      button.disabled = true;
-
-      if (manual && refreshMemory.get(key) && refreshMemory.get(key).status === "done") {
-        location.reload();
-        return;
-      }
-
-      try {
-        const payload = await refreshPost(scope);
-        const saved = remember(payload);
-        if (!saved) throw new Error("REFRESH_FAILED");
-        refreshMarkAsked(key);
-        paint();
-        if (["queued", "deduped"].includes(saved.status)) poll();
-      } catch (error) {
-        refreshMemory.delete(key);
-        paint();
-        text.textContent = "재조회 요청을 보내지 못했습니다 · 잠시 후 다시 시도해 주세요";
-      }
-    }
-
-    button.addEventListener("click", () => {
-      if (refreshMemory.get(key) && refreshMemory.get(key).status === "done") {
-        location.reload();
-        return;
-      }
-      ask(true);
-    });
-
-    paint();
-
-    if (!info.fresh) {
+    async function ask() {
+      if (refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh || refreshQuotaUntil()) { paint(); return; }
       const saved = refreshMemory.get(key);
-      if (saved && ["queued", "deduped"].includes(saved.status)) {
-        poll();
-      } else if (!saved) {
-        /* 세션당 1회 자동 요청 — 이미 요청한 노선-월은 조용히 상태만 확인한다. */
-        if (Date.now() - refreshAskedAt(key) > REFRESH.sessionTtlMs && options.auto !== false) {
-          refreshMarkAsked(key);
-          ask(false);
-        } else {
-          refreshGet(scope).then(payload => {
-            if (!payload || payload.ok !== true) return;
-            refreshMemory.set(key, { status: payload.status, item: payload.item,
-              fresh: payload.fresh, queue: payload.queue });
-            paint();
-            if (["pending", "processing"].includes(payload.status)) poll();
-          }).catch(() => {});
-        }
+      if (saved && ["submitting", "queued", "deduped", "pending", "processing"].includes(saved.status)) return;
+      refreshMemory.set(key, {status: "submitting"}); paint();
+      try {
+        const payload = remember(await refreshPost(scope));
+        if (["queued", "deduped", "pending", "processing"].includes(payload.status)) poll();
+      } catch (error) { failed(error); }
+    }
+    paint();
+    if (!refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh && !refreshQuotaUntil()) {
+      let saved = refreshMemory.get(key);
+      if (saved && ["error", "quota"].includes(saved.status)) { refreshMemory.delete(key); saved = null; }
+      if (saved && ["queued", "deduped", "pending", "processing"].includes(saved.status)) poll();
+      else if (!saved && options.auto !== false) {
+        if (Date.now() - refreshStored("milemap-requested:" + key) > REFRESH.sessionTtlMs) ask();
+        else refreshGet(scope).then(remember).then(payload => {
+          if (["pending", "processing"].includes(payload.status)) poll();
+          else if (payload.status === "none") ask();
+        }).catch(failed);
       }
     }
-
     return bar;
   }
 

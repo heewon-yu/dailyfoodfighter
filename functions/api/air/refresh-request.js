@@ -1,3 +1,5 @@
+import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
+
 /**
  * 마일지도 (MILEMAP · /air/) — 웹 재조회 요청 큐 (요청 등록 / 상태 조회)
  *
@@ -16,8 +18,8 @@
  *   돌려주되, 큐에 아무 요청도 없으면 status 는 "none" 이다.
  *
  * 안전장치 (Akamai 403 · D1 무료 한도 보호)
- *   · 그 노선-월의 D1 collected_at 이 FRESH_HOURS(2시간) 이내면 큐에 넣지 않는다(fresh_enough).
- *     데이터가 아예 없으면(rows 0) 신선하지 않은 것으로 보고 큐에 넣는다.
+ *   · 그 노선-월의 좌석 수집 또는 실제 성공 조회가 FRESH_HOURS(2시간) 이내면 큐에 넣지 않는다(fresh_enough).
+ *     성공한 조회 기록도 좌석 기록도 없으면 큐에 넣는다.
  *   · 같은 노선-월에 pending/processing 이 있으면 새로 넣지 않는다(deduped).
  *     부분 유니크 인덱스(idx_air_refresh_queue_active)가 동시 요청도 막는다.
  *   · 최근 FAILED_COOLDOWN_MINUTES(30분) 안에 실패한 요청이 있으면 다시 넣지 않는다.
@@ -100,26 +102,7 @@ function itemOf(row) {
 
 /** 그 노선-월의 D1 수집 시각과 신선도(2시간 이내인지). */
 async function freshness(db, origin, destination, month) {
-  const row = await db
-    .prepare(
-      `SELECT COUNT(*) AS n, MAX(collected_at) AS latest
-         FROM air_award_dates
-        WHERE program = ? AND origin = ? AND destination = ? AND month = ?`
-    )
-    .bind(PROGRAM, origin, destination, month)
-    .first();
-
-  const rows = row && Number.isFinite(row.n) ? row.n : 0;
-  const collectedAt = (row && row.latest) || null;
-  const at = isoToMs(collectedAt);
-  const hours = at === null ? null : Math.round(((Date.now() - at) / 36e5) * 10) / 10;
-
-  return {
-    rows,
-    collected_at: collectedAt,
-    hours,
-    fresh: rows > 0 && hours !== null && hours <= FRESH_HOURS
-  };
+  return routeMonthFreshness(db, PROGRAM, origin, destination, month);
 }
 
 async function queueSummary(db) {
