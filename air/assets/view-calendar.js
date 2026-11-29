@@ -76,7 +76,8 @@
     monthSelect.addEventListener("change", () => {
       state.month = monthSelect.value;
       state.selectedDate = "";
-      markDirty();
+      clearDirty();
+      render();
     });
 
     const submitBtn = Air.el("button", {
@@ -190,12 +191,15 @@
 
     state.mapPanel = Air.mapPanel.mount(host, {
       rows: state.rows,
-      getSelection: () => ({ origin: state.origin, destination: state.destination }),
+      collectionRoutes: state.meta?.collectionRoutes || [],
+      getSelection: () => ({ origin: state.origin, destination: state.destination, month: state.month, cabin: state.cabin }),
       onSelect: route => {
-        if (!route || !route.origin || !route.destination) return;
+        if (!route || !["ICN", "GMP"].includes(route.origin) || !route.destination) return;
         state.origin = route.origin;
         state.destination = route.destination;
+        state.month = route.month || state.month;
         state.selectedDate = "";
+        clearDirty();
         if (comboOrigin) comboOrigin.setValue(state.origin);
         if (comboDestination) comboDestination.setValue(state.destination);
         render();
@@ -538,11 +542,10 @@
       const [y, mm] = m.split("-");
       monthSelect.append(new Option(`${y}년 ${Number(mm)}월`, m));
     }
-    if (state.month && months.includes(state.month)) {
-      monthSelect.value = state.month;
-    } else {
-      monthSelect.value = months[0];
+    if (state.month && !months.includes(state.month)) {
+      monthSelect.append(new Option(`${state.month} (조회 기록 없음)`, state.month));
     }
+    monthSelect.value = state.month || months[0];
   }
 
   function renderCalendarOnly() {
@@ -551,7 +554,7 @@
     slot.replaceChildren(calendar());
     syncMonthSelect();
     syncUrl();
-    if (state.mapPanel) state.mapPanel.paintSelection();
+    if (state.mapPanel) state.mapPanel.refresh();
     window.scrollTo({ top: y });
   }
 
@@ -590,7 +593,12 @@
       /* 공항 사전이 없어도 기존 조건으로 달력은 그린다. */
     }
 
-    /* 기본 진입 시 출발/도착 공항은 비워 두고, 사용자가 선택하거나 지도에서 노선을 클릭할 때 조회한다. */
+    /* 지도와 달력의 기본 월을 일치시킨다. 기존 URL 및 수동 귀국편 검색은 보존한다. */
+    if (!state.month) {
+      const months = availableMonths();
+      const current = Air.todayKst().slice(0, 7);
+      state.month = months.find(month => month >= current) || months[0] || current;
+    }
 
     mountMap();
     render();

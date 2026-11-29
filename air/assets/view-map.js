@@ -10,7 +10,7 @@
   const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
   const SELECTED_COLOR = "#0f2340";
-  const ORIGIN_COLOR = "#183951";
+  const ORIGINS = new Set(["ICN", "GMP"]);
 
   let leafletPromise = null;
 
@@ -52,45 +52,48 @@
     return map;
   }
 
-  /** 좌석 표시가 확인된 노선만 노선별로 묶는다. */
-  function summarize(rows) {
+  /** 선택 월의 한국 출발편만 집계한다. */
+  function summarize(rows, month, cabin, collectionRoutes) {
     const routes = new Map();
-
+    function ensure(origin, destination) {
+      if (!ORIGINS.has(origin) || !/^[A-Z]{3}$/.test(destination) || ORIGINS.has(destination)) return null;
+      const key = origin + "-" + destination;
+      if (!routes.has(key)) routes.set(key, {
+        origin, destination, month, dates: [], checked: false, hasPeak: false
+      });
+      return routes.get(key);
+    }
+    for (const key of collectionRoutes || []) {
+      const match = /^([A-Z]{3})-([A-Z]{3})$/.exec(String(key));
+      if (match) ensure(match[1], match[2]);
+    }
     for (const row of rows) {
+      const route = ensure(row.origin, row.destination);
+      if (!route || row.month !== month || (cabin && row.cabinKey !== cabin)) continue;
+      if (row.status === "available" || row.status === "unavailable") route.checked = true;
       if (row.status !== "available") continue;
-
-      const key = `${row.origin}-${row.destination}`;
-
-      if (!routes.has(key)) {
-        routes.set(key, {
-          origin: row.origin,
-          destination: row.destination,
-          month: row.month,
-          dates: [],
-          hasNew: false,
-          hasPeak: false
-        });
-      }
-
-      const route = routes.get(key);
       const existing = route.dates.find(entry => entry.date === row.date);
-
       if (existing) {
         if (!existing.letters.includes(row.cabin.letter)) existing.letters.push(row.cabin.letter);
       } else {
         route.dates.push({ date: row.date, letters: [row.cabin.letter] });
       }
-
-      if (row.isNew) route.hasNew = true;
       if (Air.award && Air.award.seasonOf(row.date, row.origin).peak) route.hasPeak = true;
     }
-
     for (const route of routes.values()) {
       route.dates.sort((a, b) => a.date.localeCompare(b.date));
       for (const entry of route.dates) entry.letters.sort();
     }
-
     return routes;
+  }
+
+  function routeColor(route) {
+    return route.dates.length ? (route.hasPeak ? "#e11d48" : "#3478bc") :
+      route.checked ? "#9ca3af" : "#d1a34d";
+  }
+
+  function routeRank(route) {
+    return route.dates.length ? 2 : route.checked ? 1 : 0;
   }
 
   function popupContent(route) {
@@ -102,7 +105,7 @@
 
     wrapper.append(Air.el("div", {
       class: "air-map-popup__meta",
-      text: `${route.origin} → ${route.destination} · 좌석 표시 ${route.dates.length}일`
+      text: `${route.origin} → ${route.destination} · ${route.dates.length ? `좌석 표시 ${route.dates.length}일` : route.checked ? "조회된 좌석 표시 없음" : "미조회"}`
     }));
 
     const list = Air.el("ul");
@@ -137,7 +140,7 @@
    * @param {HTMLElement} host 패널을 붙일 컨테이너
    * @param {Object} options
    *   rows: 전체 행 배열
-   *   getSelection: () => ({origin, destination}) — 현재 달력의 선택 노선
+   *   getSelection: () => ({origin, destination, month, cabin}) — 현재 달력의 선택 노선
    *   onSelect: (route) => void — 지도에서 노선을 골랐을 때
    *   collapsed: 처음부터 접어 둘지
    */
@@ -149,10 +152,12 @@
     let layer = null;
     let coords = new Map();
     let layers = new Map();
+    let groups = new Map();
     let fittedOnce = false;
     let started = false;
     let renderVersion = 0;
     let summary = null;
+    let drawnScope = "";
 
     const bodyId = "air-map-body";
 
@@ -168,7 +173,7 @@
       Air.el("div", { class: "air-map-card__title" }, [
         Air.el("h2", { id: "air-map-title", text: "노선 지도" }),
         Air.el("p", {
-          text: "인천(ICN)·김포(GMP) ↔ 해외 직항 노선 기준입니다(현재는 인천 노선부터 순차 반영 중). 지도에서 노선이나 공항을 누르면 아래 달력이 그 노선으로 바로 바뀝니다."
+          text: "인천·김포 출발 직항 노선 · 지도 선택 시 하단 달력 자동 연동"
         })
       ]),
       toggle
@@ -179,8 +184,8 @@
     const legend = Air.el("div", { class: "air-legend" }, [
       Air.el("span", null, [Air.el("i", { style: "background:#3478bc" }), "좌석 표시 노선"]),
       Air.el("span", null, [Air.el("i", { style: "background:#e11d48" }), "성수기 좌석 포함"]),
-      Air.el("span", null, [Air.el("i", { style: "background:#16965d" }), "신규 좌석 포함"]),
-      Air.el("span", null, [Air.el("i", { style: "background:#183951" }), "출발 공항"])
+      Air.el("span", null, [Air.el("i", { style: "background:#9ca3af" }), "조회된 좌석 없음"]),
+      Air.el("span", null, [Air.el("i", { style: "background:#d1a34d" }), "미조회"])
     ]);
 
     const mapEl = Air.el("div", {
@@ -200,6 +205,11 @@
       return typeof opts.getSelection === "function" ? (opts.getSelection() || {}) : {};
     }
 
+    function scopeKey() {
+      const current = selection();
+      return `${current.month || ""}|${current.cabin || ""}`;
+    }
+
     function renderStatus() {
       if (!summary || !summary.total) {
         status.textContent = "지금은 좌석 표시가 확인된 노선이 없습니다. 아래 달력에서 출발지·도착지를 직접 골라 주세요.";
@@ -207,12 +217,12 @@
       }
 
       const current = selection();
-      const selected = current.origin && current.destination
+      const selected = ORIGINS.has(current.origin) && current.destination
         ? ` · 지금 보고 있는 노선 ${Air.airportShort(current.origin)} ${current.origin} → ${Air.airportShort(current.destination)} ${current.destination}`
         : "";
       const missing = summary.missing ? ` · 좌표 미등록 ${summary.missing}개` : "";
 
-      status.textContent = `좌석 표시 노선 ${summary.shown}개${missing}${selected}`;
+      status.textContent = `좌석 표시 노선 ${summary.available}개 / ${summary.shown}개 · ${current.month || "월 미선택"}${missing}${selected}`;
     }
 
     /** 지금 달력이 보고 있는 노선을 지도에서 강조한다. */
@@ -230,11 +240,14 @@
           dashArray: isSelected ? "" : "5 5"
         });
 
-        entry.marker.setStyle({ radius: isSelected ? 9 : 7, weight: isSelected ? 3 : 2 });
-        /* CircleMarker 에는 setZIndexOffset 이 없으므로 bringToFront 로만 앞쪽에 올린다. */
-        if (isSelected && typeof entry.marker.bringToFront === "function") entry.marker.bringToFront();
+
       }
 
+      for (const group of groups.values()) {
+        const isSelected = group.routes.some(route => current.origin === route.origin && current.destination === route.destination);
+        group.marker.setStyle({ radius: isSelected ? 9 : 7, weight: isSelected ? 3 : 2 });
+        if (isSelected && typeof group.marker.bringToFront === "function") group.marker.bringToFront();
+      }
       renderStatus();
     }
 
@@ -258,7 +271,9 @@
       if (!map || !layer) return;
 
       const token = ++renderVersion;
-      const routes = summarize(rows);
+      const current = selection();
+      const routes = summarize(rows, current.month, current.cabin, opts.collectionRoutes);
+      drawnScope = scopeKey();
 
       if (token !== renderVersion) return;
 
@@ -266,7 +281,7 @@
       layers = new Map();
 
       const bounds = [];
-      const drawnOrigins = new Set();
+      groups = new Map();
       let missing = 0;
 
       for (const route of routes.values()) {
@@ -275,33 +290,46 @@
 
         if (!from || !to) { missing++; continue; }
 
-        const color = route.hasNew ? "#16965d" : route.hasPeak ? "#e11d48" : "#3478bc";
-
+        const color = routeColor(route);
         const line = L.polyline([from, to], {
           color, weight: 2, opacity: .72, dashArray: "5 5"
         }).addTo(layer);
-
-        const marker = L.circleMarker(to, {
-          radius: 7, color: "#fff", weight: 2, fillColor: color, fillOpacity: 1
-        }).addTo(layer);
-
-        marker.bindPopup(popupContent(route));
-
-        const handler = () => select(route);
-        marker.on("click", handler);
-        line.on("click", handler);
-
-        layers.set(`${route.origin}-${route.destination}`, { line, marker, route, color });
-
-        if (!drawnOrigins.has(route.origin)) {
-          L.circleMarker(from, {
-            radius: 6, color: "#fff", weight: 2, fillColor: ORIGIN_COLOR, fillOpacity: 1
-          }).bindTooltip(route.origin, { direction: "top" }).addTo(layer);
-
-          drawnOrigins.add(route.origin);
-        }
-
+        line.on("click", () => select(route));
+        layers.set(`${route.origin}-${route.destination}`, { line, route, color });
+        if (!groups.has(route.destination)) groups.set(route.destination, { to, routes: [] });
+        groups.get(route.destination).routes.push(route);
         bounds.push(from, to);
+      }
+
+      // 출발 마커는 그리지 않는다. 공항별 하나의 도착 마커만 사용한다.
+      for (const group of groups.values()) {
+        const ranked = [...group.routes].sort((a, b) =>
+          routeRank(b) - routeRank(a) || Number(b.hasPeak) - Number(a.hasPeak) || a.origin.localeCompare(b.origin));
+        const preferred = ranked[0];
+        const marker = L.circleMarker(group.to, {
+          radius: 7, color: "#fff", weight: 2, fillColor: routeColor(preferred), fillOpacity: 1
+        }).addTo(layer);
+        group.marker = marker;
+        if (ranked.length === 1) {
+          marker.bindPopup(popupContent(preferred));
+          marker.on("click", () => select(preferred));
+        } else {
+          const wrapper = Air.el("div", { class: "air-map-popup" });
+          for (const route of ranked) {
+            const detail = popupContent(route);
+            const button = Air.el("button", {
+              type: "button", class: "air-btn air-btn--ghost air-btn--sm",
+              text: `${Air.airportShort(route.origin)} → ${Air.airportShort(route.destination)} 선택`
+            });
+            button.addEventListener("click", () => select(route));
+            wrapper.append(button, detail);
+          }
+          marker.bindPopup(wrapper);
+          marker.on("click", () => {
+            const current = selection();
+            select(ranked.find(route => route.origin === current.origin) || preferred);
+          });
+        }
       }
 
       if (bounds.length && !fittedOnce) {
@@ -318,6 +346,7 @@
       summary = {
         total: routes.size,
         shown: routes.size - missing,
+        available: [...layers.values()].filter(entry => entry.route.dates.length).length,
         missing
       };
 
@@ -385,7 +414,7 @@
     setCollapsed(opts.collapsed !== false);
 
     return {
-      refresh() { draw(); },
+      refresh() { if (scopeKey() !== drawnScope) draw(); else paintSelection(); },
       paintSelection,
       setCollapsed,
       focusRoute
