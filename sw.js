@@ -1,12 +1,13 @@
 /* 쓸모있는 모음.zip — PWA 서비스 워커
  * 운영 원칙
- *  1) 화면(HTML)은 네트워크 우선 → 배포 직후에도 항상 새 화면이 뜬다. 실패할 때만 /offline.html
+ *  1) 화면(HTML)은 네트워크 우선 → 배포 직후에도 항상 새 화면이 뜬다. 실패할 때만 /offline(오프라인 안내)
  *  2) 정적 자산(CSS·JS·이미지)은 네트워크 우선 + 캐시 폴백 → 온라인에서는 늘 최신, 오프라인에서도 열린다
  *  3) 데이터(/air/data/, /hotel/data/, *.json)와 /api/ 는 캐시하지 않고 네트워크 직통 → 좌석·시세는 늘 실시간
  *  4) GET 이외 요청·다른 도메인(지도·분석·폰트)은 건드리지 않는다
  */
 const CACHE_VERSION = 'zip-pwa-v1';
-const OFFLINE_URL = '/offline.html';
+// Cloudflare Pages는 *.html 을 확장자 없는 주소로 308 이동시키므로 최종 주소를 쓴다
+const OFFLINE_URL = '/offline';
 const PRECACHE_URLS = [
   OFFLINE_URL,
   '/assets/icons/icon-192.png',
@@ -21,7 +22,16 @@ self.addEventListener('install', (event) => {
     // 하나가 실패해도 install 전체가 깨지지 않도록 개별 처리
     await Promise.all(PRECACHE_URLS.map(async (url) => {
       try {
-        await cache.add(new Request(url, { cache: 'reload' }));
+        const res = await fetch(new Request(url, { cache: 'reload' }));
+        if (!res || (res.status !== 200 && res.type !== 'opaque')) return;
+        // 308 리다이렉트를 따라간 응답은 그대로 저장하면 내비게이션 폴백에 쓸 수 없어서
+        // 상태·헤더만 복사한 새 응답으로 저장한다
+        const body = await res.blob();
+        await cache.put(url, new Response(body, {
+          status: 200,
+          statusText: 'OK',
+          headers: { 'Content-Type': res.headers.get('Content-Type') || 'text/html; charset=utf-8' }
+        }));
       } catch (e) { /* 무시하고 진행 */ }
     }));
     await self.skipWaiting();
@@ -58,7 +68,7 @@ function isCacheable(response) {
   return response && response.status === 200 && (response.type === 'basic' || response.type === 'default');
 }
 
-/* HTML: 네트워크 우선, 실패하면 캐시 → /offline.html */
+/* HTML: 네트워크 우선, 실패하면 캐시 → /offline (오프라인 안내) */
 async function handleNavigation(request) {
   try {
     const response = await fetch(request);
