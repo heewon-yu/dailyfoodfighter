@@ -400,4 +400,4 @@ let filter="전체";function search(){let q=$("search").value.trim().toLowerCase
 $("search").oninput=search;document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filter=b.textContent;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));search()});
 function hashOpen(){let id=location.hash.slice(1),e=$(id);if(e?.classList.contains("calc-card")){if(e.hidden){filter="전체";$("search").value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",String(x.textContent==="전체")));search()}e.open=true;e.scrollIntoView({block:"start"})}}window.addEventListener("hashchange",hashOpen);hashOpen();
 document.querySelectorAll(".calc-card").forEach(e=>e.addEventListener("toggle",()=>{if(e.open&&location.hash!=="#"+e.id)history.replaceState(null,"","#"+e.id)}));
-</script><script src="https://waffleweb.co/sdk.js" data-ads="off" async></script></body></html>
+</script></body></html>
