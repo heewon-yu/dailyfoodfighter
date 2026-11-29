@@ -52,14 +52,15 @@
     return map;
   }
 
-  /** 선택 월의 한국 출발편만 집계한다. */
+  /** 전체 미래 기간 또는 선택 월의 한국 출발편만 집계한다. */
   function summarize(rows, month, cabin, collectionRoutes) {
     const routes = new Map();
+    const today = Air.todayKst();
     function ensure(origin, destination) {
       if (!ORIGINS.has(origin) || !/^[A-Z]{3}$/.test(destination) || ORIGINS.has(destination)) return null;
       const key = origin + "-" + destination;
       if (!routes.has(key)) routes.set(key, {
-        origin, destination, month, dates: [], checked: false, hasPeak: false
+        origin, destination, month, dates: [], checked: false, hasFirst: false, checkedMonths: new Set()
       });
       return routes.get(key);
     }
@@ -69,8 +70,11 @@
     }
     for (const row of rows) {
       const route = ensure(row.origin, row.destination);
-      if (!route || row.month !== month || (cabin && row.cabinKey !== cabin)) continue;
-      if (row.status === "available" || row.status === "unavailable") route.checked = true;
+      if (!route || row.date < today || (month && row.month !== month) || (cabin && row.cabinKey !== cabin)) continue;
+      if (row.status === "available" || row.status === "unavailable") {
+        route.checked = true;
+        route.checkedMonths.add(row.month);
+      }
       if (row.status !== "available") continue;
       const existing = route.dates.find(entry => entry.date === row.date);
       if (existing) {
@@ -78,22 +82,24 @@
       } else {
         route.dates.push({ date: row.date, letters: [row.cabin.letter] });
       }
-      if (Air.award && Air.award.seasonOf(row.date, row.origin).peak) route.hasPeak = true;
+      if (row.cabin.letter === "F") route.hasFirst = true;
     }
     for (const route of routes.values()) {
       route.dates.sort((a, b) => a.date.localeCompare(b.date));
       for (const entry of route.dates) entry.letters.sort();
+      const first = route.dates.find(entry => entry.letters.includes("F")) || route.dates[0];
+      route.previewMonth = month || (first && first.date.slice(0, 7)) || [...route.checkedMonths].sort()[0] || today.slice(0, 7);
     }
     return routes;
   }
 
   function routeColor(route) {
-    return route.dates.length ? (route.hasPeak ? "#e11d48" : "#3478bc") :
+    return route.dates.length ? (route.hasFirst ? "#e11d48" : "#3478bc") :
       route.checked ? "#9ca3af" : "#d1a34d";
   }
 
   function routeRank(route) {
-    return route.dates.length ? 2 : route.checked ? 1 : 0;
+    return route.hasFirst ? 3 : route.dates.length ? 2 : route.checked ? 1 : 0;
   }
 
   function popupContent(route) {
@@ -105,12 +111,13 @@
 
     wrapper.append(Air.el("div", {
       class: "air-map-popup__meta",
-      text: `${route.origin} → ${route.destination} · ${route.dates.length ? `좌석 표시 ${route.dates.length}일` : route.checked ? "조회된 좌석 표시 없음" : "미조회"}`
+      text: `${route.origin} → ${route.destination} · ${route.dates.length ? `좌석 표시 ${route.dates.length}일${route.hasFirst ? ` (일등석 ${route.dates.filter(entry => entry.letters.includes("F")).length}일)` : ""}` : route.checked ? "조회된 좌석 표시 없음" : "미조회"}`
     }));
 
     const list = Air.el("ul");
 
-    for (const entry of route.dates.slice(0, 6)) {
+    const previewDates = route.hasFirst ? [...route.dates].sort((a, b) => Number(b.letters.includes("F")) - Number(a.letters.includes("F")) || a.date.localeCompare(b.date)) : route.dates;
+    for (const entry of previewDates.slice(0, 6)) {
       const season = Air.award ? Air.award.seasonOf(entry.date, route.origin) : null;
       list.append(Air.el("li", {
         text: `${Air.fmtDate(entry.date)} · ${entry.letters.join(" ")}${season && season.peak ? " · 성수기" : ""}`
@@ -127,7 +134,7 @@
       href: Air.ROOT + "route/?" + new URLSearchParams({
         origin: route.origin,
         destination: route.destination,
-        month: route.month || ""
+        month: route.previewMonth || ""
       }).toString(),
       text: "노선 상세 보기 →"
     }));
@@ -182,8 +189,8 @@
     const status = Air.el("p", { class: "air-map-note", id: "air-map-status", text: "지도를 준비하는 중입니다." });
 
     const legend = Air.el("div", { class: "air-legend" }, [
-      Air.el("span", null, [Air.el("i", { style: "background:#3478bc" }), "좌석 표시 노선"]),
-      Air.el("span", null, [Air.el("i", { style: "background:#e11d48" }), "성수기 좌석 포함"]),
+      Air.el("span", null, [Air.el("i", { style: "background:#3478bc" }), "프레스티지 좌석 있음"]),
+      Air.el("span", null, [Air.el("i", { style: "background:#e11d48" }), "일등석 좌석 포함"]),
       Air.el("span", null, [Air.el("i", { style: "background:#9ca3af" }), "조회된 좌석 없음"]),
       Air.el("span", null, [Air.el("i", { style: "background:#d1a34d" }), "미조회"])
     ]);
@@ -222,7 +229,7 @@
         : "";
       const missing = summary.missing ? ` · 좌표 미등록 ${summary.missing}개` : "";
 
-      status.textContent = `좌석 표시 노선 ${summary.available}개 / ${summary.shown}개 · ${current.month || "월 미선택"}${missing}${selected}`;
+      status.textContent = `좌석 표시 노선 ${summary.available}개 / ${summary.shown}개 · ${current.month || "전체 기간"}${missing}${selected}`;
     }
 
     /** 지금 달력이 보고 있는 노선을 지도에서 강조한다. */
@@ -304,7 +311,7 @@
       // 출발 마커는 그리지 않는다. 공항별 하나의 도착 마커만 사용한다.
       for (const group of groups.values()) {
         const ranked = [...group.routes].sort((a, b) =>
-          routeRank(b) - routeRank(a) || Number(b.hasPeak) - Number(a.hasPeak) || a.origin.localeCompare(b.origin));
+          routeRank(b) - routeRank(a) || a.origin.localeCompare(b.origin));
         const preferred = ranked[0];
         const marker = L.circleMarker(group.to, {
           radius: 7, color: "#fff", weight: 2, fillColor: routeColor(preferred), fillOpacity: 1

@@ -12,6 +12,7 @@
     destination: "",
     cabin: "",
     month: "",
+    previewMonth: "",
     selectedDate: "",
     rows: [],
     meta: null,
@@ -29,7 +30,7 @@
     state.origin = (params.get("origin") || "").toUpperCase();
     state.destination = (params.get("destination") || "").toUpperCase();
     state.cabin = params.get("cabin") || "";
-    state.month = params.get("month") || "";
+    state.month = /^\d{4}-\d{2}$/.test(params.get("month") || "") ? params.get("month") : "";
     state.selectedDate = "";
   }
 
@@ -69,12 +70,15 @@
     cabinSelect.value = state.cabin;
     cabinSelect.addEventListener("change", () => {
       state.cabin = cabinSelect.value;
-      markDirty();
+      state.previewMonth = "";
+      clearDirty();
+      render();
     });
 
     monthSelect = Air.el("select", { class: "air-select", id: "air-cal-month" });
     monthSelect.addEventListener("change", () => {
       state.month = monthSelect.value;
+      state.previewMonth = "";
       state.selectedDate = "";
       clearDirty();
       render();
@@ -106,6 +110,7 @@
       const origin = state.origin;
       state.origin = state.destination;
       state.destination = origin;
+      state.previewMonth = "";
       comboOrigin.setValue(state.origin);
       comboDestination.setValue(state.destination);
       state.selectedDate = "";
@@ -165,6 +170,7 @@
       placeholder: "도시·공항명·코드",
       onSelect: value => {
         state.origin = value;
+        state.previewMonth = "";
         state.selectedDate = "";
         markDirty();
       }
@@ -175,6 +181,7 @@
       placeholder: "도시·공항명·코드",
       onSelect: value => {
         state.destination = value;
+        state.previewMonth = "";
         state.selectedDate = "";
         markDirty();
       }
@@ -197,7 +204,8 @@
         if (!route || !["ICN", "GMP"].includes(route.origin) || !route.destination) return;
         state.origin = route.origin;
         state.destination = route.destination;
-        state.month = route.month || state.month;
+        state.month = route.month || "";
+        state.previewMonth = route.previewMonth || "";
         state.selectedDate = "";
         clearDirty();
         if (comboOrigin) comboOrigin.setValue(state.origin);
@@ -222,13 +230,15 @@
     }
 
     const months = availableMonths();
-    const month = state.month || months[0];
+    const todayMonth = Air.todayKst().slice(0, 7);
+    const month = state.month || (months.includes(state.previewMonth) ? state.previewMonth : "") || months.find(m => m >= todayMonth);
 
     if (!month) {
       return Air.emptyState("달력으로 표시할 기록이 없습니다", "잠시 후 새로고침해 주세요.");
     }
 
-    state.month = month;
+    // 전체 기간 선택은 유지하고 실제 달력은 한 달만 표시한다.
+    state.previewMonth = month;
 
     // 선택한 등급에 확인된 기록이 하나도 없으면(예: 일등석 F가 전부 미조회) 달력 대신 안내를 낸다.
     if (!filteredRows().some(row => row.month === month)) {
@@ -530,13 +540,10 @@
 
   function syncMonthSelect() {
     if (!monthSelect) return;
-    const months = availableMonths();
-    monthSelect.replaceChildren();
-    if (!months.length) {
-      monthSelect.append(new Option("선택 가능한 월 없음", ""));
-      monthSelect.disabled = true;
-      return;
-    }
+    const todayMonth = Air.todayKst().slice(0, 7);
+    // 지도는 모든 출국편을 비교하므로 월 선택지도 전체 수집 월을 제공한다.
+    const months = [...new Set(state.rows.map(row => row.month).filter(m => m >= todayMonth))].sort();
+    monthSelect.replaceChildren(new Option("전체 기간", ""));
     monthSelect.disabled = false;
     for (const m of months) {
       const [y, mm] = m.split("-");
@@ -545,7 +552,7 @@
     if (state.month && !months.includes(state.month)) {
       monthSelect.append(new Option(`${state.month} (조회 기록 없음)`, state.month));
     }
-    monthSelect.value = state.month || months[0];
+    monthSelect.value = state.month;
   }
 
   function renderCalendarOnly() {
@@ -593,12 +600,7 @@
       /* 공항 사전이 없어도 기존 조건으로 달력은 그린다. */
     }
 
-    /* 지도와 달력의 기본 월을 일치시킨다. 기존 URL 및 수동 귀국편 검색은 보존한다. */
-    if (!state.month) {
-      const months = availableMonths();
-      const current = Air.todayKst().slice(0, 7);
-      state.month = months.find(month => month >= current) || months[0] || current;
-    }
+    /* URL에 특정 월이 없으면 지도는 미래 전체 기간을 유지한다. */
 
     mountMap();
     render();
