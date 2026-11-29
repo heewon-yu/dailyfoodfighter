@@ -1,0 +1,32 @@
+body{--coral:#e87968;--coral-dark:#a93d30;--coral-action:#b74637;--coral-soft:#fff0eb;--coral-line:#f3c9bf;--navy:#382c2a;--navy-800:#4e3834;--navy-600:#a93d30;--blue:#b74637;--blue-700:#a93d30;--blue-50:#fff0eb;--blue-100:#f3c9bf;--ink:#382c2a;--ink-2:#5c4944;--ink-3:#75645e;--line:#ebddd7;--line-2:#f7ece7;--bg:#faf5f1;--card:#fff;--green:#26736a;--green-50:#e8f5f1;background:var(--bg);color:var(--ink)}
+.cal-main .dff-home-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:6px 13px;border:1px solid var(--coral-line);border-radius:999px;background:var(--coral-soft);color:var(--coral-dark);font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.cal-main .dff-home-back:hover{background:#ffe4db;border-color:var(--coral);color:#8c2f24}
+.cal-main .dff-home-back:focus-visible{outline:3px solid #b74637;outline-offset:3px}
+@media(max-width:480px){.cal-main .dff-home-back{font-size:12px;padding:5px 11px;margin-bottom:11px}.cal-main .cal-head{gap:8px}}
+.cal-main{max-width:1120px;margin:auto;padding:26px 20px 60px}
+.cal-main .air-hero{background:linear-gradient(130deg,#a93d30 0%,#bd4e3e 65%,#d66b58 100%);color:white}
+.cal-main .air-hero::after{background:radial-gradient(circle,rgba(255,222,205,.3),transparent 68%)}
+.cal-main .air-hero p,.cal-main .air-hero__eyebrow{color:#fff5ef}
+.cal-main :focus-visible{outline:3px solid #b74637;outline-offset:3px}
+.guide-crumb{font-size:13px;color:var(--ink-3);margin:0 0 16px;line-height:1.7}
+.guide-crumb a,.cal-footer a,.calculator-guide__related a{color:var(--coral-dark);text-underline-offset:3px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.guide-card{display:flex;align-items:center;gap:12px;min-height:86px;padding:16px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);min-width:0}
+.guide-card:hover{background:var(--coral-soft);border-color:var(--coral-line)}
+.guide-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:29px;line-height:1;background:linear-gradient(145deg,#fff5ef,#ffe4db);border:1px solid #f5d7ce}
+.guide-card[data-category="여행 계산기"] .guide-icon{background:linear-gradient(145deg,#f2faf7,#e0f2eb);border-color:#d8eae1}
+.guide-card[data-category="금융 계산기"] .guide-icon{background:linear-gradient(145deg,#fff9eb,#ffefd5);border-color:#f2e2c6}
+.guide-card[data-category="건강 계산기"] .guide-icon{background:linear-gradient(145deg,#f1faf4,#e1f4e9);border-color:#d4ebdc}
+.guide-card__text{flex:1;min-width:0}.guide-card__text strong{display:block;font-size:17px;color:var(--navy);line-height:1.4;overflow-wrap:anywhere}.guide-card__text small{display:block;color:var(--ink-3);font-size:12px;margin-top:3px}.guide-chevron{color:var(--ink-3);font-size:22px}
+.guide-actions{margin:16px 0}.guide-button,.calculator-guide__action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border-radius:10px;background:var(--coral-action);color:white;font-weight:800;text-decoration:none;line-height:1.45}.guide-button:hover{background:var(--coral-dark)}
+.calculator-guide__action{background:#fff;color:var(--coral-dark);margin-top:16px;position:relative;z-index:1}.calculator-guide__action:hover{background:var(--coral-soft)}
+.calculator-guide{line-height:1.75;min-width:0}.calculator-guide__hero h1{overflow-wrap:anywhere}.calculator-guide__intro{max-width:820px}
+.guide-panel{margin:14px 0;padding:20px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm)}
+.guide-panel h2{font-size:19px;margin:0 0 10px;line-height:1.4;color:var(--navy)}.guide-panel h3{font-size:16px;margin:0 0 5px}.guide-panel p{margin:0;color:var(--ink-2)}.guide-panel ul,.guide-panel ol{padding-left:1.35em;margin:0}.guide-panel li{margin:5px 0}
+.calculator-guide__notice{margin:14px 0;padding:16px;border:1px solid var(--coral-line);border-radius:12px;background:var(--coral-soft);color:var(--ink-2)}
+.calculator-guide__faq{padding:12px 0;border-bottom:1px solid var(--line)}.calculator-guide__faq:last-child{border-bottom:0;padding-bottom:0}
+.calculator-guide__related{margin:20px 0;color:var(--ink-3);font-size:14px;overflow-wrap:anywhere}
+.cal-footer{margin-top:25px;color:var(--ink-3);font-size:13px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+@media(min-width:1024px){.guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.cal-main{padding:12px 12px 40px}.guide-grid{grid-template-columns:1fr}.guide-card{min-height:76px;padding:12px}.guide-icon{flex-basis:46px;width:46px;height:46px;font-size:26px;border-radius:13px}.guide-card__text strong{font-size:15px}.cal-main .air-hero{padding:23px 18px}.cal-main .air-hero h1{font-size:28px}.guide-panel{padding:14px}.guide-button,.calculator-guide__action{width:100%;text-align:center;box-sizing:border-box}}
+@media(max-width:360px){.cal-main{padding-inline:8px}.guide-card{gap:8px;padding:10px}.guide-icon{flex-basis:40px;width:40px;height:40px;font-size:23px}.guide-card__text strong{font-size:14px}.cal-main .air-hero{padding:18px 14px}}
