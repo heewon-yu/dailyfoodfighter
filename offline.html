@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#042362">
+<title>오프라인 상태입니다 | 쓸모있는 모음.zip</title>
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #0a3b8c 0%, #042362 45%, #01123a 100%);
+    color: #eef3ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 28px 22px calc(28px + env(safe-area-inset-bottom));
+    min-height: 100svh;
+  }
+  .card { width: 100%; max-width: 420px; }
+  .icon {
+    width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .38);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255, 214, 10, .14); border: 1px solid rgba(255, 214, 10, .35);
+    color: #ffd60a; font-size: 12.5px; font-weight: 700; letter-spacing: .02em;
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd60a; }
+  h1 { font-size: 22px; line-height: 1.35; margin: 0 0 10px; letter-spacing: -.02em; }
+  p { font-size: 14.5px; line-height: 1.65; color: #c3d2ee; margin: 0 0 8px; }
+  .tips { list-style: none; padding: 0; margin: 18px 0 24px; text-align: left; }
+  .tips li {
+    position: relative; padding: 9px 12px 9px 30px; margin-bottom: 7px;
+    background: rgba(255, 255, 255, .06); border-radius: 10px;
+    font-size: 13.5px; line-height: 1.5; color: #d6e2f7;
+  }
+  .tips li::before { content: "·"; position: absolute; left: 14px; color: #ffd60a; font-weight: 900; font-size: 18px; top: 4px; }
+  .actions { display: flex; gap: 10px; }
+  button, a.btn {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 700; font-size: 15px; border-radius: 14px;
+    padding: 14px 16px; cursor: pointer; text-decoration: none; border: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.primary { background: linear-gradient(180deg, #ffd93d 0%, #ffbe0b 100%); color: #2a1b00; box-shadow: 0 10px 24px rgba(255, 190, 11, .28); }
+  button.primary:active { transform: translateY(1px); }
+  a.btn { background: rgba(255, 255, 255, .1); color: #e6eeff; border: 1px solid rgba(255, 255, 255, .18); }
+  .brand { margin-top: 26px; font-size: 12.5px; color: #8fa6cd; letter-spacing: .01em; }
+  .brand strong { color: #cfe0ff; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="icon" src="/assets/icons/icon-192.png" alt="쓸모있는 모음.zip 로고" width="104" height="104">
+    <div class="badge"><span class="dot"></span>오프라인</div>
+    <h1>인터넷에 연결되어 있지 않아요</h1>
+    <p>네트워크가 돌아오면 다시 시도해 주세요.<br>앱은 설치된 상태 그대로 남아 있습니다.</p>
+
+    <ul class="tips">
+      <li>와이파이 또는 모바일 데이터가 켜져 있는지 확인해 주세요.</li>
+      <li>비행기 모드가 켜져 있다면 꺼 주세요.</li>
+      <li>마일지도·경제지표·지도는 실시간 데이터를 쓰기 때문에 오프라인에서는 표시되지 않습니다.</li>
+    </ul>
+
+    <div class="actions">
+      <button class="primary" type="button" onclick="retry()">다시 시도</button>
+      <a class="btn" href="/">홈으로</a>
+    </div>
+
+    <div class="brand"><strong>쓸모있는 모음.zip</strong> · dailyfoodfighter.com</div>
+  </div>
+
+<script>
+  function retry() {
+    var btn = document.querySelector('button.primary');
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+    if (navigator.onLine === false) {
+      setTimeout(function () {
+        if (btn) { btn.disabled = false; btn.textContent = '다시 시도'; }
+      }, 700);
+      return;
+    }
+    location.reload();
+  }
+  window.addEventListener('online', function () { location.reload(); });
+</script>
+</body>
+</html>

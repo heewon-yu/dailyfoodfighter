@@ -240,6 +240,10 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense_client }}" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="{{ site.adsense_client }}">
   {% endif %}
+  <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#042362">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 </head>
 <body{% if page.portal %} class="living-guide-site"{% endif %}>
 
@@ -320,5 +324,6 @@
     </div>
   </footer>
 
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>

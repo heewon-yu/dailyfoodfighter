@@ -23,6 +23,17 @@
 /air/data/preview/index.json
   Cache-Control: public, max-age=120
 
+# PWA: 서비스 워커는 항상 최신을 확인해야 새 배포가 즉시 반영된다.
+/sw.js
+  Cache-Control: no-cache
+
+/offline.html
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
+  Content-Type: application/manifest+json
+
 /robots.txt
   Cache-Control: public, max-age=86400
 

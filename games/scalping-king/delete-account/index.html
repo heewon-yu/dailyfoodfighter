@@ -47,6 +47,10 @@
 })();
 </script>
 <!-- ANALYTICS-END -->
+  <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#042362">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 </head>
 <body>
 <a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
@@ -74,5 +78,6 @@
       <p><a href="../privacy/">개인정보처리방침</a> · <a href="../">게임으로 돌아가기</a></p>
     </section>
   </main>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>

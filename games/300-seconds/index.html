@@ -105,6 +105,9 @@ button,input,select{font-family:var(--font)}button{cursor:pointer}.app{width:min
 })();
 </script>
 <!-- ANALYTICS-END -->
+  <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 </head>
 <body>
 <div class="app">
@@ -199,4 +202,5 @@ $("openRanking").onclick=()=>{show("rankings");loadLeaderboard()};$("openRecord"
 $("next").onclick=()=>phase==="solved"&&load();$("quit").onclick=()=>finish("수사 종료",phase==="playing");$("again").onclick=()=>start();$("back").onclick=home;
 document.addEventListener("visibilitychange",()=>{if(checkDay())tick()});setInterval(checkDay,1000);$("homeBankCount").textContent=String(BANK.length);home();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body></html>

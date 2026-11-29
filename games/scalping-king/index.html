@@ -66,6 +66,9 @@
 })();
 </script>
 <!-- ANALYTICS-END -->
+  <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -352,5 +355,6 @@
     <div id="shareFeedback" class="feedback" role="status"></div>
     <input id="scoreShareLink" class="score-share-link" type="url" aria-label="다른 브라우저에서 열 성적표 주소" readonly hidden>
   </dialog>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>

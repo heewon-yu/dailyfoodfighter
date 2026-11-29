@@ -13,10 +13,15 @@ permalink: /category/채소/
   <link rel="canonical" href="{{ '/category/ingredients/' | absolute_url }}">
   <meta http-equiv="refresh" content="0; url={{ '/category/ingredients/' | relative_url }}">
   <script>location.replace("{{ '/category/ingredients/' | relative_url }}");</script>
+  <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#042362">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 </head>
 <body>
   <p>채소 카테고리는 ‘식재료 백과’로 통합되었습니다.</p>
   <p><a href="{{ '/category/ingredients/' | relative_url }}">식재료 백과로 이동</a></p>
   <p style="font-size:0.85rem;color:#6b7280;">자동으로 이동하지 않으면 <a href="{{ '/category/ingredients/' | relative_url }}">{{ '/category/ingredients/' }}</a></p>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>

@@ -13,10 +13,15 @@ permalink: /en/category/fruits/
   <link rel="canonical" href="{{ '/en/category/ingredients/' | absolute_url }}">
   <meta http-equiv="refresh" content="0; url={{ '/en/category/ingredients/' | relative_url }}">
   <script>location.replace("{{ '/en/category/ingredients/' | relative_url }}");</script>
+  <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#042362">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 </head>
 <body>
   <p>The Fruits category has been merged into our Food Guide.</p>
   <p><a href="{{ '/en/category/ingredients/' | relative_url }}">Go to the Food Guide</a></p>
   <p style="font-size:0.85rem;color:#6b7280;">If you are not redirected automatically, <a href="{{ '/en/category/ingredients/' | relative_url }}">{{ '/en/category/ingredients/' }}</a></p>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>
