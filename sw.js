@@ -61,7 +61,11 @@ async function trimCache(cacheName, maxEntries) {
   const cache = await caches.open(cacheName);
   const keys = await cache.keys();
   if (keys.length <= maxEntries) return;
-  await Promise.all(keys.slice(0, keys.length - maxEntries).map((req) => cache.delete(req)));
+  const keep = new Set(PRECACHE_URLS);
+  // 오프라인 페이지·아이콘은 절대 지우지 않는다
+  const removable = keys.filter((k) => !keep.has(new URL(k.url).pathname));
+  const excess = keys.length - maxEntries;
+  await Promise.all(removable.slice(0, excess).map((req) => cache.delete(req)));
 }
 
 function isCacheable(response) {
@@ -135,7 +139,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // /api/ 는 항상 네트워크 (Cloudflare Functions 응답을 캐시하면 안 된다)
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.includes('/api/')) return;
+
+  // Cloudflare 내부 경로도 건드리지 않는다
+  if (url.pathname.startsWith('/cdn-cgi/')) return;
 
   // 서비스 워커·매니페스트 자체는 캐시 대상에서 제외
   if (url.pathname === '/sw.js' || url.pathname === '/manifest.webmanifest') return;
