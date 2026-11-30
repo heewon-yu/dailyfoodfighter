@@ -1599,8 +1599,14 @@
     ]);
   }
 
-  /* 두 화면 공통: 노선·월 전체 자동 갱신, 실제 확인 후 2시간 재사용. 수동 요청 버튼 없음. */
-  const REFRESH = { freshHours: 2, pollMs: 20000, pollTries: 9, sessionTtlMs: 2 * 3600000 };
+  /* 두 화면 공통: 노선·월 전체 자동 갱신 — 오늘(KST) 아직 확인하지 않은 노선·월만 하루 1회 요청. 수동 요청 버튼 없음. */
+  const REFRESH = { pollMs: 20000, pollTries: 9, sessionTtlMs: 2 * 3600000 };
+  /* KST(서머타임 없는 UTC+9) 달력 날짜 — 당일 1회 판정은 이 날짜로 비교한다. */
+  function kstDateValue(value) {
+    const at = typeof value === "number" ? value : Date.parse(String(value || ""));
+    if (!Number.isFinite(at)) return null;
+    return new Date(at + 9 * 3600000).toISOString().slice(0, 10);
+  }
   const refreshMemory = new Map();
   const refreshKey = scope => `${scope.origin}-${scope.destination}-${scope.month}`;
   function refreshStored(key) {
@@ -1628,8 +1634,9 @@
     const checked = refreshStored("milemap-checked:" + refreshKey({origin, destination, month}));
     if (checked > 0 && checked <= Date.now() + 60000 && (latest === null || checked > latest)) latest = checked;
     const hours = latest === null ? null : (Date.now() - latest) / 36e5;
+    const today = kstDateValue(Date.now());
     return { rows: count, collectedAt: latest === null ? null : new Date(latest).toISOString(), hours,
-      fresh: hours !== null && hours <= REFRESH.freshHours };
+      fresh: latest !== null && kstDateValue(latest) === today, freshDate: latest === null ? null : kstDateValue(latest), today };
   }
   async function refreshResponse(response) {
     const payload = await response.json().catch(() => ({}));
@@ -1666,14 +1673,14 @@
       const saved = refreshMemory.get(key) || {};
       const stamp = info.collectedAt ? `마지막 확인: ${fmtDateTime(info.collectedAt)} · ${fmtAge(info.collectedAt)}` : "아직 확인한 좌석 정보가 없습니다";
       let state = "stale"; let message;
-      if (info.fresh) { state = "fresh"; message = "최근 2시간 내 확인한 좌석 정보입니다"; }
+      if (info.fresh) { state = "fresh"; message = "오늘 갱신된 결과를 그대로 보여 드립니다"; }
       else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
       else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "최신 좌석 확인 중"; }
       else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "최신 좌석 확인 대기 중"; }
       else if (saved.status === "done") { state = "done"; message = "월 전체 최신 좌석 확인이 완료되었습니다"; }
       else if (["failed", "failed_cooldown", "error", "daily_limit_reached", "rate_limited"].includes(saved.status)) { state = "failed"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
       else if (saved.status === "submitting") { state = "processing"; message = "최신 좌석 확인을 자동 요청하고 있습니다"; }
-      else message = "조회 시, 마지막 확인 후 2시간이 지난 정보는 최신 좌석 확인을 자동으로 요청합니다";
+      else message = "노선·월 단위로 당일 1회만 갱신되며, 이미 갱신된 건은 결과를 그대로 보여 줍니다";
       bar.dataset.state = state; dot.dataset.state = state;
       text.textContent = `${stamp} · ${message}`;
     }

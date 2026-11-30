@@ -63,8 +63,8 @@ CREATE INDEX IF NOT EXISTS idx_air_ingest_runs_scope
 
 -- ─────────────────────────────────────────────────────────────────────────
 -- 웹 재조회 요청 큐 (2026-11-28)
---   /air/ 에서 사용자가 노선-월을 조회했을 때, 그 노선-월의 D1 collected_at 이
---   2시간보다 오래됐거나 아직 조회 기록이 없으면 웹이 여기에 요청을 쌓는다.
+--   /air/ 에서 사용자가 노선-월을 조회했을 때, 그 노선-월을 오늘(KST) 아직 확인하지
+--   않았으면(수집·성공 조회 기록이 없거나 어제 이전) 웹이 여기에 요청을 쌓는다(당일 1회).
 --   집 PC 의 queue_worker.py 가 GET /api/air/refresh-queue 로 pending 1건을 가져가
 --   (status → processing) 그 노선-월만 다시 수집·D1 업서트한 뒤
 --   POST /api/air/refresh-queue 로 done/failed 를 보고한다.

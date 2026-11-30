@@ -1,41 +1,42 @@
-import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
+import { routeMonthFreshness, FRESH_POLICY } from '../../_lib/air-refresh-freshness.js';
 
 /**
  * 마일지도 (MILEMAP · /air/) — 웹 재조회 요청 큐 (요청 등록 / 상태 조회)
  *
  * POST /api/air/refresh-request        (공개 — 로그인 없이 호출)
  *   body: { origin:"ICN", destination:"ORD", month:"2026-12" }
- *   응답: { ok:true, status:"queued" | "deduped" | "fresh_enough" |
- *                   "failed_cooldown" | "daily_limit_reached" | "rate_limited",
+ *   응답: { ok:true, status:"queued" | "deduped" | "fresh_enough" | "failed_cooldown",
  *           item:{id, origin, destination, month, status, requested_at,
  *                 started_at, finished_at, error_msg, attempts},
- *           fresh:{rows, collected_at, hours, fresh},
- *           queue:{pending, processing, requested_24h, daily_limit},
+ *           fresh:{rows, collected_at, hours, fresh, fresh_policy, fresh_date, today},
+ *           fresh_policy:"daily_kst", fresh_hours:null,   ← fresh_hours 는 폐지(호환용 null)
+ *           queue:{pending, processing, requested_24h, daily_limit, requester_limit},
  *           retry_after_seconds? }
  *
  * GET /api/air/refresh-request?origin=ICN&destination=ORD&month=2026-12   (공개)
  *   프론트가 상태 배지를 갱신할 때 쓰는 상태 조회. 같은 모양(ok/status/item/fresh/queue)을
  *   돌려주되, 큐에 아무 요청도 없으면 status 는 "none" 이다.
  *
- * 안전장치 (Akamai 403 · D1 무료 한도 보호)
- *   · 그 노선-월의 좌석 수집 또는 실제 성공 조회가 FRESH_HOURS(2시간) 이내면 큐에 넣지 않는다(fresh_enough).
+ * 재조회 기준 (2026-11-30 유희원 님 지시 — 당일 1회 KST)
+ *   · 그 노선-월의 좌석 수집(collected_at) 또는 실제 성공 조회(finished_at)가
+ *     오늘(KST) 이면 큐에 넣지 않고 최근 조회 결과를 그대로 보여 준다(fresh_enough).
  *     성공한 조회 기록도 좌석 기록도 없으면 큐에 넣는다.
+ *   · 전체 일일 상한(40건)·요청자별 상한(10건)은 없다 — 먼저 조회한 결과가 그날 반영되면
+ *     다른 사람의 같은 노선-월은 fresh_enough 로 끝나므로 도배가 쌓이지 않는다.
+ *     (요청자 해시는 문제 추적용으로만 남기고 차단에는 쓰지 않는다.)
+ *
+ * 안전장치 (Akamai 403 · D1 무료 한도 보호)
+ *   · 당일(KST) 이미 조회된 노선-월은 다시 넣지 않는다(fresh_enough).
  *   · 같은 노선-월에 pending/processing 이 있으면 새로 넣지 않는다(deduped).
  *     부분 유니크 인덱스(idx_air_refresh_queue_active)가 동시 요청도 막는다.
  *   · 최근 FAILED_COOLDOWN_MINUTES(30분) 안에 실패한 요청이 있으면 다시 넣지 않는다.
  *     (같은 403/캡차를 반복 요청하지 않도록)
- *   · 24시간 전체 요청 상한 DAILY_REQUEST_LIMIT(40건) → daily_limit_reached.
- *   · 같은 요청자 상한 REQUESTER_DAILY_LIMIT(10건) → rate_limited.
- *     요청자는 원본 IP 가 아니라 IP 의 SHA-256 앞 12자만 저장한다.
  *
  * 스키마: 같은 폴더 schema.sql (테이블 air_refresh_queue)
  * D1 바인딩(AIR_DB)이 없으면 503 database_unavailable.
  */
 
 const PROGRAM = 'KE_SKYPASS';
-const FRESH_HOURS = 2;
-const DAILY_REQUEST_LIMIT = 40;
-const REQUESTER_DAILY_LIMIT = 10;
 const FAILED_COOLDOWN_MINUTES = 30;
 
 function json(data, status = 200, cache = 'no-store') {
@@ -100,7 +101,7 @@ function itemOf(row) {
   };
 }
 
-/** 그 노선-월의 D1 수집 시각과 신선도(2시간 이내인지). */
+/** 그 노선-월의 D1 수집 시각과 신선도(오늘 KST 에 이미 확인했는지). */
 async function freshness(db, origin, destination, month) {
   return routeMonthFreshness(db, PROGRAM, origin, destination, month);
 }
@@ -120,7 +121,10 @@ async function queueSummary(db) {
     pending: pending && Number.isFinite(pending.n) ? pending.n : 0,
     processing: processing && Number.isFinite(processing.n) ? processing.n : 0,
     requested_24h: requested && Number.isFinite(requested.n) ? requested.n : 0,
-    daily_limit: DAILY_REQUEST_LIMIT
+    // 일일 상한은 폐지(당일 1회 정책이 대신한다). 필드는 호환용으로 남긴다.
+    daily_limit: null,
+    requester_limit: null,
+    fresh_policy: FRESH_POLICY
   };
 }
 
@@ -177,7 +181,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const fresh = await freshness(db, origin, destination, month);
 
-    // 1) 이미 최신 — 큐에 넣지 않는다.
+    // 1) 오늘(KST) 이미 조회됨 — 큐에 넣지 않고 최근 결과를 그대로 보여 준다.
     if (fresh.fresh) {
       const current = await activeRequest(db, origin, destination, month);
       return json({
@@ -186,7 +190,8 @@ export async function onRequestPost({ request, env }) {
         item: itemOf(current),
         fresh,
         queue: await queueSummary(db),
-        fresh_hours: FRESH_HOURS
+        fresh_policy: FRESH_POLICY,
+        fresh_hours: null
       });
     }
 
@@ -199,7 +204,8 @@ export async function onRequestPost({ request, env }) {
         item: itemOf(active),
         fresh,
         queue: await queueSummary(db),
-        fresh_hours: FRESH_HOURS
+        fresh_policy: FRESH_POLICY,
+        fresh_hours: null
       });
     }
 
@@ -218,44 +224,14 @@ export async function onRequestPost({ request, env }) {
         fresh,
         queue: await queueSummary(db),
         retry_after_seconds: retryAfter,
-        fresh_hours: FRESH_HOURS
+        fresh_policy: FRESH_POLICY,
+        fresh_hours: null
       });
     }
 
-    // 4) 상한 확인 — 24시간 전체 40건, 같은 요청자 10건.
+    // 4) 등록 — 일일·요청자 상한 없음. 당일(KST) 이미 조회된 노선-월은 위 1)에서 끝난다.
+    //    부분 유니크 인덱스가 동시 요청의 중복을 막는다. 요청자 해시는 추적용으로만 남긴다.
     const requester = await requesterId(request);
-    const queue = await queueSummary(db);
-    if (queue.requested_24h >= DAILY_REQUEST_LIMIT) {
-      return json({
-        ok: true,
-        status: 'daily_limit_reached',
-        item: null,
-        fresh,
-        queue,
-        fresh_hours: FRESH_HOURS
-      });
-    }
-
-    const mine = await db
-      .prepare(
-        `SELECT COUNT(*) AS n FROM air_refresh_queue
-          WHERE requester = ? AND requested_at >= ?`
-      )
-      .bind(requester, sinceIso(24 * 60))
-      .first();
-    const mineCount = mine && Number.isFinite(mine.n) ? mine.n : 0;
-    if (mineCount >= REQUESTER_DAILY_LIMIT) {
-      return json({
-        ok: true,
-        status: 'rate_limited',
-        item: null,
-        fresh,
-        queue,
-        fresh_hours: FRESH_HOURS
-      });
-    }
-
-    // 5) 등록 — 부분 유니크 인덱스가 동시 요청의 중복을 막는다.
     const nowIso = new Date().toISOString();
     let inserted;
     try {
@@ -276,7 +252,8 @@ export async function onRequestPost({ request, env }) {
           item: itemOf(current),
           fresh,
           queue: await queueSummary(db),
-          fresh_hours: FRESH_HOURS
+          fresh_policy: FRESH_POLICY,
+          fresh_hours: null
         });
       }
       throw err;
@@ -293,7 +270,8 @@ export async function onRequestPost({ request, env }) {
       item: itemOf(saved),
       fresh,
       queue: await queueSummary(db),
-      fresh_hours: FRESH_HOURS
+      fresh_policy: FRESH_POLICY,
+      fresh_hours: null
     });
   } catch (err) {
     return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);
@@ -327,7 +305,8 @@ export async function onRequestGet({ request, env }) {
       item: itemOf(latest),
       fresh,
       queue,
-      fresh_hours: FRESH_HOURS
+      fresh_policy: FRESH_POLICY,
+      fresh_hours: null
     });
   } catch (err) {
     return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);

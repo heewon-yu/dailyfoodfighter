@@ -2,30 +2,64 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { MockD1 } from './fake-d1.mjs';
-import { routeMonthFreshness } from '../../functions/_lib/air-refresh-freshness.js';
+import { routeMonthFreshness, kstDate } from '../../functions/_lib/air-refresh-freshness.js';
 import { onRequestPost } from '../../functions/api/air/refresh-request.js';
 
 const scope={origin:'ICN',destination:'JFK',month:'2027-02'};
-const now=Date.now(), checked=new Date(now-1800000).toISOString(), old=new Date(now-3*86400000).toISOString();
+/* 고정 시각 — 2026-11-30 12:00 KST */
+const noon=Date.parse('2026-11-30T03:00:00Z');
+const sameDayEarly=new Date(Date.parse('2026-11-29T16:30:00Z')).toISOString(); /* KST 11-30 01:30 = 10시간 30분 전 */
+const old=new Date(Date.now()-3*86400000).toISOString();
 const db=new MockD1();
 db.exec(fs.readFileSync(new URL('../../functions/api/air/schema.sql',import.meta.url),'utf8'));
 db.db.prepare(`INSERT INTO air_award_dates(origin,destination,departure_date,month,cabin,status,collected_at,updated_at) VALUES(?,?,?,?,?,?,?,?)`)
  .run('ICN','JFK','2027-02-01','2027-02','business','unknown',old,old);
 db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
- .run('ICN','JFK','2027-02','done',checked,checked,'upserted=0 skipped=1 failed=0');
-let fresh=await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-02',now);
-assert.equal(fresh.fresh,true,'unchanged content still counts as a real completed collection');
-assert.equal(fresh.collected_at,checked);
-assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-02',Date.parse(checked)+7200001)).fresh,false,'two hours + 1ms is stale');
-assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-03',now)).fresh,false,'month scopes remain isolated');
+ .run('ICN','JFK','2027-02','done',sameDayEarly,sameDayEarly,'upserted=0 skipped=1 failed=0');
+/* 같은 KST 날짜 안이면 2시간을 훨씬 넘겨도 재사용한다 */
+let fresh=await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-02',noon);
+assert.equal(fresh.fresh,true,'a collection earlier today (KST) stays fresh all day, even 10.5 hours later');
+assert.equal(fresh.collected_at,sameDayEarly);
+assert.equal(fresh.fresh_policy,'daily_kst');
+assert.equal(fresh.fresh_date,'2026-11-30');
+assert.equal(fresh.today,'2026-11-30');
+assert.equal(kstDate('2026-11-30T14:59:00Z'),'2026-11-30','UTC 14:59 is still 11-30 in KST');
+assert.equal(kstDate('2026-11-30T15:00:00Z'),'2026-12-01','UTC 15:00 is 12-01 00:00 KST');
+
+/* KST 자정을 넘기면 1분 전 수집도 재조회 대상 */
+db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
+ .run('ICN','NRT','2027-03','done','2026-11-30T14:59:00Z','2026-11-30T14:59:00Z','upserted=1');
+assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','NRT','2027-03',noon)).fresh,true,'23:59 KST is still today');
+assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','NRT','2027-03',Date.parse('2026-11-30T15:00:00Z'))).fresh,false,'one minute later, after KST midnight, is stale');
+assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-04',noon)).fresh,false,'month scopes remain isolated');
+
+/* 실제 시각 기준: 당일(KST) 이미 조회된 노선-월은 POST 해도 큐에 넣지 않는다 */
+const now=new Date();
+const todayKst=kstDate(now.getTime());
+const todayStamp=new Date(Math.max(Date.parse(`${todayKst}T00:00:00+09:00`),now.getTime()-60000)).toISOString();
+db.db.prepare(`INSERT INTO air_award_dates(origin,destination,departure_date,month,cabin,status,collected_at,updated_at) VALUES(?,?,?,?,?,?,?,?)`)
+ .run('ICN','JFK','2027-05-01','2027-05','business','unknown',todayStamp,todayStamp);
+const todayScope={origin:'ICN',destination:'JFK',month:'2027-05'};
+const before=db.db.prepare('SELECT COUNT(*) AS n FROM air_refresh_queue').get().n;
 for(let i=0;i<2;i++){
- const response=await onRequestPost({request:new Request('https://example.test/api/air/refresh-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(scope)}),env:{AIR_DB:db}});
- assert.equal((await response.json()).status,'fresh_enough');
+ const response=await onRequestPost({request:new Request('https://example.test/api/air/refresh-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(todayScope)}),env:{AIR_DB:db}});
+ const payload=await response.json();
+ assert.equal(payload.status,'fresh_enough');
+ assert.equal(payload.fresh.fresh,true);
+ assert.equal(payload.fresh.fresh_policy,'daily_kst');
+ assert.equal(payload.fresh_hours,null,'hour window is retired');
+ assert.equal(payload.queue.daily_limit,null,'daily cap is retired');
+ assert.equal(payload.queue.requester_limit,null,'requester cap is retired');
 }
-assert.equal(db.db.prepare('SELECT COUNT(*) AS n FROM air_refresh_queue').get().n,1,'fresh searches create zero new queue rows');
-assert.equal(db.db.prepare('SELECT collected_at FROM air_award_dates').get().collected_at,old,'freshness does not rewrite unchanged seat rows');
-db.db.prepare('UPDATE air_refresh_queue SET note=?').run('skipped_fresh collected_at='+checked);
-assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-02',now)).fresh,false,'a no-query freshness skip must not extend freshness');
+assert.equal(db.db.prepare('SELECT COUNT(*) AS n FROM air_refresh_queue').get().n,before,'today-fresh searches create zero new queue rows');
+assert.equal(db.db.prepare(`SELECT collected_at FROM air_award_dates WHERE month='2027-05'`).get().collected_at,todayStamp,'freshness does not rewrite unchanged seat rows');
+
+/* 조회 없이 신선도만 보고 건너뛴 기록(skipped_fresh)은 신선도를 연장하지 않는다 */
+db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
+ .run('ICN','JFK','2027-05','done',todayStamp,todayStamp,'skipped_fresh collected_at='+todayStamp);
+assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-05',Date.now())).fresh,true,'the seat row itself is still today');
+db.db.prepare(`UPDATE air_award_dates SET collected_at=? WHERE month='2027-05'`).run(old);
+assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-05',Date.now())).fresh,false,'a no-query freshness skip must not extend freshness');
 
 const code=fs.readFileSync(new URL('../../air/assets/app.js',import.meta.url),'utf8');
 function browser(reply, storage=new Map()){
@@ -45,10 +79,11 @@ const row=stamp=>({...scope,collectedAt:stamp});
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 {
  const b=browser(()=>{throw new Error('fresh view must perform no refresh HTTP');});
- const bar=b.Air.refreshBar({...scope,rows:[row(checked)]});
- b.Air.refreshBar({...scope,rows:[row(checked)]});await tick();
+ const bar=b.Air.refreshBar({...scope,rows:[row(todayStamp)]});
+ b.Air.refreshBar({...scope,rows:[row(todayStamp)]});await tick();
  assert.equal(b.calls.length,0);assert.equal(bar.children.length,2,'status only: no manual button');
- assert.match(bar.children[1].textContent,/최근 2시간/);
+ assert.match(bar.children[1].textContent,/오늘 갱신된 결과를 그대로 보여/,'same-day collection is shown as an already-updated result, not a 2-hour window');
+ assert.doesNotMatch(bar.children[1].textContent,/2시간/);
 }
 {
  const b=browser(()=>response({ok:true,status:'queued',item:{id:7,status:'pending'},fresh:{fresh:false}}));
@@ -61,7 +96,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 }
 {
  const storage=new Map();
- const b=browser(()=>response({ok:true,status:'fresh_enough',item:null,fresh:{fresh:true,collected_at:checked}}),storage);
+ const b=browser(()=>response({ok:true,status:'fresh_enough',item:null,fresh:{fresh:true,collected_at:todayStamp}}),storage);
  b.Air.refreshBar({...scope,rows:[row(old)]});await tick();assert.equal(b.calls.length,1);
  const next=browser(()=>{throw new Error('completed observation must be reused');},storage);
  next.Air.refreshBar({...scope,rows:[row(old)]});await tick();assert.equal(next.calls.length,0);
@@ -76,8 +111,8 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 }
 {
  const b=browser((url,init)=>response(init.method==='POST'?{ok:true,status:'queued',item:{id:8,status:'pending'}}:
-   {ok:true,status:'done',item:{id:8,status:'done',finished_at:checked},fresh:{fresh:true,collected_at:checked}}));
+   {ok:true,status:'done',item:{id:8,status:'done',finished_at:todayStamp},fresh:{fresh:true,collected_at:todayStamp}}));
  b.Air.refreshBar({...scope,rows:[row(old)]});await tick();await b.timers[0]();
  assert.equal(b.box.reloads,1,'completed month automatically updates the displayed results');
 }
-console.log('PASS: real SQLite freshness, 2-hour boundary, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');
+console.log('PASS: KST same-day freshness (not 2 hours), KST midnight boundary, today-fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');
