@@ -5,6 +5,9 @@ layout: null
 User-agent: *
 Allow: /
 
+# AI 검색용 사이트 안내 문서 (서비스 목록·URL·데이터 특징)
+# https://dailyfoodfighter.com/llms.txt
+
 # 서브앱도 색인 허용 (2026-11-27) — 별도 차단 규칙 없이 전체 허용
 Allow: /map/
 Allow: /air/
@@ -14,10 +17,11 @@ Allow: /benefits/
 Allow: /hotel/
 Allow: /macro/
 
-# 광고·사이트맵 파일은 크롤러가 항상 읽을 수 있어야 한다
+# 광고·사이트맵·AI 안내 파일은 크롤러가 항상 읽을 수 있어야 한다
 Allow: /ads.txt
 Allow: /app-ads.txt
 Allow: /sitemap.xml
+Allow: /llms.txt
 
 # Major Search Engine Crawlers
 User-agent: Googlebot
@@ -67,7 +71,25 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
 User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: DuckDuckBot
 Allow: /
 
 User-agent: CCBot

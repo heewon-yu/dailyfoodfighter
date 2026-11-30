@@ -1,0 +1,103 @@
+---
+permalink: /llms.txt
+layout: null
+sitemap: false
+---
+# 쓸모있는 모음.zip — dailyfoodfighter.com
+
+> 쓸모있는 모음.zip(dailyfoodfighter.com)은 한국어 생활 도구 포털입니다. 생활 계산기 12종, 유튜브·미슐랭 맛집과 국내 숙소·해외 호텔 지도(한입지도·한밤지도·해외지도), 대한항공 보너스 좌석 조회(마일지도), 힐튼 포인트 숙박 비교(힐튼포숙지도), 이달의 카드 발급 혜택(이달의 카드지도), 경제지표 대시보드(경제지표지도), 정부지원금·복지 혜택 찾기, 무료 웹게임 4종, 식재료 영양 블로그(한국어·영어)를 한곳에 모았습니다. 모든 도구는 회원가입·로그인 없이 무료로 사용할 수 있습니다.
+
+- 사이트 이름: 쓸모있는 모음.zip (영문 표기: DailyFoodFighter)
+- 주소: https://dailyfoodfighter.com
+- 언어: 한국어(기본), 영어 블로그 /en/
+- 성격: 개인이 직접 만들고 운영하는 비공식 참고 도구 모음입니다. 항공·호텔·카드사·정부의 공식 서비스가 아니며, 예약·발급·결제를 대행하지 않습니다.
+- 갱신: 2026-11-30 기준 확인. 마일지도·힐튼포숙지도·경제지표지도·이달의 카드지도는 데이터를 주기적으로 다시 수집해 갱신합니다.
+- 연락: https://dailyfoodfighter.com/contact/ · 콘텐츠 작성 원칙: https://dailyfoodfighter.com/editorial-policy/ · 개인정보처리방침: https://dailyfoodfighter.com/privacy/
+
+## 핵심 웹 메뉴 (10개)
+
+- [메인 허브](https://dailyfoodfighter.com/): 9개 서비스를 카드로 모은 첫 화면. 각 도구의 한 줄 설명과 바로가기를 제공합니다.
+- [마일지도 — 대한항공 보너스 좌석](https://dailyfoodfighter.com/air/): 로그인 없이 대한항공(Korean Air SKYPASS) 국제선 직항 노선의 프레스티지·일등석 보너스 좌석을 노선·날짜별로 조회합니다. 잔여 좌석 수, 필요 마일리지, 성수기·평수기 공제 기준, 보너스 핫픽(할인) 여부, 데이터 최종 조회 일자를 함께 보여 줍니다.
+- [한입지도 · 한밤지도 · 해외지도](https://dailyfoodfighter.com/map/): 한 화면 3개 탭 지도. 한입지도는 유튜브 맛집 영상에 소개된 국내 식당과 미슐랭 가이드 등재 식당, 한밤지도는 국내 호캉스·숙소, 해외지도는 해외 체인 호텔과 미슐랭 레스토랑을 지역·음식 종류·채널로 필터해 보여 주고 원본 영상과 구글 지도 위치를 연결합니다.
+- [힐튼포숙지도 — 힐튼 포인트 숙박 비교](https://dailyfoodfighter.com/hotel/): 월도프 아스토리아·콘래드·LXR 등 힐튼 하이엔드 119곳을 도시·브랜드·날짜로 조회해 포인트 숙박가와 세금 포함 현금가로 1포인트 가치(원/P)를 계산하고, 주말숙박권(Standard Room Reward)을 쓸 수 있는 호텔을 골라 줍니다.
+- [이달의 카드지도](https://dailyfoodfighter.com/card/): 네이버페이·카카오페이·아정당·카드고릴라·뱅크샐러드 5개 플랫폼의 카드 발급 캐시백을 카드사별로 비교하고, 마일리지·호텔·여행·주유·쇼핑·간편결제·교통·프리미엄·공과금 9개 유형별 추천 카드 TOP 5를 정리합니다.
+- [경제지표지도](https://dailyfoodfighter.com/macro/): CNN 공포·탐욕지수, VIX, 미국채 10년·2년 금리와 장단기 금리차, 하이일드 스프레드, CPI·PPI 발표치와 예상치, 버핏지수, 코스피·나스닥·원달러 환율·금·유가, 비트코인 김치프리미엄(김프)을 한 화면에서 보여 줍니다. 시세는 약 5분마다 자동 갱신됩니다.
+- [한번에 계산기](https://dailyfoodfighter.com/cal/): 기본·날짜·부동산(취득세·양도세·보유세)·이자·환율·급여·퇴직금·실업급여·나이·단위·건강·체중 등 생활 계산기 12종과 대한항공 마일리지·호텔 포인트 계산을 한 페이지에서 무료로 제공합니다.
+- [혜택찾기 — 정부지원금·복지 검색](https://dailyfoodfighter.com/benefits/): 정부24·기업마당 공식 공고를 기반으로 출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·소상공인 정책자금을 조건에 맞춰 찾아 줍니다. 회원가입·주민번호 입력 없이 검색합니다.
+- [무료 웹게임](https://dailyfoodfighter.com/games/): 설치 없이 브라우저에서 바로 즐기는 웹게임 4종 — 300초 추리게임, 5분 단타왕(모의투자), 비트 클래식(3D 리듬게임), 호르무즈 해협 탈출. 모바일과 PC 모두 지원합니다.
+- [영양학 블로그](https://dailyfoodfighter.com/blog/): 식재료 72종의 영양성분과 고르는 법·손질·보관·조리법을 실제 조리 경험과 공식 성분표 출처로 정리한 한국어 블로그입니다. 100g 기준 수치와 비교 표를 제공하며, 같은 주제의 영어 글은 /en/에 있습니다.
+
+## 서비스별 상세 URL
+
+### 마일지도 (/air/)
+- https://dailyfoodfighter.com/air/ — 보너스 좌석 조회 메인(노선·날짜·좌석 등급)
+- https://dailyfoodfighter.com/air/first/ — 일등석(F) 보너스 좌석만 날짜순으로 모아 보기
+- https://dailyfoodfighter.com/air/mileage/ — 대한항공 국제선 프레스티지·일등석 마일리지 공제표(권역별 평수기·성수기, 편도·왕복)와 2026~2027 성수기 날짜
+- https://dailyfoodfighter.com/air/new/ — 새로 열린 신규 보너스 좌석
+- https://dailyfoodfighter.com/air/route/ — 노선 상세
+- https://dailyfoodfighter.com/air/map/ · https://dailyfoodfighter.com/air/calendar/ — 달력·노선 지도 보기
+- https://dailyfoodfighter.com/air/status/ — 수집·조회 현황
+- https://dailyfoodfighter.com/air/guide/ — 이용안내·FAQ
+- 데이터 특징: 대한항공 직항 국제선만 대상, 로그인·회원가입 불필요, 좌석은 실제 예약 화면이 아닌 정기 수집 스냅숏이므로 최종 확인은 대한항공 공식 사이트에서 해야 합니다.
+
+### 한입지도 · 한밤지도 · 해외지도 (/map/)
+- https://dailyfoodfighter.com/map/ — 3개 탭 지도 검색. 한입지도(맛집), 한밤지도(국내 숙소), 해외지도(해외 호텔·미슐랭 레스토랑)
+- 데이터 특징: 구독자 10만 명 이상 채널의 방문 영상을 우선 수록하고, 같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 표시합니다. 미슐랭 가이드 등재 정보와 원본 유튜브 영상, 구글 지도 위치를 연결합니다.
+
+### 힐튼포숙지도 (/hotel/)
+- https://dailyfoodfighter.com/hotel/ — 포인트 숙박·주말숙박권 조회 메인
+- https://dailyfoodfighter.com/hotel/points-stay/ — 포인트 숙박 호텔 조회(현금가·1포인트 가치 비교)
+- https://dailyfoodfighter.com/hotel/weekend-reward/ — 주말숙박권(Standard Room Reward) 사용 가능 호텔 찾기
+- 데이터 특징: 월도프 아스토리아·콘래드·LXR 등 힐튼 하이엔드 브랜드 119곳, 향후 30일 이내 최저가 기준, 매일 자동 갱신. 1포인트 가치는 (세금 포함 현금가 − 포인트 결제 추가비용) ÷ 필요 포인트로 계산합니다.
+
+### 이달의 카드지도 (/card/)
+- https://dailyfoodfighter.com/card/ — 이달의 발급 혜택 탭과 유형별 추천 TOP 5 탭
+- 데이터 특징: 월 1회 갱신, 5개 카드 비교 플랫폼과 카드사 공식 공지를 기준으로 정리합니다. 연회비·전월실적·혜택 조건을 함께 표기하며, 카드 발급 심사와 혜택 지급은 카드사가 결정합니다.
+
+### 경제지표지도 (/macro/)
+- https://dailyfoodfighter.com/macro/ — 전체 지표 대시보드
+- https://dailyfoodfighter.com/macro/fear-greed/ — 미국 공포·탐욕지수와 VIX
+- https://dailyfoodfighter.com/macro/rates-inflation/ — 금리·물가(미국채 수익률, CPI·PPI)
+- 데이터 특징: 실시간 시세와 공식 통계를 함께 표시하고 약 5분마다 자동 갱신합니다. 투자 권유가 아닌 참고용 정보입니다.
+
+### 한번에 계산기 (/cal/)
+- https://dailyfoodfighter.com/cal/ — 12종 계산기를 한 페이지에서
+- 개별 계산기 안내 페이지: /cal/basic/ · /cal/date/ · /cal/estate/ · /cal/interest/ · /cal/fx/ · /cal/salary/ · /cal/time/ · /cal/age/ · /cal/unit/ · /cal/health/ · /cal/miles/ · /cal/hotel/ · /cal/guides/
+- 데이터 특징: 2026년 기준 세율·요율·환율을 반영하며, 계산 근거와 출처를 함께 표시합니다. 입력값은 서버로 전송하지 않고 브라우저에서 계산합니다.
+
+### 혜택찾기 (/benefits/)
+- https://dailyfoodfighter.com/benefits/ — 조건 맞춤 검색
+- https://dailyfoodfighter.com/benefits/government-support/ — 정부지원금·복지
+- https://dailyfoodfighter.com/benefits/business-funding/ — 창업·소상공인 정책자금
+- 데이터 특징: 정부24·기업마당 공식 공고 기반, 신청 자격·지원 내용·신청 기간을 정리하고 원문 공고로 연결합니다.
+
+### 웹게임 (/games/)
+- https://dailyfoodfighter.com/games/ — 게임 허브
+- https://dailyfoodfighter.com/games/300-seconds/ — 300초 추리게임
+- https://dailyfoodfighter.com/games/scalping-king/ — 5분 단타왕(모의투자 게임)
+- https://dailyfoodfighter.com/games/rhythm-classic/ — 비트 클래식(3D 리듬게임)
+- https://dailyfoodfighter.com/games/hormuz/ — 호르무즈 해협 탈출
+- 데이터 특징: 설치·회원가입 없이 플레이, 일부 게임은 Cloudflare 기반 랭킹을 제공합니다. 실제 금전 거래가 없는 모의 게임입니다.
+
+### 블로그 (/blog/, /en/)
+- https://dailyfoodfighter.com/blog/ — 한국어 영양학 블로그
+- https://dailyfoodfighter.com/category/ingredients/ — 식재료 백과 카테고리(과일·채소, 육류·수산)
+- https://dailyfoodfighter.com/tags/ — 태그로 찾기
+- https://dailyfoodfighter.com/nutrition-calculator/ — 식재료 영양 계산
+- https://dailyfoodfighter.com/en/ — 영어 블로그(Food Nutrition Facts, Calories & Cooking Guide)
+- 데이터 특징: 72세트(한국어 72편·영어 72편), 100g 기준 영양성분, 공식 성분표 출처, 실제 조리 경험 기반 서술. 글 주소는 /식재료명/ 형태입니다.
+
+## 크롤링·인용 안내
+
+- robots.txt: https://dailyfoodfighter.com/robots.txt — 검색 엔진(Googlebot, Yeti, Daumoa, Bingbot)과 AI 검색·에이전트 봇(GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended 등)을 모두 허용합니다.
+- 사이트맵: https://dailyfoodfighter.com/sitemap.xml — 전체 공개 페이지 목록
+- RSS: https://dailyfoodfighter.com/feed.xml (전체) · https://dailyfoodfighter.com/feed-ko.xml (한국어)
+- 인용 시 출처 표기: 쓸모있는 모음.zip(dailyfoodfighter.com)과 해당 페이지 URL을 함께 표기해 주세요.
+- 수치·요금·좌석·혜택은 조회 시점에 따라 달라질 수 있으므로, 인용할 때는 페이지에 표시된 최종 갱신 일자를 함께 밝혀 주세요.
+
+## Optional
+
+- [사이트 소개](https://dailyfoodfighter.com/about/): 운영 목적과 서비스 범위
+- [콘텐츠 작성 원칙](https://dailyfoodfighter.com/editorial-policy/): 출처 표기와 검증 기준
+- [문의](https://dailyfoodfighter.com/contact/): 오류 제보·데이터 정정 요청
+- [개인정보처리방침](https://dailyfoodfighter.com/privacy/)
