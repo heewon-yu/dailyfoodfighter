@@ -1330,6 +1330,41 @@ img { max-width: 100%; }
 .route-cell__miles { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
 .route-cell__miles b { font-size: 12.5px; color: var(--navy); font-variant-numeric: tabular-nums; }
 
+/* 노선 상세 머리글 — 「서울/김포 GMP → 베이징/서우두 PEK」 같은 긴 노선 제목이
+   모바일 좁은 폭에서도 카드 밖으로 넘쳐 잘리지 않도록 제목 칸을 따로 잡는다. */
+.route-head-card { margin-bottom: 16px; }
+.route-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 10px 16px;
+}
+.route-head__main { flex: 1 1 260px; min-width: 0; max-width: 100%; }
+.route-head__title {
+  display: block; max-width: 100%; margin: 4px 0 6px;
+  font-size: clamp(18px, 4.2vw, 22px); line-height: 1.32; font-weight: 800;
+  color: var(--navy); letter-spacing: -.02em;
+  white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+}
+.route-head__side {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  min-width: 0; max-width: 100%;
+}
+.route-head__stamp { text-align: right; }
+
+@media (max-width: 560px) {
+  .route-head { gap: 8px; }
+  .route-head__main { flex: 1 1 100%; }
+  .route-head__title { font-size: 18px; margin: 3px 0 5px; }
+  .route-head__side {
+    flex-direction: row; flex-wrap: wrap; align-items: center;
+    width: 100%; gap: 8px 10px;
+  }
+  .route-head__stamp { text-align: left; }
+}
+
+@media (max-width: 380px) {
+  .route-head__title { font-size: 17px; }
+}
+
 /* 달력 */
 .calendar-day.is-peak { background: #fff5f7; }
 .calendar-day.is-peak .calendar-day__state { color: #be123c; }

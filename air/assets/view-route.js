@@ -302,16 +302,16 @@
 
     const rows = routeRows();
 
-    const head = Air.el("div", { class: "air-card", style: "margin-bottom:16px" }, [
-      Air.el("div", { style: "display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start" }, [
-        Air.el("div", null, [
+    const head = Air.el("div", { class: "air-card route-head-card" }, [
+      Air.el("div", { class: "route-head" }, [
+        Air.el("div", { class: "route-head__main" }, [
           Air.el("p", { class: "air-inline-note", text: "노선 상세 · 대한항공 SKYPASS 국제선" }),
-          Air.el("h2", { style: "font-size:22px;margin:4px 0 6px", text:
+          Air.el("h2", { class: "route-head__title", text:
             `${Air.airportShort(state.origin)} ${state.origin} → ${Air.airportShort(state.destination)} ${state.destination}` }),
           Air.el("p", { class: "air-inline-note", text:
             `방향: ${state.origin} → ${state.destination} · 탑승월 ${state.month ? Air.fmtMonth(state.month) : "전체"}` })
         ]),
-        Air.el("div", { style: "display:flex;flex-direction:column;gap:6px;align-items:flex-end" }, [
+        Air.el("div", { class: "route-head__side" }, [
           Air.el("a", {
             class: "air-btn air-btn--sm",
             href: Air.KE_AWARD_URL,
@@ -320,7 +320,7 @@
             text: "대한항공 공식 조회 ↗"
           }),
           state.meta && state.meta.generatedLabel
-            ? Air.el("span", { class: "air-inline-note", text: `데이터 생성 ${state.meta.generatedLabel}` })
+            ? Air.el("span", { class: "air-inline-note route-head__stamp", text: `데이터 생성 ${state.meta.generatedLabel}` })
             : null
         ])
       ])
