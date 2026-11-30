@@ -408,6 +408,54 @@
       <div class="steps"><div><span>01</span><strong>관심 분야 선택</strong><p>생활 상황에 맞는 주제로 지원사업을 탐색합니다.</p></div><div><span>02</span><strong>선택적으로 조건 입력</strong><p>지역·연령 등을 내 기기에만 저장해 비교합니다.</p></div><div><span>03</span><strong>공식 공고에서 신청</strong><p>지원 조건과 신청 기간을 기관 원문에서 확인합니다.</p></div></div>
     </section>
 
+    <section class="container benefit-guide" aria-labelledby="guide-title">
+      <div class="benefit-guide__head">
+        <span class="overline">BEFORE YOU APPLY</span>
+        <h2 id="guide-title">정부지원금, 받는 방식부터 확인하세요</h2>
+        <p class="benefit-guide__lead">검색 결과가 많아도 내게 맞는지 판단하려면 지원 형태와 확인 창구를 알아야 합니다. 신청 전에 이 세 가지만 먼저 보세요.</p>
+      </div>
+
+      <h3>① 지원은 다섯 가지 형태로 나뉩니다</h3>
+      <div class="benefit-guide__tablewrap">
+        <table>
+          <caption>지원 형태별 차이</caption>
+          <thead><tr><th scope="col">형태</th><th scope="col">예시</th><th scope="col">확인할 점</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">현금 지원</th><td>아동수당·부모급여·청년 지원금</td><td>소득·재산 기준과 신청 시기</td></tr>
+            <tr><th scope="row">현물·서비스</th><td>건강검진·돌봄 서비스·급식 지원</td><td>이용 기관과 대상 연령</td></tr>
+            <tr><th scope="row">바우처</th><td>이용권 형태로 지급되는 서비스</td><td>사용처와 유효 기간</td></tr>
+            <tr><th scope="row">융자·보증</th><td>전세자금 대출·정책 보증</td><td>금리와 상환 조건</td></tr>
+            <tr><th scope="row">감면·할인</th><td>공공요금·세금 감면</td><td>자동 적용인지 별도 신청인지</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>갚아야 하는 지원(융자·보증)과 그렇지 않은 지원(현금·바우처)을 먼저 구분하면 후보가 절반으로 줄어듭니다. 표에 적힌 예시는 대표적인 제도이며, 실제 금액과 조건은 매년 공고로 바뀝니다.</p>
+
+      <h3>② 확인 창구는 정부24·복지로·지자체로 나뉩니다</h3>
+      <div class="benefit-guide__tablewrap">
+        <table>
+          <caption>확인 창구별 특징</caption>
+          <thead><tr><th scope="col">창구</th><th scope="col">강점</th><th scope="col">이런 때</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">정부24 보조금24</th><td>내 조건으로 받을 수 있는 혜택을 한 번에 조회</td><td>전체 목록을 훑을 때</td></tr>
+            <tr><th scope="row">복지로</th><td>복지 서비스 신청과 모의계산</td><td>생계·주거·교육 복지 확인</td></tr>
+            <tr><th scope="row">지자체 홈페이지</th><td>지역 추가 지원과 자체 사업 공고</td><td>거주 지역 혜택 확인</td></tr>
+            <tr><th scope="row">주민센터</th><td>대면 상담과 서류 안내</td><td>신청 직전 최종 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>같은 이름의 사업이라도 중앙정부 공고와 지자체 공고의 기준이 다를 수 있습니다. 이 서비스에서 후보를 찾은 뒤에는 반드시 해당 기관의 공식 화면에서 신청 자격을 확인하세요.</p>
+
+      <h3>③ 신청 전에 확인할 다섯 가지</h3>
+      <ul class="benefit-guide__list">
+        <li><b>신청 기간</b> — 접수 시작일과 마감 시각을 함께 봅니다. 상시 접수처럼 보여도 예산 소진 시 조기 마감되는 경우가 있습니다.</li>
+        <li><b>소득·재산 기준</b> — 가구원 수에 따른 기준 중위소득 비율로 판정하는 사업이 많습니다.</li>
+        <li><b>가구·세대 요건</b> — 주민등록상 세대 구성과 실제 거주가 다르면 자격이 달라질 수 있습니다.</li>
+        <li><b>중복 수혜 제한</b> — 같은 성격의 현금 지원은 동시에 받을 수 없는 경우가 많습니다.</li>
+        <li><b>제출 서류</b> — 주민등록등본·소득 증빙 등 준비에 하루 이상 걸리는 서류를 먼저 확인합니다.</li>
+      </ul>
+    </section>
+
     <section class="container faq-section" aria-labelledby="faq-title">
       <div class="faq-head"><span class="overline">BENEFIT FAQ</span><h2 id="faq-title">정부지원금·복지 혜택 찾기, 자주 묻는 질문</h2><p>정부24·기업마당 공고를 어떻게 찾고 확인하는지 먼저 살펴보세요.</p></div>
       <div class="faq-list">
@@ -417,6 +465,7 @@
         <div class="faq-item"><h3>신청 자격이 되는지 확정해 주나요?</h3><p>아니요. 이 서비스의 필터와 매칭은 후보를 좁히는 탐색 도구이고, 실제 자격과 지원금 수령 여부는 공식 기관이 결정합니다. 최종 확인은 공고 원문에서 하세요.</p></div>
         <div class="faq-item"><h3>마감된 공고도 보이나요?</h3><p>신청기간이 끝난 것으로 확인된 공고는 기본으로 제외합니다. 다만 신청기간이 표시되지 않은 공고는 마감으로 단정하지 않고 '확인 필요'로 함께 보여줍니다.</p></div>
         <div class="faq-item"><h3>정부가 운영하는 사이트인가요?</h3><p>아닙니다. 정부24·기업마당 등 공공데이터를 활용한 민간 정보 탐색 서비스이며, 정부·공공기관이 운영하는 사이트가 아닙니다.</p></div>
+        <div class="faq-item"><h3>지역 지원금은 어디서 확인하나요?</h3><p>국가 공통 제도는 정부24와 복지로에서, 거주 시·군·구가 따로 운영하는 사업은 해당 지자체 홈페이지에서 확인합니다. 같은 사업이라도 지역별로 대상과 금액이 다를 수 있어 신청 전 공고 원문을 확인해야 합니다.</p></div>
       </div>
       <nav class="faq-related" aria-label="함께 보면 좋은 서비스">
         <span>함께 보면 좋은 서비스</span>

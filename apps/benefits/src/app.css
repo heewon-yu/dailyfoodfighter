@@ -47,4 +47,22 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .faq-related span{font-size:11px;font-weight:900;color:#48946a;letter-spacing:.4px}
 .faq-related a{font-size:12px;color:#2b6e4b;font-weight:700;border-bottom:1px solid #d8e6da;padding-bottom:2px}
 .faq-related a:hover{border-bottom-color:#2b6e4b}
+/* 정부지원금 안내 — 검색 유입용 정적 본문(표·체크리스트) */
+.benefit-guide{padding-top:10px;padding-bottom:64px;border-top:1px solid #edf0e9;margin-top:10px}
+.benefit-guide__head{max-width:760px;margin-bottom:22px}
+.benefit-guide h2{color:#283c2d;font-size:clamp(22px,2.2vw,29px);font-weight:900;letter-spacing:-1.1px;margin:10px 0 8px}
+.benefit-guide__lead{color:#829086;font-size:13px;margin:0;line-height:1.75;word-break:keep-all}
+.benefit-guide h3{color:#2a4331;font-size:16px;font-weight:900;letter-spacing:-.5px;margin:30px 0 10px}
+.benefit-guide p{color:#6f7f74;font-size:13px;line-height:1.85;margin:0 0 12px;word-break:keep-all}
+.benefit-guide__tablewrap{border:1px solid #e7ebe5;border-radius:14px;overflow-x:auto;background:#fff;margin:0 0 8px}
+.benefit-guide table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+.benefit-guide caption{caption-side:top;text-align:left;padding:12px 15px 4px;color:#8a988e;font-size:11px;font-weight:800}
+.benefit-guide th,.benefit-guide td{padding:11px 15px;border-bottom:1px solid #edf0e9;text-align:left;vertical-align:top;line-height:1.7}
+.benefit-guide thead th{background:#f6faf5;font-weight:900;color:#31553c;white-space:nowrap}
+.benefit-guide tbody th{font-weight:800;color:#2f4a37;white-space:nowrap}
+.benefit-guide tbody tr:last-child td,.benefit-guide tbody tr:last-child th{border-bottom:0}
+.benefit-guide__list{margin:0;padding-left:1.15rem;color:#6f7f74;font-size:13px;line-height:1.85}
+.benefit-guide__list li{margin:.4rem 0}
+.benefit-guide__list b{color:#2f5739}
+@media(max-width:760px){.benefit-guide{padding-bottom:46px}.benefit-guide table{font-size:12px}}
 @media(max-width:760px){.faq-list{grid-template-columns:1fr;gap:9px}.faq-section{padding-bottom:46px}.faq-item{padding:16px 17px}}

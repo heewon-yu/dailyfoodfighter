@@ -135,7 +135,39 @@ dialog{max-height:90dvh}#place-dialog{overscroll-behavior:contain}.dialog-head{m
         "@type": "Answer",
         "text": "영업시간·지점·예약 정보는 제공하지 않고 구글 지도에서 확인하도록 안내합니다. 이 지도는 위치와 원본 영상을 함께 보여 주는 데 목적이 있습니다."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "장소는 모두 몇 곳인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 11월 기준 국내 식당 858곳, 국내 숙소 242곳, 해외 호텔·레스토랑 431곳을 수록합니다. 화면 위의 탭을 바꾸면 해당 지도의 수록 수와 지역 분포를 바로볼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "저장한 장소는 어디에 남나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드의 별표로 저장한 장소는 서버가 아니라 현재 쓰는 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지고 다른 기기와 공유되지 않습니다."
+      }
     }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://dailyfoodfighter.com/map/#maps",
+  "name": "한입지도 · 한밤지도 · 해외지도",
+  "description": "유튜브 영상에 소개된 국내 맛집(858곳), 국내 숙소(242곳), 해외 호텔·미쉐린 레스토랑(431곳)을 지도로 찾는 세 가지 지도 서비스입니다.",
+  "numberOfItems": 3,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "한입지도 — 유튜브 맛집·미슐랭 지도", "url": "https://dailyfoodfighter.com/map/restaurants/" },
+    { "@type": "ListItem", "position": 2, "name": "한밤지도 — 국내 호텔·리조트·펜션 지도", "url": "https://dailyfoodfighter.com/map/stays/" },
+    { "@type": "ListItem", "position": 3, "name": "해외지도 — 해외 호텔·미쉐린 레스토랑 지도", "url": "https://dailyfoodfighter.com/map/overseas/" }
   ]
 }
 </script>
@@ -153,6 +185,77 @@ dialog{max-height:90dvh}#place-dialog{overscroll-behavior:contain}.dialog-head{m
 <div class="map-layout"><iframe id="google-map" class="google-map" title="대한민국 구글 지도" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <div class="map-sidebar"><h3 id="map-region" aria-live="polite"></h3><a class="result-shortcut" id="results-jump" href="#results-title">장소 카드 보기</a><div id="map-places"></div></div></div></div></section>
 <section aria-labelledby="results-title"><div class="toolbar"><div class="chips types" id="types" role="group" aria-label="장소 유형" hidden></div><div class="selects"><select id="channel" aria-label="소개 채널"><option value="">모든 채널</option></select> <select id="kind" aria-label="음식 종류"><option value="">모든 음식</option></select></div></div><div class="section-title"><h2 id="results-title">장소 둘러보기</h2><span class="count" id="count" aria-live="polite"></span></div><div class="grid" id="grid"></div><p class="hint" id="hint">구독자 10만 명 이상 채널의 방문 영상을 수록합니다. 같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 표시합니다. 영업시간과 지점은 구글 지도에서 확인하세요.</p></section>
+<style>
+/* 세 지도 안내 — 2026-12-01 검색 유입용 정적 안내(JS 없이도 읽히는 본문) */
+.map-guide{max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--ink);line-height:1.7;font-size:15px}
+.map-guide *{box-sizing:border-box}
+.map-guide__inner{border-top:1px solid var(--line);padding-top:26px}
+.map-guide h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;letter-spacing:-.01em}
+.map-guide__lead{margin:0 0 16px;font-size:.92rem;color:var(--muted)}
+.map-guide__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.map-guide__card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.map-guide__card--food{border-top:4px solid #b73832}
+.map-guide__card--stay{border-top:4px solid #2f7a53}
+.map-guide__card--abroad{border-top:4px solid #2f5f9e}
+.map-guide__card h3{margin:0 0 6px;font-size:1rem;line-height:1.4}
+.map-guide__card h3 a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.map-guide__card p{margin:0 0 8px;font-size:.9rem;line-height:1.65;color:#5b403b}
+.map-guide__card ul{margin:0;padding-left:1.05rem;font-size:.88rem;color:#5b403b}
+.map-guide__card li{margin:.3rem 0}
+.map-guide__card .map-guide__count{display:inline-block;margin:0 0 8px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--coral);font-size:.8rem;font-weight:800}
+.map-guide__tablewrap{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:#fff}
+.map-guide table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+.map-guide caption{caption-side:top;text-align:left;padding:12px 15px 0;color:var(--muted);font-size:.84rem;font-weight:700}
+.map-guide th,.map-guide td{padding:9px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.map-guide thead th{background:#fffbf9;font-weight:800;white-space:nowrap}
+.map-guide tbody tr:last-child td{border-bottom:0}
+.map-guide__tips{margin:16px 0 0;padding-left:1.1rem;font-size:.9rem;color:#5b403b}
+.map-guide__tips li{margin:.4rem 0}
+@media(max-width:720px){.map-guide{padding:0 16px;font-size:14.5px}.map-guide__grid{grid-template-columns:1fr}}
+</style>
+<section class="map-guide" id="map-guide" aria-labelledby="map-guide-title">
+  <div class="map-guide__inner">
+    <h2 id="map-guide-title">세 지도, 이렇게 다릅니다</h2>
+    <p class="map-guide__lead">탭을 바꾸면 같은 화면에서 국내 맛집·국내 숙소·해외 호텔과 레스토랑이 바뀝니다. 수록 기준과 탐색 방법이 서로 다릅니다.</p>
+    <div class="map-guide__grid">
+      <article class="map-guide__card map-guide__card--food">
+        <span class="map-guide__count">국내 식당 858곳</span>
+        <h3><a href="/map/restaurants/">한입지도 — 유튜브 맛집·미슐랭</a></h3>
+        <p>구독자 10만 명 이상 채널이 실제로 방문한 국내 식당을 영상과 함께 모았습니다. 미슐랭 가이드 등재 식당 124곳(3스타 1·2스타 10·1스타 35·빕구르망 62·미슐랭 선정 16)은 채널 규모와 관계없이 함께 수록합니다.</p>
+        <ul><li>같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 표시</li><li>지역 17개 — 서울 436·경기 81·부산 70·강원 67곳</li><li>음식 종류는 한식·고기·카페·면요리·양식 순</li></ul>
+      </article>
+      <article class="map-guide__card map-guide__card--stay">
+        <span class="map-guide__count">국내 숙소 242곳</span>
+        <h3><a href="/map/stays/">한밤지도 — 국내 호텔·리조트·펜션</a></h3>
+        <p>숙박 리뷰 영상에서 객실과 숙박 경험을 직접 소개한 국내 숙소를 정리했습니다. 호텔 138·리조트 35·독채·풀빌라 33·펜션 12곳 등이며 게스트하우스는 제외합니다.</p>
+        <ul><li>서울 50·강원 46·제주 45곳이 전체의 절반을 넘음</li><li>유형 필터로 호캉스·독채·한옥을 구분</li><li>요금은 제공하지 않고 공식 예약 채널로 안내</li></ul>
+      </article>
+      <article class="map-guide__card map-guide__card--abroad">
+        <span class="map-guide__count">해외 431곳</span>
+        <h3><a href="/map/overseas/">해외지도 — 호텔·미쉐린 레스토랑</a></h3>
+        <p>여행 영상에 소개된 해외 호텔 252곳과 미쉐린 레스토랑 179곳을 권역·도시·유형으로 찾습니다. 힐튼 계열 21곳, 메리어트 58곳, 하얏트 41곳처럼 체인별로 묶어 볼 수 있습니다.</p>
+        <ul><li>동남아 120·중화권 86·일본 85·유럽 79곳</li><li>미쉐린은 등급과 음식 테마로 구분</li><li>호텔과 식당을 같은 지도에서 비교</li></ul>
+      </article>
+    </div>
+    <div class="map-guide__tablewrap">
+      <table>
+        <caption>지도별 수록 규모 (2026년 11월 기준)</caption>
+        <thead><tr><th scope="col">지도</th><th scope="col">수록</th><th scope="col">범위</th><th scope="col">수록 기준</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">한입지도</th><td>국내 식당 858곳</td><td>국내 17개 시·도</td><td>구독자 10만 이상 채널의 방문 영상 + 미슐랭 등재 식당</td></tr>
+          <tr><th scope="row">한밤지도</th><td>국내 숙소 242곳</td><td>국내 16개 시·도</td><td>객실·숙박 경험을 소개한 리뷰 영상, 게스트하우스 제외</td></tr>
+          <tr><th scope="row">해외지도</th><td>해외 431곳</td><td>7개 권역</td><td>해외 체인·하이엔드 호텔 252곳 + 미쉐린 레스토랑 179곳</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="map-guide__tips">
+      <li><strong>먼저 지역, 다음 메뉴.</strong> 검색창에 지역명을 넣고 음식 종류나 숙소 유형을 고르면 후보가 빠르게 줄어듭니다.</li>
+      <li><strong>영상과 지도를 번갈아.</strong> 영상으로 분위기와 메뉴를 보고, 지도로 지금의 주소와 영업시간을 확인합니다.</li>
+      <li><strong>저장은 기기에만.</strong> 카드의 별표로 저장한 장소는 서버가 아니라 현재 브라우저에만 남습니다.</li>
+      <li><strong>방문 전 최종 확인.</strong> 영상이 오래된 경우 이전·폐업했을 수 있으므로 공식 채널에서 한 번 더 확인하세요.</li>
+    </ul>
+  </div>
+</section>
 <style>
 /* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
 .svc-faq{--svc-ink:#332323;--svc-line:#efdcd6;--svc-muted:#765b57;--svc-body:#5b403b;--svc-accent:#b73832;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
@@ -178,6 +281,8 @@ dialog{max-height:90dvh}#place-dialog{overscroll-behavior:contain}.dialog-head{m
       <div class="svc-faq__item"><h3>Q. 한밤지도는 어떤 서비스인가요?</h3><p>영상에 소개된 국내 호텔·리조트·펜션 등 숙소를 지도에서 찾는 서비스입니다. 가격대와 지역으로 좁혀 볼 수 있습니다.</p></div>
       <div class="svc-faq__item"><h3>Q. 해외지도에서는 무엇을 찾을 수 있나요?</h3><p>해외 체인 호텔과 미쉐린 레스토랑을 지도에서 찾아 여행 동선을 짤 때 참고할 수 있습니다.</p></div>
       <div class="svc-faq__item"><h3>Q. 영업시간이나 예약 정보도 알 수 있나요?</h3><p>영업시간·지점·예약 정보는 제공하지 않고 구글 지도에서 확인하도록 안내합니다. 이 지도는 위치와 원본 영상을 함께 보여 주는 데 목적이 있습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 장소는 모두 몇 곳인가요?</h3><p>2026년 11월 기준 국내 식당 858곳, 국내 숙소 242곳, 해외 호텔·레스토랑 431곳을 수록합니다. 화면 위의 탭을 바꾸면 해당 지도의 수록 수와 지역 분포를 바로볼 수 있습니다.</p></div>
+      <div class="svc-faq__item"><h3>Q. 저장한 장소는 어디에 남나요?</h3><p>카드의 별표로 저장한 장소는 서버가 아니라 현재 쓰는 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지고 다른 기기와 공유되지 않습니다.</p></div>
     </div>
     <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/map/restaurants/">유튜브 맛집 지도</a><a href="/map/stays/">국내 숙소 지도</a><a href="/map/overseas/">해외 호텔·미쉐린 지도</a><a href="/hotel/">힐튼 포인트 숙박</a></nav>
   </div>
