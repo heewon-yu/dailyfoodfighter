@@ -2,8 +2,8 @@
   import { base } from '$app/paths';
 </script>
 <svelte:head>
-  <title>개인정보 처리방침 초안 | 혜택찾기</title>
-  <meta name="description" content="혜택찾기 개인화 정보 처리 및 저장에 관한 안내"/>
+  <title>혜택찾기 개인정보 처리 안내 | 쓸모있는 모음.zip</title>
+  <meta name="description" content="혜택찾기(정부지원금·복지 혜택 검색)에서 내 조건 설정 값이 어떻게 저장되고 처리되는지, 계정 없이 브라우저 저장소만 쓰는 구조와 삭제 방법을 안내합니다."/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://dailyfoodfighter.com/benefits/privacy/"/>
   <meta property="og:type" content="website"/>
