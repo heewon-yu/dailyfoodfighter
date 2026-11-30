@@ -1680,7 +1680,7 @@
       else if (saved.status === "done") { state = "done"; message = "월 전체 최신 좌석 확인이 완료되었습니다"; }
       else if (["failed", "failed_cooldown", "error", "daily_limit_reached", "rate_limited"].includes(saved.status)) { state = "failed"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
       else if (saved.status === "submitting") { state = "processing"; message = "최신 좌석 확인을 자동 요청하고 있습니다"; }
-      else message = "노선·월 단위로 당일 1회만 갱신되며, 이미 갱신된 건은 결과를 그대로 보여 줍니다";
+      else message = "노선·월별 당일 1회만 갱신합니다(이미 갱신된 건은 그대로 표시)";
       bar.dataset.state = state; dot.dataset.state = state;
       text.textContent = `${stamp} · ${message}`;
     }
