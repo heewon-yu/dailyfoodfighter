@@ -259,7 +259,8 @@ async function main() {
   /* ------------------------------- 6) 오래된 스냅숏 — D1 매니페스트·전체 조회로 전환 */
   {
     installCaches();
-    const staleIndex = { ...index, generated_at: new Date(Date.now() - 30 * 3600e3).toISOString() };
+    /* STATIC_MAX_AGE_HOURS(48시간)보다 오래된 스냅숏이어야 D1 로 넘어간다 */
+    const staleIndex = { ...index, generated_at: new Date(Date.now() - 49 * 3600e3).toISOString() };
     const { fetchImpl } = makeFetch(env);
     globalThis.fetch = async (input, init) => {
       const target = new URL(String(input), 'https://dailyfoodfighter.test');
