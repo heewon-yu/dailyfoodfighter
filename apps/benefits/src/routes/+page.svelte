@@ -407,6 +407,27 @@
       <div><span class="overline">HOW IT WORKS</span><h2>복잡한 혜택 찾기,<br/>세 단계면 충분해요.</h2></div>
       <div class="steps"><div><span>01</span><strong>관심 분야 선택</strong><p>생활 상황에 맞는 주제로 지원사업을 탐색합니다.</p></div><div><span>02</span><strong>선택적으로 조건 입력</strong><p>지역·연령 등을 내 기기에만 저장해 비교합니다.</p></div><div><span>03</span><strong>공식 공고에서 신청</strong><p>지원 조건과 신청 기간을 기관 원문에서 확인합니다.</p></div></div>
     </section>
+
+    <section class="container faq-section" aria-labelledby="faq-title">
+      <div class="faq-head"><span class="overline">BENEFIT FAQ</span><h2 id="faq-title">정부지원금·복지 혜택 찾기, 자주 묻는 질문</h2><p>정부24·기업마당 공고를 어떻게 찾고 확인하는지 먼저 살펴보세요.</p></div>
+      <div class="faq-list">
+        <div class="faq-item"><h3>정부지원금은 어디서 찾아야 하나요?</h3><p>이 서비스에서는 정부24와 기업마당에 올라온 공식 공고를 모아 한 번에 검색할 수 있습니다. 출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·정책자금 6가지 주제로 나눠 보여줍니다.</p></div>
+        <div class="faq-item"><h3>회원가입이나 주민등록번호 입력이 필요한가요?</h3><p>아니요. 로그인 없이 바로 검색할 수 있고 주민등록번호·사업자등록번호는 받지 않습니다. 내 조건(지역·연령·자녀)은 서버가 아니라 지금 쓰는 기기에만 저장됩니다.</p></div>
+        <div class="faq-item"><h3>내 조건에 맞는 혜택만 볼 수 있나요?</h3><p>지역·출생연도·가구원 수·자녀 수·소득 기준을 입력하면 조건에 맞는 공고를 먼저 보여줍니다. 조건을 비워두면 전체 혜택을 봅니다.</p></div>
+        <div class="faq-item"><h3>신청 자격이 되는지 확정해 주나요?</h3><p>아니요. 이 서비스의 필터와 매칭은 후보를 좁히는 탐색 도구이고, 실제 자격과 지원금 수령 여부는 공식 기관이 결정합니다. 최종 확인은 공고 원문에서 하세요.</p></div>
+        <div class="faq-item"><h3>마감된 공고도 보이나요?</h3><p>신청기간이 끝난 것으로 확인된 공고는 기본으로 제외합니다. 다만 신청기간이 표시되지 않은 공고는 마감으로 단정하지 않고 '확인 필요'로 함께 보여줍니다.</p></div>
+        <div class="faq-item"><h3>정부가 운영하는 사이트인가요?</h3><p>아닙니다. 정부24·기업마당 등 공공데이터를 활용한 민간 정보 탐색 서비스이며, 정부·공공기관이 운영하는 사이트가 아닙니다.</p></div>
+      </div>
+      <nav class="faq-related" aria-label="함께 보면 좋은 서비스">
+        <span>함께 보면 좋은 서비스</span>
+        <a href="/macro/">경제지표지도 — 공포탐욕지수·VIX·버핏지수</a>
+        <a href="/card/">이달의 카드지도 — 카드 발급 캐시백 TOP 5</a>
+        <a href="/cal/">한번에 계산기 — 연봉 실수령액·이자·부동산 세금</a>
+        <a href="/air/">마일지도 — 대한항공 보너스 좌석 조회</a>
+        <a href="/hotel/">힐튼포숙지도 — 포인트 숙박·주말숙박권</a>
+        <a href="/map/">한입지도 — 미슐랭 맛집·숙소 지도</a>
+      </nav>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="container footer-inner"><div><a class="site-brand" href={base + '/'}><span class="brand-mark"><Leaf size={20}/></span><span>혜택찾기<span class="brand-dot">.</span></span></a><p>좋은 정보를 더 쉽게, 필요한 혜택을 더 가까이.</p></div><div class="footer-links"><a href={base + '/privacy/'}>개인정보 처리방침 (초안)</a><a href="#results">혜택 탐색</a><a href="/about/">사이트 소개</a><a href="/editorial-policy/">콘텐츠 작성 원칙</a><a href="/contact/">문의·오류 제보</a><a href="/privacy/">쓸모있는 모음.zip 개인정보처리방침</a><button onclick={()=>profileOpen=true}>내 정보 관리</button></div></div><div class="container footer-bottom">정부·공공기관 공식 운영 서비스가 아닙니다. 정보의 정확성과 최종 자격은 해당 기관의 최신 공고를 확인하세요. © 2026 혜택찾기</div></footer>

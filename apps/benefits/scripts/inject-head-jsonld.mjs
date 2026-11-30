@@ -13,6 +13,44 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const SITE = 'https://dailyfoodfighter.com';
 
+// 본문(FAQ 섹션)과 같은 문구를 그대로 넣는다. 본문과 어긋나면 리치 결과 대상에서 빠진다.
+const BENEFITS_FAQ = [
+  {
+    q: '정부지원금은 어디서 찾아야 하나요?',
+    a: '이 서비스에서는 정부24와 기업마당에 올라온 공식 공고를 모아 한 번에 검색할 수 있습니다. 출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·정책자금 6가지 주제로 나눠 보여줍니다.'
+  },
+  {
+    q: '회원가입이나 주민등록번호 입력이 필요한가요?',
+    a: '아니요. 로그인 없이 바로 검색할 수 있고 주민등록번호·사업자등록번호는 받지 않습니다. 내 조건(지역·연령·자녀)은 서버가 아니라 지금 쓰는 기기에만 저장됩니다.'
+  },
+  {
+    q: '내 조건에 맞는 혜택만 볼 수 있나요?',
+    a: '지역·출생연도·가구원 수·자녀 수·소득 기준을 입력하면 조건에 맞는 공고를 먼저 보여줍니다. 조건을 비워두면 전체 혜택을 봅니다.'
+  },
+  {
+    q: '신청 자격이 되는지 확정해 주나요?',
+    a: '아니요. 이 서비스의 필터와 매칭은 후보를 좁히는 탐색 도구이고, 실제 자격과 지원금 수령 여부는 공식 기관이 결정합니다. 최종 확인은 공고 원문에서 하세요.'
+  },
+  {
+    q: '마감된 공고도 보이나요?',
+    a: "신청기간이 끝난 것으로 확인된 공고는 기본으로 제외합니다. 다만 신청기간이 표시되지 않은 공고는 마감으로 단정하지 않고 '확인 필요'로 함께 보여줍니다."
+  },
+  {
+    q: '정부가 운영하는 사이트인가요?',
+    a: '아닙니다. 정부24·기업마당 등 공공데이터를 활용한 민간 정보 탐색 서비스이며, 정부·공공기관이 운영하는 사이트가 아닙니다.'
+  }
+];
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  '@id': `${SITE}/benefits/#faq`,
+  mainEntity: BENEFITS_FAQ.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a }
+  }))
+};
+
 const pages = [
   {
     file: 'build/index.html',
@@ -46,7 +84,8 @@ const pages = [
             { '@type': 'ListItem', position: 1, name: '쓸모있는 모음.zip', item: `${SITE}/` },
             { '@type': 'ListItem', position: 2, name: '혜택찾기', item: `${SITE}/benefits/` }
           ]
-        }
+        },
+        faqJsonLd
       ]
     },
     required: [
@@ -62,7 +101,10 @@ const pages = [
       'name="twitter:title"',
       'name="twitter:description"',
       'name="twitter:image"'
-    ]
+    ],
+    visibleText: BENEFITS_FAQ.map(({ q, a }) => q).concat([
+      '정부24와 기업마당에 올라온 공식 공고를 모아 한 번에 검색할 수 있습니다.'
+    ])
   },
   {
     file: 'build/privacy/index.html',
@@ -107,10 +149,19 @@ for (const page of pages) {
   }
 
   const head = html.slice(0, headEnd);
+  const visible = html.slice(headEnd);
   const missing = page.required.filter((needle) => !head.includes(needle));
   if (missing.length) {
     console.error(`META MISSING in ${page.file}: ${missing.join(', ')}`);
     failed = true;
+  }
+  // 구조화 데이터의 질문·답변이 본문에도 그대로 있는지 확인한다(FAQPage 가이드 준수).
+  if (page.visibleText) {
+    const notRendered = page.visibleText.filter((text) => !visible.includes(text));
+    if (notRendered.length) {
+      console.error(`FAQ TEXT NOT VISIBLE in ${page.file}: ${notRendered.join(' / ')}`);
+      failed = true;
+    }
   }
 
   if (!head.includes('application/ld+json')) {
