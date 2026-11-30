@@ -117,8 +117,10 @@ curl -s https://dailyfoodfighter.com/api/air/worker-status | python3 -m json.too
   "stopped_at": "2026-11-30T16:54:33.000Z", "resumed_at": null,
   "pending": 23, "processing": 0, "reported_at": "2026-11-30T07:54:40.000Z",
   "stale_seconds": 120,
-  "message": "웹큐 워커 정지: WORKER_STOP:VERIFICATION_FAILED — 2026-11-30T16:54:33.000Z (대기 23건)" }
+  "message": "웹큐 워커 정지: WORKER_STOP:VERIFICATION_FAILED — 2026-11-30 16:54:33 KST (대기 23건)" }
 ```
+
+- `stopped_at`·`reported_at` 은 UTC ISO(Z)로 저장하고, 사람이 읽는 `message` 는 KST(`YYYY-MM-DD HH:MM:SS KST`)로 보여 준다.
 
 - `state` 는 `running`(가동·15분 heartbeat) / `stopped`(멈춤) / `unknown`(보고 없음)이다.
   `running` 이어도 `stale_seconds` 가 30분을 넘고 `pending` 이 남아 있으면 워커가 조용히 죽은 것으로 본다.
