@@ -109,6 +109,9 @@ layout: default
       </ul>
     </div>
 
+    {%- comment -%} 쓸모있는 모음.zip 도구 크로스링크 — 글을 다 읽은 지점에서 서비스 7종으로 내부 링크 {%- endcomment -%}
+    {% include tool-links.html variant="post" lang=page.lang %}
+
     <div class="post-nav-share">
       <a href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" class="btn-back">{% if page.lang == 'en' %}← Back to All Posts{% else %}← 목록으로 돌아가기{% endif %}</a>
     </div>

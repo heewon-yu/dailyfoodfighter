@@ -1,0 +1,44 @@
+{%- comment -%}
+  쓸모있는 모음.zip 도구 크로스링크 (2026-11-30)
+  블로그 글 하단과 목록 페이지에서 같은 사이트의 서비스 7종(/cal/ /map/ /air/ /hotel/ /card/ /macro/ /benefits/)으로
+  내부 링크를 보낸다. 사용: include tool-links.html variant="post" lang="ko"
+  variant는 제목 태그만 바꾼다(post=h3, page=h2). lang을 주지 않으면 page.lang을 따른다.
+{%- endcomment -%}
+{%- assign tl_lang = include.lang | default: page.lang -%}
+{%- assign tl_variant = include.variant | default: 'post' -%}
+{%- if tl_variant == 'page' -%}{%- assign tl_heading = 'h2' -%}{%- else -%}{%- assign tl_heading = 'h3' -%}{%- endif -%}
+{%- if tl_lang == 'en' -%}
+<section class="tool-links" aria-labelledby="tool-links-title">
+  <div class="tool-links__head">
+    <{{ tl_heading }} class="tool-links__title" id="tool-links-title">🧰 Free tools on this site</{{ tl_heading }}>
+    <a class="tool-links__all" href="{{ '/' | relative_url }}">All menus →</a>
+  </div>
+  <p class="tool-links__lead">Every tool below is free and needs no sign-up. The interface is in Korean, and the numbers are the live ones we check ourselves.</p>
+  <ul class="tool-links__grid">
+    <li><a class="tool-links__item" href="{{ '/cal/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🧮</span><span class="tool-links__body"><span class="tool-links__name">12 everyday calculators</span><span class="tool-links__desc">Calories, currency, salary, Korean age</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/map/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🍽️</span><span class="tool-links__body"><span class="tool-links__name">Restaurant &amp; stay map</span><span class="tool-links__desc">YouTube food spots, Michelin, hotels</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/air/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">✈️</span><span class="tool-links__body"><span class="tool-links__name">Korean Air award seat map</span><span class="tool-links__desc">Remaining business and first seats</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/hotel/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🏨</span><span class="tool-links__body"><span class="tool-links__name">Hilton point stays</span><span class="tool-links__desc">Points versus cash, weekend certificates</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/card/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">💳</span><span class="tool-links__body"><span class="tool-links__name">Monthly card map</span><span class="tool-links__desc">Card benefits compared by category</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/macro/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">📈</span><span class="tool-links__body"><span class="tool-links__name">Macro dashboard</span><span class="tool-links__desc">VIX, fear &amp; greed, yields, FX</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/benefits/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🎁</span><span class="tool-links__body"><span class="tool-links__name">Korean benefit finder</span><span class="tool-links__desc">Government support matched to you</span></span></a></li>
+  </ul>
+</section>
+{%- else -%}
+<section class="tool-links" aria-labelledby="tool-links-title">
+  <div class="tool-links__head">
+    <{{ tl_heading }} class="tool-links__title" id="tool-links-title">🧰 쓸모있는 모음.zip 바로가기</{{ tl_heading }}>
+    <a class="tool-links__all" href="{{ '/' | relative_url }}">전체 메뉴 →</a>
+  </div>
+  <p class="tool-links__lead">재료를 고르고 계산하다 막히면, 같은 사이트의 무료 도구에서 바로 확인하세요. 회원가입 없이 씁니다.</p>
+  <ul class="tool-links__grid">
+    <li><a class="tool-links__item" href="{{ '/cal/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🧮</span><span class="tool-links__body"><span class="tool-links__name">한번에 계산기 12종</span><span class="tool-links__desc">칼로리·환율·급여·만 나이</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/map/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🍽️</span><span class="tool-links__body"><span class="tool-links__name">한입지도</span><span class="tool-links__desc">유튜브 맛집·미슐랭·숙소 지도</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/air/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">✈️</span><span class="tool-links__body"><span class="tool-links__name">마일지도</span><span class="tool-links__desc">대한항공 보너스 좌석 조회</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/hotel/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🏨</span><span class="tool-links__body"><span class="tool-links__name">힐튼포숙지도</span><span class="tool-links__desc">포인트 숙박과 현금가 비교</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/card/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">💳</span><span class="tool-links__body"><span class="tool-links__name">이달의 카드지도</span><span class="tool-links__desc">카드 혜택·전월실적 TOP 5</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/macro/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">📈</span><span class="tool-links__body"><span class="tool-links__name">경제지표지도</span><span class="tool-links__desc">VIX·미국채·환율·김프 한 화면</span></span></a></li>
+    <li><a class="tool-links__item" href="{{ '/benefits/' | relative_url }}"><span class="tool-links__emoji" aria-hidden="true">🎁</span><span class="tool-links__body"><span class="tool-links__name">복지·정부지원 찾기</span><span class="tool-links__desc">내 조건에 맞는 지원금 검색</span></span></a></li>
+  </ul>
+</section>
+{%- endif -%}

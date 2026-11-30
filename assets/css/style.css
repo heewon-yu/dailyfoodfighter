@@ -1710,3 +1710,27 @@ body {
     min-height: 360px;
   }
 }
+
+/* ── 쓸모있는 모음.zip 도구 크로스링크 (블로그 글 하단·목록 페이지) — 2026-11-30 ──
+   글을 다 읽은 지점에서 같은 사이트의 서비스 7종으로 내부 링크를 보낸다.
+   사이트 공통 팔레트(그레이·화이트·#e5e7eb 보더)만 쓰고, 본문·광고 슬롯 레이아웃은 건드리지 않는다. */
+.tool-links { margin: 2.5rem 0 1.5rem; padding: 20px 20px 18px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fafafa; }
+.tool-links__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.tool-links__title { margin: 0; color: #18181b; font-size: 1.06rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.45; }
+.tool-links__all { flex: 0 0 auto; color: #52525b; font-size: .82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.tool-links__all:hover { color: #18181b; text-decoration: underline; text-underline-offset: 3px; }
+.tool-links__lead { margin: 0 0 14px; color: #71717a; font-size: .86rem; line-height: 1.6; }
+.tool-links__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tool-links__item { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; text-decoration: none; transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+.tool-links__item:hover { border-color: #a1a1aa; transform: translateY(-1px); box-shadow: 0 2px 6px rgba(24, 24, 27, .06); }
+.tool-links__item:focus-visible { outline: 3px solid rgba(39, 39, 42, .42); outline-offset: 3px; }
+.tool-links__emoji { flex: 0 0 auto; font-size: 1.2rem; line-height: 1; }
+.tool-links__body { display: flex; min-width: 0; flex-direction: column; line-height: 1.35; }
+.tool-links__name { color: #18181b; font-size: .9rem; font-weight: 700; }
+.tool-links__desc { color: #71717a; font-size: .76rem; }
+@media (max-width: 640px) {
+  .tool-links { margin-top: 2rem; padding: 16px 14px 14px; }
+  .tool-links__title { font-size: 1rem; }
+  .tool-links__grid { grid-template-columns: 1fr; }
+  .tool-links__desc { font-size: .78rem; }
+}
