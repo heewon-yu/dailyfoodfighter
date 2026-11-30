@@ -53,7 +53,7 @@
 - [ ] 깻잎 (Perilla Leaf)
 - [ ] 콩나물 (Soybean Sprout)
 - [ ] 숙주나물 (Mung Bean Sprout)
-- [ ] 미나리 (Water Dropwort)
+- [x] 미나리 (Water Dropwort) - 2026-12-01 한/영 발행완료
 - [x] 비트 (Beetroot) - 2026-11-15 한/영 발행완료
 - [x] 연근 (Lotus Root) - 2026-11-21 한/영 발행완료
 - [ ] 우엉 (Burdock Root)
@@ -94,7 +94,7 @@
 - [ ] 조기/굴비 (Yellow Croaker)
 - [x] 삼치 (Spanish Mackerel) - 2026-11-21 한/영 발행완료
 - [ ] 갈치 (Hairtail)
-- [ ] 명태/북어/황태 (Pollock)
+- [x] 명태/북어/황태 (Pollock) - 2026-12-01 한/영 발행완료
 - [x] 오징어 (Squid) - 2026-11-13 한/영 발행완료
 - [x] 문어 (Octopus) - 2026-11-27 한/영 발행완료
 - [ ] 낙지 (Small Octopus)
