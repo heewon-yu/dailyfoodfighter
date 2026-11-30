@@ -1350,15 +1350,18 @@ img { max-width: 100%; }
 }
 .route-head__stamp { text-align: right; }
 
-@media (max-width: 560px) {
+@media (max-width: 720px) {
   .route-head { gap: 8px; }
   .route-head__main { flex: 1 1 100%; }
-  .route-head__title { font-size: 18px; margin: 3px 0 5px; }
   .route-head__side {
     flex-direction: row; flex-wrap: wrap; align-items: center;
     width: 100%; gap: 8px 10px;
   }
   .route-head__stamp { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .route-head__title { font-size: 18px; margin: 3px 0 5px; }
 }
 
 @media (max-width: 380px) {
