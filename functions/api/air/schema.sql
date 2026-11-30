@@ -101,3 +101,30 @@ CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_key
 
 CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requested
   ON air_refresh_queue (requested_at);
+
+-- ─────────────────────────────────────────────────────────────────────────
+-- 수집 워커 상태 (2026-11-30)
+--   집 아이맥의 웹 재조회 큐 워커(queue_worker.py)가 403·429·캡차·UI 검증 실패 등으로
+--   멈출 때 마지막 사유·시각을 여기에 한 행으로 남긴다. 밖에서는 토큰 없이
+--   `GET /api/air/worker-status` 로 확인한다(개인정보·토큰은 저장하지 않는다).
+--   · state       : running(가동·heartbeat) | stopped(멈춤)
+--   · reason/detail : 정리된 사유 코드·짧은 문맥(각 120·300자, 토큰 모양 문자열은 [redacted])
+--   · stopped_at  : 멈춘 시각(보고에 없으면 보고 시각)
+--   · resumed_at  : 마지막으로 running 을 보고한 시각
+--   · pending/processing : 보고 시점 큐 상태(모르면 NULL)
+--   · reported_at : 마지막 보고 시각(heartbeat 15분 간격) — 오래되면 워커가 조용히 죽은 것
+--   워커 한 대뿐이라 worker 를 기본키로 둔다(행 하나).
+--   이 함수는 테이블이 없으면 스스로 CREATE TABLE IF NOT EXISTS 로 만든다.
+CREATE TABLE IF NOT EXISTS air_worker_status (
+  worker       TEXT PRIMARY KEY,
+  state        TEXT NOT NULL,
+  reason       TEXT,
+  detail       TEXT,
+  stopped_at   TEXT,
+  resumed_at   TEXT,
+  pending      INTEGER,
+  processing   INTEGER,
+  protocol     INTEGER,
+  reported_at  TEXT NOT NULL,
+  updated_at   TEXT NOT NULL
+);

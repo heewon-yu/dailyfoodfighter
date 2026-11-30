@@ -93,6 +93,44 @@ POST /api/air/refresh-queue            # { "id":12, "status":"done"|"failed", "e
 워커 구현·실행법: `heewon-yu/milemap-collector` 의 `scripts/live_dom_collector/queue_worker.py`,
 `docs/DAILY_INCREMENTAL_0905.md` 「웹 재조회 큐 워커」 절.
 
+## 워커 상태 보고 (`air_worker_status`)
+
+집 아이맥의 큐 워커가 **멈출 때**(403·429·캡차·UI 검증 실패, 큐 인증 실패 등) 마지막 사유와
+시각을 남긴다. 밖에서는 토큰 없이 조회하고, 쓰기는 워커만(같은 `AIR_INGEST_TOKEN`) 한다.
+
+```
+GET  /api/air/worker-status                        # 공개 — 밖에서 멈춤 사유 확인
+POST /api/air/worker-status                        # Bearer $AIR_INGEST_TOKEN
+```
+
+```sh
+# 밖에서 한 줄 확인 (토큰 불필요)
+curl -s https://dailyfoodfighter.com/api/air/worker-status | python3 -m json.tool
+```
+
+응답(공개) 예:
+
+```json
+{ "ok": true, "worker": "queue_worker", "state": "stopped",
+  "reason": "WORKER_STOP:VERIFICATION_FAILED",
+  "detail": "stop_at=2026-11-30T16:54:33+09:00",
+  "stopped_at": "2026-11-30T16:54:33.000Z", "resumed_at": null,
+  "pending": 23, "processing": 0, "reported_at": "2026-11-30T07:54:40.000Z",
+  "stale_seconds": 120,
+  "message": "웹큐 워커 정지: WORKER_STOP:VERIFICATION_FAILED — 2026-11-30T16:54:33.000Z (대기 23건)" }
+```
+
+- `state` 는 `running`(가동·15분 heartbeat) / `stopped`(멈춤) / `unknown`(보고 없음)이다.
+  `running` 이어도 `stale_seconds` 가 30분을 넘고 `pending` 이 남아 있으면 워커가 조용히 죽은 것으로 본다.
+- `reason`·`detail` 은 각 120·300자로 자르고, 제어문자를 지우며, `Bearer`·`token=`·32자 이상
+  토큰 모양 문자열은 `[redacted]` 로 가린다. 개인정보·호스트명·토큰은 저장하지 않는다.
+- 보고 본문: `{ state:"stopped"|"running", reason?, detail?, stopped_at?, pending?, processing?, protocol? }`
+- `running` 보고는 이전 사유를 지우고 `resumed_at` 을 남긴다 — 워커를 재시작하면 화면도 정상으로 돌아온다.
+- 테이블이 없으면(Pages 시크릿에 D1 만 있고 schema.sql 을 아직 적용하지 않은 경우) 함수가
+  `CREATE TABLE IF NOT EXISTS` 로 한 번 만든다. 미리 적용하려면:
+  `npx wrangler d1 execute air-db --remote --file=functions/api/air/schema.sql`
+- 테스트: `node tests/air-d1/test-worker-status.mjs`
+
 ---
 
 ## D1 읽기 예산 (2026-11-28 — 무료 일일 500만 행 한도 대응)
