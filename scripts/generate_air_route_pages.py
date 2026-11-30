@@ -978,7 +978,7 @@ def render_index_block(records: list[dict], airports: dict) -> str:
             f"""<h3 style="font-size:16px;margin:22px 0 8px;color:#0f2340">{esc(label)} <span class="air-count" style="font-weight:400;color:#64748b;font-size:13px">{len(rows)}개 노선</span></h3>
     <div class="air-table-wrap">
       <table class="air-table">
-        <thead><tr><th scope="col">노선</th><th scope="col" class="num">프레스티지 편도(평수기)</th><th scope="col" class="num">13개월 중 좌석 확인</th></tr></thead>
+        <thead><tr><th scope="col">노선</th><th scope="col" class="num">프레스티지 편도(평수기, 마일)</th><th scope="col" class="num">13개월 중 좌석 확인</th></tr></thead>
         <tbody>
           {''.join(body_rows)}
         </tbody>
@@ -989,6 +989,7 @@ def render_index_block(records: list[dict], airports: dict) -> str:
     total = len(records)
     return f"""{ROUTE_INDEX_START}
 <section class="air-section" id="air-route-list" aria-labelledby="air-route-list-title">
+  <style>#air-route-list .cell-sub{{display:block;font-size:11.5px;font-weight:400;color:#94a3b8;margin-top:2px}}</style>
   <h2 id="air-route-list-title">대한항공 직항 노선 전체 {total}개 — 노선별 보너스 좌석</h2>
   <p style="font-size:14.5px;color:#475569;line-height:1.8;margin:0 0 6px">대한항공 직항 국제선 도시 노선 {total}곳을 한 목록에 모았습니다. 노선을 누르면 그 노선의 공제표(일반석·프레스티지·일등석 편도/왕복), 성수기 기간, 2026년 11월~2027년 11월 13개월 월별 잔여석 표를 볼 수 있습니다. '13개월 중 좌석 확인'은 프레스티지 보너스 좌석 표식이 하루 이상 확인된 달과 날짜 수입니다.</p>
   {''.join(blocks)}
