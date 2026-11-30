@@ -262,7 +262,9 @@ FOOTER = """<footer style="max-width:1120px;margin:36px auto 0;padding:20px 20px
 </footer>"""
 
 ROUTE_CSS = """<style>
-.route-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0}
+.route-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+@media(max-width:900px){.route-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.route-facts{grid-template-columns:1fr}}
 .route-fact{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px}
 .route-fact b{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-bottom:4px}
 .route-fact span{font-size:15px;font-weight:700;color:#0f2340}
