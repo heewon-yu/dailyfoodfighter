@@ -65,6 +65,55 @@
   en_title: Four free browser games — 300 Seconds, Scalping King, Beat Classic, Hormuz Escape
   en_description: "Free browser games that run without installing anything, with daily rankings and both mobile and desktop layouts."
 
+- url: /macro/vix/
+  updated: 2026-12-01
+  ko_title: VIX 공포지수 — 뜻, 구간별 해석과 활용
+  ko_description: "VIX 공포지수의 계산 원리와 12·20·30 구간별 해석, 실현변동성·선물 기간구조와 함께 보는 체크리스트를 정리했습니다."
+  en_title: VIX fear index — meaning, brackets and how to read it
+  en_description: "How the VIX is calculated, what its brackets mean, and how to read it with realised volatility and futures term structure."
+
+- url: /macro/buffett-indicator/
+  updated: 2026-12-01
+  ko_title: 버핏지수 — 시총/GDP 비율로 보는 밸류에이션
+  ko_description: "버핏지수의 계산법과 구간별 해석, 100% 기준이 그대로 쓰이지 않는 이유와 한계를 정리했습니다."
+  en_title: Buffett indicator — market cap to GDP valuation
+  en_description: "How the Buffett indicator is calculated, how its brackets read, and why the 100% line is no longer a fixed rule."
+
+- url: /macro/us-10y-yield/
+  updated: 2026-12-01
+  ko_title: 미국 10년물 국채금리 — 뜻과 주가·환율·대출 영향
+  ko_description: "미국 10년물 국채금리를 움직이는 요인과 실질금리 읽는 법, 구간별 해석과 체크리스트를 정리했습니다."
+  en_title: US 10-year Treasury yield — what it means for stocks and FX
+  en_description: "What moves the US 10-year yield, how to read real yields, and how it feeds into stocks, the dollar and loans."
+
+- url: /macro/high-yield-spread/
+  updated: 2026-12-01
+  ko_title: 하이일드 스프레드 — 신용경계를 보여주는 지표
+  ko_description: "하이일드 스프레드(OAS)의 계산 원리와 구간별 해석, 주식보다 먼저 움직이는 이유와 체크리스트를 정리했습니다."
+  en_title: High-yield spread — reading credit stress early
+  en_description: "How the high-yield OAS is calculated, what its brackets mean, and why credit often moves before equities."
+
+- url: /macro/fed-rate/
+  updated: 2026-12-01
+  ko_title: 미국 기준금리(FOMC) — 목표 범위와 사이클 해석
+  ko_description: "FOMC 기준금리와 실효금리(EFFR), 실질 정책금리, 사이클 단계별 해석과 한국 경제로 이어지는 경로를 정리했습니다."
+  en_title: Fed funds rate — target range and cycle stages
+  en_description: "The FOMC target range, EFFR, the real policy rate, and how each stage of the cycle usually plays out."
+
+- url: /macro/kimchi-premium/
+  updated: 2026-12-01
+  ko_title: 김치프리미엄(김프) — 계산 원리와 구간 해석
+  ko_description: "김치프리미엄 계산식과 발생 원인, 2%·5% 구간 기준, 차익거래 신호로 접근하면 안 되는 이유를 정리했습니다."
+  en_title: Kimchi premium — how it is calculated and when it widens
+  en_description: "The kimchi premium formula, why it exists, what its brackets mean, and why it is not a free arbitrage signal."
+
+- url: /macro/dollar-gold-oil/
+  updated: 2026-12-01
+  ko_title: 달러인덱스·금값·WTI 유가 — 세 지표 함께 읽기
+  ko_description: "달러인덱스와 금, WTI 유가의 뜻과 서로 얽히는 구조, 구간별 해석과 실전 체크리스트를 정리했습니다."
+  en_title: Dollar index, gold and WTI — reading them together
+  en_description: "What the dollar index, gold and WTI each measure, how they interact, and a practical checklist."
+
 - url: /benefits/
   updated: 2026-11-28
   ko_title: 혜택찾기 — 정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색

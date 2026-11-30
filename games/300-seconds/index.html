@@ -108,6 +108,13 @@ button,input,select{font-family:var(--font)}button{cursor:pointer}.app{width:min
   <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://dailyfoodfighter.com/games/300-seconds/#faq","mainEntity":[
+{"@type":"Question","name":"300초 추리게임은 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네, 무료입니다. 설치나 회원가입 없이 브라우저에서 바로 플레이할 수 있고, 닉네임은 오늘의 TOP5에 기록을 올리기 위해 브라우저에만 저장됩니다."}},
+{"@type":"Question","name":"단서는 몇 번까지 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"사건 하나에 1회, 한 판 전체에 3회까지 쓸 수 있습니다. 한 사건에서 단서를 쓰면 그 사건에서는 더 볼 수 없고, 게임 전체 한도를 넘으면 버튼이 비활성화됩니다."}},
+{"@type":"Question","name":"점수와 최고기록은 언제 초기화되나요?","acceptedAnswer":{"@type":"Answer","text":"한국 시간 날짜가 바뀌면 나의 최고기록과 오늘의 사건이 새로 시작됩니다. 한 판은 300초이고, 정답 1개당 100점이 쌓이는 방식이라 점수는 해결한 사건 수에 비례합니다."}}
+]}
+</script>
 </head>
 <body>
 <div class="app">
@@ -122,6 +129,51 @@ button,input,select{font-family:var(--font)}button{cursor:pointer}.app{width:min
     <div class="register"><input id="nickname" maxlength="12" autocomplete="nickname" placeholder="닉네임 2~12자"><button id="saveNick" class="btn dark">저장</button></div>
     <div class="categoryRow"><select id="categoryFilter" class="categorySelect"><option value="all">전체 카테고리 · 무작위</option></select><button id="categoryStart" class="btn dark">선택 시작</button></div>
     <div class="dashboard"><div class="noir-frame miniCard"><div class="miniLabel">나의 최고기록</div><div id="homeBest" class="miniValue">0점</div><div id="homeBestSub" class="empty">아직 기록 없음</div></div><div class="noir-frame miniCard"><div class="miniLabel">현재 문제은행</div><div id="homeBankCount" class="miniValue">100</div><div class="empty">사건</div></div></div>
+    <section class="seoGuide" id="game-guide" aria-labelledby="guide-title">
+<style>
+.seoGuide{max-width:760px;margin:26px auto 0;padding:20px 18px;border:1px solid #2b2b2b;border-radius:14px;background:linear-gradient(180deg,#12161c,#0a0d11);color:var(--ink)}
+.seoGuide h2{margin:22px 0 8px;font-size:17px;line-height:1.4;color:var(--gold2);letter-spacing:-.01em}
+.seoGuide h2:first-of-type{margin-top:0}
+.seoGuide p{margin:0 0 8px;font-size:13.5px;line-height:1.78;color:#cfc4b2}
+.seoGuide ul{margin:0 0 10px;padding-left:18px}
+.seoGuide li{margin:4px 0;font-size:13.5px;line-height:1.7;color:#cfc4b2}
+.seoGuide strong{color:#f1d291}
+.seoGuide details{border-top:1px solid #2b2b2b;padding:10px 0 2px}
+.seoGuide details:last-of-type{border-bottom:1px solid #2b2b2b}
+.seoGuide summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--gold2);line-height:1.55}
+.seoGuide summary::marker{color:var(--gold)}
+.seoGuide details p{margin:7px 0 2px}
+.seoGuide__back{margin:16px 0 0;font-size:12.5px}
+.seoGuide__back a{color:var(--gold2)}
+@media(max-width:700px){.seoGuide{margin-top:20px;padding:16px 13px}.seoGuide p,.seoGuide li{font-size:13px;line-height:1.72}}
+</style>
+      <h2 id="guide-title">300초 추리게임, 어떤 게임인가요</h2>
+      <p>300초 추리게임은 5분 동안 사건 하나를 붙잡고 사정을 추리하는 브라우저 게임입니다. 시작 버튼을 누르면 300초 카운트다운이 흐르고, 제한 시간이 끝날 때까지 최대한 많은 사건을 해결하면 됩니다. 설치나 회원가입 없이 휴대폰과 PC 브라우저에서 바로 플레이할 수 있습니다.</p>
+      <p>사건은 짧은 이야기와 네 개의 보기로 이루어져 있습니다. 이야기 속 단서를 읽고 가장 그럴듯한 답을 고르면 되고, 한 사건을 해결하면 다음 사건이 이어집니다. 문제는 무작위로 섞이지만 <strong>오늘의 사건</strong>은 날짜마다 같은 순서로 나와서 친구와 점수를 비교할 수 있습니다.</p>
+      <h2>게임 규칙과 점수 계산</h2>
+      <ul>
+        <li>한 판 300초 — 카운트다운이 0이 되면 수사가 종료됩니다.</li>
+        <li>정답 1개당 100점 — 틀려도 점수가 깎이지는 않지만, 다시 고르는 동안 시간이 줄어듭니다.</li>
+        <li>단서는 사건당 1회, 게임 전체 3회 — 막힐 때만 쓰는 편이 유리합니다.</li>
+        <li>사건은 100건 문제은행에서 출제 — 카테고리를 고르면 그 분야 문제만 나옵니다.</li>
+        <li>수사 종료를 누르면 그때까지의 점수로 기록이 저장됩니다.</li>
+      </ul>
+      <h2>조작 방법</h2>
+      <ul>
+        <li>시작 — 첫 화면에서 닉네임을 저장한 뒤 '추리 시작'을 누릅니다. 카테고리를 골랐다면 '선택 시작'을 누릅니다.</li>
+        <li>정답 고르기 — 보기 A~D 중 하나를 누르면 바로 채점됩니다.</li>
+        <li>단서 보기 — '단서 보기'를 누르면 결정적 힌트 한 줄이 열립니다.</li>
+        <li>다음 사건 — 정답을 맞히면 '다음 사건' 버튼이 나타납니다.</li>
+        <li>기록·랭킹 — 첫 화면에서 나의 최고기록과 오늘의 TOP5를 확인합니다.</li>
+      </ul>
+      <h2>점수를 높이는 팁</h2>
+      <p>점수는 해결한 사건 수에만 비례하므로 오래 고민하기보다 정확하게 많이 넘기는 편이 유리합니다. 보기에서 이야기와 어긋나는 표현을 먼저 지우고, 남은 후보 중 사건의 동기와 가장 자연스럽게 맞는 것을 고르세요.</p>
+      <p>단서는 세 번뿐이니 첫 사건에서는 아끼고, 시간이 얼마 남지 않았을 때 몰아 쓰는 편이 좋습니다. 익숙한 카테고리를 먼저 고르는 것도 방법입니다. 오늘의 사건은 날짜가 바뀌면 새로 열리므로, 하루 한 판씩 기록을 이어가는 재미도 있습니다.</p>
+      <details><summary>300초 추리게임은 무료인가요?</summary><p>무료입니다. 설치나 회원가입 없이 브라우저에서 바로 플레이할 수 있고, 닉네임은 오늘의 TOP5에 기록을 올리기 위해 브라우저에만 저장됩니다.</p></details>
+      <details><summary>단서는 몇 번까지 쓸 수 있나요?</summary><p>사건 하나에 1회, 한 판 전체에 3회까지입니다. 한 사건에서 단서를 쓰면 그 사건에서는 더 볼 수 없고, 전체 한도를 넘으면 버튼이 비활성화됩니다.</p></details>
+      <details><summary>점수와 최고기록은 언제 초기화되나요?</summary><p>한국 시간 날짜가 바뀌면 나의 최고기록과 오늘의 사건이 새로 시작됩니다. 한 판은 300초이고 정답 1개당 100점이 쌓이는 방식이라, 점수는 해결한 사건 수에 비례합니다.</p></details>
+      <p class="seoGuide__back"><a href="/games/">← 다른 웹게임 보기</a></p>
+    </section>
     <div class="footerNote">300초 · MYSTERY SURVIVAL</div>
   </section>
 
