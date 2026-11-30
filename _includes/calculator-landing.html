@@ -3,12 +3,40 @@
 
   <header class="air-hero calculator-guide__hero">
     <p class="air-hero__eyebrow">{{ guide.category | escape }} · 생활 계산 도구</p>
-    <h1>{{ guide.icon }} {{ guide.heading | escape }}</h1>
+    <h1>{{ guide.icon }} {{ guide.h1 | default: guide.heading | escape }}</h1>
     <p class="calculator-guide__intro">{{ guide.intro | escape }}</p>
     <a class="calculator-guide__action" href="/cal/#{{ page.calculator_guide }}">{{ guide.heading | escape }} 바로 사용</a>
   </header>
+  {% if guide.principle %}
+  <section class="guide-panel" aria-labelledby="calculator-guide-principle">
+    <h2 id="calculator-guide-principle">{{ guide.principle.heading | escape }}</h2>
+    {% for paragraph in guide.principle.paragraphs %}<p>{{ paragraph | escape }}</p>{% endfor %}
+  </section>
+  {% endif %}
+  {% if guide.rates %}
+  <section class="guide-panel" aria-labelledby="calculator-guide-rates">
+    <h2 id="calculator-guide-rates">{{ guide.rates.heading | escape }}</h2>
+    {% if guide.rates.intro %}<p class="guide-panel__lead">{{ guide.rates.intro | escape }}</p>{% endif %}
+    <div class="guide-table-wrap"><table class="guide-table"><thead><tr>{% for column in guide.rates.columns %}<th scope="col">{{ column | escape }}</th>{% endfor %}</tr></thead><tbody>{% for row in guide.rates.rows %}<tr>{% for cell in row %}{% if forloop.first %}<th scope="row">{{ cell | escape }}</th>{% else %}<td>{{ cell | escape }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    {% if guide.rates.note %}<p class="guide-panel__note">{{ guide.rates.note | escape }}</p>{% endif %}
+  </section>
+  {% endif %}
+  {% if guide.example %}
+  <section class="guide-panel" aria-labelledby="calculator-guide-example">
+    <h2 id="calculator-guide-example">{{ guide.example.heading | escape }}</h2>
+    {% if guide.example.intro %}<p class="guide-panel__lead">{{ guide.example.intro | escape }}</p>{% endif %}
+    <div class="guide-table-wrap"><table class="guide-table"><thead><tr>{% for column in guide.example.columns %}<th scope="col">{{ column | escape }}</th>{% endfor %}</tr></thead><tbody>{% for row in guide.example.rows %}<tr>{% for cell in row %}{% if forloop.first %}<th scope="row">{{ cell | escape }}</th>{% else %}<td>{{ cell | escape }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    {% if guide.example.note %}<p class="guide-panel__note">{{ guide.example.note | escape }}</p>{% endif %}
+  </section>
+  {% endif %}
   <section class="guide-panel" aria-labelledby="calculator-guide-features"><h2 id="calculator-guide-features">이 계산기로 확인할 수 있는 내용</h2><ul>{% for item in guide.features %}<li>{{ item | escape }}</li>{% endfor %}</ul></section>
   <section class="guide-panel" aria-labelledby="calculator-guide-steps"><h2 id="calculator-guide-steps">사용 방법</h2><ol>{% for item in guide.steps %}<li>{{ item | escape }}</li>{% endfor %}</ol></section>
+  {% if guide.pitfalls %}
+  <section class="guide-panel" aria-labelledby="calculator-guide-pitfalls">
+    <h2 id="calculator-guide-pitfalls">{{ guide.pitfalls.heading | escape }}</h2>
+    <ul class="guide-pitfalls">{% for item in guide.pitfalls.items %}<li><strong>{{ item.title | escape }}</strong> {{ item.text | escape }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
   <aside class="calculator-guide__notice"><strong>이용 시 참고하세요</strong><br>{{ guide.notice | escape }}</aside>
   <section class="guide-panel" aria-labelledby="calculator-guide-faq"><h2 id="calculator-guide-faq">자주 묻는 질문</h2>{% for faq in guide.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.question | escape }}</h3><p>{{ faq.answer | escape }}</p></div>{% endfor %}</section>
   <p class="guide-actions"><a class="guide-button" href="/cal/#{{ page.calculator_guide }}">계산기 바로 사용 →</a></p>
@@ -16,3 +44,4 @@
 </article>
 {% capture faq_json %}{% for faq in guide.faqs %}{"@type":"Question","name":{{ faq.question | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.answer | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_json }}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":{{ guide.h1 | default: guide.heading | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"description":{{ page.description | default: guide.intro | jsonify }},"applicationCategory":"{{ guide.app_category | default: 'UtilitiesApplication' }}","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/","sameAs":["https://x.com/Dailyfoodfff"]}}</script>

@@ -427,6 +427,17 @@
 {% endif %}
 <p>{% if is_en %}Calculation: reference amount × edible grams ÷ 100. Data: USDA FoodData Central SR Legacy (and the Korean national standard food composition table where marked). Cooking method, cultivar and brand change the real numbers, and raw and cooked weights are not interchangeable. This is not a personalized dietary recommendation. Source IDs were checked against the published datasets on 2026-11-26.{% else %}계산식: 100g 기준 영양성분 × 가식부 중량 ÷ 100. 자료: USDA FoodData Central SR Legacy(표시된 3행은 농촌진흥청 국가표준식품성분표). 조리법·품종·제품에 따라 실제 수치는 달라지며 생것과 익힌 무게는 서로 환산되지 않습니다. 개인별 섭취 권고량이 아닙니다. 출처 ID는 2026-11-26에 원자료와 대조해 확인했습니다.{% endif %}</p>
 </section>
+<style>
+.dff-calc-guide{margin:1.6rem 0 0;padding:1.1rem 1.2rem;border:1px solid #d8e3dc;border-radius:10px;background:#fbfdfb}
+.dff-calc-guide h2{margin:.2rem 0 .6rem;font-size:1.2rem}
+.dff-calc-guide h3{margin:1rem 0 .3rem;font-size:1.02rem;color:#20463a}
+.dff-calc-guide p{margin:.3rem 0;line-height:1.75}
+.dff-calc-guide details{border-top:1px solid #e3ece6;padding:.55rem 0}
+.dff-calc-guide details:last-of-type{border-bottom:1px solid #e3ece6}
+.dff-calc-guide summary{cursor:pointer;font-weight:700;color:#20463a}
+.dff-calc-guide summary::marker{color:#4b7f5e}
+</style>
+{% include nutrition-calculator-guide.html %}
 <script>
 (function(){
   var foods=[[40,1.1],[149,6.36],[34,2.82],[41,0.93],[23,2.86],[25,1.28],[16,1.2],[18,0.6],[26,0.99],[18,0.88],[25,1.92],[20,2.2],[35,2.92],[43,1.61],[74,2.6],[86,1.57],[147,1.09],[52,0.26],[42,0.5],[89,1.09],[77,1.11],[47,0.94],[53,0.81],[69,0.72],[57,0.74],[32,0.67],[61,1.14],[160,2.0],[74,0.75],[63,1.06],[70,0.58],[83,1.67],[57,0.4],[201,20.3],[135,20.36],[518,9.34],[120,20.65],[120,22.5],[106,22.97],[121,19.66],[135,18.28],[143,12.56],[76,8.08],[164,8.86],[352,24.63],[341,21.6],[211,19.4],[208,20.42],[205,18.6],[139,19.29],[131,20.35],[92,15.58],[85,20.1],[83,17.88],[51,5.71],[86,11.9],[105,17.1],[43,1.68]];

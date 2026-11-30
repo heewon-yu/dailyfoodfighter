@@ -30,3 +30,21 @@ body{--coral:#e87968;--coral-dark:#a93d30;--coral-action:#b74637;--coral-soft:#f
 @media(min-width:1024px){.guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.cal-main{padding:12px 12px 40px}.guide-grid{grid-template-columns:1fr}.guide-card{min-height:76px;padding:12px}.guide-icon{flex-basis:46px;width:46px;height:46px;font-size:26px;border-radius:13px}.guide-card__text strong{font-size:15px}.cal-main .air-hero{padding:23px 18px}.cal-main .air-hero h1{font-size:28px}.guide-panel{padding:14px}.guide-button,.calculator-guide__action{width:100%;text-align:center;box-sizing:border-box}}
 @media(max-width:360px){.cal-main{padding-inline:8px}.guide-card{gap:8px;padding:10px}.guide-icon{flex-basis:40px;width:40px;height:40px;font-size:23px}.guide-card__text strong{font-size:14px}.cal-main .air-hero{padding:18px 14px}}
+
+/* 2026-11-30 계산기 가이드 본문 보강: 원리 문단·기준표·예시표·주의 목록 (페이지 팔레트 유지) */
+.guide-panel p + p{margin-top:9px}
+.guide-panel .guide-panel__lead{margin-bottom:10px;color:var(--ink-3);font-size:14px}
+.guide-table-wrap{margin:12px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:white}
+.guide-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;min-width:520px}
+.guide-table thead th{background:var(--coral-soft);color:var(--coral-dark);font-weight:800;text-align:left;padding:9px 12px;border-bottom:1px solid var(--coral-line);white-space:nowrap;font-size:13px}
+.guide-table tbody th{text-align:left;font-weight:700;color:var(--navy);padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:top;width:30%}
+.guide-table tbody td{padding:9px 12px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top;font-variant-numeric:tabular-nums}
+.guide-table tbody tr:last-child th,.guide-table tbody tr:last-child td{border-bottom:0}
+.guide-table tbody tr:nth-child(even) th,.guide-table tbody tr:nth-child(even) td{background:#fdf9f6}
+.guide-panel .guide-panel__note{margin-top:10px;font-size:13px;color:var(--ink-3);line-height:1.7;border-left:3px solid var(--coral-line);padding-left:10px}
+.guide-pitfalls{list-style:none;padding-left:0!important}
+.guide-pitfalls li{padding:9px 0 9px 14px;border-bottom:1px solid var(--line-2);position:relative;margin:0}
+.guide-pitfalls li:last-child{border-bottom:0;padding-bottom:0}
+.guide-pitfalls li::before{content:"";position:absolute;left:0;top:17px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.guide-pitfalls strong{display:block;color:var(--navy);margin-bottom:2px}
+@media(max-width:640px){.guide-table{font-size:13px;min-width:420px}.guide-table thead th,.guide-table tbody th,.guide-table tbody td{padding:8px 9px}.guide-table tbody th{width:34%}}
