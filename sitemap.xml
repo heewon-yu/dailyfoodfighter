@@ -28,7 +28,13 @@ layout: null
       사이트맵에는 리다이렉트되는 .html 주소 대신 실제 200을 주는 확장자 없는 주소를 적는다.
     {%- endcomment -%}
     {%- if file_path contains '.html' and file_path != '/404.html' and file_path != '/index.html' and file_path != '/offline.html' and file_path != '/google81fcb2814d57fb59.html' and file_path != '/naver031f6ec0eddfeb355eee1fc5387422aa.html' -%}
-      {%- unless file_path contains '/assets/' -%}
+      {%- comment -%}
+        리다이렉트 스텁 제외 (2026-11-30): /air/journey/·/air/map/·/air/status/ 는
+        본문이 40자 안팎인 이동 안내 페이지(noindex, follow)라 사이트맵에 넣지 않는다.
+        자동 순회 방식으로 바꾸면서 다시 들어왔던 것을 되돌린다.
+      {%- endcomment -%}
+      {%- assign stub_path = file_path | remove: 'index.html' | remove: '.html' -%}
+      {%- unless file_path contains '/assets/' or stub_path == '/air/journey/' or stub_path == '/air/map/' or stub_path == '/air/status/' -%}
         {%- if file_path contains '/index.html' -%}
   <url><loc>{{ file_path | remove: 'index.html' | absolute_url | uri_escape | xml_escape }}</loc><lastmod>{{ static_lastmod }}</lastmod></url>
         {%- else -%}

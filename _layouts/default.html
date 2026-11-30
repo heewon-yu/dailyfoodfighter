@@ -24,7 +24,7 @@
   {% assign canonical_path = page.url | remove: 'index.html' %}
   <link rel="canonical" href="{{ canonical_path | absolute_url }}">
   {% assign alternate_page = nil %}
-  {% unless page.portal %}
+  {% unless page.portal or page.no_hreflang %}
     {% assign language_prefix = canonical_path | slice: 0, 4 %}
     {% if page.lang == 'en' and language_prefix == '/en/' %}
       {% assign alternate_path = canonical_path | remove_first: '/en' %}

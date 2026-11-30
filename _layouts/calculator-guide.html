@@ -24,7 +24,7 @@
   {% assign canonical_path = page.url | remove: 'index.html' %}
   <link rel="canonical" href="{{ canonical_path | absolute_url }}">
   {% assign alternate_page = nil %}
-  {% unless page.portal %}
+  {% unless page.portal or page.no_hreflang %}
     {% assign language_prefix = canonical_path | slice: 0, 4 %}
     {% if page.lang == 'en' and language_prefix == '/en/' %}
       {% assign alternate_path = canonical_path | remove_first: '/en' %}
@@ -161,7 +161,7 @@
     "keywords": {{ page.tags | join: ', ' | jsonify }}
     {% else %}
     {% unless page.site_name %}"alternateName": "데일리푸드파이터",{% endunless %}
-    "inLanguage": ["ko", "en"],
+    "inLanguage": "{% if page.lang %}{{ page.lang }}{% else %}ko{% endif %}",
     "sameAs": ["https://x.com/Dailyfoodfff"],
     "publisher": {
       "@type": "Organization",
@@ -228,6 +228,42 @@
   </script>
   {% endif %}
   {% endif %}
+
+  {% unless page.layout == 'post' %}
+  <!-- BreadcrumbList (계산기 안내): 화면의 '한번에 계산기 › 사용법과 안내' 경로와 같은 순서 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "쓸모있는 모음.zip",
+        "item": "https://dailyfoodfighter.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "한번에 계산기",
+        "item": "https://dailyfoodfighter.com/cal/"
+      },{% if page.calculator_guide %}
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "사용법과 안내",
+        "item": "https://dailyfoodfighter.com/cal/guides/"
+      },{% endif %}
+      {
+        "@type": "ListItem",
+        "position": {% if page.calculator_guide %}4{% else %}3{% endif %},
+        "name": {{ page.title | split: ' | ' | first | jsonify }},
+        "item": {{ page.url | absolute_url | jsonify }}
+      }
+    ]
+  }
+  </script>
+  {% endunless %}
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="/air/assets/milemap-app.css?v=15">
