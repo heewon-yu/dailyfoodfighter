@@ -144,15 +144,23 @@ function workerOf(row) {
 }
 
 function messageOf(row) {
-  const at = row.stopped_at || row.reported_at || '';
+  const at = kstText(row.stopped_at || row.reported_at);
   const queue = Number.isFinite(row.pending) ? ` (대기 ${row.pending}건)` : '';
   if (row.state === 'stopped') {
     return `웹큐 워커 정지: ${row.reason || '사유 미기록'}${at ? ` — ${at}` : ''}${queue}`;
   }
   if (row.state === 'running') {
-    return `웹큐 워커 가동 중 — 마지막 보고 ${row.reported_at || ''}${queue}`;
+    return `웹큐 워커 가동 중 — 마지막 보고 ${kstText(row.reported_at) || ''}${queue}`;
   }
   return '워커 상태 미보고';
+}
+
+/** ISO 시각 → 'YYYY-MM-DD HH:MM:SS KST'(휴대폰에서 바로 읽히게). */
+function kstText(value) {
+  const ms = Date.parse(String(value || ''));
+  if (!Number.isFinite(ms)) return null;
+  const kst = new Date(ms + 9 * 3600 * 1000).toISOString();
+  return `${kst.slice(0, 10)} ${kst.slice(11, 19)} KST`;
 }
 
 /** 테이블이 없으면 한 번 만들어 다시 시도한다(원격 D1 에 schema.sql 미적용 대비). */
