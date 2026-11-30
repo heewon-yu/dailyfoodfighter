@@ -37,7 +37,7 @@
       "@id": "https://dailyfoodfighter.com/air/route/#webpage",
       "url": "https://dailyfoodfighter.com/air/route/",
       "name": "노선 상세 | 마일지도",
-      "description": "노선별 대한항공 보너스 좌석 잔여 현황과 소요 시간·마일리지를 자세히 보는 마일지도 화면입니다.",
+      "description": "노선과 탑승월을 골라 날짜별 보너스 좌석 표식과 성수기·평수기 공제 마일을 표로 확인하는 마일지도 화면입니다.",
       "inLanguage": "ko",
       "isPartOf": {
         "@type": "WebApplication",
@@ -57,6 +57,32 @@
         { "@type": "ListItem", "position": 1, "name": "쓸모있는 모음.zip", "item": "https://dailyfoodfighter.com/" },
         { "@type": "ListItem", "position": 2, "name": "마일지도", "item": "https://dailyfoodfighter.com/air/" },
         { "@type": "ListItem", "position": 3, "name": "노선 상세", "item": "https://dailyfoodfighter.com/air/route/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dailyfoodfighter.com/air/route/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "좌석이 있다고 나오는데 예약이 되지 않습니다.",
+          "acceptedAnswer": { "@type": "Answer", "text": "마일지도는 조회 시점의 좌석 표식을 저장해 보여 줄 뿐 예약을 보장하지 않습니다. 조회와 발권 사이에 좌석이 소진될 수 있으므로 대한항공 공식 채널에서 확인·발권하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "좌석 수는 왜 표시하지 않나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대한항공이 보너스 좌석의 잔여 수량을 공개하지 않습니다. 마일지도는 좌석 수를 추정해 채우지 않고 '좌석 표식이 있었는지'만 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "공제 마일은 어떤 기준으로 계산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대한항공 공식 공제표의 권역·등급 값에 탑승일의 성수기·평수기 여부를 적용합니다. 왕복은 가는 편과 오는 편을 각각 계산해 더하며, 세금·유류할증료는 공제 마일에 포함되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "미조회로 표시된 날짜는 어떻게 확인하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "미조회는 좌석이 없다는 뜻이 아닙니다. 날짜를 지정해 다시 조회하거나 달력/지도 화면에서 해당 노선·월을 다시 확인하면 결과가 반영됩니다." }
+        }
       ]
     }
   ]
@@ -118,6 +144,27 @@
   </p>
 
   <div id="air-route-view"></div>
+
+<section aria-labelledby="air-route-guide" style="max-width:1120px;margin:36px auto 0;font-size:15px;line-height:1.85;color:#1e293b">
+  <h2 id="air-route-guide" style="font-size:19px;margin:30px 0 10px;color:#0f2340">노선 상세에서 확인하는 것</h2>
+  <p style="margin:0 0 12px">출발·도착 공항과 탑승월을 고르면 그 노선의 날짜별 좌석 상태(프레스티지 P·일등석 F)와 성수기 여부, 공제 마일을 표로 정리합니다. 달력이 한 달을 훑는 화면이라면, 노선 상세는 한 노선의 조건을 고정해 두고 날짜를 나란히 비교하는 화면입니다. 표의 날짜를 누르면 좌석 변화를 다시 확인할 수 있고, 결과는 URL에 담겨 공유·새로고침해도 유지됩니다.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">좌석 수를 표시하지 않는 이유</h2>
+  <p style="margin:0 0 12px">대한항공은 보너스 좌석의 잔여 수량을 공개하지 않습니다. 그래서 마일지도는 좌석 수를 추정해 채우지 않고, 조회 시점에 '좌석 표식이 있었는지'만 보여 줍니다. 표에 표시된 좌석은 예약 가능 인원이나 남은 좌석 수가 아니며, 같은 노선·같은 날짜라도 조회 시점에 따라 달라질 수 있습니다.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">공제 마일 계산 기준</h2>
+  <p style="margin:0 0 12px">공제 마일은 대한항공 공식 공제표의 권역·등급 값에 탑승일의 성수기·평수기 여부를 적용해 계산합니다. 왕복은 가는 편과 오는 편을 각각 계산해 더하며, 세금·유류할증료는 공제 마일에 포함되지 않습니다. 권역별 공제표와 2026~2027 성수기 날짜는 <a href="/air/mileage/" style="color:#2563eb">대한항공 마일리지 공제표</a> 페이지에 정리해 두었습니다.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">자주 묻는 질문</h2>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">좌석이 있다고 나오는데 예약이 되지 않습니다.</h3>
+  <p style="margin:0 0 12px">마일지도는 조회 시점의 좌석 표식을 저장해 보여 줄 뿐 예약을 보장하지 않습니다. 조회와 발권 사이에 좌석이 소진될 수 있으므로 대한항공 공식 채널에서 확인·발권하세요.</p>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">좌석 수는 왜 표시하지 않나요?</h3>
+  <p style="margin:0 0 12px">대한항공이 보너스 좌석의 잔여 수량을 공개하지 않습니다. 마일지도는 좌석 수를 추정해 채우지 않고 '좌석 표식이 있었는지'만 보여 줍니다.</p>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">공제 마일은 어떤 기준으로 계산되나요?</h3>
+  <p style="margin:0 0 12px">대한항공 공식 공제표의 권역·등급 값에 탑승일의 성수기·평수기 여부를 적용합니다. 왕복은 가는 편과 오는 편을 각각 계산해 더하며, 세금·유류할증료는 공제 마일에 포함되지 않습니다.</p>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">미조회로 표시된 날짜는 어떻게 확인하나요?</h3>
+  <p style="margin:0 0 12px">미조회는 좌석이 없다는 뜻이 아닙니다. 날짜를 지정해 다시 조회하거나 달력/지도 화면에서 해당 노선·월을 다시 확인하면 결과가 반영됩니다.</p>
+</section>
 
 <footer style="max-width:1120px;margin:36px auto 0;padding:20px 20px 32px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.85">
   <p style="margin:0 0 4px"><strong style="color:#0f2340">쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>

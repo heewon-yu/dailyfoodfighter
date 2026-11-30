@@ -59,6 +59,32 @@
         { "@type": "ListItem", "position": 2, "name": "마일지도", "item": "https://dailyfoodfighter.com/air/" },
         { "@type": "ListItem", "position": 3, "name": "달력/지도", "item": "https://dailyfoodfighter.com/air/calendar/" }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dailyfoodfighter.com/air/calendar/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "달력에 좌석이 표시되지 않는 날짜는 좌석이 없는 건가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 해당 노선·월의 조회 기록이 없으면 빈칸으로 남습니다. 미조회는 '좌석 없음'과 다르며, 날짜를 지정해 다시 조회하면 결과가 달라질 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지도에 노선이 보이지 않는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지도에는 좌석 표식이 확인된 노선만 그립니다. 노선 후보에 있어도 조회 기록이 없으면 지도에서 빠지며, 검색 화면에서 직접 조건을 넣어 조회할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "성수기 표시가 있는 날은 공제 마일이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "성수기에는 같은 등급이라도 공제 마일이 평수기보다 높습니다. 권역·등급별 차이는 공제표 페이지의 표에서 확인할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "달력의 좌석 표식으로 바로 예약할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "마일지도는 예약·발권을 대행하지 않습니다. 표시된 좌석은 조회 시점의 표식이라 그 사이 소진될 수 있으므로, 최종 확인과 발권은 대한항공 공식 채널에서 하세요." }
+        }
+      ]
     }
   ]
 }
@@ -121,6 +147,33 @@
   </p>
 
   <div id="air-calendar-view"></div>
+
+<section aria-labelledby="air-cal-guide" style="max-width:1120px;margin:36px auto 0;font-size:15px;line-height:1.85;color:#1e293b">
+  <h2 id="air-cal-guide" style="font-size:19px;margin:30px 0 10px;color:#0f2340">대한항공 보너스 좌석 달력 — 한 달씩 보는 이유</h2>
+  <p style="margin:0 0 12px">마일지도 달력은 출발·도착 노선을 정한 뒤 한 달의 날짜를 훑으면서 프레스티지(P)·일등석(F) 좌석 표식이 있는 날을 골라내는 화면입니다. 날짜를 하나씩 검색창에 넣지 않아도 주말과 연휴에 좌석이 풀렸는지, 성수기와 평수기가 어떻게 섞여 있는지를 같은 화면에서 비교할 수 있습니다.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">노선 지도에서 좌석이 확인된 노선 고르기</h2>
+  <p style="margin:0 0 12px">페이지 위쪽 지도에는 좌석 표식이 한 번이라도 확인된 노선만 그립니다. 노선이나 목적지 공항을 누르면 바로 아래 달력의 출발지·도착지가 그 노선으로 바뀌고, 달력이 보여 주는 값도 해당 노선의 조회 기록으로 교체됩니다. 조회 기록이 없는 노선은 지도에 나오지 않으므로, 그럴 때는 <a href="/air/" style="color:#2563eb">마일지도 검색</a>에서 조건을 직접 넣어 조회합니다.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">달력에서 읽는 세 가지 — 날짜·등급·성수기</h2>
+  <p style="margin:0 0 12px">날짜 칸에는 좌석 표식(P·F)과 성수기 표시가 함께 붙습니다. 성수기 표시가 있는 날은 같은 등급이라도 공제 마일이 평수기보다 높으므로, 마일을 아끼려면 좌석이 있는 날 중에서도 평수기 날짜를 먼저 보는 편이 좋습니다. 공제 마일은 대한항공 공식 공제표의 권역·등급 값에 탑승일의 성수기 여부를 적용해 계산하며, <a href="/air/mileage/" style="color:#2563eb">공제표·성수기 날짜</a> 페이지에서 기준을 확인할 수 있습니다.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">P·F 표식과 '좌석 없음'·'미조회'의 차이</h2>
+  <p style="margin:0 0 12px">P는 프레스티지, F는 일등석입니다. 회색 '없음'은 조회 시점에 해당 등급의 좌석 표식이 없었다는 뜻이고, 빈칸은 아직 조회되지 않았다는 뜻입니다. 두 상태는 다릅니다 — 미조회는 좌석이 없다는 뜻이 아니므로 날짜를 지정해 다시 조회하면 결과가 달라질 수 있습니다. 좌석 수는 대한항공이 공개하지 않아 표시하지 않으며, 화면에 보이는 것은 '좌석 표식이 있었는지'뿐입니다.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">갱신 주기와 예약 전 확인</h2>
+  <p style="margin:0 0 12px">달력과 지도는 노선·월 단위로 당일 1회 갱신하며, 이미 갱신된 노선·월은 그대로 표시합니다. 최근 생성 시각은 화면 위쪽의 '데이터 확인 일자'에서 확인할 수 있습니다. 조회 결과는 예약을 보장하지 않으므로 최종 확인과 발권은 대한항공 공식 채널에서 하세요.</p>
+
+  <h2 style="font-size:19px;margin:26px 0 10px;color:#0f2340">자주 묻는 질문</h2>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">달력에 좌석이 표시되지 않는 날짜는 좌석이 없는 건가요?</h3>
+  <p style="margin:0 0 12px">아닙니다. 해당 노선·월의 조회 기록이 없으면 빈칸으로 남습니다. 미조회는 '좌석 없음'과 다르며, 날짜를 지정해 다시 조회하면 결과가 달라질 수 있습니다.</p>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">지도에 노선이 보이지 않는 이유는 무엇인가요?</h3>
+  <p style="margin:0 0 12px">지도에는 좌석 표식이 확인된 노선만 그립니다. 노선 후보에 있어도 조회 기록이 없으면 지도에서 빠지며, 검색 화면에서 직접 조건을 넣어 조회할 수 있습니다.</p>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">성수기 표시가 있는 날은 공제 마일이 다른가요?</h3>
+  <p style="margin:0 0 12px">성수기에는 같은 등급이라도 공제 마일이 평수기보다 높습니다. 권역·등급별 차이는 공제표 페이지의 표에서 확인할 수 있습니다.</p>
+  <h3 style="font-size:16px;margin:18px 0 6px;color:#1e293b">달력의 좌석 표식으로 바로 예약할 수 있나요?</h3>
+  <p style="margin:0 0 12px">마일지도는 예약·발권을 대행하지 않습니다. 표시된 좌석은 조회 시점의 표식이라 그 사이 소진될 수 있으므로, 최종 확인과 발권은 대한항공 공식 채널에서 하세요.</p>
+</section>
 
 <footer style="max-width:1120px;margin:36px auto 0;padding:20px 20px 32px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.85">
   <p style="margin:0 0 4px"><strong style="color:#0f2340">쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>
