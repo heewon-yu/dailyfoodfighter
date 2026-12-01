@@ -364,13 +364,18 @@ class WorkerFlowTests(unittest.TestCase):
 
     def test_busy_milemap_means_no_claim(self):
         claimed = []
+        statuses = []
         with mock.patch.object(hw, "claim", lambda token: claimed.append(token) or (200, {})), \
                 mock.patch.object(hw, "milemap_status",
                                   lambda url=None, timeout=12: {"pending": 84, "processing": 1}), \
-                mock.patch.object(hw, "milemap_runtime", return_value=None):
+                mock.patch.object(hw, "milemap_runtime", return_value=None), \
+                mock.patch.object(hw, "post_status",
+                                  lambda *a, **k: statuses.append((a, k)) or 200):
             outcome = hw.run_round("tok", self.args)
         self.assertEqual(outcome["status"], "waited")
         self.assertEqual(claimed, [])
+        self.assertEqual(statuses[0][0][:2], ("tok", "running"))
+        self.assertEqual(statuses[0][1]["reason"], "MILEMAP_BUSY pending=84 processing=1")
 
     def test_idle_when_queue_empty(self):
         with mock.patch.object(hw, "claim",

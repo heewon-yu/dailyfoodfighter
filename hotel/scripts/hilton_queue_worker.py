@@ -369,6 +369,7 @@ def run_round(token: str, args) -> dict:
     allowed, why = hilton_turn(status, rest_until)
     if not allowed:
         log(f"  WAIT {why} — 마일지도 우선, 힐튼은 쉰다")
+        post_status(token, "running", reason=why)
         return {"status": "waited", "reason": why}
 
     schedule_paths = [runtime / "schedule.lock"] if runtime else []
