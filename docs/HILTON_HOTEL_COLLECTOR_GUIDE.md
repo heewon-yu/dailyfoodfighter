@@ -533,6 +533,10 @@ hotel/assets/hotel-api.js                 ← mode: static | live
 
 ## 10. 날짜 지정(12월·1월·2월) 실측 결과 — 2026-11-27
 
+> **2026-12-02 갱신 — 이 절의 '날짜별 자동 수집 금지' 결정은 바뀌었다.** 유희원 님이
+> "마일지도처럼 웹큐 방식(24시간·쿨다운)을 도입"하라고 지시해, **사용자가 요청한 호텔·월 1건만**
+> 실제 Chrome 으로 읽는 구조를 넣었다(11절). 아래 기록은 그 판단의 근거(무엇이 막혔는지)로 남긴다.
+
 '향후 30일' 밖(2026-12 ~ 2027-02) 값을 자동 수집으로 넓힐 수 있는지 실측한 기록. **결론: 안전 경로로는 불가.**
 
 | 시도 | 결과 |
@@ -554,3 +558,79 @@ hotel/assets/hotel-api.js                 ← mode: static | live
    '매월 1일 갱신'은 `scheduled-actions/🏨-힐튼포숙지도-월간-30일-최저가-갱신` 이 지킨다(등록 필요).
 4. 주말숙박권 탭은 금·토·일 전용 달력(향후 12개월)이다. 금요일은 일요일 체크아웃(2박3일)까지, 토→일·일→월은 1박.
 5. `collect_locations.py --checkin/--checkout` 은 **의도적으로 미지원**(지정하면 이유를 출력하고 exit 2). 날짜별 자동 수집을 다시 시도하려면 먼저 robots·약관 판단을 새로 세울 것.
+
+---
+
+## 11. 월별 달력 웹큐 — 2026-12-02 구현 (마일지도 방식)
+
+### 11-1. 무엇이 바뀌었나
+
+2026-11-27 결정은 "날짜별 값은 robots 금지 경로(`/book/`)에만 있고 대량 수집은 하지 않는다"였다.
+2026-12-02 유희원 님이 **마일지도(/air/)와 같은 웹큐 방식**을 지시해, 아래처럼 바꿨다.
+
+| 항목 | 지금 |
+|---|---|
+| 수집 단위 | **사용자가 화면에서 고른 호텔 1곳 × 한 달 × 성인 N명 = 1건** (전수 사전 수집 아님) |
+| 실행 위치 | 집 아이맥의 **실제 Chrome**(CDP 127.0.0.1:9223) — 마일지도와 같은 브라우저·같은 세션 |
+| 저장 | D1 `hotel_calendar_observations` (날짜별 포인트·세금 포함 KRW·원/P·Standard/Premium/매진) |
+| 신선도 | **rolling 24시간** — 24시간 안에 확인한 호텔-월은 다시 긁지 않는다 |
+| 순서 | 마일지도 pending 0 이거나 30분 휴지 중일 때만 힐튼 1건 (마일지도 우선) |
+| 차단 시 | 힐튼 전용 30분 쿨다운(`hotel/scripts/.runtime/hilton-cooldown.json`) 후 재개 |
+| robots | `/book/` 은 여전히 `Disallow` 다. **사이트가 아니라 사용자가 요청한 1건만** 읽는 범위로 제한했다. |
+
+### 11-2. 실제 화면 (2026-12-02 실측)
+
+```
+https://www.hilton.com/en/hotels/selcici-conrad-seoul/            ← 먼저 방문(쿠키·Akamai 세션)
+https://www.hilton.com/en/book/reservation/flexibledates/?ctyhocn=SELCICI
+        &arrivalDate=2026-12-15&departureDate=2026-12-16&redeemPts=true&room1NumAdults=2
+```
+
+| 관찰 | 값 |
+|---|---|
+| 정확한 경로 | **`/en/book/reservation/flexibledates/`** — 하이픈 넣은 `flexible-dates` 는 **404** |
+| 달 탭 | `role=tab`, 접근성 이름 `December 2026` … `December 2028` (25개월) |
+| 탭 전환 로딩 | 누른 뒤 **모든 날짜가 `Hotel sold out for …` 자리표시자**로 보이고, 실제 가격은 **약 10~12초 뒤** 채워진다 |
+| 포인트 라벨 | `Best price, January 3 through January 4, 80,000 Points per night for 1 night. Standard Room Reward. Choose room.` |
+| 현금 라벨 | `December 2 through December 3, ₩574,200 average per night for 1 night. Honors Discount. Choose room.` |
+| 매진 라벨 | `Hotel sold out for December 8.` (버튼 disabled) |
+| 지난 날짜 | `December 1.` (disabled, 가격 없음) |
+| 통화 | `Select currency` native select. 현금 모드에서 `Prices include all taxes and fees in South Korean Won.` 동시 표시 |
+| 비로그인 | 포인트·현금·라벨 모두 보인다(예약만 로그인 필요) |
+
+### 11-3. 구성 파일
+
+```
+functions/_lib/hotel-calendar.js        자동 스키마(2테이블+인덱스)·24h 신선도·큐 요약·워커 인증
+functions/api/hotel/calendar.js         GET  /api/hotel/calendar       (D1 달력)
+functions/api/hotel/refresh-request.js  GET/POST /api/hotel/refresh-request (요청·상태)
+functions/api/hotel/refresh-queue.js    GET/POST /api/hotel/refresh-queue   (워커 인출·보고)
+functions/api/hotel/ingest.js           POST /api/hotel/ingest         (날짜별 UPSERT)
+functions/api/hotel/worker-status.js    GET/POST /api/hotel/worker-status   (가동·멈춤)
+hotel/scripts/hilton_calendar_collector.py   실 Chrome 한 달 판독기
+hotel/scripts/hilton_queue_worker.py         힐튼 웹큐 워커(마일지도 우선 게이트)
+hotel/scripts/imac/                          launchd plist·실행/설치 스크립트
+```
+
+### 11-4. 큐 규칙 (마일지도와 동일)
+
+| 단계 | 규칙 |
+|---|---|
+| 요청 검증 | `invalid_hotel_code` · `invalid_month` · `invalid_adults` · **`unknown_hotel`**(hotel_master) · `past_month_not_allowed` · `month_too_far`(오늘+24개월) |
+| 24시간 패스 | 그 호텔-월 관측·성공 조회가 24시간 안 → `fresh_enough` (큐에 넣지 않음) |
+| 중복 | pending/processing 있음 → `deduped` (부분 유니크 인덱스) |
+| 실패 직후 | 30분 안 같은 요청 → `failed_cooldown` + `retry_after_seconds` |
+| 워커 인출 | 30분 넘은 processing 은 pending 복구, 지난 달·없는 호텔은 조회 없이 done |
+| 보고 | `failed` 는 **최대 3회 맨 뒷순위 재시도**(retry_count), 이후 failed 확정 |
+
+### 11-5. 아이맥 설치 (한 번)
+
+```bash
+bash hotel/scripts/imac/install_hilton_worker.sh
+```
+
+- 저장소를 `~/hilton-automation` 에 처음 한 번 클론하고, 이후에는 pull 한다.
+- 파이썬은 **마일지도 venv**(`~/milemap-automation/.venv-stable/bin/python`)를 그대로 쓴다(playwright 재사용).
+- 설치 전 `--self-test`(47항목)와 `test_hilton_calendar_collector.py`(42개)를 돌려 확인한다.
+- 등록 후 상태: `launchctl print gui/$(id -u)/com.hilton.queue-worker`,
+  밖에서 확인: `curl https://dailyfoodfighter.com/api/hotel/worker-status`.

@@ -300,6 +300,7 @@ class WorkerFlowTests(unittest.TestCase):
             mock.patch.object(hw, "RUNTIME", self.root),
             mock.patch.object(hw, "COOLDOWN_FILE", self.root / "hilton-cooldown.json"),
             mock.patch.object(hw, "STATUS_LOG", self.root / "status.json"),
+            mock.patch.object(hw, "ensure_chrome", lambda url, log=None, wait_seconds=30: True),
         ]
         for patcher in patchers:
             patcher.start()
@@ -380,6 +381,16 @@ class WorkerFlowTests(unittest.TestCase):
                 mock.patch.object(hw, "milemap_runtime", return_value=None):
             outcome = hw.run_round("tok", self.args)
         self.assertEqual(outcome["status"], "idle")
+
+    def test_missing_browser_is_reported_not_collected(self):
+        item = {"id": 11, "hotelCode": "SELCICI", "month": "2026-12", "adults": 2}
+        with mock.patch.object(hw, "ensure_chrome", lambda *a, **k: False), \
+                mock.patch.object(hw, "report", self.fake_report), \
+                mock.patch.object(collector_module(), "collect_and_ingest") as collect:
+            outcome = hw.handle_item(item, {"fresh": False}, "tok", self.args, [])
+        collect.assert_not_called()
+        self.assertEqual((outcome["status"], outcome["reason"]), ("failed", "CHROME_NOT_READY"))
+        self.assertEqual(self.reports[0]["reason"], "CHROME_NOT_READY")
 
     def test_queue_auth_failure_stops(self):
         with mock.patch.object(hw, "claim", lambda token: (403, {"error": "forbidden"})), \

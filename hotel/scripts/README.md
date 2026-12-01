@@ -153,3 +153,61 @@ python3 hotel/scripts/build_hotel_data.py --observed scripts/data/observed_locat
 - `/book/` 경로의 대량 자동 수집 (robots.txt `Disallow`, 403). 사람이 한 건씩 확인하는 조회만.
 - 힐튼 계정 로그인 (전부 비로그인 공개 화면 기준).
 - 캡차·Akamai 챌린지 우회(프록시 회전·헤드리스 위장 등). 막히면 멈추고 사람에게 넘긴다.
+
+---
+
+## 월별 달력 웹큐 (2026-12-02 추가)
+
+`/hotel/` 카드의 **월별 달력** 버튼이 요청한 `호텔 + 월 + 성인` 1건을 **집 아이맥의 실제 Chrome**이
+읽어 D1(`hotel_calendar_observations`)에 저장한다. 화면은 저장값을 달력으로 그리고,
+24시간이 지났거나 없는 달은 `/api/hotel/refresh-queue` 큐에 넣고 워커가 1건씩 처리한다.
+
+| 파일 | 역할 |
+|---|---|
+| `hilton_calendar_collector.py` | 한 달 판독기(실 Chrome CDP). `--self-test` 47항목 · `--once --hotel-code --month` |
+| `hilton_queue_worker.py` | 웹큐 워커. **마일지도 pending 0 또는 30분 휴지 중일 때만** 1건. 힐튼 전용 30분 쿨다운 |
+| `imac/com.hilton.queue-worker.plist` | launchd 상주(KeepAlive) |
+| `imac/run_hilton_worker.sh` | 실행 래퍼(마일지도 venv 의 파이썬 재사용) |
+| `imac/install_hilton_worker.sh` | 클론/풀 · 자체검증 · launchd 등록 원클릭 |
+| `test_hilton_calendar_collector.py` | 오프라인 테스트 42개 |
+| `data/calendar/live-sample-2026-12-cash.json` | 2026-12-02 실서버 현금 라벨 샘플(회귀 테스트용) |
+
+### 판독 규칙 (2026-12-02 실측)
+
+```
+https://www.hilton.com/en/book/reservation/flexibledates/     ← 하이픈 없는 이 경로가 정답
+  ?ctyhocn=SELCICI&arrivalDate=YYYY-MM-DD&departureDate=YYYY-MM-DD&redeemPts=true&room1NumAdults=2
+```
+
+- 달 탭은 `role=tab` 접근성 이름 `January 2027` 형식(25개월). 탭을 누르면 **10초 넘게 모든 날짜가
+  `Hotel sold out for …` 자리표시자**로 보인다 → 가격 라벨이 그려질 때까지 기다린 뒤 판독한다.
+- 날짜 버튼 `aria-label` 만 신뢰한다.
+  - 포인트: `… 80,000 Points per night for 1 night. Standard Room Reward.`
+  - 현금: `… ₩574,200 average per night for 1 night. Honors Discount.`
+  - 매진: `Hotel sold out for December 8.`
+- `Use Points & Money` 토글로 포인트/현금을 같은 달력에서 두 번 읽고(재로드 없음) 날짜로 합친다.
+- 현금은 **₩/KRW 표기만** 저장한다(다른 통화 숫자를 원화로 읽는 사고 방지).
+
+### 실행
+
+```bash
+# 자체검증(브라우저 없이)
+python3 hotel/scripts/hilton_calendar_collector.py --self-test
+python3 hotel/scripts/test_hilton_calendar_collector.py
+
+# 한 건 수집(업로드 없이 확인)
+python3 hotel/scripts/hilton_calendar_collector.py --once \
+  --hotel-code SELCICI --month 2027-01 --adults 2 --attach http://127.0.0.1:9223 --dry-run
+
+# 워커: 상태·게이트 확인 → 한 차례 → 상주
+sh hotel/scripts/imac/run_hilton_worker.sh --dry-run
+sh hotel/scripts/imac/run_hilton_worker.sh --once
+sh hotel/scripts/imac/run_hilton_worker.sh
+```
+
+### 마일지도와 겹치지 않게
+
+1. `/api/air/worker-status` 로 마일지도 `pending·processing` 확인 (0 이면 힐튼 차례)
+2. 마일지도 로컬 `.runtime/daily-not-before.json`(25건마다 30분 휴지)이 미래면 그 틈에 힐튼 1건
+3. 힐튼 크롤 동안 마일지도 `schedule.lock` 을 빌려 09:05 증분·큐와 브라우저를 동시에 쓰지 않는다
+4. 403·429·캡차 → `.runtime/hilton-cooldown.json` 30분 (마일지도 쿨다운 파일은 건드리지 않는다)

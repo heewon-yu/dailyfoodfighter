@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# 힐튼 웹큐 워커 런타임(쿨다운·상태·수집 기록)
+hotel/scripts/.runtime/

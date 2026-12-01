@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  힐튼 웹큐 워커 (macOS launchd) — /hotel/ 월별 달력 요청을 1건씩 수집·D1 적재.
+  저장소의 `__HILTON_ROOT__` 는 설치할 때 실제 작업본 절대경로로 바뀐다.
+
+  설치: bash hotel/scripts/imac/install_hilton_worker.sh   (권장 · 클론/풀까지 한 번에)
+  또는 직접:
+    sed "s#__HILTON_ROOT__#$HOME/hilton-automation#g" \
+      hotel/scripts/imac/com.hilton.queue-worker.plist \
+      > ~/Library/LaunchAgents/com.hilton.queue-worker.plist
+    plutil -lint ~/Library/LaunchAgents/com.hilton.queue-worker.plist
+    launchctl bootout gui/$(id -u)/com.hilton.queue-worker 2>/dev/null
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.hilton.queue-worker.plist
+  해제:
+    launchctl bootout gui/$(id -u)/com.hilton.queue-worker
+
+  주의: 마일지도 워커와 **같은 전용 Chrome**(127.0.0.1:9223)을 쓰되, 마일지도 pending 이 0 이거나
+        마일지도가 30분 휴지 중일 때만 1건씩 돈다(마일지도 우선). 실제 Chrome 창이 필요하므로
+        로그인한 GUI 세션에서만 동작한다. KeepAlive 로 상주하며, 죽으면 60초 뒤 다시 뜬다.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.hilton.queue-worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>__HILTON_ROOT__/hotel/scripts/imac/run_hilton_worker.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__HILTON_ROOT__</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>__HILTON_ROOT__/hotel/scripts/.runtime/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HILTON_ROOT__/hotel/scripts/.runtime/stderr.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>TZ</key>
+    <string>Asia/Seoul</string>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+  </dict>
+</dict>
+</plist>

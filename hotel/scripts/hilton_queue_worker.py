@@ -33,9 +33,11 @@ import fcntl
 import json
 import os
 import pathlib
+import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
@@ -151,6 +153,43 @@ def borrow_schedule_lock(paths, wait_seconds: int = 120):
 
 
 # ─────────────────────────────────────────────────────────── 마일지도 우선 확인
+def cdp_ready(url: str, timeout: float = 2.0) -> bool:
+    """전용 Chrome(CDP)이 응답하는지 — 마일지도가 쓰는 같은 브라우저를 재사용한다."""
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/json/version", timeout=timeout) as response:
+            json.load(response)
+        return True
+    except Exception:
+        return False
+
+
+def ensure_chrome(url: str, log=log, wait_seconds: int = 30) -> bool:
+    """재부팅 뒤 Chrome 이 없으면 한 번 띄워 본다(마일지도와 같은 프로필·포트)."""
+    if cdp_ready(url):
+        return True
+    if sys.platform != "darwin":
+        log("  BROWSER Chrome 응답 없음 — macOS 가 아니라 자동 시작을 건너뜀")
+        return False
+    port = urllib.parse.urlsplit(url).port or 9223
+    profile = os.environ.get("HILTON_CHROME_PROFILE") or str(Path.home() / ".milemap-chrome-stable")
+    log(f"  BROWSER 전용 Chrome 시작(port {port}, profile {profile})")
+    try:
+        subprocess.run(["open", "-na", "Google Chrome", "--args",
+                        f"--remote-debugging-port={port}", "--remote-debugging-address=127.0.0.1",
+                        f"--user-data-dir={profile}"], check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as exc:
+        log(f"  BROWSER 시작 실패 {type(exc).__name__}")
+        return False
+    deadline = time.monotonic() + max(5, wait_seconds)
+    while time.monotonic() < deadline:
+        if cdp_ready(url):
+            log("  BROWSER 준비됨")
+            return True
+        time.sleep(1)
+    return False
+
+
 def read_json(path) -> dict:
     try:
         value = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
@@ -289,6 +328,9 @@ def handle_item(item: dict, fresh: dict | None, token: str, args, schedule_paths
         if not borrowed:
             log("  WAIT milemap schedule.lock 사용 중 — 이번 건은 다음 차례로")
             return {"status": "deferred", "reason": "MILEMAP_LOCK_BUSY"}
+        if not ensure_chrome(args.attach, log):
+            report(token, item["id"], "failed", reason="CHROME_NOT_READY")
+            return {"status": "failed", "reason": "CHROME_NOT_READY"}
         result = collector.collect_and_ingest(
             hotel, month, adults, args.attach, token, args.api_base,
             dry_run=args.dry_run, timeout_ms=args.timeout_ms,
