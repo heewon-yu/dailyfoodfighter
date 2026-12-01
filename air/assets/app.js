@@ -390,6 +390,8 @@
   }
 
   function fileMatches(file, filter) {
+    const todayMonth = todayKst().slice(0, 7);
+    if (file.month && file.month < todayMonth) return false;
     /* D1 파일은 월 단위이고 권역 정보가 없다 — 권역 필터는 정적 파일에만 쓴다. */
     if (file.source !== "d1" && filter.region && file.region !== filter.region) return false;
     if (filter.month && file.month !== filter.month) return false;
@@ -683,6 +685,8 @@
       return { reason: "invalid" };
     }
 
+    if (date < todayKst()) return { reason: "past" };
+
     const statusRaw = String(raw.status || "").toLowerCase();
     const status = ["available", "unavailable", "unknown"].includes(statusRaw)
       ? statusRaw : "unknown";
@@ -759,6 +763,8 @@
     const generatedAt = manifest.generated_at || null;
     const ageHours = hoursSince(generatedAt);
     const stale = ageHours !== null && ageHours > FRESH_HOURS;
+    const todayMonth = todayKst().slice(0, 7);
+    const activeFiles = manifest.files.filter(f => !f.month || f.month >= todayMonth);
 
     return {
       mode: manifest.mode,
@@ -768,9 +774,9 @@
       ageHours,
       ageLabel: fmtAge(generatedAt),
       stale,
-      regions: [...new Set(manifest.files.map(f => f.region).filter(Boolean))].sort(),
-      months: [...new Set(manifest.files.map(f => f.month).filter(Boolean))].sort(),
-      files: manifest.files,
+      regions: [...new Set(activeFiles.map(f => f.region).filter(Boolean))].sort(),
+      months: [...new Set(activeFiles.map(f => f.month).filter(Boolean))].sort(),
+      files: activeFiles,
       dataSource: manifest.data_source || "static",
       snapshot: manifest.snapshot || null,
       total: manifest.total || null,

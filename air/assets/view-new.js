@@ -18,7 +18,9 @@
 
   function readUrl() {
     const params = Air.params();
-    state.month = params.get("month") || "";
+    const monthParam = params.get("month") || "";
+    const todayMonth = Air.todayKst().slice(0, 7);
+    state.month = monthParam && monthParam >= todayMonth ? monthParam : "";
     state.cabin = params.get("cabin") || "";
     if (state.cabin && !NEW_CABINS.includes(state.cabin)) state.cabin = "";
   }

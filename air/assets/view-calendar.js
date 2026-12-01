@@ -30,7 +30,9 @@
     state.origin = (params.get("origin") || "").toUpperCase();
     state.destination = (params.get("destination") || "").toUpperCase();
     state.cabin = params.get("cabin") || "";
-    state.month = /^\d{4}-\d{2}$/.test(params.get("month") || "") ? params.get("month") : "";
+    const monthParam = params.get("month") || "";
+    const todayMonth = Air.todayKst().slice(0, 7);
+    state.month = /^\d{4}-\d{2}$/.test(monthParam) && monthParam >= todayMonth ? monthParam : "";
     state.selectedDate = "";
   }
 

@@ -159,6 +159,8 @@ function readScope(source) {
   if (!origin) return { error: 'invalid_origin' };
   if (!destination) return { error: 'invalid_destination' };
   if (!month) return { error: 'invalid_month' };
+  const todayMonth = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 7);
+  if (month < todayMonth) return { error: 'past_month_not_allowed' };
   if (origin === destination) return { error: 'same_origin_destination' };
   return { origin, destination, month };
 }

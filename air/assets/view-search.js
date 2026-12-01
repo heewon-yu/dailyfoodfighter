@@ -158,10 +158,13 @@
 
   function readStateFromUrl() {
     const params = Air.params();
+    const today = Air.todayKst();
+    const todayMonth = today.slice(0, 7);
 
     state.origin = (params.get("origin") || "").toUpperCase();
     state.destination = (params.get("destination") || "").toUpperCase();
     state.month = params.get("month") || "";
+    if (state.month && state.month < todayMonth) state.month = "";
     state.cabin = params.get("cabin") || "";
     state.status = params.get("status") || "";
     state.sort = params.get("sort") || "date-asc";
@@ -169,6 +172,8 @@
     state.trip = params.get("trip") === "round" ? "round" : "one";
     state.outDate = params.get("out") || "";
     state.inDate = params.get("in") || "";
+    if (state.outDate && state.outDate < today) state.outDate = "";
+    if (state.inDate && state.inDate < today) state.inDate = "";
   }
 
   /* ------------------------------------------------------------ 결과 렌더 */
@@ -653,7 +658,10 @@
     $("air-trip-one").setAttribute("aria-pressed", String(!round));
     $("air-trip-round").setAttribute("aria-pressed", String(round));
 
+    const today = Air.todayKst();
+    $("air-out-date").min = today;
     $("air-out-date").value = state.outDate;
+    $("air-in-date").min = state.outDate || today;
     $("air-in-date").value = state.inDate;
 
     if (!round) return;
@@ -662,7 +670,7 @@
 
     $("air-out-date").value = state.outDate;
     $("air-in-date").value = state.inDate;
-    $("air-in-date").min = state.outDate || "";
+    $("air-in-date").min = state.outDate || today;
 
     panel.replaceChildren(Air.el("div", { class: "air-loading", text: "왕복 공제량을 계산하는 중" }));
 
@@ -1013,7 +1021,10 @@
     });
 
     $("air-out-date").addEventListener("change", event => {
-      state.outDate = event.target.value;
+      const today = Air.todayKst();
+      state.outDate = event.target.value && event.target.value < today ? today : event.target.value;
+      if (state.outDate !== event.target.value) event.target.value = state.outDate;
+      $("air-in-date").min = state.outDate || today;
       if (state.inDate && state.inDate < state.outDate) {
         state.inDate = state.outDate;
         $("air-in-date").value = state.inDate;
@@ -1023,7 +1034,9 @@
     });
 
     $("air-in-date").addEventListener("change", event => {
-      state.inDate = event.target.value;
+      const minDate = state.outDate || Air.todayKst();
+      state.inDate = event.target.value && event.target.value < minDate ? minDate : event.target.value;
+      if (state.inDate !== event.target.value) event.target.value = state.inDate;
       markDirty();
     });
 

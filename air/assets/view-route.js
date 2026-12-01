@@ -24,7 +24,9 @@
     const params = Air.params();
     state.origin = (params.get("origin") || "").toUpperCase();
     state.destination = (params.get("destination") || "").toUpperCase();
-    state.month = params.get("month") || "";
+    const monthParam = params.get("month") || "";
+    const todayMonth = Air.todayKst().slice(0, 7);
+    state.month = monthParam && monthParam >= todayMonth ? monthParam : "";
   }
 
   function syncUrl(push) {
