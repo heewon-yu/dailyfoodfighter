@@ -30,9 +30,10 @@ import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
 
 const PROGRAM = 'KE_SKYPASS';
 const STALE_PROCESSING_MINUTES = 30;
-const CLAIM_ATTEMPTS = 3;
+const CLAIM_ATTEMPTS = 40;
 const MAX_RETRY_ATTEMPTS = 3;
 const REPORT_STATUSES = new Set(['done', 'failed']);
+const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
 
 function json(data, status = 200, cache = 'no-store') {
   return new Response(JSON.stringify(data), {
@@ -217,10 +218,30 @@ export async function onRequestGet({ request, env }) {
       if (!changes) continue; // 다른 워커가 먼저 가져갔다 — 다음 후보로.
 
       const row = await db.prepare(`SELECT * FROM air_refresh_queue WHERE id = ?`).bind(candidate.id).first();
+      const fresh = await freshness(db, row.origin, row.destination, row.month);
+      const todayMonth = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 7);
+      let autoSkipNote = null;
+      if (row.month < todayMonth || EXCLUDED_AIRPORTS.has(row.origin) || EXCLUDED_AIRPORTS.has(row.destination)) {
+        autoSkipNote = 'pruned_invalid_scope';
+      } else if (fresh && fresh.fresh === true) {
+        autoSkipNote = `skipped_fresh_server collected_at=${fresh.collected_at || ''}`;
+      }
+      if (autoSkipNote) {
+        await db
+          .prepare(
+            `UPDATE air_refresh_queue
+                SET status = 'done', finished_at = ?, error_msg = NULL, note = ?
+              WHERE id = ? AND status = 'processing'`
+          )
+          .bind(new Date().toISOString(), autoSkipNote, row.id)
+          .run();
+        continue;
+      }
+
       return json({
         ok: true,
         item: itemOf(row),
-        fresh: await freshness(db, row.origin, row.destination, row.month),
+        fresh,
         counts: await counts(db),
         stale_recovered: staleRecovered
       });
