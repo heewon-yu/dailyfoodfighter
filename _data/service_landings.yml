@@ -317,8 +317,8 @@ map_overseas:
 hotel_points:
   service: "힐튼포숙지도"
   eyebrow: "Hilton Honors 포인트 숙박"
-  heading: "힐튼 포인트 숙박 호텔 조회"
-  intro: "월도프 아스토리아·콘래드·LXR 호텔의 관측 포인트와 현금가를 비교하고, 같은 날짜 조건에서 힐튼 Honors 1포인트 가치를 계산하세요."
+  heading: "힐튼 포인트 숙박 계산 및 호텔 조회"
+  intro: "월도프 아스토리아·콘래드·LXR 호텔의 관측 포인트와 현금가를 비교하고, 같은 날짜 조건에서 힐튼 포인트 숙박 계산과 Honors 1포인트 가치를 한 번에 확인하세요."
   action_label: "힐튼 포인트 숙박 조회"
   action_url: "/hotel/#points"
   notice: "표시된 포인트와 현금가는 관측 시점의 참고값이며 선택한 날짜의 실시간 요금이 아닙니다. 예약 전 힐튼 공식 예약 화면에서 Standard/Premium 라벨과 세금 포함 총액을 확인하세요."

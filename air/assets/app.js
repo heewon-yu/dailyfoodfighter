@@ -1149,7 +1149,7 @@
         ])
       ]),
       el("div", { class: "air-footer__bar" }, [
-        el("span", { text: "© 2026 DailyFoodFighter AIR" }),
+        el("span", { text: "© 2026 마일지도 · 쓸모있는 모음.zip" }),
         el("span", { text: "공식 조회 화면 수집 · 실제 예약 보장 아님 · 무제휴" })
       ])
     ]);
