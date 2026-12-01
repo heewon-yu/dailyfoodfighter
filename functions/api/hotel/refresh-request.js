@@ -1,0 +1,196 @@
+import {
+  FRESH_POLICY,
+  activeRequest,
+  adultsValue,
+  ensureSchema,
+  hotelCode,
+  hotelKnown,
+  isoMonth,
+  itemOf,
+  json,
+  latestRequest,
+  monthFreshness,
+  monthWindowProblem,
+  queueCounts,
+  requesterId
+} from '../../_lib/hotel-calendar.js';
+
+/**
+ * 힐튼포숙지도 — 월별 달력 재조회 요청 큐 (요청 등록 / 상태 조회)
+ *
+ * POST /api/hotel/refresh-request      (공개 — 로그인 없이 호출)
+ *   body: { hotelCode:"SELCICI", month:"2027-01", adults:2 }
+ *   응답: { ok:true, status:"queued" | "deduped" | "fresh_enough" | "failed_cooldown",
+ *           item:{id, hotelCode, month, adults, status, requestedAt, …} | null,
+ *           fresh:{rows, collected_at, hours, fresh, fresh_policy, fresh_hours},
+ *           queue:{pending, processing, requested_24h},
+ *           retry_after_seconds? }
+ *
+ * GET /api/hotel/refresh-request?hotelCode=SELCICI&month=2027-01&adults=2   (공개)
+ *   프론트가 진행 상태를 갱신할 때 쓰는 상태 조회. 같은 모양을 돌려주되 최근 요청이 없으면
+ *   status 는 "none".
+ *
+ * 재조회 기준 (마일지도와 동일 — rolling 24시간)
+ *   · 그 호텔-월의 관측(observed_at) 또는 성공한 조회(finished_at)가 24시간 안이면 큐에 넣지 않고
+ *     "fresh_enough" 로 끝난다(화면은 저장된 달력을 그대로 보여 준다).
+ *   · 같은 호텔-월의 pending/processing 이 있으면 새로 넣지 않는다(deduped).
+ *     부분 유니크 인덱스(idx_hotel_refresh_queue_active)가 동시 요청도 막는다.
+ *   · 최근 30분 안에 실패한 요청이 있으면 failed_cooldown 으로 잠시 쉰다.
+ *
+ * 검증 (400)
+ *   invalid_hotel_code · invalid_month · invalid_adults · **unknown_hotel**
+ *   past_month_not_allowed · month_too_far(오늘+24개월 초과)
+ * D1 바인딩(HOTEL_DB)이 없으면 503 database_unavailable.
+ */
+
+const FAILED_COOLDOWN_MINUTES = 30;
+
+function scopeOf(source) {
+  const code = hotelCode(source && source.hotelCode);
+  const month = isoMonth(source && source.month);
+  const adultsRaw = source ? source.adults : undefined;
+  const adults = adultsValue(adultsRaw, 2);
+  if (!code) return { error: 'invalid_hotel_code' };
+  if (!month) return { error: 'invalid_month' };
+  if (adultsRaw !== undefined && adultsRaw !== null && String(adultsRaw).trim() !== ''
+      && String(adults) !== String(adultsRaw).trim()) {
+    return { error: 'invalid_adults' };
+  }
+  return { code, month, adults };
+}
+
+function failedCooldown(item) {
+  const finished = item && item.status === 'failed' ? Date.parse(String(item.finished_at || item.requested_at)) : NaN;
+  if (!Number.isFinite(finished)) return null;
+  const elapsed = Date.now() - finished;
+  if (elapsed >= FAILED_COOLDOWN_MINUTES * 60 * 1000) return null;
+  return Math.max(1, Math.ceil((FAILED_COOLDOWN_MINUTES * 60 * 1000 - elapsed) / 1000));
+}
+
+export async function onRequestPost({ request, env }) {
+  const db = env.HOTEL_DB;
+  if (!db) return json({ ok: false, error: 'database_unavailable' }, 503);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch (err) {
+    return json({ ok: false, error: 'invalid_json' }, 400);
+  }
+
+  const scope = scopeOf(body);
+  if (scope.error) return json({ ok: false, error: scope.error }, 400);
+  const { code, month, adults } = scope;
+
+  const windowProblem = monthWindowProblem(month);
+  if (windowProblem) return json({ ok: false, error: windowProblem }, 400);
+
+  try {
+    await ensureSchema(db);
+
+    const known = await hotelKnown(db, code);
+    if (!known.known) return json({ ok: false, error: 'unknown_hotel' }, 400);
+
+    const fresh = await monthFreshness(db, code, month, adults);
+
+    // 1) 24시간 안에 이미 확인됨 — 큐에 넣지 않는다.
+    if (fresh.fresh) {
+      const current = await activeRequest(db, code, month, adults);
+      return json({
+        ok: true, status: 'fresh_enough', item: itemOf(current), fresh,
+        queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+      });
+    }
+
+    // 2) 이미 대기/처리 중 — 중복 적재하지 않는다.
+    const active = await activeRequest(db, code, month, adults);
+    if (active) {
+      return json({
+        ok: true, status: 'deduped', item: itemOf(active), fresh,
+        queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+      });
+    }
+
+    // 3) 최근 실패 — 같은 403/캡차를 반복 요청하지 않도록 30분 쉰다.
+    const latest = await latestRequest(db, code, month, adults);
+    const retryAfter = failedCooldown(latest);
+    if (retryAfter !== null) {
+      return json({
+        ok: true, status: 'failed_cooldown', item: itemOf(latest), fresh,
+        queue: await queueCounts(db), retry_after_seconds: retryAfter,
+        fresh_policy: FRESH_POLICY
+      });
+    }
+
+    // 4) 등록 — 요청자 해시는 추적용으로만 남긴다.
+    const nowIso = new Date().toISOString();
+    const requester = await requesterId(request);
+    let inserted;
+    try {
+      inserted = await db
+        .prepare(
+          `INSERT INTO hotel_refresh_queue
+             (hotel_code, month, adults, status, retry_count, requested_at, updated_at, requester)
+           VALUES (?, ?, ?, 'pending', 0, ?, ?, ?)`
+        )
+        .bind(code, month, adults, nowIso, nowIso, requester)
+        .run();
+    } catch (err) {
+      if (String(err).toUpperCase().includes('UNIQUE')) {
+        const current = await activeRequest(db, code, month, adults);
+        return json({
+          ok: true, status: 'deduped', item: itemOf(current), fresh,
+          queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+        });
+      }
+      throw err;
+    }
+
+    const id = inserted && inserted.meta ? inserted.meta.last_row_id : null;
+    const saved = id ? await db.prepare(`SELECT * FROM hotel_refresh_queue WHERE id = ?`).bind(id).first() : null;
+
+    return json({
+      ok: true, status: 'queued', item: itemOf(saved), fresh,
+      queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+    });
+  } catch (err) {
+    return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);
+  }
+}
+
+export async function onRequestGet({ request, env }) {
+  const db = env.HOTEL_DB;
+  if (!db) return json({ ok: false, error: 'database_unavailable' }, 503);
+
+  const url = new URL(request.url);
+  const scope = scopeOf({
+    hotelCode: url.searchParams.get('hotelCode'),
+    month: url.searchParams.get('month'),
+    adults: url.searchParams.get('adults')
+  });
+  if (scope.error) return json({ ok: false, error: scope.error }, 400);
+  const { code, month, adults } = scope;
+
+  try {
+    await ensureSchema(db);
+    const fresh = await monthFreshness(db, code, month, adults);
+    const latest = await latestRequest(db, code, month, adults);
+    return json({
+      ok: true,
+      status: latest ? latest.status : 'none',
+      item: itemOf(latest),
+      fresh,
+      queue: await queueCounts(db),
+      fresh_policy: FRESH_POLICY
+    });
+  } catch (err) {
+    return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);
+  }
+}
+
+export async function onRequest({ request, env }) {
+  const method = request.method.toUpperCase();
+  if (method === 'GET' || method === 'HEAD') return onRequestGet({ request, env });
+  if (method === 'POST') return onRequestPost({ request, env });
+  return json({ ok: false, error: 'method_not_allowed' }, 405);
+}

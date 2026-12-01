@@ -853,3 +853,57 @@ img { max-width: 100%; }
 @media (max-width: 480px) {
   .dff-home-back { font-size: 12px; padding: 5px 11px; margin-bottom: 11px; }
 }
+
+/* ------------------------------------------------ 월별 달력 오버레이 (2026-12-02)
+   카드의 '월별 달력' → D1 저장값(24시간 기준) · 없으면 웹큐 등록 후 자동 갱신 */
+.hcal-layer{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;
+  padding:24px 16px;overflow:auto;background:rgba(29,23,48,.55)}
+.hcal{width:min(1000px,100%);background:#fff;border-radius:22px;padding:22px 22px 18px;
+  box-shadow:0 30px 80px -40px rgba(29,23,48,.65)}
+.hcal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hcal__title{margin:8px 0 2px;font-size:1.18rem;letter-spacing:-.03em}
+.hcal__loc{margin:0;color:var(--ink-3);font-size:.85rem}
+.hcal__bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 10px;
+  padding:12px 14px;background:var(--p50);border:1px solid var(--p100);border-radius:14px}
+.hcal__pick{font-size:.85rem;font-weight:800;color:var(--p800)}
+.hcal__bar .select{width:auto;min-width:150px}
+.hcal__policy{margin-left:auto;font-size:.78rem;color:var(--ink-3)}
+.hcal__status{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#f5f4fa;
+  color:var(--ink-2);font-size:.86rem;line-height:1.5}
+.hcal__status.is-ok{background:var(--green-50);color:#0f6b3e}
+.hcal__status.is-warn{background:var(--amber-50);color:#8a5a06}
+.hcal__status.is-err{background:var(--red-50);color:var(--red)}
+.hcal__status.is-queued{background:var(--blue-50);color:#1e40af}
+.hcal__sum{margin:0 0 10px;font-size:.86rem;color:var(--ink-2)}
+.hcal__sum b{color:var(--p800)}
+.hcal__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.hcal__dow{padding:2px 0;text-align:center;font-size:.74rem;font-weight:800;color:var(--ink-3)}
+.hcal__cell{display:flex;flex-direction:column;gap:1px;min-height:88px;padding:6px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.72rem}
+.hcal__cell.is-blank{border:none;background:transparent}
+.hcal__cell.is-weekend{background:#faf7ff}
+.hcal__cell.is-today{border-color:var(--p500);box-shadow:0 0 0 2px var(--p100)}
+.hcal__cell.is-past{opacity:.45}
+.hcal__cell[data-reward="standard"]{border-color:#bfe8d1}
+.hcal__cell[data-reward="sold_out"]{background:#fdf5f4}
+.hcal__day{font-size:.78rem;font-weight:900;color:var(--ink-2)}
+.hcal__points{font-size:.9rem;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.hcal__points small{margin-left:1px;font-size:.62rem;color:var(--ink-3)}
+.hcal__cash,.hcal__vpp{font-size:.68rem;line-height:1.25;color:var(--ink-3)}
+.hcal__vpp{color:var(--p800);font-weight:800}
+.hcal__reward{align-self:flex-start;margin-top:auto;padding:1px 6px;border-radius:999px;
+  background:#f2f1f6;color:var(--ink-3);font-size:.62rem;font-weight:900}
+.hcal__reward--standard{background:var(--green-50);color:var(--green)}
+.hcal__reward--premium{background:var(--amber-50);color:var(--amber)}
+.hcal__reward--sold_out{background:var(--red-50);color:var(--red)}
+.hcal__none{color:var(--ink-4);font-size:.8rem}
+.hcal__hint{margin:12px 0 0;font-size:.76rem;line-height:1.5;color:var(--ink-3)}
+@media(max-width:760px){
+  .hcal-layer{padding:10px}
+  .hcal{padding:16px 13px 14px;border-radius:18px}
+  .hcal__policy{margin-left:0;width:100%}
+  .hcal__days{gap:4px}
+  .hcal__cell{min-height:78px;padding:4px;font-size:.66rem}
+  .hcal__points{font-size:.8rem}
+  .hcal__cash,.hcal__vpp{font-size:.62rem}
+}

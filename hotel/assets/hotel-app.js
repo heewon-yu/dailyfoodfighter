@@ -279,6 +279,7 @@
           '<a class="btn btn--sm" href="' + esc(officialHref) + '" target="_blank" rel="noopener noreferrer">' + officialText + "</a>" +
           (cityHref ? '<a class="btn btn--ghost btn--sm" href="' + esc(cityHref) + '" target="_blank" rel="noopener noreferrer">같은 도시 날짜 목록 ↗</a>' : "") +
           '<button type="button" class="btn btn--ghost btn--sm" data-calc="' + esc(h.code) + '">가치 계산</button>' +
+          '<button type="button" class="btn btn--ghost btn--sm" data-cal="' + esc(h.code) + '">월별 달력</button>' +
         "</div>" +
         calcBlock(h, ctx) +
       "</article>";
@@ -701,6 +702,270 @@
     });
   }
 
+  /* ------------------------------------------------ 월별 달력 (D1 · 웹큐) */
+
+  /* 카드의 '월별 달력' → 이번 달부터 24개월 중 하나를 골라 조회한다.
+     · D1 에 24시간 안 값이 있으면 바로 달력 그리드
+     · 없으면 POST /api/hotel/refresh-request 로 웹큐에 넣고 8초마다 자동 갱신 */
+  var CAL_MONTHS = 24;
+  var CAL_POLL_MS = 8000;
+  var CAL_POLL_MAX = 24;
+  var CAL = { code: "", name: "", month: "", adults: 2, timer: null, tries: 0 };
+
+  function rewardLabel(type) {
+    if (type === "standard") return "Standard";
+    if (type === "premium") return "Premium";
+    if (type === "sold_out") return "매진";
+    return "정보 없음";
+  }
+
+  function calMonthOptions(select, keep) {
+    var t = parts(kstToday());
+    var html = "";
+    for (var i = 0; i < CAL_MONTHS; i++) {
+      var m = t.m + i, y = t.y;
+      while (m > 12) { m -= 12; y += 1; }
+      var value = y + "-" + HotelApi.pad(m);
+      html += '<option value="' + value + '">' + y + "년 " + m + "월" +
+        (i === 0 ? " (이번 달)" : "") + "</option>";
+    }
+    select.innerHTML = html;
+    select.value = keep || (t.y + "-" + HotelApi.pad(t.m));
+  }
+
+  function calStatus(text, kind) {
+    var el = $("#hcal-status");
+    if (!el) return;
+    el.className = "hcal__status" + (kind ? " is-" + kind : "");
+    el.innerHTML = text;
+  }
+
+  function calStopPolling() {
+    if (CAL.timer) { clearTimeout(CAL.timer); CAL.timer = null; }
+  }
+
+  function calFreshLabel(fresh) {
+    if (!fresh || !fresh.collected_at) return "D1 저장값";
+    var hours = fresh.hours;
+    var ago = (hours == null) ? "" : (hours < 1 ? "방금 전" : Math.round(hours) + "시간 전");
+    return "마지막 수집 " + ago + " · 24시간 안 값" +
+      (fresh.fresh === true ? "" : " (새로 조회 요청함)");
+  }
+
+  function openCalendar(code) {
+    var hotel = state.hotels.filter(function (h) { return h.code === code; })[0];
+    var layer = $("#hcal-layer");
+    if (!hotel || !layer) return;
+    calStopPolling();
+    CAL.code = code;
+    CAL.name = hotel.name;
+    CAL.adults = 2;
+    CAL.tries = 0;
+    var month = (state.points.checkIn || kstToday()).slice(0, 7);
+    CAL.month = month;
+
+    layer.hidden = false;
+    document.body.style.overflow = "hidden";
+    layer.innerHTML = '' +
+      '<div class="hcal" role="dialog" aria-modal="true" aria-labelledby="hcal-title">' +
+        '<div class="hcal__head">' +
+          '<div>' +
+            '<span class="hcard__brand" data-brand="' + esc(hotel.brand) + '">' + esc(hotel.brandLabel) + "</span>" +
+            '<h2 class="hcal__title" id="hcal-title">' + esc(hotel.name) + " 월별 달력</h2>" +
+            '<p class="hcal__loc">' + esc((hotel.cityKo || hotel.city) + " · " + (hotel.countryKo || hotel.country)) +
+              " · 성인 " + CAL.adults + "명 · 1박 기준</p>" +
+          "</div>" +
+          '<button type="button" class="btn btn--ghost btn--sm" data-hcal-close>닫기</button>' +
+        "</div>" +
+        '<div class="hcal__bar">' +
+          '<label class="hcal__pick" for="hcal-month">조회 월</label>' +
+          '<select class="select" id="hcal-month"></select>' +
+          '<span class="hcal__policy">마일지도처럼 24시간 기준 · D1 저장값</span>' +
+        "</div>" +
+        '<div class="hcal__status" id="hcal-status" aria-live="polite"></div>' +
+        '<div class="hcal__grid" id="hcal-grid"></div>' +
+        '<p class="hcal__hint">포인트는 힐튼이 보여 주는 1박 기준값이고, 현금가는 세금·수수료 포함 원화(최저 요금제)입니다. ' +
+          'Standard 는 주말숙박권 사용 가능, Premium 만 있으면 사용할 수 없습니다. 예약 전 공식 화면에서 다시 확인하세요.</p>' +
+      "</div>";
+
+    var select = $("#hcal-month");
+    calMonthOptions(select, month);
+    select.addEventListener("change", function () {
+      CAL.month = this.value;
+      CAL.tries = 0;
+      loadCalendarMonth();
+    });
+    loadCalendarMonth();
+    var close = $("[data-hcal-close]", layer);
+    if (close) close.focus();
+  }
+
+  function closeCalendar() {
+    calStopPolling();
+    var layer = $("#hcal-layer");
+    if (!layer) return;
+    layer.hidden = true;
+    layer.innerHTML = "";
+    document.body.style.overflow = "";
+    CAL.code = "";
+    CAL.month = "";
+  }
+
+  function loadCalendarMonth() {
+    calStopPolling();
+    var ctx = { hotelCode: CAL.code, month: CAL.month, adults: CAL.adults };
+    calStatus("불러오는 중…");
+    $("#hcal-grid").innerHTML = "";
+    HotelApi.loadCalendar(ctx).then(function (data) {
+      if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
+      if (data.days && data.days.length) {
+        renderCalendar(data);
+        if (data.freshness && data.freshness.fresh === true) {
+          calStatus(calFreshLabel(data.freshness), "ok");
+        } else {
+          calStatus("24시간이 지난 값입니다 — 새로 조회를 요청했습니다.", "warn");
+          queueCalendar(ctx);
+        }
+        return;
+      }
+      queueCalendar(ctx);
+    }).catch(function (err) {
+      calStatus("달력을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. (" +
+        esc(String((err && err.message) || err)) + ")", "err");
+    });
+  }
+
+  function queueCalendar(ctx) {
+    HotelApi.requestCalendar(ctx).then(function (res) {
+      if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
+      if (res.status === "fresh_enough") {
+        calStatus("24시간 안에 확인했지만 이 달은 Standard·Premium 재고가 잡히지 않았습니다. 공식 날짜 조회로 확인해 보세요.", "warn");
+        return;
+      }
+      if (res.status === "queued" || res.status === "deduped") {
+        calQueued(res);
+        pollCalendar(ctx);
+        return;
+      }
+      if (res.status === "failed_cooldown") {
+        var minutes = Math.max(1, Math.ceil((res.retry_after_seconds || 0) / 60));
+        calStatus("최근 조회가 실패해 잠시 쉬는 중입니다. 약 " + minutes + "분 뒤 다시 요청해 주세요.", "err");
+        return;
+      }
+      calStatus("요청을 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.", "err");
+    }).catch(function (err) {
+      calStatus("조회 요청을 보내지 못했습니다. (" + esc(String((err && err.message) || err)) + ")", "err");
+    });
+  }
+
+  function calQueued(res) {
+    var queue = res.queue || {};
+    var waiting = queue.pending ? " · 앞선 대기 " + queue.pending + "건" : "";
+    calStatus("웹큐에 등록했습니다" + waiting +
+      ". 아이맥이 수집하면 이 달력이 자동으로 채워집니다(보통 1~2분).", "queued");
+  }
+
+  function pollCalendar(ctx) {
+    CAL.tries += 1;
+    if (CAL.tries > CAL_POLL_MAX) {
+      calStatus("아직 수집되지 않았습니다. 잠시 뒤 조회 월을 다시 선택해 주세요.", "warn");
+      return;
+    }
+    calStopPolling();
+    CAL.timer = setTimeout(function () {
+      if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
+      HotelApi.loadCalendar(ctx).then(function (data) {
+        if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
+        if (data.days && data.days.length) {
+          renderCalendar(data);
+          calStatus(calFreshLabel(data.freshness), "ok");
+          return;
+        }
+        HotelApi.calendarStatus(ctx).then(function (status) {
+          if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
+          if (status.item && status.item.status === "failed") {
+            calStatus("조회에 실패했습니다(" + esc(status.item.reason || "원인 미상") +
+              "). 잠시 뒤 다시 요청해 주세요.", "err");
+            return;
+          }
+          calQueued({ queue: status.queue });
+          pollCalendar(ctx);
+        }).catch(function () { pollCalendar(ctx); });
+      }).catch(function () { pollCalendar(ctx); });
+    }, CAL_POLL_MS);
+  }
+
+  function renderCalendar(data) {
+    var grid = $("#hcal-grid");
+    if (!grid) return;
+    var p = parts(data.month + "-01");
+    var firstWeekday = new Date(Date.UTC(p.y, p.m - 1, 1)).getUTCDay();
+    var total = new Date(Date.UTC(p.y, p.m, 0)).getUTCDate();
+    var today = kstToday();
+    var byDate = {};
+    (data.days || []).forEach(function (day) { byDate[day.date] = day; });
+
+    var cells = "";
+    for (var blank = 0; blank < firstWeekday; blank += 1) cells += '<div class="hcal__cell is-blank"></div>';
+    for (var d = 1; d <= total; d += 1) {
+      var iso = data.month + "-" + HotelApi.pad(d);
+      var record = byDate[iso];
+      var weekdayIndex = new Date(Date.UTC(p.y, p.m - 1, d)).getUTCDay();
+      var cls = "hcal__cell" +
+        ((weekdayIndex === 5 || weekdayIndex === 6 || weekdayIndex === 0) ? " is-weekend" : "") +
+        (iso === today ? " is-today" : "") +
+        (iso < today ? " is-past" : "");
+      var body;
+      if (!record) {
+        body = '<span class="hcal__none">' + (iso < today ? "" : "—") + "</span>";
+      } else {
+        body = '<span class="hcal__points">' + (record.points != null ? num(record.points) + "<small>P</small>" : "—") + "</span>" +
+          '<span class="hcal__cash">' + (record.cashKrw != null ? won(record.cashKrw) : "현금 미표시") + "</span>" +
+          (record.valuePerPoint != null ? '<span class="hcal__vpp">' + record.valuePerPoint.toFixed(2) + "원/P</span>" : "") +
+          '<span class="hcal__reward hcal__reward--' + esc(record.rewardType) + '">' + esc(rewardLabel(record.rewardType)) + "</span>";
+      }
+      cells += '<div class="' + cls + '" data-reward="' + esc(record ? record.rewardType : "none") + '">' +
+        '<span class="hcal__day">' + d + "</span>" + body + "</div>";
+    }
+
+    var counts = data.counts || {};
+    var summary = '<p class="hcal__sum">' +
+      "Standard <b>" + (counts.standard || 0) + "</b>일 · Premium <b>" + (counts.premium || 0) + "</b>일" +
+      " · 매진 <b>" + (counts.soldOut || 0) + "</b>일" +
+      (counts.minPoints ? " · 최저 <b>" + num(counts.minPoints) + "P</b>" : "") +
+      (counts.withCash ? " · 현금가 <b>" + (counts.withCash || 0) + "</b>일" : "") +
+      "</p>";
+
+    grid.innerHTML = summary +
+      '<div class="hcal__days">' +
+        ["일", "월", "화", "수", "목", "금", "토"].map(function (name) {
+          return '<div class="hcal__dow">' + name + "</div>";
+        }).join("") +
+        cells +
+      "</div>";
+  }
+
+  function bindHotelCalendar() {
+    document.addEventListener("click", function (event) {
+      var opener = event.target.closest("[data-cal]");
+      if (opener) {
+        openCalendar(opener.getAttribute("data-cal"));
+        return;
+      }
+      if (event.target.closest("[data-hcal-close]")) {
+        closeCalendar();
+        return;
+      }
+      var layer = $("#hcal-layer");
+      if (layer && !layer.hidden && event.target === layer) closeCalendar();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var layer = $("#hcal-layer");
+      if (layer && !layer.hidden) closeCalendar();
+    });
+  }
+
   /* ---------------------------------------------------------------- init */
 
   function setDefaults() {
@@ -928,6 +1193,7 @@
     bindDirectory();
     bindWeekendCalendar();
     bindCalcToggles();
+    bindHotelCalendar();
 
     var hash = (location.hash || "").replace("#", "");
     setTab(hash || "points", false);

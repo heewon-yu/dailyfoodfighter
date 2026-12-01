@@ -31,7 +31,10 @@
     mode: "static",                        // "static" | "live"
     hotelsUrl: "/hotel/data/hotels.json",
     ratesEndpoint: "/api/hotel/rates",
+    calendarEndpoint: "/api/hotel/calendar",           // 월별 달력(D1 · 24시간 신선도)
+    calendarRequestEndpoint: "/api/hotel/refresh-request", // 월별 달력 웹큐 등록·상태
     timeoutMs: 8000,
+    calendarTimeoutMs: 15000,
     staleHours: 24                         // 관측 후 24시간 초과 → STALE
   };
 
@@ -179,12 +182,75 @@
       });
   }
 
+  /* 월별 달력(D1) — 날짜별 포인트·현금가·숙박권 라벨.
+     params: { hotelCode, month:"2027-01", adults:2 }
+     응답: { ok, hotelCode, month, adults,
+             days:[{ date, points, cashKrw, valuePerPoint, rewardType, currency, taxIncluded, observedAt }],
+             counts:{ days, standard, premium, soldOut, unknown, withCash, minPoints },
+             freshness:{ rows, collected_at, hours, fresh, fresh_policy }, queue:{pending,…}, empty } */
+  function loadCalendar(params) {
+    var qs = ["hotelCode=" + encodeURIComponent(params.hotelCode),
+              "month=" + encodeURIComponent(params.month),
+              "adults=" + encodeURIComponent(params.adults || 2)];
+    var url = HOTEL_API_CONFIG.calendarEndpoint + "?" + qs.join("&");
+    return withTimeout(url, HOTEL_API_CONFIG.calendarTimeoutMs)
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (!json || json.ok !== true) throw new Error((json && json.error) || "calendar_failed");
+        return json;
+      });
+  }
+
+  /* 월별 달력 웹큐 등록 — 24시간 안에 확인된 건은 fresh_enough 로 바로 끝난다.
+     POST /api/hotel/refresh-request  { hotelCode, month, adults } */
+  function requestCalendar(params) {
+    var url = HOTEL_API_CONFIG.calendarRequestEndpoint;
+    var body = JSON.stringify({ hotelCode: params.hotelCode, month: params.month,
+                                adults: params.adults || 2 });
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); },
+                           HOTEL_API_CONFIG.calendarTimeoutMs);
+    var opt = { method: "POST", credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: body };
+    if (ctrl) opt.signal = ctrl.signal;
+    return fetch(url, opt).then(function (res) {
+      clearTimeout(timer);
+      return res.json();
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    }).then(function (json) {
+      if (!json || json.ok !== true) throw new Error((json && json.error) || "request_failed");
+      return json;
+    });
+  }
+
+  /* 웹큐 진행 상태 — GET /api/hotel/refresh-request?...
+     status: none | pending | processing | done | failed (+ fresh_enough·deduped 는 등록 응답에만) */
+  function calendarStatus(params) {
+    var qs = ["hotelCode=" + encodeURIComponent(params.hotelCode),
+              "month=" + encodeURIComponent(params.month),
+              "adults=" + encodeURIComponent(params.adults || 2)];
+    var url = HOTEL_API_CONFIG.calendarRequestEndpoint + "?" + qs.join("&");
+    return withTimeout(url, HOTEL_API_CONFIG.calendarTimeoutMs)
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (!json || json.ok !== true) throw new Error((json && json.error) || "status_failed");
+        return json;
+      });
+  }
+
   window.HOTEL_API_CONFIG = HOTEL_API_CONFIG;
+
   window.HotelApi = {
     config: HOTEL_API_CONFIG,
     STATUS: STATUS,
     loadHotels: loadHotels,
     queryRates: queryRates,
+    loadCalendar: loadCalendar,
+    requestCalendar: requestCalendar,
+    calendarStatus: calendarStatus,
     normalizeRecord: normalizeRecord,
     officialUrl: officialUrl,
     searchUrl: searchUrl,
