@@ -358,8 +358,13 @@
 
       items.push(...payload.items);
 
-      const total = Number.isFinite(payload.total) ? payload.total : items.length;
-      if (!payload.items.length || items.length >= total) break;
+      /* 서버는 노선-월을 모두 지정한 조회에만 total(COUNT(*))을 센다. 그 밖에는
+         has_more 로 알려 주므로 이어 읽기 여부를 그 값으로 판단한다(D1 행 읽기 절약). */
+      const total = Number.isFinite(payload.total) ? payload.total : null;
+      const more = typeof payload.has_more === "boolean"
+        ? payload.has_more
+        : (total !== null ? items.length < total : payload.items.length >= D1_PAGE_LIMIT);
+      if (!payload.items.length || !more) break;
     }
 
     return items;

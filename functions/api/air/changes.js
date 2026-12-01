@@ -100,9 +100,10 @@ export async function onRequestGet({ request, env }) {
     params: { since, limit, span, month, origin, destination },
     produce: async () => {
       try {
-        const head = await db.prepare('SELECT MIN(id) AS min_id, MAX(id) AS max_id FROM air_ingest_runs').first();
+        /* MAX(id) 만 읽으면 rowid 인덱스로 1행이면 끝난다. MIN(id) 를 같이 물으면 전체
+           스캔(수천 행)이 되므로, 창의 아래끝은 필요할 때 그 행 하나만 찍어 본다. */
+        const head = await db.prepare('SELECT MAX(id) AS max_id FROM air_ingest_runs').first();
         const maxId = head && Number.isFinite(head.max_id) ? head.max_id : 0;
-        const minId = head && Number.isFinite(head.min_id) ? head.min_id : 0;
         const windowStart = Math.max(0, maxId - span);
 
         const where = ['id > ?', 'datetime(collected_at) > datetime(?)'];
@@ -153,7 +154,7 @@ export async function onRequestGet({ request, env }) {
         let truncated = rows.length > limit;
 
         /* 스캔 창의 가장 오래된 행도 since 이후라면, 창 밖에 더 오래된 변경이 남아 있다. */
-        if (!truncated && windowStart > 0 && windowStart >= (Number.isFinite(minId) ? minId : 0)) {
+        if (!truncated && windowStart > 0) {
           const edge = await db
             .prepare('SELECT collected_at FROM air_ingest_runs WHERE id = ?')
             .bind(windowStart + 1)

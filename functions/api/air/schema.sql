@@ -44,6 +44,39 @@ CREATE INDEX IF NOT EXISTS idx_air_award_route_month
 CREATE INDEX IF NOT EXISTS idx_air_award_cabin_status
   ON air_award_dates (cabin, status, departure_date);
 
+-- ────────────────────────────────────────── 2026-12-01 D1 읽기 한도 대책
+--   (하루 5백만 행 — 12-01 05:37 97% 경고)
+--   · 달(month) 단위 조회에 인덱스가 없어 `WHERE month = ?` 가 전체 표(약 8만 행)를 훑었고,
+--     COUNT(*) 를 같이 물으면 한 달 읽기에 16만 행이 나갔다. (month 선두) 인덱스로 달 범위만 읽는다.
+CREATE INDEX IF NOT EXISTS idx_air_award_month
+  ON air_award_dates (month, origin, destination, departure_date);
+
+-- 매니페스트용 월별 집계 — /api/air/manifest 가 전체 표를 GROUP BY 하지 않게 한다.
+--   ingest(POST /api/air/routes)가 그 달 행을 다시 세어 이 표를 갱신한다.
+CREATE TABLE IF NOT EXISTS air_month_summary (
+  month         TEXT PRIMARY KEY,               -- YYYY-MM
+  total         INTEGER NOT NULL DEFAULT 0,     -- 그 달 행 수
+  collected_max TEXT,                           -- MAX(collected_at)
+  updated_max   TEXT,                           -- MAX(updated_at)
+  source_min    TEXT                            -- MIN(source_updated_at)
+);
+
+-- 노선(출발-도착) 목록 — 매니페스트의 collection.routes.
+CREATE TABLE IF NOT EXISTS air_routes (
+  origin      TEXT NOT NULL,
+  destination TEXT NOT NULL,
+  PRIMARY KEY (origin, destination)
+);
+
+-- 백필(한 번만 실행 — 전체 표 1회 스캔)
+-- INSERT INTO air_month_summary (month, total, collected_max, updated_max, source_min)
+--   SELECT month, COUNT(*), MAX(collected_at), MAX(updated_at), MIN(source_updated_at)
+--     FROM air_award_dates GROUP BY month
+--   ON CONFLICT(month) DO UPDATE SET total=excluded.total, collected_max=excluded.collected_max,
+--     updated_max=excluded.updated_max, source_min=excluded.source_min;
+-- INSERT OR IGNORE INTO air_routes (origin, destination)
+--   SELECT DISTINCT origin, destination FROM air_award_dates;
+
 -- 갱신 이력 (노선-월 단위 부분 갱신 로그 — 어느 노선이 언제 갱신됐는지)
 CREATE TABLE IF NOT EXISTS air_ingest_runs (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,

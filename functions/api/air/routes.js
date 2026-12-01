@@ -5,9 +5,14 @@
  *      선택 필터: origin, destination, month(YYYY-MM), cabin(business|first),
  *                status, from(YYYY-MM-DD), to(YYYY-MM-DD), limit(기본 3000 / 최대 20000),
  *                offset(기본 0 — 20,000행을 넘는 달은 offset 으로 이어 읽는다)
- *      응답: { ok:true, source:"d1", total, returned, limit, offset, items:[ {program, origin,
- *              destination, departure_date, month, cabin, status, seat_count, points,
- *              first_combined, source_updated_at, collected_at, updated_at} ] }
+ *      응답: { ok:true, source:"d1", total, has_more, returned, limit, offset, items:[ … ] }
+ *
+ *      D1 무료 한도(하루 5백만 행 읽기) 보호 (2026-12-01)
+ *        · total 은 **노선-월(origin+destination+month)을 모두 지정했을 때만** COUNT(*) 로 센다.
+ *          그 밖의 조회는 같은 조건을 한 번 더 훑는 COUNT(*) 가 곧 행 낭비라서(달 단위 조회 한 번이
+ *          8만 행 추가) 세지 않고, `limit+1` 행을 읽어 has_more 로 알린다.
+ *          total 이 null 이면 클라이언트는 `items.length >= limit`(또는 has_more)로 이어 읽기를 멈춘다.
+ *        · 수집기 verify(upload_d1.py)는 origin·destination·month 를 모두 주므로 total 이 그대로 유지된다.
  *
  * GET  /api/air/routes?scopes=ICN-ORD-2026-12,GMP-HND-2026-11
  *      여러 노선-월을 한 번에(최대 50개) 읽는다. 프론트가 정적 스냅숏 위에
@@ -26,6 +31,8 @@
  *      해당 (program, origin, destination, month) 범위만 트랜잭션으로 upsert 하고,
  *      그 범위에서 더 이상 오지 않은 출발일 행만 정리한다. 다른 노선·월의 행과
  *      그들의 collected_at 은 건드리지 않는다.
+ *      성공하면 매니페스트용 월별 집계(air_month_summary)와 노선 목록(air_routes)도 함께 갱신한다
+ *      — /api/air/manifest 가 전체 표를 훑지 않게 하기 위해서다(집계 표가 없으면 건너뛴다).
  *
  * D1 바인딩(AIR_DB)이 없으면 503 database_unavailable.
  * 스키마는 같은 폴더의 schema.sql 참고.
@@ -173,6 +180,9 @@ export async function onRequestGet({ request, env }) {
   if (scopesParam) return scopedGet(request, env, scopesParam);
 
   const clause = where.length ? ` WHERE ${where.join(' AND ')}` : '';
+  /* COUNT(*) 는 같은 조건을 한 번 더 훑는다(달 단위 조회면 전체 표 8만 행).
+     노선-월을 모두 지정한 수집기 verify 만 정확한 total 이 필요하므로 그때만 센다. */
+  const needTotal = Boolean(origin && destination && month);
 
   return withEdgeCache(request, env, {
     name: 'routes',
@@ -180,7 +190,7 @@ export async function onRequestGet({ request, env }) {
     params: { origin, destination, month, cabin, status, program, from, to, limit, offset },
     produce: async () => {
       try {
-        const [{ results }, countRow] = await Promise.all([
+        const queries = [
           db
             .prepare(
               `SELECT * FROM air_award_dates${clause}
@@ -188,20 +198,30 @@ export async function onRequestGet({ request, env }) {
                         CASE cabin WHEN 'business' THEN 0 ELSE 1 END
                LIMIT ? OFFSET ?`
             )
-            .bind(...args, limit, offset)
-            .all(),
-          db.prepare(`SELECT COUNT(*) AS n FROM air_award_dates${clause}`).bind(...args).first()
-        ]);
+            .bind(...args, limit + 1, offset)
+            .all()
+        ];
+        if (needTotal) {
+          queries.push(db.prepare(`SELECT COUNT(*) AS n FROM air_award_dates${clause}`).bind(...args).first());
+        }
+
+        const [page, countRow] = await Promise.all(queries);
+        const fetched = (page && page.results) || [];
+        const hasMore = fetched.length > limit;
+        const items = (hasMore ? fetched.slice(0, limit) : fetched).map(rowToItem);
 
         return json(
           {
             ok: true,
             source: 'd1',
-            total: countRow ? countRow.n : (results || []).length,
-            returned: (results || []).length,
+            total: needTotal
+              ? (countRow && Number.isFinite(countRow.n) ? countRow.n : offset + items.length)
+              : (hasMore ? null : offset + items.length),
+            has_more: hasMore,
+            returned: items.length,
             limit,
             offset,
-            items: (results || []).map(rowToItem)
+            items
           },
           200,
           'public, max-age=60'
@@ -276,6 +296,38 @@ function scopedGet(request, env, raw) {
       }
     }
   });
+}
+
+/**
+ * /api/air/manifest 가 전체 표(약 8만 행)를 GROUP BY 하지 않도록 월별 집계를 유지한다.
+ *  · air_month_summary : 달 1행(total·최신 수집/갱신 시각·최초 출처 시각)
+ *  · air_routes         : 노선(출발-도착) 목록
+ * 집계 표가 아직 없으면(마이그레이션 전) 조용히 건너뛰고, 매니페스트는 예전 GROUP BY 로 동작한다.
+ * 쓰기가 실패해도 업로드 응답은 성공으로 남긴다(집계는 다음 업로드에서 다시 맞춰진다).
+ */
+async function refreshManifestSummary(db, origin, destination, month) {
+  try {
+    await db.batch([
+      db
+        .prepare(
+          `INSERT INTO air_month_summary (month, total, collected_max, updated_max, source_min)
+           SELECT ?, COUNT(*), MAX(collected_at), MAX(updated_at), MIN(source_updated_at)
+             FROM air_award_dates
+            WHERE month = ?
+           ON CONFLICT(month) DO UPDATE SET
+             total = excluded.total,
+             collected_max = excluded.collected_max,
+             updated_max = excluded.updated_max,
+             source_min = excluded.source_min`
+        )
+        .bind(month, month),
+      db
+        .prepare('INSERT OR IGNORE INTO air_routes (origin, destination) VALUES (?, ?)')
+        .bind(origin, destination)
+    ]);
+  } catch (err) {
+    /* 집계 표가 없거나 쓰기 한도에 걸린 경우 — 매니페스트는 폴백 경로로 정확히 동작한다. */
+  }
 }
 
 function bearer(request) {
@@ -384,8 +436,7 @@ export async function onRequestPost({ request, env }) {
       collected_at = excluded.collected_at,
       updated_at = excluded.updated_at`;
 
-  const dates = [...new Set(rows.map(r => r.departure_date))];
-  const collectedAt = rows[0].collected_at;
+  const dates = [...new Set(rows.map(r => r.departure_date))];  const collectedAt = rows[0].collected_at;
 
   const statements = rows.map(r =>
     db
@@ -428,6 +479,9 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const results = await db.batch(statements);
+    /* 월별 집계 유지(2026-12-01 D1 읽기 한도 대책) — /api/air/manifest 가 전체 표를 GROUP BY 하지
+       않도록 ingest 가 그 달 집계 한 행과 노선 목록만 갱신한다. 표가 아직 없으면 조용히 건너뛴다. */
+    await refreshManifestSummary(db, origin, destination, month);
     const pruneResult = results[results.length - 2];
     return json(
       {

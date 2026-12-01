@@ -9,16 +9,21 @@
  *           source_updated_at, last_success_at, last_error:null,
  *           collection:{method, logged_in:false, routes:["ICN-NRT",…], months:[…]} }
  *
- *   파일 모양(files)은 정적 air/data/preview/index.json 과 같게 두되, D1 에는 권역 정보가
- *   없으므로 파일은 '월' 단위이고 region 은 넣지 않는다(프론트가 region 없이도 읽는다).
  *   실제 행은 GET /api/air/routes?month=YYYY-MM&limit=20000 (offset 으로 이어 읽기)로 읽는다.
  *
- *   노선-월 집계는 한 번의 GROUP BY 로 끝낸다(월 총계·노선 목록·최신 수집 시각을 동시에).
- *   이 GROUP BY 는 전체 행(약 4만)을 훑기 때문에 비싸다 — 응답은 엣지 캐시
- *   (caches.default, 데이터 세대별 키, TTL 1시간)로 감싸 같은 조회가 D1 에 반복해
- *   닿지 않게 한다. /air/ 프론트는 이제 정적 index.json 을 먼저 읽고, 이 엔드포인트는
- *   수집기 verify(upload_d1.py --verify)·점검(?data=d1)에서 주로 쓰인다.
- *   `?fresh=1` 또는 `_=난수`(수집기 verify)면 캐시를 건너뛴다.
+ * 2026-12-01 D1 읽기 한도 대책 (rows_read 하루 5백만 행)
+ *   예전에는 요청마다 air_award_dates 전체(약 8만 행)를 GROUP BY month, origin, destination 으로
+ *   훑었다. 수집기 upload_d1.py 의 verify 가 업로드 1회마다 `?_=난수`(캐시 우회)로 이 엔드포인트를
+ *   부르기 때문에 하루 25회 × 8.1만 행 ≈ 2백만 행이 이것만으로 나갔다(24시간 D1 읽기의 약 2/3).
+ *
+ *   지금은 ingest(POST /api/air/routes)가 같은 트랜잭션 뒤에 월별 집계를
+ *   `air_month_summary`(13행)와 `air_routes`(노선 목록)에 유지하고, 이 엔드포인트는 그 13행 +
+ *   노선 목록만 읽는다(요청당 약 120행, 99.8%↓). 두 표가 아직 없으면(D1 마이그레이션 전)
+ *   예전 GROUP BY 로 그대로 동작한다 — 응답 모양은 두 경로가 같다.
+ *   · 요약 표는 API 로 들어온 업로드만 갱신한다(D1 콘솔에서 직접 행을 고치면 그 달 값이
+ *     다음 업로드까지 어긋날 수 있다). 응답의 stats_source 로 어느 경로인지 확인한다.
+ *   · 응답은 엣지 캐시(caches.default, 데이터 세대별 키, TTL 1시간)로 감싼다.
+ *   · `?fresh=1` 또는 `_=난수`(수집기 verify)면 캐시를 건너뛴다.
  *
  * D1 바인딩(AIR_DB)이 없으면 503 database_unavailable.
  */
@@ -38,6 +43,137 @@ function json(data, status = 200, cache = 'no-store') {
   });
 }
 
+/** 월별 집계(month → {total, collected_max, updated_max, source_min})와 노선 목록으로 응답을 만든다. */
+function buildPayload(months, routeList, statsSource) {
+  const files = months
+    .filter(entry => entry && entry.month)
+    .sort((a, b) => (a.month < b.month ? -1 : a.month > b.month ? 1 : 0))
+    .map(entry => ({ month: entry.month, total: Number(entry.total) || 0 }));
+
+  let total = 0;
+  let generated = null;
+  let updated = null;
+  let sourceMin = null;
+
+  for (const entry of months) {
+    if (!entry || !entry.month) continue;
+    total += Number(entry.total) || 0;
+    if (entry.collected_max && (!generated || entry.collected_max > generated)) generated = entry.collected_max;
+    if (entry.updated_max && (!updated || entry.updated_max > updated)) updated = entry.updated_max;
+    if (entry.source_min && (!sourceMin || entry.source_min < sourceMin)) sourceMin = entry.source_min;
+  }
+
+  const routes = [...new Set(routeList.map(([origin, destination]) => `${origin}-${destination}`))].sort();
+
+  return {
+    ok: true,
+    source: 'd1',
+    mode: 'production',
+    schema_version: 3,
+    generated_at: generated,
+    updated_at: updated,
+    total,
+    snapshot: 'd1',
+    stats_source: statsSource,
+    files,
+    months: files.map(file => file.month),
+    regions: [],
+    source_name: SOURCE,
+    source_url: SOURCE_URL,
+    source_updated_at: sourceMin,
+    last_success_at: generated,
+    last_error: null,
+    collection: {
+      method: 'OFFICIAL_PUBLIC_MONTHLY_CALENDAR',
+      logged_in: false,
+      routes,
+      months: files.map(file => file.month)
+    }
+  };
+}
+
+/** 요약 표 경로 — air_month_summary(13행) + air_routes. 표가 없으면 null(예전 경로로). */
+async function fromSummary(db) {
+  try {
+    const { results } = await db
+      .prepare(
+        `SELECT month, total, collected_max, updated_max, source_min
+           FROM air_month_summary
+          ORDER BY month ASC`
+      )
+      .all();
+    if (!results || !results.length) return null;
+
+    let routeRows = [];
+    try {
+      const routes = await db.prepare('SELECT origin, destination FROM air_routes').all();
+      routeRows = (routes && routes.results) || [];
+    } catch (err) {
+      return null; // 노선 목록 표가 없으면 같은 모양을 만들 수 없다 — 예전 경로로.
+    }
+
+    return buildPayload(
+      results.map(row => ({
+        month: row.month,
+        total: row.total,
+        collected_max: row.collected_max,
+        updated_max: row.updated_max,
+        source_min: row.source_min
+      })),
+      routeRows.map(row => [row.origin, row.destination]),
+      'summary'
+    );
+  } catch (err) {
+    return null;
+  }
+}
+
+/** 예전 경로 — 전체 표 GROUP BY(요청당 약 8만 행). 요약 표가 준비되기 전의 폴백. */
+async function fromGroupBy(db) {
+  const { results } = await db
+    .prepare(
+      `SELECT month, origin, destination,
+              COUNT(*) AS n,
+              MAX(collected_at) AS collected_max,
+              MIN(source_updated_at) AS source_min,
+              MAX(updated_at) AS updated_max
+         FROM air_award_dates
+        GROUP BY month, origin, destination
+        ORDER BY month ASC, origin ASC, destination ASC`
+    )
+    .all();
+
+  const rows = results || [];
+  const months = new Map();
+
+  for (const row of rows) {
+    const entry = months.get(row.month) || {
+      month: row.month,
+      total: 0,
+      collected_max: null,
+      updated_max: null,
+      source_min: null
+    };
+    entry.total += row.n || 0;
+    if (row.collected_max && (!entry.collected_max || row.collected_max > entry.collected_max)) {
+      entry.collected_max = row.collected_max;
+    }
+    if (row.updated_max && (!entry.updated_max || row.updated_max > entry.updated_max)) {
+      entry.updated_max = row.updated_max;
+    }
+    if (row.source_min && (!entry.source_min || row.source_min < entry.source_min)) {
+      entry.source_min = row.source_min;
+    }
+    months.set(row.month, entry);
+  }
+
+  return buildPayload(
+    [...months.values()],
+    rows.map(row => [row.origin, row.destination]),
+    'group_by'
+  );
+}
+
 export async function onRequestGet({ request, env }) {
   const db = env && env.AIR_DB;
   if (!db) return json({ ok: false, error: 'database_unavailable' }, 503);
@@ -48,68 +184,9 @@ export async function onRequestGet({ request, env }) {
     params: {},
     produce: async () => {
       try {
-        const { results } = await db
-          .prepare(
-            `SELECT month, origin, destination,
-                    COUNT(*) AS n,
-                    MAX(collected_at) AS collected_max,
-                    MIN(source_updated_at) AS source_min,
-                    MAX(updated_at) AS updated_max
-               FROM air_award_dates
-              GROUP BY month, origin, destination
-              ORDER BY month ASC, origin ASC, destination ASC`
-          )
-          .all();
-
-        const rows = results || [];
-        const months = new Map();
-        const routes = new Set();
-        let total = 0;
-        let generated = null;
-        let updated = null;
-        let sourceMin = null;
-
-        for (const row of rows) {
-          total += row.n || 0;
-          months.set(row.month, (months.get(row.month) || 0) + (row.n || 0));
-          routes.add(`${row.origin}-${row.destination}`);
-          if (row.collected_max && (!generated || row.collected_max > generated)) generated = row.collected_max;
-          if (row.updated_max && (!updated || row.updated_max > updated)) updated = row.updated_max;
-          if (row.source_min && (!sourceMin || row.source_min < sourceMin)) sourceMin = row.source_min;
-        }
-
-        const files = [...months.entries()]
-          .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
-          .map(([month, count]) => ({ month, total: count }));
-
-        return json(
-          {
-            ok: true,
-            source: 'd1',
-            mode: 'production',
-            schema_version: 3,
-            generated_at: generated,
-            updated_at: updated,
-            total,
-            snapshot: 'd1',
-            files,
-            months: files.map(file => file.month),
-            regions: [],
-            source_name: SOURCE,
-            source_url: SOURCE_URL,
-            source_updated_at: sourceMin,
-            last_success_at: generated,
-            last_error: null,
-            collection: {
-              method: 'OFFICIAL_PUBLIC_MONTHLY_CALENDAR',
-              logged_in: false,
-              routes: [...routes].sort(),
-              months: files.map(file => file.month)
-            }
-          },
-          200,
-          'public, max-age=60'
-        );
+        const summary = await fromSummary(db);
+        if (summary) return json(summary, 200, 'public, max-age=60');
+        return json(await fromGroupBy(db), 200, 'public, max-age=60');
       } catch (err) {
         return json({ ok: false, error: 'query_failed', detail: String(err).slice(0, 200) }, 500);
       }
