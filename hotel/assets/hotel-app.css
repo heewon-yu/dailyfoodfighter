@@ -452,6 +452,25 @@ img { max-width: 100%; }
 }
 .sum-chip b { color: var(--p800); font-weight: 900; }
 
+/* ── 검색 → D1 달력 조회 · 웹큐 자동 등록 상태 배너 ── */
+.queue-banner {
+  display:flex; align-items:center; gap:8px;
+  margin:-6px 0 16px; padding:10px 14px;
+  border:1px solid var(--line); border-radius:12px;
+  background:#fff; color: var(--ink-2); font-size:.86rem; line-height:1.5;
+}
+.queue-banner b { color: var(--p800); font-weight:800; }
+.queue-banner__dot { flex:none; width:8px; height:8px; border-radius:50%; background: var(--p500); }
+.queue-banner.is-loading { border-color: var(--line); background: #fbfaff; }
+.queue-banner.is-loading .queue-banner__dot { animation: qb-pulse 1s ease-in-out infinite; }
+.queue-banner.is-queued { border-color:#f5e3b3; background: var(--amber-50); color:#7c5a13; }
+.queue-banner.is-queued .queue-banner__dot { background: var(--amber); }
+.queue-banner.is-ok { border-color:#c9ecd8; background: var(--green-50); color:#0f5c37; }
+.queue-banner.is-ok .queue-banner__dot { background: var(--green); }
+.queue-banner.is-warn { border-color:#f5d6d2; background: var(--red-50); color:#8a2c22; }
+.queue-banner.is-warn .queue-banner__dot { background: var(--red); }
+@keyframes qb-pulse { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+
 /* --------------------------------------------------------------- hcard */
 
 .cards {
@@ -825,6 +844,9 @@ img { max-width: 100%; }
 .wcal__cell.is-weekend { color:#3b2f5e; background:#fff; box-shadow:inset 0 0 0 1px #e6e0f5; cursor:pointer; }
 .wcal__cell.is-weekend:hover { background:#f1ebff; }
 .wcal__cell.is-weekend:focus-visible { outline:2px solid #6d28d9; outline-offset:1px; }
+.wcal__cell.is-checkout-opt { color:#4c3c7a; background:#faf8ff; box-shadow:inset 0 0 0 1px #d9cefa; cursor:pointer; }
+.wcal__cell.is-checkout-opt:hover { background:#f1ebff; }
+.wcal__cell.is-checkout-opt:focus-visible { outline:2px solid #6d28d9; outline-offset:1px; }
 .wcal__cell.is-on { background:#6d28d9; color:#fff; box-shadow:none; font-weight:700; }
 .wcal__cell.is-out { background:#f6f1ff; color:#3b2f5e; box-shadow:inset 0 0 0 2px #a78bfa; font-weight:700; }
 .wcal__cell.is-range { background:#efe7ff; color:#4b3f72; }
