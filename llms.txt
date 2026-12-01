@@ -29,7 +29,7 @@ sitemap: false
 
 ## 서비스별 상세 URL
 
-### 마일지도 (/air/)
+### 마일지도 (공식 주소: https://dailyfoodfighter.com/air/)
 - https://dailyfoodfighter.com/air/ — 보너스 좌석 조회 메인(노선·날짜·좌석 등급)
 - https://dailyfoodfighter.com/air/first/ — 일등석(F) 보너스 좌석만 날짜순으로 모아 보기
 - https://dailyfoodfighter.com/air/mileage/ — 대한항공 국제선 프레스티지·일등석 마일리지 공제표(권역별 평수기·성수기, 편도·왕복)와 2026~2027 성수기 날짜
@@ -39,27 +39,27 @@ sitemap: false
 - https://dailyfoodfighter.com/air/guide/ — 이용안내·FAQ
 - 데이터 특징: 대한항공 직항 국제선만 대상, 로그인·회원가입 불필요, 좌석은 실제 예약 화면이 아닌 정기 수집 스냅숏이므로 최종 확인은 대한항공 공식 사이트에서 해야 합니다.
 
-### 한입지도 · 한밤지도 · 해외지도 (/map/)
+### 한입지도 · 한밤지도 · 해외지도 (공식 주소: https://dailyfoodfighter.com/map/)
 - https://dailyfoodfighter.com/map/ — 3개 탭 지도 검색. 한입지도(맛집), 한밤지도(국내 숙소), 해외지도(해외 호텔·미슐랭 레스토랑)
 - 데이터 특징: 구독자 10만 명 이상 채널의 방문 영상을 우선 수록하고, 같은 가게는 구독자 수가 가장 많은 채널의 영상 하나만 표시합니다. 미슐랭 가이드 등재 정보와 원본 유튜브 영상, 구글 지도 위치를 연결합니다.
 
-### 힐튼포숙지도 (/hotel/)
+### 힐튼포숙지도 (공식 주소: https://dailyfoodfighter.com/hotel/)
 - https://dailyfoodfighter.com/hotel/ — 포인트 숙박·주말숙박권 조회 메인
 - https://dailyfoodfighter.com/hotel/points-stay/ — 포인트 숙박 호텔 조회(현금가·1포인트 가치 비교)
 - https://dailyfoodfighter.com/hotel/weekend-reward/ — 주말숙박권(Standard Room Reward) 사용 가능 호텔 찾기
 - 데이터 특징: 월도프 아스토리아·콘래드·LXR 등 힐튼 하이엔드 브랜드 119곳, 향후 30일 이내 최저가 기준, 매일 자동 갱신. 1포인트 가치는 (세금 포함 현금가 − 포인트 결제 추가비용) ÷ 필요 포인트로 계산합니다.
 
-### 이달의 카드지도 (/card/)
+### 이달의 카드지도 (공식 주소: https://dailyfoodfighter.com/card/)
 - https://dailyfoodfighter.com/card/ — 이달의 발급 혜택 탭과 유형별 추천 TOP 5 탭
 - 데이터 특징: 월 1회 갱신, 5개 카드 비교 플랫폼과 카드사 공식 공지를 기준으로 정리합니다. 연회비·전월실적·혜택 조건을 함께 표기하며, 카드 발급 심사와 혜택 지급은 카드사가 결정합니다.
 
-### 경제지표지도 (/macro/)
+### 경제지표지도 (공식 주소: https://dailyfoodfighter.com/macro/)
 - https://dailyfoodfighter.com/macro/ — 전체 지표 대시보드
 - https://dailyfoodfighter.com/macro/fear-greed/ — 미국 공포·탐욕지수와 VIX
 - https://dailyfoodfighter.com/macro/rates-inflation/ — 금리·물가(미국채 수익률, CPI·PPI)
 - 데이터 특징: 실시간 시세와 공식 통계를 함께 표시하고 약 5분마다 자동 갱신합니다. 투자 권유가 아닌 참고용 정보입니다.
 
-### 한번에 계산기 (/cal/)
+### 한번에 계산기 (공식 주소: https://dailyfoodfighter.com/cal/)
 - https://dailyfoodfighter.com/cal/ — 12종 계산기를 한 페이지에서
 - 개별 계산기 안내 페이지: /cal/basic/ · /cal/date/ · /cal/estate/ · /cal/interest/ · /cal/fx/ · /cal/salary/ · /cal/time/ · /cal/age/ · /cal/unit/ · /cal/health/ · /cal/miles/ · /cal/hotel/ · /cal/guides/
 - 데이터 특징: 2026년 기준 세율·요율·환율을 반영하며, 계산 근거와 출처를 함께 표시합니다. 입력값은 서버로 전송하지 않고 브라우저에서 계산합니다.
