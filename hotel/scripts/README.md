@@ -164,12 +164,12 @@ python3 hotel/scripts/build_hotel_data.py --observed scripts/data/observed_locat
 
 | 파일 | 역할 |
 |---|---|
-| `hilton_calendar_collector.py` | 한 달 판독기(실 Chrome CDP). `--self-test` 47항목 · `--once --hotel-code --month` |
+| `hilton_calendar_collector.py` | 한 달 판독기(실 Chrome CDP). `--self-test` 74항목 · `--once --hotel-code --month` |
 | `hilton_queue_worker.py` | 웹큐 워커. **마일지도 pending 0 또는 30분 휴지 중일 때만** 1건. 힐튼 전용 30분 쿨다운 |
 | `imac/com.hilton.queue-worker.plist` | launchd 상주(KeepAlive) |
 | `imac/run_hilton_worker.sh` | 실행 래퍼(마일지도 venv 의 파이썬 재사용) |
 | `imac/install_hilton_worker.sh` | 클론/풀 · 자체검증 · launchd 등록 원클릭 |
-| `test_hilton_calendar_collector.py` | 오프라인 테스트 42개 |
+| `test_hilton_calendar_collector.py` | 오프라인 테스트 79개 |
 | `data/calendar/live-sample-2026-12-cash.json` | 2026-12-02 실서버 현금 라벨 샘플(회귀 테스트용) |
 
 ### 판독 규칙 (2026-12-02 실측)
@@ -186,7 +186,11 @@ https://www.hilton.com/en/book/reservation/flexibledates/     ← 하이픈 없�
   - 현금: `… ₩574,200 average per night for 1 night. Honors Discount.`
   - 매진: `Hotel sold out for December 8.`
 - `Use Points & Money` 토글로 포인트/현금을 같은 달력에서 두 번 읽고(재로드 없음) 날짜로 합친다.
-- 현금은 **₩/KRW 표기만** 저장한다(다른 통화 숫자를 원화로 읽는 사고 방지).
+- 현금은 **KRW 표기를 우선** 저장한다. 호텔이 KRW 를 지원하지 않으면(해외 호텔)
+  `Select currency` 를 **USD → EUR → JPY → GBP → 페이지 기본 통화** 순으로 바꿔 읽고,
+  실시간 환율(`open.er-api.com` → `frankfurter.app` 폴백, 6시간 캐시)을 곱해 `cashKrw` 를 만든다.
+  환율을 못 받으면 그 달 현금가는 비운다(다른 통화 숫자를 원화로 보여 주는 사고 방지).
+  통화를 바꾼 뒤에는 새 통화 라벨이 그려질 때까지 기다린다(이전 통화 라벨 오독 방지).
 
 ### 실행
 

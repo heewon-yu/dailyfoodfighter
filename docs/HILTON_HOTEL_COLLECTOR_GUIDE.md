@@ -596,6 +596,7 @@ https://www.hilton.com/en/book/reservation/flexibledates/?ctyhocn=SELCICI
 | 매진 라벨 | `Hotel sold out for December 8.` (버튼 disabled) |
 | 지난 날짜 | `December 1.` (disabled, 가격 없음) |
 | 통화 | `Select currency` native select. 현금 모드에서 `Prices include all taxes and fees in South Korean Won.` 동시 표시 |
+| 통화 환산 | KRW 미지원 호텔(2026-12-02 추가) — KRW 가 없으면 USD → EUR → JPY → GBP → 페이지 기본 통화로 현금가를 읽고, 실시간 환율(`open.er-api.com` → `frankfurter.app` 폴백, 6시간 파일 캐시)을 곱해 `cashKrw` 저장. 환율 실패 시 현금가 비움 |
 | 비로그인 | 포인트·현금·라벨 모두 보인다(예약만 로그인 필요) |
 
 ### 11-3. 구성 파일

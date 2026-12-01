@@ -9,6 +9,7 @@ import json
 import pathlib
 import sys
 import tempfile
+import time
 import unittest
 from datetime import timedelta
 from unittest import mock
@@ -26,6 +27,12 @@ POINTS_PREMIUM = ("December 5 through December 6, 274,000 Points per night for 1
 SOLD_OUT = "Hotel sold out for December 8."
 CASH = ("December 2 through December 3, ₩574,200 average per night for 1 night. "
         "Honors Discount. Choose room.")
+USD_CASH = ("December 2 through December 3, $420 average per night for 1 night. "
+            "Honors Discount. Choose room.")
+EUR_CASH = ("December 2 through December 3, €380 average per night for 1 night. "
+            "Honors Discount. Choose room.")
+CODE_CASH = ("December 2 through December 3, USD 450 average per night for 1 night. "
+             "Honors Discount. Choose room.")
 
 
 class ParseTests(unittest.TestCase):
@@ -141,6 +148,311 @@ class MergeTests(unittest.TestCase):
         self.assertTrue(hc.all_sold_out([{"rewardType": "sold_out"} for _ in range(30)]))
         self.assertFalse(hc.all_sold_out([{"rewardType": "sold_out"}, {"rewardType": "standard"}]))
         self.assertFalse(hc.all_sold_out([{"rewardType": "sold_out"}] * 5))
+
+
+class CurrencySelectionTests(unittest.TestCase):
+    """`Select currency` — KRW 우선, 없으면 USD→EUR→JPY→GBP→페이지 기본(2026-12-02 지시)."""
+
+    KRW = {"value": "KRW", "label": "South Korean Won (KRW)"}
+    USD = {"value": "USD", "label": "US Dollar (USD)"}
+    EUR = {"value": "EUR", "label": "Euro (EUR)"}
+    JPY = {"value": "JPY", "label": "Japanese Yen (JPY)"}
+    GBP = {"value": "GBP", "label": "British Pound (GBP)"}
+    SGD = {"value": "SGD", "label": "SGD - Singapore Dollar"}
+    THB = {"value": "THB", "label": "THB - Thai Baht"}
+
+    def test_krw_wins_when_present(self):
+        self.assertEqual(hc.pick_currency([self.USD, self.KRW]), ("KRW", "KRW"))
+
+    def test_usd_first_when_krw_missing(self):
+        self.assertEqual(hc.pick_currency([self.EUR, self.USD, self.JPY]), ("USD", "USD"))
+
+    def test_priority_order_eur_jpy_gbp(self):
+        self.assertEqual(hc.pick_currency([self.GBP, self.JPY, self.EUR])[0], "EUR")
+        self.assertEqual(hc.pick_currency([self.GBP, self.JPY])[0], "JPY")
+        self.assertEqual(hc.pick_currency([self.GBP, self.SGD])[0], "GBP")
+
+    def test_page_default_when_no_priority_currency(self):
+        self.assertEqual(hc.pick_currency([self.SGD, self.THB], default="THB"), ("THB", "THB"))
+        self.assertEqual(hc.pick_currency([self.SGD, self.THB]), (None, None))
+        self.assertEqual(hc.pick_currency([]), (None, None))
+
+    def test_option_code_from_label_and_name(self):
+        self.assertEqual(hc.option_currency_code("17", "USD - US Dollar"), "USD")
+        self.assertEqual(hc.option_currency_code("", "South Korean Won"), "KRW")
+        self.assertEqual(hc.option_currency_code("usd", ""), "USD")
+        self.assertIsNone(hc.option_currency_code("Standard Room", "Standard Room"))
+
+    def test_currency_select_is_recognised(self):
+        self.assertTrue(hc.is_currency_select({"label": "Select currency", "options": [self.USD]}))
+        self.assertFalse(hc.is_currency_select({
+            "label": "Rooms", "options": [{"value": "1", "label": "1 Room"}]}))
+
+    def test_currency_from_tax_line(self):
+        self.assertEqual(hc.currency_from_name("South Korean Won"), "KRW")
+        self.assertEqual(hc.currency_from_name("US dollars"), "USD")
+        self.assertEqual(hc.currency_from_name("Japanese yen"), "JPY")
+        self.assertIsNone(hc.currency_from_name("gibberish"))
+
+    def test_detect_cash_currency(self):
+        self.assertEqual(hc.detect_cash_currency({"taxCurrency": "US dollars"}), "USD")
+        self.assertEqual(hc.detect_cash_currency({"taxCurrency": "Thai baht"}), "THB")
+        self.assertEqual(hc.detect_cash_currency({"days": [{"label": USD_CASH}]}), None)
+        self.assertEqual(hc.detect_cash_currency({"days": [{"label": EUR_CASH}]}), "EUR")
+        self.assertEqual(hc.detect_cash_currency({"days": [{"label": CASH}]}), "KRW")
+        self.assertEqual(hc.detect_cash_currency({}), None)
+
+
+class CashConversionTests(unittest.TestCase):
+    """KRW 미지원 호텔 — 다른 통화 현금가 × 실시간 환율 → cashKrw(원화 오독 방지)."""
+
+    def test_usd_amount_converted(self):
+        row = hc.parse_day_label(USD_CASH, "2026-12", currency="USD", rate=1350.5)
+        self.assertEqual(row["cashKrw"], 567210)
+        self.assertEqual(row["date"], "2026-12-02")
+
+    def test_explicit_code_before_and_after(self):
+        before = hc.parse_day_label(CODE_CASH, "2026-12", currency="USD", rate=1350)
+        self.assertEqual(before["cashKrw"], 607500)
+        after = hc.parse_day_label("December 3 through December 4, 450 USD average per night "
+                                  "for 1 night. Honors Discount.", "2026-12", currency="USD", rate=1350)
+        self.assertEqual(after["cashKrw"], 607500)
+
+    def test_euro_converted(self):
+        row = hc.parse_day_label(EUR_CASH, "2026-12", currency="EUR", rate=1500)
+        self.assertEqual(row["cashKrw"], 570000)
+
+    def test_ambiguous_dollar_needs_currency(self):
+        self.assertEqual(hc.parse_cash_amount("$420 average per night"), (420.0, None))
+        self.assertEqual(hc.parse_cash_amount("$420 average per night", "CAD"), (420.0, "CAD"))
+        # 통화 선택이 없으면 저장하지 않는다(기존 규칙)
+        self.assertIsNone(hc.parse_day_label(USD_CASH, "2026-12")["cashKrw"])
+
+    def test_currency_mismatch_is_dropped(self):
+        row = hc.parse_day_label(EUR_CASH, "2026-12", currency="USD", rate=1350.5)
+        self.assertIsNone(row["cashKrw"])
+
+    def test_missing_rate_leaves_cash_empty(self):
+        row = hc.parse_day_label(USD_CASH, "2026-12", currency="USD", rate=None)
+        self.assertIsNone(row["cashKrw"])
+        self.assertEqual(hc.fetch_krw_rate("KRW"), 1.0)
+
+    def test_won_label_kept_under_foreign_selection(self):
+        row = hc.parse_day_label(CASH, "2026-12", currency="USD", rate=1350)
+        self.assertEqual(row["cashKrw"], 574200)
+
+    def test_converted_cash_makes_value_per_point(self):
+        points = [hc.parse_day_label(POINTS_STANDARD, "2026-12")]
+        cash = [hc.parse_day_label(USD_CASH, "2026-12", currency="USD", rate=1350.5)]
+        days = hc.merge_month("2026-12", points, cash, today="2026-12-01")
+        self.assertEqual((days[0]["cashKrw"], days[0]["valuePerPoint"]), (567210, 7.09))
+        self.assertEqual(days[0]["currency"], "KRW")
+
+    def test_failed_fx_keeps_points_only(self):
+        points = [hc.parse_day_label(POINTS_STANDARD, "2026-12")]
+        cash = [hc.parse_day_label(USD_CASH, "2026-12", currency="USD", rate=None)]
+        days = hc.merge_month("2026-12", points, cash, today="2026-12-01")
+        self.assertEqual((days[0]["points"], days[0]["cashKrw"], days[0]["valuePerPoint"]),
+                         (80000, None, None))
+
+
+class ReadCashMonthTests(unittest.TestCase):
+    """read_cash_month — 통화 결정 → 환율 → 라벨 파싱 배선."""
+
+    @staticmethod
+    def data(currency=None, labels=None, tax="US dollars"):
+        return {"days": [{"label": label} for label in (labels or [USD_CASH])],
+                "loading": False, "cashCurrency": currency, "taxCurrency": tax}
+
+    def test_converts_selected_currency(self):
+        page = mock.Mock()
+        with mock.patch.object(hc, "read_mode", return_value=self.data("USD")), \
+                mock.patch.object(hc, "fetch_krw_rate", return_value=1350.5) as fx:
+            out = hc.read_cash_month(page, "2026-12")
+        self.assertEqual((out["currency"], out["rate"], out["rows"][0]["cashKrw"]),
+                         ("USD", 1350.5, 567210))
+        fx.assert_called_once()
+        page.wait_for_timeout.assert_not_called()
+
+    def test_detects_currency_when_select_unreadable(self):
+        page = mock.Mock()
+        with mock.patch.object(hc, "read_mode", return_value=self.data(None)), \
+                mock.patch.object(hc, "fetch_krw_rate", return_value=1350.5) as fx:
+            out = hc.read_cash_month(page, "2026-12")
+        fx.assert_called_once_with("USD", log=mock.ANY)
+        self.assertEqual(out["rows"][0]["cashKrw"], 567210)
+
+    def test_unknown_currency_keeps_cash_empty_without_fx(self):
+        page = mock.Mock()
+        with mock.patch.object(hc, "read_mode",
+                               return_value=self.data(None, tax=None)), \
+                mock.patch.object(hc, "fetch_krw_rate") as fx:
+            out = hc.read_cash_month(page, "2026-12")
+        fx.assert_not_called()
+        self.assertIsNone(out["currency"])
+        self.assertIsNone(out["rows"][0]["cashKrw"])
+
+    def test_fx_failure_keeps_cash_empty(self):
+        page = mock.Mock()
+        with mock.patch.object(hc, "read_mode", return_value=self.data("USD")), \
+                mock.patch.object(hc, "fetch_krw_rate", return_value=None):
+            out = hc.read_cash_month(page, "2026-12")
+        self.assertIsNone(out["rate"])
+        self.assertIsNone(out["rows"][0]["cashKrw"])
+
+    def test_stale_currency_labels_trigger_one_retry(self):
+        page = mock.Mock()
+        stale_label = ("December 2 through December 3, ฿14,800 average per night for 1 night. "
+                       "Honors Discount. Choose room.")
+        stale = self.data("USD", labels=[stale_label], tax="US dollars")   # 이전 통화(THB) 라벨
+        fresh = self.data("USD", labels=[USD_CASH], tax="US dollars")
+        with mock.patch.object(hc, "read_mode", return_value=stale), \
+                mock.patch.object(hc, "read_calendar", return_value=fresh), \
+                mock.patch.object(hc, "fetch_krw_rate", return_value=1350.5):
+            out = hc.read_cash_month(page, "2026-12")
+        page.wait_for_timeout.assert_called_once_with(2500)
+        self.assertEqual(out["rows"][0]["cashKrw"], 567210)
+
+    def test_krw_hotel_uses_rate_one(self):
+        page = mock.Mock()
+        with mock.patch.object(hc, "read_mode",
+                               return_value=self.data("KRW", labels=[CASH],
+                                                     tax="South Korean Won")), \
+                mock.patch.object(hc, "fetch_krw_rate") as fx:
+            out = hc.read_cash_month(page, "2026-12")
+        fx.assert_not_called()
+        self.assertEqual((out["currency"], out["rate"], out["rows"][0]["cashKrw"]),
+                         ("KRW", 1.0, 574200))
+
+
+class FxRateTests(unittest.TestCase):
+    """실시간 환율 — 1회 조회 후 메모리·파일 캐시(6시간), 실패 시 None."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.path = pathlib.Path(self.temp.name) / "rates.json"
+        self.addCleanup(self.temp.cleanup)
+        hc._RATE_MEMORY.clear()
+        self.addCleanup(hc._RATE_MEMORY.clear)
+
+    def test_krw_needs_no_lookup(self):
+        with mock.patch.object(hc, "http_json") as http:
+            self.assertEqual(hc.fetch_krw_rate("KRW"), 1.0)
+        http.assert_not_called()
+
+    def test_primary_api_then_cached(self):
+        payload = (200, {"base_code": "USD", "rates": {"KRW": 1350.5}})
+        with mock.patch.object(hc, "http_json", return_value=payload) as http:
+            rate = hc.fetch_krw_rate("USD", cache_path=self.path)
+            again = hc.fetch_krw_rate("USD", cache_path=self.path)
+        self.assertEqual((rate, again), (1350.5, 1350.5))
+        self.assertEqual(http.call_count, 1)
+        self.assertEqual(http.call_args[0][0], "https://open.er-api.com/v6/latest/USD")
+        self.assertTrue(self.path.is_file())
+        stored = json.loads(self.path.read_text(encoding="utf-8"))
+        self.assertEqual(stored["rates"]["USD"]["rate"], 1350.5)
+
+    def test_falls_back_to_frankfurter(self):
+        answers = [(503, {"error": "network_error"}), (200, {"rates": {"KRW": 9.53}})]
+        with mock.patch.object(hc, "http_json", side_effect=answers) as http:
+            rate = hc.fetch_krw_rate("JPY", cache_path=self.path)
+        self.assertEqual(rate, 9.53)
+        self.assertEqual(http.call_count, 2)
+        self.assertIn("frankfurter", http.call_args_list[1][0][0])
+
+    def test_base_code_mismatch_is_not_trusted(self):
+        answers = [(200, {"base_code": "EUR", "rates": {"KRW": 1500}}),
+                   (200, {"rates": {"KRW": 1480.0}})]
+        with mock.patch.object(hc, "http_json", side_effect=answers) as http:
+            self.assertEqual(hc.fetch_krw_rate("USD", cache_path=self.path), 1480.0)
+        self.assertEqual(http.call_count, 2)
+
+    def test_both_apis_fail_returns_none_and_caches_nothing(self):
+        with mock.patch.object(hc, "http_json",
+                               return_value=(0, {"error": "network_error"})):
+            self.assertIsNone(hc.fetch_krw_rate("GBP", cache_path=self.path))
+        self.assertFalse(self.path.exists())
+        self.assertIsNone(hc.cached_rate("GBP", self.path))
+
+    def test_disk_cache_survives_process_memory(self):
+        self.path.write_text(json.dumps({"rates": {"THB": {"rate": 39.4,
+                                                         "fetchedAt": time.time()}}}),
+                             encoding="utf-8")
+        with mock.patch.object(hc, "http_json") as http:
+            self.assertEqual(hc.fetch_krw_rate("THB", cache_path=self.path), 39.4)
+        http.assert_not_called()
+
+    def test_stale_disk_cache_is_refreshed(self):
+        self.path.write_text(json.dumps({"rates": {"THB": {"rate": 1.0,
+                                                         "fetchedAt": time.time() - 86400}}}),
+                             encoding="utf-8")
+        fresh = (200, {"base_code": "THB", "rates": {"KRW": 39.4}})
+        with mock.patch.object(hc, "http_json", return_value=fresh):
+            self.assertEqual(hc.fetch_krw_rate("THB", cache_path=self.path), 39.4)
+
+    def test_memory_ttl_expires(self):
+        hc.store_rate("SGD", 1000.0, self.path, now=time.time() - hc.RATE_CACHE_TTL - 10)
+        self.assertIsNone(hc.cached_rate("SGD", self.path))
+        hc.store_rate("SGD", 1000.0, self.path)
+        self.assertEqual(hc.cached_rate("SGD", self.path), 1000.0)
+
+    def test_bad_rates_are_ignored(self):
+        for value in (None, 0, -5, "x"):
+            payload = (200, {"base_code": "USD", "rates": {"KRW": value}})
+            with mock.patch.object(hc, "http_json", return_value=payload):
+                self.assertIsNone(hc.fetch_krw_rate("USD", cache_path=self.path))
+            hc._RATE_MEMORY.clear()
+
+
+class CashCurrencyWaitTests(unittest.TestCase):
+    """통화 전환 직후 남는 이전 통화 라벨을 새 라벨과 구분한다(특히 $ 를 쓰는 나라 사이)."""
+
+    THB_CASH = ("December 2 through December 3, ฿14,800 average per night for 1 night. "
+                "Honors Discount. Choose room.")
+
+    class FakePage:
+        def __init__(self, frames):
+            self.frames = list(frames)
+            self.waits = []
+
+        def evaluate(self, script, *args):
+            if len(self.frames) > 1:
+                return self.frames.pop(0)
+            return self.frames[0]
+
+        def wait_for_timeout(self, ms):
+            self.waits.append(ms)
+
+    @staticmethod
+    def frame(labels):
+        return {"days": [{"label": label} for label in labels], "loading": False}
+
+    def test_matching_labels_need_no_wait(self):
+        page = self.FakePage([self.frame([USD_CASH])])
+        self.assertEqual(hc.wait_cash_currency(page, "2026-12", "USD"), "match")
+        self.assertEqual(page.waits, [])
+
+    def test_stale_foreign_labels_wait_for_rerender(self):
+        page = self.FakePage([self.frame([self.THB_CASH]), self.frame([self.THB_CASH]),
+                              self.frame([USD_CASH])])
+        self.assertEqual(hc.wait_cash_currency(page, "2026-12", "USD"), "match")
+        self.assertEqual(page.waits, [600, 600])
+
+    def test_soldout_month_returns_immediately(self):
+        page = self.FakePage([self.frame([SOLD_OUT])])
+        self.assertEqual(hc.wait_cash_currency(page, "2026-12", "USD"), "soldout")
+        self.assertEqual(page.waits, [])
+
+    def test_timeout_when_labels_never_change(self):
+        page = self.FakePage([self.frame([self.THB_CASH])])
+        self.assertEqual(hc.wait_cash_currency(page, "2026-12", "USD", timeout_ms=0), "timeout")
+
+    def test_labels_match_currency(self):
+        self.assertTrue(hc.labels_match_currency([USD_CASH], "USD"))
+        self.assertTrue(hc.labels_match_currency([CASH], "USD"))         # 원화 표기는 그대로 인정
+        self.assertFalse(hc.labels_match_currency([self.THB_CASH], "USD"))
+        self.assertFalse(hc.labels_match_currency([CODE_CASH], "CAD"))
+        self.assertFalse(hc.labels_match_currency([], "USD"))
 
 
 class ReadyStateTests(unittest.TestCase):
