@@ -11,7 +11,8 @@
  * (Cloudflare Workers·Node 모두 동일한 결과).
  */
 const KST_OFFSET_MS = 9 * 3600 * 1000;
-export const FRESH_POLICY = 'daily_kst';
+export const FRESH_POLICY = 'rolling_24h';
+export const FRESH_HOURS = 24;
 
 /** KST 기준 달력 날짜 YYYY-MM-DD. 값이 없거나 해석할 수 없으면 null. */
 export function kstDate(value = Date.now()) {
@@ -20,7 +21,7 @@ export function kstDate(value = Date.now()) {
   return new Date(ms + KST_OFFSET_MS).toISOString().slice(0, 10);
 }
 
-/** Actual successful route-month checks remain fresh for the rest of the KST day. */
+/** Actual successful route-month checks remain fresh for rolling 24 hours. */
 export async function routeMonthFreshness(db, program, origin, destination, month, now = Date.now()) {
   const observed = await db.prepare(`SELECT COUNT(*) AS n, MAX(collected_at) AS latest
     FROM air_award_dates WHERE program = ? AND origin = ? AND destination = ? AND month = ?`)
@@ -41,7 +42,7 @@ export async function routeMonthFreshness(db, program, origin, destination, mont
     rows: Number.isFinite(observed?.n) ? observed.n : 0,
     collected_at: latest,
     hours: hours === null ? null : Math.round(hours * 10) / 10,
-    fresh: freshDate !== null && freshDate === today,
+    fresh: hours !== null && hours < FRESH_HOURS,
     fresh_policy: FRESH_POLICY,
     fresh_date: freshDate,
     today
