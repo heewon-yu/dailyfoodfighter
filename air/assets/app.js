@@ -686,6 +686,9 @@
     }
 
     if (date < todayKst()) return { reason: "past" };
+    if (origin === "CNX" || origin === "MEL" || destination === "CNX" || destination === "MEL") {
+      return { reason: "excluded_airport" };
+    }
 
     const statusRaw = String(raw.status || "").toLowerCase();
     const status = ["available", "unavailable", "unknown"].includes(statusRaw)
@@ -907,6 +910,7 @@
         const map = new Map();
 
         for (const entry of award.airports()) {
+          if (entry.code === "CNX" || entry.code === "MEL") continue;
           map.set(entry.code, {
             code: entry.code,
             name: entry.name || entry.code,

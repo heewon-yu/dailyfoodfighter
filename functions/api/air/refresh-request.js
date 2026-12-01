@@ -38,6 +38,7 @@ import { routeMonthFreshness, FRESH_POLICY } from '../../_lib/air-refresh-freshn
 
 const PROGRAM = 'KE_SKYPASS';
 const FAILED_COOLDOWN_MINUTES = 30;
+const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
 
 function json(data, status = 200, cache = 'no-store') {
   return new Response(JSON.stringify(data), {
@@ -162,6 +163,9 @@ function readScope(source) {
   const todayMonth = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 7);
   if (month < todayMonth) return { error: 'past_month_not_allowed' };
   if (origin === destination) return { error: 'same_origin_destination' };
+  if (EXCLUDED_AIRPORTS.has(origin) || EXCLUDED_AIRPORTS.has(destination)) {
+    return { error: 'excluded_route' };
+  }
   return { origin, destination, month };
 }
 
