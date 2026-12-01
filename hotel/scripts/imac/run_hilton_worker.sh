@@ -5,7 +5,7 @@
 #   sh hotel/scripts/imac/run_hilton_worker.sh            (계속 돌기 — launchd 가 이 형태로 부른다)
 set -eu
 
-ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
 SCRIPTS="$ROOT/hotel/scripts"
 mkdir -p "$SCRIPTS/.runtime"
 
