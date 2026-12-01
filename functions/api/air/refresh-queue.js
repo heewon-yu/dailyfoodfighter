@@ -31,6 +31,7 @@ import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
 const PROGRAM = 'KE_SKYPASS';
 const STALE_PROCESSING_MINUTES = 30;
 const CLAIM_ATTEMPTS = 3;
+const MAX_RETRY_ATTEMPTS = 3;
 const REPORT_STATUSES = new Set(['done', 'failed']);
 
 function json(data, status = 200, cache = 'no-store') {
@@ -268,6 +269,50 @@ export async function onRequestPost({ request, env }) {
     }
 
     const nowIso = new Date().toISOString();
+
+    if (status === 'failed') {
+      const fresh = await freshness(db, row.origin, row.destination, row.month);
+      if (fresh && fresh.fresh === true) {
+        const passNote = note || 'already_fresh_today';
+        await db
+          .prepare(
+            `UPDATE air_refresh_queue
+                SET status = 'done', finished_at = ?, error_msg = NULL, note = ?
+              WHERE id = ? AND status = 'processing'`
+          )
+          .bind(nowIso, passNote.slice(0, 300), id)
+          .run();
+        const saved = await db.prepare(`SELECT * FROM air_refresh_queue WHERE id = ?`).bind(id).first();
+        return json({ ok: true, requeued: false, item: itemOf(saved), counts: await counts(db) });
+      }
+
+      const attempts = Number.isFinite(row.attempts) ? row.attempts : 1;
+      const dup = await db
+        .prepare(
+          `SELECT id FROM air_refresh_queue
+            WHERE origin = ? AND destination = ? AND month = ?
+              AND id != ? AND status IN ('pending', 'processing')
+            LIMIT 1`
+        )
+        .bind(row.origin, row.destination, row.month, id)
+        .first();
+
+      if (attempts < MAX_RETRY_ATTEMPTS && !dup) {
+        const requeueNote = (note ? `${note} (auto_requeue #${attempts})` : `auto_requeue #${attempts}`).slice(0, 300);
+        await db
+          .prepare(
+            `UPDATE air_refresh_queue
+                SET status = 'pending', requested_at = ?, started_at = NULL, finished_at = NULL,
+                    error_msg = ?, note = ?
+              WHERE id = ? AND status = 'processing'`
+          )
+          .bind(nowIso, errorMsg, requeueNote, id)
+          .run();
+        const saved = await db.prepare(`SELECT * FROM air_refresh_queue WHERE id = ?`).bind(id).first();
+        return json({ ok: true, requeued: true, item: itemOf(saved), counts: await counts(db) });
+      }
+    }
+
     await db
       .prepare(
         `UPDATE air_refresh_queue
@@ -278,7 +323,7 @@ export async function onRequestPost({ request, env }) {
       .run();
 
     const saved = await db.prepare(`SELECT * FROM air_refresh_queue WHERE id = ?`).bind(id).first();
-    return json({ ok: true, item: itemOf(saved), counts: await counts(db) });
+    return json({ ok: true, requeued: false, item: itemOf(saved), counts: await counts(db) });
   } catch (err) {
     return json({ ok: false, error: 'report_failed', detail: String(err).slice(0, 200) }, 500);
   }
