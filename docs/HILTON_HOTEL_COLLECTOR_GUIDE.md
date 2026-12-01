@@ -632,6 +632,6 @@ bash hotel/scripts/imac/install_hilton_worker.sh
 
 - 저장소를 `~/hilton-automation` 에 처음 한 번 클론하고, 이후에는 pull 한다.
 - 파이썬은 **마일지도 venv**(`~/milemap-automation/.venv-stable/bin/python`)를 그대로 쓴다(playwright 재사용).
-- 설치 전 `--self-test`(47항목)와 `test_hilton_calendar_collector.py`(42개)를 돌려 확인한다.
+- 설치 전 `--self-test`(74항목)와 `test_hilton_calendar_collector.py`(79개)를 돌려 확인한다.
 - 등록 후 상태: `launchctl print gui/$(id -u)/com.hilton.queue-worker`,
   밖에서 확인: `curl https://dailyfoodfighter.com/api/hotel/worker-status`.
