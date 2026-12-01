@@ -30,7 +30,7 @@ import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
 
 const PROGRAM = 'KE_SKYPASS';
 const STALE_PROCESSING_MINUTES = 30;
-const CLAIM_ATTEMPTS = 40;
+const CLAIM_ATTEMPTS = 3;
 const MAX_RETRY_ATTEMPTS = 3;
 const REPORT_STATUSES = new Set(['done', 'failed']);
 const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
@@ -149,6 +149,50 @@ async function recoverStale(db) {
   }
 }
 
+/** 과거 월·제외 공항·최근 24시간 내 기조회 pending 건을 개수 제한 없이 일괄 패스 처리한다. */
+async function prunePendingQueue(db) {
+  const nowIso = new Date().toISOString();
+  const todayMonth = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 7);
+  const cutoff24h = sinceIso(24 * 60);
+  try {
+    await db
+      .prepare(
+        `UPDATE air_refresh_queue
+            SET status = 'done', finished_at = ?, error_msg = NULL, note = 'pruned_invalid_scope'
+          WHERE status = 'pending'
+            AND (month < ? OR origin IN ('CNX', 'MEL') OR destination IN ('CNX', 'MEL'))`
+      )
+      .bind(nowIso, todayMonth)
+      .run();
+
+    await db
+      .prepare(
+        `UPDATE air_refresh_queue
+            SET status = 'done', finished_at = ?, error_msg = NULL, note = 'skipped_fresh_server'
+          WHERE status = 'pending'
+            AND (
+              EXISTS (
+                SELECT 1 FROM air_award_dates d
+                 WHERE d.program = ? AND d.origin = air_refresh_queue.origin
+                   AND d.destination = air_refresh_queue.destination AND d.month = air_refresh_queue.month
+                   AND d.collected_at >= ?
+              )
+              OR EXISTS (
+                SELECT 1 FROM air_refresh_queue q
+                 WHERE q.origin = air_refresh_queue.origin AND q.destination = air_refresh_queue.destination
+                   AND q.month = air_refresh_queue.month AND q.status = 'done'
+                   AND COALESCE(q.note, '') NOT LIKE 'skipped_fresh%'
+                   AND q.finished_at >= ?
+              )
+            )`
+      )
+      .bind(nowIso, PROGRAM, cutoff24h, cutoff24h)
+      .run();
+  } catch (err) {
+    /* 일괄 정리 실패 시 아래 루프로 폴백 */
+  }
+}
+
 export async function onRequestGet({ request, env }) {
   const db = env.AIR_DB;
   if (!db) return json({ ok: false, error: 'database_unavailable' }, 503);
@@ -183,6 +227,7 @@ export async function onRequestGet({ request, env }) {
     }
 
     const staleRecovered = await recoverStale(db);
+    await prunePendingQueue(db);
 
     for (let attempt = 0; attempt < CLAIM_ATTEMPTS; attempt += 1) {
       const candidate = await db
