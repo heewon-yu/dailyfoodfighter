@@ -366,6 +366,7 @@
 
     if (!f.city) return showError(err, "도시를 선택해 주세요.");
     if (!f.date) return showError(err, "달력에서 금·토·일 날짜를 선택해 주세요.");
+    if (f.date < kstToday()) return showError(err, "지난 날짜입니다. 오늘 이후 날짜를 선택해 주세요.");
     if (!isWeekend(f.date)) {
       return showError(err, "주말숙박권은 " + WEEKEND_LABEL + " 숙박에만 사용할 수 있습니다.");
     }
@@ -573,6 +574,7 @@
     stopD1Sync();
     var month = String(checkIn || "").slice(0, 7);
     if (!/^\d{4}-\d{2}$/.test(month)) return;
+    if (String(checkIn) < kstToday() || month < kstToday().slice(0, 7)) return;   // 지난 날짜는 조회·웹큐 금지
     var list = hotelsInCity(city).filter(function (h) { return !h.excluded; });
     if (!list.length) return;
 
@@ -765,6 +767,7 @@
       ci.min = today;
       co.min = addDays(today, 1);
       ci.addEventListener("change", function () {
+        if (this.value && this.value < today) this.value = today;   // 지난 날짜 금지
         co.min = this.value ? addDays(this.value, 1) : addDays(today, 1);
         if (this.value && (!co.value || co.value <= this.value)) co.value = addDays(this.value, 1);
         state.dir.checkIn = this.value;
@@ -772,6 +775,7 @@
         renderDirectory();
       });
       co.addEventListener("change", function () {
+        if (this.value && this.value <= ci.value) this.value = ci.value ? addDays(ci.value, 1) : this.value;
         state.dir.checkIn = ci.value;
         state.dir.checkOut = this.value;
         renderDirectory();
@@ -947,7 +951,10 @@
         (i === 0 ? " (이번 달)" : "") + "</option>";
     }
     select.innerHTML = html;
-    select.value = keep || (t.y + "-" + HotelApi.pad(t.m));
+    var keepMonth = String(keep || "").slice(0, 7);
+    var thisMonth = t.y + "-" + HotelApi.pad(t.m);
+    /* 지난 달이 들어오면 이번 달로 맞춘다(과거 월은 조회·요청하지 않는다). */
+    select.value = (keepMonth && keepMonth >= thisMonth && keepMonth <= value) ? keepMonth : thisMonth;
   }
 
   function calStatus(text, kind) {
@@ -979,6 +986,7 @@
     CAL.adults = 2;
     CAL.tries = 0;
     var month = (state.points.checkIn || kstToday()).slice(0, 7);
+    if (month < kstToday().slice(0, 7)) month = kstToday().slice(0, 7);   // 과거 월은 이번 달로
     CAL.month = month;
 
     layer.hidden = false;
@@ -1030,6 +1038,7 @@
 
   function loadCalendarMonth() {
     calStopPolling();
+    if (CAL.month < kstToday().slice(0, 7)) CAL.month = kstToday().slice(0, 7);
     var ctx = { hotelCode: CAL.code, month: CAL.month, adults: CAL.adults };
     calStatus("불러오는 중…");
     $("#hcal-grid").innerHTML = "";
