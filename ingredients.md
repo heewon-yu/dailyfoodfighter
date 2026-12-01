@@ -20,7 +20,7 @@
 - [ ] 레몬 (Lemon)
 - [x] 아보카도 (Avocado) - 2026-11-10 한/영 발행완료
 - [ ] 파인애플 (Pineapple)
-- [ ] 망고 (Mango)
+- [x] 망고 (Mango) - 2026-12-02 한/영 발행완료
 - [ ] 석류 (Pomegranate)
 - [ ] 무화과 (Fig)
 - [ ] 체리 (Cherry)
@@ -67,7 +67,7 @@
 
 ## 🥩 육류·달걀·단백질 (Meat & Protein) - 20종
 - [x] 소고기 등심 (Beef Sirloin) - 2026-11-06 한/영 발행완료
-- [ ] 소고기 우둔·사태 (Beef Round)
+- [x] 소고기 우둔·사태 (Beef Round) - 2026-12-02 한/영 발행완료
 - [x] 돼지고기 삼겹살 (Pork Belly) - 2026-11-20 한/영 발행완료
 - [ ] 돼지고기 목살 (Pork Shoulder)
 - [x] 돼지고기 안심 (Pork Tenderloin) - 2026-11-13 한/영 발행완료
