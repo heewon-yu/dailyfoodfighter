@@ -64,13 +64,13 @@ sitemap: false
 - 개별 계산기 안내 페이지: /cal/basic/ · /cal/date/ · /cal/estate/ · /cal/interest/ · /cal/fx/ · /cal/salary/ · /cal/time/ · /cal/age/ · /cal/unit/ · /cal/health/ · /cal/miles/ · /cal/hotel/ · /cal/guides/
 - 데이터 특징: 2026년 기준 세율·요율·환율을 반영하며, 계산 근거와 출처를 함께 표시합니다. 입력값은 서버로 전송하지 않고 브라우저에서 계산합니다.
 
-### 혜택찾기 (/benefits/)
+### 혜택찾기 (공식 주소: https://dailyfoodfighter.com/benefits/)
 - https://dailyfoodfighter.com/benefits/ — 조건 맞춤 검색
 - https://dailyfoodfighter.com/benefits/government-support/ — 정부지원금·복지
 - https://dailyfoodfighter.com/benefits/business-funding/ — 창업·소상공인 정책자금
 - 데이터 특징: 정부24·기업마당 공식 공고 기반, 신청 자격·지원 내용·신청 기간을 정리하고 원문 공고로 연결합니다.
 
-### 웹게임 (/games/)
+### 웹게임 (공식 주소: https://dailyfoodfighter.com/games/)
 - https://dailyfoodfighter.com/games/ — 게임 허브
 - https://dailyfoodfighter.com/games/300-seconds/ — 300초 추리게임
 - https://dailyfoodfighter.com/games/scalping-king/ — 5분 단타왕(모의투자 게임)
@@ -78,7 +78,7 @@ sitemap: false
 - https://dailyfoodfighter.com/games/hormuz/ — 호르무즈 해협 탈출
 - 데이터 특징: 설치·회원가입 없이 플레이, 일부 게임은 Cloudflare 기반 랭킹을 제공합니다. 실제 금전 거래가 없는 모의 게임입니다.
 
-### 블로그 (/blog/, /en/)
+### 블로그 (공식 주소: https://dailyfoodfighter.com/blog/ · https://dailyfoodfighter.com/en/)
 - https://dailyfoodfighter.com/blog/ — 한국어 영양학 블로그
 - https://dailyfoodfighter.com/category/ingredients/ — 식재료 백과 카테고리(과일·채소, 육류·수산)
 - https://dailyfoodfighter.com/tags/ — 태그로 찾기
