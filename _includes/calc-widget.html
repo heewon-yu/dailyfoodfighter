@@ -1,0 +1,50 @@
+{% assign widget = site.data.calc_widgets[page.calc_detail] %}
+<link rel="stylesheet" href="/cal/detail.css?v=20261202a">
+<section class="calc-live" id="calc" aria-labelledby="calc-live-title">
+  <div class="calc-live__head">
+    <p class="calc-live__eyebrow">바로 계산</p>
+    <h2 id="calc-live-title">{{ widget.heading | default: '화면에서 바로 계산하기' }}</h2>
+    <p class="calc-live__sub">{{ widget.subheading | default: '값을 입력하면 메인 계산기와 같은 엔진으로 즉시 계산합니다.' }}</p>
+  </div>
+  <form class="calc-live__form" data-calc="{{ page.calc_detail }}" novalidate>
+    <div class="calc-live__fields">
+      {% for f in widget.fields %}
+      {% if f.type == 'checkbox' %}
+      <label class="calc-field calc-field--check">
+        <input type="checkbox" name="{{ f.name }}" value="{{ f.value | default: '1' }}"{% if f.checked %} checked{% endif %}>
+        <span class="calc-field__label">{{ f.label | escape }}</span>
+        {% if f.help %}<small class="calc-field__help">{{ f.help | escape }}</small>{% endif %}
+      </label>
+      {% elsif f.type == 'select' %}
+      <label class="calc-field">
+        <span class="calc-field__label">{{ f.label | escape }}</span>
+        <select name="{{ f.name }}">
+          {% for opt in f.options %}<option value="{{ opt[0] }}"{% if opt[0] == f.value %} selected{% endif %}>{{ opt[1] | escape }}</option>{% endfor %}
+        </select>
+        {% if f.help %}<small class="calc-field__help">{{ f.help | escape }}</small>{% endif %}
+      </label>
+      {% elsif f.type == 'date' %}
+      <label class="calc-field">
+        <span class="calc-field__label">{{ f.label | escape }}</span>
+        <input type="date" name="{{ f.name }}" value="{{ f.value }}">
+        {% if f.help %}<small class="calc-field__help">{{ f.help | escape }}</small>{% endif %}
+      </label>
+      {% else %}
+      <label class="calc-field">
+        <span class="calc-field__label">{{ f.label | escape }}</span>
+        <input type="text" inputmode="decimal" autocomplete="off" name="{{ f.name }}" value="{{ f.value }}" data-group-number="1"{% if f.step %} data-step="{{ f.step }}"{% endif %}>
+        {% if f.help %}<small class="calc-field__help">{{ f.help | escape }}</small>{% endif %}
+      </label>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="calc-live__actions">
+      <button type="submit" class="guide-button">{{ widget.cta | default: '계산하기' }}</button>
+      <button type="reset" class="calc-live__reset">초기화</button>
+    </div>
+    <div class="calc-live__result" data-result hidden></div>
+    <p class="calc-live__privacy">입력한 값은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+  </form>
+</section>
+<script defer src="/cal/engine.js?v=20261202a"></script>
+<script defer src="/cal/detail-calc.js?v=20261202a"></script>

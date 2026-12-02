@@ -1,0 +1,92 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/lunar-calendar/
+calc_detail: lunar-calendar
+parent_guide: date
+title: "음력 양력 변환 계산기 | 윤달 포함 날짜 변환"
+description: "양력 생일을 음력으로, 음력 생일을 양력으로 변환합니다. 윤달 여부와 간지까지 표시하며 1000~2050년 범위를 지원합니다."
+faqs:
+  - q: "음력을 양력으로 어떻게 바꾸나요?"
+    a: "변환 방향에서 '음력 → 양력'을 고르고 음력 날짜를 입력하면 됩니다. 그 해에 윤달이 있고 윤달 생일이라면 윤달 체크를 켜야 정확한 양력 날짜가 나옵니다."
+  - q: "윤달이란 무엇인가요?"
+    a: "음력과 태양력의 차이를 맞추기 위해 2~3년에 한 번 끼워 넣는 달입니다. 윤달이 있는 해에는 같은 달이 두 번 생깁니다. 예를 들어 윤2월은 2월 다음에 한 번 더 있는 2월입니다."
+  - q: "설날과 추석 날짜는 왜 매년 바뀌나요?"
+    a: "음력 1월 1일(설)과 8월 15일(추석)을 양력으로 환산하기 때문에 해마다 양력 날짜가 달라집니다. 예를 들어 2027년 설날은 양력 2월 7일입니다."
+  - q: "범위를 벗어나면 변환이 안 되나요?"
+    a: "이 계산기는 1000년부터 2050년까지 변환합니다. 그 밖의 날짜는 한국천문연구원 음양력 정보나 공식 달력을 확인하세요."
+  - q: "생일을 음력으로 기념하려면 어떻게 하나요?"
+    a: "출생 당시 양력 날짜를 음력으로 바꿔 두고, 해마다 그 음력 날짜를 다시 양력으로 변환하면 됩니다. 윤달 출생자는 평달과 윤달 중 어느 날짜로 기념할지 가족과 정해야 합니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">생활 · 날짜 계산 도구</p>
+    <h1>음력·양력 변환 계산기</h1>
+    <p class="calculator-guide__intro">양력 날짜를 음력으로, 음력 날짜를 양력으로 바꿉니다. 윤달 여부와 간지까지 함께 표시하며 1000~2050년을 지원합니다.</p>
+    <a class="calculator-guide__action" href="#calc">날짜 변환하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+  <script defer src="/cal/vendor/korean-lunar-calendar.js?v=20261202a"></script>
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">음력·양력 변환 방식</h2>
+    <p>음력은 달의 삭망 주기(약 29.53일)를 기준으로 하고, 태양력은 지구 공전(약 365.24일)을 기준으로 합니다. 두 달력의 차이를 맞추기 위해 음력에는 19년에 7번 윤달을 넣습니다.</p>
+    <p>이 계산기는 한국천문연구원 음양력 데이터를 기반으로 한 한국 음력을 사용합니다. 음력 1월 1일이 설날이고, 음력 8월 15일이 추석입니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">변환 예시</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">양력</th><th scope="col">음력</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2026-02-17</th><td>2026년 1월 1일</td><td>설날</td></tr>
+        <tr><th scope="row">2026-09-25</th><td>2026년 8월 15일</td><td>추석</td></tr>
+        <tr><th scope="row">2027-02-07</th><td>2027년 1월 1일</td><td>설날</td></tr>
+        <tr><th scope="row">2027-09-15</th><td>2027년 8월 15일</td><td>추석</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">음력 날짜를 입력할 때 그 해에 윤달이 있으면 윤달 체크를 켜야 같은 월의 윤달로 변환됩니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">지원 범위와 기준</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">지원 범위</th><td>1000~2050년</td><td>한국 음력 데이터 기준</td></tr>
+        <tr><th scope="row">윤달</th><td>선택 입력</td><td>해당 연도에만 유효</td></tr>
+        <tr><th scope="row">간지</th><td>연도 간지 표시</td><td>예: 병오년</td></tr>
+        <tr><th scope="row">기준 달력</th><td>한국천문연구원 음양력</td><td>중국 음력과 다를 수 있음</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">주의할 점</h2>
+    <ul>
+      <li>한국 음력과 중국·베트남 음력은 윤달 위치가 달라 같은 날짜라도 양력이 다를 수 있습니다.</li>
+      <li>윤달이 없는 해에 윤달을 선택하면 변환되지 않습니다.</li>
+      <li>공휴일·절기 정보는 제공하지 않습니다.</li>
+      <li>생일 기념일 계산은 변환한 양력 날짜를 디데이 계산기에 넣어 확인하세요.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.kasi.re.kr/" target="_blank" rel="noopener">한국천문연구원 — 음양력 변환 정보</a></li>
+      <li><a href="https://astro.kasi.re.kr/" target="_blank" rel="noopener">한국천문연구원 천문우주지식정보</a></li>
+      <li><a href="https://github.com/usingsky/korean_lunar_calendar_js" target="_blank" rel="noopener">Korean Lunar Calendar (MIT) — 변환 데이터</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/date/">날짜 계산기</a> · <a href="/cal/dday/">디데이 계산기</a> · <a href="/cal/age/">나이 계산기</a>
+  </nav>
+</article>

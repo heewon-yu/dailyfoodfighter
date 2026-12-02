@@ -1,0 +1,24 @@
+# 카테고리 안내 페이지 → 세부 계산기 페이지 연결 (2026-12-02)
+# 각 카테고리 안내(/cal/salary/ 등)에서 같은 계산 엔진을 쓰는 세부 페이지로 한 번만 연결한다.
+salary:
+  - {url: /cal/severance/, label: 퇴직금 계산기}
+  - {url: /cal/weekly-pay/, label: 주휴수당 계산기}
+  - {url: /cal/unemployment/, label: 실업급여 계산기}
+  - {url: /cal/hourly-wage/, label: 시급·월급 계산기}
+estate:
+  - {url: /cal/acquisition-tax/, label: 취득세 계산기}
+  - {url: /cal/capital-gains-tax/, label: 양도소득세 계산기}
+  - {url: /cal/property-tax/, label: 재산세·보유세 계산기}
+  - {url: /cal/brokerage/, label: 중개수수료 계산기}
+  - {url: /cal/registration/, label: 등기비용 계산기}
+  - {url: /cal/housing-bond/, label: 국민주택채권 계산기}
+interest:
+  - {url: /cal/loan/, label: 대출 이자 계산기}
+  - {url: /cal/savings/, label: 예금·적금 이자 계산기}
+health:
+  - {url: /cal/bmi/, label: BMI·비만도 계산기}
+unit:
+  - {url: /cal/area/, label: 평수·면적 계산기}
+date:
+  - {url: /cal/dday/, label: 디데이 계산기}
+  - {url: /cal/lunar-calendar/, label: 음력·양력 변환 계산기}

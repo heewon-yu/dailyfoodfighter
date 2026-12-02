@@ -1,0 +1,96 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/weekly-pay/
+calc_detail: weekly-pay
+parent_guide: salary
+title: "주휴수당 계산기 | 시급·근로시간으로 주휴수당 계산"
+description: "시급과 1주 소정근로시간, 근무일수를 넣으면 2026년 최저시급 기준 주휴수당과 주급·월급 환산액을 바로 계산합니다. 15시간 미만 제외, 개근 요건, 209시간 환산 방식까지 확인하세요."
+faqs:
+  - q: "주휴수당은 어떻게 계산하나요?"
+    a: "주휴수당 = 시급 × 주휴 유급시간입니다. 주 40시간 근무자는 주휴 8시간이 적용되고, 주 40시간 미만은 1주 소정근로시간 ÷ 주 소정근로일수로 하루 근로시간을 구한 뒤 8시간과 비교해 작은 값을 씁니다. 1주 15시간 미만이면 발생하지 않습니다."
+  - q: "알바생도 주휴수당을 받을 수 있나요?"
+    a: "받을 수 있습니다. 근로기준법상 4주 평균 1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 정규직·아르바이트 구분 없이 주휴수당이 발생합니다. 다만 주휴수당을 시급에 포함해 지급하기로 한 경우에는 별도 표시가 필요합니다."
+  - q: "지각이나 결근이 있으면 주휴수당이 없어지나요?"
+    a: "그 주의 소정근로일에 결근이 있으면 원칙적으로 주휴수당이 발생하지 않습니다. 지각·조퇴는 근로 제공이 있었으므로 개근으로 보는 것이 일반적이지만, 사업장 규정과 근로계약 내용을 함께 확인해야 합니다."
+  - q: "월급이 209시간으로 계산되는 이유는 무엇인가요?"
+    a: "주 40시간 근무에 주휴 8시간을 더한 48시간에 1년 평균 주 수(365일 ÷ 7일 ÷ 12개월 ≈ 4.345주)를 곱하면 약 209시간이 됩니다. 그래서 최저임금 월 환산액은 10,320원 × 209시간으로 계산합니다."
+  - q: "2026년 최저시급은 얼마인가요?"
+    a: "2026년 최저임금은 시간급 10,320원입니다. 월 209시간 기준으로 환산하면 2,156,880원입니다. 수습 3개월 이내 근로자는 10% 감액이 가능하지만 1년 이상 계약 등 요건이 있습니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">급여·노무 · 생활 계산 도구</p>
+    <h1>주휴수당 계산기</h1>
+    <p class="calculator-guide__intro">시급과 1주 근로시간만으로 이번 주 주휴수당과 월급 환산액을 계산합니다. 주 15시간 미만이면 지급되지 않고, 개근하지 않은 주도 빠지므로 결과에 이유를 함께 표시합니다.</p>
+    <a class="calculator-guide__action" href="#calc">주휴수당 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">주휴수당 계산 공식</h2>
+    <p><strong>주휴수당 = 1시간 통상임금(시급) × 주휴 유급시간</strong></p>
+    <p>주 40시간 근로자는 주휴 유급시간이 8시간입니다. 주 40시간 미만이면 <em>1주 소정근로시간 ÷ 주 소정근로일수</em>로 하루 근로시간을 구하고, 그 값과 8시간 중 작은 쪽을 씁니다. 예를 들어 주 20시간을 5일로 나눠 일하면 하루 4시간이 주휴 유급시간이 됩니다.</p>
+    <p>발생 요건은 두 가지입니다. 4주 평균 1주 소정근로시간이 15시간 이상이어야 하고, 그 주의 소정근로일을 모두 출근해야 합니다. 두 조건 중 하나라도 빠지면 주휴수당은 0원입니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">2026년 최저시급 10,320원, 주 40시간, 주 5일 개근한 경우입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">금액</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">주 소정근로 임금</th><td>10,320 × 40시간</td><td>412,800원</td></tr>
+        <tr><th scope="row">주휴 유급시간</th><td>주 40시간 → 8시간</td><td>8시간</td></tr>
+        <tr><th scope="row">주휴수당</th><td>10,320 × 8시간</td><td>82,560원</td></tr>
+        <tr><th scope="row">주급 합계</th><td>412,800 + 82,560</td><td>495,360원</td></tr>
+        <tr><th scope="row">월 환산</th><td>10,320 × 209시간</td><td>2,156,880원</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">주 20시간(주 5일, 하루 4시간) 근무라면 주휴 유급시간이 4시간으로 줄어 주휴수당은 41,280원이 됩니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">적용 기준</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2026년 최저시급</th><td>10,320원</td><td>월 209시간 환산 2,156,880원</td></tr>
+        <tr><th scope="row">주휴 발생 요건</th><td>주 15시간 이상 + 개근</td><td>4주 평균으로 판단</td></tr>
+        <tr><th scope="row">주휴 유급시간</th><td>최대 8시간</td><td>근로시간에 비례</td></tr>
+        <tr><th scope="row">월 환산시간</th><td>209시간</td><td>주 40시간 + 주휴 8시간</td></tr>
+        <tr><th scope="row">기준일</th><td>2026년 12월</td><td>최저임금위원회 고시 기준</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">계산에 포함되지 않는 것</h2>
+    <ul>
+      <li>연장·야간·휴일근로 가산수당(통상시급의 50% 가산).</li>
+      <li>주휴수당에 대한 소득세·4대보험료 공제 — 표시 금액은 세전입니다.</li>
+      <li>사업장별 단체협약·취업규칙이 정한 더 유리한 주휴 기준.</li>
+      <li>5인 미만 사업장의 일부 규정 적용 제외 여부.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법 제55조, 시행령 제18조</a></li>
+      <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부 — 주휴수당 지급 기준 안내</a></li>
+      <li><a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회 — 연도별 최저임금</a></li>
+      <li><a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24 — 임금 계산·근로계약 안내</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/hourly-wage/">시급·월급 계산기</a> · <a href="/cal/salary/">연봉 실수령액 계산기</a> · <a href="/cal/severance/">퇴직금 계산기</a>
+  </nav>
+</article>

@@ -52,9 +52,9 @@
   en_description: "Find YouTube-recommended restaurants and Michelin picks, Korean stays, and overseas chain and high-end hotels on one map."
 
 - url: /cal/
-  updated: 2026-11-28
-  ko_title: 한번에 계산기 — 부동산·환율·급여·마일리지·건강 계산기 12종
-  ko_description: "부동산, 환율, 급여, 대한항공 마일리지, 건강 등 12종 계산기를 한 페이지에서 바로 씁니다."
+  updated: 2026-12-02
+  ko_title: 한번에 계산기 — 무료 생활 계산기 12종과 세부 계산기 16종
+  ko_description: "취득세·양도세·퇴직금·주휴수당·실업급여·대출이자·BMI까지 12종 계산기를 한 페이지에서, 세부 계산기는 공식과 예시·출처를 함께 정리했습니다."
   en_title: All-in-one calculators — property, FX, salary, miles, health
   en_description: "Twelve everyday calculators in one place: property, exchange rates, salary, Korean Air miles, health and more."
 
@@ -115,7 +115,7 @@
   en_description: "What the dollar index, gold and WTI each measure, how they interact, and a practical checklist."
 
 - url: /benefits/
-  updated: 2026-11-28
+  updated: 2026-12-02
   ko_title: 혜택찾기 — 정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색
   ko_description: "회원가입이나 주민번호 입력 없이 정부24·기업마당 공고를 기준으로 조건에 맞는 정부지원금과 정책자금을 찾아 줍니다."
   en_title: Benefit finder — Korean government grants and policy loans by profile

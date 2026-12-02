@@ -105,9 +105,42 @@
     } catch {savedItems=[];}
     apiBase=(import.meta.env.VITE_PUBLIC_API_BASE_URL||base).replace(/\/$/,'');
     ready=true;
+    applyUrlState();
     void loadResults();
   });
+  const topicIds: Topic[] = ['birth','youth','housing','living','health','business'];
+  // 주제별·지역별 검색 페이지가 링크로 넘기는 조건을 그대로 적용한다.
+  // (?topic=youth&facet=rent&sido=서울특별시&q=월세&tab=WELFARE)
+  function applyUrlState(){
+    if(typeof window==='undefined')return;
+    const p=new URLSearchParams(window.location.search);
+    const t=p.get('topic');
+    if(t&&(topicIds as string[]).includes(t))topic=t as Topic;
+    const f=p.get('facet');
+    if(f&&facets.some(x=>x.id===f))subtopic=f;
+    const tabp=p.get('tab');
+    if(tabp==='FUND'||tabp==='WELFARE')tab=tabp;
+    else if(topic==='business')tab='FUND';
+    const sido=p.get('sido');
+    if(sido&&regions.includes(sido)&&!profile.regionSido)profile={...profile,regionSido:sido};
+    const q=p.get('q');
+    if(q){query=q;searchDraft=q;}
+  }
+  // 현재 필터 상태를 주소에 반영해 링크로 공유할 수 있게 한다(개인 조건 값은 넣지 않는다).
+  function syncUrl(){
+    if(typeof window==='undefined'||!window.history?.replaceState)return;
+    const next=new URLSearchParams();
+    if(tab!=='all')next.set('tab',tab);
+    if(topic!=='all')next.set('topic',topic);
+    if(subtopic!=='all')next.set('facet',subtopic);
+    if(query.trim())next.set('q',query.trim());
+    const sido=new URLSearchParams(window.location.search).get('sido');
+    if(sido)next.set('sido',sido);
+    const qs=next.toString();
+    window.history.replaceState(null,'',window.location.pathname+(qs?'?'+qs:'')+window.location.hash);
+  }
   async function loadResults(page=0,reset=page===0) {
+    syncUrl();
     const version=++requestVersion;
     activeRequest?.abort();
     const controller=new AbortController();
@@ -246,26 +279,27 @@
 </script>
 
 <svelte:head>
-  <title>혜택찾기 | 정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색</title>
-  <meta name="description" content="출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·소상공인 정책자금까지 정부지원금과 복지 혜택을 내 조건에 맞춰 찾아보세요. 정부24·기업마당 공식 공고 기반, 회원가입·로그인 없이 검색할 수 있습니다 (공식 주소: dailyfoodfighter.com/benefits/)."/>
+  <title>정부지원금·복지 찾기 | 청년지원금·출산육아·주거·소상공인 정책자금</title>
+  <meta name="description" content="정부지원금·복지 혜택·청년지원금·출산육아·주거지원·소상공인 정책자금을 내 조건에 맞춰 검색하세요. 정부24·기업마당 공식 공고 기반으로 신청 자격과 지원 내용, 신청기간을 확인할 수 있습니다."/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <link rel="canonical" href="https://dailyfoodfighter.com/benefits/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="ko_KR"/>
   <meta property="og:site_name" content="혜택찾기"/>
   <meta property="og:url" content="https://dailyfoodfighter.com/benefits/"/>
-  <meta property="og:title" content="혜택찾기 | 정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색"/>
-  <meta property="og:description" content="출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·소상공인 정책자금까지. 내 조건에 맞는 정부지원금과 복지 혜택을 로그인 없이 찾아보세요."/>
+  <meta property="og:title" content="정부지원금·복지 찾기 | 청년지원금·출산육아·주거·소상공인 정책자금"/>
+  <meta property="og:description" content="청년지원금·출산육아·주거지원·복지 혜택·소상공인 정책자금을 나이·지역·소득 등 내 조건에 맞춰 검색. 정부24·기업마당 공식 공고 기반입니다."/>
   <meta property="og:image" content="https://dailyfoodfighter.com/benefits/og-benefits-20261119.jpg"/>
   <meta property="og:image:secure_url" content="https://dailyfoodfighter.com/benefits/og-benefits-20261119.jpg"/>
   <meta property="og:image:type" content="image/jpeg"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta property="og:image:alt" content="혜택찾기 — 내 삶에 필요한 지원을 한눈에. 출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·정책자금"/>
+  <meta property="og:image:alt" content="혜택찾기 — 정부지원금·복지 혜택을 내 조건에 맞춰 찾는 검색 서비스"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="혜택찾기 | 정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색"/>
-  <meta name="twitter:description" content="출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·소상공인 정책자금까지. 내 조건에 맞는 정부지원금과 복지 혜택을 로그인 없이 찾아보세요."/>
+  <meta name="twitter:title" content="정부지원금·복지 찾기 | 청년지원금·출산육아·주거·소상공인 정책자금"/>
+  <meta name="twitter:description" content="청년지원금·출산육아·주거지원·복지 혜택·소상공인 정책자금을 내 조건에 맞춰 검색. 정부24·기업마당 공식 공고 기반입니다."/>
   <meta name="twitter:image" content="https://dailyfoodfighter.com/benefits/og-benefits-20261119.jpg"/>
+  <style>.topic-pages{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}.topic-pages__label{font-size:.84rem;font-weight:800;color:#4b5563;letter-spacing:-.01em;margin-right:2px}.topic-pages a{display:inline-block;padding:7px 12px;border:1px solid #d7e5d8;border-radius:999px;background:#f2f8f2;color:#23573d;font-size:.84rem;font-weight:700;text-decoration:none}.topic-pages a:hover{background:#e4f0e6;border-color:#bcd6c4}.topic-pages__all{border-color:#23573d !important;background:#23573d !important;color:#fff !important}.hero-tagline{margin:0 0 10px;font-size:.95rem;font-weight:700;color:#2a8266;letter-spacing:-.01em}</style>
 </svelte:head>
 
 <div class="site-shell">
@@ -293,8 +327,9 @@
       <div class="container hero-layout">
         <div class="hero-content">
           <span class="hero-kicker"><Sparkles size={15}/> MY BENEFIT FINDER</span>
-          <h1>몰라서 놓치는 혜택,<br/><em>이제는 찾지 말고 발견하세요.</em></h1>
-          <p>출산·육아부터 청년, 주거, 사업자 지원까지.<br/>흩어진 공공서비스를 하나의 검색으로 살펴보세요.</p>
+          <p class="hero-tagline">몰라서 놓치는 혜택, 이제는 찾지 말고 발견하세요.</p>
+          <h1>정부지원금·복지 혜택 찾기</h1>
+          <p>정부지원금·청년지원금·출산육아·주거지원·생활복지·소상공인 지원금과 창업 정책자금을 나이·지역·가구·소득 등 내 조건에 맞춰 찾아보세요. 정부24·기업마당 공식 공고를 기반으로 신청 자격과 지원 내용, 신청기간을 확인할 수 있습니다.</p>
           <form class="hero-search" onsubmit={(e)=>{e.preventDefault();submitSearch();}}>
             <Search size={21} color="#647768"/>
             <input aria-label="지원사업 검색" bind:value={searchDraft} placeholder="어떤 혜택이 궁금하세요? 예: 월세, 출산, 창업"/>
@@ -322,6 +357,20 @@
           </button>
         {/each}
       </div>
+      <nav class="topic-pages" aria-label="주제별 정부지원금 페이지">
+        <span class="topic-pages__label">주제별로 찾기</span>
+        <a href={base + '/youth/'}>청년지원금</a>
+        <a href={base + '/childbirth/'}>출산지원금</a>
+        <a href={base + '/childcare/'}>육아지원금</a>
+        <a href={base + '/housing/'}>주거지원금</a>
+        <a href={base + '/rent/'}>월세 지원금</a>
+        <a href={base + '/living/'}>생활복지</a>
+        <a href={base + '/senior/'}>노인 복지</a>
+        <a href={base + '/small-business/'}>소상공인 지원금</a>
+        <a href={base + '/startup/'}>창업지원금</a>
+        <a href={base + '/policy-funds/'}>정책자금</a>
+        <a class="topic-pages__all" href={base + '/region/seoul/'}>지역별 찾기</a>
+      </nav>
       <div class="trust-strip"><ShieldCheck size={20}/><strong>안심하고 이용하세요.</strong><span>주민등록번호·사업자등록번호 없이 탐색할 수 있으며, 실제 신청 자격은 공식 기관이 결정합니다.</span><button onclick={()=>profileOpen=true}>내 조건 입력 <ArrowRight size={15}/></button></div>
     </section>
 

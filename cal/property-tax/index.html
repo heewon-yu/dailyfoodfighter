@@ -1,0 +1,96 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/property-tax/
+calc_detail: property-tax
+parent_guide: estate
+title: "재산세 계산기 | 보유세·공시가격별 재산세 계산"
+description: "공시가격으로 2026년 재산세와 도시지역분, 지방교육세를 계산합니다. 1세대 1주택 공정시장가액비율 43~45%, 9억 원 이하 특례세율과 세부담 상한을 반영했습니다."
+faqs:
+  - q: "재산세는 어떻게 계산하나요?"
+    a: "재산세 = 과세표준 × 누진세율입니다. 과세표준은 주택 공시가격에 공정시장가액비율(1세대 1주택 43~45%, 그 외 60%)을 곱한 값이고, 세율은 6천만 원 이하 0.1%부터 3억 원 초과 0.4%까지 구간별로 올라갑니다. 여기에 도시지역분 0.14%와 지방교육세 20%가 붙습니다."
+  - q: "1세대 1주택은 세금이 줄어드나요?"
+    a: "네. 1세대 1주택은 공정시장가액비율이 낮고(43~45%), 공시가격 9억 원 이하이면 세율이 0.05%p 낮아진 특례세율이 적용됩니다. 이 계산기에 체크하면 자동 반영됩니다."
+  - q: "재산세와 종합부동산세는 다른가요?"
+    a: "다릅니다. 재산세는 지자체가 모든 주택에 부과하고, 종합부동산세는 공시가격 합계가 기준금액을 넘는 경우 국세로 추가 부과됩니다. 이 계산기는 재산세만 계산합니다."
+  - q: "세부담 상한이란 무엇인가요?"
+    a: "직전 연도 재산세의 일정 비율(주택 105%)을 넘지 않도록 제한하는 제도입니다. 직전 연도 과세표준을 입력하면 상한을 반영합니다. 처음 계산하거나 모르면 0으로 두세요."
+  - q: "재산세는 언제 내나요?"
+    a: "주택은 7월에 1기분(50%), 9월에 2기분(나머지 50%)을 냅니다. 6월 1일 기준 소유자가 납세 의무자이므로 그 전에 매매하면 매수자가 부담합니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">부동산 · 세금 계산 도구</p>
+    <h1>재산세·보유세 계산기</h1>
+    <p class="calculator-guide__intro">주택 공시가격을 넣으면 2026년 재산세와 도시지역분, 지방교육세를 합산해 보여줍니다. 1세대 1주택 특례와 세부담 상한도 반영됩니다.</p>
+    <a class="calculator-guide__action" href="#calc">재산세 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">재산세 계산 공식</h2>
+    <p><strong>과세표준 = 공시가격 × 공정시장가액비율</strong></p>
+    <p><strong>재산세 = 과세표준 × 누진세율</strong></p>
+    <p><strong>도시지역분 = 과세표준 × 0.14%</strong>, <strong>지방교육세 = 재산세 × 20%</strong></p>
+    <p>세부담 상한은 산출된 과세표준이 직전 연도 과세표준의 105%를 넘지 않도록 조정합니다. 공시가격이 급등한 해에 세금이 한꺼번에 오르지 않게 하는 장치입니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">공시가격 6억 원, 1세대 1주택, 도시지역 주택의 예입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">금액</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">공정시장가액비율</th><td>1주택 6억 원 → 44%</td><td>44%</td></tr>
+        <tr><th scope="row">과세표준</th><td>600,000,000 × 44%</td><td>264,000,000원</td></tr>
+        <tr><th scope="row">재산세</th><td>누진세율(특례 적용)</td><td>348,000원</td></tr>
+        <tr><th scope="row">도시지역분</th><td>264,000,000 × 0.14%</td><td>369,600원</td></tr>
+        <tr><th scope="row">지방교육세</th><td>348,000 × 20%</td><td>69,600원</td></tr>
+        <tr><th scope="row">합계</th><td>재산세 + 도시지역분 + 지방교육세</td><td>787,200원</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">2026년 적용 기준</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">공정시장가액비율</th><td>1주택 43~45%, 그 외 60%</td><td>공시가격 구간별</td></tr>
+        <tr><th scope="row">세율</th><td>0.1~0.4% 누진</td><td>1주택 9억 원 이하 0.05%p 인하</td></tr>
+        <tr><th scope="row">도시지역분</th><td>0.14%</td><td>도시지역 내 주택</td></tr>
+        <tr><th scope="row">지방교육세</th><td>재산세의 20%</td><td>—</td></tr>
+        <tr><th scope="row">세부담 상한</th><td>직전 과세표준의 105%</td><td>주택 기준</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">계산에 포함되지 않는 것</h2>
+    <ul>
+      <li>종합부동산세 — 공시가격 합계 기준금액 초과 시 별도 부과.</li>
+      <li>재산세 감면(1주택자 특별감면, 국가유공자 등)과 지자체 조례 감면.</li>
+      <li>주택 외 건축물·토지의 세율과 도시지역분 적용 범위.</li>
+      <li>분납·자동이체 감면, 위택스 전자납부 혜택.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.wetax.go.kr/" target="_blank" rel="noopener">위택스 — 재산세 조회·납부</a></li>
+      <li><a href="https://www.mois.go.kr/" target="_blank" rel="noopener">행정안전부 — 지방세법·공정시장가액비율</a></li>
+      <li><a href="https://www.reb.or.kr/" target="_blank" rel="noopener">한국부동산원 — 공시가격 확인</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/acquisition-tax/">취득세 계산기</a> · <a href="/cal/capital-gains-tax/">양도소득세 계산기</a> · <a href="/benefits/housing/">주거지원금 찾기</a>
+  </nav>
+</article>

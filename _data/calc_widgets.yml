@@ -1,0 +1,122 @@
+# 개별 계산기 페이지(/cal/severance/ 등)의 입력 폼 정의.
+# 계산은 /cal/detail-calc.js 가 /cal/engine.js 의 함수를 그대로 불러 수행한다.
+# (세율·요율은 engine.js 한 곳만 고치면 메인 12종과 개별 페이지에 함께 반영된다)
+severance:
+  cta: 퇴직금 계산하기
+  fields:
+  - {name: start, label: 입사일, type: date, value: "2021-03-02"}
+  - {name: end, label: 퇴직일, type: date, value: "2026-11-30"}
+  - {name: wages, label: 최근 3개월 급여 총액(원), type: number, value: "9600000", help: "세전 기본급·수당 합계. 상여금·연차수당은 아래에 따로 넣습니다."}
+  - {name: averageDays, label: 최근 3개월 총일수, type: number, value: "92", help: "달력 일수(91~92일). 비워 두면 자동 계산합니다."}
+  - {name: bonus, label: 최근 1년 상여금 총액(원), type: number, value: "0"}
+  - {name: leave, label: 최근 1년 미사용 연차수당(원), type: number, value: "0"}
+  - {name: ordinary, label: 1일 통상임금(원), type: number, value: "0", help: "모르면 0. 평균임금과 비교해 큰 쪽이 적용됩니다."}
+weekly-pay:
+  cta: 주휴수당 계산하기
+  fields:
+  - {name: rate, label: 시급(원), type: number, value: "10320", help: "2026년 최저시급 10,320원"}
+  - {name: hours, label: 1주 소정근로시간, type: number, value: "40", help: "주휴수당은 1주 15시간 이상일 때 발생합니다."}
+  - {name: regularDays, label: 주 소정근로일수, type: number, value: "5"}
+  - {name: attended, label: 그 주 개근(소정근로일 모두 출근), type: checkbox, value: "1", checked: true}
+unemployment:
+  cta: 실업급여 계산하기
+  fields:
+  - {name: wages, label: 이직 전 3개월 급여 총액(원), type: number, value: "9000000"}
+  - {name: days, label: 이직 전 3개월 총일수, type: number, value: "92"}
+  - {name: ordinary, label: 1일 통상임금(원), type: number, value: "0", help: "모르면 0. 평균임금과 비교해 큰 쪽이 적용됩니다."}
+  - {name: hours, label: 1일 소정근로시간, type: number, value: "8"}
+  - {name: age, label: 이직 당시 나이, type: number, value: "35"}
+  - {name: period, label: 고용보험 가입기간, type: select, options: [["0", "1년 미만"], ["1", "1년 이상 3년 미만"], ["2", "3년 이상 5년 미만"], ["3", "5년 이상 10년 미만"], ["4", "10년 이상"]], value: "1"}
+  - {name: disabled, label: 장애인(고용보험법 시행령 기준), type: checkbox, value: "1"}
+hourly-wage:
+  cta: 월급·연봉 환산하기
+  fields:
+  - {name: rate, label: 시급(원), type: number, value: "10320"}
+  - {name: hours, label: 1주 소정근로시간, type: number, value: "40"}
+  - {name: regularDays, label: 주 소정근로일수, type: number, value: "5"}
+  - {name: attended, label: 주휴수당 포함(개근 가정), type: checkbox, value: "1", checked: true}
+acquisition-tax:
+  cta: 취득세 계산하기
+  fields:
+  - {name: price, label: 취득가액(원), type: number, value: "600000000"}
+  - {name: houses, label: 취득 후 보유 주택 수, type: number, value: "1"}
+  - {name: adjusted, label: 조정대상지역 주택(해당 시), type: checkbox, value: "1"}
+  - {name: large, label: 농어촌특별세 대상(전용 85㎡ 초과 등), type: checkbox, value: "1", checked: true}
+capital-gains-tax:
+  cta: 양도소득세 계산하기
+  fields:
+  - {name: sale, label: 양도가액(원), type: number, value: "1500000000"}
+  - {name: buy, label: 취득가액(원), type: number, value: "800000000"}
+  - {name: expenses, label: 필요경비(자본적 지출 등, 원), type: number, value: "0"}
+  - {name: years, label: 보유기간(년), type: number, value: "8"}
+  - {name: residence, label: 거주기간(년), type: number, value: "8"}
+  - {name: one, label: 1세대 1주택(12억 원 초과분 과세), type: checkbox, value: "1", checked: true}
+  - {name: heavy, label: 다주택 중과 구분, type: select, options: [["0", "해당 없음(기본세율·중과유예 등)"], ["0.2", "조정대상지역 2주택(+20%p)"], ["0.3", "조정대상지역 3주택 이상(+30%p)"]], value: "0"}
+property-tax:
+  cta: 재산세 계산하기
+  fields:
+  - {name: price, label: 주택 공시가격(원), type: number, value: "600000000"}
+  - {name: one, label: 1세대 1주택(공정시장가액비율·특례세율), type: checkbox, value: "1", checked: true}
+  - {name: urban, label: 도시지역(도시지역분 과세), type: checkbox, value: "1", checked: true}
+  - {name: prevBase, label: 직전 연도 과세표준(원), type: number, value: "0", help: "세부담 상한 확인용. 모르면 0."}
+brokerage:
+  cta: 중개수수료 계산하기
+  fields:
+  - {name: price, label: 매매가 또는 보증금(원), type: number, value: "600000000"}
+  - {name: rent, label: 전월세 거래, type: checkbox, value: "1"}
+  - {name: monthly, label: 월세(원), type: number, value: "0", help: "전월세일 때만 입력. 환산보증금 계산에 사용합니다."}
+registration:
+  cta: 등기비용 계산하기
+  fields:
+  - {name: price, label: 매매가액(원), type: number, value: "600000000"}
+  - {name: standard, label: 시가표준액(원), type: number, value: "400000000"}
+  - {name: metro, label: 서울·광역시(채권 매입률 상한 적용), type: checkbox, value: "1", checked: true}
+  - {name: discount, label: 채권 즉시매도 부담률(%), type: number, value: "15"}
+  - {name: reg, label: 등기신청수수료(원), type: number, value: "15000"}
+  - {name: legal, label: 법무사 보수(원), type: number, value: "500000"}
+housing-bond:
+  cta: 국민주택채권 계산하기
+  fields:
+  - {name: standard, label: 시가표준액(원), type: number, value: "400000000"}
+  - {name: metro, label: 서울·광역시(매입률 상한 적용), type: checkbox, value: "1", checked: true}
+  - {name: discount, label: 즉시매도 부담률(%), type: number, value: "15"}
+loan:
+  cta: 대출 이자 계산하기
+  fields:
+  - {name: principal, label: 대출 원금(원), type: number, value: "300000000"}
+  - {name: rate, label: 연 이자율(%), type: number, value: "4.5", step: "0.01"}
+  - {name: months, label: 상환 기간(개월), type: number, value: "360"}
+  - {name: method, label: 상환 방식, type: select, options: [["equal", "원리금균등"], ["principal", "원금균등"], ["bullet", "만기일시"]], value: "equal"}
+  - {name: grace, label: 거치 기간(개월), type: number, value: "0"}
+savings:
+  cta: 이자 계산하기
+  fields:
+  - {name: mode, label: 상품, type: select, options: [["saving", "적금(매월 납입)"], ["deposit", "예금(거치식)"]], value: "saving"}
+  - {name: payment, label: 월 납입액 또는 예치 원금(원), type: number, value: "500000"}
+  - {name: rate, label: 연 이자율(%), type: number, value: "3.5", step: "0.01"}
+  - {name: months, label: 기간(개월), type: number, value: "12"}
+  - {name: compound, label: 월 복리, type: checkbox, value: "1", checked: true}
+  - {name: timing, label: 적금 납입 시점이 월 초, type: checkbox, value: "1", checked: true}
+bmi:
+  cta: BMI 계산하기
+  fields:
+  - {name: height, label: 키(cm), type: number, value: "170"}
+  - {name: weight, label: 체중(kg), type: number, value: "70"}
+  - {name: target, label: 목표 체중(kg), type: number, value: "0", help: "모르면 0. 입력하면 목표 BMI와 차이를 계산합니다."}
+area:
+  cta: 면적 변환하기
+  fields:
+  - {name: value, label: 면적, type: number, value: "84.97", step: "0.01"}
+  - {name: unit, label: 입력 단위, type: select, options: [["m2", "제곱미터(㎡)"], ["pyeong", "평"]], value: "m2"}
+dday:
+  cta: 디데이 계산하기
+  fields:
+  - {name: target, label: 기준일(디데이 날짜), type: date, value: "2027-01-01"}
+  - {name: base, label: 오늘 기준일, type: date, value: ""}
+  - {name: includeToday, label: 오늘 포함, type: checkbox, value: "1"}
+lunar-calendar:
+  cta: 날짜 변환하기
+  fields:
+  - {name: mode, label: 변환 방향, type: select, options: [["solar2lunar", "양력 → 음력"], ["lunar2solar", "음력 → 양력"]], value: "solar2lunar"}
+  - {name: date, label: 변환할 날짜, type: date, value: "2027-02-07", help: "음력으로 바꿀 때는 음력 날짜를 그대로 입력합니다."}
+  - {name: leap, label: 윤달(음력 입력 시), type: checkbox, value: "1"}

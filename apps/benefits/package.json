@@ -9,7 +9,8 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "node --test tests/*.test.mjs",
     "build:blog": "EMBED_BENEFITS=1 npm run check && EMBED_BENEFITS=1 vite build && node scripts/verify-blog-build.mjs && node scripts/inject-head-jsonld.mjs",
-    "build:blog:static": "EMBED_BENEFITS=1 vite build && node scripts/verify-blog-build.mjs && node scripts/inject-head-jsonld.mjs"
+    "build:blog:static": "EMBED_BENEFITS=1 vite build && node scripts/verify-blog-build.mjs && node scripts/inject-head-jsonld.mjs",
+    "build:blog:static:lowmem": "NODE_OPTIONS=--max-old-space-size=768 EMBED_BENEFITS=1 vite build && node scripts/verify-blog-build.mjs && node scripts/inject-head-jsonld.mjs"
   },
   "dependencies": {
     "@sveltejs/kit": "^2.0.0",

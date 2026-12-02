@@ -1,0 +1,102 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/registration/
+calc_detail: registration
+parent_guide: estate
+title: "등기비용 계산기 | 국민주택채권·인지세 포함"
+description: "매매가와 시가표준액으로 등기비용을 계산합니다. 국민주택채권 즉시매도 부담금과 인지세, 등기신청수수료, 법무사 보수를 합산해 보여줍니다(취득세 별도)."
+faqs:
+  - q: "등기비용은 얼마나 드나요?"
+    a: "6억 원 아파트 기준으로 국민주택채권 부담금 약 156만 원, 인지세 15만 원, 등기신청수수료 1만 5천 원, 법무사 보수 50만 원을 더해 약 222만 원이 나옵니다. 여기에 취득세와 중개수수료가 따로 듭니다."
+  - q: "국민주택채권은 왜 사야 하나요?"
+    a: "주택을 취득해 등기할 때 국민주택기금 조성을 위해 시가표준액의 일정 비율만큼 국민주택채권을 매입해야 합니다. 즉시 매도하면 액면가 전액이 아니라 할인된 부담금만 실제 비용으로 나갑니다."
+  - q: "인지세는 얼마인가요?"
+    a: "매매가액 1억 원 이하 0원, 1억~10억 원 15만 원, 10억 원 초과 35만 원입니다. 매수자와 매도자가 절반씩 부담하는 것이 일반적입니다."
+  - q: "법무사 비용은 정해져 있나요?"
+    a: "정해져 있지 않습니다. 사무소마다 다르고 등기 종류·물건 수에 따라 달라집니다. 직접 등기(셀프등기)를 하면 법무사 보수를 아낄 수 있지만 서류 준비와 절차를 직접 해야 합니다."
+  - q: "취득세도 이 계산기에 포함되나요?"
+    a: "포함되지 않습니다. 취득세·지방교육세·농특세는 금액이 훨씬 크므로 취득세 계산기에서 따로 확인하세요. 등기비용과 취득세를 합쳐 '취득 부대비용'으로 보는 것이 정확합니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">부동산 · 세금 계산 도구</p>
+    <h1>등기비용 계산기</h1>
+    <p class="calculator-guide__intro">소유권 이전 등기에 드는 국민주택채권 부담금과 인지세, 등기신청수수료, 법무사 보수를 합산합니다. 매매가와 시가표준액만 있으면 됩니다.</p>
+    <a class="calculator-guide__action" href="#calc">등기비용 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">등기비용 계산 공식</h2>
+    <p><strong>채권 액면가 = 시가표준액 × 매입률</strong></p>
+    <p><strong>실제 부담금 = 채권 액면가 × 즉시매도 부담률</strong></p>
+    <p><strong>등기비용 = 채권 부담금 + 인지세 + 등기신청수수료 + 법무사 보수</strong></p>
+    <p>채권을 만기까지 보유하면 액면가 전액을 내야 하지만, 즉시 매도하면 시장 할인율만큼만 부담합니다. 부담률은 금리 수준에 따라 매일 바뀝니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">매매가 6억 원, 시가표준액 4억 원, 서울 소재 아파트, 부담률 15%의 예입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">금액</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">채권 매입률</th><td>시가표준액 4억 원·서울</td><td>2.6%</td></tr>
+        <tr><th scope="row">채권 액면가</th><td>400,000,000 × 2.6%</td><td>10,400,000원</td></tr>
+        <tr><th scope="row">즉시매도 부담금</th><td>10,400,000 × 15%</td><td>1,560,000원</td></tr>
+        <tr><th scope="row">인지세</th><td>매매가 1억~10억 원</td><td>150,000원</td></tr>
+        <tr><th scope="row">등기신청수수료</th><td>입력값</td><td>15,000원</td></tr>
+        <tr><th scope="row">법무사 보수</th><td>입력값</td><td>500,000원</td></tr>
+        <tr><th scope="row">합계</th><td>부담금 + 인지세 + 수수료 + 보수</td><td>2,225,000원</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">취득세 600만 원과 중개수수료 264만 원을 더하면 실제 취득 부대비용은 약 1,083만 원이 됩니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">이 계산기의 채권 매입률</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">시가표준액</th><th scope="col">서울·광역시</th><th scope="col">그 외 지역</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2천만 원 미만</th><td>0%</td><td>0%</td></tr>
+        <tr><th scope="row">2천만~5천만 원</th><td>1.3%</td><td>1.3%</td></tr>
+        <tr><th scope="row">5천만~1억 원</th><td>1.9%</td><td>1.4%</td></tr>
+        <tr><th scope="row">1억~1.6억 원</th><td>2.1%</td><td>1.6%</td></tr>
+        <tr><th scope="row">1.6억~2.6억 원</th><td>2.3%</td><td>1.8%</td></tr>
+        <tr><th scope="row">2.6억~6억 원</th><td>2.6%</td><td>2.1%</td></tr>
+        <tr><th scope="row">6억 원 이상</th><td>3.1%</td><td>2.6%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">매입률은 「주택도시기금법 시행령」과 국토교통부 고시로 정해지며 개정될 수 있습니다. 실제 부담금은 은행 고지 금액으로 확인하세요.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">계산에 포함되지 않는 것</h2>
+    <ul>
+      <li>취득세·지방교육세·농어촌특별세.</li>
+      <li>중개수수료와 부가세.</li>
+      <li>근저당 설정·전세권 등기, 말소 등기 비용.</li>
+      <li>국민주택채권을 만기 보유하는 경우의 액면가 전액.</li>
+      <li>지방세·등기 관련 송달료와 전자신청 수수료.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.iros.go.kr/" target="_blank" rel="noopener">인터넷등기소 — 등기 신청·수수료 안내</a></li>
+      <li><a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부 — 국민주택채권 매입률 고시</a></li>
+      <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 주택도시기금법 시행령, 인지세법</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/housing-bond/">국민주택채권 계산기</a> · <a href="/cal/acquisition-tax/">취득세 계산기</a> · <a href="/cal/brokerage/">중개수수료 계산기</a>
+  </nav>
+</article>

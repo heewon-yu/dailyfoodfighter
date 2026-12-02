@@ -34,7 +34,7 @@ test -f build/index.html
 test -f build/privacy/index.html
 test -d build/app/immutable
 test -s build/og-benefits-20261119.jpg
-grep -q '정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색' build/index.html || {
+grep -q '정부지원금·복지 찾기 | 청년지원금·출산육아·주거·소상공인 정책자금' build/index.html || {
   echo "ERROR: keyword meta title missing from build/index.html" >&2; exit 1
 }
 grep -q 'application/ld+json' build/index.html
