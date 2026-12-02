@@ -113,10 +113,24 @@ class UrlTests(unittest.TestCase):
         self.assertIn("redeemPts=true", url)
         self.assertIn("room1NumAdults=2", url)
 
-    def test_default_arrival_is_tomorrow(self):
+    def test_default_arrival_uses_target_month_start(self):
         url = hc.build_month_url("SELCICI", "2027-03", 2)
+        self.assertIn("arrivalDate=2027-03-01", url)
+        self.assertIn("departureDate=2027-03-02", url)
+
+    def test_current_or_past_month_never_uses_a_past_arrival(self):
+        month = hc.now_kst().strftime("%Y-%m")
+        url = hc.build_month_url("SELCICI", month, 2)
         tomorrow = (hc.now_kst().date() + timedelta(days=1)).isoformat()
         self.assertIn(f"arrivalDate={tomorrow}", url)
+
+    def test_unexpected_playwright_error_is_returned_instead_of_killing_worker(self):
+        with mock.patch.object(hc, "collect_month", side_effect=RuntimeError("fixture timeout")):
+            result = hc.collect_and_ingest("SELCICI", "2027-03", 2,
+                                           "http://127.0.0.1:9224", "token")
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["reason"], "COLLECT_RuntimeError")
+        self.assertFalse(result["blocked"])
 
 
 class MergeTests(unittest.TestCase):
