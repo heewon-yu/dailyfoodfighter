@@ -417,8 +417,8 @@ def render(data: dict) -> str:
     manual_html = """
 <div class="pick-modebar">
 <div class="seg" role="tablist" aria-label="계산 방식">
-<button type="button" role="tab" id="mtab-manual" aria-controls="mpanel-manual" aria-selected="true">내 카드 직접 계산</button>
-<button type="button" role="tab" id="mtab-top5" aria-controls="mpanel-top5" aria-selected="false">소비패턴 TOP 5 추천</button>
+<button type="button" role="tab" id="mtab-manual" aria-controls="mpanel-manual" aria-selected="true">🧮 내 카드 직접 계산</button>
+<button type="button" role="tab" id="mtab-top5" aria-controls="mpanel-top5" aria-selected="false">🏆 소비패턴 TOP 5 추천</button>
 </div></div>
 <section class="topic-guide" id="mpanel-manual" role="tabpanel" aria-labelledby="mtab-manual"><h2>① 내 카드 직접 계산</h2>
 <p>지금 쓰는 카드의 월 사용액·월 혜택·연회비·바우처·신규 캐시백을 직접 넣으면 피킹률이 바로 계산됩니다.</p>
