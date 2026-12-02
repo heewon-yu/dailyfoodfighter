@@ -58,14 +58,22 @@ RULES = {
         "general": {"rate": 1.5, "cap": None, "basis": "1,000원당 1마일"},
         "voucher": 150000, "voucherNote": "기프트 옵션 15만원 상당(택1)",
     },
-    "ALL 우리카드 Premium": {"voucher": None, "voucherVariable": True, "voucherConservative": 100000,
-                              "voucherNote": "연 무료숙박권(변동 가치) — 보수적 10만원 가정, 사용자 조정"},
-    "메리어트 본보이™ 더 베스트 신한카드": {"voucher": None, "voucherVariable": True, "voucherConservative": 150000,
-                                    "voucherNote": "메리어트 1박 무료숙박권(변동 가치) — 보수적 15만원 가정, 사용자 조정"},
-    "메리어트 본보이 더 프레스티지™ 삼성카드": {"voucher": None, "voucherVariable": True, "voucherConservative": 300000,
-                                     "voucherNote": "메리어트 1박 숙박권 + 연간 추가 숙박권(변동 가치) — 보수적 30만원 가정, 사용자 조정"},
-    "힐튼 아너스 아멕스": {"voucher": None, "voucherVariable": True, "voucherConservative": 150000,
-                          "voucherNote": "힐튼 무료숙박권·등급(변동 가치) — 보수적 15만원, 사용자 조정"},
+    "ALL 우리카드 Premium": {
+        "general": {"rate": 1.0, "cap": None, "basis": "국내외 가맹점 1% 적립"},
+        "voucher": None, "voucherVariable": True, "voucherConservative": 150000,
+        "voucherNote": "연 무료숙박권(변동 가치) — 보수적 15만원 가정, 사용자 조정"},
+    "메리어트 본보이™ 더 베스트 신한카드": {
+        "general": {"rate": 1.0, "cap": None, "basis": "국내외 가맹점 적립"},
+        "voucher": None, "voucherVariable": True, "voucherConservative": 200000,
+        "voucherNote": "메리어트 1박 무료숙박권(변동 가치) — 보수적 20만원 가정, 사용자 조정"},
+    "메리어트 본보이 더 프레스티지™ 삼성카드": {
+        "general": {"rate": 1.0, "cap": None, "basis": "메리어트 본보이 포인트 적립"},
+        "voucher": None, "voucherVariable": True, "voucherConservative": 400000,
+        "voucherNote": "메리어트 1박 숙박권 + 연간 추가 숙박권(변동 가치) — 보수적 40만원 가정, 사용자 조정"},
+    "힐튼 아너스 아멕스": {
+        "general": {"rate": 1.0, "cap": None, "basis": "국내외 가맹점 힐튼 포인트 적립"},
+        "voucher": None, "voucherVariable": True, "voucherConservative": 200000,
+        "voucherNote": "힐튼 무료숙박권·등급(변동 가치) — 보수적 20만원, 사용자 조정"},
     "JADE Classic": {
         "general": {"rate": 1.0, "cap": None, "basis": "국내외 가맹점 1% 하나머니 적립"},
         "voucher": 100000, "voucherNote": "1차년도 50만원 이용 시 프리미엄 바우처 5종 택1(10만원 상당)",

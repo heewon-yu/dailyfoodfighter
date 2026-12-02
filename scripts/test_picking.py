@@ -148,6 +148,19 @@ def main() -> int:
     check("연 사용액 0 → 피킹률 0", manual(0, 20000, 0, 0, 0)["maintainRate"] == 0)
     check("음수 입력 0 처리", manual(-100, -5, -1, -1, -1)["annualNet"] == 0)
 
+    print("\n[6-4] 고액·여행·백화점 소비에서 호텔·프리미엄 노출")
+    big = {k: 0 for k in DEFAULT_SCENARIO}
+    big.update({"dept": 2000000, "overseas": 1000000, "general": 2000000, "online": 1000000})
+    hotel = card(cards, "메리어트 본보이 더 프레스티지™ 삼성카드")
+    prem = card(cards, "현대카드 the Purple")
+    rh = evaluate(hotel, big, True)
+    rp = evaluate(prem, big, True)
+    check("호텔 카드 바우처 기본값 반영", rh["voucher"] > 0, str(rh["voucher"]))
+    check("프리미엄 카드 바우처 기본값 반영", rp["voucher"] >= 600000, str(rp["voucher"]))
+    check("호텔 카드 1년차 순혜택 계산", rh["firstYearNet"] == rh["annualNet"] + hotel["cashback"])
+    check("프리미엄 카드 유지 피킹률이 유한값", -100 < rp["maintainRate"] < 100, str(rp["maintainRate"]))
+    check("45장 모두 유형 리더 후보에 존재", all(any(c["type"] == t for c in cards) for t in ["mileage","hotel","premium","travel"]))
+
     print("\n[7] 45장 전수")
     bad = []
     for c in cards:

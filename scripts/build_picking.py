@@ -326,6 +326,29 @@ def details5(cards: list[dict], results: dict, top: int = 5) -> str:
     return "".join(blocks)
 
 
+def type_leaders(cards: list[dict], results: dict) -> str:
+    labels = {"mileage": "마일리지", "hotel": "호텔", "travel": "여행·해외", "fuel": "주유", "shopping": "쇼핑",
+              "simple": "무실적·간편결제", "transit": "교통·카페", "premium": "프리미엄", "utility": "공과금·관리비"}
+    rows = []
+    for t, label in labels.items():
+        group = [c for c in cards if c["type"] == t]
+        if not group:
+            continue
+        best = max(group, key=lambda c: results[c["name"]]["maintainRate"])
+        r = results[best["name"]]
+        rows.append(f'<tr><td data-label="유형">{esc(label)}</td>'
+                    f'<td data-label="대표 카드"><strong>{esc(best["name"])}</strong></td>'
+                    f'<td data-label="유지 피킹률">{r["maintainRate"]:.2f}%</td>'
+                    f'<td data-label="1년차">{r["firstYearRate"]:.2f}%</td>'
+                    f'<td data-label="연회비">{won(r["fee"]) if r["fee"] else "없음"}</td>'
+                    f'<td data-label="바우처">{won(r["voucher"]) if r["voucher"] else "0원"}</td></tr>')
+    return ('<div class="cmp-wrap"><table class="cmp-table cmp-table--compact"><caption class="cmp-caption">'
+            '유형별 최고 피킹률 카드 (예시 소비 기준, 카드별 바우처 조정 전)</caption>'
+            '<thead><tr><th scope="col">유형</th><th scope="col">대표 카드</th><th scope="col">유지 피킹률</th>'
+            '<th scope="col">1년차</th><th scope="col">연회비</th><th scope="col">바우처</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
 def faq() -> list[tuple[str, str]]:
     return [
         ("피킹률이 무엇인가요?",
@@ -552,7 +575,10 @@ def render(data: dict) -> str:
 
 <section class="topic-guide"><h2>바우처를 빼면 순위가 어떻게 바뀌나</h2>
 <p>같은 소비에서 바우처·숙박권 가치를 0원으로 두고 계산한 상위 5장입니다. 연회비가 큰 프리미엄·호텔 카드는 바우처를 빼면 피킹률이 크게 낮아집니다.</p>
-{report(cards, results_no_voucher, False, 5)}</section>
+{report(cards, results_no_voucher, False, 5)}
+<h3 class="pick-sub">유형별 최고 피킹률 카드 — 프리미엄·호텔·마일리지 포함</h3>
+<p class="pick-note">전체 순위와 별개로 9개 유형에서 가장 높은 카드입니다. 연회비가 큰 프리미엄·호텔 카드는 연간 바우처·숙박권 가치를 실제 사용 계획에 맞게 조정하면 순위가 올라갑니다.</p>
+{type_leaders(cards, results)}</section>
 
 <section class="topic-guide" aria-labelledby="faq-h"><h2 id="faq-h">자주 묻는 질문</h2><div class="faq-list">{faq_html}</div></section>
 
