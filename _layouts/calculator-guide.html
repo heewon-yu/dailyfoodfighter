@@ -93,8 +93,6 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="{{ page.twitter_card | default: 'summary' }}">
-  <meta name="twitter:site" content="@Dailyfoodfff">
-  <meta name="twitter:creator" content="@Dailyfoodfff">
   <meta name="twitter:title" content="{% if page.og_title %}{{ page.og_title | escape }}{% elsif page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
   <meta name="twitter:description" content="{% if page.og_description %}{{ page.og_description | escape }}{% elsif page.description %}{{ page.description | escape }}{% else %}{{ site.description | escape }}{% endif %}">
   {% if page.og_image %}
@@ -156,19 +154,16 @@
     "publisher": {
       "@type": "Organization",
       "name": "쓸모있는 모음.zip",
-      "url": "{{ site.url }}{{ site.baseurl }}",
-      "sameAs": ["https://x.com/Dailyfoodfff"]
+      "url": "{{ site.url }}{{ site.baseurl }}"
     },
     "keywords": {{ page.tags | join: ', ' | jsonify }}
     {% else %}
     {% unless page.site_name %}"alternateName": "데일리푸드파이터",{% endunless %}
     "inLanguage": "{% if page.lang %}{{ page.lang }}{% else %}ko{% endif %}",
-    "sameAs": ["https://x.com/Dailyfoodfff"],
     "publisher": {
       "@type": "Organization",
       "name": "{{ page.site_name | default: '쓸모있는 모음.zip' }}",
-      "url": "{{ site.url }}{{ site.baseurl }}",
-      "sameAs": ["https://x.com/Dailyfoodfff"]
+      "url": "{{ site.url }}{{ site.baseurl }}"
     }
     {% endif %}
   }

@@ -78,8 +78,7 @@ const pages = [
           publisher: {
             '@type': 'Organization',
             name: '쓸모있는 모음.zip',
-            url: `${SITE}/`,
-            sameAs: ['https://x.com/Dailyfoodfff']
+            url: `${SITE}/`
           }
         },
         {

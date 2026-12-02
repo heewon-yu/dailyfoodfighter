@@ -832,7 +832,6 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
             "@type": "Organization",
             "name": "쓸모있는 모음.zip",
             "url": f"{ORIGIN}/",
-            "sameAs": ["https://x.com/Dailyfoodfff"],
         },
         "about": {
             "@type": "Place",

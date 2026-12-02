@@ -93,8 +93,6 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="{{ page.twitter_card | default: 'summary' }}">
-  <meta name="twitter:site" content="@Dailyfoodfff">
-  <meta name="twitter:creator" content="@Dailyfoodfff">
   <meta name="twitter:title" content="{% if page.og_title %}{{ page.og_title | escape }}{% elsif page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
   <meta name="twitter:description" content="{% if page.og_description %}{{ page.og_description | escape }}{% elsif page.description %}{{ page.description | escape }}{% else %}{{ site.description | escape }}{% endif %}">
   {% if page.og_image %}
@@ -156,19 +154,16 @@
     "publisher": {
       "@type": "Organization",
       "name": "쓸모있는 모음.zip",
-      "url": "{{ site.url }}{{ site.baseurl }}",
-      "sameAs": ["https://x.com/Dailyfoodfff"]
+      "url": "{{ site.url }}{{ site.baseurl }}"
     },
     "keywords": {{ page.tags | join: ', ' | jsonify }}
     {% else %}
     {% unless page.site_name %}"alternateName": "데일리푸드파이터",{% endunless %}
     "inLanguage": ["ko", "en"],
-    "sameAs": ["https://x.com/Dailyfoodfff"],
     "publisher": {
       "@type": "Organization",
       "name": "{{ page.site_name | default: '쓸모있는 모음.zip' }}",
-      "url": "{{ site.url }}{{ site.baseurl }}",
-      "sameAs": ["https://x.com/Dailyfoodfff"]
+      "url": "{{ site.url }}{{ site.baseurl }}"
     }
     {% endif %}
   }
@@ -267,14 +262,12 @@
         <a href="{{ '/en/category/ingredients/' | relative_url }}">Food Guide</a>
         <a href="{{ '/en/tags/' | relative_url }}">Tags</a>
         <a href="{{ '/en/about/' | relative_url }}">About</a>
-        <a href="https://x.com/Dailyfoodfff" target="_blank" rel="noopener noreferrer" style="color: #1d9bf0; font-weight: 700;">𝕏 @Dailyfoodfff</a>
         {% else %}
         <a href="{{ '/' | relative_url }}">쓸모집</a>
         <a href="{{ '/blog/' | relative_url }}">전체글</a>
         <a href="{{ '/category/ingredients/' | relative_url }}">식재료 백과</a>
         <a href="{{ '/tags/' | relative_url }}">태그</a>
         <a href="{{ '/about/' | relative_url }}">소개</a>
-        <a href="https://x.com/Dailyfoodfff" target="_blank" rel="noopener noreferrer" style="color: #1d9bf0; font-weight: 700;">𝕏 공식계정</a>
         {% endif %}
         {% if alternate_page %}<a href="{{ alternate_path | relative_url }}" hreflang="{{ alternate_lang }}" lang="{{ alternate_lang }}">{% if page.lang == 'en' %}한국어{% else %}English{% endif %}</a>{% endif %}
       </nav>
@@ -297,8 +290,6 @@
         {% if page.lang == 'en' %}
         <a href="{{ '/en/about/' | relative_url }}">About Us</a>
         <span>·</span>
-        <a href="https://x.com/Dailyfoodfff" target="_blank" rel="noopener noreferrer">Official 𝕏 (@Dailyfoodfff)</a>
-        <span>·</span>
         <a href="{{ '/en/privacy/' | relative_url }}">Privacy Policy</a>
         <span>·</span>
         <a href="{{ '/en/contact/' | relative_url }}">Contact Us</a>
@@ -306,8 +297,6 @@
         <a href="{{ '/about/' | relative_url }}">사이트 소개</a>
         <span>·</span>
         <a href="{{ '/editorial-policy/' | relative_url }}">콘텐츠 작성 원칙</a>
-        <span>·</span>
-        <a href="https://x.com/Dailyfoodfff" target="_blank" rel="noopener noreferrer">공식 𝕏 (@Dailyfoodfff)</a>
         <span>·</span>
         <a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a>
         <span>·</span>
