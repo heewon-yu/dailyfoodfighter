@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import card_data  # noqa: E402
-from build_picking import DEFAULT_SCENARIO, build_cards, evaluate  # noqa: E402
+from build_picking import DEFAULT_SCENARIO, EXAMPLE, build_cards, evaluate  # noqa: E402
 
 FAILED = []
 
@@ -50,7 +50,7 @@ def main() -> int:
 
     print("\n[2] 전월실적 미달 → 혜택 0")
     spends = {k: 0 for k in DEFAULT_SCENARIO}
-    spends["shopping"] = 100000  # 30만원 실적 미달
+    spends["online"] = 100000  # 30만원 실적 미달
     r = evaluate(card(cards, "신한카드 Deep Store"), spends, True)
     check("실적 미달 판정", r["met"] is False, f"counted={r['counted']}")
     check("미달 시 월 혜택 0", r["monthly"] == 0)
@@ -59,7 +59,7 @@ def main() -> int:
     print("\n[3] 실적 제외 + 할인 결제건 제외 재판정")
     v2 = card(cards, "국민행복 삼성카드 V2")
     spends = {k: 0 for k in DEFAULT_SCENARIO}
-    spends["utility"] = 250000   # 관리비 → 전월실적 제외
+    spends["rent"] = 250000   # 아파트관리비 → 전월실적 제외
     spends["general"] = 200000   # 일반 결제
     r = evaluate(v2, spends, True)
     check("실적 인정액에서 관리비 제외(+할인건 차감)", abs(r["counted"] - (200000 - r["monthlyRaw"])) < 1,
@@ -73,7 +73,7 @@ def main() -> int:
           f"counted={r2['counted']} monthly={r2['monthlyRaw']}")
     s2 = {k: 0 for k in DEFAULT_SCENARIO}
     s2["general"] = 290000
-    s2["shopping"] = 10000
+    s2["online"] = 10000
     r3 = evaluate(v2, s2, True)  # 쇼핑 7% = 700원, 인정 30만-700 = 299,300 → 미달
     check("할인 결제건 때문에 실적 미달로 뒤집힘", r3["met"] is False,
           f"counted={r3['counted']} monthly={r3['monthlyRaw']}")
@@ -81,7 +81,7 @@ def main() -> int:
     print("\n[4] 월 한도 상한")
     mr = card(cards, "신한카드 Mr.Life")
     spends = {k: 0 for k in DEFAULT_SCENARIO}
-    spends["utility"] = 1000000  # 10% = 10만, 한도 5,000
+    spends["rent"] = 1000000  # 10% = 10만, 한도 5,000
     r = evaluate(mr, spends, True)
     check("한도 5,000원 적용", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
     disc = card(cards, "굿데이카드")
@@ -92,7 +92,7 @@ def main() -> int:
     check("한도 5,000원(통신 10%) 적용", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
 
     print("\n[5] 연간 계산·피킹률")
-    spends = dict(DEFAULT_SCENARIO)
+    spends = dict(EXAMPLE)
     c = card(cards, "신한카드 Air One")
     r = evaluate(c, spends, True)
     total = sum(spends.values())
@@ -117,10 +117,31 @@ def main() -> int:
     check("조정 시 연 순혜택 증가", r_adj["annualNet"] == r_on["annualNet"] + (800000 - prem["voucherConservative"]))
     check("변동 가치 카드 표시", r_on["voucherVariable"] is True)
 
+    print("\n[6-2] 세부 항목·그룹 한도")
+    mr2 = card(cards, "신한카드 Mr.Life")
+    sp = {k: 0 for k in DEFAULT_SCENARIO}
+    sp["rent"] = 100000; sp["utility"] = 100000; sp["general"] = 300000
+    r = evaluate(mr2, sp, True)
+    check("생활요금 그룹 한도 5,000원(관리비+공과금 합산)", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+    sp = {k: 0 for k in DEFAULT_SCENARIO}
+    sp["mart"] = 100000; sp["cvs"] = 100000; sp["general"] = 300000
+    r = evaluate(mr2, sp, True)
+    check("생활(마트+편의점) 그룹 한도 5,000원", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+    do = card(cards, "신한카드 Deep Oil")
+    sp = {k: 0 for k in DEFAULT_SCENARIO}
+    sp["fuel"] = 200000
+    r = evaluate(do, sp, True)
+    check("주유 실적 제외 → 주유만 쓰면 미달", r["met"] is False and r["monthly"] == 0,
+          f"counted={r['counted']} met={r['met']}")
+    sp["general"] = 400000
+    r = evaluate(do, sp, True)
+    check("주유 할인은 유지, 실적은 일반결제로 충족", r["met"] is True and abs(r["monthlyRaw"] - 15000) < 1,
+          f"monthly={r['monthlyRaw']} counted={r['counted']}")
+
     print("\n[7] 45장 전수")
     bad = []
     for c in cards:
-        for spends2 in (dict(DEFAULT_SCENARIO), {k: 0 for k in DEFAULT_SCENARIO}, {k: 50000 for k in DEFAULT_SCENARIO}):
+        for spends2 in (dict(EXAMPLE), {k: 0 for k in DEFAULT_SCENARIO}, {k: 50000 for k in DEFAULT_SCENARIO}):
             try:
                 r = evaluate(c, spends2, True)
             except Exception as e:  # noqa: BLE001

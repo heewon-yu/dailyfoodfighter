@@ -18,14 +18,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import card_data  # noqa: E402
-from card_picking_data import CATEGORIES, FUEL_PRICE, MILE_VALUE, RULES  # noqa: E402
+from card_picking_data import CATEGORIES, FUEL_PRICE, MILE_VALUE, PRESET, RULES  # noqa: E402
 
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
 CSS_VERSION = "2"
 
-DEFAULT_SCENARIO = {c["key"]: c["default"] for c in CATEGORIES}
+DEFAULT_SCENARIO = {c["key"]: 0 for c in CATEGORIES}
+EXAMPLE = dict(PRESET)
 
 
 def esc(t) -> str:
@@ -60,6 +61,7 @@ def build_cards(data: dict) -> list[dict]:
             cats[cat["key"]] = {
                 "rate": r["rate"], "cap": cap, "assumedCap": cat["assumedCap"],
                 "basis": r["basis"], "capAssumed": cap is None,
+                "group": r.get("group"),
             }
         fixed = rule.get("voucher") if isinstance(rule.get("voucher"), int) else None
         variable = bool(rule.get("voucherVariable"))
@@ -103,6 +105,7 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     spends = {k: max(0.0, float(v or 0)) for k, v in spends.items()}
     monthly = 0.0
     rows = []
+    groups = {}
     for cat in CATEGORIES:
         k = cat["key"]
         spend = spends.get(k, 0)
@@ -111,9 +114,21 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
             continue
         cap = r["cap"] if r["cap"] is not None else r["assumedCap"]
         gain = min(spend * r["rate"] / 100, cap)
-        monthly += gain
-        rows.append({"key": k, "label": cat["label"], "spend": spend, "rate": r["rate"], "cap": cap,
-                     "capAssumed": r["capAssumed"], "gain": gain, "basis": r["basis"]})
+        row = {"key": k, "label": cat["label"], "spend": spend, "rate": r["rate"], "cap": cap,
+               "capAssumed": r["cap"] is None, "gain": gain, "basis": r["basis"], "group": r.get("group")}
+        rows.append(row)
+        if r.get("group"):
+            g = groups.setdefault(r["group"], {"gain": 0.0, "cap": cap, "keys": []})
+            g["gain"] += gain
+            g["cap"] = min(g["cap"], cap)
+            g["keys"].append(k)
+        else:
+            monthly += gain
+    for g in groups.values():
+        monthly += min(g["gain"], g["cap"])
+        for row in rows:
+            if row["key"] in g["keys"]:
+                row["groupCapped"] = g["gain"] > g["cap"]
     total_spend = sum(spends.values())
     excluded_sum = sum(spends.get(k, 0) for k in card["perfExcluded"])
     counted = total_spend - excluded_sum
@@ -132,19 +147,10 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     first_year_net = annual_net + card["cashback"]
     spend_year = total_spend * 12
     return {
-        "monthly": monthly_met,
-        "monthlyRaw": monthly,
-        "rows": rows,
-        "counted": counted,
-        "excludedSum": excluded_sum,
-        "discountDeduction": discount_deduction,
-        "met": met,
-        "fee": fee,
-        "voucher": voucher,
-        "voucherVariable": card["voucherVariable"],
-        "cashback": card["cashback"],
-        "annualNet": annual_net,
-        "firstYearNet": first_year_net,
+        "monthly": monthly_met, "monthlyRaw": monthly, "rows": rows,
+        "counted": counted, "excludedSum": excluded_sum, "discountDeduction": discount_deduction,
+        "met": met, "fee": fee, "voucher": voucher, "voucherVariable": card["voucherVariable"],
+        "cashback": card["cashback"], "annualNet": annual_net, "firstYearNet": first_year_net,
         "monthlyNet": annual_net / 12,
         "monthlyRate": (monthly_met / total_spend * 100) if total_spend else 0,
         "maintainRate": (annual_net / spend_year * 100) if spend_year else 0,
@@ -189,7 +195,7 @@ def report(cards: list[dict], results: dict, include_voucher: bool, top: int = 5
             f'<div class="pick-row__cell"><span class="k">순혜택</span><span class="v">월 {short_won(r["monthlyNet"])}<br>연 <b>{short_won(r["annualNet"])}</b></span></div>'
             "</article>"
         )
-    cap = f'월 총사용액 {short_won(sum(DEFAULT_SCENARIO.values()))} · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM}'
+    cap = f'예시 소비 월 {short_won(sum(EXAMPLE.values()))} · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM}'
     return f'<div class="pick-report" role="table" aria-label="피킹률 TOP {top} 비교 장표"><p class="pick-report__cap">{cap}</p>{head}{"".join(rows)}</div>'
 
 
@@ -225,7 +231,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
         )
     return (
         '<div class="cmp-wrap"><table class="cmp-table" id="pick-table"><caption class="cmp-caption">'
-        f'월 총사용액 {won(sum(DEFAULT_SCENARIO.values()))} 기본 시나리오 · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM} 기준</caption>'
+        f'예시 소비 월 {won(sum(EXAMPLE.values()))} · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM} 기준</caption>'
         '<thead><tr><th scope="col">순위</th><th scope="col">카드</th><th scope="col">월 혜택</th>'
         '<th scope="col">월 순수 피킹률</th><th scope="col">유지 피킹률</th><th scope="col">월 체감 순혜택</th>'
         '<th scope="col">연 순혜택</th><th scope="col">1년차 피킹률</th><th scope="col">1년차 순혜택</th>'
@@ -322,12 +328,12 @@ def faq() -> list[tuple[str, str]]:
 
 def render(data: dict) -> str:
     cards = build_cards(data)
-    results = {c["name"]: evaluate(c, DEFAULT_SCENARIO, True) for c in cards}
-    results_no_voucher = {c["name"]: evaluate(c, DEFAULT_SCENARIO, False) for c in cards}
+    results = {c["name"]: evaluate(c, EXAMPLE, True) for c in cards}
+    results_no_voucher = {c["name"]: evaluate(c, EXAMPLE, False) for c in cards}
 
     inputs = "".join(
         f'<label class="pick-field"><span>{esc(c["label"])}</span>'
-        f'<input type="text" inputmode="numeric" autocomplete="off" data-cat="{c["key"]}" value="{c["default"]:,}">'
+        f'<input type="text" inputmode="numeric" autocomplete="off" data-cat="{c["key"]}" value="" placeholder="0">'
         f'<small>{esc(c["hint"])}</small></label>'
         for c in CATEGORIES
     )
@@ -339,7 +345,7 @@ def render(data: dict) -> str:
         for c in variable_cards
     )
     rules_json = json.dumps({
-        "cards": cards, "categories": CATEGORIES, "defaults": DEFAULT_SCENARIO,
+        "cards": cards, "categories": CATEGORIES, "defaults": DEFAULT_SCENARIO, "preset": PRESET,
         "mileValue": MILE_VALUE, "fuelPrice": FUEL_PRICE,
     }, ensure_ascii=False, separators=(",", ":"))
 
@@ -366,7 +372,7 @@ def render(data: dict) -> str:
         },
     ]
     faq_html = "".join(f'<div class="faq-item"><h3>Q. {esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faq())
-    total = sum(DEFAULT_SCENARIO.values())
+    total = sum(EXAMPLE.values())
 
     page = f"""<!doctype html>
 <html lang="ko"><head>
@@ -418,9 +424,10 @@ def render(data: dict) -> str:
 <div class="pick-actions">
 <label class="pick-toggle"><input type="checkbox" id="pick-voucher" checked> 바우처·숙박권 가치 포함</label>
 <button type="button" id="pick-calc" class="pick-btn">계산하기</button>
+<button type="button" id="pick-preset" class="pick-btn pick-btn--ghost">예시 소비 채우기</button>
 <span class="pick-total" id="pick-total">월 총사용액 {won(total)}</span>
 </div>
-<p class="pick-note">입력값은 서버로 보내지 않고 브라우저에서만 계산합니다. 빈칸·0원·음수는 0원으로 처리합니다.</p>
+<p class="pick-note">입력값은 서버로 보내지 않고 브라우저에서만 계산합니다. 빈칸·0원·음수는 0원으로 처리합니다. 처음에는 모든 항목이 비어 있으니, ‘예시 소비 채우기’로 한 번에 채우거나 쓰는 항목만 입력하세요.</p>
 </form>
 <details class="pick-vouchers"><summary>변동 가치(숙박권·호텔 바우처) 예상 가치 조정</summary>
 <div class="pick-grid pick-grid--voucher">{voucher_inputs}</div>
@@ -429,7 +436,7 @@ def render(data: dict) -> str:
 <div id="pick-live" class="pick-live" hidden></div></section>
 
 <section class="topic-guide"><h2>기본 시나리오 결과 — 실질 피킹률 TOP 5</h2>
-<p>위 기본값(월 {won(total)}, 바우처 포함)으로 계산한 비교 장표입니다. 자바스크립트 없이도 같은 결과를 볼 수 있습니다.</p>
+<p>아래는 예시 소비(월 {won(total)}, 바우처 포함)로 계산한 비교 장표입니다. 자바스크립트 없이도 같은 결과를 볼 수 있습니다.</p>
 {report(cards, results, True, 5)}
 <h3 class="pick-sub">TOP 5 카드별 강점·유의사항</h3>
 {details5(cards, results, 5)}
@@ -488,16 +495,23 @@ def render(data: dict) -> str:
     return card.voucherFixed || 0;
   }}
   function calc(card, spends, withVoucher, ov){{
-    var monthly = 0, rows = [], total = 0, excluded = 0;
+    var monthly = 0, rows = [], total = 0, excluded = 0, groups = {{}};
     cfg.categories.forEach(function(c){{ total += spends[c.key] || 0; }});
     cfg.categories.forEach(function(c){{
       var spend = spends[c.key] || 0, r = card.cats[c.key];
       if(!r || spend <= 0) return;
-      var cap = r.cap === null ? r.assumedCap : r.cap;
+      var cap = (r.cap === null || r.cap === undefined) ? r.assumedCap : r.cap;
       var gain = Math.min(spend * r.rate / 100, cap);
-      monthly += gain;
-      rows.push({{label: c.label, spend: spend, rate: r.rate, cap: cap, assumed: r.cap === null, gain: gain, basis: r.basis}});
+      var row = {{label: c.label, spend: spend, rate: r.rate, cap: cap, assumed: (r.cap === null || r.cap === undefined), gain: gain, basis: r.basis}};
+      rows.push(row);
+      if(r.group){{
+        var g = groups[r.group] || (groups[r.group] = {{gain: 0, cap: cap}});
+        g.gain += gain; g.cap = Math.min(g.cap, cap);
+      }} else {{
+        monthly += gain;
+      }}
     }});
+    Object.keys(groups).forEach(function(k){{ monthly += Math.min(groups[k].gain, groups[k].cap); }});
     (card.perfExcluded || []).forEach(function(k){{ excluded += spends[k] || 0; }});
     var counted = total - excluded, disc = 0;
     if(card.discountCounts === false) {{ disc = monthly; counted -= monthly; }}
@@ -545,6 +559,14 @@ def render(data: dict) -> str:
   document.querySelectorAll('input[data-voucher-card]').forEach(function(i){{ i.addEventListener('input', function(){{ fmtInput(i); render(); }}); }});
   voucherBox.addEventListener('change', render);
   document.getElementById('pick-calc').addEventListener('click', render);
+  var presetBtn = document.getElementById('pick-preset');
+  if(presetBtn) presetBtn.addEventListener('click', function(){{
+    form.querySelectorAll('input[data-cat]').forEach(function(i){{
+      var v = cfg.preset[i.getAttribute('data-cat')] || 0;
+      i.value = v ? Number(v).toLocaleString('ko-KR') : '';
+    }});
+    render();
+  }});
 }})();
 </script>
 </body></html>
