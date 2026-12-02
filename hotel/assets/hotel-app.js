@@ -571,10 +571,18 @@
         (stale ? " · 24시간 경과" : "") + " · " + rewardLabel(day.rewardType);
     }
     var save = $(".hcard__save", el);
-    if (save && ctx === "weekend" && standard) {
-      save.innerHTML = day.cashKrw != null
-        ? "숙박권 1장 사용 시 약 <b>" + won(day.cashKrw) + "</b> 절약 (Standard · " + WEEKEND_LABEL + " 숙박)"
-        : "가치 계산에서 현금가를 넣으면 절약액이 계산됩니다.";
+    if (save && ctx === "weekend") {
+      if (standard) {
+        save.innerHTML = day.cashKrw != null
+          ? "숙박권 1장 사용 시 약 <b>" + won(day.cashKrw) + "</b> 절약 (Standard · " + WEEKEND_LABEL + " 숙박)"
+          : "가치 계산에서 현금가를 넣으면 절약액이 계산됩니다.";
+      } else if (day.rewardType === "premium") {
+        save.textContent = "주말숙박권 사용 불가 — 이 날짜는 Premium Room Rewards만 열려 있어요.";
+      } else if (day.rewardType === "sold_out") {
+        save.textContent = "주말숙박권 사용 불가 — 이 날짜는 매진이에요.";
+      } else {
+        save.textContent = "이 날짜의 Standard 재고를 확인하지 못했어요. 공식 날짜 조회로 확인해 주세요.";
+      }
     }
     /* 가치 계산 입력칸도 D1 값으로 맞춘다 */
     var cashIn = $("#cash-" + code, el), ptsIn = $("#pts-" + code, el);
