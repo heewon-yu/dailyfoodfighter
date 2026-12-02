@@ -163,6 +163,20 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     }
 
 
+def manual(spend, benefit, fee, voucher, cashback):
+    spend = max(0.0, float(spend or 0)); benefit = max(0.0, float(benefit or 0))
+    fee = max(0.0, float(fee or 0)); voucher = max(0.0, float(voucher or 0)); cashback = max(0.0, float(cashback or 0))
+    annual_net = benefit * 12 + voucher - fee
+    first_net = annual_net + cashback
+    year_spend = spend * 12
+    return {
+        "monthlyRate": (benefit / spend * 100) if spend else 0.0,
+        "maintainRate": (annual_net / year_spend * 100) if year_spend else 0.0,
+        "firstYearRate": (first_net / year_spend * 100) if year_spend else 0.0,
+        "annualNet": annual_net, "firstNet": first_net, "monthlyNet": annual_net / 12,
+    }
+
+
 def won(n: float) -> str:
     return f"{int(round(n)):,}원"
 
@@ -338,6 +352,71 @@ def render(data: dict) -> str:
     results = {c["name"]: evaluate(c, EXAMPLE, True) for c in cards}
     results_no_voucher = {c["name"]: evaluate(c, EXAMPLE, False) for c in cards}
 
+    example_total = sum(EXAMPLE.values())
+    manual_html = """
+<div class="pick-modebar"><span class="pick-modebar__title">피킹률 계산기</span>
+<div class="seg" role="tablist" aria-label="계산 방식">
+<button type="button" role="tab" id="mtab-manual" aria-controls="mpanel-manual" aria-selected="true">내 카드 직접 계산</button>
+<button type="button" role="tab" id="mtab-top5" aria-controls="mpanel-top5" aria-selected="false">소비패턴 TOP 5 추천</button>
+</div></div>
+<section class="topic-guide" id="mpanel-manual" role="tabpanel" aria-labelledby="mtab-manual"><h2>① 내 카드 직접 계산</h2>
+<p>지금 쓰는 카드의 월 사용액·월 혜택·연회비·바우처·신규 캐시백을 직접 넣으면 피킹률이 바로 계산됩니다.</p>
+<div class="pick-grid pick-grid--manual">
+<label class="pick-field"><span>월 총사용액(원)</span><input type="text" inputmode="numeric" id="m-spend" value="TOTAL"></label>
+<label class="pick-field"><span>월 할인·적립 혜택(원)</span><input type="text" inputmode="numeric" id="m-benefit" value="30,000"></label>
+<label class="pick-field"><span>연회비(원/년)</span><input type="text" inputmode="numeric" id="m-fee" value="120,000"></label>
+<label class="pick-field"><span>연 바우처 가치(원/년)</span><input type="text" inputmode="numeric" id="m-voucher" value="100,000"></label>
+<label class="pick-field"><span>신규 캐시백(원, 1년차)</span><input type="text" inputmode="numeric" id="m-cashback" value="150,000"></label>
+</div>
+<div class="pick-result" id="m-result">
+<div><span>월 순수 피킹률</span><b id="m-r1">MS1</b></div>
+<div><span>유지 피킹률 (2년차 이후)</span><b id="m-r2">MS2</b></div>
+<div><span>1년차 피킹률</span><b id="m-r3">MS3</b></div>
+<div><span>월 체감 순혜택</span><b id="m-r4">MS4</b></div>
+<div><span>연 순혜택</span><b id="m-r5">MS5</b></div>
+<div><span>1년차 순혜택</span><b id="m-r6">MS6</b></div>
+</div>
+<p class="pick-note">금액은 천 단위 콤마로 표시됩니다. 연회비·바우처·캐시백은 연 단위로 합산하고 12로 나누지 않습니다.</p></section>
+"""
+    _m = manual(example_total, 30000, 120000, 100000, 150000)
+    manual_html = (manual_html.replace("TOTAL", f"{example_total:,}")
+                   .replace("MS1", f"{_m['monthlyRate']:.2f}%").replace("MS2", f"{_m['maintainRate']:.2f}%")
+                   .replace("MS3", f"{_m['firstYearRate']:.2f}%").replace("MS4", won(_m['monthlyNet']))
+                   .replace("MS5", won(_m['annualNet'])).replace("MS6", won(_m['firstNet'])))
+
+    manual_js = """
+  var mIds = ['m-spend','m-benefit','m-fee','m-voucher','m-cashback'];
+  function mNum(id){ var el = document.getElementById(id); return el ? num(el.value) : 0; }
+  function mCalc(){
+    var spend = mNum('m-spend'), benefit = mNum('m-benefit'), fee = mNum('m-fee');
+    var voucher = mNum('m-voucher'), cash = mNum('m-cashback');
+    var annualNet = benefit * 12 + voucher - fee;
+    var firstNet = annualNet + cash;
+    var yearSpend = spend * 12;
+    document.getElementById('m-r1').textContent = (spend ? benefit / spend * 100 : 0).toFixed(2) + '%';
+    document.getElementById('m-r2').textContent = (yearSpend ? annualNet / yearSpend * 100 : 0).toFixed(2) + '%';
+    document.getElementById('m-r3').textContent = (yearSpend ? firstNet / yearSpend * 100 : 0).toFixed(2) + '%';
+    document.getElementById('m-r4').textContent = fmt(annualNet / 12);
+    document.getElementById('m-r5').textContent = fmt(annualNet);
+    document.getElementById('m-r6').textContent = fmt(firstNet);
+  }
+  mIds.forEach(function(id){ var el = document.getElementById(id); if(el){ el.addEventListener('input', function(){ fmtInput(el); mCalc(); }); } });
+  mCalc();
+  var mTabs = { 'mtab-manual': document.getElementById('mpanel-manual'), 'mtab-top5': document.getElementById('mpanel-top5') };
+  function selectMode(id){
+    Object.keys(mTabs).forEach(function(k){
+      var btn = document.getElementById(k), panel = mTabs[k];
+      var on = k === id;
+      if(btn) btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      if(panel) panel.hidden = !on;
+    });
+  }
+  Object.keys(mTabs).forEach(function(k){
+    var btn = document.getElementById(k);
+    if(btn) btn.addEventListener('click', function(){ selectMode(k); });
+  });
+  selectMode('mtab-manual');
+"""
     inputs = "".join(
         f'<label class="pick-field"><span>{esc(c["label"])}</span>'
         f'<input type="text" inputmode="numeric" autocomplete="off" data-cat="{c["key"]}" value="" placeholder="0">'
@@ -408,6 +487,8 @@ def render(data: dict) -> str:
 <p>전월실적 포함·제외와 할인·적립 결제의 실적 인정, 바우처·숙박권 가치, 1년차 캐시백까지 반영해 연간 순혜택이 큰 신용카드 5장을 계산합니다.</p>
 <p class="air-hero__meta"><span>비공식 계산 도구</span><span>{esc(data["confirmDateText"])}</span><span>신용카드만 · 체크카드 제외</span><a href="/editorial-policy/">검증 기준</a></p></header>
 
+{manual_html}
+<div id="mpanel-top5" role="tabpanel" aria-labelledby="mtab-top5">
 <section class="topic-guide"><h2>이 계산기가 다른 점</h2>
 <ul>
 <li><strong>전월실적을 결제 항목별로 판정</strong> — 카드마다 실적에서 빠지는 항목(관리비·세금·교통 등)이 달라, 입력한 소비에서 그 항목을 빼고 실적 충족 여부를 계산합니다.</li>
@@ -467,6 +548,7 @@ def render(data: dict) -> str:
 <a href="/card/premium/">프리미엄 카드</a>
 <a href="/card/hotel/">호텔 카드</a>
 </nav></section>
+</div>
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 계산 가정(마일 1마일=15원, 주유 1,700원/L, 한도 미확인 시 카테고리 기본 한도, 숙박권 보수적 기준)은 화면에 표시했으며, 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">콘텐츠 검증 기준</a></footer>
 </main>
@@ -587,6 +669,7 @@ def render(data: dict) -> str:
     }});
     render();
   }});
+{manual_js}
 }})();
 </script>
 </body></html>

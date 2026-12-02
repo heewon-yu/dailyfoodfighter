@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import card_data  # noqa: E402
-from build_picking import DEFAULT_SCENARIO, EXAMPLE, build_cards, evaluate  # noqa: E402
+from build_picking import DEFAULT_SCENARIO, EXAMPLE, build_cards, evaluate, manual  # noqa: E402
 
 FAILED = []
 
@@ -137,6 +137,16 @@ def main() -> int:
     r = evaluate(do, sp, True)
     check("주유 할인은 유지, 실적은 일반결제로 충족", r["met"] is True and abs(r["monthlyRaw"] - 15000) < 1,
           f"monthly={r['monthlyRaw']} counted={r['counted']}")
+
+    print("\n[6-3] 직접 계산 모드")
+    m = manual(1000000, 20000, 120000, 60000, 100000)
+    check("월 순수 피킹률 = 2.00%", abs(m["monthlyRate"] - 2.0) < 1e-9, str(m["monthlyRate"]))
+    check("연 순혜택 = 2만×12 + 6만 − 12만 = 18만", m["annualNet"] == 180000, str(m["annualNet"]))
+    check("1년차 순혜택 = 28만", m["firstNet"] == 280000, str(m["firstNet"]))
+    check("유지 피킹률 = 18만/1,200만 = 1.50%", abs(m["maintainRate"] - 1.5) < 1e-9, str(m["maintainRate"]))
+    check("1년차 피킹률 = 28만/1,200만 = 2.33%", abs(m["firstYearRate"] - 28/1200*100) < 1e-9, str(m["firstYearRate"]))
+    check("월 사용액 0 → 피킹률 0", manual(0, 20000, 0, 0, 0)["maintainRate"] == 0)
+    check("음수 입력 0 처리", manual(-100, -5, -1, -1, -1)["annualNet"] == 0)
 
     print("\n[7] 45장 전수")
     bad = []
