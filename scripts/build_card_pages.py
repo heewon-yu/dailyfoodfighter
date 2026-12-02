@@ -197,7 +197,7 @@ def schema_block(graph: list[dict]) -> str:
 
 
 def related_nav(current: str) -> str:
-    links = []
+    links = ['<a href="/card/picking/"><strong>🧮 내 소비 피킹률 계산기</strong></a>']
     for slug, cfg in TOPICS.items():
         if slug == current:
             continue
