@@ -1,7 +1,7 @@
 ---
 layout: calculator-guide
-title: "계산기별 사용법과 안내"
-description: "생활·금융·여행·건강 계산기 12종의 사용 방법, 계산 조건과 참고사항을 확인하세요."
+title: "계산기 사용법 12종 안내 | 세부 계산기 공식·기준"
+description: "연봉 실수령액·퇴직금·주휴수당·실업급여·취득세·양도세·대출이자·BMI 등 12종 계산기의 사용 방법과 계산 조건을 정리했습니다. 세부 계산기 페이지로 바로 이동할 수 있습니다."
 lang: ko
 permalink: /cal/guides/
 ---
@@ -19,4 +19,19 @@ permalink: /cal/guides/
   </a>
 {% endfor %}
 </div>
+<h2 class="guide-subhead">세부 계산기 페이지</h2>
+<p class="guide-subnote">공식과 예시, 적용 세율·기준일, 공식 출처를 페이지마다 따로 정리했습니다. 입력 폼에서 바로 계산할 수 있습니다.</p>
+<div class="guide-grid">
+{% assign groups = site.data.calculator_detail_index %}
+{% for pair in groups %}{% assign parent = site.data.calculator_guides[pair[0]] %}
+  {% for item in pair[1] %}
+  <a class="guide-card" href="{{ item.url }}">
+    <span class="guide-icon" aria-hidden="true">{{ parent.icon }}</span>
+    <span class="guide-card__text"><strong>{{ item.label }}</strong><small>{{ parent.heading | escape }}</small></span>
+    <span class="guide-chevron" aria-hidden="true">›</span>
+  </a>
+  {% endfor %}
+{% endfor %}
+</div>
+<style>.guide-subhead{margin:34px 0 4px;font-size:1.2rem;letter-spacing:-.02em}.guide-subnote{margin:0 0 14px;color:var(--ink-3,#75645e);font-size:.9rem}</style>
 <p class="guide-actions"><a class="guide-button" href="/cal/">12종 계산기 바로 사용 →</a></p>

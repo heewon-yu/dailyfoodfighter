@@ -1,0 +1,95 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/brokerage/
+calc_detail: brokerage
+parent_guide: estate
+title: "부동산 중개수수료 계산기 | 복비 상한 요율"
+description: "매매가나 보증금·월세를 넣으면 2026년 주택 중개수수료 상한과 부가세를 계산합니다. 환산보증금(월세×100) 계산 방식과 구간별 요율표를 확인하세요."
+faqs:
+  - q: "복비(중개수수료)는 얼마인가요?"
+    a: "매매 6억 원 주택이면 상한 요율 0.4%로 240만 원, 부가세 10%를 더해 264만 원입니다. 구간별 상한은 5천만 원 미만 0.6%, 5천만~2억 원 0.5%, 2억~9억 원 0.4%, 9억~12억 원 0.5%, 12억~15억 원 0.6%, 15억 원 이상 0.7%입니다."
+  - q: "전월세 중개수수료는 어떻게 계산하나요?"
+    a: "보증금에 월세의 100배를 더한 환산보증금으로 요율을 정합니다. 환산보증금이 5천만 원 미만이면 월세의 70배를 적용합니다. 예를 들어 보증금 1억 원, 월세 50만 원이면 환산보증금 6억 원으로 0.3% 구간입니다."
+  - q: "중개수수료에 부가세가 붙나요?"
+    a: "일반과세 개인 중개사무소는 수수료의 10%를 부가세로 받습니다. 간이과세자는 별도이며, 면세 사업자도 있습니다. 계약 전에 부가세 포함 여부를 확인하세요."
+  - q: "상한보다 비싸게 받으면 어떻게 되나요?"
+    a: "법정 상한을 넘는 중개보수는 무효입니다. 초과 지급한 경우 반환을 요구할 수 있고, 중개사는 공인중개사법에 따라 처벌받을 수 있습니다."
+  - q: "상한 요율은 협의로 낮출 수 있나요?"
+    a: "가능합니다. 상한 요율은 최대치이고, 실제 요율은 중개의뢰인과 개업공인중개사가 협의해 정합니다. 다만 협의 결과를 계약서에 명시해야 합니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">부동산 · 세금 계산 도구</p>
+    <h1>부동산 중개수수료 계산기</h1>
+    <p class="calculator-guide__intro">매매가 또는 보증금·월세를 넣으면 2026년 법정 상한 요율로 중개수수료와 부가세를 계산합니다. 전월세는 환산보증금으로 자동 환산합니다.</p>
+    <a class="calculator-guide__action" href="#calc">중개수수료 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">중개수수료 계산 공식</h2>
+    <p><strong>중개수수료 = 거래금액 × 상한 요율 (한도액 이내)</strong></p>
+    <p><strong>전월세 환산보증금 = 보증금 + (월세 × 100)</strong>, 환산보증금 5천만 원 미만이면 월세 × 70</p>
+    <p><strong>부가가치세 = 중개수수료 × 10%</strong></p>
+    <p>매매 5천만 원 미만은 요율 0.6%에 한도 25만 원, 5천만~2억 원은 0.5%에 한도 80만 원이 적용됩니다. 한도액이 있는 구간에서는 계산된 수수료가 한도를 넘지 않습니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">6억 원 아파트 매매와, 보증금 1억 원·월세 50만 원 전세 계약의 예입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">구분</th><th scope="col">거래금액</th><th scope="col">상한 요율</th><th scope="col">부가세 포함</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">매매 6억 원</th><td>600,000,000원</td><td>0.4% (240만 원)</td><td>2,640,000원</td></tr>
+        <tr><th scope="row">보증금 1억·월세 50만 원</th><td>환산 150,000,000원</td><td>0.4% (60만 원)</td><td>660,000원</td></tr>
+        <tr><th scope="row">보증금 3천만·월세 40만 원</th><td>환산 70,000,000원</td><td>0.4% (28만 원)</td><td>308,000원</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">환산보증금이 5천만 원 미만이면 월세의 70배를 적용합니다. 보증금 1천만 원·월세 40만 원이면 환산 3,800만 원이 되어 0.5% 구간입니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">2026년 주택 중개보수 상한 요율</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">거래금액</th><th scope="col">매매·교환</th><th scope="col">임대차</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">5천만 원 미만</th><td>0.6% (한도 25만 원)</td><td>0.5% (한도 20만 원)</td></tr>
+        <tr><th scope="row">5천만~2억 원</th><td>0.5% (한도 80만 원)</td><td>0.4% (한도 30만 원)</td></tr>
+        <tr><th scope="row">2억~9억 원</th><td>0.4%</td><td>0.3%</td></tr>
+        <tr><th scope="row">9억~12억 원</th><td>0.5%</td><td>0.4%</td></tr>
+        <tr><th scope="row">12억~15억 원</th><td>0.6%</td><td>0.5%</td></tr>
+        <tr><th scope="row">15억 원 이상</th><td>0.7%</td><td>0.6%</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">적용되지 않는 경우</h2>
+    <ul>
+      <li>오피스텔·상가·토지·공장 — 주택 요율과 다른 별도 기준.</li>
+      <li>직거래, 법인 간 거래, 경매 낙찰.</li>
+      <li>부가세 간이과세·면세 사업자.</li>
+      <li>중개보수 외에 별도로 받는 실비(교통비·광고비 등)는 사전 합의가 필요합니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부 — 주택 중개보수 요율 고시</a></li>
+      <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 공인중개사법 시행규칙</a></li>
+      <li><a href="https://www.kab.or.kr/" target="_blank" rel="noopener">한국공인중개사협회 — 중개보수 기준</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/acquisition-tax/">취득세 계산기</a> · <a href="/cal/registration/">등기비용 계산기</a> · <a href="/cal/housing-bond/">국민주택채권 계산기</a>
+  </nav>
+</article>

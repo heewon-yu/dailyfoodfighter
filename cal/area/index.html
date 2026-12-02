@@ -1,0 +1,92 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/area/
+calc_detail: area
+parent_guide: unit
+title: "평수 계산기 | ㎡·평 변환과 전용면적 확인"
+description: "제곱미터(㎡)를 평으로, 평을 ㎡로 바로 변환합니다. 1평=3.305785㎡ 기준과 아파트 전용면적·공급면적·계약면적의 차이를 함께 정리했습니다."
+faqs:
+  - q: "84㎡는 몇 평인가요?"
+    a: "84㎡ ÷ 3.305785 = 약 25.4평입니다. 흔히 말하는 '34평형' 아파트의 전용면적이 84㎡ 안팎이고, 34평은 공급면적 기준입니다."
+  - q: "1평은 몇 제곱미터인가요?"
+    a: "1평은 400/121㎡로 정확히 약 3.305785㎡입니다. 3.3㎡로 외우면 계산이 빠르지만, 넓은 면적에서는 오차가 커집니다. 100평을 3.3으로 계산하면 330㎡이지만 정확한 값은 330.58㎡입니다."
+  - q: "전용면적과 공급면적은 무엇이 다른가요?"
+    a: "전용면적은 현관문 안쪽 실제 사용 면적이고, 공급면적은 전용면적에 주거공용면적(계단·복도 등)을 더한 값입니다. 계약면적은 여기에 기타공용면적까지 더합니다. 같은 '34평형'이라도 전용면적은 84㎡ 안팎으로 같지만 공급면적은 단지마다 다를 수 있습니다."
+  - q: "평 단위는 언제까지 쓰나요?"
+    a: "공식 문서와 계약서는 ㎡를 씁니다. 다만 부동산 현장과 일상에서는 평이 여전히 널리 쓰입니다. 계약서에 적힌 ㎡를 평으로 바꿔 확인하면 실제 크기를 가늠하기 쉽습니다."
+  - q: "평당 가격은 어떻게 계산하나요?"
+    a: "매매가를 평수로 나누면 평당 가격이 됩니다. 이 계산기로 ㎡를 평으로 바꾼 뒤 가격을 나눠 보세요. 아파트 시세는 전용면적이 아니라 공급면적 기준으로 비교하는 경우가 많습니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">생활 · 단위 계산 도구</p>
+    <h1>평수·면적 계산기</h1>
+    <p class="calculator-guide__intro">㎡를 평으로, 평을 ㎡로 바로 바꿉니다. 아파트 계약서의 전용면적이 실제로 몇 평인지 확인할 때 쓰세요.</p>
+    <a class="calculator-guide__action" href="#calc">면적 변환하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">평수 변환 공식</h2>
+    <p><strong>평 = ㎡ ÷ 3.305785</strong></p>
+    <p><strong>㎡ = 평 × 3.305785</strong></p>
+    <p>1평은 400/121㎡입니다. 3.3으로 나누는 간단 계산은 소수점 둘째 자리에서 조금 어긋날 수 있으므로 계약서 확인에는 정확한 값을 쓰세요.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">자주 쓰는 면적 변환</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">㎡</th><th scope="col">평</th><th scope="col">흔히 부르는 이름</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">59.9㎡</th><td>18.1평</td><td>24~25평형 전용</td></tr>
+        <tr><th scope="row">74.5㎡</th><td>22.5평</td><td>29평형 전용</td></tr>
+        <tr><th scope="row">84.9㎡</th><td>25.7평</td><td>34평형 전용</td></tr>
+        <tr><th scope="row">101.9㎡</th><td>30.8평</td><td>40평형 전용</td></tr>
+        <tr><th scope="row">132.2㎡</th><td>40.0평</td><td>55평형 전용</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">'평형'은 공급면적 기준인 경우가 많아 전용면적만으로는 단지별 차이를 알 수 없습니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">면적 용어 정리</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">용어</th><th scope="col">뜻</th><th scope="col">포함 범위</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">전용면적</th><td>세대 내부 실제 사용 면적</td><td>방·거실·주방·욕실</td></tr>
+        <tr><th scope="row">주거공용면적</th><td>세대가 함께 쓰는 공간</td><td>계단·복도·엘리베이터</td></tr>
+        <tr><th scope="row">공급면적</th><td>전용 + 주거공용</td><td>분양 평형 기준</td></tr>
+        <tr><th scope="row">계약면적</th><td>공급 + 기타공용</td><td>지하주차장·관리실 등</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">이 계산기가 다루지 않는 것</h2>
+    <ul>
+      <li>길이·무게·부피·온도 변환 — 단위 변환 계산기에서 확인하세요.</li>
+      <li>토지 면적의 지목별 기준(㎡·평·정보·단보).</li>
+      <li>입체 면적(벽지·페인트 소요량) 계산.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부 — 주택 공급면적 기준</a></li>
+      <li><a href="https://www.reb.or.kr/" target="_blank" rel="noopener">한국부동산원 — 부동산 통계·면적 기준</a></li>
+      <li><a href="https://www.kriss.re.kr/" target="_blank" rel="noopener">한국표준과학연구원 — 단위 정의</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/unit/">단위 변환 계산기</a> · <a href="/cal/acquisition-tax/">취득세 계산기</a> · <a href="/cal/brokerage/">중개수수료 계산기</a>
+  </nav>
+</article>

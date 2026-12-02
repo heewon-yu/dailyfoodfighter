@@ -1,0 +1,1 @@
+import{al as f,h as l,a as r}from"./BJzpggA5.js";import{a as d}from"./BH2vAxNP.js";function _(a,t,o,n,m,c){if(l&&r(),t.$$host?.$$shadowRoot){const s=f("slot");d(a,s);return}var e=t.$$slots?.[o],i=!1;e===!0&&(e=t.children,i=!0),e===void 0||e(a,i?()=>n:n)}export{_ as s};

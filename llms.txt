@@ -22,8 +22,8 @@ sitemap: false
 - [힐튼포숙지도 — 힐튼 포인트 숙박 비교](https://dailyfoodfighter.com/hotel/): 월도프 아스토리아·콘래드·LXR 등 힐튼 하이엔드 119곳을 도시·브랜드·날짜로 조회해 포인트 숙박가와 세금 포함 현금가로 1포인트 가치(원/P)를 계산하고, 주말숙박권(Standard Room Reward)을 쓸 수 있는 호텔을 골라 줍니다.
 - [이달의 카드지도](https://dailyfoodfighter.com/card/): 네이버페이·카카오페이·아정당·카드고릴라·뱅크샐러드 5개 플랫폼의 카드 발급 캐시백을 카드사별로 비교하고, 마일리지·호텔·여행·주유·쇼핑·간편결제·교통·프리미엄·공과금 9개 유형별 추천 카드 TOP 5를 정리합니다.
 - [경제지표지도](https://dailyfoodfighter.com/macro/): CNN 공포·탐욕지수, VIX, 미국채 10년·2년 금리와 장단기 금리차, 하이일드 스프레드, CPI·PPI 발표치와 예상치, 버핏지수, 코스피·나스닥·원달러 환율·금·유가, 비트코인 김치프리미엄(김프)을 한 화면에서 보여 줍니다. 시세는 약 5분마다 자동 갱신됩니다.
-- [한번에 계산기](https://dailyfoodfighter.com/cal/): 기본·날짜·부동산(취득세·양도세·보유세)·이자·환율·급여·퇴직금·실업급여·나이·단위·건강·체중 등 생활 계산기 12종과 대한항공 마일리지·호텔 포인트 계산을 한 페이지에서 무료로 제공합니다.
-- [혜택찾기 — 정부지원금·복지 검색](https://dailyfoodfighter.com/benefits/): 정부24·기업마당 공식 공고를 기반으로 출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·소상공인 정책자금을 조건에 맞춰 찾아 줍니다. 회원가입·주민번호 입력 없이 검색합니다.
+- [한번에 계산기](https://dailyfoodfighter.com/cal/): 부동산 취득세·양도세·보유세·중개수수료·등기비·국민주택채권, 연봉 실수령액·퇴직금·주휴수당·실업급여·시급, 대출·예금·적금 이자, 환율, 날짜·디데이·음력 변환, 나이, 단위·평수, BMI, 대한항공 마일리지, 호텔 포인트를 계산하는 무료 생활 계산기 모음(12종). 계산마다 공식과 적용 세율·기준일·공식 출처를 함께 표시하며, 회원가입 없이 브라우저에서만 계산합니다.
+- [정부지원금·복지 찾기 (혜택찾기)](https://dailyfoodfighter.com/benefits/): 정부24·기업마당 공식 공고를 기반으로 청년지원금, 임신·출산·육아, 주거·월세, 생활·긴급복지, 의료·돌봄, 노인·장애인, 소상공인 지원금과 창업 정책자금을 나이·지역·가구·소득 조건에 맞춰 검색하는 비공식 무료 서비스입니다. 회원가입·주민등록번호 입력 없이 이용하며, 개인 조건은 서버가 아니라 브라우저에만 저장합니다.
 - [무료 웹게임](https://dailyfoodfighter.com/games/): 설치 없이 브라우저에서 바로 즐기는 웹게임 4종 — 300초 추리게임, 5분 단타왕(모의투자), 비트 클래식(3D 리듬게임), 호르무즈 해협 탈출. 모바일과 PC 모두 지원합니다.
 - [영양학 블로그](https://dailyfoodfighter.com/blog/): 식재료 72종의 영양성분과 고르는 법·손질·보관·조리법을 실제 조리 경험과 공식 성분표 출처로 정리한 한국어 블로그입니다. 100g 기준 수치와 비교 표를 제공하며, 같은 주제의 영어 글은 /en/에 있습니다.
 
@@ -82,13 +82,36 @@ sitemap: false
 ### 한번에 계산기 (공식 주소: https://dailyfoodfighter.com/cal/)
 - https://dailyfoodfighter.com/cal/ — 12종 계산기를 한 페이지에서
 - 개별 계산기 안내 페이지: /cal/basic/ · /cal/date/ · /cal/estate/ · /cal/interest/ · /cal/fx/ · /cal/salary/ · /cal/time/ · /cal/age/ · /cal/unit/ · /cal/health/ · /cal/miles/ · /cal/hotel/ · /cal/guides/
-- 데이터 특징: 2026년 기준 세율·요율·환율을 반영하며, 계산 근거와 출처를 함께 표시합니다. 입력값은 서버로 전송하지 않고 브라우저에서 계산합니다.
+- 계산기별 페이지: /cal/severance/ · /cal/weekly-pay/ · /cal/unemployment/ · /cal/hourly-wage/ · /cal/acquisition-tax/ · /cal/capital-gains-tax/ · /cal/property-tax/ · /cal/brokerage/ · /cal/registration/ · /cal/housing-bond/ · /cal/loan/ · /cal/savings/ · /cal/bmi/ · /cal/area/ · /cal/dday/ · /cal/lunar-calendar/
+- 세부 계산기 공식·예시·기준일·출처: /cal/severance/ (퇴직금) · /cal/weekly-pay/ (주휴수당) · /cal/unemployment/ (실업급여) · /cal/hourly-wage/ (시급·월급) · /cal/acquisition-tax/ (취득세) · /cal/capital-gains-tax/ (양도소득세) 등 16개 페이지에서 각각 제공합니다.
+- 계산 공식·검증 원칙: 세율과 요율은 국세청·행정안전부(위택스)·고용노동부·근로복지공단·금융감독원·한국은행 공식 자료를 기준으로 하며, 정책 기준 연도는 /cal/engine.js의 POLICY_YEAR 상수로 관리합니다. 계산기 결과는 참고값이며 신고·계약 전 공식 고지 금액을 확인해야 합니다.
+- 개인정보: 입력한 급여·재산·건강 수치는 브라우저에서만 계산되고 서버로 전송·저장되지 않습니다. 환율 계산만 통화 코드를 외부 API로 보냅니다.
 
 ### 혜택찾기 (공식 주소: https://dailyfoodfighter.com/benefits/)
 - https://dailyfoodfighter.com/benefits/ — 조건 맞춤 검색
 - https://dailyfoodfighter.com/benefits/government-support/ — 정부지원금·복지
 - https://dailyfoodfighter.com/benefits/business-funding/ — 창업·소상공인 정책자금
-- 데이터 특징: 정부24·기업마당 공식 공고 기반, 신청 자격·지원 내용·신청 기간을 정리하고 원문 공고로 연결합니다.
+- 주제별 검색 페이지: 
+  - https://dailyfoodfighter.com/benefits/youth/ — 청년지원금 찾기
+  - https://dailyfoodfighter.com/benefits/employment/ — 취업지원금 찾기
+  - https://dailyfoodfighter.com/benefits/pregnancy/ — 임신·난임 지원금 찾기
+  - https://dailyfoodfighter.com/benefits/childbirth/ — 출산지원금 찾기
+  - https://dailyfoodfighter.com/benefits/childcare/ — 육아지원금 찾기
+  - https://dailyfoodfighter.com/benefits/multi-child/ — 다자녀 혜택 찾기
+  - https://dailyfoodfighter.com/benefits/housing/ — 주거지원금 찾기
+  - https://dailyfoodfighter.com/benefits/rent/ — 월세 지원금 찾기
+  - https://dailyfoodfighter.com/benefits/living/ — 생활복지 지원금 찾기
+  - https://dailyfoodfighter.com/benefits/emergency/ — 긴급복지지원 찾기
+  - https://dailyfoodfighter.com/benefits/medical/ — 의료비 지원 찾기
+  - https://dailyfoodfighter.com/benefits/senior/ — 노인 복지 혜택 찾기
+  - https://dailyfoodfighter.com/benefits/disability/ — 장애인 지원 찾기
+  - https://dailyfoodfighter.com/benefits/small-business/ — 소상공인 지원금 찾기
+  - https://dailyfoodfighter.com/benefits/startup/ — 창업지원금 찾기
+  - https://dailyfoodfighter.com/benefits/policy-funds/ — 정부 정책자금 찾기
+- 지역별 검색 페이지: /benefits/region/seoul/ · /benefits/region/busan/ · /benefits/region/daegu/ · /benefits/region/incheon/ · /benefits/region/gwangju/ · /benefits/region/daejeon/ · /benefits/region/ulsan/ · /benefits/region/sejong/ · /benefits/region/gyeonggi/ · /benefits/region/gangwon/ · /benefits/region/chungbuk/ · /benefits/region/chungnam/ · /benefits/region/jeonbuk/ · /benefits/region/jeonnam/ · /benefits/region/gyeongbuk/ · /benefits/region/gyeongnam/ · /benefits/region/jeju/
+- 필터 링크 형식: /benefits/?topic=youth·/benefits/?sido=서울특별시·/benefits/?facet=rent(주제·세부 분야·지역을 주소로 공유할 수 있습니다)
+- 데이터 출처: 정부24(GOV24)와 기업마당(BIZINFO) 공고, 그리고 공식 제도 안내가 확인된 국가 공통 제도(복지로). 연동되지 않은 기관 데이터를 연동된 것처럼 소개하지 않습니다.
+- 개인정보: 지역·출생연도·가구원 수 등 내 조건은 서버로 전송하지 않고 브라우저(localStorage)에만 저장하며, 삭제 버튼으로 즉시 지울 수 있습니다. 주민등록번호·사업자등록번호는 받지 않습니다.
 
 ### 웹게임 (공식 주소: https://dailyfoodfighter.com/games/)
 - https://dailyfoodfighter.com/games/ — 게임 허브

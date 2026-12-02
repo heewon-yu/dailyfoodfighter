@@ -1,0 +1,98 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/unemployment/
+calc_detail: unemployment
+parent_guide: salary
+title: "실업급여 계산기 | 2026년 구직급여 일액·지급일수"
+description: "이직 전 3개월 급여와 나이, 고용보험 가입기간을 넣으면 2026년 기준 구직급여 일액과 예상 지급일수, 총 수급액을 계산합니다. 상한·하한과 수급 자격 요건도 함께 확인하세요."
+faqs:
+  - q: "실업급여는 어떻게 계산하나요?"
+    a: "구직급여일액 = 이직 전 3개월 평균임금의 60%에 하한과 상한을 적용한 값입니다. 2026년 기준 1일 상한은 68,100원, 하한은 최저임금의 80%를 1일 소정근로시간에 곱한 금액(8시간 기준 66,048원)입니다. 여기에 가입기간과 연령에 따른 지급일수를 곱해 총액을 구합니다."
+  - q: "얼마나 오래 받을 수 있나요?"
+    a: "50세 미만은 가입기간에 따라 120일에서 240일, 50세 이상이거나 장애인은 120일에서 270일까지입니다. 가입기간이 길수록, 나이가 많을수록 지급일수가 늘어납니다. 실제 지급은 7일 단위 실업인정을 통과해야 이어집니다."
+  - q: "자발적으로 퇴사해도 받을 수 있나요?"
+    a: "원칙적으로는 어렵습니다. 다만 임금 체불, 직장 내 괴롭힘, 통근 곤란, 건강 악화, 육아·간병 등 정당한 사유가 인정되면 수급 자격이 인정될 수 있습니다. 이 계산기는 자격 심사 결과를 판정하지 않습니다."
+  - q: "실업급여를 받는 동안 아르바이트를 하면 어떻게 되나요?"
+    a: "근로를 제공한 날은 실업인정 대상에서 빠지고, 소득이 있으면 구직급여가 감액되거나 지급되지 않을 수 있습니다. 단기 근로 사실은 반드시 신고해야 하며, 미신고 시 부정수급으로 반환·추가 징수될 수 있습니다."
+  - q: "계산 결과와 고용센터 결정이 다를 수 있나요?"
+    a: "그럴 수 있습니다. 실제 수급 자격은 이직 사유, 피보험단위기간 180일 충족 여부, 재취업 활동 실적 등을 고용센터가 심사해 결정합니다. 이 계산기는 참고용 추정치입니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">급여·노무 · 생활 계산 도구</p>
+    <h1>실업급여 계산기</h1>
+    <p class="calculator-guide__intro">이직 전 3개월 급여와 가입기간만 넣으면 2026년 기준 구직급여 일액과 총 수급액을 계산합니다. 상한·하한이 적용된 결과와 함께 수급 자격 요건을 확인하세요.</p>
+    <a class="calculator-guide__action" href="#calc">실업급여 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">실업급여(구직급여) 계산 공식</h2>
+    <p><strong>구직급여일액 = min(상한, max(하한, 1일 평균임금 × 60%))</strong></p>
+    <p><strong>총 구직급여 = 구직급여일액 × 지급일수</strong></p>
+    <p>1일 평균임금은 이직 전 3개월 급여 총액을 그 기간의 달력 일수로 나눈 값입니다. 여기에 60%를 곱한 뒤 2026년 상한 68,100원과 하한 66,048원(최저임금 10,320원 × 80% × 8시간) 사이로 맞춥니다. 지급일수는 고용보험 가입기간과 이직 당시 연령으로 정해집니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">이직 전 3개월 급여 9,000,000원, 3개월 92일, 8시간 근무, 35세, 가입기간 1~3년의 예입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">결과</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1일 평균임금</th><td>9,000,000 ÷ 92일</td><td>97,826원</td></tr>
+        <tr><th scope="row">평균임금의 60%</th><td>97,826 × 0.6</td><td>58,696원</td></tr>
+        <tr><th scope="row">하한 적용</th><td>10,320 × 0.8 × 8시간</td><td>66,048원</td></tr>
+        <tr><th scope="row">구직급여일액</th><td>하한과 상한 사이로 조정</td><td>66,048원</td></tr>
+        <tr><th scope="row">지급일수</th><td>35세·1~3년 가입</td><td>150일</td></tr>
+        <tr><th scope="row">예상 총 구직급여</th><td>66,048 × 150일</td><td>9,907,200원</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">평균임금이 높아 60%가 상한을 넘으면 1일 68,100원까지만 인정됩니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">2026년 적용 기준</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1일 상한</th><td>68,100원</td><td>2026년 이직분</td></tr>
+        <tr><th scope="row">1일 하한</th><td>최저임금의 80%</td><td>8시간 기준 66,048원</td></tr>
+        <tr><th scope="row">지급일수(50세 미만)</th><td>120·150·180·210·240일</td><td>가입기간 1년 미만~10년 이상</td></tr>
+        <tr><th scope="row">지급일수(50세 이상·장애인)</th><td>120·180·210·240·270일</td><td>가입기간별</td></tr>
+        <tr><th scope="row">기준일</th><td>2026년 12월</td><td>고용노동부 고시 기준</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">수급 자격과 이 계산기의 한계</h2>
+    <ul>
+      <li>이직 전 18개월 중 피보험단위기간 180일 이상이어야 합니다.</li>
+      <li>비자발적 이직이거나 법령이 정한 정당한 사유가 있어야 합니다.</li>
+      <li>근로 의사와 능력이 있고 적극적으로 재취업 활동을 해야 합니다.</li>
+      <li>이 계산기는 자격 심사·이직 사유 판정을 하지 않으며, 지급일수는 상한 기준입니다.</li>
+      <li>퇴직금·퇴직소득세는 별도이며, 조기재취업수당 등 부가 급여도 포함하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24 — 실업급여 모의계산·신청</a></li>
+      <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부 — 실업급여 제도 안내</a></li>
+      <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법</a></li>
+      <li><a href="https://www.comwel.or.kr/" target="_blank" rel="noopener">근로복지공단 — 고용보험 안내</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/severance/">퇴직금 계산기</a> · <a href="/cal/weekly-pay/">주휴수당 계산기</a> · <a href="/benefits/employment/">취업지원금 찾기</a>
+  </nav>
+</article>

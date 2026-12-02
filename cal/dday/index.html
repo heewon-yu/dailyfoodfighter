@@ -1,0 +1,90 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/dday/
+calc_detail: dday
+parent_guide: date
+title: "디데이 계산기 | 기념일·남은 날짜 계산"
+description: "기준일과 디데이 날짜를 넣으면 남은 일수와 D-day를 계산합니다. 오늘 포함 여부를 선택할 수 있고, 요일과 지난 날짜(D+)도 함께 표시합니다."
+faqs:
+  - q: "디데이는 어떻게 계산하나요?"
+    a: "디데이 날짜에서 오늘을 뺀 일수입니다. 100일 뒤면 D-100, 이미 지났으면 D+일수로 표시합니다. 오늘을 1일로 세는 '오늘 포함' 옵션을 켜면 하루가 더해집니다."
+  - q: "D-day 표기에서 D-0과 D-day는 무엇이 다른가요?"
+    a: "같은 날입니다. 당일은 D-day(또는 D-0)로 표시합니다. 오늘 포함 옵션을 켜면 당일이 D-1로 보일 수 있으므로 목적에 맞게 선택하세요."
+  - q: "수능·시험까지 남은 날짜도 계산되나요?"
+    a: "네. 기준 날짜를 시험일로 두면 남은 일수가 나옵니다. 공휴일을 빼는 영업일 계산은 지원하지 않으므로, 실제 일정은 해당 기관 공지를 확인하세요."
+  - q: "음력 기념일은 어떻게 계산하나요?"
+    a: "음력 날짜를 양력으로 먼저 바꾼 뒤 디데이를 계산하세요. 음력·양력 변환 계산기에서 변환한 양력 날짜를 이 계산기에 넣으면 됩니다."
+  - q: "날짜가 하루씩 어긋나 보이는 이유는 무엇인가요?"
+    a: "한국 시간 자정 기준으로 계산합니다. 기기 시간대 설정이나 해외 체류 중이면 표시가 달라 보일 수 있습니다. 오늘 포함 옵션도 하루 차이의 원인이 됩니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">생활 · 날짜 계산 도구</p>
+    <h1>디데이 계산기</h1>
+    <p class="calculator-guide__intro">기념일이나 시험일까지 며칠 남았는지 계산합니다. 지난 날짜는 D+로 표시되고, 요일과 오늘 포함 여부도 함께 반영합니다.</p>
+    <a class="calculator-guide__action" href="#calc">디데이 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">디데이 계산 공식</h2>
+    <p><strong>남은 일수 = 디데이 날짜 − 기준일</strong></p>
+    <p>결과가 0이면 D-day, 양수면 D-남은일수, 음수면 D+지난일수로 표시합니다. 오늘 포함을 켜면 양수 결과에 1을 더해 당일을 1일로 셉니다.</p>
+    <p>날짜는 한국 시간의 달력 날짜를 기준으로 계산하며, 시·분 단위는 반영하지 않습니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">오늘(2026년 12월 2일)을 기준으로 계산한 예입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">디데이 날짜</th><th scope="col">남은 일수</th><th scope="col">표기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2026-12-25</th><td>23일</td><td>D-23 (금요일)</td></tr>
+        <tr><th scope="row">2027-01-01</th><td>30일</td><td>D-30 (금요일)</td></tr>
+        <tr><th scope="row">2027-11-18</th><td>351일</td><td>D-351 (목요일)</td></tr>
+        <tr><th scope="row">2026-11-01</th><td>31일 지남</td><td>D+31 (일요일)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">이 계산기가 반영하는 것</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">반영</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">윤년</th><td>반영</td><td>2월 29일 포함</td></tr>
+        <tr><th scope="row">요일</th><td>반영</td><td>디데이 날짜의 요일 표시</td></tr>
+        <tr><th scope="row">오늘 포함</th><td>선택</td><td>당일을 1일로 계산</td></tr>
+        <tr><th scope="row">공휴일·영업일</th><td>미반영</td><td>단순 달력 일수</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">계산에 포함되지 않는 것</h2>
+    <ul>
+      <li>공휴일·주말을 제외한 영업일 계산.</li>
+      <li>시·분 단위 시간 차이 — 시간 계산기에서 확인하세요.</li>
+      <li>음력 기념일 자동 반복 — 음력·양력 변환으로 날짜를 먼저 구하세요.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.kasi.re.kr/" target="_blank" rel="noopener">한국천문연구원 — 음양력 변환</a></li>
+      <li><a href="https://www.timeanddate.com/" target="_blank" rel="noopener">날짜·요일 계산 참고</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/lunar-calendar/">음력·양력 변환 계산기</a> · <a href="/cal/date/">날짜 계산기</a> · <a href="/cal/age/">나이 계산기</a>
+  </nav>
+</article>

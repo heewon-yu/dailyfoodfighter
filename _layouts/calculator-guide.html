@@ -249,16 +249,48 @@
         "position": 3,
         "name": "사용법과 안내",
         "item": "https://dailyfoodfighter.com/cal/guides/"
+      },{% elsif page.parent_guide %}
+      {% assign parent = site.data.calculator_guides[page.parent_guide] %}
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": {{ parent.heading | jsonify }},
+        "item": "https://dailyfoodfighter.com/cal/{{ page.parent_guide }}/"
       },{% endif %}
       {
         "@type": "ListItem",
-        "position": {% if page.calculator_guide %}4{% else %}3{% endif %},
+        "position": {% if page.calculator_guide %}4{% elsif page.parent_guide %}4{% else %}3{% endif %},
         "name": {{ page.title | split: ' | ' | first | jsonify }},
         "item": {{ page.url | absolute_url | jsonify }}
       }
     ]
   }
   </script>
+  {% if page.calc_detail %}
+  <!-- 개별 계산기 페이지: 실제 계산 기능이 있는 웹 앱으로 표시 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": {{ page.url | absolute_url | append: '#app' | jsonify }},
+    "name": {{ page.title | split: ' | ' | first | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (웹 브라우저)",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "isPartOf": { "@type": "WebSite", "name": "쓸모있는 모음.zip", "url": "https://dailyfoodfighter.com/" },
+    "publisher": { "@type": "Organization", "name": "쓸모있는 모음.zip", "url": "https://dailyfoodfighter.com/" }
+  }
+  </script>
+  {% endif %}
+  {% if page.faqs %}
+  <!-- FAQPage: 화면 하단 '자주 묻는 질문'과 같은 문구 -->
+  {% capture detail_faq_json %}{% for faq in page.faqs %}{"@type":"Question","name":{{ faq.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":{{ page.url | absolute_url | append: '#faq' | jsonify }},"mainEntity":[{{ detail_faq_json }}]}</script>
+  {% endif %}
   {% endunless %}
   
   <!-- Stylesheet -->
@@ -281,7 +313,7 @@
 <body class="cal-guide-page">
 <main class="cal-main cal-guide-main">
   <a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
-  <nav class="guide-crumb" aria-label="현재 위치"><a href="/cal/">한번에 계산기</a> › {% if page.calculator_guide %}<a href="/cal/guides/">사용법과 안내</a>{% else %}<span>사용법과 안내</span>{% endif %}</nav>
+  <nav class="guide-crumb" aria-label="현재 위치"><a href="/cal/">한번에 계산기</a> › {% if page.calculator_guide %}<a href="/cal/guides/">사용법과 안내</a>{% elsif page.parent_guide %}<a href="/cal/{{ page.parent_guide }}/">{{ site.data.calculator_guides[page.parent_guide].heading }}</a>{% else %}<span>사용법과 안내</span>{% endif %}{% if page.calc_detail %} › <span>{{ page.title | split: ' | ' | first }}</span>{% endif %}</nav>
   {{ content }}
   <footer class="cal-footer">
     <p>계산 결과는 참고용이며 실제 고지·신고액 또는 의료적 판단과 다를 수 있습니다.</p>

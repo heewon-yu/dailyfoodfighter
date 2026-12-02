@@ -1,0 +1,94 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/hourly-wage/
+calc_detail: hourly-wage
+parent_guide: salary
+title: "시급·월급 계산기 | 시급으로 월급·연봉 환산"
+description: "시급과 1주 근로시간을 넣으면 주휴수당을 포함한 월급과 연봉을 세전으로 환산합니다. 209시간 환산 방식과 2026년 최저시급 10,320원 대비 수준까지 한 번에 확인하세요."
+faqs:
+  - q: "시급에서 월급은 어떻게 계산하나요?"
+    a: "월급 = 시급 × 월 환산 유급시간입니다. 주 40시간 근무자는 주휴 8시간을 더한 48시간에 365÷7÷12(약 4.345주)를 곱한 209시간을 씁니다. 시급 10,320원이면 월 2,156,880원, 연 25,882,560원입니다."
+  - q: "주휴수당을 포함한 금액인가요?"
+    a: "기본값은 주휴수당을 포함한 금액입니다. 주휴수당을 받지 못하는 조건(주 15시간 미만, 개근하지 않은 주)이면 체크를 끄고 기본급만 계산하세요."
+  - q: "최저임금보다 낮으면 어떻게 되나요?"
+    a: "최저임금법상 사용자는 최저임금 이상을 지급해야 합니다. 2026년 최저시급은 10,320원이며, 수습 3개월 이내 등 일부 예외를 빼면 그보다 낮은 임금은 효력이 없습니다. 계산 결과에 최저임금 대비 표시가 나옵니다."
+  - q: "연봉 계약인데 시급으로 바꾸려면 어떻게 하나요?"
+    a: "연봉을 12로 나눈 월급을 209시간으로 나누면 대략적인 시급이 됩니다. 다만 연봉에 식대·차량보조 등 비과세 항목이 포함돼 있으면 실제 통상시급과 달라질 수 있습니다."
+  - q: "세전 금액인가요?"
+    a: "네. 이 계산기의 월급·연봉은 세전 금액입니다. 소득세와 4대보험을 뺀 실수령액은 연봉 실수령액 계산기에서 확인할 수 있습니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">급여·노무 · 생활 계산 도구</p>
+    <h1>시급·월급 계산기</h1>
+    <p class="calculator-guide__intro">시급과 주 근로시간으로 주휴수당을 포함한 월급·연봉을 세전 기준으로 환산합니다. 2026년 최저시급과 비교해 계약 조건이 적법한지도 함께 확인하세요.</p>
+    <a class="calculator-guide__action" href="#calc">월급·연봉 환산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">시급에서 월급·연봉으로 환산하는 공식</h2>
+    <p><strong>월 환산 유급시간 = (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12</strong></p>
+    <p><strong>월급 = 시급 × 월 환산 유급시간</strong>, <strong>연봉 = 월급 × 12</strong></p>
+    <p>주 40시간 근무면 주휴 8시간이 더해져 48 × 4.345 ≈ 209시간이 됩니다. 주 40시간 미만이면 실제 근로시간과 비례한 주휴시간을 더해 환산합니다. 이 계산기는 주휴수당 포함·미포함을 선택할 수 있습니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">시급 12,000원, 주 40시간, 주 5일 근무, 주휴수당 포함 기준입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">금액</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">주급(주휴 포함)</th><td>12,000 × 48시간</td><td>576,000원</td></tr>
+        <tr><th scope="row">월 환산 유급시간</th><td>48 × 365 ÷ 7 ÷ 12</td><td>209시간</td></tr>
+        <tr><th scope="row">월급(세전)</th><td>12,000 × 209시간</td><td>2,508,000원</td></tr>
+        <tr><th scope="row">연봉(세전)</th><td>2,508,000 × 12</td><td>30,096,000원</td></tr>
+        <tr><th scope="row">2026년 최저임금 대비</th><td>12,000 ÷ 10,320</td><td>약 116%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-panel__note">주휴수당을 빼면 월급은 12,000 × 174시간(40 × 4.345)으로 약 2,085,600원이 됩니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">환산 기준</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">설명</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">주 40시간</th><td>209시간</td><td>주휴 8시간 포함 월 환산</td></tr>
+        <tr><th scope="row">주 40시간 미만</th><td>실근로 + 비례 주휴</td><td>365÷7÷12로 환산</td></tr>
+        <tr><th scope="row">2026년 최저시급</th><td>10,320원</td><td>월 209시간 2,156,880원</td></tr>
+        <tr><th scope="row">기준일</th><td>2026년 12월</td><td>최저임금위원회 고시</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">계산에 포함되지 않는 것</h2>
+    <ul>
+      <li>연장·야간·휴일근로 가산수당.</li>
+      <li>식대·차량보조 등 비과세 수당과 복리후생비.</li>
+      <li>소득세·4대보험료 — 표시 금액은 세전입니다.</li>
+      <li>성과급·명절상여 등 변동 상여금.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회 — 2026년 최저임금 고시</a></li>
+      <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 최저임금법, 근로기준법</a></li>
+      <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부 — 최저임금 월 환산액 안내</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/weekly-pay/">주휴수당 계산기</a> · <a href="/cal/salary/">연봉 실수령액 계산기</a> · <a href="/cal/severance/">퇴직금 계산기</a>
+  </nav>
+</article>

@@ -1,0 +1,95 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/housing-bond/
+calc_detail: housing-bond
+parent_guide: estate
+title: "국민주택채권 계산기 | 매입률·즉시매도 부담금"
+description: "시가표준액으로 국민주택채권 액면가와 즉시매도 시 실제 부담금을 계산합니다. 서울·광역시 매입률 구간표와 부담률이 매일 바뀌는 이유까지 정리했습니다."
+faqs:
+  - q: "국민주택채권은 얼마나 사야 하나요?"
+    a: "시가표준액에 매입률을 곱한 액면가를 삽니다. 예를 들어 시가표준액 4억 원인 서울 아파트는 매입률 2.6%로 액면가 1,040만 원입니다. 즉시 매도하면 이 중 약 15%인 156만 원만 실제 부담금으로 나갑니다."
+  - q: "즉시매도와 만기보유 중 무엇이 유리한가요?"
+    a: "보통은 즉시매도가 유리합니다. 채권을 그대로 보유하면 액면가 전액을 내야 하지만, 즉시 매도하면 할인율만큼만 부담합니다. 다만 시장 금리가 낮을수록 할인 폭이 커지고, 만기까지 보유하면 이자(연 1.3%)를 받습니다."
+  - q: "부담률은 왜 매일 바뀌나요?"
+    a: "국민주택채권은 시장에서 거래되는 채권이라 금리 수준과 수급에 따라 할인율이 하루 단위로 달라집니다. 같은 1,040만 원 액면가라도 매도일의 부담금이 다를 수 있습니다."
+  - q: "매입 대상이 아닌 경우도 있나요?"
+    a: "매입률 0% 구간(시가표준액 2천만 원 미만)이거나 상속·증여 등 일부 취득, 국가·지자체 취득이면 매입 의무가 없습니다. 취득 원인별 예외는 은행이나 등기 접수 기관에서 확인하세요."
+  - q: "채권 부담금은 등기비용에 포함되나요?"
+    a: "네. 등기비용 계산에 포함되는 항목입니다. 인지세·등기신청수수료·법무사 보수와 합쳐 등기비용 계산기에서 한 번에 볼 수 있습니다."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">부동산 · 세금 계산 도구</p>
+    <h1>국민주택채권 계산기</h1>
+    <p class="calculator-guide__intro">시가표준액만 넣으면 국민주택채권 액면가와 즉시매도 시 실제 부담금을 계산합니다. 매입률이 높은 서울·광역시와 그 외 지역을 구분해 적용합니다.</p>
+    <a class="calculator-guide__action" href="#calc">국민주택채권 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">국민주택채권 계산 공식</h2>
+    <p><strong>채권 액면가 = 시가표준액 × 매입률</strong></p>
+    <p><strong>즉시매도 부담금 = 액면가 × 즉시매도 부담률</strong></p>
+    <p>액면가는 1만 원 단위로 반올림합니다. 부담률은 매도일의 시장 금리에 따라 정해지며, 계산기 기본값 15%는 최근 거래 수준을 반영한 가정치입니다. 실제 금액은 매입 은행의 고지서로 확인해야 합니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">시가표준액 4억 원, 서울 아파트, 부담률 15%의 예입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">금액</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">매입률(서울)</th><td>2.6억~6억 원 구간</td><td>2.6%</td></tr>
+        <tr><th scope="row">채권 액면가</th><td>400,000,000 × 2.6%</td><td>10,400,000원</td></tr>
+        <tr><th scope="row">즉시매도 부담금</th><td>10,400,000 × 15%</td><td>1,560,000원</td></tr>
+        <tr><th scope="row">같은 조건·그 외 지역</th><td>400,000,000 × 2.1% × 15%</td><td>1,260,000원</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">매입률 구간표</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">시가표준액</th><th scope="col">서울·광역시</th><th scope="col">그 외</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2천만 원 미만</th><td>0%</td><td>0%</td></tr>
+        <tr><th scope="row">2천만~5천만 원</th><td>1.3%</td><td>1.3%</td></tr>
+        <tr><th scope="row">5천만~1억 원</th><td>1.9%</td><td>1.4%</td></tr>
+        <tr><th scope="row">1억~1.6억 원</th><td>2.1%</td><td>1.6%</td></tr>
+        <tr><th scope="row">1.6억~2.6억 원</th><td>2.3%</td><td>1.8%</td></tr>
+        <tr><th scope="row">2.6억~6억 원</th><td>2.6%</td><td>2.1%</td></tr>
+        <tr><th scope="row">6억 원 이상</th><td>3.1%</td><td>2.6%</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">주의할 점</h2>
+    <ul>
+      <li>시가표준액은 공시가격이 아니라 지자체가 정한 과세 기준액입니다.</li>
+      <li>부담률은 매도일마다 달라지므로 계약·잔금 일정에 따라 금액이 바뀝니다.</li>
+      <li>채권을 만기 보유하면 액면가 전액과 이자(연 1.3%)가 발생합니다.</li>
+      <li>상속·증여·국가 취득 등 매입 의무가 없는 취득 원인이 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부 — 국민주택채권 매입률 고시</a></li>
+      <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 주택도시기금법 시행령</a></li>
+      <li><a href="https://www.iros.go.kr/" target="_blank" rel="noopener">인터넷등기소 — 등기 안내</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/registration/">등기비용 계산기</a> · <a href="/cal/acquisition-tax/">취득세 계산기</a>
+  </nav>
+</article>

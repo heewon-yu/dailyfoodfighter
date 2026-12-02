@@ -64,11 +64,11 @@ const pages = [
         {
           '@type': 'WebApplication',
           '@id': `${SITE}/benefits/#app`,
-          name: '혜택찾기',
-          alternateName: '쓸모있는 모음.zip 혜택찾기 — 정책·복지·지원금 검색',
+          name: '정부지원금·복지 찾기 (혜택찾기)',
+          alternateName: '혜택찾기 — 청년지원금·출산육아·주거·소상공인 정책자금 검색',
           url: `${SITE}/benefits/`,
           description:
-            '출산·육아·청년·주거·복지·정책자금 지원 정보를 공식 공고 기반으로 한곳에서 찾고 비교하는 검색 서비스입니다. 회원가입 없이 조건을 설정해 탐색할 수 있습니다.',
+            '정부지원금·복지 혜택·청년지원금·출산육아·주거지원·소상공인 정책자금을 내 조건에 맞춰 검색하는 서비스입니다. 정부24·기업마당 공식 공고를 기반으로 하며 회원가입 없이 이용할 수 있습니다.',
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Any (웹 브라우저)',
           inLanguage: 'ko',
@@ -92,7 +92,7 @@ const pages = [
       ]
     },
     required: [
-      '<title>혜택찾기 | 정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색</title>',
+      '<title>정부지원금·복지 찾기 | 청년지원금·출산육아·주거·소상공인 정책자금</title>',
       'name="description"',
       'name="robots"',
       'rel="canonical"',

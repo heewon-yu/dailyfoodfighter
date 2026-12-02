@@ -1,0 +1,87 @@
+{% assign r = site.data.benefit_regions[include.region] %}
+<article class="benefit-region">
+  <style>
+    .benefit-region{max-width:920px;margin:0 auto;padding:clamp(24px,5vw,54px) 20px 70px;color:#27272a;line-height:1.72}
+    .benefit-region *{box-sizing:border-box}
+    .benefit-region a{text-underline-offset:3px}
+    .benefit-region .dff-home-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:6px 13px;border:1px solid #dce7dc;border-radius:999px;background:#e8f1e6;color:#23573d;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+    .br-crumb{margin:0 0 22px;color:#62626b;font-size:.94rem}
+    .br-crumb a{color:#3f3f46}
+    .br-hero{padding:clamp(26px,5vw,46px);border-radius:22px;background:linear-gradient(145deg,#14432f,#2a8266);color:#fff}
+    .br-hero__eyebrow{margin:0 0 8px;color:#d6ead9;font-size:.85rem;font-weight:800;letter-spacing:.06em}
+    .br-hero h1{margin:0 0 14px;font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.2;letter-spacing:-.045em}
+    .br-hero p{margin:0;max-width:720px;color:#eef7f0;font-size:1.02rem}
+    .br-hero .br-cta{display:inline-block;margin-top:20px;padding:12px 18px;border-radius:11px;background:#fff;color:#14432f;font-weight:800;text-decoration:none}
+    .br-hero .br-cta:focus-visible{outline:3px solid #a5d6b6;outline-offset:3px}
+    .br-section{margin-top:34px}
+    .br-section h2{margin:0 0 12px;font-size:1.32rem;letter-spacing:-.03em;color:#1f3d2c}
+    .br-section p{margin:0 0 12px;color:#3f3f46}
+    .br-points{margin:0;padding-left:1.15rem;color:#3f3f46}
+    .br-points li{margin:.5rem 0}
+    .br-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .br-chips a{display:inline-block;padding:8px 12px;border:1px solid #d7e5d8;border-radius:999px;background:#f2f8f2;color:#23573d;font-size:.86rem;font-weight:700;text-decoration:none}
+    .br-chips a:hover{background:#e4f0e6;border-color:#bcd6c4}
+    .br-chips a.is-current{background:#23573d;border-color:#23573d;color:#fff}
+    .br-faq{padding:14px 0;border-bottom:1px solid #e4e4e7}
+    .br-faq h3{margin:0 0 5px;font-size:1rem}
+    .br-faq p{margin:0;color:#52525b;font-size:.94rem}
+    .br-related{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px;padding-top:20px;border-top:1px solid #d4d4d8}
+    .br-related a{padding:8px 13px;border:1px solid #d4d4d8;border-radius:999px;color:#3f3f46;font-weight:700;font-size:.9rem;text-decoration:none}
+    .br-notice{margin-top:28px;padding:15px 17px;border-left:4px solid #23573d;border-radius:4px 12px 12px 4px;background:#f2f8f2;color:#3f3f46;font-size:.9rem}
+    @media(max-width:600px){.benefit-region{padding-inline:16px}.br-hero{border-radius:18px}.br-hero .br-cta{width:100%;text-align:center}}
+  </style>
+  <a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
+  <nav class="br-crumb" aria-label="현재 위치"><a href="/">쓸모있는 모음.zip</a> › <a href="/benefits/">정부지원금·복지 찾기</a> › {{ r.h1 | escape }}</nav>
+
+  <header class="br-hero">
+    <p class="br-hero__eyebrow">정부지원금·복지 찾기 · 지역별</p>
+    <h1>{{ r.h1 | escape }}</h1>
+    <p>{{ r.lead | escape }}</p>
+    <a class="br-cta" href="/benefits/?sido={{ r.sido | url_encode }}">{{ r.sido }} 공고 바로 검색 →</a>
+  </header>
+
+  <section class="br-section" aria-labelledby="br-intro">
+    <h2 id="br-intro">{{ r.sido }} 지원사업, 이렇게 확인하세요</h2>
+    {% for para in r.intro %}<p>{{ para | escape }}</p>{% endfor %}
+    <ul class="br-points">{% for p in r.points %}<li>{{ p | escape }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="br-section" aria-labelledby="br-topics">
+    <h2 id="br-topics">{{ r.sido }}에서 함께 찾는 주제</h2>
+    <ul class="br-chips">
+      <li><a href="/benefits/youth/?sido={{ r.sido | url_encode }}">청년지원금</a></li>
+      <li><a href="/benefits/childbirth/?sido={{ r.sido | url_encode }}">출산지원금</a></li>
+      <li><a href="/benefits/childcare/?sido={{ r.sido | url_encode }}">육아지원금</a></li>
+      <li><a href="/benefits/rent/?sido={{ r.sido | url_encode }}">월세 지원금</a></li>
+      <li><a href="/benefits/housing/?sido={{ r.sido | url_encode }}">주거지원금</a></li>
+      <li><a href="/benefits/living/?sido={{ r.sido | url_encode }}">생활복지</a></li>
+      <li><a href="/benefits/senior/?sido={{ r.sido | url_encode }}">노인 복지</a></li>
+      <li><a href="/benefits/small-business/?sido={{ r.sido | url_encode }}">소상공인 지원금</a></li>
+    </ul>
+  </section>
+
+  <section class="br-section" aria-labelledby="br-other">
+    <h2 id="br-other">다른 지역 보기</h2>
+    <ul class="br-chips">
+      {% for pair in site.data.benefit_regions %}{% assign key = pair[0] %}{% assign region = pair[1] %}
+      <li><a href="/benefits/region/{{ key }}/"{% if key == include.region %} class="is-current" aria-current="page"{% endif %}>{{ region.short | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="br-section" aria-labelledby="br-faq">
+    <h2 id="br-faq">자주 묻는 질문</h2>
+    {% for faq in r.faqs %}<div class="br-faq"><h3>{{ faq.q | escape }}</h3><p>{{ faq.a | escape }}</p></div>{% endfor %}
+  </section>
+
+  <aside class="br-notice"><strong>안내</strong> 이 페이지는 정부·공공기관이 운영하는 사이트가 아닙니다. 지역 전용 사업은 공고마다 대상·금액·기간이 달라지므로, 신청 전 해당 지자체 공고 원문을 확인하세요. 마감이 확인된 공고는 검색 결과에서 기본으로 제외됩니다.</aside>
+
+  <nav class="br-related" aria-label="관련 항목">
+    <a href="/benefits/?sido={{ r.sido | url_encode }}">{{ r.sido }} 전체 공고 보기</a>
+    {% for rel in r.related %}<a href="{{ rel.url }}">{{ rel.label | escape }}</a>{% endfor %}
+  </nav>
+</article>
+{% capture br_faq %}{% for faq in r.faqs %}{"@type":"Question","name":{{ faq.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":{{ r.h1 | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/"},"publisher":{"@type":"Organization","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":{{ page.url | absolute_url | append: '#faq' | jsonify }},"mainEntity":[{{ br_faq }}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"쓸모있는 모음.zip","item":"https://dailyfoodfighter.com/"},{"@type":"ListItem","position":2,"name":"정부지원금·복지 찾기","item":"https://dailyfoodfighter.com/benefits/"},{"@type":"ListItem","position":3,"name":{{ r.h1 | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]}</script>

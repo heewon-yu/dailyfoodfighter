@@ -1,0 +1,97 @@
+---
+layout: calculator-guide
+lang: ko
+permalink: /cal/capital-gains-tax/
+calc_detail: capital-gains-tax
+parent_guide: estate
+title: "양도소득세 계산기 | 양도세·장기보유공제 계산"
+description: "양도가액·취득가액·보유기간을 넣으면 2026년 기준 양도소득세와 지방소득세를 계산합니다. 1세대 1주택 12억 원 비과세와 장기보유특별공제, 다주택 중과 여부를 함께 확인하세요."
+faqs:
+  - q: "양도소득세는 어떻게 계산하나요?"
+    a: "양도차익(양도가액 − 취득가액 − 필요경비)에서 장기보유특별공제와 기본공제 250만 원을 뺀 과세표준에 기본세율을 적용합니다. 여기에 지방소득세 10%를 더합니다. 1세대 1주택은 양도가액 12억 원 초과분만 과세합니다."
+  - q: "1세대 1주택은 양도세가 없나요?"
+    a: "보유 2년 이상이고 양도가액이 12억 원 이하면 양도소득세가 없습니다. 12억 원을 넘으면 초과분에 대해서만 과세하고, 보유·거주기간에 따라 최대 80%의 장기보유특별공제를 받을 수 있습니다."
+  - q: "장기보유특별공제는 얼마나 되나요?"
+    a: "일반 주택은 보유기간 1년에 2%씩 최대 30%입니다. 1세대 1주택은 보유기간 연 4%와 거주기간 연 4%를 합쳐 최대 80%까지 공제됩니다. 이 계산기는 두 방식을 자동으로 구분합니다."
+  - q: "다주택 중과는 어떻게 적용되나요?"
+    a: "조정대상지역 다주택자는 기본세율에 2주택 +20%p, 3주택 이상 +30%p가 더해집니다. 중과 대상은 장기보유특별공제가 배제됩니다. 한시 중과유예 기간과 지역 지정 여부에 따라 달라지므로 양도 전 국세청 안내를 확인하세요."
+  - q: "취득세와 중개수수료도 필요경비에 넣을 수 있나요?"
+    a: "취득세·등기비용·중개수수료·자본적 지출(발코니 확장, 새시 교체 등)은 필요경비로 인정될 수 있습니다. 다만 수리비처럼 성질상 수익적 지출은 인정되지 않으므로 증빙과 함께 세무 전문가에게 확인하세요."
+---
+<article class="calculator-guide">
+  <header class="air-hero calculator-guide__hero">
+    <p class="air-hero__eyebrow">부동산 · 세금 계산 도구</p>
+    <h1>양도소득세 계산기</h1>
+    <p class="calculator-guide__intro">양도가액과 취득가액, 보유·거주기간으로 예상 양도세를 계산합니다. 1세대 1주택 12억 원 비과세와 장기보유특별공제가 자동 적용되고, 다주택 중과도 비교할 수 있습니다.</p>
+    <a class="calculator-guide__action" href="#calc">양도소득세 계산하기</a>
+  </header>
+
+  {% include calc-widget.html %}
+
+  <section class="guide-panel" aria-labelledby="guide-formula">
+    <h2 id="guide-formula">양도소득세 계산 공식</h2>
+    <p><strong>양도차익 = 양도가액 − 취득가액 − 필요경비</strong></p>
+    <p><strong>과세표준 = (양도차익 − 장기보유특별공제) − 기본공제 250만 원</strong></p>
+    <p><strong>양도소득세 = 과세표준 × 기본세율</strong>, <strong>지방소득세 = 양도소득세 × 10%</strong></p>
+    <p>1세대 1주택은 양도가액 중 12억 원 초과분에 해당하는 양도차익만 과세합니다. 보유 2년 미만은 장기보유특별공제가 없고 60%·70%의 단기세율이 적용됩니다.</p>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-example">
+    <h2 id="guide-example">계산 예시</h2>
+    <p class="guide-panel__lead">15억 원에 양도, 취득가액 8억 원, 보유 8년·거주 8년, 1세대 1주택 기준입니다.</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col">금액</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">양도차익</th><td>15억 − 8억</td><td>700,000,000원</td></tr>
+        <tr><th scope="row">과세대상 양도차익</th><td>12억 초과분 3억/15억 반영</td><td>140,000,000원</td></tr>
+        <tr><th scope="row">장기보유특별공제</th><td>보유 32% + 거주 32%</td><td>89,600,000원 (64%)</td></tr>
+        <tr><th scope="row">과세표준</th><td>140,000,000 − 89,600,000 − 2,500,000</td><td>47,900,000원</td></tr>
+        <tr><th scope="row">양도소득세</th><td>기본세율 15% 구간</td><td>5,925,000원</td></tr>
+        <tr><th scope="row">지방소득세</th><td>5,925,000 × 10%</td><td>592,500원</td></tr>
+        <tr><th scope="row">합계</th><td>양도세 + 지방소득세</td><td>6,517,500원</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-basis">
+    <h2 id="guide-basis">장기보유특별공제 기준</h2>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <thead><tr><th scope="col">구분</th><th scope="col">공제율</th><th scope="col">한도</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">일반 주택·토지</th><td>보유 1년당 2%</td><td>최대 30%</td></tr>
+        <tr><th scope="row">1세대 1주택(보유)</th><td>보유 1년당 4%</td><td rowspan="2">합산 최대 80%</td></tr>
+        <tr><th scope="row">1세대 1주택(거주)</th><td>거주 1년당 4%</td></tr>
+        <tr><th scope="row">다주택 중과</th><td>공제 배제</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-except">
+    <h2 id="guide-except">계산에 포함되지 않는 것</h2>
+    <ul>
+      <li>토지·상가·오피스텔 등 주택 외 자산의 개별 세율.</li>
+      <li>상속·증여 취득 주택의 취득가액 산정 특례.</li>
+      <li>임대주택·농지·조합원 입주권 등 특례 과세.</li>
+      <li>예정신고·기한 후 신고 가산세, 분양권 전매 세율.</li>
+      <li>지방소득세 외 개별소비세·농특세 등 부가 세목.</li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-source">
+    <h2 id="guide-source">공식 정보 출처</h2>
+    <ul class="calculator-guide__sources">
+      <li><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청 — 양도소득세 계산·신고 안내</a></li>
+      <li><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스 — 양도소득세 모의계산</a></li>
+      <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제95조·제104조</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-panel" aria-labelledby="guide-faq">
+    <h2 id="guide-faq">자주 묻는 질문</h2>
+    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+  </section>
+
+  <nav class="calculator-guide__related" aria-label="관련 계산기">
+    <a href="/cal/acquisition-tax/">취득세 계산기</a> · <a href="/cal/property-tax/">보유세 계산기</a> · <a href="/cal/brokerage/">중개수수료 계산기</a>
+  </nav>
+</article>
