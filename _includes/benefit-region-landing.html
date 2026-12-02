@@ -49,14 +49,14 @@
   <section class="br-section" aria-labelledby="br-topics">
     <h2 id="br-topics">{{ r.sido }}에서 함께 찾는 주제</h2>
     <ul class="br-chips">
-      <li><a href="/benefits/youth/?sido={{ r.sido | url_encode }}">청년지원금</a></li>
-      <li><a href="/benefits/childbirth/?sido={{ r.sido | url_encode }}">출산지원금</a></li>
-      <li><a href="/benefits/childcare/?sido={{ r.sido | url_encode }}">육아지원금</a></li>
-      <li><a href="/benefits/rent/?sido={{ r.sido | url_encode }}">월세 지원금</a></li>
-      <li><a href="/benefits/housing/?sido={{ r.sido | url_encode }}">주거지원금</a></li>
-      <li><a href="/benefits/living/?sido={{ r.sido | url_encode }}">생활복지</a></li>
-      <li><a href="/benefits/senior/?sido={{ r.sido | url_encode }}">노인 복지</a></li>
-      <li><a href="/benefits/small-business/?sido={{ r.sido | url_encode }}">소상공인 지원금</a></li>
+      <li><a href="/benefits/?topic=youth&amp;sido={{ r.sido | url_encode }}">청년지원금</a></li>
+      <li><a href="/benefits/?topic=birth&amp;facet=childbirth&amp;sido={{ r.sido | url_encode }}">출산지원금</a></li>
+      <li><a href="/benefits/?topic=birth&amp;facet=childcare&amp;sido={{ r.sido | url_encode }}">육아지원금</a></li>
+      <li><a href="/benefits/?topic=housing&amp;facet=rent&amp;sido={{ r.sido | url_encode }}">월세 지원금</a></li>
+      <li><a href="/benefits/?topic=housing&amp;sido={{ r.sido | url_encode }}">주거지원금</a></li>
+      <li><a href="/benefits/?topic=living&amp;sido={{ r.sido | url_encode }}">생활복지</a></li>
+      <li><a href="/benefits/?topic=health&amp;facet=senior&amp;sido={{ r.sido | url_encode }}">노인 복지</a></li>
+      <li><a href="/benefits/?topic=business&amp;facet=smallbiz&amp;sido={{ r.sido | url_encode }}">소상공인 지원금</a></li>
     </ul>
   </section>
 
