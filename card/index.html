@@ -1199,6 +1199,7 @@ body{
 .card-tabs-row .card-tabs{margin:0;display:flex;gap:8px;flex-wrap:wrap}
 .card-tabs-row .card-tab-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-line);background:#fff;color:var(--ink-2);font-weight:800;font-size:14.5px;line-height:1.2;text-decoration:none;white-space:nowrap}
 .card-tabs-row .card-tab-link:hover{background:var(--gold-soft);border-color:var(--gold-600);color:var(--gold-700)}
+@media(min-width:641px){.card-tabs-row .card-tabs button,.card-tabs-row .card-tab-link{min-width:180px}}
 /* 모바일: 세 버튼을 3등분 그리드로 — 줄바꿈 없이 같은 높이·크기(2026-12-02) */
 @media(max-width:640px){
   .card-tabs-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
