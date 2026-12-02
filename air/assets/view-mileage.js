@@ -295,6 +295,17 @@
     ]);
   }
 
+  function periodCell(route) {
+    const ended = Air.award && typeof Air.award.hotpickEnded === "function" && Air.award.hotpickEnded(route);
+
+    return Air.el("td", null, [
+      Air.el("span", { text: route.period.label }),
+      ended
+        ? Air.el("span", { class: "badge badge--hotpick-off", title: "이 노선의 출발 기간이 지났습니다. 대한항공 공식 표에는 남아 있습니다.", text: "기간 종료" })
+        : null
+    ]);
+  }
+
   function routeTable(routes) {
     const head = Air.el("thead", null, [
       Air.el("tr", null, [
@@ -310,7 +321,7 @@
       Air.el("tr", null, [
         Air.el("th", { scope: "row", text: route.label }),
         Air.el("td", { text: route.all_flights ? "전편" : route.flights.join(", ") }),
-        Air.el("td", { text: route.period.label }),
+        periodCell(route),
         pairCell(route, "offpeak"),
         pairCell(route, "peak")
       ])
@@ -357,6 +368,82 @@
     }));
   }
 
+  /* 스페셜 이벤트 — 대한항공 공식 표는 일반석(X) 전용이다. 프레스티지·일등석 계산에는 넣지 않고
+     기간·할인을 참고로만 보여 준다. 노선별 기간이 다르므로 표에 그대로 노출한다. */
+  function specialEventBlock(events) {
+    return events.map(event => {
+      const routes = Array.isArray(event.routes) ? event.routes : [];
+      const inScope = routes.filter(route => route.in_scope !== false);
+      const outScope = routes.filter(route => route.in_scope === false);
+
+      const purchase = event.purchase_period ? event.purchase_period.label : "";
+      const period = event.event_period ? event.event_period.label : "";
+      const excluded = (event.excluded || []).map(item => item.label).filter(Boolean).join(", ");
+
+      const head = Air.el("thead", null, [
+        Air.el("tr", null, [
+          Air.el("th", { scope: "col", text: "구간" }),
+          Air.el("th", { scope: "col", text: "권역" }),
+          Air.el("th", { scope: "col", text: "출발 기간" }),
+          Air.el("th", { scope: "col", class: "num", text: "왕복 공제" }),
+          Air.el("th", { scope: "col", text: "구분" })
+        ])
+      ]);
+
+      const body = Air.el("tbody", null, inScope.map(route => {
+        const ended = Air.award && typeof Air.award.hotpickEnded === "function" &&
+          Air.award.hotpickEnded({ period: route.period });
+
+        return Air.el("tr", null, [
+          Air.el("th", { scope: "row", text: route.label }),
+          Air.el("td", { class: "chart-cell-region", text: route.regionLabel || "" }),
+          Air.el("td", null, [
+            Air.el("span", { text: route.period.label }),
+            ended ? Air.el("span", { class: "badge badge--hotpick-off", text: "기간 종료" }) : null
+          ]),
+          Air.el("td", { class: "num" }, [
+            Air.el("span", { class: "hotpick-base", text: fmtMiles(route.base_round) }),
+            Air.el("span", { class: "hotpick-arrow", text: "→" }),
+            Air.el("b", { class: "hotpick-deal", text: fmtMiles(route.award_round) })
+          ]),
+          Air.el("td", { text: `스페셜 · 일반석(${route.booking_class || "X"})` })
+        ]);
+      }));
+
+      const root = Air.el("section", { class: "air-section chart-block hotpick-special" });
+
+      root.append(Air.el("div", { class: "chart-block__head" }, [
+        Air.el("h2", null, [
+          Air.el("span", { class: "badge badge--hotpick", text: "SPECIAL" }),
+          Air.el("span", { text: "보너스 핫픽 스페셜 이벤트 — 일반석(X) 전용" })
+        ]),
+        Air.el("a", { class: "air-count", href: event.url, target: "_blank", rel: "noopener noreferrer", text: "대한항공 공식 안내 ↗" })
+      ]));
+
+      root.append(Air.el("div", { class: "air-notice air-notice--hotpick" }, [
+        Air.el("span", { class: "air-notice__icon", text: "i" }),
+        Air.el("div", null, [
+          Air.el("strong", { text: "이 이벤트는 대한항공 공식 표에 일반석(예약 등급 X)만 있어 프레스티지·일등석 할인은 없습니다. " }),
+          `구매 기간 ${purchase}. 이벤트(출발) 기간 ${period}. 성수기 제외 ${excluded || "—"}. `,
+          "마일지도는 프레스티지·일등석 전용이라 위 핫픽 표와 계산에는 반영하지 않고 참고로만 안내합니다."
+        ])
+      ]));
+
+      root.append(Air.el("div", { class: "hotpick-cabin air-table-wrap chart-table chart-table--compact" }, [
+        Air.el("table", { class: "air-table air-table--chart hotpick-table" }, [head, body])
+      ]));
+
+      if (outScope.length) {
+        root.append(Air.el("p", { class: "air-inline-note", text:
+          `마일지도 범위(인천·김포 출발 국제선) 밖이라 표시하지 않은 노선: ${outScope.map(route => route.label).join(", ")}` }));
+      }
+
+      if (event.scope_note) root.append(Air.el("p", { class: "air-inline-note", text: event.scope_note }));
+
+      return root;
+    });
+  }
+
   function hotpickSection() {
     const award = Air.award;
     if (!award || typeof award.hotpickMeta !== "function") return null;
@@ -385,7 +472,7 @@
       Air.el("div", null, [
         Air.el("strong", { text: "프레스티지석 보너스 항공권을 신규 구매할 때 마일리지가 할인되는 노선입니다. " }),
         `구매 기간 ${purchase}. 공식 출발 기간은 ${window}. 노선별 출발 기간은 그보다 짧을 수 있습니다. `,
-        "일등석 할인은 대한항공 공식 표에 없습니다."
+        "일등석 할인은 대한항공 공식 표에 없습니다. 스페셜 이벤트는 일반석(X) 전용으로 아래에 따로 안내합니다."
       ])
     ]));
 
@@ -449,6 +536,10 @@
       root.append(block);
     }
 
+    const specials = Air.award && typeof Air.award.hotpickSpecialEvents === "function"
+      ? Air.award.hotpickSpecialEvents() : [];
+    for (const block of specialEventBlock(specials)) root.append(block);
+
     const noteItems = (meta.notes || []).map(note => Air.el("li", { text: note }));
 
     const notes = Air.el("div", { class: "air-prose", style: "margin-top:12px" }, [
@@ -492,6 +583,33 @@
     return Math.min(Math.max(Math.floor(value), 1), CALC_MAX_PEOPLE);
   }
 
+  /** 권역·등급별 핫픽 최저 왕복 공제(노선별 기간이 살아 있는 것만). */
+  function calcHotpick(regionKey, cabinKey) {
+    if (!Air.award || typeof Air.award.hotpickRouteList !== "function") return null;
+
+    const today = typeof Air.award.todayISO === "function"
+      ? Air.award.todayISO()
+      : new Date().toISOString().slice(0, 10);
+    const list = Air.award.hotpickRouteList(cabinKey)
+      .filter(route => route.chartRegion === regionKey && route.discounted_miles && route.discounted_miles.offpeak);
+
+    if (!list.length) return null;
+
+    const isActive = route => !route.period_end || route.period_end >= today;
+    const pick = rows => rows.reduce((best, route) => {
+      const oneRound = route.discounted_miles.offpeak * 2;
+      return !best || oneRound < best.oneRound
+        ? { oneRound, label: route.label, period: route.period || null }
+        : best;
+    }, null);
+
+    const active = pick(list.filter(isActive));
+    if (active) return active;
+
+    const ended = pick(list.filter(route => !isActive(route)));
+    return ended ? { ...ended, ended: true } : null;
+  }
+
   /** 권역별 1인 평수기 왕복 공제 마일 (편도 평수기 × 2). 일등석 미운영 권역은 state: "none". */
   function calcRegionRows() {
     const regions = Air.award ? Air.award.regionTable() : [];
@@ -505,7 +623,10 @@
       for (const cabin of Air.CABINS) {
         const values = region.miles ? region.miles[cabin.letter] : null;
         const offpeak = Array.isArray(values) ? values[0] : null;
-        cabins.set(cabin.key, offpeak > 0 ? { state: "ok", oneRound: offpeak * 2 } : { state: "none" });
+        const hotpick = offpeak > 0 ? calcHotpick(region.key, cabin.key) : null;
+        cabins.set(cabin.key, offpeak > 0
+          ? { state: "ok", oneRound: offpeak * 2, hotpick }
+          : { state: "none" });
       }
 
       return {
@@ -517,18 +638,38 @@
     });
   }
 
+  /** 계상에 실질적으로 들어가는 1인 왕복 가격. 살아 있는 핫픽가가 더 싸면 그것을 쓰고,
+      기간이 지난 핫픽은 쓰지 않고 표시만 한다. */
+  function calcPrice(entry) {
+    if (!entry || entry.state === "none") return null;
+
+    const hot = entry.hotpick;
+    const useHot = hot && !hot.ended && hot.oneRound < entry.oneRound;
+
+    return {
+      oneRound: useHot ? hot.oneRound : entry.oneRound,
+      viaHotpick: Boolean(useHot),
+      hotpickLabel: hot ? hot.label : null,
+      hotpickEnded: Boolean(hot && hot.ended)
+    };
+  }
+
   /** 한 권역·등급의 계산 결과. 최대 매수는 내림, 인원 기준 판정은 필요 마일과 비교한다. */
   function calcVerdict(entry) {
     if (!entry || entry.state === "none") return { state: "none" };
 
+    const price = calcPrice(entry);
     const total = calcState.miles;
     const people = calcState.people;
-    const need = entry.oneRound * people;
+    const need = price.oneRound * people;
 
     return {
       state: "ok",
-      oneRound: entry.oneRound,
-      max: Math.floor(total / entry.oneRound),
+      oneRound: price.oneRound,
+      viaHotpick: price.viaHotpick,
+      hotpickLabel: price.hotpickLabel,
+      hotpickEnded: price.hotpickEnded,
+      max: Math.floor(total / price.oneRound),
       need,
       enough: total >= need,
       diff: total - need
@@ -567,7 +708,11 @@
         ]),
         Air.el("span", { class: "calc-row__miles", role: "cell" }, [
           Air.el("span", { class: "calc-row__label", text: "1인 왕복" }),
-          Air.el("span", { class: "calc-row__value", text: verdict.state === "none" ? "—" : fmtNum(verdict.oneRound) })
+          Air.el("span", { class: "calc-row__value", text: verdict.state === "none" ? "—" : fmtNum(verdict.oneRound) }),
+          verdict.state === "none" ? null : Air.el("small", { class: "calc-row__hotpick", text:
+            verdict.viaHotpick
+              ? `핫픽 ${verdict.hotpickLabel || "노선"} 기준`
+              : verdict.hotpickEnded ? "핫픽 기간 종료 · 정상 공제" : "성수기에는 성수기 공제" })
         ]),
         Air.el("span", { class: "calc-row__max", role: "cell" }, [
           Air.el("span", { class: "calc-row__label", text: "최대" }),
@@ -585,7 +730,7 @@
       Air.el("div", { class: "calc-block__head" }, [
         Air.cabinChip(cabin.key),
         Air.el("strong", { text: cabin.name }),
-        Air.el("span", { class: "calc-block__hint", text: "1인 평수기 왕복 공제 마일 기준" })
+        Air.el("span", { class: "calc-block__hint", text: "1인 평수기 왕복 공제 마일 기준 · 핫픽 노선은 핫픽가" })
       ]),
       Air.el("div", { class: "calc-grid", role: "table", "aria-label": `${cabin.name} 보유 마일리지 계산 결과` }, [head, ...body])
     ]);

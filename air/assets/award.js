@@ -22,6 +22,7 @@
     airports: null,
     hotpick: null,
     hotpickMap: new Map(),
+    hotpickEntries: new Map(),
     byCode: new Map(),
     routeMap: new Map(),
     americas: new Set(),
@@ -69,9 +70,21 @@
       state.hotpick = hotpick || { regions: [], index: [], notes: [] };
 
       state.hotpickMap = new Map();
-      for (const item of state.hotpick.index || []) {
+      state.hotpickEntries = new Map();
+      const addHotpickEntry = item => {
         const key = `${item.o}-${item.d}-${item.cabin}`;
         if (!state.hotpickMap.has(key)) state.hotpickMap.set(key, item);
+        if (!state.hotpickEntries.has(key)) state.hotpickEntries.set(key, []);
+        state.hotpickEntries.get(key).push(item);
+      };
+      for (const item of state.hotpick.index || []) {
+        addHotpickEntry({ ...item, event: item.event || "hotpick" });
+      }
+      // 스페셜 이벤트도 노선·등급·기간 단위로 같은 계산에 넣는다(현재 공식 표는 일반석 전용).
+      for (const event of state.hotpick.special_events || []) {
+        for (const item of event.index || []) {
+          addHotpickEntry({ ...item, event: event.id, eventTitle: event.title || event.id });
+        }
       }
 
       for (const airport of state.airports) {
@@ -264,52 +277,115 @@
 
   /* --------------------------------------------------------- 보너스 핫픽 */
 
-  /** 핫픽 할인 대상 여부. 구간·등급이 맞고 탑승일이 노선별 출발 기간에 들면 applies. */
-  function hotpickAt(origin, destination, dateISO, cabinKey) {
-    const o = String(origin || "").toUpperCase();
-    const d = String(destination || "").toUpperCase();
-    const cabin = String(cabinKey || "").toLowerCase();
-
-    const item = state.hotpickMap.get(`${o}-${d}-${cabin}`);
-    if (!item) return { state: "none" };
-
-    const day = String(dateISO || "").slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
-      return { state: "no-date", item, discount: item.discount_oneway };
+  const KST_DATE = (() => {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+    } catch (error) {
+      return null;
     }
+  })();
 
-    if (day < item.period_start || day > item.period_end) {
-      return { state: "out-of-period", item, discount: item.discount_oneway, day };
-    }
-
-    if (hotpickExcluded(day)) {
-      return { state: "excluded", item, discount: item.discount_oneway, day };
-    }
-
-    return {
-      state: "applies",
-      item,
-      discount: item.discount_oneway,
-      discountRound: item.discount_round,
-      flights: item.flights || [],
-      day
-    };
+  /** 한국 시간 기준 오늘(YYYY-MM-DD). 구매 기간 판정에 쓴다. */
+  function todayISO() {
+    return KST_DATE ? KST_DATE.format(new Date()) : new Date().toISOString().slice(0, 10);
   }
 
-  /** 공식 안내의 출발 제외 기간(12/23~1/4, 2/4~3/2). 연도를 넘는 구간을 처리한다. */
-  function hotpickExcluded(dateISO) {
-    const parts = dateParts(dateISO);
-    if (!parts) return false;
-    const ex = (state.hotpick && state.hotpick.departure_window && state.hotpick.departure_window.excluded) || [];
+  function hotpickKey(origin, destination, cabinKey) {
+    return `${String(origin || "").toUpperCase()}-${String(destination || "").toUpperCase()}-${String(cabinKey || "").toLowerCase()}`;
+  }
 
-    return ex.some(range => {
+  /** 항목별 제외 기간. 일반 핫픽은 공통값을, 이벤트는 자기 값을 쓴다. */
+  function entryExcluded(entry) {
+    if (entry && Array.isArray(entry.excluded) && entry.excluded.length) return entry.excluded;
+    if (entry && entry.event && entry.event !== "hotpick") return [];
+    return (state.hotpick && state.hotpick.departure_window && state.hotpick.departure_window.excluded) || [];
+  }
+
+  /** MM-DD 범위 목록에 날짜가 들어가는지(연도를 넘는 구간 포함). 걸린 범위를 돌려준다. */
+  function matchesExcluded(list, dateISO) {
+    const parts = dateParts(dateISO);
+    if (!parts || !Array.isArray(list)) return null;
+
+    for (const range of list) {
       const start = String(range.start || "");
       const end = String(range.end || "");
-      if (!start || !end) return false;
-      return start <= end
+      if (!start || !end) continue;
+      const hit = start <= end
         ? parts.md >= start && parts.md <= end
         : parts.md >= start || parts.md <= end;
-    });
+      if (hit) return range;
+    }
+
+    return null;
+  }
+
+  /** 후보 1건(노선·이벤트)을 탑승일 기준으로 판정한다. 구간·제외·구매 기간을 모두 본다. */
+  function evaluateEntry(entry, day, today) {
+    const base = {
+      item: entry,
+      event: entry.event || "hotpick",
+      eventTitle: entry.eventTitle || null,
+      discount: entry.discount_oneway,
+      discountRound: entry.discount_round,
+      flights: entry.flights || [],
+      periodStart: entry.period_start || null,
+      periodEnd: entry.period_end || null,
+      purchaseStart: entry.purchase_start || null,
+      purchaseEnd: entry.purchase_end || null,
+      day
+    };
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return { ...base, state: "no-date" };
+    if (entry.period_start && day < entry.period_start) return { ...base, state: "out-of-period" };
+    if (entry.period_end && day > entry.period_end) return { ...base, state: "out-of-period" };
+
+    const excluded = matchesExcluded(entryExcluded(entry), day);
+    if (excluded) return { ...base, state: "excluded", excluded };
+
+    if (today && entry.purchase_end && today > entry.purchase_end) return { ...base, state: "purchase-closed" };
+    if (today && entry.purchase_start && today < entry.purchase_start) return { ...base, state: "purchase-closed" };
+
+    return { ...base, state: "applies" };
+  }
+
+  /** 구간·등급의 핫픽 후보(일반 핫픽 + 스페셜 이벤트). */
+  function hotpickCandidates(origin, destination, cabinKey) {
+    return state.hotpickEntries.get(hotpickKey(origin, destination, cabinKey)) || [];
+  }
+
+  const HOTPICK_STATE_RANK = { applies: 4, excluded: 3, "purchase-closed": 2, "out-of-period": 1, "no-date": 0, none: -1 };
+
+  /** 핫픽 할인 대상 여부. 이벤트가 겹치면 실제 적용되는 가장 큰 할인을 고른다. */
+  function hotpickAt(origin, destination, dateISO, cabinKey) {
+    const entries = hotpickCandidates(origin, destination, cabinKey);
+    if (!entries.length) return { state: "none" };
+
+    const day = String(dateISO || "").slice(0, 10);
+    const today = todayISO();
+    let best = null;
+
+    for (const entry of entries) {
+      const hit = evaluateEntry(entry, day, today);
+      if (hit.state === "applies") {
+        if (!best || best.state !== "applies" || (hit.discount || 0) > (best.discount || 0)) best = hit;
+      } else if (!best || HOTPICK_STATE_RANK[hit.state] > HOTPICK_STATE_RANK[best.state]) {
+        best = hit;
+      }
+    }
+
+    return best || { state: "none" };
+  }
+
+  /** 공식 안내의 공통 출발 제외 기간(12/23~1/4, 2/4~3/2)에 드는지. */
+  function hotpickExcluded(dateISO) {
+    const ex = (state.hotpick && state.hotpick.departure_window && state.hotpick.departure_window.excluded) || [];
+    return Boolean(matchesExcluded(ex, dateISO));
+  }
+
+  /** 노선별 출발 기간이 이미 끝났는지(표에서 ‘기간 종료’ 표시용). */
+  function hotpickEnded(entry) {
+    const end = entry && (entry.period_end || entry.periodEnd || (entry.period && entry.period.end));
+    return Boolean(end && end < todayISO());
   }
 
   /** 노선·날짜·등급의 핫픽 적용 실공제 마일(편도). 대상이 아니면 null. */
@@ -332,25 +408,84 @@
 
   /** 날짜와 무관하게 구간·등급의 핫픽 조건(기간·할인·편명)을 돌려준다. 대상이 아니면 null. */
   function hotpickFor(origin, destination, cabinKey) {
-    const o = String(origin || "").toUpperCase();
-    const d = String(destination || "").toUpperCase();
-    const cabin = String(cabinKey || "").toLowerCase();
-    const item = state.hotpickMap.get(`${o}-${d}-${cabin}`);
+    const entries = hotpickCandidates(origin, destination, cabinKey);
+    if (!entries.length) return null;
 
-    if (!item) return null;
+    const today = todayISO();
+    const active = entries.filter(entry => {
+      return !(entry.period_end && entry.period_end < today) &&
+        !(entry.purchase_end && entry.purchase_end < today);
+    });
+    const pool = active.length ? active : entries;
+    const item = pool.reduce((best, entry) => (entry.discount_oneway > (best.discount_oneway || 0) ? entry : best), pool[0]);
 
     return {
+      event: item.event || "hotpick",
       discount_oneway: item.discount_oneway,
       discount_round: item.discount_round,
       flights: item.flights || [],
+      all_flights: Boolean(item.all_flights),
       period_start: item.period_start,
       period_end: item.period_end,
-      period_label: `${item.period_start} ~ ${item.period_end}`
+      period_label: `${item.period_start} ~ ${item.period_end}`,
+      purchase_start: item.purchase_start || null,
+      purchase_end: item.purchase_end || null,
+      excluded: entryExcluded(item).map(range => range.label || `${range.start}~${range.end}`),
+      ended: hotpickEnded(item)
     };
   }
 
   function hotpickRegions() {
     return (state.hotpick && Array.isArray(state.hotpick.regions)) ? state.hotpick.regions : [];
+  }
+
+  function hotpickRegionsAll() {
+    return hotpickRegions();
+  }
+
+  /** 일반 핫픽·스페셜 이벤트의 노선을 등급 기준으로 펼쳐 준다(계산기·표 공통). */
+  function hotpickRouteList(cabinKey) {
+    const cabin = cabinKey ? String(cabinKey).toLowerCase() : null;
+    const out = [];
+
+    for (const region of hotpickRegions()) {
+      for (const group of region.cabins || []) {
+        if (cabin && group.cabin !== cabin) continue;
+        for (const route of group.routes || []) {
+          out.push({
+            ...route,
+            cabin: group.cabin,
+            region: region.key,
+            regionLabel: region.label,
+            chartRegion: region.chart_region || null,
+            event: "hotpick",
+            eventTitle: "보너스 핫픽",
+            period_end: route.period ? route.period.end : null
+          });
+        }
+      }
+    }
+
+    for (const event of hotpickSpecialEvents()) {
+      for (const route of event.routes || []) {
+        if (cabin && route.cabin !== cabin) continue;
+        out.push({ ...route, event: event.id, eventTitle: event.title || event.id });
+      }
+    }
+
+    return out;
+  }
+
+  function hotpickSpecialEvents() {
+    const list = state.hotpick && Array.isArray(state.hotpick.special_events) ? state.hotpick.special_events : [];
+    return list.map(event => ({
+      ...event,
+      routes: (event.regions || []).flatMap(region => (region.routes || []).map(route => ({
+        ...route,
+        region: region.key,
+        regionLabel: region.label
+      })))
+    }));
   }
 
   function hotpickMeta() {
@@ -361,7 +496,9 @@
       window: data.departure_window || null,
       notes: data.notes || [],
       domestic: data.domestic || null,
-      counts: data.counts || null
+      counts: data.counts || null,
+      specialEvents: data.special_events || [],
+      today: todayISO()
     };
   }
 
@@ -415,7 +552,12 @@
     hotpickMiles,
     hotpickExcluded,
     hotpickRegions,
+    hotpickRegionsAll,
+    hotpickSpecialEvents,
+    hotpickRouteList,
+    hotpickEnded,
     hotpickMeta,
+    todayISO,
     seasonOf,
     isPeak,
     peakKey,

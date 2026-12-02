@@ -5,44 +5,45 @@
   "source": {
     "url": "https://www.koreanair.com/contents/skypass/use-miles/award-ticket/hotpick",
     "label": "대한항공 보너스 항공권 > 보너스 핫픽",
-    "verified_at": "2026-11-26T17:50:00+09:00",
-    "method": "공식 페이지 지역 탭(일본·중국/동북아·동/서남아·북미·유럽/중동·대양주·국내선) 전수 확인 후, 마일지도 범위(ICN·GMP 출발, 프레스티지)만 반영"
+    "verified_at": "2026-12-03T07:35:00+09:00",
+    "method": "대한항공 공식 보너스 핫픽 7개 지역 탭(일본·중국/동북아·동/서남아·북미·유럽/중동·대양주·국내선)과 보너스 핫픽 스페셜 이벤트 페이지(26hotpickspecial) 4개 탭을 전수 확인. 노선별 구매·출발·제외 기간을 각 노선 항목에 개별 기록하고, 마일지도 범위(ICN·GMP 출발 국제선, 프레스티지·일등석)만 계산에 반영",
+    "pages": [
+      {
+        "id": "hotpick",
+        "url": "https://www.koreanair.com/contents/skypass/use-miles/award-ticket/hotpick",
+        "label": "보너스 항공권 > 보너스 핫픽",
+        "verified_at": "2026-12-03T07:20:00+09:00"
+      },
+      {
+        "id": "26hotpickspecial",
+        "url": "https://www.koreanair.com/contents/promotion/list/2026/26hotpickspecial?pageNum=1",
+        "label": "보너스 핫픽 스페셜 이벤트 (진행중인 이벤트)",
+        "verified_at": "2026-12-03T07:25:00+09:00"
+      }
+    ]
   },
-  "purchase_period": {
-    "start": "2026-10-25",
-    "end": "2027-03-27",
-    "label": "2026년 10월 25일 ~ 2027년 3월 27일"
-  },
+  "purchase_period": {"start": "2026-10-25", "end": "2027-03-27", "label": "2026년 10월 25일 ~ 2027년 3월 27일"},
   "departure_window": {
     "start": "2026-10-25",
     "end": "2027-03-27",
     "label": "10월 25일 ~ 3월 27일 (12/23~1/4, 2/4~3/2 제외)",
+    "scope": "공식 공통 출발 기간. 노선별 출발 기간은 regions[].cabins[].routes[].period 이며, 그 값이 우선한다.",
     "excluded": [
-      {
-        "start": "12-23",
-        "end": "01-04",
-        "label": "12/23~1/4"
-      },
-      {
-        "start": "02-04",
-        "end": "03-02",
-        "label": "2/4~3/2"
-      }
+      {"start": "12-23", "end": "01-04", "label": "12/23~1/4", "reason": "성수기"},
+      {"start": "02-04", "end": "03-02", "label": "2/4~3/2", "reason": "성수기"}
     ]
   },
+  "period_defaults": {
+    "purchase": {"start": "2026-10-25", "end": "2027-03-27", "label": "2026년 10월 25일 ~ 2027년 3월 27일"},
+    "excluded": [
+      {"start": "12-23", "end": "01-04", "label": "12/23~1/4", "reason": "성수기"},
+      {"start": "02-04", "end": "03-02", "label": "2/4~3/2", "reason": "성수기"}
+    ],
+    "note": "일반 보너스 핫픽의 구매 기간과 출발 제외 기간은 전 노선 공통입니다. 출발 기간은 regions[].cabins[].routes[].period 로 노선마다 다르며, index[]에는 노선별로 해석한 구매·출발·제외 기간이 들어 있습니다. 스페셜 이벤트는 자기 구매 기간과 제외 기간을 special_events[]에 따로 가집니다."
+  },
   "cabins": [
-    {
-      "key": "business",
-      "letter": "P",
-      "booking_class": "O",
-      "name": "프레스티지석"
-    },
-    {
-      "key": "first",
-      "letter": "F",
-      "booking_class": "",
-      "name": "일등석"
-    }
+    {"key": "business", "letter": "P", "booking_class": "O", "name": "프레스티지석"},
+    {"key": "first", "letter": "F", "booking_class": "", "name": "일등석"}
   ],
   "scope": "프레스티지석(P)·일등석(F) 전용 — 일반석(E·X) 수집·표시 제외",
   "first_note": "대한항공 공식 핫픽 표에는 일등석 할인이 없습니다.",
@@ -50,10 +51,7 @@
     {
       "key": "japan",
       "label": "한국 ↔ 일본",
-      "discount": {
-        "oneway": 2500,
-        "round": 5000
-      },
+      "discount": {"oneway": 2500, "round": 5000},
       "cabins": [
         {
           "cabin": "business",
@@ -63,221 +61,101 @@
               "label": "인천 ↔ 구마모토",
               "origin": "ICN",
               "destination": "KMJ",
-              "flights": [
-                "KE2155",
-                "KE2156"
-              ],
+              "flights": ["KE2155", "KE2156"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 아오모리",
               "origin": "ICN",
               "destination": "AOJ",
-              "flights": [
-                "KE2193",
-                "KE2194"
-              ],
+              "flights": ["KE2193", "KE2194"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 오카야마",
               "origin": "ICN",
               "destination": "OKJ",
-              "flights": [
-                "KE2185",
-                "KE2186"
-              ],
+              "flights": ["KE2185", "KE2186"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 가고시마",
               "origin": "ICN",
               "destination": "KOJ",
-              "flights": [
-                "KE2179",
-                "KE2180",
-                "KE2182"
-              ],
+              "flights": ["KE2179", "KE2180", "KE2182"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 니가타",
               "origin": "ICN",
               "destination": "KIJ",
-              "flights": [
-                "KE2197",
-                "KE2198"
-              ],
+              "flights": ["KE2197", "KE2198"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 나고야",
               "origin": "ICN",
               "destination": "NGO",
-              "flights": [
-                "KE749",
-                "KE750"
-              ],
+              "flights": ["KE749", "KE750"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 오이타",
               "origin": "ICN",
               "destination": "OIT",
-              "flights": [
-                "KE2177",
-                "KE2178"
-              ],
+              "flights": ["KE2177", "KE2178"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 도쿄/하네다",
               "origin": "ICN",
               "destination": "HND",
-              "flights": [
-                "KE751",
-                "KE752"
-              ],
+              "flights": ["KE751", "KE752"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 도쿄/나리타",
               "origin": "ICN",
               "destination": "NRT",
-              "flights": [
-                "KE705",
-                "KE706"
-              ],
+              "flights": ["KE705", "KE706"],
               "all_flights": false,
-              "period": {
-                "start": "2026-11-01",
-                "end": "2027-01-31",
-                "label": "11/1~1/31"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-11-01", "end": "2027-01-31", "label": "11/1~1/31"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             }
           ]
         }
-      ]
+      ],
+      "chart_region": "일본"
     },
     {
       "key": "china",
       "label": "한국 ↔ 중국/동북아",
-      "discount": {
-        "oneway": 2500,
-        "round": 5000
-      },
+      "discount": {"oneway": 2500, "round": 5000},
       "cabins": [
         {
           "cabin": "business",
@@ -289,19 +167,9 @@
               "destination": "CAN",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 정저우",
@@ -309,19 +177,9 @@
               "destination": "CGO",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 창사",
@@ -329,19 +187,9 @@
               "destination": "CSX",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 다롄",
@@ -349,19 +197,9 @@
               "destination": "DLC",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 장자제",
@@ -369,19 +207,9 @@
               "destination": "DYG",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 허페이",
@@ -389,19 +217,9 @@
               "destination": "HFE",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 쿤밍",
@@ -409,19 +227,9 @@
               "destination": "KMG",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 선양",
@@ -429,19 +237,9 @@
               "destination": "SHE",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 톈진",
@@ -449,19 +247,9 @@
               "destination": "TSN",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 우한",
@@ -469,19 +257,9 @@
               "destination": "WUH",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 시안/센양",
@@ -489,19 +267,9 @@
               "destination": "XIY",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 샤먼",
@@ -509,19 +277,9 @@
               "destination": "XMN",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 옌지",
@@ -529,19 +287,9 @@
               "destination": "YNJ",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "인천 ↔ 상하이/푸동",
@@ -549,19 +297,9 @@
               "destination": "PVG",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "김포 ↔ 베이징/서우두",
@@ -569,19 +307,9 @@
               "destination": "PEK",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             },
             {
               "label": "김포 ↔ 상하이/홍차오",
@@ -589,31 +317,19 @@
               "destination": "SHA",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 22500,
-                "peak": 32500
-              },
-              "discounted_miles": {
-                "offpeak": 20000,
-                "peak": 30000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 22500, "peak": 32500},
+              "discounted_miles": {"offpeak": 20000, "peak": 30000}
             }
           ]
         }
-      ]
+      ],
+      "chart_region": "중국/동북아시아"
     },
     {
       "key": "southeast-asia",
       "label": "한국 ↔ 동/서남아",
-      "discount": {
-        "oneway": 3500,
-        "round": 7000
-      },
+      "discount": {"oneway": 3500, "round": 7000},
       "cabins": [
         {
           "cabin": "business",
@@ -625,19 +341,9 @@
               "destination": "SGN",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2026-11-30",
-                "label": "10/25~11/30"
-              },
-              "base_miles": {
-                "offpeak": 35000,
-                "peak": 52500
-              },
-              "discounted_miles": {
-                "offpeak": 31500,
-                "peak": 49000
-              }
+              "period": {"start": "2026-10-25", "end": "2026-11-30", "label": "10/25~11/30"},
+              "base_miles": {"offpeak": 35000, "peak": 52500},
+              "discounted_miles": {"offpeak": 31500, "peak": 49000}
             },
             {
               "label": "인천 ↔ 세부",
@@ -645,19 +351,9 @@
               "destination": "CEB",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2026-12-16",
-                "label": "10/25~12/16"
-              },
-              "base_miles": {
-                "offpeak": 35000,
-                "peak": 52500
-              },
-              "discounted_miles": {
-                "offpeak": 31500,
-                "peak": 49000
-              }
+              "period": {"start": "2026-10-25", "end": "2026-12-16", "label": "10/25~12/16"},
+              "base_miles": {"offpeak": 35000, "peak": 52500},
+              "discounted_miles": {"offpeak": 31500, "peak": 49000}
             },
             {
               "label": "인천 ↔ 카트만두",
@@ -665,42 +361,19 @@
               "destination": "KTM",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2026-12-31",
-                "label": "10/25~12/31"
-              },
-              "base_miles": {
-                "offpeak": 45000,
-                "peak": 67500
-              },
-              "discounted_miles": {
-                "offpeak": 41500,
-                "peak": 64000
-              }
+              "period": {"start": "2026-10-25", "end": "2026-12-31", "label": "10/25~12/31"},
+              "base_miles": {"offpeak": 45000, "peak": 67500},
+              "discounted_miles": {"offpeak": 41500, "peak": 64000}
             },
             {
               "label": "인천 ↔ 다낭",
               "origin": "ICN",
               "destination": "DAD",
-              "flights": [
-                "KE459",
-                "KE460"
-              ],
+              "flights": ["KE459", "KE460"],
               "all_flights": false,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2026-12-31",
-                "label": "10/25~12/31"
-              },
-              "base_miles": {
-                "offpeak": 35000,
-                "peak": 52500
-              },
-              "discounted_miles": {
-                "offpeak": 31500,
-                "peak": 49000
-              }
+              "period": {"start": "2026-10-25", "end": "2026-12-31", "label": "10/25~12/31"},
+              "base_miles": {"offpeak": 35000, "peak": 52500},
+              "discounted_miles": {"offpeak": 31500, "peak": 49000}
             },
             {
               "label": "인천 ↔ 나트랑",
@@ -708,19 +381,9 @@
               "destination": "CXR",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2026-12-31",
-                "label": "10/25~12/31"
-              },
-              "base_miles": {
-                "offpeak": 35000,
-                "peak": 52500
-              },
-              "discounted_miles": {
-                "offpeak": 31500,
-                "peak": 49000
-              }
+              "period": {"start": "2026-10-25", "end": "2026-12-31", "label": "10/25~12/31"},
+              "base_miles": {"offpeak": 35000, "peak": 52500},
+              "discounted_miles": {"offpeak": 31500, "peak": 49000}
             },
             {
               "label": "인천 ↔ 마닐라",
@@ -728,19 +391,9 @@
               "destination": "MNL",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-01-31",
-                "label": "10/25~1/31"
-              },
-              "base_miles": {
-                "offpeak": 35000,
-                "peak": 52500
-              },
-              "discounted_miles": {
-                "offpeak": 31500,
-                "peak": 49000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-01-31", "label": "10/25~1/31"},
+              "base_miles": {"offpeak": 35000, "peak": 52500},
+              "discounted_miles": {"offpeak": 31500, "peak": 49000}
             },
             {
               "label": "인천 ↔ 하노이",
@@ -748,19 +401,9 @@
               "destination": "HAN",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-01-31",
-                "label": "10/25~1/31"
-              },
-              "base_miles": {
-                "offpeak": 35000,
-                "peak": 52500
-              },
-              "discounted_miles": {
-                "offpeak": 31500,
-                "peak": 49000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-01-31", "label": "10/25~1/31"},
+              "base_miles": {"offpeak": 35000, "peak": 52500},
+              "discounted_miles": {"offpeak": 31500, "peak": 49000}
             },
             {
               "label": "인천 ↔ 괌",
@@ -768,855 +411,116 @@
               "destination": "GUM",
               "flights": [],
               "all_flights": true,
-              "period": {
-                "start": "2026-10-25",
-                "end": "2027-03-27",
-                "label": "10/25~3/27"
-              },
-              "base_miles": {
-                "offpeak": 35000,
-                "peak": 52500
-              },
-              "discounted_miles": {
-                "offpeak": 31500,
-                "peak": 49000
-              }
+              "period": {"start": "2026-10-25", "end": "2027-03-27", "label": "10/25~3/27"},
+              "base_miles": {"offpeak": 35000, "peak": 52500},
+              "discounted_miles": {"offpeak": 31500, "peak": 49000}
             }
           ]
         }
-      ]
+      ],
+      "chart_region": "동남아시아/괌"
     },
     {
       "key": "north-america",
       "label": "한국 ↔ 북미",
-      "discount": {
-        "oneway": 5000,
-        "round": 10000
-      },
+      "discount": {"oneway": 5000, "round": 10000},
       "cabins": [],
-      "note": "이 지역은 프레스티지 핫픽 대상 노선이 없습니다(대한항공 공식 표 기준)."
+      "note": "이 지역은 프레스티지 핫픽 대상 노선이 없습니다(대한항공 공식 표 기준).",
+      "chart_region": "북미"
     },
     {
       "key": "europe",
       "label": "한국 ↔ 유럽/중동",
-      "discount": {
-        "oneway": 5000,
-        "round": 10000
-      },
+      "discount": {"oneway": 5000, "round": 10000},
       "cabins": [],
-      "note": "이 지역은 프레스티지 핫픽 대상 노선이 없습니다(대한항공 공식 표 기준)."
+      "note": "이 지역은 프레스티지 핫픽 대상 노선이 없습니다(대한항공 공식 표 기준).",
+      "chart_region": "유럽/중동"
     },
     {
       "key": "oceania",
       "label": "한국 ↔ 대양주",
-      "discount": {
-        "oneway": 5000,
-        "round": 10000
-      },
+      "discount": {"oneway": 5000, "round": 10000},
       "cabins": [],
-      "note": "이 지역은 프레스티지 핫픽 대상 노선이 없습니다(대한항공 공식 표 기준)."
+      "note": "이 지역은 프레스티지 핫픽 대상 노선이 없습니다(대한항공 공식 표 기준).",
+      "chart_region": "대양주"
     }
   ],
   "index": [
-    {
-      "o": "ICN",
-      "d": "KMJ",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2155",
-        "KE2156"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "KMJ",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2155",
-        "KE2156"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "AOJ",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2193",
-        "KE2194"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "AOJ",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2193",
-        "KE2194"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "OKJ",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2185",
-        "KE2186"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "OKJ",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2185",
-        "KE2186"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "KOJ",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2179",
-        "KE2180",
-        "KE2182"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "KOJ",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2179",
-        "KE2180",
-        "KE2182"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "KIJ",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2197",
-        "KE2198"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "KIJ",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2197",
-        "KE2198"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "NGO",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE749",
-        "KE750"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "NGO",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE749",
-        "KE750"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "OIT",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2177",
-        "KE2178"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "OIT",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE2177",
-        "KE2178"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "HND",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE751",
-        "KE752"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "HND",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE751",
-        "KE752"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "NRT",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE705",
-        "KE706"
-      ],
-      "period_start": "2026-11-01",
-      "period_end": "2027-01-31"
-    },
-    {
-      "o": "NRT",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "japan",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [
-        "KE705",
-        "KE706"
-      ],
-      "period_start": "2026-11-01",
-      "period_end": "2027-01-31"
-    },
-    {
-      "o": "ICN",
-      "d": "CAN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "CAN",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "CGO",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "CGO",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "CSX",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "CSX",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "DLC",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "DLC",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "DYG",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "DYG",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "HFE",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "HFE",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "KMG",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "KMG",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "SHE",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "SHE",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "TSN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "TSN",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "WUH",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "WUH",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "XIY",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "XIY",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "XMN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "XMN",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "YNJ",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "YNJ",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "PVG",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "PVG",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "GMP",
-      "d": "PEK",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "PEK",
-      "d": "GMP",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "GMP",
-      "d": "SHA",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "SHA",
-      "d": "GMP",
-      "cabin": "business",
-      "region": "china",
-      "discount_oneway": 2500,
-      "discount_round": 5000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "ICN",
-      "d": "SGN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-11-30"
-    },
-    {
-      "o": "SGN",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-11-30"
-    },
-    {
-      "o": "ICN",
-      "d": "CEB",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-16"
-    },
-    {
-      "o": "CEB",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-16"
-    },
-    {
-      "o": "ICN",
-      "d": "KTM",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-31"
-    },
-    {
-      "o": "KTM",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-31"
-    },
-    {
-      "o": "ICN",
-      "d": "DAD",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [
-        "KE459",
-        "KE460"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-31"
-    },
-    {
-      "o": "DAD",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [
-        "KE459",
-        "KE460"
-      ],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-31"
-    },
-    {
-      "o": "ICN",
-      "d": "CXR",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-31"
-    },
-    {
-      "o": "CXR",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2026-12-31"
-    },
-    {
-      "o": "ICN",
-      "d": "MNL",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-01-31"
-    },
-    {
-      "o": "MNL",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-01-31"
-    },
-    {
-      "o": "ICN",
-      "d": "HAN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-01-31"
-    },
-    {
-      "o": "HAN",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-01-31"
-    },
-    {
-      "o": "ICN",
-      "d": "GUM",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    },
-    {
-      "o": "GUM",
-      "d": "ICN",
-      "cabin": "business",
-      "region": "southeast-asia",
-      "discount_oneway": 3500,
-      "discount_round": 7000,
-      "flights": [],
-      "period_start": "2026-10-25",
-      "period_end": "2027-03-27"
-    }
-  ],
+  {"o": "ICN", "d": "KMJ", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2155", "KE2156"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "KMJ", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2155", "KE2156"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "AOJ", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2193", "KE2194"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "AOJ", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2193", "KE2194"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "OKJ", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2185", "KE2186"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "OKJ", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2185", "KE2186"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "KOJ", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2179", "KE2180", "KE2182"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "KOJ", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2179", "KE2180", "KE2182"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "KIJ", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2197", "KE2198"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "KIJ", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2197", "KE2198"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "NGO", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE749", "KE750"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "NGO", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE749", "KE750"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "OIT", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2177", "KE2178"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "OIT", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE2177", "KE2178"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "HND", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE751", "KE752"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "HND", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE751", "KE752"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "NRT", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE705", "KE706"], "all_flights": false, "period_start": "2026-11-01", "period_end": "2027-01-31", "period_label": "11/1~1/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "NRT", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "japan", "discount_oneway": 2500, "discount_round": 5000, "flights": ["KE705", "KE706"], "all_flights": false, "period_start": "2026-11-01", "period_end": "2027-01-31", "period_label": "11/1~1/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "CAN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "CAN", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "CGO", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "CGO", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "CSX", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "CSX", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "DLC", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "DLC", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "DYG", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "DYG", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "HFE", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "HFE", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "KMG", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "KMG", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "SHE", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "SHE", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "TSN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "TSN", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "WUH", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "WUH", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "XIY", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "XIY", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "XMN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "XMN", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "YNJ", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "YNJ", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "PVG", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "PVG", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "GMP", "d": "PEK", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "PEK", "d": "GMP", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "GMP", "d": "SHA", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "SHA", "d": "GMP", "cabin": "business", "event": "hotpick", "region": "china", "discount_oneway": 2500, "discount_round": 5000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "SGN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-11-30", "period_label": "10/25~11/30", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "SGN", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-11-30", "period_label": "10/25~11/30", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "CEB", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-12-16", "period_label": "10/25~12/16", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "CEB", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-12-16", "period_label": "10/25~12/16", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "KTM", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-12-31", "period_label": "10/25~12/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "KTM", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-12-31", "period_label": "10/25~12/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "DAD", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": ["KE459", "KE460"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2026-12-31", "period_label": "10/25~12/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "DAD", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": ["KE459", "KE460"], "all_flights": false, "period_start": "2026-10-25", "period_end": "2026-12-31", "period_label": "10/25~12/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "CXR", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-12-31", "period_label": "10/25~12/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "CXR", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2026-12-31", "period_label": "10/25~12/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "MNL", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-01-31", "period_label": "10/25~1/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "MNL", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-01-31", "period_label": "10/25~1/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "HAN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-01-31", "period_label": "10/25~1/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "HAN", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-01-31", "period_label": "10/25~1/31", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "ICN", "d": "GUM", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]},
+  {"o": "GUM", "d": "ICN", "cabin": "business", "event": "hotpick", "region": "southeast-asia", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-10-25", "period_end": "2027-03-27", "period_label": "10/25~3/27", "purchase_start": "2026-10-25", "purchase_end": "2027-03-27", "excluded": [{"start": "12-23", "end": "01-04", "label": "12/23~1/4"}, {"start": "02-04", "end": "03-02", "label": "2/4~3/2"}]}
+],
   "counts": {
     "route_cabin_entries": 33,
     "directions": 66,
-    "region_total": 6
+    "region_total": 6,
+    "special_event_routes": 13,
+    "special_event_directions": 26
   },
-  "excluded_pus": [
-    "부산 ↔ 칭다오 (business)",
-    "부산 ↔ 타이베이/타오위엔 (business)",
-    "부산 ↔ 다낭 (business)"
-  ],
+  "excluded_pus": ["부산 ↔ 칭다오 (business)", "부산 ↔ 타이베이/타오위엔 (business)", "부산 ↔ 다낭 (business)"],
   "notes": [
     "마일지도는 프레스티지석·일등석 전용입니다. 아래 할인은 프레스티지석(예약 등급 O) 노선만 해당합니다.",
     "대한항공 보너스 핫픽은 홈페이지·모바일 앱에서 보너스 항공권을 신규 구매할 때만 적용됩니다(예약 변경 시 적용되지 않음).",
@@ -1626,11 +530,372 @@
     "예약 변경으로 할인 조건을 충족하지 못하면 마일리지가 추가 공제되고 재발행 수수료가 부과됩니다.",
     "대한항공 공식 핫픽 표에 일등석 할인은 없습니다.",
     "북미·유럽/중동·대양주는 프레스티지 핫픽 대상 노선이 없습니다.",
-    "한국 출발·도착은 인천(ICN)·김포(GMP)만 다룹니다. 부산(PUS)·제주(CJU)를 포함한 다른 한국 공항과 국내선은 수집·표시하지 않습니다."
+    "한국 출발·도착은 인천(ICN)·김포(GMP)만 다룹니다. 부산(PUS)·제주(CJU)를 포함한 다른 한국 공항과 국내선은 수집·표시하지 않습니다.",
+    "보너스 핫픽 스페셜 이벤트(2026-12-01~12-28 구매)는 일반석(예약 등급 X) 전용이라 프레스티지·일등석 표와 계산에는 반영하지 않습니다. 참고 표로만 안내합니다.",
+    "구매 기간(2026-10-25~2027-03-27)은 공통이고, 출발 기간은 노선마다 다르며 노선별 기간이 공통 기간보다 짧을 수 있습니다. 출발 제외 기간(12/23~1/4, 2/4~3/2)은 모든 노선에 공통 적용됩니다."
   ],
-  "no_chart": [
-    "부산 ↔ 칭다오 O",
-    "부산 ↔ 타이베이/타오위엔 O",
-    "부산 ↔ 다낭 O"
+  "no_chart": ["부산 ↔ 칭다오 O", "부산 ↔ 타이베이/타오위엔 O", "부산 ↔ 다낭 O"],
+  "special_events": [
+    {
+      "id": "26hotpickspecial",
+      "title": "보너스 핫픽 스페셜 이벤트",
+      "program_title": "최대 37% 마일리지 할인 보너스 핫픽 스페셜 이벤트",
+      "url": "https://www.koreanair.com/contents/promotion/list/2026/26hotpickspecial?pageNum=1",
+      "cabin": "economy",
+      "booking_class": "X",
+      "in_scope": false,
+      "scope_note": "공식 표·이벤트 페이지 모두 일반석(예약 등급 X) 기준이며 프레스티지·일등석 할인은 없습니다. 마일지도는 프레스티지·일등석 전용이라 이 이벤트는 표·계산에 반영하지 않고 참고로만 표시합니다.",
+      "purchase_period": {"start": "2026-12-01", "end": "2026-12-28", "label": "2026년 12월 1일 ~ 12월 28일"},
+      "event_period": {"start": "2026-12-02", "end": "2027-03-27", "label": "2026년 12월 2일 ~ 2027년 3월 27일 (진행중인 이벤트 목록 기준)"},
+      "departure_note": "노선별 출발 기간은 아래 routes[].period 이며, 성수기 기간 제외(12/25~12/27, 1/2~1/11, 2/5~2/9)가 공통 적용됩니다.",
+      "excluded": [
+        {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+        {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+        {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+      ],
+      "basis": "평수기 일반석 왕복 기준",
+      "regions": [
+        {
+          "key": "japan",
+          "label": "한국 ↔ 일본",
+          "note": "인천 출발 3개 노선, 왕복 19,000마일(기존 30,000마일, -11,000)",
+          "routes": [
+            {
+              "label": "인천 → 니가타",
+              "origin": "ICN",
+              "destination": "KIJ",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 19000,
+              "discount_round": 11000,
+              "discount_oneway": 5500,
+              "in_scope": true
+            },
+            {
+              "label": "인천 → 아오모리",
+              "origin": "ICN",
+              "destination": "AOJ",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 19000,
+              "discount_round": 11000,
+              "discount_oneway": 5500,
+              "in_scope": true
+            },
+            {
+              "label": "인천 → 구마모토",
+              "origin": "ICN",
+              "destination": "KMJ",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 19000,
+              "discount_round": 11000,
+              "discount_oneway": 5500,
+              "in_scope": true
+            }
+          ]
+        },
+        {
+          "key": "china",
+          "label": "한국 ↔ 중국/동북아",
+          "note": "쿤밍·창사·장자제·제주→베이징 19,000마일, 홍콩·샤먼 23,000마일",
+          "routes": [
+            {
+              "label": "인천 → 쿤밍",
+              "origin": "ICN",
+              "destination": "KMG",
+              "period": {"start": "2026-12-01", "end": "2026-12-31", "label": "12/1~12/31"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 19000,
+              "discount_round": 11000,
+              "discount_oneway": 5500,
+              "in_scope": true
+            },
+            {
+              "label": "인천 → 창사",
+              "origin": "ICN",
+              "destination": "CSX",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 19000,
+              "discount_round": 11000,
+              "discount_oneway": 5500,
+              "in_scope": true
+            },
+            {
+              "label": "인천 → 장자제",
+              "origin": "ICN",
+              "destination": "DYG",
+              "period": {"start": "2027-01-01", "end": "2027-02-28", "label": "1/1~2/28"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 19000,
+              "discount_round": 11000,
+              "discount_oneway": 5500,
+              "in_scope": true
+            },
+            {
+              "label": "제주 → 베이징/서우두",
+              "origin": "CJU",
+              "destination": "PEK",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 19000,
+              "discount_round": 11000,
+              "discount_oneway": 5500,
+              "in_scope": false
+            },
+            {
+              "label": "인천 → 홍콩",
+              "origin": "ICN",
+              "destination": "HKG",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 23000,
+              "discount_round": 7000,
+              "discount_oneway": 3500,
+              "in_scope": true
+            },
+            {
+              "label": "인천 → 샤먼",
+              "origin": "ICN",
+              "destination": "XMN",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 30000,
+              "award_round": 23000,
+              "discount_round": 7000,
+              "discount_oneway": 3500,
+              "in_scope": true
+            }
+          ]
+        },
+        {
+          "key": "southeast-asia",
+          "label": "한국 ↔ 동/서남아",
+          "note": "괌 28,000마일, 나트랑·푸껫 31,000마일",
+          "routes": [
+            {
+              "label": "인천 → 괌",
+              "origin": "ICN",
+              "destination": "GUM",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 40000,
+              "award_round": 28000,
+              "discount_round": 12000,
+              "discount_oneway": 6000,
+              "in_scope": true
+            },
+            {
+              "label": "인천 → 나트랑",
+              "origin": "ICN",
+              "destination": "CXR",
+              "period": {"start": "2026-12-01", "end": "2026-12-31", "label": "12/1~12/31"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 40000,
+              "award_round": 31000,
+              "discount_round": 9000,
+              "discount_oneway": 4500,
+              "in_scope": true
+            },
+            {
+              "label": "인천 → 푸껫",
+              "origin": "ICN",
+              "destination": "HKT",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 40000,
+              "award_round": 31000,
+              "discount_round": 9000,
+              "discount_oneway": 4500,
+              "in_scope": true
+            }
+          ]
+        },
+        {
+          "key": "europe",
+          "label": "한국 ↔ 유럽/중동",
+          "note": "이스탄불 56,000마일(기존 70,000마일, -14,000)",
+          "routes": [
+            {
+              "label": "인천 → 이스탄불",
+              "origin": "ICN",
+              "destination": "IST",
+              "period": {"start": "2026-12-01", "end": "2027-03-27", "label": "12/1~3/27"},
+              "purchase": {"start": "2026-12-01", "end": "2026-12-28", "label": "12/1~12/28"},
+              "excluded": [
+                {"start": "12-25", "end": "12-27", "label": "12/25~12/27", "reason": "성수기"},
+                {"start": "01-02", "end": "01-11", "label": "1/2~1/11", "reason": "성수기"},
+                {"start": "02-05", "end": "02-09", "label": "2/5~2/9", "reason": "성수기"}
+              ],
+              "cabin": "economy",
+              "booking_class": "X",
+              "base_round": 70000,
+              "award_round": 56000,
+              "discount_round": 14000,
+              "discount_oneway": 7000,
+              "in_scope": true
+            }
+          ]
+        }
+      ],
+      "domestic": {
+        "in_scope": false,
+        "note": "국내선은 마일지도 수집·표시 대상이 아닙니다(ICN·GMP 출발 국제선 전용).",
+        "excluded": [
+          {"start": "12-23", "end": "01-04", "label": "12/23~1/4", "reason": "성수기"},
+          {"start": "02-04", "end": "03-02", "label": "2/4~3/2", "reason": "성수기"}
+        ],
+        "table": [
+          {
+            "routes": "김포/부산/진주/울산 ↔ 제주",
+            "periods": ["2027-01-05~2027-02-03", "2027-03-17~2027-03-27"],
+            "award_round": 8000
+          },
+          {
+            "routes": "김포/부산/진주/울산 ↔ 제주",
+            "periods": ["2026-12-01~2026-12-22", "2027-03-03~2027-03-16"],
+            "award_round": 7000
+          },
+          {
+            "routes": "청주/광주/대구/여수 ↔ 제주",
+            "periods": ["2027-01-05~2027-02-03", "2027-03-17~2027-03-27"],
+            "award_round": 8000
+          },
+          {
+            "routes": "청주/광주/대구/여수 ↔ 제주",
+            "periods": ["2026-12-01~2026-12-22", "2027-03-03~2027-03-16"],
+            "award_round": 6000
+          },
+          {"routes": "김포 ↔ 부산/울산", "periods": ["2027-01-05~2027-02-03", "2027-03-17~2027-03-27"], "award_round": 8000},
+          {"routes": "김포 ↔ 부산/울산", "periods": ["2026-12-01~2026-12-22", "2027-03-03~2027-03-16"], "award_round": 6000}
+        ]
+      },
+      "notes": [
+        "구매 기간은 2026-12-01~12-28이고, 이벤트(출발) 기간은 진행중인 이벤트 목록 기준 2026-12-02~2027-03-27입니다. 노선별 출발 기간은 더 짧을 수 있습니다.",
+        "성수기 기간(12/25~12/27, 2027-1-2~1-11, 2027-2-5~2-9)은 제외됩니다.",
+        "공식 표에 일반석(예약 등급 X)만 있어 프레스티지·일등석은 이 이벤트 대상이 아닙니다."
+      ],
+      "index": [
+      {"o": "ICN", "d": "KIJ", "cabin": "economy", "event": "26hotpickspecial", "region": "japan", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "KIJ", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "japan", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "AOJ", "cabin": "economy", "event": "26hotpickspecial", "region": "japan", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "AOJ", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "japan", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "KMJ", "cabin": "economy", "event": "26hotpickspecial", "region": "japan", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "KMJ", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "japan", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "KMG", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2026-12-31", "period_label": "12/1~12/31", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "KMG", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2026-12-31", "period_label": "12/1~12/31", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "CSX", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "CSX", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "DYG", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2027-01-01", "period_end": "2027-02-28", "period_label": "1/1~2/28", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "DYG", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2027-01-01", "period_end": "2027-02-28", "period_label": "1/1~2/28", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "CJU", "d": "PEK", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": false},
+      {"o": "PEK", "d": "CJU", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 5500, "discount_round": 11000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": false},
+      {"o": "ICN", "d": "HKG", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "HKG", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "XMN", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "XMN", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "china", "discount_oneway": 3500, "discount_round": 7000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "GUM", "cabin": "economy", "event": "26hotpickspecial", "region": "southeast-asia", "discount_oneway": 6000, "discount_round": 12000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "GUM", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "southeast-asia", "discount_oneway": 6000, "discount_round": 12000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "CXR", "cabin": "economy", "event": "26hotpickspecial", "region": "southeast-asia", "discount_oneway": 4500, "discount_round": 9000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2026-12-31", "period_label": "12/1~12/31", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "CXR", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "southeast-asia", "discount_oneway": 4500, "discount_round": 9000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2026-12-31", "period_label": "12/1~12/31", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "HKT", "cabin": "economy", "event": "26hotpickspecial", "region": "southeast-asia", "discount_oneway": 4500, "discount_round": 9000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "HKT", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "southeast-asia", "discount_oneway": 4500, "discount_round": 9000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "ICN", "d": "IST", "cabin": "economy", "event": "26hotpickspecial", "region": "europe", "discount_oneway": 7000, "discount_round": 14000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true},
+      {"o": "IST", "d": "ICN", "cabin": "economy", "event": "26hotpickspecial", "region": "europe", "discount_oneway": 7000, "discount_round": 14000, "flights": [], "all_flights": true, "period_start": "2026-12-01", "period_end": "2027-03-27", "period_label": "12/1~3/27", "purchase_start": "2026-12-01", "purchase_end": "2026-12-28", "excluded": [{"start": "12-25", "end": "12-27", "label": "12/25~12/27"}, {"start": "01-02", "end": "01-11", "label": "1/2~1/11"}, {"start": "02-05", "end": "02-09", "label": "2/5~2/9"}], "in_scope": true}
+    ]
+    }
   ]
 }

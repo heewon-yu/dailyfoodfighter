@@ -905,9 +905,12 @@
     }
 
     if (hit.state === "excluded") {
+      const labels = (hit.item && Array.isArray(hit.item.excluded) ? hit.item.excluded : [])
+        .map(range => range.label).filter(Boolean);
+
       return el("span", {
         class: "badge badge--hotpick-off",
-        title: "대한항공 공식 안내 기준 핫픽 출발 제외 기간(12/23~1/4, 2/4~3/2)에 들어가는 날짜입니다. 실제 할인 여부는 예매 화면의 초록색 할인 표시로 확인해야 합니다.",
+        title: `대한항공 공식 안내 기준 핫픽 출발 제외 기간(${labels.join(", ") || "12/23~1/4, 2/4~3/2"})에 들어가는 날짜입니다. 실제 할인 여부는 예매 화면의 초록색 할인 표시로 확인해야 합니다.`,
         text: "핫픽 제외 기간"
       });
     }
