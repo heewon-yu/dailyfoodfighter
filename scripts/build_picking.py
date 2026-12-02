@@ -100,7 +100,8 @@ def voucher_of(card: dict, overrides: dict | None = None) -> int:
     return card["voucherFixed"]
 
 
-def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | None = None) -> dict:
+def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | None = None,
+             cashback_overrides: dict | None = None) -> dict:
     # 음수·None 입력 방어: 0원으로 처리
     spends = {k: max(0.0, float(v or 0)) for k, v in spends.items()}
     monthly = 0.0
@@ -144,13 +145,16 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     voucher = voucher_of(card, overrides) if include_voucher else 0
     annual_benefit = monthly_met * 12
     annual_net = annual_benefit + voucher - fee
-    first_year_net = annual_net + card["cashback"]
+    cashback = card["cashback"]
+    if cashback_overrides and card["name"] in cashback_overrides:
+        cashback = max(0, cashback_overrides[card["name"]])
+    first_year_net = annual_net + cashback
     spend_year = total_spend * 12
     return {
         "monthly": monthly_met, "monthlyRaw": monthly, "rows": rows,
         "counted": counted, "excludedSum": excluded_sum, "discountDeduction": discount_deduction,
         "met": met, "fee": fee, "voucher": voucher, "voucherVariable": card["voucherVariable"],
-        "cashback": card["cashback"], "annualNet": annual_net, "firstYearNet": first_year_net,
+        "cashback": cashback, "annualNet": annual_net, "firstYearNet": first_year_net,
         "monthlyNet": annual_net / 12,
         "monthlyRate": (monthly_met / total_spend * 100) if total_spend else 0,
         "maintainRate": (annual_net / spend_year * 100) if spend_year else 0,
@@ -289,9 +293,12 @@ def details5(cards: list[dict], results: dict, top: int = 5) -> str:
         vcond = c["voucherNote"] or "바우처 없음"
         cash = c["cashbackNote"] or "진행 중인 신규 발급 캐시백 없음(2026-12-02 확인)"
         blocks.append(
-            f'<article class="pick-detail"><h3><span class="cmp-rank">{i}</span> {esc(c["name"])}'
+            f'<article class="pick-detail" data-card="{esc(c["name"])}"><h3><span class="cmp-rank">{i}</span> {esc(c["name"])}'
             f'<span class="cmp-issuer">{esc(c["issuer"])}</span>'
             f'<span class="pick-detail__rate">유지 {r["maintainRate"]:.2f}% · 1년차 {r["firstYearRate"]:.2f}%</span></h3>'
+            f'<div class="pick-detail__inputs"><label>바우처 가치(원/년) <input type="text" inputmode="numeric" data-voucher-card="{esc(c["name"])}" value="{r["voucher"]:,}" placeholder="0"></label>'
+            f'<label>신규 캐시백(원, 1년차) <input type="text" inputmode="numeric" data-cashback-card="{esc(c["name"])}" value="{r["cashback"]:,}" placeholder="0"></label>'
+            f'<span class="pick-detail__net">연 순혜택 {won(r["annualNet"])} · 1년차 {won(r["firstYearNet"])}</span></div>'
             '<div class="pick-detail__cols">'
             f'<div class="pick-detail__pros"><h4>핵심 강점</h4><ul>{pros}</ul></div>'
             '<div class="pick-detail__cons"><h4>유의사항</h4><ul>'
@@ -338,7 +345,7 @@ def render(data: dict) -> str:
         for c in CATEGORIES
     )
     variable_cards = [c for c in cards if c["voucherVariable"]]
-    voucher_inputs = "".join(
+    _unused_voucher_inputs = "".join(
         f'<label class="pick-field pick-field--voucher"><span>{esc(c["name"])}</span>'
         f'<input type="text" inputmode="numeric" autocomplete="off" data-voucher-card="{esc(c["name"])}" value="{c["voucherConservative"]:,}">'
         f'<small>{esc(c["voucherNote"] or "변동 가치")}</small></label>'
@@ -429,10 +436,7 @@ def render(data: dict) -> str:
 </div>
 <p class="pick-note">입력값은 서버로 보내지 않고 브라우저에서만 계산합니다. 빈칸·0원·음수는 0원으로 처리합니다. 처음에는 모든 항목이 비어 있으니, ‘예시 소비 채우기’로 한 번에 채우거나 쓰는 항목만 입력하세요.</p>
 </form>
-<details class="pick-vouchers"><summary>변동 가치(숙박권·호텔 바우처) 예상 가치 조정</summary>
-<div class="pick-grid pick-grid--voucher">{voucher_inputs}</div>
-<p class="pick-note">기본값은 보수적 기준입니다. 실제 사용할 호텔·시기의 예상 가치로 바꾸면 1년차·유지 피킹률이 다시 계산됩니다.</p>
-</details>
+
 <div id="pick-live" class="pick-live" hidden></div></section>
 
 <section class="topic-guide"><h2>기본 시나리오 결과 — 실질 피킹률 TOP 5</h2>
@@ -485,6 +489,11 @@ def render(data: dict) -> str:
     form.querySelectorAll('input[data-cat]').forEach(function(i){{ s[i.getAttribute('data-cat')] = num(i.value); }});
     return s;
   }}
+  function readCashbacks(){{
+    var m = {{}};
+    document.querySelectorAll('input[data-cashback-card]').forEach(function(i){{ m[i.getAttribute('data-cashback-card')] = num(i.value); }});
+    return m;
+  }}
   function readVouchers(){{
     var m = {{}};
     document.querySelectorAll('input[data-voucher-card]').forEach(function(i){{ m[i.getAttribute('data-voucher-card')] = num(i.value); }});
@@ -494,7 +503,7 @@ def render(data: dict) -> str:
     if(card.voucherVariable) return (card.name in ov) ? ov[card.name] : card.voucherConservative;
     return card.voucherFixed || 0;
   }}
-  function calc(card, spends, withVoucher, ov){{
+  function calc(card, spends, withVoucher, ov, cb){{
     var monthly = 0, rows = [], total = 0, excluded = 0, groups = {{}};
     cfg.categories.forEach(function(c){{ total += spends[c.key] || 0; }});
     cfg.categories.forEach(function(c){{
@@ -519,21 +528,22 @@ def render(data: dict) -> str:
     var monthlyMet = met ? monthly : 0;
     var v = withVoucher ? voucherOf(card, ov) : 0;
     var annualNet = monthlyMet * 12 + v - card.annualFee;
-    var firstNet = annualNet + (card.cashback || 0);
+    var cash = (cb && (card.name in cb)) ? cb[card.name] : (card.cashback || 0);
+    var firstNet = annualNet + cash;
     var spendYear = total * 12;
     return {{name: card.name, issuer: card.issuer, monthly: monthlyMet, rows: met ? rows : rows.map(function(x){{ x.gain = 0; return x; }}),
       met: met, counted: counted, excluded: excluded, disc: disc, fee: card.annualFee, voucher: v, preText: card.preMonthText,
-      voucherVariable: card.voucherVariable, voucherNote: card.voucherNote, cashback: card.cashback || 0,
+      voucherVariable: card.voucherVariable, voucherNote: card.voucherNote, cashback: cash,
       annualNet: annualNet, firstNet: firstNet, monthlyNet: annualNet / 12,
       monthlyRate: total ? monthlyMet / total * 100 : 0,
       maintainRate: spendYear ? annualNet / spendYear * 100 : 0,
       firstYearRate: spendYear ? firstNet / spendYear * 100 : 0}};
   }}
   function render(){{
-    var spends = readSpends(), ov = readVouchers(), total = 0;
+    var spends = readSpends(), ov = readVouchers(), cb = readCashbacks(), total = 0;
     cfg.categories.forEach(function(c){{ total += spends[c.key] || 0; }});
     totalEl.textContent = '월 총사용액 ' + fmt(total);
-    var res = cfg.cards.map(function(c){{ return calc(c, spends, voucherBox.checked, ov); }});
+    var res = cfg.cards.map(function(c){{ return calc(c, spends, voucherBox.checked, ov, cb); }});
     res.sort(function(a,b){{ return b.maintainRate - a.maintainRate || b.monthly - a.monthly; }});
     var top = res.slice(0, 5);
     var html = '<h3>계산 결과 — 실질 피킹률 TOP 5</h3><div class="pick-report" role="table">'
@@ -554,9 +564,19 @@ def render(data: dict) -> str:
     html += '</div><p class="pick-note">표의 ‘인정’은 입력한 소비에서 실적 제외 항목과 할인 결제건을 뺀 금액입니다. 자세한 계산은 카드별 산출 근거를 확인하세요.</p>';
     out.innerHTML = html;
     out.hidden = false;
+    var byName = {{}};
+    res.forEach(function(r){{ byName[r.name] = r; }});
+    document.querySelectorAll('.pick-detail[data-card]').forEach(function(art){{
+      var r = byName[art.getAttribute('data-card')];
+      if(!r) return;
+      var rate = art.querySelector('.pick-detail__rate');
+      if(rate) rate.textContent = '유지 ' + r.maintainRate.toFixed(2) + '% · 1년차 ' + r.firstYearRate.toFixed(2) + '%';
+      var net = art.querySelector('.pick-detail__net');
+      if(net) net.textContent = '연 순혜택 ' + fmt(r.annualNet) + ' · 1년차 ' + fmt(r.firstNet);
+    }});
   }}
   form.addEventListener('input', function(e){{ if(e.target.matches('input[data-cat]')) fmtInput(e.target); render(); }});
-  document.querySelectorAll('input[data-voucher-card]').forEach(function(i){{ i.addEventListener('input', function(){{ fmtInput(i); render(); }}); }});
+  document.querySelectorAll('input[data-voucher-card], input[data-cashback-card]').forEach(function(i){{ i.addEventListener('input', function(){{ fmtInput(i); render(); }}); }});
   voucherBox.addEventListener('change', render);
   document.getElementById('pick-calc').addEventListener('click', render);
   var presetBtn = document.getElementById('pick-preset');
