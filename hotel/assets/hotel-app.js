@@ -465,14 +465,13 @@
     });
   }
 
-  /* --------------------------------- 검색 → D1 달력 조회 · 웹큐 자동 등록 */
+  /* --------------------------------- 날짜 검색 → D1 월 달력 조회 · 누락 월만 웹큐 */
 
   /* 상단 검색(포인트 조회 · 주말숙박권)을 하면 그 도시 호텔들의 '체크인 월' 달력을
      D1 에서 먼저 확인한다.
-       · 24시간 안에 수집된 값(days[].date === checkIn)이 있으면 카드를 그 날짜 실데이터로 바꾼다.
-       · 없거나 24시간이 지난 값이면 POST /api/hotel/refresh-request 로 웹큐에 넣고,
-         수집이 끝나는 호텔부터 9초 간격으로 다시 읽어 카드에 반영한다.
-     새 검색·다른 탭 이동 시 타이머를 정리한다. */
+       · days[].date === checkIn 인 저장값이 있으면 신선도와 관계없이 그 날짜 값으로 바꾼다.
+       · 그 날짜가 아직 달력에 없으면 해당 호텔을 결과에서 빼고, 그 호텔-월만 웹큐에 넣는다.
+       · 이미 그 날짜 행이 있으면 24시간이 지났어도 그대로 표시하고 중복 요청하지 않는다. */
   var D1SYNC_POLL_MS = 9000;
   var D1SYNC_POLL_MAX = 40;      // 9초 × 40 ≈ 6분
   var D1SYNC = { timer: null, tries: 0, token: 0, ctx: "", month: "", checkIn: "", checkOut: "", adults: "2", codes: [], item: {} };
@@ -499,10 +498,11 @@
   }
 
   function d1Counts() {
-    var out = { applied: 0, stale: 0, queued: 0, waiting: 0, cooldown: 0, failed: 0, total: D1SYNC.codes.length };
+    var out = { applied: 0, missing: 0, stale: 0, queued: 0, waiting: 0, cooldown: 0, failed: 0, total: D1SYNC.codes.length };
     D1SYNC.codes.forEach(function (code) {
       var st = D1SYNC.item[code] || {};
       if (st.applied) out.applied += 1;
+      if (st.missing) out.missing += 1;
       if (st.stale && !st.applied) out.stale += 1;
       if (st.queued) { out.queued += 1; if (!st.applied) out.waiting += 1; }
       if (st.cooldown) out.cooldown += 1;
@@ -517,6 +517,7 @@
     var c = d1Counts();
     var bits = [];
     if (c.applied) bits.push("D1 실데이터 <b>" + c.applied + "</b>곳 반영");
+    if (c.missing) bits.push("선택 날짜 미공개 <b>" + c.missing + "</b>곳 제외");
     if (c.stale) bits.push("24시간 지난 값 <b>" + c.stale + "</b>곳");
     if (c.waiting) bits.push("웹큐 대기열 <b>" + c.waiting + "</b>건 등록됨 · 완료 시 자동 반영");
     if (c.cooldown || c.failed) bits.push("확인 실패 " + (c.cooldown + c.failed) + "곳");
@@ -529,6 +530,8 @@
     var root = $("#" + (ctx === "points" ? "points-cards" : "weekend-cards"));
     var el = root ? $('.hcard[data-code="' + code + '"]', root) : null;
     if (!el || !day) return false;
+    el.hidden = false;
+    el.removeAttribute("data-d1-missing");
     var standard = day.rewardType === "standard";
 
     var pts = $(".hcard__points", el);
@@ -567,6 +570,15 @@
     if (cashIn && day.cashKrw != null) cashIn.value = day.cashKrw;
     if (ptsIn && day.points != null) ptsIn.value = day.points;
     el.setAttribute("data-d1", day.date);
+    return true;
+  }
+
+  function hideD1MissingDay(ctx, code) {
+    var root = $("#" + (ctx === "points" ? "points-cards" : "weekend-cards"));
+    var el = root ? $('.hcard[data-code="' + code + '"]', root) : null;
+    if (!el) return false;
+    el.hidden = true;
+    el.setAttribute("data-d1-missing", D1SYNC.checkIn);
     return true;
   }
 
@@ -626,7 +638,8 @@
     var c = d1Counts();
     if (c.applied) {
       setSyncBox(ctx, "D1 실데이터 <b>" + c.applied + "</b>곳을 " + D1SYNC.checkIn + " 날짜 값으로 갱신했어요." +
-        (c.cooldown || c.failed ? " (확인 못 한 " + (c.cooldown + c.failed) + "곳은 잠시 뒤 다시 시도)" : ""), "ok");
+        (c.missing ? " 아직 공개되지 않은 " + c.missing + "곳은 결과에서 제외했습니다." : "") +
+        (c.cooldown || c.failed ? " (확인 못 한 " + (c.cooldown + c.failed) + "곳)" : ""), "ok");
     } else if (c.cooldown || c.failed) {
       setSyncBox(ctx, "D1 조회가 지금 막혀 있어 날짜별 값을 못 받았습니다. 잠시 뒤 [조회]를 다시 눌러 주세요.", "warn");
     } else {
@@ -634,7 +647,7 @@
     }
   }
 
-  /* 한 호텔 — D1 달력 조회 → (없으면) 웹큐 등록. 수집이 끝나면 다음 폴링에서 다시 읽는다. */
+  /* 한 호텔 — 선택 날짜가 있으면 즉시 표시, 없을 때만 그 호텔-월을 웹큐에 넣는다. */
   function syncOneHotel(code, run) {
     var ctx = D1SYNC.ctx;
     var st = D1SYNC.item[code];
@@ -651,12 +664,13 @@
       if (day) {
         var applied = applyD1Day(ctx, code, day, !fresh);
         if (!applied) { st.settled = true; return; }   // 이 목록에 없는 카드
-        if (fresh) { st.applied = true; st.settled = true; return; }
-        st.stale = true;   // 24시간 지난 값도 보여 주되, 새로 수집될 때까지 폴링한다
-      } else if (fresh) {
-        st.settled = true;   // 24시간 안에 확인됨 — 그 날짜 값만 없음(중복 요청 금지)
+        st.applied = true;
+        st.stale = !fresh;
+        st.settled = true;
         return;
       }
+      hideD1MissingDay(ctx, code);
+      st.missing = true;
       if (st.queued) return;  // 이미 웹큐에 있음 — 다음 폴링에서 다시 읽는다
       return HotelApi.requestCalendar(args).then(function (res) {
         if (!d1Alive(ctx, run)) return;
