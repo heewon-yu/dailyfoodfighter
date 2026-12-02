@@ -148,6 +148,17 @@ def main() -> int:
     check("연 사용액 0 → 피킹률 0", manual(0, 20000, 0, 0, 0)["maintainRate"] == 0)
     check("음수 입력 0 처리", manual(-100, -5, -1, -1, -1)["annualNet"] == 0)
 
+    print("\n[6-3-2] 부가혬택·달성보너스(6번째 칸)")
+    m0 = manual(12000000, 240000, 120000, 60000, 100000)
+    mb = manual(12000000, 240000, 120000, 60000, 100000, 50000)
+    check("보너스 반영 시 연 순혬택 +5만", mb["annualNet"] == m0["annualNet"] + 50000, str(mb["annualNet"]))
+    check("보너스 반영 연 순혬택 = 24만+6만+5만−12만 = 23만", mb["annualNet"] == 230000, str(mb["annualNet"]))
+    check("보너스 반영 1년차 순혬택 = 33만", mb["firstNet"] == 330000, str(mb["firstNet"]))
+    check("보너스가 유지 피킹률에 반영", abs(mb["maintainRate"] - 230000 / 12000000 * 100) < 1e-9, str(mb["maintainRate"]))
+    check("월 순수 피킹률은 보너스와 무관", abs(mb["monthlyRate"] - m0["monthlyRate"]) < 1e-12)
+    check("보너스 음수는 0 처리", manual(12000000, 240000, 120000, 60000, 100000, -90000)["annualNet"] == 180000)
+    check("보너스에 콤마 문자열 넣어도 계산", manual("12,000,000", "240,000", "120,000", "60,000", "100,000", "50,000")["annualNet"] == 230000)
+
     print("\n[6-4] 고액·여행·백화점 소비에서 호텔·프리미엄 노출")
     big = {k: 0 for k in DEFAULT_SCENARIO}
     big.update({"dept": 2000000, "overseas": 1000000, "general": 2000000, "online": 1000000})

@@ -4,9 +4,9 @@
 입력값을 바꾸면 다시 계산한다.
 
 계산(연간 기준)
-- 월 순수 결제 피킹률 = 월 할인·적립 ÷ 월 총사용액 × 100
-- 연간 유지 피킹률 = (월 할인·적립×12 + 연 바우처 − 연회비) ÷ (월 총사용액×12) × 100
-- 첫해 총 피킹률 = (월 할인·적립×12 + 연 바우처 + 신규 캐시백 − 연회비) ÷ (월 총사용액×12) × 100
+- 월 순수 결제 피킹률 = 월 할인·적립 ÷ 월 총사용금액 × 100
+- 연간 유지 피킹률 = (월 할인·적립×12 + 연 바우처 + 연 부가혜택·달성보너스 − 연회비) ÷ (월 총사용금액×12) × 100
+- 첫해 총 피킹률 = (월 할인·적립×12 + 연 바우처 + 연 부가혜택·달성보너스 + 신규 캐시백 − 연회비) ÷ (월 총사용금액×12) × 100
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from card_picking_data import CATEGORIES, FUEL_PRICE, MILE_VALUE, PRESET, RULES 
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
-CSS_VERSION = "3"
+CSS_VERSION = "4"
 
 DEFAULT_SCENARIO = {c["key"]: 0 for c in CATEGORIES}
 EXAMPLE = dict(PRESET)
@@ -181,11 +181,27 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     }
 
 
-def manual(year_spend, year_benefit, fee, voucher, cashback):
-    """연 단위 직접 계산. year_spend=연간 총사용액, year_benefit=연간 할인·적립 혜택."""
-    year_spend = max(0.0, float(year_spend or 0)); year_benefit = max(0.0, float(year_benefit or 0))
-    fee = max(0.0, float(fee or 0)); voucher = max(0.0, float(voucher or 0)); cashback = max(0.0, float(cashback or 0))
-    annual_net = year_benefit + voucher - fee
+def _num(v) -> float:
+    """'12,000,000' 같은 콤마 입력도 숫자로 받는다. 음수·빈칸은 0."""
+    if isinstance(v, str):
+        v = v.replace(",", "").strip()
+    try:
+        return max(0.0, float(v or 0))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def manual(year_spend, year_benefit, fee, voucher, cashback, bonus=0):
+    """연 단위 직접 계산. year_spend=연간 총사용금액, year_benefit=연간 할인·적립 혜택,
+    bonus=연간 부가혜택·달성보너스(원/년).
+
+    연 순혜택 = 연 혜택 + 연 바우처 + 부가혜택·달성보너스 − 연회비
+    1년차 순혜택 = 연 순혜택 + 신규 캐시백
+    """
+    year_spend = _num(year_spend); year_benefit = _num(year_benefit)
+    fee = _num(fee); voucher = _num(voucher); cashback = _num(cashback)
+    bonus = _num(bonus)
+    annual_net = year_benefit + voucher + bonus - fee
     first_net = annual_net + cashback
     return {
         "monthlyRate": (year_benefit / year_spend * 100) if year_spend else 0.0,
@@ -209,29 +225,6 @@ def short_won(n: float) -> str:
         v = n / 10000
         return (f"{v:.1f}만원".replace(".0만", "만")) if abs(v) < 100 else f"{n:,}원"
     return f"{n:,}원"
-
-
-def report(cards: list[dict], results: dict, include_voucher: bool, top: int = 5) -> str:
-    ranked = sorted(cards, key=lambda c: (-results[c["name"]]["monthlyRate"], -results[c["name"]]["monthly"]))[:top]
-    head = ('<div class="pick-report__head"><span>순위</span><span>카드</span><span>전월실적</span>'
-            '<span>월 혜택</span><span>연회비</span><span>피킹률</span></div>')
-    rows = []
-    for i, c in enumerate(ranked, 1):
-        r = results[c["name"]]
-        vtxt = (("변동 " if r["voucherVariable"] else "") + short_won(r["voucher"])) if r["voucher"] else ("미확인" if c["voucherNote"] else "0원")
-        rows.append(
-            f'<article class="pick-row{" pick-row--miss" if not r["met"] else ""}">'
-            f'<div class="pick-row__rank">{i}</div>'
-            f'<div class="pick-row__card"><strong>{esc(c["name"])}</strong><span>{esc(c["issuer"])}</span></div>'
-            f'<div class="pick-row__cell"><span class="k">전월실적</span><span class="v">{esc(c["preMonthText"])} 기준 · 인정 {short_won(r["counted"])} '
-            f'<b class="{"ok" if r["met"] else "ng"}">{"충족" if r["met"] else "미달"}</b></span></div>'
-            f'<div class="pick-row__cell"><span class="k">월 혜택</span><span class="v"><b>{short_won(r["monthly"])}</b></span></div>'
-            f'<div class="pick-row__cell"><span class="k">연회비</span><span class="v">{short_won(r["fee"]) if r["fee"] else "없음"}</span></div>'
-            f'<div class="pick-row__cell"><span class="k">피킹률</span><span class="v"><b>{r["monthlyRate"]:.2f}%</b></span></div>'
-            "</article>"
-        )
-    cap = f'예시 소비 월 {short_won(sum(EXAMPLE.values()))} · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM}'
-    return f'<div class="pick-report" role="table" aria-label="피킹률 TOP {top} 비교 장표"><p class="pick-report__cap">{cap}</p>{head}{"".join(rows)}</div>'
 
 
 def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | None = None) -> str:
@@ -275,41 +268,27 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
     )
 
 
-def evidence(cards: list[dict], results: dict, top: int = 5) -> str:
-    ranked = sorted(cards, key=lambda c: -results[c["name"]]["monthlyRate"])[:top]
-    blocks = []
-    for i, c in enumerate(ranked, 1):
-        r = results[c["name"]]
-        gain_rows = "".join(
-            f'<li>{esc(x["label"])} {won(x["spend"])} × {x["rate"]:g}% = {won(x["gain"])}'
-            + (f' <span class="pick-note">(월 한도 {won(x["cap"])} 가정)</span>' if x["capAssumed"] else f' <span class="pick-note">(월 한도 {won(x["cap"])} 확인)</span>')
-            + f' <span class="pick-note">— {esc(x["basis"])}</span></li>'
-            for x in r["rows"] if x["gain"] > 0
-        ) or "<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>"
-        excluded = ", ".join(esc(dict((k["key"], k["label"]) for k in CATEGORIES).get(k, k)) for k in c["perfExcluded"]) or "없음"
-        disc = f" · 할인 결제건 {won(r['discountDeduction'])} 실적 제외" if r["discountDeduction"] else ""
-        vlabel = ("변동 가치(숙박권 등) " if r["voucherVariable"] else "정액 ") + won(r["voucher"]) if r["voucher"] else ("바우처 금액 미확인" if c["voucherNote"] else "바우처 없음")
-        blocks.append(
-            f'<article class="cmp-card"><h3><span class="cmp-rank">{i}</span> {esc(c["name"])}'
-            f'<span class="cmp-issuer">{esc(c["issuer"])}</span></h3>'
-            '<dl class="pick-facts">'
-            f'<div><dt>전월실적</dt><dd>기준 {esc(c["preMonthText"])} · 실적 인정 {won(r["counted"])}'
-            f'{" (" + f"제외 {excluded}" + disc + ")" if (c["perfExcluded"] or r["discountDeduction"]) else ""}'
-            f' → <b>{"충족" if r["met"] else "미달"}</b></dd></div>'
-            f'<div><dt>이때 받는 혜택</dt><dd>월 할인·적립 {won(r["monthly"])}<ul class="pick-evidence">{gain_rows}</ul></dd></div>'
-            f'<div><dt>연 단위</dt><dd>연 바우처 {esc(vlabel)} · 연회비 {won(r["fee"]) if r["fee"] else "없음"} · '
-            f'신규 캐시백 {won(r["cashback"]) if r["cashback"] else "해당 없음(1년차 전용)"}</dd></div>'
-            f'<div><dt>피킹률</dt><dd>유지 {r["maintainRate"]:.2f}% · 1년차 {r["firstYearRate"]:.2f}% · '
-            f'월 순수 {r["monthlyRate"]:.2f}%</dd></div>'
-            f'<div><dt>순혜택</dt><dd>월 체감 {won(r["monthlyNet"])} · 연 {won(r["annualNet"])} · '
-            f'1년차 {won(r["firstYearNet"])}</dd></div>'
-            "</dl></article>"
-        )
-    return "".join(blocks)
+def voucher_block(c: dict, r: dict) -> str:
+    """바우처·숙박권·포인트 안내 — 값이나 안내문이 있는 카드만 넣는다."""
+    if not (r["voucher"] or c.get("voucherNote") or c.get("voucherItems")):
+        return '<div class="wide"><dt>바우처·숙박권·포인트</dt><dd><span class="pick-note">해당 없음 — 할인·적립 중심 카드</span></dd></div>'
+    if r["voucher"]:
+        kind = "변동 가치(숙박권·포인트)" if r["voucherVariable"] else "정액 바우처"
+        head = f'<b>{won(r["voucher"])}</b> <span class="pick-note">· {kind} · 연 1회 기준</span>'
+    else:
+        head = '<b>금액 미확인</b> <span class="pick-note">· 카드사 공지 확인</span>'
+    note = f'<span class="pick-sheet__vnote">{esc(c["voucherNote"])}</span>' if c.get("voucherNote") else ""
+    items = ""
+    if c.get("voucherItems"):
+        items = '<ul class="pick-sheet__vitems">' + "".join(
+            f'<li>{esc(x["item"])} — {won(x["value"])} <span class="pick-note">({esc(x["basis"])})</span></li>'
+            for x in c["voucherItems"]) + "</ul>"
+    return f'<div class="wide"><dt>바우처·숙박권·포인트</dt><dd>{head}{note}{items}</dd></div>'
 
 
-def details5(cards: list[dict], results: dict, top: int = 5) -> str:
-    ranked = sorted(cards, key=lambda c: -results[c["name"]]["monthlyRate"])[:top]
+def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
+    """카드 1장당 1개 통합 장표 — 피킹률·연회비·월/연 혜택·전월실적 인정액·바우처·장단점·유의사항."""
+    ranked = sorted(cards, key=lambda c: (-results[c["name"]]["monthlyRate"], -results[c["name"]]["monthly"]))[:top]
     label = {c["key"]: c["label"] for c in CATEGORIES}
     blocks = []
     for i, c in enumerate(ranked, 1):
@@ -320,30 +299,52 @@ def details5(cards: list[dict], results: dict, top: int = 5) -> str:
                 "out": "실적 제외 — 할인받은 이용금액 전체가 전월실적에서 빠집니다.",
                 "none": "실적 조건이 없는 카드입니다."}.get(
                     "none" if c["preMonth"] == 0 else ("out" if r["discountDeduction"] else "in"), "확인 필요")
-        caps = ", ".join(f"{label[k]} {won(v['cap'] if v['cap'] is not None else v['assumedCap'])}" + ("(가정)" if v["cap"] is None else "") for k, v in c["cats"].items()) or "확인된 월 한도 없음"
-        vcond = c["voucherNote"] or "바우처 없음"
-        vlist = ""
-        if c.get("voucherItems"):
-            vlist = "<ul class=\"pick-vitems\">" + "".join(
-                f'<li>{esc(x["item"])} — {won(x["value"])} <span class="pick-note">({esc(x["basis"])})</span></li>'
-                for x in c["voucherItems"]) + "</ul>"
-        cash = c["cashbackNote"] or "진행 중인 신규 발급 캐시백 없음(2026-12-02 확인)"
+        caps = ", ".join(
+            f"{label[k]} {won(v['cap'] if v['cap'] is not None else v['assumedCap'])}" + ("(가정)" if v["cap"] is None else "")
+            for k, v in c["cats"].items()) or "확인된 월 한도 없음"
+        cash = c["cashbackNote"] or f"진행 중인 신규 발급 캐시백 없음({card_data.CONFIRM} 확인)"
+        gain_rows = "".join(
+            f'<li>{esc(x["label"])} {won(x["spend"])} × {x["rate"]:g}% = {won(x["gain"])}'
+            + (f' <span class="pick-note">(월 한도 {won(x["cap"])} 가정)</span>' if x["capAssumed"] else f' <span class="pick-note">(월 한도 {won(x["cap"])} 확인)</span>')
+            + f' <span class="pick-note">— {esc(x["basis"])}</span></li>'
+            for x in r["rows"] if x["gain"] > 0
+        ) or "<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>"
+        counted_note = []
+        if c["perfExcluded"]:
+            counted_note.append("제외 " + ", ".join(esc(label.get(k, k)) for k in c["perfExcluded"]))
+        if r["discountDeduction"]:
+            counted_note.append(f"할인 결제건 {won(r['discountDeduction'])} 차감")
+        counted_note_html = f'<span class="pick-note">({esc(" · ".join(counted_note))})</span>' if counted_note else ""
+        cash_line = f'<br><span class="pick-note">1년차에 신규 캐시백 {won(r["cashback"])} 포함</span>' if r["cashback"] else ""
         blocks.append(
-            f'<article class="pick-detail" data-card="{esc(c["name"])}"><h3><span class="cmp-rank">{i}</span> {esc(c["name"])}'
-            f'<span class="cmp-issuer">{esc(c["issuer"])}</span>'
-            f'<span class="pick-detail__rate">유지 {r["maintainRate"]:.2f}% · 1년차 {r["firstYearRate"]:.2f}%</span></h3>'
-            '<div class="pick-detail__cols">'
-            f'<div class="pick-detail__pros"><h4>핵심 강점</h4><ul>{pros}</ul></div>'
-            '<div class="pick-detail__cons"><h4>유의사항</h4><ul>'
+            f'<article class="pick-sheet" data-card="{esc(c["name"])}">'
+            '<header class="pick-sheet__head">'
+            f'<span class="pick-sheet__rank">{i}</span>'
+            f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])}</p></div>'
+            f'<div class="pick-sheet__rate"><b>{r["monthlyRate"]:.2f}%</b><small>월 순수 피킹률</small></div>'
+            "</header>"
+            '<dl class="pick-sheet__grid">'
+            f'<div><dt>피킹률</dt><dd>월 순수 <b>{r["monthlyRate"]:.2f}%</b> · 유지 <b>{r["maintainRate"]:.2f}%</b> · 1년차 <b>{r["firstYearRate"]:.2f}%</b></dd></div>'
+            f'<div><dt>연회비</dt><dd>{won(r["fee"]) if r["fee"] else "없음"}</dd></div>'
+            f'<div><dt>월 혜택</dt><dd><b>{won(r["monthly"])}</b> <span class="pick-note">· 연 {won(r["monthly"] * 12)}</span></dd></div>'
+            f'<div><dt>연 혜택</dt><dd>연 순혜택 <b>{won(r["annualNet"])}</b> <span class="pick-note">· 월 체감 {won(r["monthlyNet"])}</span>'
+            f'<br><span class="pick-note">1년차 순혜택 {won(r["firstYearNet"])}</span>{cash_line}</dd></div>'
+            f'<div class="wide"><dt>전월실적 / 인정액</dt><dd>{esc(c["preMonthText"])} 기준 · 인정 <b>{won(r["counted"])}</b> '
+            f'<b class="{"ok" if r["met"] else "ng"}">{"충족" if r["met"] else "미달"}</b> {counted_note_html}</dd></div>'
+            f'{voucher_block(c, r)}'
+            "</dl>"
+            '<div class="pick-sheet__cols">'
+            f'<div class="pick-sheet__pros"><h4>장점</h4><ul>{pros}</ul></div>'
+            '<div class="pick-sheet__cons"><h4>유의사항</h4><ul>'
             f'<li><b>전월실적 제외</b> — {esc(outs)}</li>'
             f'<li><b>할인·적립 결제건</b> — {esc(disc)}</li>'
             f'<li><b>월 할인·적립 한도</b> — {esc(caps)}</li>'
-            f'<li><b>바우처·숙박권</b> — {esc(vcond)}</li>'
             f'<li><b>1년차 캐시백</b> — {esc(cash)}</li>'
-            "</ul></div></div></article>"
+            "</ul></div></div>"
+            f'<details class="pick-sheet__ev"><summary>항목별 산출 근거 보기</summary><ul class="pick-evidence">{gain_rows}</ul></details>'
+            "</article>"
         )
-    return "".join(blocks)
-
+    return "\n".join(blocks)
 
 def type_leaders(cards: list[dict], results: dict) -> str:
     labels = {"mileage": "마일리지", "hotel": "호텔", "travel": "여행·해외", "fuel": "주유", "shopping": "쇼핑",
@@ -421,13 +422,14 @@ def render(data: dict) -> str:
 <button type="button" role="tab" id="mtab-top5" aria-controls="mpanel-top5" aria-selected="false">🏆 소비패턴 TOP 5 추천</button>
 </div></div>
 <section class="topic-guide" id="mpanel-manual" role="tabpanel" aria-labelledby="mtab-manual"><h2>① 내 카드 직접 계산</h2>
-<p>지금 쓰는 카드의 월 사용액·월 혜택·연회비·바우처·신규 캐시백을 직접 넣으면 피킹률이 바로 계산됩니다.</p>
+<p>지금 쓰는 카드의 월 사용액·월 혜택·연회비·바우처·신규 캐시백·부가혜택을 직접 넣으면 피킹률이 바로 계산됩니다.</p>
 <div class="pick-grid pick-grid--manual">
-<label class="pick-field"><span>연간 총사용액(원)</span><input type="text" inputmode="numeric" id="m-spend" value="TOTAL"></label>
+<label class="pick-field"><span>연간 총사용금액(원)</span><input type="text" inputmode="numeric" id="m-spend" value="TOTAL"></label>
 <label class="pick-field"><span>연간 할인·적립 혜택(원)</span><input type="text" inputmode="numeric" id="m-benefit" value="360,000"></label>
 <label class="pick-field"><span>연회비(원/년)</span><input type="text" inputmode="numeric" id="m-fee" value="120,000"></label>
 <label class="pick-field"><span>연간 바우처 가치(원)</span><input type="text" inputmode="numeric" id="m-voucher" value="100,000"></label>
 <label class="pick-field"><span>신규 캐시백(원, 1년차)</span><input type="text" inputmode="numeric" id="m-cashback" value="150,000"></label>
+<label class="pick-field"><span>부가혜택·달성보너스(원/년)</span><input type="text" inputmode="numeric" id="m-bonus" value="0" placeholder="0"></label>
 </div>
 <div class="pick-result" id="m-result">
 <div><span>월 순수 피킹률</span><b id="m-r1">MS1</b></div>
@@ -439,19 +441,19 @@ def render(data: dict) -> str:
 </div>
 </section>
 """
-    _m = manual(example_total * 12, 360000, 120000, 100000, 150000)
+    _m = manual(example_total * 12, 360000, 120000, 100000, 150000, 0)
     manual_html = (manual_html.replace("TOTAL", f"{example_total * 12:,}")
                    .replace("MS1", f"{_m['monthlyRate']:.2f}%").replace("MS2", f"{_m['maintainRate']:.2f}%")
                    .replace("MS3", f"{_m['firstYearRate']:.2f}%").replace("MS4", won(_m['monthlyNet']))
                    .replace("MS5", won(_m['annualNet'])).replace("MS6", won(_m['firstNet'])))
 
     manual_js = """
-  var mIds = ['m-spend','m-benefit','m-fee','m-voucher','m-cashback'];
+    var mIds = ['m-spend','m-benefit','m-fee','m-voucher','m-cashback','m-bonus'];
   function mNum(id){ var el = document.getElementById(id); return el ? num(el.value) : 0; }
   function mCalc(){
     var spend = mNum('m-spend'), benefit = mNum('m-benefit'), fee = mNum('m-fee');
-    var voucher = mNum('m-voucher'), cash = mNum('m-cashback');
-    var annualNet = benefit + voucher - fee;
+    var voucher = mNum('m-voucher'), cash = mNum('m-cashback'), bonus = mNum('m-bonus');
+    var annualNet = benefit + voucher + bonus - fee;
     var firstNet = annualNet + cash;
     document.getElementById('m-r1').textContent = (spend ? benefit / spend * 100 : 0).toFixed(2) + '%';
     document.getElementById('m-r2').textContent = (spend ? annualNet / spend * 100 : 0).toFixed(2) + '%';
@@ -566,14 +568,10 @@ def render(data: dict) -> str:
 
 <div id="pick-live" class="pick-live" hidden></div></section>
 
-<section class="topic-guide" id="pick-static"><h2>기본 시나리오 결과 — 실질 피킹률 TOP 5</h2>
-<p>아래는 예시 소비(월 {won(total)}, 바우처 포함)로 계산한 비교 장표입니다. 자바스크립트 없이도 같은 결과를 볼 수 있습니다.</p>
-{report(cards, results, True, 5)}
-<h3 class="pick-sub">TOP 5 카드별 강점·유의사항</h3>
-{details5(cards, results, 5)}
-<details class="pick-more"><summary>산출 근거·전체 45장 순위 보기</summary>
-<h3>TOP 5 산출 근거</h3>
-{evidence(cards, results, 5)}
+<section class="topic-guide" id="pick-static"><h2>기본 시나리오 결과 — 카드별 통합 장표 TOP 5</h2>
+<p>아래는 예시 소비(월 {won(total)}, 바우처 포함)로 계산한 <strong>카드 1장당 1장의 통합 장표</strong>입니다. 피킹률·연회비·월 혜택·연 혜택·전월실적/인정액·바우처·숙박권·포인트 안내·장단점·유의사항을 한 블록에 모았습니다. 자바스크립트 없이도 같은 결과를 볼 수 있습니다.</p>
+{sheets(cards, results, 5)}
+<details class="pick-more"><summary>전체 45장 계산 결과·순위 보기</summary>
 <h3>전체 45장 계산 결과</h3>
 {table(cards, results, True, None)}
 <p class="pick-note">‘한도 가정 포함’은 카드 문구에 월 한도가 없어 카테고리 기본 한도를 적용한 카드입니다. 정확한 한도는 카드사 상품설명서를 확인하세요.</p>
@@ -596,7 +594,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 계산 가정(마일 1마일=15원, 주유 1,700원/L, 한도 미확인 시 카테고리 기본 한도, 숙박권 보수적 기준)은 화면에 표시했으며, 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">콘텐츠 검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=1" defer></script>
+<script src="/card/assets/picking.js?v=2" defer></script>
 </body></html>
 """
     return page

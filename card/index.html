@@ -62,6 +62,21 @@ body{
 .card-tabs button{font:inherit;cursor:pointer;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-line);background:#fff;color:var(--ink-2);font-weight:800;font-size:14.5px}
 .card-tabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
 .card-tabs button:focus-visible{outline:3px solid var(--gold-600);outline-offset:2px}
+/* 주제별로 골라 보기 — 기본 접힘 아코디언(2026-12-02). 접혀 있어도 링크는 HTML에 남아 SEO 크롤링에 문제 없음 */
+.card-topics{margin:16px 0 0;border:1px solid var(--gold-line);border-radius:14px;background:var(--gold-soft);overflow:hidden}
+.card-topics > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;cursor:pointer;list-style:none;min-height:48px}
+.card-topics > summary::-webkit-details-marker{display:none}
+.card-topics > summary::marker{content:""}
+.card-topics > summary h2{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;line-height:1.35;color:var(--gold-700)}
+.card-topics > summary h2 small{font-size:11.5px;font-weight:800;color:var(--ink-3);background:#fff;border:1px solid var(--gold-line);border-radius:999px;padding:2px 8px}
+.card-topics > summary::after{content:"▾";font-size:13px;line-height:1;color:var(--gold-700);transition:transform .2s ease}
+.card-topics[open] > summary::after{transform:rotate(180deg)}
+.card-topics[open] > summary{border-bottom:1px solid var(--gold-line-2)}
+.card-topics > summary:focus-visible{outline:3px solid var(--gold-600);outline-offset:-3px;border-radius:14px}
+.card-topics__body{padding:12px 16px 15px;animation:cardFoldIn .22s ease}
+.card-topics__body.src-list{margin:0}
+@keyframes cardFoldIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card-topics__body{animation:none}.card-topics > summary::after{transition:none}}
 .card-panel{margin-top:18px}
 .card-panel[hidden]{display:none}
 .card-main :focus-visible{outline:3px solid var(--gold-600);outline-offset:2px}
@@ -145,7 +160,10 @@ body{
   .card-main{padding:12px 12px 44px}
   .card-head{font-size:11.5px}
   .card-head span{display:none}
-  .card-tabs button{flex:1 1 0;min-height:52px;font-size:13px;padding:8px 10px}
+  .card-tabs button{min-height:52px;font-size:13px;padding:8px 10px}
+  .card-topics > summary{padding:11px 13px}
+  .card-topics > summary h2{font-size:14px}
+  .card-topics__body{padding:11px 13px 13px}
   .plat-grid{grid-template-columns:1fr;gap:10px}
   .plat-card{padding:13px 14px}
   .plat-card__big{font-size:20px}
@@ -242,7 +260,10 @@ body{
     </div>
   </div>
 
-  <nav class="card-notice" aria-labelledby="card-search-topics" style="display:block"><h2 id="card-search-topics" style="margin:0 0 8px;font-size:16px">주제별로 골라 보기</h2><div class="src-list"><a href="/card/cashback/">신용카드 캐시백 비교</a><a href="/card/events/">신용카드 발급 이벤트</a><a href="/card/benefits/">신용카드 혜택 비교</a><a href="/card/mileage/">대한항공 마일리지 카드</a><a href="/card/maintenance/">아파트관리비 할인 카드</a><a href="/card/no-spending/">전월실적 없는 신용카드</a><a href="/card/lounge/">공항라운지 무료 카드</a><a href="/card/hotel/">호텔 혜택 신용카드</a><a href="/card/travel/">해외결제 추천 카드</a><a href="/card/oil/">주유 할인 카드</a><a href="/card/premium/">프리미엄 신용카드</a><a href="/card/telecom/">통신비 할인 카드</a><a href="/card/performance/">전월실적 포함·제외</a></div></nav>
+  <details class="card-topics">
+    <summary><h2 id="card-search-topics">주제별로 골라 보기 <small>13개 주제</small></h2></summary>
+    <nav class="card-topics__body src-list" aria-labelledby="card-search-topics"><a href="/card/cashback/">신용카드 캐시백 비교</a><a href="/card/events/">신용카드 발급 이벤트</a><a href="/card/benefits/">신용카드 혜택 비교</a><a href="/card/mileage/">대한항공 마일리지 카드</a><a href="/card/maintenance/">아파트관리비 할인 카드</a><a href="/card/no-spending/">전월실적 없는 신용카드</a><a href="/card/lounge/">공항라운지 무료 카드</a><a href="/card/hotel/">호텔 혜택 신용카드</a><a href="/card/travel/">해외결제 추천 카드</a><a href="/card/oil/">주유 할인 카드</a><a href="/card/premium/">프리미엄 신용카드</a><a href="/card/telecom/">통신비 할인 카드</a><a href="/card/performance/">전월실적 포함·제외</a></nav>
+  </details>
   <div class="card-tabs-row">
   <nav class="card-tabs" role="tablist" aria-label="이달의 카드지도 항목">
     <button type="button" role="tab" id="tabbtn-issue" aria-controls="tab-issue" aria-selected="true" tabindex="0">🎁 이달의 발급 혜택</button>
@@ -1174,11 +1195,17 @@ body{
 .svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
 .svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.svc-faq{margin-top:34px;padding:0 16px;font-size:14.5px}.svc-faq__item{padding:12px 13px}}
-.card-tabs-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 0}
-.card-tabs-row .card-tabs{margin:0}
+.card-tabs-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:20px 0 0}
+.card-tabs-row .card-tabs{margin:0;display:flex;gap:8px;flex-wrap:wrap}
 .card-tabs-row .card-tab-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-line);background:#fff;color:var(--ink-2);font-weight:800;font-size:14.5px;line-height:1.2;text-decoration:none;white-space:nowrap}
 .card-tabs-row .card-tab-link:hover{background:var(--gold-soft);border-color:var(--gold-600);color:var(--gold-700)}
-@media(max-width:480px){.card-tabs-row .card-tab-link{min-height:44px;padding:9px 13px;font-size:13.5px}}
+/* 모바일: 세 버튼을 3등분 그리드로 — 줄바꿈 없이 같은 높이·크기(2026-12-02) */
+@media(max-width:640px){
+  .card-tabs-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .card-tabs-row .card-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-column:span 2}
+  .card-tabs-row .card-tabs button,.card-tabs-row .card-tab-link{display:inline-flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:52px;padding:7px 3px;border-radius:14px;font-size:clamp(10.5px,2.85vw,12.5px);line-height:1.25;letter-spacing:-.03em;white-space:nowrap;text-align:center}
+}
+@media(max-width:360px){.card-tabs-row .card-tabs button,.card-tabs-row .card-tab-link{font-size:10px;padding:6px 2px;letter-spacing:-.04em}}
 </style>
 <section class="svc-faq" id="svc-faq" aria-labelledby="svc-faq-title">
   <div class="svc-faq__inner">
