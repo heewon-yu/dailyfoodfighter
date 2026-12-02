@@ -337,7 +337,7 @@ def faq() -> list[tuple[str, str]]:
         ("할인받은 결제가 실적에서 빠지는 카드는 어떻게 반영하나요?",
          "카드별로 할인받은 결제가 실적에 포함되는지 구분해 두었습니다. 실적에서 빠지는 카드는 계산된 할인액만큼 실적 인정액을 줄이고, 그 결과로 실적 충족 여부를 다시 판정합니다. 카드사 약관에 따라 다르므로 카드 상세의 ‘할인·적립 결제건’ 표기를 함께 확인하세요."),
         ("월 한도가 확인되지 않은 카드는 어떻게 계산하나요?",
-         "확인된 할인율만 적용하고, 월 한도는 카테고리별 기본 가정 한도(관리비 1만원, 통신 5천원, 주유 1만원, 쇼핑 2만원, 교통 5천원, 해외 3만원, 기타 1만원)를 적용합니다. 표의 ‘한도 가정 포함’ 표시와 산출 근거에서 구분해 확인할 수 있습니다."),
+         "확인된 할인율만 적용하고, 월 한도는 항목별 가정 한도(관리비·공과금·통신 각 5천원, 대중교통·카페·편의점·구독·외식·배달 각 5천원, 온라인쇼핑·마트·백화점 각 1만원, 주유 1만원, 해외결제 3만원, 기타 1만원)를 적용합니다. 산출 근거에 ‘한도 가정’으로 표시되며, 카드사 통합 한도가 있는 항목은 묶어서 계산합니다."),
         ("숙박권처럼 가치가 달라지는 바우처는 어떻게 계산하나요?",
          "호텔 무료숙박권·마일리지 바우처는 ‘변동 가치(숙박권)’로 표시하고 보수적 기준값(10만~30만원)을 기본으로 넣습니다. 사용자가 실제 사용할 호텔·시기를 기준으로 예상 가치를 직접 수정하면 그 값으로 다시 계산합니다."),
         ("신규 발급 캐시백은 왜 따로 표시하나요?",
@@ -352,6 +352,25 @@ def render(data: dict) -> str:
     results = {c["name"]: evaluate(c, EXAMPLE, True) for c in cards}
     results_no_voucher = {c["name"]: evaluate(c, EXAMPLE, False) for c in cards}
 
+    mode_js = """
+<script>
+(function(){
+  var m = document.getElementById('mpanel-manual');
+  var t = document.getElementById('mpanel-top5');
+  var b1 = document.getElementById('mtab-manual');
+  var b2 = document.getElementById('mtab-top5');
+  function sel(manual){
+    if(m) m.hidden = !manual;
+    if(t) t.hidden = manual;
+    if(b1) b1.setAttribute('aria-selected', manual ? 'true' : 'false');
+    if(b2) b2.setAttribute('aria-selected', manual ? 'false' : 'true');
+  }
+  if(b1) b1.addEventListener('click', function(){ sel(true); });
+  if(b2) b2.addEventListener('click', function(){ sel(false); });
+  sel(true);
+})();
+</script>
+"""
     example_total = sum(EXAMPLE.values())
     manual_html = """
 <div class="pick-modebar"><span class="pick-modebar__title">피킹률 계산기</span>
@@ -488,7 +507,7 @@ def render(data: dict) -> str:
 <p class="air-hero__meta"><span>비공식 계산 도구</span><span>{esc(data["confirmDateText"])}</span><span>신용카드만 · 체크카드 제외</span><a href="/editorial-policy/">검증 기준</a></p></header>
 
 {manual_html}
-<div id="mpanel-top5" role="tabpanel" aria-labelledby="mtab-top5">
+<div id="mpanel-top5" role="tabpanel" aria-labelledby="mtab-top5" hidden>
 <section class="topic-guide"><h2>이 계산기가 다른 점</h2>
 <ul>
 <li><strong>전월실적을 결제 항목별로 판정</strong> — 카드마다 실적에서 빠지는 항목(관리비·세금·교통 등)이 달라, 입력한 소비에서 그 항목을 빼고 실적 충족 여부를 계산합니다.</li>
@@ -671,6 +690,8 @@ def render(data: dict) -> str:
   }});
 {manual_js}
 }})();
+</script>
+{mode_js}
 </script>
 </body></html>
 """
