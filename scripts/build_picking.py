@@ -440,7 +440,7 @@ def render(data: dict) -> str:
 </section>
 """
     _m = manual(example_total * 12, 360000, 120000, 100000, 150000)
-    manual_html = (manual_html.replace("TOTAL", f"{example_total:,}")
+    manual_html = (manual_html.replace("TOTAL", f"{example_total * 12:,}")
                    .replace("MS1", f"{_m['monthlyRate']:.2f}%").replace("MS2", f"{_m['maintainRate']:.2f}%")
                    .replace("MS3", f"{_m['firstYearRate']:.2f}%").replace("MS4", won(_m['monthlyNet']))
                    .replace("MS5", won(_m['annualNet'])).replace("MS6", won(_m['firstNet'])))
@@ -566,7 +566,7 @@ def render(data: dict) -> str:
 
 <div id="pick-live" class="pick-live" hidden></div></section>
 
-<section class="topic-guide"><h2>기본 시나리오 결과 — 실질 피킹률 TOP 5</h2>
+<section class="topic-guide" id="pick-static"><h2>기본 시나리오 결과 — 실질 피킹률 TOP 5</h2>
 <p>아래는 예시 소비(월 {won(total)}, 바우처 포함)로 계산한 비교 장표입니다. 자바스크립트 없이도 같은 결과를 볼 수 있습니다.</p>
 {report(cards, results, True, 5)}
 <h3 class="pick-sub">TOP 5 카드별 강점·유의사항</h3>

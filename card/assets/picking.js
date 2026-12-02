@@ -110,6 +110,8 @@
     if (out) {
       out.innerHTML = sheet(res.slice(0, 5)) + detail(res.slice(0, 5));
       out.hidden = false;
+      var st = q("pick-static");
+      if (st) st.hidden = true;
     }
   }
 
