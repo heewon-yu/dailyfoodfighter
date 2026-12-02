@@ -308,6 +308,8 @@
     if (e) e.preventDefault();
     var err = $("#points-error");
     err.hidden = true;
+    var hint = $("#points-idle");
+    if (hint) hint.hidden = true;
     var f = state.points;
     f.region = $("#p-region").value;
     f.city = $("#p-city").value;
@@ -362,6 +364,8 @@
     if (e) e.preventDefault();
     var err = $("#weekend-error");
     err.hidden = true;
+    var hint = $("#weekend-idle");
+    if (hint) hint.hidden = true;
     var f = state.weekend;
     f.region = $("#w-region").value;
     f.city = $("#w-city").value;
@@ -1526,8 +1530,7 @@
       renderDirectory();
       $("#data-status").textContent = (obsStamp(state.meta) || "") + " 기준";
 
-      if (state.tab === "points") runPointsQuery();
-      if (state.tab === "weekend") runWeekendQuery();
+      /* 처음 들어오면 검색 폼만 보여 준다 — 결과 카드·요약·D1 동기화는 [조회]를 눌렀을 때만. */
     }).catch(function (err) {
       $("#data-status").textContent = "데이터를 불러오지 못했습니다";
       var box = $("#load-error");

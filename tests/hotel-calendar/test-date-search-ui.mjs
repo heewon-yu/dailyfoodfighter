@@ -76,5 +76,24 @@ has(code.slice(calendarStart, code.indexOf('function calQueued(', calendarStart)
   'HotelApi.requestCalendar',
   'only the explicit monthly calendar may enqueue a refresh on demand');
 
+/* 처음 진입 시에는 검색 폼만 보인다 — [조회] 전에는 결과·요약·D1 동기화가 없다. */
+const initStart = code.indexOf('function init()');
+assert.ok(initStart > 0, 'init exists');
+const initBody = code.slice(initStart, code.indexOf('if (document.readyState', initStart));
+assert.ok(!initBody.includes('runPointsQuery('), 'init does not run the points query by itself');
+assert.ok(!initBody.includes('runWeekendQuery('), 'init does not run the weekend query by itself');
+assert.ok(!initBody.includes('startD1Sync('), 'init does not start D1 sync before a search');
+assert.equal(count(code, 'startD1Sync("'), 2, 'D1 sync starts only from the two query handlers');
+has(code, '$("#form-points").addEventListener("submit", runPointsQuery)',
+  'the [조회] submit still runs the points query');
+has(code, '$("#form-weekend").addEventListener("submit", runWeekendQuery)',
+  'the [조회] submit still runs the weekend query');
+has(code, 'var hint = $("#points-idle")', 'the points idle hint is cleared on search');
+has(code, 'var hint = $("#weekend-idle")', 'the weekend idle hint is cleared on search');
+has(html, 'id="points-idle"', 'the points tab shows an idle guide before a search');
+has(html, 'id="weekend-idle"', 'the weekend tab shows an idle guide before a search');
+has(html, 'id="points-result" aria-live="polite" hidden', 'points results start hidden');
+has(html, 'id="weekend-result" aria-live="polite" hidden', 'weekend results start hidden');
+
 console.log('PASS: date search keeps cards while queued, excludes only dates Hilton has not opened, '
-  + 'keeps summary badges in sync and prints KST timestamps');
+  + 'keeps summary badges in sync, prints KST timestamps and waits for [조회] on first load');
