@@ -49,7 +49,10 @@ sitemap: false
 - https://dailyfoodfighter.com/hotel/weekend-reward/ — 주말숙박권(Standard Room Reward) 사용 가능 호텔 찾기
 - 데이터 특징: 월도프 아스토리아·콘래드·LXR 등 힐튼 하이엔드 브랜드 119곳, 향후 30일 이내 최저가 기준, 매일 자동 갱신. 1포인트 가치는 (세금 포함 현금가 − 포인트 결제 추가비용) ÷ 필요 포인트로 계산합니다.
 
-### 이달의 카드지도 (공식 주소: https://dailyfoodfighter.com/card/)
+### 이달의 카드지도 — 카드 캐시백 비교 사이트·신용카드 혜택 비교 (공식 주소: https://dailyfoodfighter.com/card/)
+- 한국 신용카드 신규 발급 캐시백 이벤트를 비교하는 무료 비공식 사이트. 회원가입 없이 플랫폼별 기본 캐시백, 연회비 차감 순혜택, 추가 조건과 전월실적 포함·제외 및 할인 결제 인정 여부를 확인할 수 있습니다.
+- 비교 범위: 네이버페이·카카오페이·아정당·카드고릴라·뱅크샐러드, 삼성월렛·케이뱅크·카드사 다이렉트의 확인된 이벤트.
+- 비교·출처 기준: https://dailyfoodfighter.com/editorial-policy/ · 본문의 최종 확인일과 공식 이벤트 조건을 함께 확인하세요. 캐시백 지급은 보장되지 않으며 포인트·상품권과 현금은 구별합니다.
 - https://dailyfoodfighter.com/card/cashback/ — 신용카드 캐시백 비교: 기본 캐시백, 추가 조건부 포인트, 연회비를 구분해 카드사와 플랫폼별 혜택을 비교합니다.
 - https://dailyfoodfighter.com/card/events/ — 신용카드 발급 이벤트: 신규 발급 자격, 응모, 이용금액, 지급일과 환수 조건을 확인합니다.
 - https://dailyfoodfighter.com/card/benefits/ — 신용카드 혜택 비교: 소비 유형별 할인·적립, 연회비, 전월실적과 월 한도를 비교합니다.

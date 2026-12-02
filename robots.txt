@@ -12,6 +12,7 @@ Allow: /
 Allow: /map/
 Allow: /air/
 Allow: /cal/
+Allow: /card/
 Allow: /games/
 Allow: /benefits/
 Allow: /hotel/
