@@ -11,7 +11,7 @@ sitemap: false
 - 주소: https://dailyfoodfighter.com
 - 언어: 한국어(기본), 영어 블로그 /en/
 - 성격: 개인이 직접 만들고 운영하는 비공식 참고 도구 모음입니다. 항공·호텔·카드사·정부의 공식 서비스가 아니며, 예약·발급·결제를 대행하지 않습니다.
-- 갱신: 2026-11-30 기준 확인. 마일지도·힐튼포숙지도·경제지표지도·이달의 카드지도는 데이터를 주기적으로 다시 수집해 갱신합니다.
+- 갱신: 2026-12-02 기준 확인. 마일지도·힐튼포숙지도·경제지표지도·이달의 카드지도는 데이터를 주기적으로 다시 수집해 갱신합니다.
 - 연락: https://dailyfoodfighter.com/contact/ · 콘텐츠 작성 원칙: https://dailyfoodfighter.com/editorial-policy/ · 개인정보처리방침: https://dailyfoodfighter.com/privacy/
 
 ## 핵심 웹 메뉴 (10개)
