@@ -392,8 +392,7 @@ def render(data: dict) -> str:
 <a class="dff-home-back" href="/card/">← 이달의 카드지도</a>
 <header class="air-hero"><p class="air-hero__eyebrow">DAILY CARDS · 피킹률 계산기</p>
 <h1>신용카드 피킹률 계산기 — 내 소비로 TOP 5</h1>
-<p class="air-hero__kw">신용카드 피킹률 · 전월실적 포함/제외 · 할인 결제건 실적 인정 · 바우처·숙박권 가치</p>
-<p>전월실적 포함·제외와 할인·적립 결제의 실적 인정까지 반영해 연간 순혜택이 큰 신용카드 5장을 계산합니다.</p>
+<p>전월실적 포함·제외와 할인·적립 결제의 실적 인정, 바우처·숙박권 가치, 1년차 캐시백까지 반영해 연간 순혜택이 큰 신용카드 5장을 계산합니다.</p>
 <p class="air-hero__meta"><span>비공식 계산 도구</span><span>{esc(data["confirmDateText"])}</span><span>신용카드만 · 체크카드 제외</span><a href="/editorial-policy/">검증 기준</a></p></header>
 
 <section class="topic-guide"><h2>이 계산기가 다른 점</h2>

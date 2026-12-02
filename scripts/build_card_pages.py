@@ -393,7 +393,6 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
     hero = (
         f'<header class="air-hero"><p class="air-hero__eyebrow">{esc(cfg["eyebrow"])}</p>'
         f"<h1>{esc(cfg['h1'])}</h1>"
-        f'<p class="air-hero__kw">{esc(cfg["kw"])}</p>'
         f"<p>{esc(cfg['lead'])}</p>"
         f'<p class="air-hero__meta"><span>비공식 참고용 비교 도구</span><span>{esc(data["confirmDateText"])}</span>'
         f'<a href="/editorial-policy/">검증 기준</a></p></header>'

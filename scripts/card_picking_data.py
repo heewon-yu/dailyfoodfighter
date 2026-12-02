@@ -78,9 +78,11 @@ RULES = {
         "overseas": {"rate": 1.0, "cap": None, "basis": "해외 결제 적립 + 환율 100% 우대·수수료 면제"},
     },
     "신한카드 Deep Oil": {
-        "fuel": {"rate": 10.0, "cap": 10000, "basis": "4개 정유사 주유 10% 할인(주유·차량서비스)"},
-        "shopping": {"rate": 5.0, "cap": 5000, "basis": "편의점·커피 5% 할인"},
-        "transit": {"rate": 5.0, "cap": 5000, "basis": "커피·택시 5% 할인"},
+        "fuel": {"rate": 10.0, "cap": 15000, "basis": "선택 정유사 주유 10% 할인(30만원 구간 월 15만원 이용 한도)"},
+        "shopping": {"rate": 5.0, "cap": 7500, "basis": "편의점·커피 5% 할인(통합 한도)"},
+        "transit": {"rate": 5.0, "cap": 7500, "basis": "커피·택시 5% 할인(통합 한도)"},
+        "perfExcluded": ["fuel"],
+        "perfExcludedNote": "주유·LPG 이용금액은 전월실적 제외(신한카드 안내)",
     },
     "굿데이카드": {
         "fuel": {"rate": 3.5, "cap": 10000, "basis": "리터당 60원(1,700원/L 가정 시 3.5%)"},
