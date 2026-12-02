@@ -23,7 +23,7 @@ from card_picking_data import CATEGORIES, FUEL_PRICE, MILE_VALUE, PRESET, RULES 
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
-CSS_VERSION = "4"
+CSS_VERSION = "5"
 
 DEFAULT_SCENARIO = {c["key"]: 0 for c in CATEGORIES}
 EXAMPLE = dict(PRESET)
