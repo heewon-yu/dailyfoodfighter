@@ -92,12 +92,28 @@ def build_cards(data: dict) -> list[dict]:
     return out
 
 
-def voucher_of(card: dict, overrides: dict | None = None) -> int:
+HIGH_SPEND = 1500000   # 월 총사용액 기준(숙박권 기본값 적용 하한)
+HIGH_OVERSEAS = 300000 # 월 해외결제 기준
+
+
+def voucher_default(card: dict, spends: dict) -> tuple[int, str]:
+    """바우처 기본값과 산출 근거. 사용자가 입력하면 그 값이 우선한다."""
     if card["voucherVariable"]:
-        if overrides and card["name"] in overrides:
-            return max(0, overrides[card["name"]])
-        return card["voucherConservative"]
-    return card["voucherFixed"]
+        total = sum(max(0, v or 0) for v in spends.values())
+        overseas = max(0, spends.get("overseas", 0) or 0)
+        if total >= HIGH_SPEND or overseas >= HIGH_OVERSEAS:
+            return card["voucherConservative"], f"숙박권 보수 기준 {card['voucherConservative']:,}원(고액·해외 소비 기준) · 수정 가능"
+        return 0, "숙박권 변동 가치 — 소액 생활비 기준 0원(고액·해외 소비 시 자동 반영) · 수정 가능"
+    if card["voucherFixed"]:
+        return card["voucherFixed"], f"정액 바우처 {card['voucherFixed']:,}원(공식 기준) · 수정 가능"
+    return 0, "바우처 없음"
+
+
+def voucher_of(card: dict, overrides: dict | None = None, spends: dict | None = None) -> int:
+    if overrides and card["name"] in overrides:
+        return max(0, overrides[card["name"]])
+    val, _ = voucher_default(card, spends or {})
+    return val
 
 
 def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | None = None,
@@ -142,7 +158,12 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     if not met:
         rows = [dict(x, gain=0.0) for x in rows]
     fee = card["annualFee"]
-    voucher = voucher_of(card, overrides) if include_voucher else 0
+    voucher, voucher_basis = voucher_default(card, spends)
+    if overrides and card["name"] in overrides:
+        voucher = max(0, overrides[card["name"]])
+        voucher_basis = f"직접 입력 {voucher:,}원"
+    if not include_voucher:
+        voucher, voucher_basis = 0, "바우처 미반영"
     annual_benefit = monthly_met * 12
     annual_net = annual_benefit + voucher - fee
     cashback = card["cashback"]
@@ -153,7 +174,7 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     return {
         "monthly": monthly_met, "monthlyRaw": monthly, "rows": rows,
         "counted": counted, "excludedSum": excluded_sum, "discountDeduction": discount_deduction,
-        "met": met, "fee": fee, "voucher": voucher, "voucherVariable": card["voucherVariable"],
+        "met": met, "fee": fee, "voucher": voucher, "voucherVariable": card["voucherVariable"], "voucherBasis": voucher_basis,
         "cashback": cashback, "annualNet": annual_net, "firstYearNet": first_year_net,
         "monthlyNet": annual_net / 12,
         "monthlyRate": (monthly_met / total_spend * 100) if total_spend else 0,
@@ -310,8 +331,8 @@ def details5(cards: list[dict], results: dict, top: int = 5) -> str:
             f'<article class="pick-detail" data-card="{esc(c["name"])}"><h3><span class="cmp-rank">{i}</span> {esc(c["name"])}'
             f'<span class="cmp-issuer">{esc(c["issuer"])}</span>'
             f'<span class="pick-detail__rate">유지 {r["maintainRate"]:.2f}% · 1년차 {r["firstYearRate"]:.2f}%</span></h3>'
-            f'<div class="pick-detail__inputs"><label>바우처 가치(원/년) <input type="text" inputmode="numeric" data-voucher-card="{esc(c["name"])}" value="{r["voucher"]:,}" placeholder="0"></label>'
-            f'<label>신규 캐시백(원, 1년차) <input type="text" inputmode="numeric" data-cashback-card="{esc(c["name"])}" value="{r["cashback"]:,}" placeholder="0"></label>'
+            f'<div class="pick-detail__inputs"><label>바우처 가치(원/년) <input type="text" inputmode="numeric" data-voucher-card="{esc(c["name"])}" value="" placeholder="{r["voucher"]:,}"></label>'
+            f'<label>신규 캐시백(원, 1년차) <input type="text" inputmode="numeric" data-cashback-card="{esc(c["name"])}" value="" placeholder="{r["cashback"]:,}"></label>'
             f'<span class="pick-detail__net">연 순혜택 {won(r["annualNet"])} · 1년차 {won(r["firstYearNet"])}</span></div>'
             '<div class="pick-detail__cols">'
             f'<div class="pick-detail__pros"><h4>핵심 강점</h4><ul>{pros}</ul></div>'
@@ -615,16 +636,21 @@ def render(data: dict) -> str:
   }}
   function readCashbacks(){{
     var m = {{}};
-    document.querySelectorAll('input[data-cashback-card]').forEach(function(i){{ m[i.getAttribute('data-cashback-card')] = num(i.value); }});
+    document.querySelectorAll('input[data-cashback-card]').forEach(function(i){{ if(String(i.value).trim()) m[i.getAttribute('data-cashback-card')] = num(i.value); }});
     return m;
   }}
   function readVouchers(){{
     var m = {{}};
-    document.querySelectorAll('input[data-voucher-card]').forEach(function(i){{ m[i.getAttribute('data-voucher-card')] = num(i.value); }});
+    document.querySelectorAll('input[data-voucher-card]').forEach(function(i){{ if(String(i.value).trim()) m[i.getAttribute('data-voucher-card')] = num(i.value); }});
     return m;
   }}
-  function voucherOf(card, ov){{
-    if(card.voucherVariable) return (card.name in ov) ? ov[card.name] : card.voucherConservative;
+  function voucherOf(card, ov, spends){{
+    if(card.name in ov) return ov[card.name];
+    if(card.voucherVariable){{
+      var total = 0; Object.keys(spends).forEach(function(k){{ total += spends[k] || 0; }});
+      var ovs = spends.overseas || 0;
+      return (total >= 1500000 || ovs >= 300000) ? card.voucherConservative : 0;
+    }}
     return card.voucherFixed || 0;
   }}
   function calc(card, spends, withVoucher, ov, cb){{
@@ -650,7 +676,7 @@ def render(data: dict) -> str:
     if(card.discountCounts === false) {{ disc = monthly; counted -= monthly; }}
     var met = counted >= card.preMonth;
     var monthlyMet = met ? monthly : 0;
-    var v = withVoucher ? voucherOf(card, ov) : 0;
+    var v = withVoucher ? voucherOf(card, ov, spends) : 0;
     var annualNet = monthlyMet * 12 + v - card.annualFee;
     var cash = (cb && (card.name in cb)) ? cb[card.name] : (card.cashback || 0);
     var firstNet = annualNet + cash;
