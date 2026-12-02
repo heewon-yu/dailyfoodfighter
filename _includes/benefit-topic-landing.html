@@ -84,17 +84,9 @@
     <p>같은 주제라도 지자체 사업은 지역마다 다릅니다. 거주 지역을 선택하면 그 지역 공고가 함께 표시됩니다.</p>
     <ul class="bt-chips">
       <li><a href="/benefits/?topic={{ t.topic }}{% if t.facet %}&amp;facet={{ t.facet }}{% endif %}">전국</a></li>
-      <li><a href="/benefits/region/seoul/">서울</a></li>
-      <li><a href="/benefits/region/gyeonggi/">경기</a></li>
-      <li><a href="/benefits/region/incheon/">인천</a></li>
-      <li><a href="/benefits/region/busan/">부산</a></li>
-      <li><a href="/benefits/region/daegu/">대구</a></li>
-      <li><a href="/benefits/region/daejeon/">대전</a></li>
-      <li><a href="/benefits/region/gwangju/">광주</a></li>
-      <li><a href="/benefits/region/ulsan/">울산</a></li>
-      <li><a href="/benefits/region/sejong/">세종</a></li>
-      <li><a href="/benefits/region/gangwon/">강원</a></li>
-      <li><a href="/benefits/region/jeju/">제주</a></li>
+      {% for pair in site.data.benefit_regions %}{% assign rkey = pair[0] %}{% assign rgn = pair[1] %}
+      <li><a href="/benefits/region/{{ rkey }}/">{{ rgn.short | escape }}</a></li>
+      {% endfor %}
     </ul>
   </section>
 
