@@ -170,3 +170,5 @@
 .pick-result b{display:block;margin-top:3px;font-size:18px;color:var(--navy);letter-spacing:-.01em}
 @media(max-width:760px){.pick-grid--manual{grid-template-columns:1fr 1fr}.pick-result{grid-template-columns:1fr 1fr}.seg button{font-size:12px;padding:7px 10px}}
 @media(max-width:420px){.pick-grid--manual{grid-template-columns:1fr}}
+.pick-vitems{margin:4px 0 0;padding-left:16px}
+.pick-vitems li{font-size:11.8px;line-height:1.55;color:var(--ink-2)}
