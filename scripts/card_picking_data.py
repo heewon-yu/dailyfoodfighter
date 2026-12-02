@@ -158,9 +158,8 @@ RULES = {
     "카드의정석2 SUPER": {
         "general": {"rate": 2.0, "cap": None, "basis": "국내외 가맹점 2% 할인(실적·한도 조건 없음)"},
     },
-    "삼성 iD SELECT UP 카드": {
-        "online": {"rate": 1.0, "cap": None, "basis": "쇼핑 1% 할인(선택 옵션)"},
-        "general": {"rate": 0.5, "cap": None, "basis": "국내 가맹점 0.5% 할인"},
+    "카드의정석2 SOLID": {
+        "general": {"rate": 1.2, "cap": None, "basis": "국내외 가맹점 1.2% 청구할인(실적 조건 없음)"},
     },
     "카카오페이 신용카드": {
         "telecom": {"rate": 10.0, "cap": 3000, "basis": "이동통신요금 3,000포인트 적립"},

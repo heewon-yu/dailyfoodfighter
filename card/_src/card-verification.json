@@ -289,15 +289,15 @@
    "note": ""
   },
   {
-   "name": "삼성 iD SELECT UP 카드",
-   "issuer": "삼성카드",
+   "name": "카드의정석2 SOLID",
+   "issuer": "우리카드",
    "type": "simple",
    "cardType": "신용",
-   "category_source": "카드고릴라 상품 상세(카드사 공시 기반) 분류값",
-   "gorillaId": "2986",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/2986",
+   "category_source": "카드고릴라 상품분류 신용",
+   "gorillaId": "3088",
+   "detailUrl": "https://www.card-gorilla.com/card/detail/3088",
    "checkedAt": "2026-12-02",
-   "note": ""
+   "note": "무실적 1.2% 카드로 교체(기존 삼성 iD SELECT UP 0.5~1%)"
   },
   {
    "name": "카카오페이 신용카드",
