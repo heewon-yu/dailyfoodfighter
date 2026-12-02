@@ -212,9 +212,9 @@ def short_won(n: float) -> str:
 
 
 def report(cards: list[dict], results: dict, include_voucher: bool, top: int = 5) -> str:
-    ranked = sorted(cards, key=lambda c: (-results[c["name"]]["maintainRate"], -results[c["name"]]["monthly"]))[:top]
+    ranked = sorted(cards, key=lambda c: (-results[c["name"]]["monthlyRate"], -results[c["name"]]["monthly"]))[:top]
     head = ('<div class="pick-report__head"><span>순위</span><span>카드</span><span>전월실적</span>'
-            '<span>월 혜택</span><span>바우처·연회비·캐시백</span><span>피킹률</span><span>순혜택</span></div>')
+            '<span>월 혜택</span><span>연회비</span><span>피킹률</span></div>')
     rows = []
     for i, c in enumerate(ranked, 1):
         r = results[c["name"]]
@@ -226,9 +226,8 @@ def report(cards: list[dict], results: dict, include_voucher: bool, top: int = 5
             f'<div class="pick-row__cell"><span class="k">전월실적</span><span class="v">{esc(c["preMonthText"])} 기준 · 인정 {short_won(r["counted"])} '
             f'<b class="{"ok" if r["met"] else "ng"}">{"충족" if r["met"] else "미달"}</b></span></div>'
             f'<div class="pick-row__cell"><span class="k">월 혜택</span><span class="v"><b>{short_won(r["monthly"])}</b></span></div>'
-            f'<div class="pick-row__cell"><span class="k">바우처·연회비·캐시백</span><span class="v">{esc(vtxt)} · {short_won(r["fee"])} · {short_won(r["cashback"]) if r["cashback"] else "—"}</span></div>'
-            f'<div class="pick-row__cell"><span class="k">피킹률</span><span class="v">유지 <b>{r["maintainRate"]:.2f}%</b><br>1년차 {r["firstYearRate"]:.2f}%</span></div>'
-            f'<div class="pick-row__cell"><span class="k">순혜택</span><span class="v">월 {short_won(r["monthlyNet"])}<br>연 <b>{short_won(r["annualNet"])}</b></span></div>'
+            f'<div class="pick-row__cell"><span class="k">연회비</span><span class="v">{short_won(r["fee"]) if r["fee"] else "없음"}</span></div>'
+            f'<div class="pick-row__cell"><span class="k">피킹률</span><span class="v"><b>{r["monthlyRate"]:.2f}%</b></span></div>'
             "</article>"
         )
     cap = f'예시 소비 월 {short_won(sum(EXAMPLE.values()))} · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM}'
@@ -277,7 +276,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
 
 
 def evidence(cards: list[dict], results: dict, top: int = 5) -> str:
-    ranked = sorted(cards, key=lambda c: -results[c["name"]]["maintainRate"])[:top]
+    ranked = sorted(cards, key=lambda c: -results[c["name"]]["monthlyRate"])[:top]
     blocks = []
     for i, c in enumerate(ranked, 1):
         r = results[c["name"]]
@@ -310,7 +309,7 @@ def evidence(cards: list[dict], results: dict, top: int = 5) -> str:
 
 
 def details5(cards: list[dict], results: dict, top: int = 5) -> str:
-    ranked = sorted(cards, key=lambda c: -results[c["name"]]["maintainRate"])[:top]
+    ranked = sorted(cards, key=lambda c: -results[c["name"]]["monthlyRate"])[:top]
     label = {c["key"]: c["label"] for c in CATEGORIES}
     blocks = []
     for i, c in enumerate(ranked, 1):
@@ -333,9 +332,6 @@ def details5(cards: list[dict], results: dict, top: int = 5) -> str:
             f'<article class="pick-detail" data-card="{esc(c["name"])}"><h3><span class="cmp-rank">{i}</span> {esc(c["name"])}'
             f'<span class="cmp-issuer">{esc(c["issuer"])}</span>'
             f'<span class="pick-detail__rate">유지 {r["maintainRate"]:.2f}% · 1년차 {r["firstYearRate"]:.2f}%</span></h3>'
-            f'<div class="pick-detail__inputs"><label>바우처 가치(원/년) <input type="text" inputmode="numeric" data-voucher-card="{esc(c["name"])}" value="" placeholder="{r["voucher"]:,}"></label>'
-            f'<label>신규 캐시백(원, 1년차) <input type="text" inputmode="numeric" data-cashback-card="{esc(c["name"])}" value="" placeholder="{r["cashback"]:,}"></label>'
-            f'<span class="pick-detail__net">연 순혜택 {won(r["annualNet"])} · 1년차 {won(r["firstYearNet"])}</span></div>'
             '<div class="pick-detail__cols">'
             f'<div class="pick-detail__pros"><h4>핵심 강점</h4><ul>{pros}</ul></div>'
             '<div class="pick-detail__cons"><h4>유의사항</h4><ul>'
@@ -553,22 +549,9 @@ def render(data: dict) -> str:
 
 {manual_html}
 <div id="mpanel-top5" role="tabpanel" aria-labelledby="mtab-top5" hidden>
-<section class="topic-guide"><h2>이 계산기가 다른 점</h2>
-<ul>
-<li><strong>전월실적을 결제 항목별로 판정</strong> — 카드마다 실적에서 빠지는 항목(관리비·세금·교통 등)이 달라, 입력한 소비에서 그 항목을 빼고 실적 충족 여부를 계산합니다.</li>
-<li><strong>할인·적립 결제건 인정 여부 반영</strong> — 할인받은 결제가 실적에서 빠지는 카드는 그만큼 실적 인정액을 줄이고, 그 결과로 실적을 다시 판정합니다.</li>
-<li><strong>연 단위 비용·혜택</strong> — 연회비·바우처·신규 캐시백은 연간 합산으로 넣고, 월 순수 결제 효율은 따로 표시합니다.</li>
-<li><strong>변동 가치 바우처 조정</strong> — 호텔 숙박권처럼 가치가 달라지는 혜택은 보수적 기준값을 기본으로 두고, 사용자가 예상 가치를 직접 바꿀 수 있습니다.</li>
-<li><strong>첫해와 2년차 분리</strong> — 신규 발급 캐시백은 1년차 피킹률에만 더해, 유지 피킹률과 섞이지 않게 병기합니다.</li>
-</ul></section>
+<section class="topic-guide"><h2>계산 기준</h2><p>전월실적 포함·제외와 할인 결제건 인정을 반영한 <strong>월 순수 결제 피킹률</strong>(월 할인·적립 ÷ 월 사용액)로 추천합니다. 연회비·바우처·캐시백을 제외한 단순 피킹률 기준 추천입니다. 구체적인 피킹률은 <b>내 카드 직접 계산</b>에서 계산해 보세요.</p></section>
 
-<section class="topic-guide"><h2>피킹률 계산 공식</h2>
-<ul class="pick-formula">
-<li><strong>월 순수 결제 피킹률</strong> = 월 할인·적립 혜택 ÷ 월 총사용액 × 100 <span class="pick-note">(연회비·바우처 제외 순수 결제 효율)</span></li>
-<li><strong>연간 유지 피킹률 (2년차 이후)</strong> = (월 할인·적립 × 12 + 연 바우처 실질가치 − 연회비) ÷ (월 총사용액 × 12) × 100</li>
-<li><strong>첫해 총 피킹률 (1년차)</strong> = (월 할인·적립 × 12 + 연 바우처 실질가치 + 신규 발급 캐시백 − 연회비) ÷ (월 총사용액 × 12) × 100</li>
-</ul>
-<p>연회비·바우처·신규 캐시백은 1년에 한 번 발생하므로 12로 나누지 않고 연간 기준으로 합산합니다. 신규 발급 캐시백은 1년차 피킹률에만 더합니다.</p></section>
+<section class="topic-guide"><h2>공식</h2><p>월 순수 결제 피킹률 = 월 할인·적립 ÷ 월 총사용액 × 100 · 유지 피킹률 = (연 혜택 + 연 바우처 − 연회비) ÷ 연 사용액 × 100 · 1년차 = 유지 + 신규 캐시백.</p></section>
 
 <section class="topic-guide"><h2>내 소비 입력</h2>
 <form class="pick-form" id="pick-form" onsubmit="return false">
@@ -596,12 +579,7 @@ def render(data: dict) -> str:
 <p class="pick-note">‘한도 가정 포함’은 카드 문구에 월 한도가 없어 카테고리 기본 한도를 적용한 카드입니다. 정확한 한도는 카드사 상품설명서를 확인하세요.</p>
 </details></section>
 
-<section class="topic-guide"><h2>바우처를 빼면 순위가 어떻게 바뀌나</h2>
-<p>같은 소비에서 바우처·숙박권 가치를 0원으로 두고 계산한 상위 5장입니다. 연회비가 큰 프리미엄·호텔 카드는 바우처를 빼면 피킹률이 크게 낮아집니다.</p>
-{report(cards, results_no_voucher, False, 5)}
-<h3 class="pick-sub">유형별 최고 피킹률 카드 — 프리미엄·호텔·마일리지 포함</h3>
-<p class="pick-note">전체 순위와 별개로 9개 유형에서 가장 높은 카드입니다. 연회비가 큰 프리미엄·호텔 카드는 연간 바우처·숙박권 가치를 실제 사용 계획에 맞게 조정하면 순위가 올라갑니다.</p>
-{type_leaders(cards, results)}</section>
+
 
 <section class="topic-guide" aria-labelledby="faq-h"><h2 id="faq-h">자주 묻는 질문</h2><div class="faq-list">{faq_html}</div></section>
 

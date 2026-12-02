@@ -68,7 +68,7 @@
 
   function sheet(rows) {
     var html = '<h3>계산 결과 — 유지 피킹률 TOP 5</h3><div class="pick-report" role="table">'
-      + '<div class="pick-report__head"><span>순위</span><span>카드</span><span>전월실적</span><span>월 혜택</span><span>바우처·연회비·캐시백</span><span>피킹률</span><span>순혜택</span></div>';
+      + '<div class="pick-report__head"><span>순위</span><span>카드</span><span>전월실적</span><span>월 혜택</span><span>연회비</span><span>피킹률</span></div>';
     rows.forEach(function (r, i) {
       var vtxt = r.voucher ? won(r.voucher) : (r.voucherNote ? "미확인" : "0원");
       html += '<article class="pick-row' + (r.met ? "" : " pick-row--miss") + '">'
@@ -76,9 +76,8 @@
         + '<div class="pick-row__card"><strong>' + r.name + '</strong><span>' + r.issuer + '</span></div>'
         + '<div class="pick-row__cell"><span class="k">전월실적</span><span class="v">' + (r.preText || "무실적") + ' 기준 · 인정 ' + won(r.counted) + ' <b class="' + (r.met ? "ok" : "ng") + '">' + (r.met ? "충족" : "미달") + '</b></span></div>'
         + '<div class="pick-row__cell"><span class="k">월 혜택</span><span class="v"><b>' + won(r.monthly) + '</b></span></div>'
-        + '<div class="pick-row__cell"><span class="k">바우처·연회비·캐시백</span><span class="v">' + vtxt + ' · ' + (r.fee ? won(r.fee) : "0원") + ' · ' + (r.cashback ? won(r.cashback) : "—") + '</span></div>'
-        + '<div class="pick-row__cell"><span class="k">피킹률</span><span class="v">유지 <b>' + r.maintainRate.toFixed(2) + '%</b><br>1년차 ' + r.firstRate.toFixed(2) + '%</span></div>'
-        + '<div class="pick-row__cell"><span class="k">순혜택</span><span class="v">월 ' + won(r.monthlyNet) + '<br>연 <b>' + won(r.annualNet) + '</b></span></div>'
+        + '<div class="pick-row__cell"><span class="k">연회비</span><span class="v">' + (r.fee ? won(r.fee) : "없음") + '</span></div>'
+        + '<div class="pick-row__cell"><span class="k">피킹률</span><span class="v"><b>' + r.monthlyRate.toFixed(2) + '%</b></span></div>'
         + '</article>';
     });
     return html + '</div><p class="pick-note">‘인정’은 입력 소비에서 실적 제외 항목과 할인 결제건을 뺀 금액입니다.</p>';
@@ -90,9 +89,9 @@
       html += '<article class="cmp-card"><h3><span class="cmp-rank">' + (i + 1) + '</span> ' + r.name + '<span class="cmp-issuer">' + r.issuer + '</span></h3><dl class="pick-facts">'
         + '<div><dt>전월실적</dt><dd>기준 ' + (r.preText || "무실적") + ' · 인정 ' + won(r.counted) + ' → <b>' + (r.met ? "충족" : "미달") + '</b></dd></div>'
         + '<div><dt>이때 받는 혜택</dt><dd>월 할인·적립 ' + won(r.monthly) + (r.rows.length ? '<ul class="pick-evidence">' + r.rows.map(function (x) { return '<li>' + x.label + ' ' + won(x.spend) + ' × ' + x.rate + '% = ' + won(x.gain) + ' <span class="pick-note">(' + x.basis + ')</span></li>'; }).join("") + '</ul>' : "") + '</dd></div>'
-        + '<div><dt>연 단위</dt><dd>바우처 ' + (r.voucher ? won(r.voucher) : "0원") + (r.voucherNote ? '<br><span class="pick-note">' + r.voucherNote + '</span>' : "") + '<br>연회비 ' + (r.fee ? won(r.fee) : "없음") + ' · 캐시백 ' + (r.cashback ? won(r.cashback) : "해당 없음") + (r.cashbackNote ? '<br><span class="pick-note">' + r.cashbackNote + '</span>' : "") + '</dd></div>'
-        + '<div><dt>피킹률</dt><dd>유지 ' + r.maintainRate.toFixed(2) + '% · 1년차 ' + r.firstRate.toFixed(2) + '%</dd></div>'
-        + '<div><dt>순혜택</dt><dd>월 체감 ' + won(r.monthlyNet) + ' · 연 ' + won(r.annualNet) + ' · 1년차 ' + won(r.firstNet) + '</dd></div>'
+        + '<div><dt>연회비</dt><dd>' + (r.fee ? won(r.fee) : "없음") + '</dd></div>'
+        + '<div><dt>피킹률</dt><dd>월 순수 결제 피킹률 <b>' + r.monthlyRate.toFixed(2) + '%</b></dd></div>'
+        + '<div><dt>바우처</dt><dd>' + (r.voucher ? won(r.voucher) : "없음") + (r.voucherNote ? '<br><span class="pick-note">' + r.voucherNote + '</span>' : "") + '</dd></div>'
         + '</dl></article>';
     });
     return html;
@@ -101,14 +100,12 @@
   function render() {
     var spends = {}, ov = {}, cb = {};
     document.querySelectorAll("input[data-cat]").forEach(function (i) { spends[i.getAttribute("data-cat")] = n(i.value); });
-    document.querySelectorAll("input[data-voucher-card]").forEach(function (i) { if (String(i.value).trim()) ov[i.getAttribute("data-voucher-card")] = n(i.value); });
-    document.querySelectorAll("input[data-cashback-card]").forEach(function (i) { if (String(i.value).trim()) cb[i.getAttribute("data-cashback-card")] = n(i.value); });
     var total = 0;
     cfg.categories.forEach(function (c) { total += spends[c.key] || 0; });
     var totalEl = q("pick-total");
     if (totalEl) totalEl.textContent = "월 총사용액 " + won(total);
     var res = cfg.cards.map(function (c) { return calc(c, spends, ov, cb); });
-    res.sort(function (a, b) { return b.maintainRate - a.maintainRate || b.monthly - a.monthly; });
+    res.sort(function (a, b) { return b.monthlyRate - a.monthlyRate || b.monthly - a.monthly; });
     var out = q("pick-live");
     if (out) {
       out.innerHTML = sheet(res.slice(0, 5)) + detail(res.slice(0, 5));
@@ -164,9 +161,6 @@
         i.value = v ? Number(v).toLocaleString("ko-KR") : "";
       });
       render();
-    });
-    document.querySelectorAll("input[data-voucher-card], input[data-cashback-card]").forEach(function (i) {
-      i.addEventListener("input", function () { fmtInput(i); render(); });
     });
   }
 
