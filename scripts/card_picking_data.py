@@ -44,10 +44,14 @@ RULES = {
         "general": {"rate": 1.5, "cap": None, "basis": "1,000원당 1마일"},
         "voucher": 150000, "voucherNote": "기프트 옵션 15만원 상당(택1)",
     },
-    "ALL 우리카드 Premium": {"voucher": None, "voucherNote": "연 숙박권·리조트 혜택 — 금액 미확인"},
-    "메리어트 본보이™ 더 베스트 신한카드": {"voucher": None, "voucherNote": "메리어트 1박 무료숙박권 — 객실 등급별 가치 미확인"},
-    "메리어트 본보이 더 프레스티지™ 삼성카드": {"voucher": None, "voucherNote": "메리어트 1박 숙박권 + 연간 추가 숙박권 — 금액 미확인"},
-    "힐튼 아너스 아멕스": {"voucher": None, "voucherNote": "힐튼 숙박권·등급 — 금액 미확인"},
+    "ALL 우리카드 Premium": {"voucher": None, "voucherVariable": True, "voucherConservative": 100000,
+                              "voucherNote": "연 무료숙박권(변동 가치) — 보수적 10만원 가정, 사용자가 조정"},
+    "메리어트 본보이™ 더 베스트 신한카드": {"voucher": None, "voucherVariable": True, "voucherConservative": 150000,
+                                    "voucherNote": "메리어트 1박 무료숙박권(변동 가치) — 보수적 15만원 가정, 사용자가 조정"},
+    "메리어트 본보이 더 프레스티지™ 삼성카드": {"voucher": None, "voucherVariable": True, "voucherConservative": 300000,
+                                     "voucherNote": "메리어트 1박 숙박권 + 연간 추가 숙박권(변동 가치) — 보수적 30만원 가정, 사용자가 조정"},
+    "힐튼 아너스 아멕스": {"voucher": None, "voucherVariable": True, "voucherConservative": 150000,
+                          "voucherNote": "힐튼 무료숙박권·등급(변동 가치) — 보수적 15만원 가정, 사용자가 조정"},
     "JADE Classic": {
         "general": {"rate": 1.0, "cap": None, "basis": "국내외 가맹점 1% 하나머니 적립"},
         "voucher": 100000, "voucherNote": "1차년도 50만원 이용 시 프리미엄 바우처 5종 택1(10만원 상당)",
@@ -165,15 +169,18 @@ RULES = {
     },
     "American Express The Platinum Card® Edition2": {
         "overseas": {"rate": 1.0, "cap": None, "basis": "해외 결제 적립(멤버십 리워즈)"},
-        "voucher": None, "voucherNote": "연 호텔·항공 크레딧 — 금액 미확인",
+        "voucher": None, "voucherVariable": True, "voucherConservative": 200000,
+        "voucherNote": "연 호텔·항공 크레딧(변동 가치) — 보수적 20만원 가정, 사용자가 조정",
     },
     "JADE First": {
         "general": {"rate": 1.5, "cap": None, "basis": "국내 가맹점 최대 1.5% 하나머니 적립"},
-        "voucher": None, "voucherNote": "연 바우처·라운지 8회 — 금액 미확인",
+        "voucher": None, "voucherVariable": True, "voucherConservative": 200000,
+        "voucherNote": "연 바우처(변동 가치) — 보수적 20만원 가정, 사용자가 조정",
     },
     "JADE First Centum": {
         "general": {"rate": 1.5, "cap": None, "basis": "국내 가맹점 적립"},
-        "voucher": None, "voucherNote": "연 바우처 — 금액 미확인",
+        "voucher": None, "voucherVariable": True, "voucherConservative": 300000,
+        "voucherNote": "연 바우처(변동 가치) — 보수적 30만원 가정, 사용자가 조정",
     },
     "현대카드 the Purple": {
         "general": {"rate": 1.0, "cap": None, "basis": "기본 적립"},
@@ -181,7 +188,8 @@ RULES = {
     },
     "신한카드 The ACE BLUE LABEL": {
         "general": {"rate": 1.0, "cap": None, "basis": "기본 적립"},
-        "voucher": None, "voucherNote": "Gift Option(특급호텔 멤버십·동반자 항공권·해외호텔 2박) — 금액 미확인",
+        "voucher": None, "voucherVariable": True, "voucherConservative": 300000,
+        "voucherNote": "Gift Option(특급호텔 멤버십·동반자 항공권·해외호텔 2박) 변동 가치 — 보수적 30만원 가정, 사용자가 조정",
     },
     "신한카드 Mr.Life": {
         "utility": {"rate": 10.0, "cap": 5000, "basis": "공과금 10% 할인"},

@@ -1,0 +1,147 @@
+"""피킹률 계산기 자동 검증.
+
+실행: python3 scripts/test_picking.py
+검증 항목
+1. 0원·음수·빈칸 입력 방어
+2. 전월실적 미달 시 할인 0원 처리
+3. 실적 제외 항목 + 할인 결제건 제외 반영 후 재판정
+4. 월 한도 상한 적용
+5. 연간 유지·1년차 계산(연회비·바우처·캐시백)과 피킹률 분모
+6. 바우처 토글·변동 가치 사용자 조정
+7. 45장 전수 계산 오류 0건
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import card_data  # noqa: E402
+from build_picking import DEFAULT_SCENARIO, build_cards, evaluate  # noqa: E402
+
+FAILED = []
+
+
+def check(name: str, cond: bool, detail: str = "") -> None:
+    if cond:
+        print(f"  PASS  {name}")
+    else:
+        print(f"  FAIL  {name} {detail}")
+        FAILED.append(name)
+
+
+def card(cards, name):
+    return next(c for c in cards if c["name"] == name)
+
+
+def main() -> int:
+    data = card_data.load()
+    cards = build_cards(data)
+    print(f"cards={len(cards)}")
+
+    print("\n[1] 입력 방어")
+    zero = {k: 0 for k in DEFAULT_SCENARIO}
+    negative = {k: -100000 for k in DEFAULT_SCENARIO}
+    for spends in (zero, negative):
+        r = evaluate(card(cards, "신한카드 Mr.Life"), spends, True)
+        check("0·음수 입력에서 월 혜택 0", r["monthly"] == 0 and r["annualNet"] <= 0,
+              f"monthly={r['monthly']} annualNet={r['annualNet']}")
+        check("0·음수 입력에서 피킹률 0(분모 0 방어)", r["monthlyRate"] == 0 and r["maintainRate"] == 0)
+
+    print("\n[2] 전월실적 미달 → 혜택 0")
+    spends = {k: 0 for k in DEFAULT_SCENARIO}
+    spends["shopping"] = 100000  # 30만원 실적 미달
+    r = evaluate(card(cards, "신한카드 Deep Store"), spends, True)
+    check("실적 미달 판정", r["met"] is False, f"counted={r['counted']}")
+    check("미달 시 월 혜택 0", r["monthly"] == 0)
+    check("미달 시 연 순혜택은 -연회비", r["annualNet"] == -card(cards, "신한카드 Deep Store")["annualFee"])
+
+    print("\n[3] 실적 제외 + 할인 결제건 제외 재판정")
+    v2 = card(cards, "국민행복 삼성카드 V2")
+    spends = {k: 0 for k in DEFAULT_SCENARIO}
+    spends["utility"] = 250000   # 관리비 → 전월실적 제외
+    spends["general"] = 200000   # 일반 결제
+    r = evaluate(v2, spends, True)
+    check("실적 인정액에서 관리비 제외(+할인건 차감)", abs(r["counted"] - (200000 - r["monthlyRaw"])) < 1,
+          f"counted={r['counted']}")
+    check("제외 후 30만원 미달 → 혜택 0", r["met"] is False and r["monthly"] == 0)
+    spends["general"] = 400000
+    r2 = evaluate(v2, spends, True)
+    check("일반 결제로 실적 충족", r2["met"] is True, f"counted={r2['counted']}")
+    # 할인 결제건 실적 제외 카드: 혜택만큼 인정액이 줄어든다
+    check("할인 결제건 제외 반영", abs(r2["counted"] - (400000 - r2["monthlyRaw"])) < 1,
+          f"counted={r2['counted']} monthly={r2['monthlyRaw']}")
+    s2 = {k: 0 for k in DEFAULT_SCENARIO}
+    s2["general"] = 290000
+    s2["shopping"] = 10000
+    r3 = evaluate(v2, s2, True)  # 쇼핑 7% = 700원, 인정 30만-700 = 299,300 → 미달
+    check("할인 결제건 때문에 실적 미달로 뒤집힘", r3["met"] is False,
+          f"counted={r3['counted']} monthly={r3['monthlyRaw']}")
+
+    print("\n[4] 월 한도 상한")
+    mr = card(cards, "신한카드 Mr.Life")
+    spends = {k: 0 for k in DEFAULT_SCENARIO}
+    spends["utility"] = 1000000  # 10% = 10만, 한도 5,000
+    r = evaluate(mr, spends, True)
+    check("한도 5,000원 적용", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+    disc = card(cards, "굿데이카드")
+    spends = {k: 0 for k in DEFAULT_SCENARIO}
+    spends["telecom"] = 100000
+    spends["general"] = 300000
+    r = evaluate(disc, spends, True)
+    check("한도 5,000원(통신 10%) 적용", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+
+    print("\n[5] 연간 계산·피킹률")
+    spends = dict(DEFAULT_SCENARIO)
+    c = card(cards, "신한카드 Air One")
+    r = evaluate(c, spends, True)
+    total = sum(spends.values())
+    check("연 순혜택 = 월혜택×12 + 바우처 − 연회비",
+          abs(r["annualNet"] - (r["monthly"] * 12 + r["voucher"] - r["fee"])) < 1)
+    check("1년차 순혜택 = 연 순혜택 + 캐시백",
+          abs(r["firstYearNet"] - (r["annualNet"] + c["cashback"])) < 1)
+    check("유지 피킹률 분모 = 연간 사용액",
+          abs(r["maintainRate"] - r["annualNet"] / (total * 12) * 100) < 1e-9)
+    check("1년차 피킹률 > 유지 피킹률(캐시백 보유 카드)",
+          r["firstYearRate"] > r["maintainRate"], f"{r['firstYearRate']:.3f} vs {r['maintainRate']:.3f}")
+    check("월 체감 순혜택 = 연 순혜택/12", abs(r["monthlyNet"] - r["annualNet"] / 12) < 1e-9)
+
+    print("\n[6] 바우처 토글·변동 가치 조정")
+    prem = card(cards, "메리어트 본보이 더 프레스티지™ 삼성카드")
+    r_on = evaluate(prem, spends, True)
+    r_off = evaluate(prem, spends, False)
+    check("토글 OFF 시 바우처 0", r_off["voucher"] == 0)
+    check("토글 ON 시 보수적 기준값", r_on["voucher"] == prem["voucherConservative"], f"{r_on['voucher']}")
+    r_adj = evaluate(prem, spends, True, {prem["name"]: 800000})
+    check("사용자 조정값 반영", r_adj["voucher"] == 800000)
+    check("조정 시 연 순혜택 증가", r_adj["annualNet"] == r_on["annualNet"] + (800000 - prem["voucherConservative"]))
+    check("변동 가치 카드 표시", r_on["voucherVariable"] is True)
+
+    print("\n[7] 45장 전수")
+    bad = []
+    for c in cards:
+        for spends2 in (dict(DEFAULT_SCENARIO), {k: 0 for k in DEFAULT_SCENARIO}, {k: 50000 for k in DEFAULT_SCENARIO}):
+            try:
+                r = evaluate(c, spends2, True)
+            except Exception as e:  # noqa: BLE001
+                bad.append((c["name"], str(e)))
+                continue
+            if r["monthly"] < 0 or r["monthlyRate"] < 0:
+                bad.append((c["name"], "negative"))
+            if r["monthly"] > sum(spends2.values()):
+                bad.append((c["name"], "benefit>spend"))
+            for v in (r["annualNet"], r["firstYearNet"], r["maintainRate"], r["firstYearRate"]):
+                if v != v:  # NaN
+                    bad.append((c["name"], "nan"))
+    check("45장 × 3시나리오 오류 0건", not bad, str(bad[:3]))
+
+    print()
+    if FAILED:
+        print(f"FAILED {len(FAILED)}: {FAILED}")
+        return 1
+    print("ALL TESTS PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
