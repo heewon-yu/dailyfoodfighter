@@ -169,7 +169,7 @@ python3 hotel/scripts/build_hotel_data.py --observed scripts/data/observed_locat
 | `imac/com.hilton.queue-worker.plist` | launchd 상주(KeepAlive) |
 | `imac/run_hilton_worker.sh` | 실행 래퍼(마일지도 venv 의 파이썬 재사용) |
 | `imac/install_hilton_worker.sh` | 클론/풀 · 자체검증 · launchd 등록 원클릭 |
-| `test_hilton_calendar_collector.py` | 오프라인 테스트 88개 |
+| `test_hilton_calendar_collector.py` | 오프라인 테스트 94개(포트 분리 검증 포함) |
 | `data/calendar/live-sample-2026-12-cash.json` | 2026-12-02 실서버 현금 라벨 샘플(회귀 테스트용) |
 | `data/calendar/live-2026-12-02-selcici.json` | 2026-12-02 12:42 KST 실페이지 재판독(정상 원화) 포인트·현금 라벨 |
 
