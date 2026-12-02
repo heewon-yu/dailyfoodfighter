@@ -28,31 +28,13 @@
  */
 
 import { withEdgeCache } from '../../_lib/air-cache.js';
+import { json } from '../../_shared/http.js';
+import { iata, isoMonth } from '../../_shared/validation.js';
 
 const DEFAULT_LIMIT = 60;
 const MAX_LIMIT = 400;
 const DEFAULT_SPAN = 2000;
 const MAX_SPAN = 8000;
-
-function json(data, status = 200, cache = 'no-store') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': cache
-    }
-  });
-}
-
-function iata(value) {
-  const v = String(value || '').trim().toUpperCase();
-  return /^[A-Z]{3}$/.test(v) ? v : null;
-}
-
-function isoMonth(value) {
-  const v = String(value || '').trim();
-  return /^\d{4}-(0[1-9]|1[0-2])$/.test(v) ? v : null;
-}
 
 function isoStamp(value) {
   const v = String(value || '').trim();

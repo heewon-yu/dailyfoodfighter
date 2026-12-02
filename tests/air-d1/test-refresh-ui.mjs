@@ -9,28 +9,28 @@ const scope={origin:'ICN',destination:'JFK',month:'2027-02'};
 /* 고정 시각 — 2026-11-30 12:00 KST */
 const noon=Date.parse('2026-11-30T03:00:00Z');
 const sameDayEarly=new Date(Date.parse('2026-11-29T16:30:00Z')).toISOString(); /* KST 11-30 01:30 = 10시간 30분 전 */
-const old=new Date(Date.now()-3*86400000).toISOString();
+const old=new Date(noon-3*86400000).toISOString();
 const db=new MockD1();
 db.exec(fs.readFileSync(new URL('../../functions/api/air/schema.sql',import.meta.url),'utf8'));
 db.db.prepare(`INSERT INTO air_award_dates(origin,destination,departure_date,month,cabin,status,collected_at,updated_at) VALUES(?,?,?,?,?,?,?,?)`)
  .run('ICN','JFK','2027-02-01','2027-02','business','unknown',old,old);
 db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
  .run('ICN','JFK','2027-02','done',sameDayEarly,sameDayEarly,'upserted=0 skipped=1 failed=0');
-/* 같은 KST 날짜 안이면 2시간을 훨씬 넘겨도 재사용한다 */
+/* 24시간 이내면 날짜 경계와 무관하게 재사용한다 */
 let fresh=await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-02',noon);
 assert.equal(fresh.fresh,true,'a collection earlier today (KST) stays fresh all day, even 10.5 hours later');
 assert.equal(fresh.collected_at,sameDayEarly);
-assert.equal(fresh.fresh_policy,'daily_kst');
+assert.equal(fresh.fresh_policy,'rolling_24h');
 assert.equal(fresh.fresh_date,'2026-11-30');
 assert.equal(fresh.today,'2026-11-30');
 assert.equal(kstDate('2026-11-30T14:59:00Z'),'2026-11-30','UTC 14:59 is still 11-30 in KST');
 assert.equal(kstDate('2026-11-30T15:00:00Z'),'2026-12-01','UTC 15:00 is 12-01 00:00 KST');
 
-/* KST 자정을 넘기면 1분 전 수집도 재조회 대상 */
+/* KST 자정을 넘어도 24시간 이내면 신선하다 */
 db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
  .run('ICN','NRT','2027-03','done','2026-11-30T14:59:00Z','2026-11-30T14:59:00Z','upserted=1');
 assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','NRT','2027-03',noon)).fresh,true,'23:59 KST is still today');
-assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','NRT','2027-03',Date.parse('2026-11-30T15:00:00Z'))).fresh,false,'one minute later, after KST midnight, is stale');
+assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','NRT','2027-03',Date.parse('2026-11-30T15:00:00Z'))).fresh,true,'one minute later, after KST midnight, remains fresh');
 assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-04',noon)).fresh,false,'month scopes remain isolated');
 
 /* 실제 시각 기준: 당일(KST) 이미 조회된 노선-월은 POST 해도 큐에 넣지 않는다 */
@@ -46,7 +46,7 @@ for(let i=0;i<2;i++){
  const payload=await response.json();
  assert.equal(payload.status,'fresh_enough');
  assert.equal(payload.fresh.fresh,true);
- assert.equal(payload.fresh.fresh_policy,'daily_kst');
+ assert.equal(payload.fresh.fresh_policy,'rolling_24h');
  assert.equal(payload.fresh_hours,null,'hour window is retired');
  assert.equal(payload.queue.daily_limit,null,'daily cap is retired');
  assert.equal(payload.queue.requester_limit,null,'requester cap is retired');
@@ -58,7 +58,8 @@ assert.equal(db.db.prepare(`SELECT collected_at FROM air_award_dates WHERE month
 db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
  .run('ICN','JFK','2027-05','done',todayStamp,todayStamp,'skipped_fresh collected_at='+todayStamp);
 assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-05',Date.now())).fresh,true,'the seat row itself is still today');
-db.db.prepare(`UPDATE air_award_dates SET collected_at=? WHERE month='2027-05'`).run(old);
+const realtimeOld=new Date(Date.now()-3*86400000).toISOString();
+db.db.prepare(`UPDATE air_award_dates SET collected_at=? WHERE month='2027-05'`).run(realtimeOld);
 assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-05',Date.now())).fresh,false,'a no-query freshness skip must not extend freshness');
 
 const code=fs.readFileSync(new URL('../../air/assets/app.js',import.meta.url),'utf8');
@@ -82,7 +83,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  const bar=b.Air.refreshBar({...scope,rows:[row(todayStamp)]});
  b.Air.refreshBar({...scope,rows:[row(todayStamp)]});await tick();
  assert.equal(b.calls.length,0);assert.equal(bar.children.length,2,'status only: no manual button');
- assert.match(bar.children[1].textContent,/오늘 갱신된 결과를 그대로 보여/,'same-day collection is shown as an already-updated result, not a 2-hour window');
+ assert.match(bar.children[1].textContent,/24시간 내 조회 완료/,'rolling-24h collection is shown as an already-updated result');
  assert.doesNotMatch(bar.children[1].textContent,/2시간/);
 }
 {
@@ -115,4 +116,4 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  b.Air.refreshBar({...scope,rows:[row(old)]});await tick();await b.timers[0]();
  assert.equal(b.box.reloads,1,'completed month automatically updates the displayed results');
 }
-console.log('PASS: KST same-day freshness (not 2 hours), KST midnight boundary, today-fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');
+console.log('PASS: rolling 24h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');

@@ -2,14 +2,14 @@
 """마일지도 노선별 정적 SEO 페이지 생성 (/air/route/{slug}/).
 
 데이터 출처(저장소 안 파일만 사용)
-  air/data/award-chart.json          대한항공 공식 공제표 + 직항 노선표(56개 도시 노선)
+  air/data/award-chart.json          대한항공 공식 공제표 + 직항 노선표
   air/data/airports.json             공항 사전(한글·영문 이름)
   air/data/peak-season.json          2026~2027 성수기 기간
   air/data/preview/index.json        최신 스냅샷 포인터·수집 시각·13개월 목록
   air/data/preview/snapshots/*/...   공개 달력 실측 좌석(프레스티지 P·일등석 F)
 
 하는 일
-  1) 노선 56개 각각에 air/route/{o}-{d}/index.html 생성
+  1) 운영 제외 공항(CNX·MEL)을 뺀 노선 각각에 air/route/{o}-{d}/index.html 생성
      - 노선 고유 제목·설명·H1·공제표·13개월 월별 잔여석 표·성수기 기간·노선 팁·FAQ 3문항
      - WebPage + BreadcrumbList + FAQPage JSON-LD (본문 문구와 동일)
   2) air/route/index.html 안의 <!-- ROUTE-INDEX-START/END --> 블록에 전체 노선 목차 재생성
@@ -39,6 +39,7 @@ KST = timezone(timedelta(hours=9))
 
 KOREA_AIRPORTS = {"ICN": "인천", "GMP": "김포"}
 AMERICAS = {"ATL", "BOS", "DFW", "HNL", "IAD", "JFK", "LAS", "LAX", "ORD", "SEA", "SFO", "YVR", "YYZ"}
+EXCLUDED_AIRPORTS = {"CNX", "MEL"}
 
 CABIN_LABEL = {"business": "프레스티지(P)", "first": "일등석(F)"}
 CABIN_SHORT = {"business": "프레스티지", "first": "일등석"}
@@ -1030,6 +1031,7 @@ def main() -> None:
     records = [
         build_route_record(route, airports, regions, data, used, peak, months, index, snap_dates)
         for route in chart["routes"]
+        if route["o"] not in EXCLUDED_AIRPORTS and route["d"] not in EXCLUDED_AIRPORTS
     ]
 
     # 같은 권역 이웃 노선 4개 (자기 자신 제외)

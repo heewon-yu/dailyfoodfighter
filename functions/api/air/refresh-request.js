@@ -1,4 +1,8 @@
 import { routeMonthFreshness, FRESH_POLICY } from '../../_lib/air-refresh-freshness.js';
+import { json } from '../../_shared/http.js';
+import { anonymizedRequester } from '../../_shared/requester.js';
+import { isoToMs, sinceIso } from '../../_shared/time.js';
+import { iata, isoMonth } from '../../_shared/validation.js';
 
 /**
  * 마일지도 (MILEMAP · /air/) — 웹 재조회 요청 큐 (요청 등록 / 상태 조회)
@@ -9,7 +13,7 @@ import { routeMonthFreshness, FRESH_POLICY } from '../../_lib/air-refresh-freshn
  *           item:{id, origin, destination, month, status, requested_at,
  *                 started_at, finished_at, error_msg, attempts},
  *           fresh:{rows, collected_at, hours, fresh, fresh_policy, fresh_date, today},
- *           fresh_policy:"daily_kst", fresh_hours:null,   ← fresh_hours 는 폐지(호환용 null)
+ *           fresh_policy:"rolling_24h", fresh_hours:null, ← fresh_hours 는 호환용 null
  *           queue:{pending, processing, requested_24h, daily_limit, requester_limit},
  *           retry_after_seconds? }
  *
@@ -17,9 +21,9 @@ import { routeMonthFreshness, FRESH_POLICY } from '../../_lib/air-refresh-freshn
  *   프론트가 상태 배지를 갱신할 때 쓰는 상태 조회. 같은 모양(ok/status/item/fresh/queue)을
  *   돌려주되, 큐에 아무 요청도 없으면 status 는 "none" 이다.
  *
- * 재조회 기준 (2026-11-30 유희원 님 지시 — 당일 1회 KST)
+ * 재조회 기준 (rolling 24시간)
  *   · 그 노선-월의 좌석 수집(collected_at) 또는 실제 성공 조회(finished_at)가
- *     오늘(KST) 이면 큐에 넣지 않고 최근 조회 결과를 그대로 보여 준다(fresh_enough).
+ *     24시간 이내면 큐에 넣지 않고 최근 조회 결과를 그대로 보여 준다(fresh_enough).
  *     성공한 조회 기록도 좌석 기록도 없으면 큐에 넣는다.
  *   · 전체 일일 상한(40건)·요청자별 상한(10건)은 없다 — 먼저 조회한 결과가 그날 반영되면
  *     다른 사람의 같은 노선-월은 fresh_enough 로 끝나므로 도배가 쌓이지 않는다.
@@ -40,50 +44,9 @@ const PROGRAM = 'KE_SKYPASS';
 const FAILED_COOLDOWN_MINUTES = 30;
 const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
 
-function json(data, status = 200, cache = 'no-store') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': cache
-    }
-  });
-}
-
-function iata(value) {
-  const v = String(value || '').trim().toUpperCase();
-  return /^[A-Z]{3}$/.test(v) ? v : null;
-}
-
-function isoMonth(value) {
-  const v = String(value || '').trim();
-  return /^\d{4}-(0[1-9]|1[0-2])$/.test(v) ? v : null;
-}
-
-function isoToMs(value) {
-  if (!value) return null;
-  const t = Date.parse(String(value));
-  return Number.isFinite(t) ? t : null;
-}
-
-function sinceIso(minutes) {
-  return new Date(Date.now() - minutes * 60 * 1000).toISOString();
-}
-
 /** 요청자 구분값 — 원본 IP 는 저장하지 않고 해시 앞 12자만 쓴다. */
 async function requesterId(request) {
-  const ip = request.headers.get('CF-Connecting-IP') || '';
-  if (!ip) return 'anon';
-  try {
-    const data = new TextEncoder().encode('milemap-air-refresh:' + ip);
-    const digest = await crypto.subtle.digest('SHA-256', data);
-    return 'ip:' + [...new Uint8Array(digest)]
-      .slice(0, 6)
-      .map(byte => byte.toString(16).padStart(2, '0'))
-      .join('');
-  } catch (err) {
-    return 'anon';
-  }
+  return anonymizedRequester(request, 'milemap-air-refresh');
 }
 
 function itemOf(row) {
@@ -122,7 +85,7 @@ async function queueSummary(db) {
     pending: pending && Number.isFinite(pending.n) ? pending.n : 0,
     processing: processing && Number.isFinite(processing.n) ? processing.n : 0,
     requested_24h: requested && Number.isFinite(requested.n) ? requested.n : 0,
-    // 일일 상한은 폐지(당일 1회 정책이 대신한다). 필드는 호환용으로 남긴다.
+    // 일일 상한은 폐지(rolling 24시간 정책이 대신한다). 필드는 호환용으로 남긴다.
     daily_limit: null,
     requester_limit: null,
     fresh_policy: FRESH_POLICY
@@ -187,7 +150,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const fresh = await freshness(db, origin, destination, month);
 
-    // 1) 오늘(KST) 이미 조회됨 — 큐에 넣지 않고 최근 결과를 그대로 보여 준다.
+    // 1) 최근 24시간 안에 이미 조회됨 — 큐에 넣지 않고 최근 결과를 그대로 보여 준다.
     if (fresh.fresh) {
       const current = await activeRequest(db, origin, destination, month);
       return json({

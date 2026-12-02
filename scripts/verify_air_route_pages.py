@@ -2,7 +2,7 @@
 """마일지도 노선별 정적 페이지 검증.
 
 검사 항목
-  1. 노선 페이지 수·슬러그가 award-chart.json 노선 56개와 정확히 일치
+  1. 노선 페이지 수·슬러그가 운영 제외 공항(CNX·MEL)을 뺀 노선과 정확히 일치
   2. title·description·H1·canonical·og/twitter 메타 존재 및 중복 없음
   3. JSON-LD 파싱, WebPage·BreadcrumbList·FAQPage 존재, FAQ 문구가 본문에 그대로 있음
   4. 내부 링크(/air/route/... 등)가 실제 파일로 존재 — 고아 페이지 0
@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 AIR = ROOT / "air"
 ROUTE = AIR / "route"
 ORIGIN = "https://dailyfoodfighter.com"
+EXCLUDED_AIRPORTS = {"CNX", "MEL"}
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -69,7 +70,10 @@ def text_of(fragment: str) -> str:
 def main() -> int:
     chart = json.loads((AIR / "data" / "award-chart.json").read_text(encoding="utf-8"))
     airports = {a["code"]: a for a in json.loads((AIR / "data" / "airports.json").read_text(encoding="utf-8"))["airports"]}
-    routes = chart["routes"]
+    routes = [
+        route for route in chart["routes"]
+        if route["o"] not in EXCLUDED_AIRPORTS and route["d"] not in EXCLUDED_AIRPORTS
+    ]
     expected = {f"{r['o'].lower()}-{r['d'].lower()}" for r in routes}
 
     problems: list[str] = []
@@ -114,8 +118,9 @@ def main() -> int:
         for prop in ("og:title", "og:description", "og:image", "og:url", "twitter:card"):
             if f'property="{prop}"' not in raw and f'name="{prop}"' not in raw:
                 problems.append(f"{slug}: {prop} 없음")
-        if raw.count('type="application/ld+json"') != 1:
-            problems.append(f"{slug}: JSON-LD 블록 {raw.count('type=\"application/ld+json\"')}개")
+        json_ld_count = raw.count('type="application/ld+json"')
+        if json_ld_count != 1:
+            problems.append(f"{slug}: JSON-LD 블록 {json_ld_count}개")
 
         # 2) JSON-LD
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
@@ -201,7 +206,7 @@ def main() -> int:
         print(f"총 {len(problems)}건")
         return 1
 
-    print("OK: 노선 페이지 56개 — 메타·JSON-LD·FAQ 일치·내부링크·목록 링크 이상 없음")
+    print(f"OK: 노선 페이지 {len(found)}개 — 메타·JSON-LD·FAQ 일치·내부링크·목록 링크 이상 없음")
     return 0
 
 

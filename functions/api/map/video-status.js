@@ -1,17 +1,14 @@
 // Cloudflare Pages Function: check public YouTube video availability without GitHub Actions or D1.
 // Supports an optional YOUTUBE_API_KEY for batched official checks; otherwise uses public oEmbed.
+import { json } from "../../_shared/http.js";
+
 const MAX_BATCH = 30;
 const CACHE_SECONDS = 3 * 60 * 60;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
 function response(data, status = 200, cacheSeconds = CACHE_SECONDS) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=0, s-maxage=" + cacheSeconds,
-      "X-Content-Type-Options": "nosniff"
-    }
+  return json(data, status, "public, max-age=0, s-maxage=" + cacheSeconds, {
+    "X-Content-Type-Options": "nosniff"
   });
 }
 

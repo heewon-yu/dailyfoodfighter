@@ -1614,9 +1614,9 @@
     ]);
   }
 
-  /* 두 화면 공통: 노선·월 전체 자동 갱신 — 오늘(KST) 아직 확인하지 않은 노선·월만 하루 1회 요청. 수동 요청 버튼 없음. */
+  /* 두 화면 공통: 노선·월 전체 자동 갱신 — 최근 24시간 안에 확인하지 않은 범위만 요청. 수동 요청 버튼 없음. */
   const REFRESH = { pollMs: 20000, pollTries: 9, sessionTtlMs: 2 * 3600000 };
-  /* KST(서머타임 없는 UTC+9) 달력 날짜 — 당일 1회 판정은 이 날짜로 비교한다. */
+  /* KST(서머타임 없는 UTC+9) 달력 날짜 — 화면 날짜 표시와 지난 날짜 제외에 사용한다. */
   function kstDateValue(value) {
     const at = typeof value === "number" ? value : Date.parse(String(value || ""));
     if (!Number.isFinite(at)) return null;

@@ -207,9 +207,15 @@ def related_nav(current: str) -> str:
 
 
 def sources_section(cards: list[dict], extra: str = "") -> str:
+    def source_link(card: dict) -> str:
+        if not card.get("detailUrl"):
+            return "카드사 공식 상품설명서 확인"
+        url = esc(card["detailUrl"])
+        return f'<a href={url} target=_blank rel="noopener nofollow">카드 상세·이용조건</a>'
+
     rows = "".join(
         f'<tr><th scope="row">{esc(c["name"])}</th><td>{esc(c["issuer"])}</td>'
-        f'<td>{"<a href=%s target=_blank rel=\"noopener nofollow\">카드 상세·이용조건</a>" % esc(c["detailUrl"]) if c.get("detailUrl") else "카드사 공식 상품설명서 확인"}</td>'
+        f'<td>{source_link(c)}</td>'
         f"<td>{card_data.CONFIRM}</td></tr>"
         for c in cards
     )
