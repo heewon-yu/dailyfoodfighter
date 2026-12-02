@@ -528,7 +528,6 @@ def render(data: dict) -> str:
 <form class="pick-form" id="pick-form" onsubmit="return false">
 <div class="pick-grid">{inputs}</div>
 <div class="pick-actions">
-<label class="pick-toggle"><input type="checkbox" id="pick-voucher" checked> 바우처·숙박권 가치 포함</label>
 <button type="button" id="pick-calc" class="pick-btn">계산하기</button>
 <button type="button" id="pick-preset" class="pick-btn pick-btn--ghost">예시 소비 채우기</button>
 <span class="pick-total" id="pick-total">월 총사용액 {won(total)}</span>
@@ -577,7 +576,6 @@ def render(data: dict) -> str:
   var form = document.getElementById('pick-form');
   var out = document.getElementById('pick-live');
   var totalEl = document.getElementById('pick-total');
-  var voucherBox = document.getElementById('pick-voucher');
   function num(v){{ var n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) && n > 0 ? n : 0; }}
   function fmtInput(el){{
     var raw = String(el.value).replace(/[^0-9]/g, '');
@@ -643,11 +641,11 @@ def render(data: dict) -> str:
     var spends = readSpends(), ov = readVouchers(), cb = readCashbacks(), total = 0;
     cfg.categories.forEach(function(c){{ total += spends[c.key] || 0; }});
     totalEl.textContent = '월 총사용액 ' + fmt(total);
-    var res = cfg.cards.map(function(c){{ return calc(c, spends, voucherBox.checked, ov, cb); }});
+    var res = cfg.cards.map(function(c){{ return calc(c, spends, true, ov, cb); }});
     res.sort(function(a,b){{ return b.maintainRate - a.maintainRate || b.monthly - a.monthly; }});
     var top = res.slice(0, 5);
     var html = '<h3>계산 결과 — 실질 피킹률 TOP 5</h3><div class="pick-report" role="table">'
-      + '<p class="pick-report__cap">월 총사용액 ' + fmt(total) + ' · 바우처 ' + (voucherBox.checked ? '포함' : '미포함') + '</p>'
+      + '<p class="pick-report__cap">월 총사용액 ' + fmt(total) + ' · 카드별 바우처·캐시백 반영</p>'
       + '<div class="pick-report__head"><span>순위</span><span>카드</span><span>전월실적</span><span>월 혜택</span><span>바우처·연회비·캐시백</span><span>피킹률</span><span>순혜택</span></div>';
     top.forEach(function(r, i){{
       var vtxt = r.voucher ? (r.voucherVariable ? '변동 ' : '') + fmt(r.voucher) : (r.voucherNote ? '미확인' : '0원');
@@ -677,7 +675,6 @@ def render(data: dict) -> str:
   }}
   form.addEventListener('input', function(e){{ if(e.target.matches('input[data-cat]')) fmtInput(e.target); render(); }});
   document.querySelectorAll('input[data-voucher-card], input[data-cashback-card]').forEach(function(i){{ i.addEventListener('input', function(){{ fmtInput(i); render(); }}); }});
-  voucherBox.addEventListener('change', render);
   document.getElementById('pick-calc').addEventListener('click', render);
   var presetBtn = document.getElementById('pick-preset');
   if(presetBtn) presetBtn.addEventListener('click', function(){{

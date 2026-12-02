@@ -72,7 +72,6 @@
 <form class="pick-form" id="pick-form" onsubmit="return false">
 <div class="pick-grid"><label class="pick-field"><span>아파트관리비</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="rent" value="" placeholder="0"><small>관리비 자동납부</small></label><label class="pick-field"><span>공과금(전기·가스·수도)</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="utility" value="" placeholder="0"><small>전기·도시가스·수도요금</small></label><label class="pick-field"><span>통신·인터넷</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="telecom" value="" placeholder="0"><small>휴대폰·인터넷·유선 자동납부</small></label><label class="pick-field"><span>세금·4대보험</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="tax" value="" placeholder="0"><small>국세·지방세·건강보험료 등</small></label><label class="pick-field"><span>대중교통</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="transit" value="" placeholder="0"><small>버스·지하철·택시</small></label><label class="pick-field"><span>카페</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="cafe" value="" placeholder="0"><small>커피전문점</small></label><label class="pick-field"><span>편의점</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="cvs" value="" placeholder="0"><small>GS25·CU 등</small></label><label class="pick-field"><span>구독(OTT·멤버십)</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="subscription" value="" placeholder="0"><small>넷플릭스·유튜브·멤버십 정기결제</small></label><label class="pick-field"><span>외식</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="dining" value="" placeholder="0"><small>음식점</small></label><label class="pick-field"><span>배달앱</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="delivery" value="" placeholder="0"><small>배달의민족·요기요 등</small></label><label class="pick-field"><span>온라인쇼핑</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="online" value="" placeholder="0"><small>쿠팡·G마켓·11번가 등</small></label><label class="pick-field"><span>마트</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="mart" value="" placeholder="0"><small>대형마트·기업형 슈퍼</small></label><label class="pick-field"><span>백화점</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="dept" value="" placeholder="0"><small>백화점·아울렛</small></label><label class="pick-field"><span>주유</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="fuel" value="" placeholder="0"><small>주유소·충전소</small></label><label class="pick-field"><span>해외결제</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="overseas" value="" placeholder="0"><small>해외 가맹점·해외직구</small></label><label class="pick-field"><span>기타 일반결제</span><input type="text" inputmode="numeric" autocomplete="off" data-cat="general" value="" placeholder="0"><small>위 항목에 없는 결제</small></label></div>
 <div class="pick-actions">
-<label class="pick-toggle"><input type="checkbox" id="pick-voucher" checked> 바우처·숙박권 가치 포함</label>
 <button type="button" id="pick-calc" class="pick-btn">계산하기</button>
 <button type="button" id="pick-preset" class="pick-btn pick-btn--ghost">예시 소비 채우기</button>
 <span class="pick-total" id="pick-total">월 총사용액 1,510,000원</span>
@@ -121,7 +120,6 @@
   var form = document.getElementById('pick-form');
   var out = document.getElementById('pick-live');
   var totalEl = document.getElementById('pick-total');
-  var voucherBox = document.getElementById('pick-voucher');
   function num(v){ var n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) && n > 0 ? n : 0; }
   function fmtInput(el){
     var raw = String(el.value).replace(/[^0-9]/g, '');
@@ -187,11 +185,11 @@
     var spends = readSpends(), ov = readVouchers(), cb = readCashbacks(), total = 0;
     cfg.categories.forEach(function(c){ total += spends[c.key] || 0; });
     totalEl.textContent = '월 총사용액 ' + fmt(total);
-    var res = cfg.cards.map(function(c){ return calc(c, spends, voucherBox.checked, ov, cb); });
+    var res = cfg.cards.map(function(c){ return calc(c, spends, true, ov, cb); });
     res.sort(function(a,b){ return b.maintainRate - a.maintainRate || b.monthly - a.monthly; });
     var top = res.slice(0, 5);
     var html = '<h3>계산 결과 — 실질 피킹률 TOP 5</h3><div class="pick-report" role="table">'
-      + '<p class="pick-report__cap">월 총사용액 ' + fmt(total) + ' · 바우처 ' + (voucherBox.checked ? '포함' : '미포함') + '</p>'
+      + '<p class="pick-report__cap">월 총사용액 ' + fmt(total) + ' · 카드별 바우처·캐시백 반영</p>'
       + '<div class="pick-report__head"><span>순위</span><span>카드</span><span>전월실적</span><span>월 혜택</span><span>바우처·연회비·캐시백</span><span>피킹률</span><span>순혜택</span></div>';
     top.forEach(function(r, i){
       var vtxt = r.voucher ? (r.voucherVariable ? '변동 ' : '') + fmt(r.voucher) : (r.voucherNote ? '미확인' : '0원');
@@ -221,7 +219,6 @@
   }
   form.addEventListener('input', function(e){ if(e.target.matches('input[data-cat]')) fmtInput(e.target); render(); });
   document.querySelectorAll('input[data-voucher-card], input[data-cashback-card]').forEach(function(i){ i.addEventListener('input', function(){ fmtInput(i); render(); }); });
-  voucherBox.addEventListener('change', render);
   document.getElementById('pick-calc').addEventListener('click', render);
   var presetBtn = document.getElementById('pick-preset');
   if(presetBtn) presetBtn.addEventListener('click', function(){
