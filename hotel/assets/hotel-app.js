@@ -469,9 +469,9 @@
 
   /* 상단 검색(포인트 조회 · 주말숙박권)을 하면 그 도시 호텔들의 '체크인 월' 달력을
      D1 에서 먼저 확인한다.
-       · days[].date === checkIn 인 저장값이 있으면 신선도와 관계없이 그 날짜 값으로 바꾼다.
+       · days[].date === checkIn 인 24시간 안 저장값이 있으면 그 날짜 값으로 바꾼다.
        · 그 날짜가 아직 달력에 없으면 해당 호텔을 결과에서 빼고, 그 호텔-월만 웹큐에 넣는다.
-       · 이미 그 날짜 행이 있으면 24시간이 지났어도 그대로 표시하고 중복 요청하지 않는다. */
+       · 24시간이 지난 행은 우선 보여 주되 그 호텔-월만 웹큐에서 갱신한다. */
   var D1SYNC_POLL_MS = 9000;
   var D1SYNC_POLL_MAX = 40;      // 9초 × 40 ≈ 6분
   var D1SYNC = { timer: null, tries: 0, token: 0, ctx: "", month: "", checkIn: "", checkOut: "", adults: "2", codes: [], item: {} };
@@ -664,13 +664,17 @@
       if (day) {
         var applied = applyD1Day(ctx, code, day, !fresh);
         if (!applied) { st.settled = true; return; }   // 이 목록에 없는 카드
-        st.applied = true;
-        st.stale = !fresh;
-        st.settled = true;
-        return;
+        if (fresh) {
+          st.applied = true;
+          st.missing = false;
+          st.settled = true;
+          return;
+        }
+        st.stale = true;
+      } else {
+        hideD1MissingDay(ctx, code);
+        st.missing = true;
       }
-      hideD1MissingDay(ctx, code);
-      st.missing = true;
       if (st.queued) return;  // 이미 웹큐에 있음 — 다음 폴링에서 다시 읽는다
       return HotelApi.requestCalendar(args).then(function (res) {
         if (!d1Alive(ctx, run)) return;
