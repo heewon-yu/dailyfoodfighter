@@ -23,7 +23,7 @@ from card_picking_data import CATEGORIES, FUEL_PRICE, MILE_VALUE, PRESET, RULES 
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
-CSS_VERSION = "2"
+CSS_VERSION = "3"
 
 DEFAULT_SCENARIO = {c["key"]: 0 for c in CATEGORIES}
 EXAMPLE = dict(PRESET)
@@ -163,14 +163,14 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     }
 
 
-def manual(spend, benefit, fee, voucher, cashback):
-    spend = max(0.0, float(spend or 0)); benefit = max(0.0, float(benefit or 0))
+def manual(year_spend, year_benefit, fee, voucher, cashback):
+    """연 단위 직접 계산. year_spend=연간 총사용액, year_benefit=연간 할인·적립 혜택."""
+    year_spend = max(0.0, float(year_spend or 0)); year_benefit = max(0.0, float(year_benefit or 0))
     fee = max(0.0, float(fee or 0)); voucher = max(0.0, float(voucher or 0)); cashback = max(0.0, float(cashback or 0))
-    annual_net = benefit * 12 + voucher - fee
+    annual_net = year_benefit + voucher - fee
     first_net = annual_net + cashback
-    year_spend = spend * 12
     return {
-        "monthlyRate": (benefit / spend * 100) if spend else 0.0,
+        "monthlyRate": (year_benefit / year_spend * 100) if year_spend else 0.0,
         "maintainRate": (annual_net / year_spend * 100) if year_spend else 0.0,
         "firstYearRate": (first_net / year_spend * 100) if year_spend else 0.0,
         "annualNet": annual_net, "firstNet": first_net, "monthlyNet": annual_net / 12,
@@ -373,7 +373,7 @@ def render(data: dict) -> str:
 """
     example_total = sum(EXAMPLE.values())
     manual_html = """
-<div class="pick-modebar"><span class="pick-modebar__title">피킹률 계산기</span>
+<div class="pick-modebar">
 <div class="seg" role="tablist" aria-label="계산 방식">
 <button type="button" role="tab" id="mtab-manual" aria-controls="mpanel-manual" aria-selected="true">내 카드 직접 계산</button>
 <button type="button" role="tab" id="mtab-top5" aria-controls="mpanel-top5" aria-selected="false">소비패턴 TOP 5 추천</button>
@@ -381,10 +381,10 @@ def render(data: dict) -> str:
 <section class="topic-guide" id="mpanel-manual" role="tabpanel" aria-labelledby="mtab-manual"><h2>① 내 카드 직접 계산</h2>
 <p>지금 쓰는 카드의 월 사용액·월 혜택·연회비·바우처·신규 캐시백을 직접 넣으면 피킹률이 바로 계산됩니다.</p>
 <div class="pick-grid pick-grid--manual">
-<label class="pick-field"><span>월 총사용액(원)</span><input type="text" inputmode="numeric" id="m-spend" value="TOTAL"></label>
-<label class="pick-field"><span>월 할인·적립 혜택(원)</span><input type="text" inputmode="numeric" id="m-benefit" value="30,000"></label>
+<label class="pick-field"><span>연간 총사용액(원)</span><input type="text" inputmode="numeric" id="m-spend" value="TOTAL"></label>
+<label class="pick-field"><span>연간 할인·적립 혜택(원)</span><input type="text" inputmode="numeric" id="m-benefit" value="360,000"></label>
 <label class="pick-field"><span>연회비(원/년)</span><input type="text" inputmode="numeric" id="m-fee" value="120,000"></label>
-<label class="pick-field"><span>연 바우처 가치(원/년)</span><input type="text" inputmode="numeric" id="m-voucher" value="100,000"></label>
+<label class="pick-field"><span>연간 바우처 가치(원)</span><input type="text" inputmode="numeric" id="m-voucher" value="100,000"></label>
 <label class="pick-field"><span>신규 캐시백(원, 1년차)</span><input type="text" inputmode="numeric" id="m-cashback" value="150,000"></label>
 </div>
 <div class="pick-result" id="m-result">
@@ -395,9 +395,9 @@ def render(data: dict) -> str:
 <div><span>연 순혜택</span><b id="m-r5">MS5</b></div>
 <div><span>1년차 순혜택</span><b id="m-r6">MS6</b></div>
 </div>
-<p class="pick-note">금액은 천 단위 콤마로 표시됩니다. 연회비·바우처·캐시백은 연 단위로 합산하고 12로 나누지 않습니다.</p></section>
+</section>
 """
-    _m = manual(example_total, 30000, 120000, 100000, 150000)
+    _m = manual(example_total * 12, 360000, 120000, 100000, 150000)
     manual_html = (manual_html.replace("TOTAL", f"{example_total:,}")
                    .replace("MS1", f"{_m['monthlyRate']:.2f}%").replace("MS2", f"{_m['maintainRate']:.2f}%")
                    .replace("MS3", f"{_m['firstYearRate']:.2f}%").replace("MS4", won(_m['monthlyNet']))
@@ -409,12 +409,11 @@ def render(data: dict) -> str:
   function mCalc(){
     var spend = mNum('m-spend'), benefit = mNum('m-benefit'), fee = mNum('m-fee');
     var voucher = mNum('m-voucher'), cash = mNum('m-cashback');
-    var annualNet = benefit * 12 + voucher - fee;
+    var annualNet = benefit + voucher - fee;
     var firstNet = annualNet + cash;
-    var yearSpend = spend * 12;
     document.getElementById('m-r1').textContent = (spend ? benefit / spend * 100 : 0).toFixed(2) + '%';
-    document.getElementById('m-r2').textContent = (yearSpend ? annualNet / yearSpend * 100 : 0).toFixed(2) + '%';
-    document.getElementById('m-r3').textContent = (yearSpend ? firstNet / yearSpend * 100 : 0).toFixed(2) + '%';
+    document.getElementById('m-r2').textContent = (spend ? annualNet / spend * 100 : 0).toFixed(2) + '%';
+    document.getElementById('m-r3').textContent = (spend ? firstNet / spend * 100 : 0).toFixed(2) + '%';
     document.getElementById('m-r4').textContent = fmt(annualNet / 12);
     document.getElementById('m-r5').textContent = fmt(annualNet);
     document.getElementById('m-r6').textContent = fmt(firstNet);
