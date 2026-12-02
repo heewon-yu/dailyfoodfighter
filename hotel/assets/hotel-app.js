@@ -231,16 +231,22 @@
   }
 
   function card(h, ctx) {
-    var badge = badgeOf(h);
+    var badge = ctx === "weekend"
+      ? { cls: "badge--unknown", text: "날짜 확인 중" }
+      : badgeOf(h);
     var loc = (h.cityKo || h.city) + " · " + (h.countryKo || h.country);
-    var pointsLine = h.points != null
-      ? '<p class="hcard__points">' + num(h.points) + "<small>P</small></p>"
-      : '<p class="hcard__points hcard__points--none">포인트 정보 없음</p>';
-    var cashLine = h.cashAmount != null
-      ? '<p class="hcard__cash">최저 현금가 ' + esc(cashText(h.cashAmount, h.cashCurrency)) +
-        (h.cashKrw && h.cashCurrency !== "KRW" ? " ≈ " + won(h.cashKrw) : "") + "</p>"
-      : '<p class="hcard__cash">현금가 미표시</p>';
-    var vppLine = h.valuePerPoint != null
+    var pointsLine = ctx === "weekend"
+      ? '<p class="hcard__points hcard__points--none">조회 중</p>'
+      : (h.points != null
+        ? '<p class="hcard__points">' + num(h.points) + "<small>P</small></p>"
+        : '<p class="hcard__points hcard__points--none">포인트 정보 없음</p>');
+    var cashLine = ctx === "weekend"
+      ? '<p class="hcard__cash">' + esc(state.weekend.date || "") + " 실제 요금 확인 중</p>"
+      : (h.cashAmount != null
+        ? '<p class="hcard__cash">최저 현금가 ' + esc(cashText(h.cashAmount, h.cashCurrency)) +
+          (h.cashKrw && h.cashCurrency !== "KRW" ? " ≈ " + won(h.cashKrw) : "") + "</p>"
+        : '<p class="hcard__cash">현금가 미표시</p>');
+    var vppLine = (ctx !== "weekend" && h.valuePerPoint != null)
       ? '<p class="hcard__vpp">≈ ' + h.valuePerPoint.toFixed(2) + "원/P</p>"
       : "";
 
@@ -264,15 +270,15 @@
       : "";
 
     var saveLine = "";
-    if (ctx === "weekend" && h.standardAvailable) {
-      saveLine = h.cashKrw
-        ? '<div class="hcard__save">숙박권 1장 사용 시 약 <b>' + won(h.cashKrw) + "</b> 절약 (Standard · " + WEEKEND_LABEL + " 숙박)</div>"
-        : '<div class="hcard__save">가치 계산에서 현금가를 넣으면 절약액이 계산됩니다.</div>';
+    if (ctx === "weekend") {
+      saveLine = '<div class="hcard__save">선택한 날짜(' + esc(state.weekend.date || "") + ')의 Standard Room Rewards 가능 여부를 확인하고 있어요.</div>';
     }
 
-    var obs = h.observedAtLabel
-      ? "향후 30일 최저" + (state.obs.end ? "(" + shortDate(state.obs.end) + "까지)" : "")
-      : "포인트 정보가 아직 없어요";
+    var obs = ctx === "weekend"
+      ? (state.weekend.date ? state.weekend.date + " 기준 D1 조회 중" : "날짜 기준 조회 중")
+      : (h.observedAtLabel
+        ? "향후 30일 최저" + (state.obs.end ? "(" + shortDate(state.obs.end) + "까지)" : "")
+        : "포인트 정보가 아직 없어요");
 
     var noteBits = [obs];
     if (h.note) noteBits.push(h.note);
@@ -380,17 +386,14 @@
     if (!f.checkOut || f.checkOut <= f.date) f.checkOut = addDays(f.date, 1);
 
     var all = hotelsInCity(f.city);
-    var usable = all.filter(function (h) { return h.standardAvailable && !h.excluded; });
+    var usable = all.filter(function (h) { return !h.excluded; });
     var excluded = all.filter(function (h) { return h.excluded; });
 
     usable.sort(function (a, b) {
-      if (a.points == null && b.points == null) return 0;
-      if (a.points == null) return 1;
-      if (b.points == null) return -1;
-      return a.points - b.points;
+      return (a.name || "").localeCompare(b.name || "");
     });
 
-    setCardState("weekend", usable);
+    setCardState("weekend", usable, true);
 
     $("#weekend-result").hidden = false;
     $("#weekend-result").innerHTML = '' +
@@ -439,15 +442,19 @@
   /* 결과를 그릴 때 카드 한 장의 값을 state.cards 에 복사해 둔다.
      날짜 검색으로 D1 값이 입혀지거나 카드가 빠지면 같은 배열을 고쳐
      요약 뱃지도 모순 없이 다시 계산한다. */
-  function setCardState(ctx, list) {
+  function setCardState(ctx, list, blankWeekend) {
     var map = {};
     list.forEach(function (h) {
-      map[h.code] = {
-        standard: Boolean(h.standardAvailable && !h.excluded),
-        points: h.points == null ? null : h.points,
-        cashKrw: h.cashKrw == null ? null : h.cashKrw,
-        hidden: false
-      };
+      if (blankWeekend) {
+        map[h.code] = { standard: false, points: null, cashKrw: null, hidden: false };
+      } else {
+        map[h.code] = {
+          standard: Boolean(h.standardAvailable && !h.excluded),
+          points: h.points == null ? null : h.points,
+          cashKrw: h.cashKrw == null ? null : h.cashKrw,
+          hidden: false
+        };
+      }
     });
     state.cards[ctx] = map;
   }
@@ -624,7 +631,11 @@
     var note = $(".hcard__note", el);
     if (!note || note.getAttribute("data-d1-wait") === "1") return;
     note.setAttribute("data-d1-wait", "1");
-    note.textContent = note.textContent + " · " + D1SYNC.checkIn + " 수집 대기";
+    if (ctx === "weekend") {
+      note.textContent = D1SYNC.checkIn + " 기준 D1 수집 대기 중 (완료 시 자동 반영)";
+    } else {
+      note.textContent = note.textContent + " · " + D1SYNC.checkIn + " 수집 대기";
+    }
   }
 
   function startD1Sync(ctx, city, checkIn, checkOut, adults) {
