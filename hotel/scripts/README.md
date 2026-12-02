@@ -209,7 +209,7 @@ python3 hotel/scripts/test_hilton_calendar_collector.py
 
 # 한 건 수집(업로드 없이 확인)
 python3 hotel/scripts/hilton_calendar_collector.py --once \
-  --hotel-code SELCICI --month 2027-01 --adults 2 --attach http://127.0.0.1:9223 --dry-run
+  --hotel-code SELCICI --month 2027-01 --adults 2 --attach http://127.0.0.1:9224 --dry-run
 
 # 워커: 상태·게이트 확인 → 한 차례 → 상주
 sh hotel/scripts/imac/run_hilton_worker.sh --dry-run

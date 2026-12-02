@@ -571,7 +571,7 @@ hotel/assets/hotel-api.js                 ← mode: static | live
 | 항목 | 지금 |
 |---|---|
 | 수집 단위 | **사용자가 화면에서 고른 호텔 1곳 × 한 달 × 성인 N명 = 1건** (전수 사전 수집 아님) |
-| 실행 위치 | 집 아이맥의 **실제 Chrome**(CDP 127.0.0.1:9223) — 힐튼 전용 프로필 `~/.hilton-chrome-stable` |
+| 실행 위치 | 집 아이맥의 **실제 Chrome**(CDP 127.0.0.1:9224) — 힐튼 전용 프로필 `~/.hilton-chrome-stable` |
 | 저장 | D1 `hotel_calendar_observations` (날짜별 포인트·세금 포함 KRW·원/P·Standard/Premium/매진) |
 | 신선도 | **rolling 24시간** — 24시간 안에 확인한 호텔-월은 다시 긁지 않는다 |
 | 순서 | **마일지도와 완전 독립** — 힐튼 큐에 요청이 있으면 마일지도가 돌고 있어도 바로 1건 (2026-12-02 변경) |
@@ -640,7 +640,7 @@ bash hotel/scripts/imac/install_hilton_worker.sh
 
 | 항목 | 지금 |
 |---|---|
-| 브라우저 프로필 | `~/.hilton-chrome-stable` (환경변수 `HILTON_CHROME_PROFILE` 우선) · 포트 `9223` 유지 |
+| 브라우저 프로필 | `~/.hilton-chrome-stable` (환경변수 `HILTON_CHROME_PROFILE` 우선) · 포트 `9224` 유지 |
 | 마일지도 상태 | 보지 않는다 — `MILEMAP_BUSY` 대기·`schedule.lock` 차용 제거 |
 | 동시 실행 | 마일지도가 크롤 중이어도 힐튼 큐가 들어오면 즉시 1건 |
 | 그대로 유지 | 힐튼 전용 403·429·캡차 30분 쿨다운, 수집기·워커 코드 변경 시 자동 재시작 |
@@ -652,11 +652,19 @@ python3 hotel/scripts/hilton_queue_worker.py --dry-run
 # → "independent": true, "browser": {"profile": "~/.hilton-chrome-stable", "cdp_ready": true}
 ```
 
-포트 9223을 마일지도 Chrome이 먼저 점유하고 있으면 힐튼 Chrome은 그 포트를 열지 못한다.
-그때는 힐튼만 다른 포트로 돌린다(기본값은 지시대로 9223):
+마일지도 Chrome 은 `9223`, 힐튼 Chrome 은 `9224` 를 쓴다(2026-12-02 포트 분리). 다른 프로그램이
+9224 를 먼저 점유하고 있으면 힐튼 Chrome 은 그 포트를 열지 못하므로, 그때만 힐튼을 다른 포트로 옮긴다:
 
 ```bash
-export HILTON_CDP=http://127.0.0.1:9224    # run_hilton_worker.sh 에 넣거나 launchd EnvironmentVariables 로
+export HILTON_CDP=http://127.0.0.1:9225    # run_hilton_worker.sh 에 넣거나 launchd EnvironmentVariables 로
+```
+
+포트를 옮길 때는 힐튼 전용 Chrome 이 이미 떠 있는지도 같이 본다. 같은 `--user-data-dir`
+(`~/.hilton-chrome-stable`)로 Chrome 이 떠 있으면 새 포트로 다시 띄워도 기존 프로세스로 넘어가
+CDP 포트가 열리지 않는다:
+
+```bash
+pkill -f "user-data-dir=$HOME/.hilton-chrome-stable"   # 힐튼 Chrome 만 종료 → 워커가 9224 로 다시 띄운다
 ```
 
 ### 11-6. 현금가 단위·통화 오류 사고와 방어 (2026-12-02)

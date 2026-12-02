@@ -662,7 +662,7 @@ class IndependenceTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"HILTON_CHROME_PROFILE": "/tmp/hilton-prof"}):
             self.assertEqual(hw.chrome_profile(), "/tmp/hilton-prof")
 
-    def test_ensure_chrome_uses_hilton_profile_on_9223(self):
+    def test_ensure_chrome_uses_hilton_profile_on_9224(self):
         opened = []
 
         def fake_run(argv, **kwargs):
@@ -675,11 +675,11 @@ class IndependenceTests(unittest.TestCase):
                 mock.patch.object(hw.time, "sleep", lambda *_: None), \
                 mock.patch.dict(os.environ, {"HILTON_CHROME_PROFILE": ""}):
             os.environ.pop("HILTON_CHROME_PROFILE", None)
-            ready = hw.ensure_chrome("http://127.0.0.1:9223", log=lambda *_: None, wait_seconds=0)
+            ready = hw.ensure_chrome("http://127.0.0.1:9224", log=lambda *_: None, wait_seconds=0)
         self.assertFalse(ready, "CDP 가 응답하지 않으면 대기 뒤 실패로 끝난다")
         self.assertTrue(opened, "Chrome 실행을 시도해야 한다")
         argv = opened[0]
-        self.assertIn("--remote-debugging-port=9223", argv)
+        self.assertIn("--remote-debugging-port=9224", argv)
         self.assertIn(f"--user-data-dir={pathlib.Path.home() / '.hilton-chrome-stable'}", argv)
         self.assertFalse(any("milemap-chrome" in str(arg) for arg in argv))
 
@@ -694,6 +694,59 @@ class IndependenceTests(unittest.TestCase):
         self.assertTrue(payload["independent"])
         self.assertEqual(payload["browser"]["profile"], hw.chrome_profile())
         self.assertNotIn("milemap", json.dumps(payload))
+
+
+class PortIsolationTests(unittest.TestCase):
+    """2026-12-02 유희원 님 — 힐튼은 CDP 포트도 분리한다(마일지도 9223 / 힐튼 9224)."""
+
+    def test_worker_default_port_is_9224(self):
+        self.assertEqual(hw.DEFAULT_CDP_PORT, 9224)
+        self.assertEqual(hw.cdp_url({}), "http://127.0.0.1:9224")
+
+    def test_collector_default_cdp_is_9224(self):
+        self.assertEqual(hc.DEFAULT_CDP_PORT, 9224)
+        self.assertEqual(hc.DEFAULT_CDP, "http://127.0.0.1:9224")
+        with mock.patch.object(hc, "collect_and_ingest", return_value={"status": "ok"}) as collect:
+            hc.main(["--once", "--hotel-code", "SELCICI", "--month", "2027-01", "--dry-run"])
+        self.assertEqual(collect.call_args.args[3], "http://127.0.0.1:9224")
+
+    def test_hilton_cdp_env_wins(self):
+        self.assertEqual(hw.cdp_url({"HILTON_CDP": "http://127.0.0.1:9333"}),
+                         "http://127.0.0.1:9333")
+
+    def test_ensure_chrome_opens_the_port_from_url(self):
+        opened = []
+        with mock.patch.object(hw, "cdp_ready", return_value=False), \
+                mock.patch.object(hw.sys, "platform", "darwin"), \
+                mock.patch.object(hw.subprocess, "run",
+                                  side_effect=lambda argv, **kw: opened.append(argv)), \
+                mock.patch.object(hw.time, "sleep", lambda *_: None):
+            hw.ensure_chrome("http://127.0.0.1:9224", log=lambda *_: None, wait_seconds=0)
+        self.assertIn("--remote-debugging-port=9224", opened[0])
+
+    def test_no_leftover_9223_in_hotel_scripts(self):
+        """9223 은 '마일지도 포트'라고 밝히는 설명에만 남고, 기본값·인자·plist 에는 없어야 한다."""
+        forbidden = ("127.0.0.1:9223", "--remote-debugging-port=9223", "= 9223", "없으면 9223")
+        offenders = []
+        for path in sorted(HERE.rglob("*")):
+            if not path.is_file() or "__pycache__" in path.parts or path == pathlib.Path(__file__):
+                continue
+            if not path.name.endswith((".py", ".sh", ".plist", ".md")):
+                continue
+            for number, line in enumerate(path.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+                if any(token in line for token in forbidden):
+                    offenders.append(f"{path.relative_to(HERE)}:{number}")
+                if path.suffix == ".plist" and "9223" in line:
+                    offenders.append(f"{path.relative_to(HERE)}:{number}")
+        self.assertEqual(offenders, [], f"기본값으로 쓰인 옛 포트 9223: {offenders}")
+
+    def test_launchd_plist_has_no_hardcoded_cdp(self):
+        """plist 가 HILTON_CDP 를 박아 두면 새 기본값(9224)이 무시된다 — 환경변수는 비워 둔다."""
+        plist = (HERE / "imac" / "com.hilton.queue-worker.plist").read_text(encoding="utf-8")
+        self.assertNotIn("HILTON_CDP", plist)
+        for name in ("install_hilton_worker.sh", "run_hilton_worker.sh"):
+            script = (HERE / "imac" / name).read_text(encoding="utf-8")
+            self.assertNotIn("HILTON_CDP=", script, f"{name} 에 HILTON_CDP 하드코딩이 있다")
 
 
 class RestartWatchTests(unittest.TestCase):
@@ -747,7 +800,7 @@ class WorkerFlowTests(unittest.TestCase):
         for patcher in patchers:
             patcher.start()
             self.addCleanup(patcher.stop)
-        self.args = mock.Mock(attach="http://127.0.0.1:9223", api_base="https://example.test/api/hotel",
+        self.args = mock.Mock(attach="http://127.0.0.1:9224", api_base="https://example.test/api/hotel",
                               dry_run=False, timeout_ms=1000)
 
     def fake_report(self, token, item_id, status, reason=None, note=None):

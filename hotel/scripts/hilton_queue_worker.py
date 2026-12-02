@@ -6,6 +6,10 @@
 (예전의 `MILEMAP_BUSY` 대기·`schedule.lock` 차용은 없앴다. 브라우저 프로필도
  `~/.hilton-chrome-stable` 로 분리해 두 워커가 같은 Chrome 세션을 공유하지 않는다.)
 
+2026-12-02 추가 지시: **CDP 포트도 분리한다.** 마일지도 Chrome 이 `9223` 을 쓰므로
+힐튼 기본 포트를 `9224` 로 올렸다. 두 워커가 같은 시각에 돌아도 포트를 다투지 않는다.
+(`HILTON_CDP` 환경변수를 주면 그 값이 항상 우선한다.)
+
 한 바퀴
   1) `GET /api/hotel/refresh-queue` 로 pending 1건을 가져온다.
   2) 이미 24시간 안에 확인된 건이면 브라우저를 열지 않고 done 보고.
@@ -52,8 +56,18 @@ WORKER_MTIME = WORKER_FILE.stat().st_mtime if WORKER_FILE.exists() else 0.0
 RESTART_MARGIN_SECONDS = 1.0
 
 API_BASE = os.environ.get("HILTON_API_BASE", "https://dailyfoodfighter.com/api/hotel")
-DEFAULT_CDP_PORT = 9223
-CDP = os.environ.get("HILTON_CDP", f"http://127.0.0.1:{DEFAULT_CDP_PORT}")
+# 힐튼 전용 CDP 포트 — 마일지도(9223)와 겹치지 않게 9224 를 기본값으로 쓴다.
+# (기존 9223 Chrome/plist 로 돌던 아이맥은 새 코드 pull 시 자동 재시작되며 9224 로 뜬다.)
+DEFAULT_CDP_PORT = 9224
+
+
+def cdp_url(env=None) -> str:
+    """CDP 주소 — `HILTON_CDP` 환경변수가 있으면 항상 그 값이 이기고, 없으면 9224."""
+    env = os.environ if env is None else env
+    return env.get("HILTON_CDP") or f"http://127.0.0.1:{DEFAULT_CDP_PORT}"
+
+
+CDP = cdp_url()
 # 힐튼 전용 Chrome 프로필 — 마일지도(~/.milemap-chrome-stable)와 같은 세션을 쓰지 않는다.
 DEFAULT_PROFILE = Path.home() / ".hilton-chrome-stable"
 COOLDOWN_SECONDS = 30 * 60

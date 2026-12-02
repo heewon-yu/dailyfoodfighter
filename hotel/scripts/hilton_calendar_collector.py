@@ -7,6 +7,10 @@
 (2026-12-02 — 웹큐 워커가 마일지도 상태와 무관하게 독립 실행되도록 전환. 이 문단 갱신으로
 실행 중인 아이맥 워커도 다음 pull 에서 새 코드로 재시작된다.)
 
+(2026-12-02 포트 분리 v2 — 마일지도 Chrome 이 `9223` 을 쓰므로 힐튼 CDP 기본 포트를
+`9224` 로 올렸다. `HILTON_CDP` 환경변수나 `--attach` 를 주면 그 값이 우선한다. 이 문단도
+함께 갱신했으므로 기존 아이맥 워커는 `git pull` 직후 mtime 변화를 보고 스스로 재시작한다.)
+
 ■ 읽는 화면 (2026-12-02 실측 · 비로그인)
     https://www.hilton.com/en/hotels/{code}/                       ← 쿠키·Akamai 세션 확보
     https://www.hilton.com/en/book/reservation/flexibledates/?      ← 월 달력(포인트/현금 토글)
@@ -38,10 +42,10 @@
 ■ 사용
     python3 hotel/scripts/hilton_calendar_collector.py --self-test        # 오프라인 판독 규칙 검증
     python3 hotel/scripts/hilton_calendar_collector.py --once \
-        --hotel-code SELCICI --month 2027-01 --adults 2 --attach http://127.0.0.1:9223 --dry-run
+        --hotel-code SELCICI --month 2027-01 --adults 2 --attach http://127.0.0.1:9224 --dry-run
     # 실제 수집·업로드(토큰: HILTON_INGEST_TOKEN 또는 기존 AIR_INGEST_TOKEN 파일)
     python3 hotel/scripts/hilton_calendar_collector.py --once \
-        --hotel-code SELCICI --month 2027-01 --adults 2 --attach http://127.0.0.1:9223
+        --hotel-code SELCICI --month 2027-01 --adults 2 --attach http://127.0.0.1:9224
 
   웹큐는 `hilton_queue_worker.py` 가 1건씩 꺼내 이 모듈을 호출한다.
 """
@@ -64,6 +68,9 @@ ROOT = HERE.parents[1]                      # 저장소 루트(dailyfoodfighter)
 OUT_DIR = HERE / "data" / "calendar"
 
 API_BASE = os.environ.get("HILTON_API_BASE", "https://dailyfoodfighter.com/api/hotel")
+# 힐튼 전용 CDP 포트 — 마일지도 워커/Chrome(9223)과 겹치지 않는 9224 가 기본값이다.
+DEFAULT_CDP_PORT = 9224
+DEFAULT_CDP = f"http://127.0.0.1:{DEFAULT_CDP_PORT}"
 HOTEL_URL = "https://www.hilton.com/en/hotels/{code}/"
 CALENDAR_URL = ("https://www.hilton.com/en/book/reservation/flexibledates/?"
                 "ctyhocn={code}&arrivalDate={arrival}&departureDate={departure}"
@@ -1475,7 +1482,7 @@ def collect_and_ingest(hotel: str, month: str, adults: int, cdp: str | None,
     """워커가 부르는 한 건 처리 — (status, reason, report) 형태로 돌려준다."""
     log = log or (lambda message: None)
     try:
-        result = collect_month(hotel, month, adults, cdp or "http://127.0.0.1:9223",
+        result = collect_month(hotel, month, adults, cdp or DEFAULT_CDP,
                                timeout_ms=timeout_ms, log=log)
     except Halt as exc:
         return {"status": "failed", "reason": f"HALT_{exc.kind}", "detail": exc.detail,
@@ -1513,7 +1520,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--hotel-code", default=None)
     parser.add_argument("--month", default=None, help="YYYY-MM")
     parser.add_argument("--adults", type=int, default=2)
-    parser.add_argument("--attach", default="http://127.0.0.1:9223", help="Chrome CDP 주소")
+    parser.add_argument("--attach", default=DEFAULT_CDP, help="Chrome CDP 주소(기본 9224)")
     parser.add_argument("--timeout-ms", type=int, default=60000)
     parser.add_argument("--dry-run", action="store_true", help="수집만 하고 업로드하지 않는다")
     parser.add_argument("--json-out", default=None)
