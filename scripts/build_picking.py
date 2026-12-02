@@ -99,11 +99,7 @@ HIGH_OVERSEAS = 300000 # 월 해외결제 기준
 def voucher_default(card: dict, spends: dict) -> tuple[int, str]:
     """바우처 기본값과 산출 근거. 사용자가 입력하면 그 값이 우선한다."""
     if card["voucherVariable"]:
-        total = sum(max(0, v or 0) for v in spends.values())
-        overseas = max(0, spends.get("overseas", 0) or 0)
-        if total >= HIGH_SPEND or overseas >= HIGH_OVERSEAS:
-            return card["voucherConservative"], f"숙박권 보수 기준 {card['voucherConservative']:,}원(고액·해외 소비 기준) · 수정 가능"
-        return 0, "숙박권 변동 가치 — 소액 생활비 기준 0원(고액·해외 소비 시 자동 반영) · 수정 가능"
+        return card["voucherConservative"], f"숙박권·포인트 보수 기준 {card['voucherConservative']:,}원 · 수정 가능"
     if card["voucherFixed"]:
         return card["voucherFixed"], f"정액 바우처 {card['voucherFixed']:,}원(공식 기준) · 수정 가능"
     return 0, "바우처 없음"
@@ -646,11 +642,7 @@ def render(data: dict) -> str:
   }}
   function voucherOf(card, ov, spends){{
     if(card.name in ov) return ov[card.name];
-    if(card.voucherVariable){{
-      var total = 0; Object.keys(spends).forEach(function(k){{ total += spends[k] || 0; }});
-      var ovs = spends.overseas || 0;
-      return (total >= 1500000 || ovs >= 300000) ? card.voucherConservative : 0;
-    }}
+    if(card.voucherVariable){{ return card.voucherConservative; }}
     return card.voucherFixed || 0;
   }}
   function calc(card, spends, withVoucher, ov, cb){{
