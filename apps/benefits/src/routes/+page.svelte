@@ -4,7 +4,7 @@
   import nationalCatalog from '../lib/national-catalog.json';
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
-  import { ArrowRight, ArrowUpRight, Baby, BriefcaseBusiness, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, ClipboardList, Heart, HeartHandshake, House, Leaf, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, Users, Wallet, X, Bookmark, RefreshCw, Trash2 } from 'lucide-svelte';
+  import { ArrowRight, ArrowUpRight, Baby, BriefcaseBusiness, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, ClipboardList, Clock, Heart, HeartHandshake, House, Leaf, MapPin, Menu, Search, ShieldCheck, SlidersHorizontal, Sparkles, Users, Wallet, X, Bookmark, RefreshCw, Trash2 } from 'lucide-svelte';
   import { matchProgram, relevanceScore, type Profile } from '../lib/matching';
   import { classifyRegion, regionAreas, regionFit, selectableDistricts } from '../lib/territory';
   import { displayRegion, type RegionDisplayMode } from '../lib/region-visibility';
@@ -57,6 +57,8 @@
   let regionMode:RegionDisplayMode='mine';
   let scanLimitReached=false;
   let subtopic='all';
+  // D1 최신 검증 시각(KST 라벨) — /benefits/api/programs meta에서 전달됩니다.
+  let dataUpdatedLabel='';
   const facets: {id:string; label:string}[] = [
     {id:'pregnancy',label:'임신·난임'},
     {id:'childbirth',label:'출산·신생아'},
@@ -142,6 +144,8 @@
         if(!response.ok)throw new Error('HTTP '+response.status);
         const data=await response.json();
         if(!Array.isArray(data.items)||data.items.length>limit)throw new Error('Invalid data');
+        if(typeof data.meta?.last_updated_at_kst==='string' && data.meta.last_updated_at_kst)
+          dataUpdatedLabel=data.meta.last_updated_at_kst;
         if(!national && data.nextCursor!==null && typeof data.nextCursor!=='string')
           throw new Error('Missing pagination metadata');
         return {items:data.items as Benefit[],nextCursor:national?null:data.nextCursor};
@@ -243,7 +247,7 @@
 
 <svelte:head>
   <title>혜택찾기 | 정부지원금·청년·주거·출산육아·창업 정책자금 맞춤 검색</title>
-  <meta name="description" content="출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·소상공인 정책자금까지 정부지원금과 복지 혜택을 내 조건에 맞춰 찾아보세요. 정부24·기업마당 공식 공고 기반, 회원가입·로그인 없이 검색할 수 있습니다."/>
+  <meta name="description" content="출산·육아, 청년·취업, 주거·생활, 건강·돌봄, 창업·소상공인 정책자금까지 정부지원금과 복지 혜택을 내 조건에 맞춰 찾아보세요. 정부24·기업마당 공식 공고 기반, 회원가입·로그인 없이 검색할 수 있습니다 (공식 주소: dailyfoodfighter.com/benefits/)."/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <link rel="canonical" href="https://dailyfoodfighter.com/benefits/"/>
   <meta property="og:type" content="website"/>
@@ -297,6 +301,7 @@
             <button type="submit">혜택 찾기 <ArrowRight size={16}/></button>
           </form>
           <div class="hero-highlights"><span><Check size={15}/> 회원가입 없이 검색</span><span><Check size={15}/> 공식 신청 경로 안내</span><span><Check size={15}/> 내 조건은 기기에 보관</span></div>
+          {#if dataUpdatedLabel}<p class="data-updated"><Clock size={13}/> 데이터 기준: {dataUpdatedLabel}</p>{/if}
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
