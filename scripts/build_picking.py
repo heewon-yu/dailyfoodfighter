@@ -327,14 +327,14 @@ def render(data: dict) -> str:
 
     inputs = "".join(
         f'<label class="pick-field"><span>{esc(c["label"])}</span>'
-        f'<input type="number" inputmode="numeric" min="0" step="10000" data-cat="{c["key"]}" value="{c["default"]}">'
+        f'<input type="text" inputmode="numeric" autocomplete="off" data-cat="{c["key"]}" value="{c["default"]:,}">'
         f'<small>{esc(c["hint"])}</small></label>'
         for c in CATEGORIES
     )
     variable_cards = [c for c in cards if c["voucherVariable"]]
     voucher_inputs = "".join(
         f'<label class="pick-field pick-field--voucher"><span>{esc(c["name"])}</span>'
-        f'<input type="number" inputmode="numeric" min="0" step="10000" data-voucher-card="{esc(c["name"])}" value="{c["voucherConservative"]}">'
+        f'<input type="text" inputmode="numeric" autocomplete="off" data-voucher-card="{esc(c["name"])}" value="{c["voucherConservative"]:,}">'
         f'<small>{esc(c["voucherNote"] or "변동 가치")}</small></label>'
         for c in variable_cards
     )
@@ -467,8 +467,12 @@ def render(data: dict) -> str:
   var out = document.getElementById('pick-live');
   var totalEl = document.getElementById('pick-total');
   var voucherBox = document.getElementById('pick-voucher');
-  function num(v){{ var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }}
-  function fmt(n){{ return Math.round(n).toLocaleString('ko-KR') + '원'; }}
+  function num(v){{ var n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) && n > 0 ? n : 0; }}
+  function fmtInput(el){{
+    var raw = String(el.value).replace(/[^0-9]/g, '');
+    if(raw.length > 1){{ raw = raw.replace(/^0+/, ''); }}
+    el.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+  }}
   function readSpends(){{
     var s = {{}};
     form.querySelectorAll('input[data-cat]').forEach(function(i){{ s[i.getAttribute('data-cat')] = num(i.value); }});
@@ -537,8 +541,8 @@ def render(data: dict) -> str:
     out.innerHTML = html;
     out.hidden = false;
   }}
-  form.addEventListener('input', render);
-  document.querySelectorAll('input[data-voucher-card]').forEach(function(i){{ i.addEventListener('input', render); }});
+  form.addEventListener('input', function(e){{ if(e.target.matches('input[data-cat]')) fmtInput(e.target); render(); }});
+  document.querySelectorAll('input[data-voucher-card]').forEach(function(i){{ i.addEventListener('input', function(){{ fmtInput(i); render(); }}); }});
   voucherBox.addEventListener('change', render);
   document.getElementById('pick-calc').addEventListener('click', render);
 }})();
