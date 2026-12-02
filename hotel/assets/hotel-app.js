@@ -24,7 +24,8 @@
     dir: { brand: "", region: "", q: "", standardOnly: false, sort: "points-asc", limit: 24,
            checkIn: "", checkOut: "", adults: "2" },
     obs: { start: "", end: "" },
-    live: {}
+    /* 카드 한 장의 현재 값 — 날짜 검색 D1 반영·제외 때마다 갱신해 요약 뱃지와 맞춘다. */
+    cards: { points: {}, weekend: {} }
   };
 
   /* ---------------------------------------------------------------- utils */
@@ -124,11 +125,27 @@
     return currencySymbol(cur) + num(amount);
   }
 
-  function krwOf(amount, cur, rates) {
-    if (amount == null || !cur) return null;
-    if (cur === "KRW") return amount;
-    var r = rates && rates[cur];
-    return r ? amount * r : null;
+  /* ISO 시각 → KST 'YYYY-MM-DD HH:MM'. 이미 'KST'가 붙은 문자열은 그대로 둔다. */
+  function kstStamp(iso, timeOnly) {
+    var s = String(iso == null ? "" : iso).trim();
+    if (!s) return "";
+    if (/KST\s*$/.test(s)) return timeOnly ? (s.match(/ (\d{2}:\d{2})/) || ["", ""])[1] : s;
+    var t = Date.parse(s);
+    if (!isFinite(t)) return "";
+    var d = new Date(t + 9 * 3600 * 1000);
+    var stamp = d.getUTCFullYear() + "-" + HotelApi.pad(d.getUTCMonth() + 1) + "-" + HotelApi.pad(d.getUTCDate()) +
+      " " + HotelApi.pad(d.getUTCHours()) + ":" + HotelApi.pad(d.getUTCMinutes());
+    return timeOnly ? stamp.slice(11) : stamp;
+  }
+
+  /* 데이터 기준 시각 — '2026-12-02 06:00 KST'. meta.observedAt 에 시:분이 없으면
+     generatedAt(동기화 시각)으로 시:분을 채운다. */
+  function obsStamp(meta) {
+    var raw = String((meta && meta.observedAt) || "").trim();
+    if (/\d{1,2}:\d{2}/.test(raw)) return raw;
+    var gen = kstStamp((meta && meta.generatedAt) || raw);
+    if (gen) return gen + " KST";
+    return raw.slice(0, 10);
   }
 
   function badgeOf(h) {
@@ -304,9 +321,6 @@
     if (f.checkIn < kstToday()) return showError(err, "지난 날짜입니다. 오늘 이후 날짜를 선택해 주세요.");
 
     var list = hotelsInCity(f.city);
-    var standard = list.filter(function (h) { return h.standardAvailable && !h.excluded; }).length;
-    var pts = list.filter(function (h) { return h.points != null; }).map(function (h) { return h.points; });
-    var minP = pts.length ? Math.min.apply(null, pts) : null;
 
     list.sort(function (a, b) {
       if (a.standardAvailable !== b.standardAvailable) return a.standardAvailable ? -1 : 1;
@@ -316,6 +330,8 @@
       return a.points - b.points;
     });
 
+    setCardState("points", list);
+
     $("#points-result").hidden = false;
     $("#points-result").innerHTML = '' +
       '<div class="result__head">' +
@@ -323,11 +339,7 @@
         '<p class="result__meta">' + esc(dateLabel(f.checkIn)) + " → " + esc(dateLabel(f.checkOut)) +
           " · 성인 " + esc(f.adults) + "명 · " + (f.checkOut ? nightCount(f.checkIn, f.checkOut) : 1) + "박</p>" +
       "</div>" +
-      '<div class="result__summary">' +
-        '<span class="sum-chip">하이엔드 <b>' + list.length + "</b>곳</span>" +
-        '<span class="sum-chip">숙박권 가능(Standard) <b>' + standard + "</b>곳</span>" +
-        (minP != null ? '<span class="sum-chip">최저 <b>' + num(minP) + "P</b></span>" : "") +
-      "</div>" +
+      '<div class="result__summary">' + summaryChips("points") + "</div>" +
       '<div class="queue-banner" id="points-sync" role="status" aria-live="polite" hidden></div>' +
       '<div class="notice notice--amber"><span class="notice__icon" aria-hidden="true">!</span><div>' +
         "스탠다드룸 매진 시 프리미엄·매진으로 표시되며, 현금가 미표시는 별도 조회가 필요한 상태예요." +
@@ -340,17 +352,8 @@
     hydrateCalcs($("#points-result"));
     if (e) $("#points-result").scrollIntoView({ behavior: "smooth", block: "start" });
 
-    /* 체크인 월 달력을 D1에서 확인하고, 없으면 웹큐에 넣는다. */
+    /* 체크인 월 달력을 D1에서 확인하고, 아직 없는 달만 웹큐에 넣는다. */
     startD1Sync("points", f.city, f.checkIn, f.checkOut, f.adults);
-
-    if (HotelApi.config.mode === "live") {
-      HotelApi.queryRates({
-        city: f.city, checkIn: f.checkIn, checkOut: f.checkOut, adults: f.adults, rooms: 1
-      }).then(function (res) {
-        if (!res.ok || !res.records.length) return;
-        applyLive(res.records, "points");
-      });
-    }
   }
 
   /* ------------------------------------------------------- weekend query */
@@ -375,8 +378,6 @@
     var all = hotelsInCity(f.city);
     var usable = all.filter(function (h) { return h.standardAvailable && !h.excluded; });
     var excluded = all.filter(function (h) { return h.excluded; });
-    var savings = usable.map(function (h) { return h.cashKrw; }).filter(function (v) { return v != null; });
-    var maxSave = savings.length ? Math.max.apply(null, savings) : null;
 
     usable.sort(function (a, b) {
       if (a.points == null && b.points == null) return 0;
@@ -385,6 +386,8 @@
       return a.points - b.points;
     });
 
+    setCardState("weekend", usable);
+
     $("#weekend-result").hidden = false;
     $("#weekend-result").innerHTML = '' +
       '<div class="result__head">' +
@@ -392,11 +395,7 @@
         '<p class="result__meta">' + esc(dateLabel(f.date)) + " 체크인 · " + esc(dateLabel(f.checkOut)) +
           " 체크아웃 · " + nightCount(f.date, f.checkOut) + "박 · 성인 " + esc(f.adults) + "명</p>" +
       "</div>" +
-      '<div class="result__summary">' +
-        '<span class="sum-chip">사용 가능 <b>' + usable.length + "</b>곳</span>" +
-        (maxSave != null ? '<span class="sum-chip">최대 절약 <b>' + won(maxSave) + "</b></span>" : "") +
-        '<span class="sum-chip">기준 <b>Standard Room Reward</b></span>' +
-      "</div>" +
+      '<div class="result__summary">' + summaryChips("weekend") + "</div>" +
       '<div class="queue-banner" id="weekend-sync" role="status" aria-live="polite" hidden></div>' +
       '<div class="cards' + (usable.length === 1 ? " cards--single" : "") + '" id="weekend-cards">' +
         (usable.length ? usable.map(function (h) { return card(h, "weekend"); }).join("")
@@ -412,18 +411,8 @@
     hydrateCalcs($("#weekend-result"));
     if (e) $("#weekend-result").scrollIntoView({ behavior: "smooth", block: "start" });
 
-    /* 체크인 월 달력을 D1에서 확인하고, 없으면 웹큐에 넣는다. */
+    /* 체크인 달력을 D1에서 확인하고, 아직 없는 달만 웹큐에 넣는다. */
     startD1Sync("weekend", f.city, f.date, f.checkOut, f.adults);
-
-    if (HotelApi.config.mode === "live") {
-      HotelApi.queryRates({
-        city: f.city, checkIn: f.date, checkOut: f.checkOut || addDays(f.date, 1),
-        adults: f.adults, rooms: 1, weekendOnly: 1
-      }).then(function (res) {
-        if (!res.ok || !res.records.length) return;
-        applyLive(res.records, "weekend");
-      });
-    }
   }
 
   function nightCount(a, b) {
@@ -441,28 +430,45 @@
     el.hidden = false;
   }
 
-  /* ------------------------------------------------- live merge (D1 준비) */
+  /* ------------------------------------------------ 결과 요약 뱃지(카드와 같은 값) */
 
-  function applyLive(records, ctx) {
+  /* 결과를 그릴 때 카드 한 장의 값을 state.cards 에 복사해 둔다.
+     날짜 검색으로 D1 값이 입혀지거나 카드가 빠지면 같은 배열을 고쳐
+     요약 뱃지도 모순 없이 다시 계산한다. */
+  function setCardState(ctx, list) {
     var map = {};
-    records.forEach(function (r) { map[r.hotelCode] = r; });
-    var sel = ctx === "points" ? "#points-cards" : "#weekend-cards";
-    var root = $(sel);
-    if (!root) return;
-    $$(".hcard", root).forEach(function (el) {
-      var rec = map[el.getAttribute("data-code")];
-      if (!rec) return;
-      el.setAttribute("data-live", "1");
-      var pts = $(".hcard__points", el);
-      if (pts && rec.points != null) pts.innerHTML = num(rec.points) + "<small>P</small>";
-      var side = $(".hcard__side", el);
-      if (side && rec.cash != null) {
-        var krw = krwOf(rec.cash, rec.currency, state.fx);
-        side.innerHTML = '<p class="hcard__cash">세금 포함 ' + esc(cashText(rec.cash, rec.currency)) +
-          (krw ? " ≈ " + won(krw) : "") + "</p>" +
-          (krw && rec.points ? '<p class="hcard__vpp">≈ ' + (krw / rec.points).toFixed(2) + "원/P</p>" : "");
-      }
+    list.forEach(function (h) {
+      map[h.code] = {
+        standard: Boolean(h.standardAvailable && !h.excluded),
+        points: h.points == null ? null : h.points,
+        cashKrw: h.cashKrw == null ? null : h.cashKrw,
+        hidden: false
+      };
     });
+    state.cards[ctx] = map;
+  }
+
+  function summaryChips(ctx) {
+    var map = state.cards[ctx] || {};
+    var list = Object.keys(map).map(function (k) { return map[k]; }).filter(function (c) { return !c.hidden; });
+    var standard = list.filter(function (c) { return c.standard; });
+    if (ctx === "points") {
+      var pts = list.map(function (c) { return c.points; }).filter(function (v) { return v != null; });
+      var minP = pts.length ? Math.min.apply(null, pts) : null;
+      return '<span class="sum-chip">하이엔드 <b>' + list.length + "</b>곳</span>" +
+        '<span class="sum-chip">숙박권 가능(Standard) <b>' + standard.length + "</b>곳</span>" +
+        (minP != null ? '<span class="sum-chip">최저 <b>' + num(minP) + "P</b></span>" : "");
+    }
+    var savings = standard.map(function (c) { return c.cashKrw; }).filter(function (v) { return v != null; });
+    var maxSave = savings.length ? Math.max.apply(null, savings) : null;
+    return '<span class="sum-chip">사용 가능 <b>' + standard.length + "</b>곳</span>" +
+      (maxSave != null ? '<span class="sum-chip">최대 절약 <b>' + won(maxSave) + "</b></span>" : "") +
+      '<span class="sum-chip">기준 <b>Standard Room Reward</b></span>';
+  }
+
+  function updateSummary(ctx) {
+    var el = $("#" + ctx + "-result .result__summary");
+    if (el) el.innerHTML = summaryChips(ctx);
   }
 
   /* --------------------------------- 날짜 검색 → D1 월 달력 조회 · 누락 월만 웹큐 */
@@ -470,7 +476,10 @@
   /* 상단 검색(포인트 조회 · 주말숙박권)을 하면 그 도시 호텔들의 '체크인 월' 달력을
      D1 에서 먼저 확인한다.
        · days[].date === checkIn 인 24시간 안 저장값이 있으면 그 날짜 값으로 바꾼다.
-       · 그 날짜가 아직 달력에 없으면 해당 호텔을 결과에서 빼고, 그 호텔-월만 웹큐에 넣는다.
+       · 그 달이 24시간 안에 수집됐는데도(신선한 달) 그 날짜 행이 없을 때만 — 힐튼 달력에
+         아직 날짜가 열리지 않은 경우 — 카드를 결과에서 뺀다.
+       · 달 자체가 아직 수집 전이거나 24시간이 지났으면 카드는 그대로 두고
+         그 호텔-월만 웹큐에 넣어 대기열 안내를 띄운다(수집이 끝나면 자동 반영).
        · 24시간이 지난 행은 우선 보여 주되 그 호텔-월만 웹큐에서 갱신한다. */
   var D1SYNC_POLL_MS = 9000;
   var D1SYNC_POLL_MAX = 40;      // 9초 × 40 ≈ 6분
@@ -516,11 +525,11 @@
     if (!ctx) return;
     var c = d1Counts();
     var bits = [];
-    if (c.applied) bits.push("D1 실데이터 <b>" + c.applied + "</b>곳 반영");
-    if (c.missing) bits.push("선택 날짜 미공개 <b>" + c.missing + "</b>곳 제외");
-    if (c.stale) bits.push("24시간 지난 값 <b>" + c.stale + "</b>곳");
     if (c.waiting) bits.push("웹큐 대기열 <b>" + c.waiting + "</b>건 등록됨 · 완료 시 자동 반영");
-    if (c.cooldown || c.failed) bits.push("확인 실패 " + (c.cooldown + c.failed) + "곳");
+    if (c.applied) bits.push("D1 " + shortDate(D1SYNC.checkIn) + " 값 <b>" + c.applied + "</b>곳 반영");
+    if (c.stale) bits.push("24시간 지난 값 <b>" + c.stale + "</b>곳");
+    if (c.missing) bits.push("공식 달력 미오픈 <b>" + c.missing + "</b>곳 제외");
+    if (c.cooldown || c.failed) bits.push("확인 못 한 " + (c.cooldown + c.failed) + "곳");
     var kind = c.applied ? (c.waiting ? "queued" : "ok") : (c.queued || c.stale ? "queued" : "loading");
     setSyncBox(ctx, bits.length ? bits.join(" · ") : D1SYNC.checkIn + " 달력을 D1에서 확인하고 있어요…", kind);
   }
@@ -557,7 +566,9 @@
     }
     var note = $(".hcard__note", el);
     if (note) {
-      note.textContent = day.date + " 기준 D1" + (stale ? " (24시간 경과)" : "") + " · " + rewardLabel(day.rewardType);
+      var clock = kstStamp(day.observedAt, true);
+      note.textContent = day.date + " 기준 D1" + (clock ? " · " + clock + " KST" : "") +
+        (stale ? " · 24시간 경과" : "") + " · " + rewardLabel(day.rewardType);
     }
     var save = $(".hcard__save", el);
     if (save && ctx === "weekend" && standard) {
@@ -570,6 +581,14 @@
     if (cashIn && day.cashKrw != null) cashIn.value = day.cashKrw;
     if (ptsIn && day.points != null) ptsIn.value = day.points;
     el.setAttribute("data-d1", day.date);
+    var cs = state.cards[ctx] && state.cards[ctx][code];
+    if (cs) {
+      cs.standard = standard;
+      cs.points = day.points == null ? null : day.points;
+      cs.cashKrw = day.cashKrw == null ? null : day.cashKrw;
+      cs.hidden = false;
+      updateSummary(ctx);
+    }
     return true;
   }
 
@@ -579,7 +598,21 @@
     if (!el) return false;
     el.hidden = true;
     el.setAttribute("data-d1-missing", D1SYNC.checkIn);
+    var cs = state.cards[ctx] && state.cards[ctx][code];
+    if (cs) { cs.hidden = true; updateSummary(ctx); }
     return true;
+  }
+
+  /* 선택 날짜를 아직 수집하지 않아 웹큐에 넣은 카드 — 30일 최저값을 그대로 보여 주되,
+     카드 하단에 그 날짜 수집 대기 중임을 한 번만 덧붙인다. */
+  function markD1Waiting(ctx, code) {
+    var root = $("#" + (ctx === "points" ? "points-cards" : "weekend-cards"));
+    var el = root ? $('.hcard[data-code="' + code + '"]', root) : null;
+    if (!el) return;
+    var note = $(".hcard__note", el);
+    if (!note || note.getAttribute("data-d1-wait") === "1") return;
+    note.setAttribute("data-d1-wait", "1");
+    note.textContent = note.textContent + " · " + D1SYNC.checkIn + " 수집 대기";
   }
 
   function startD1Sync(ctx, city, checkIn, checkOut, adults) {
@@ -637,17 +670,22 @@
     if (!ctx) return;
     var c = d1Counts();
     if (c.applied) {
-      setSyncBox(ctx, "D1 실데이터 <b>" + c.applied + "</b>곳을 " + D1SYNC.checkIn + " 날짜 값으로 갱신했어요." +
-        (c.missing ? " 아직 공개되지 않은 " + c.missing + "곳은 결과에서 제외했습니다." : "") +
+      setSyncBox(ctx, "D1 <b>" + D1SYNC.checkIn + "</b> 값을 <b>" + c.applied + "</b>곳에 반영했어요." +
+        (c.missing ? " 공식 달력에 아직 열리지 않은 " + c.missing + "곳은 제외했습니다." : "") +
+        (c.waiting ? " 웹큐 대기열 " + c.waiting + "건은 완료 시 자동 반영됩니다." : "") +
         (c.cooldown || c.failed ? " (확인 못 한 " + (c.cooldown + c.failed) + "곳)" : ""), "ok");
     } else if (c.cooldown || c.failed) {
       setSyncBox(ctx, "D1 조회가 지금 막혀 있어 날짜별 값을 못 받았습니다. 잠시 뒤 [조회]를 다시 눌러 주세요.", "warn");
+    } else if (c.waiting || c.queued) {
+      setSyncBox(ctx, D1SYNC.checkIn + " 달력은 아직 D1에 없어 웹큐 대기열에 <b>" + (c.waiting || c.queued) +
+        "</b>건 등록했습니다. 수집이 끝나면 카드에 자동 반영됩니다.", "queued");
     } else {
-      setSyncBox(ctx, D1SYNC.checkIn + " 날짜는 D1 달력에 아직 없습니다. [월별 달력]이나 공식 날짜 조회로 확인해 주세요.", "warn");
+      setSyncBox(ctx, D1SYNC.checkIn + " 날짜는 아직 D1 달력에 없습니다. [월별 달력]이나 공식 날짜 조회로 확인해 주세요.", "warn");
     }
   }
 
-  /* 한 호텔 — 선택 날짜가 있으면 즉시 표시, 없을 때만 그 호텔-월을 웹큐에 넣는다. */
+  /* 한 호텔 — 선택 날짜가 있으면 즉시 표시하고, 달 자체가 없거나 오래됐을 때만 웹큐에 넣는다.
+     카드를 숨기는 경우는 '24시간 안에 수집된 달(days 있음)에 그 날짜 행이 없는' 때뿐이다. */
   function syncOneHotel(code, run) {
     var ctx = D1SYNC.ctx;
     var st = D1SYNC.item[code];
@@ -666,15 +704,21 @@
         if (!applied) { st.settled = true; return; }   // 이 목록에 없는 카드
         if (fresh) {
           st.applied = true;
-          st.missing = false;
           st.settled = true;
           return;
         }
-        st.stale = true;
-      } else {
+        st.stale = true;   // 24시간 지난 값도 보여 주고, 이 호텔-월만 웹큐에서 갱신
+      } else if (fresh && days.length > 0) {
+        /* 24시간 안에 수집된 달인데도 그 날짜 행이 없다 = 힐튼 달력에 아직 날짜가 안 열렸다.
+           이때만 결과에서 빼고, 바로 다시 요청해도 나오지 않으므로 웹큐에는 넣지 않는다. */
         hideD1MissingDay(ctx, code);
         st.missing = true;
+        st.settled = true;
+        return;
       }
+      /* 여기까지 왔으면 달 자체가 아직 수집 전(days 없음)이거나 24시간이 지난 상태다.
+         카드는 그대로 두고(기존 30일 스냅샷 유지) 그 호텔-월만 웹큐에 등록한다. */
+      markD1Waiting(ctx, code);
       if (st.queued) return;  // 이미 웹큐에 있음 — 다음 폴링에서 다시 읽는다
       return HotelApi.requestCalendar(args).then(function (res) {
         if (!d1Alive(ctx, run)) return;
@@ -946,7 +990,7 @@
   /* 카드의 '월별 달력' → 이번 달부터 24개월 중 하나를 골라 조회한다.
      · D1 에 24시간 안 값이 있으면 바로 달력 그리드
      · 없으면 POST /api/hotel/refresh-request 로 웹큐에 넣고 8초마다 자동 갱신 */
-  var CAL_MONTHS = 24;
+  var HCAL_MONTHS = 24;          // 월별 달력 조회 범위 — 이번 달부터 24개월(API 상한과 같다)
   var CAL_POLL_MS = 8000;
   var CAL_POLL_MAX = 24;
   var CAL = { code: "", name: "", month: "", adults: 2, timer: null, tries: 0 };
@@ -961,7 +1005,7 @@
   function calMonthOptions(select, keep) {
     var t = parts(kstToday());
     var html = "";
-    for (var i = 0; i < CAL_MONTHS; i++) {
+    for (var i = 0; i < HCAL_MONTHS; i++) {
       var m = t.m + i, y = t.y;
       while (m > 12) { m -= 12; y += 1; }
       var value = y + "-" + HotelApi.pad(m);
@@ -990,7 +1034,8 @@
     if (!fresh || !fresh.collected_at) return "D1 저장값";
     var hours = fresh.hours;
     var ago = (hours == null) ? "" : (hours < 1 ? "방금 전" : Math.round(hours) + "시간 전");
-    return "마지막 수집 " + ago + " · 24시간 안 값" +
+    var clock = kstStamp(fresh.collected_at);
+    return "마지막 수집 " + (clock ? clock + " KST" : ago) + (clock && ago ? " (" + ago + ")" : "") + " · 24시간 안 값" +
       (fresh.fresh === true ? "" : " (새로 조회 요청함)");
   }
 
@@ -1418,11 +1463,12 @@
     var c = state.meta.counts || {};
     var el = $("#hero-stats");
     if (!el) return;
+    var stamp = obsStamp(state.meta);
     el.innerHTML = '' +
       '<li><b>' + num(state.meta.masterCount || 119) + "</b>곳 하이엔드</li>" +
       '<li><b>' + num((c.standard || 0) + (c.premium || 0) + (c.other || 0)) + "</b>곳 포인트 확인</li>" +
       '<li><b>' + num(c.standard || 0) + "</b>곳 숙박권 가능</li>" +
-      '<li><b>' + esc(String(state.meta.observedAt || "").slice(0, 10)) + "</b> 기준</li>";
+      '<li><b>' + esc(stamp) + "</b> 기준</li>";
   }
 
   /* 관측 창(30일) 표기 — '향후 30일'이 어느 날짜까지인지 화면에 명시한다. */
@@ -1435,6 +1481,8 @@
     $$("[data-obs-end]").forEach(function (el) { el.textContent = shortDate(o.end); });
     $$("[data-obs-start]").forEach(function (el) { el.textContent = shortDate(o.start); });
     $$("[data-observed-date]").forEach(function (el) { el.textContent = o.start; });
+    var stamp = obsStamp(state.meta);
+    $$("[data-observed-at]").forEach(function (el) { el.textContent = stamp || o.start; });
   }
 
   function init() {
@@ -1450,7 +1498,6 @@
     setTab(hash || "points", false);
 
     HotelApi.loadHotels().then(function (data) {
-      state.data = data;
       state.meta = data.meta || {};
       state.meta.counts = state.meta.counts || {};
       state.meta.regions = state.meta.regions || [];
@@ -1469,7 +1516,7 @@
       if (!$("#p-city").value && $("#p-city").options.length > 1) $("#p-city").selectedIndex = 1;
       if (!$("#w-city").value && $("#w-city").options.length > 1) $("#w-city").selectedIndex = 1;
       renderDirectory();
-      $("#data-status").textContent = (state.meta.observedAt ? String(state.meta.observedAt).slice(0, 10) : "") + " 기준";
+      $("#data-status").textContent = (obsStamp(state.meta) || "") + " 기준";
 
       if (state.tab === "points") runPointsQuery();
       if (state.tab === "weekend") runWeekendQuery();

@@ -7,34 +7,74 @@ const end = code.indexOf('/* ---------------------------------------------------
 assert.ok(start > 0 && end > start, 'date-search sync function exists');
 
 const dateSearch = code.slice(start, end);
-assert.match(
-  dateSearch,
-  /applyD1Day\(ctx, code, day, !fresh\)/,
-  'an existing day is displayed while its monthly freshness is evaluated'
-);
-assert.match(
-  dateSearch,
-  /hideD1MissingDay\(ctx, code\)/,
-  'hotels without the selected day are removed from date-search results'
-);
-const freshIndex = dateSearch.indexOf('if (fresh) {');
-const appliedIndex = dateSearch.indexOf('st.applied = true;', freshIndex);
-const appliedReturnIndex = dateSearch.indexOf('return;', appliedIndex);
+const has = (hay, needle, why) => assert.ok(hay.includes(needle), why);
+const count = (hay, needle) => hay.split(needle).length - 1;
+
+has(dateSearch, 'applyD1Day(ctx, code, day, !fresh)',
+  'an existing day is displayed while its monthly freshness is evaluated');
+has(dateSearch, 'hideD1MissingDay(ctx, code)',
+  'a selected day absent from a freshly collected month is removed from the results');
+assert.equal(count(dateSearch, 'hideD1MissingDay(ctx, code)'), 1, 'cards are hidden in exactly one branch');
+
+/* 카드를 숨기는 지점은 'fresh && days.length > 0' 가드 뒤여야 한다.
+   달이 아직 수집 전이거나 24시간이 지난 상태에서는 카드를 유지하고 웹큐에 넣는다. */
+const guardIndex = dateSearch.indexOf('fresh && days.length > 0');
 const hideIndex = dateSearch.indexOf('hideD1MissingDay(ctx, code);');
-const requestIndex = dateSearch.indexOf('HotelApi.requestCalendar(args)');
-assert.ok(freshIndex > 0 && appliedIndex > freshIndex && appliedReturnIndex > appliedIndex,
-  'a day from a month collected within 24 hours settles before the queue request');
-assert.ok(requestIndex > hideIndex,
-  'the missing-day branch reaches the monthly web queue after hiding unavailable results');
-assert.ok(dateSearch.indexOf('st.stale = true;') < requestIndex,
+const missingIndex = dateSearch.indexOf('st.missing = true;');
+const queueIndex = dateSearch.indexOf('HotelApi.requestCalendar(args)');
+const staleIndex = dateSearch.indexOf('st.stale = true;');
+assert.ok(guardIndex > 0, 'the missing-day branch is guarded by a fresh month with rows');
+assert.ok(hideIndex > guardIndex, 'hiding happens only inside the fresh-month guard');
+assert.ok(missingIndex > hideIndex, 'the excluded count is set only for the hidden card');
+assert.ok(queueIndex > hideIndex, 'the web queue is reached only after the missing-day branch');
+assert.ok(staleIndex > 0 && staleIndex < queueIndex,
   'a stored month older than 24 hours is displayed and then refreshed');
 
+/* 달 자체가 비어 있는 경우의 웹큐 경로에는 hide 호출이 없어야 한다. */
+const queuePath = dateSearch.slice(dateSearch.indexOf('if (st.queued) return;'));
+has(queuePath, 'HotelApi.requestCalendar(args)',
+  'a hotel-month without any collected rows is queued');
+assert.equal(count(queuePath, 'hideD1MissingDay'), 0,
+  'the queue path for an uncollected month never hides the card');
+
+/* 날짜 검색으로 값이 바뀌면 결과 요약 뱃지도 같은 값으로 다시 계산한다. */
+has(code, 'function setCardState(', 'card state is captured when the result is rendered');
+has(code, 'function updateSummary(ctx)', 'a summary recompute helper exists');
+const applyStart = code.indexOf('function applyD1Day(');
+const applyEnd = code.indexOf('function hideD1MissingDay(', applyStart);
+has(code.slice(applyStart, applyEnd), 'updateSummary(ctx)',
+  'the summary is recomputed when a card receives D1 values');
+has(code.slice(applyEnd, code.indexOf('function startD1Sync(', applyEnd)), 'updateSummary(ctx)',
+  'the summary is recomputed when a card is excluded');
+has(code, 'summaryChips("points")', 'the points summary is built from the card state');
+has(code, 'summaryChips("weekend")', 'the weekend summary is built from the card state');
+
+/* 데이터 기준 시각은 날짜만이 아니라 KST 시:분까지 보여 준다. */
+has(code, 'function kstStamp(', 'a KST timestamp formatter exists');
+has(code, 'function obsStamp(', 'a data reference stamp helper exists');
+has(code, 'kstStamp(day.observedAt, true)', 'card notes print the collection time in KST');
+has(code, '" 기준 D1"', 'card notes keep the selected date beside the D1 label');
+has(code, 'esc(stamp)', 'the hero badge shows the full reference stamp');
+has(code, 'obsStamp(state.meta)', 'the data status line shows the full reference stamp');
+assert.ok(!code.includes('observedAt || "").slice(0, 10)'),
+  'the hero badge no longer truncates the reference date to a day');
+
+const html = fs.readFileSync(new URL('../../hotel/index.html', import.meta.url), 'utf8');
+has(html, 'data-observed-at', 'the footer uses the full reference stamp element');
+assert.ok(!html.includes('hotel-app.js?v=19'), 'the asset version was bumped past the previous build');
+
+/* 죽은 live 모드 분기는 남기지 않는다. */
+assert.ok(!code.includes('mode === "live"'), 'no dead live-mode branch remains in the app');
+assert.ok(!code.includes('function applyLive('), 'the unused live merge helper is gone');
+assert.ok(!code.includes('krwOf('), 'the live-only krw helper is gone');
+assert.ok(!code.includes('queryRates('), 'the unused live rates call is gone from the app');
+
+/* 월별 달력의 명시적 새로고침은 그대로 남는다. */
 const calendarStart = code.indexOf('function queueCalendar(');
 assert.ok(calendarStart > 0, 'the explicit monthly-calendar refresh flow remains available');
-assert.match(
-  code.slice(calendarStart, code.indexOf('function calQueued(', calendarStart)),
-  /HotelApi\.requestCalendar/,
-  'only the explicit monthly calendar may enqueue a refresh'
-);
+has(code.slice(calendarStart, code.indexOf('function calQueued(', calendarStart)),
+  'HotelApi.requestCalendar',
+  'only the explicit monthly calendar may enqueue a refresh on demand');
 
-console.log('PASS: date search reuses 24-hour month rows and queues only missing or stale hotel-months');
+console.log('PASS: date search keeps cards while queued, excludes only dates Hilton has not opened, '
+  + 'keeps summary badges in sync and prints KST timestamps');
