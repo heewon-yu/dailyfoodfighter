@@ -164,13 +164,14 @@ python3 hotel/scripts/build_hotel_data.py --observed scripts/data/observed_locat
 
 | 파일 | 역할 |
 |---|---|
-| `hilton_calendar_collector.py` | 한 달 판독기(실 Chrome CDP). `--self-test` 74항목 · `--once --hotel-code --month` |
-| `hilton_queue_worker.py` | 웹큐 워커. **마일지도 pending 0 또는 30분 휴지 중일 때만** 1건. 힐튼 전용 30분 쿨다운 |
+| `hilton_calendar_collector.py` | 한 달 판독기(실 Chrome CDP). `--self-test` 92항목 · `--once --hotel-code --month` |
+| `hilton_queue_worker.py` | 웹큐 워커. **마일지도 pending 0 또는 30분 휴지 중일 때만** 1건. 힐튼 전용 30분 쿨다운 · **수집기 코드가 바뀌면 스스로 재시작** |
 | `imac/com.hilton.queue-worker.plist` | launchd 상주(KeepAlive) |
 | `imac/run_hilton_worker.sh` | 실행 래퍼(마일지도 venv 의 파이썬 재사용) |
 | `imac/install_hilton_worker.sh` | 클론/풀 · 자체검증 · launchd 등록 원클릭 |
-| `test_hilton_calendar_collector.py` | 오프라인 테스트 79개 |
+| `test_hilton_calendar_collector.py` | 오프라인 테스트 88개 |
 | `data/calendar/live-sample-2026-12-cash.json` | 2026-12-02 실서버 현금 라벨 샘플(회귀 테스트용) |
+| `data/calendar/live-2026-12-02-selcici.json` | 2026-12-02 12:42 KST 실페이지 재판독(정상 원화) 포인트·현금 라벨 |
 
 ### 판독 규칙 (2026-12-02 실측)
 
@@ -191,6 +192,13 @@ https://www.hilton.com/en/book/reservation/flexibledates/     ← 하이픈 없�
   실시간 환율(`open.er-api.com` → `frankfurter.app` 폴백, 6시간 캐시)을 곱해 `cashKrw` 를 만든다.
   환율을 못 받으면 그 달 현금가는 비운다(다른 통화 숫자를 원화로 보여 주는 사고 방지).
   통화를 바꾼 뒤에는 새 통화 라벨이 그려질 때까지 기다린다(이전 통화 라벨 오독 방지).
+- **통화 3중 대조**(2026-12-02 사고 후): `Select currency` 선택값 · `Prices include … in …` 문구 ·
+  라벨의 통화 기호/코드가 모두 같은 통화여야 저장한다. 어긋나면 2.5초 뒤 한 번 다시 읽고,
+  그래도 어긋나면 `&displayCurrency=KRW` 로 달력을 한 번 다시 연 뒤 판독한다. 계속 어긋나면
+  그 달 현금가는 비우고 포인트만 저장한다(`CURRENCY-GUARD`).
+- **단가 대역 가드**: 달 전체 1포인트 가치 중앙값이 1.5원 미만·40원 초과면 현금가를 전부 비우고,
+  1박 80,000원 미만·2,000만 원 초과인 날짜는 그 날만 비운다(`CASH-GUARD`).
+  서버(`/api/hotel/ingest`)도 같은 대역을 한 번 더 본다 — 옛 코드로 도는 워커도 D1을 오염시키지 못한다.
 
 ### 실행
 

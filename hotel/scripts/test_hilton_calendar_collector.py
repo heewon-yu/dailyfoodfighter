@@ -325,6 +325,107 @@ class ReadCashMonthTests(unittest.TestCase):
                          ("KRW", 1.0, 574200))
 
 
+class CashUnitGuardTests(unittest.TestCase):
+    """2026-12-02 콘래드 서울(SELCICI) 사고 회귀 — 통화·단위 오류는 D1에 들어가지 않는다.
+
+    사고 모양: 실제 ₩574,200 짜리 날짜가 58,378원(원/P 0.73)으로 30일 전부 같은 비율로
+    작아졌다. 라벨 기호는 ₩ 라서 통화 대조만으로는 못 걸렀다.
+    """
+
+    SCALED = 9.8359                      # 사고 당시 실제 원화가에 곱해진 배율의 역수
+
+    def incident_month(self):
+        rows = []
+        for day, krw in ((2, 574200), (3, 554400), (4, 742500), (5, 935550), (6, 594000)):
+            cash = int(round(krw / self.SCALED))
+            rows.append({"date": f"2026-12-{day:02d}", "points": 80000, "cashKrw": cash,
+                         "rewardType": "standard", "valuePerPoint": round(cash / 80000, 2)})
+        return rows
+
+    def test_incident_month_is_dropped(self):
+        cleaned, guard = hc.sanitize_cash(self.incident_month())
+        self.assertEqual(guard["reason"], "value_per_point_out_of_band")
+        self.assertEqual(guard["dropped"], 5)
+        self.assertTrue(all(row["cashKrw"] is None and row["valuePerPoint"] is None
+                            for row in cleaned))
+
+    def test_incident_keeps_points(self):
+        cleaned, _guard = hc.sanitize_cash(self.incident_month())
+        self.assertTrue(all(row["points"] == 80000 for row in cleaned))
+
+    def test_real_december_sample_is_kept(self):
+        rows = [{"date": "2026-12-02", "points": 80000, "cashKrw": 574200, "valuePerPoint": 7.18},
+                {"date": "2026-12-05", "points": 277000, "cashKrw": 935550, "valuePerPoint": 3.38},
+                {"date": "2026-12-13", "points": 80000, "cashKrw": 479864, "valuePerPoint": 6.0}]
+        cleaned, guard = hc.sanitize_cash(rows)
+        self.assertEqual(guard["dropped"], 0)
+        self.assertEqual([row["cashKrw"] for row in cleaned], [574200, 935550, 479864])
+
+    def test_single_out_of_band_day_is_cleared(self):
+        rows = [{"date": "2026-12-02", "points": 80000, "cashKrw": 574200, "valuePerPoint": 7.18},
+                {"date": "2026-12-03", "points": 80000, "cashKrw": 51000, "valuePerPoint": 0.64},
+                {"date": "2026-12-04", "points": 80000, "cashKrw": 690000, "valuePerPoint": 8.63}]
+        cleaned, guard = hc.sanitize_cash(rows)
+        self.assertEqual(guard["dropped"], 1)
+        self.assertEqual([row["cashKrw"] for row in cleaned], [574200, None, 690000])
+
+    def test_high_side_outlier_is_cleared(self):
+        rows = [{"date": "2026-12-02", "points": 80000, "cashKrw": 574200, "valuePerPoint": 7.18},
+                {"date": "2026-12-03", "points": 80000, "cashKrw": 690000, "valuePerPoint": 8.63},
+                {"date": "2026-12-04", "points": 80000, "cashKrw": 99_000_000,
+                 "valuePerPoint": 1237.5}]
+        cleaned, guard = hc.sanitize_cash(rows)
+        self.assertEqual((guard["dropped"], cleaned[2]["cashKrw"]), (1, None))
+
+    def test_tax_line_disagreement_drops_cash(self):
+        page = mock.Mock()
+        data = {"days": [{"label": CASH}], "loading": False, "cashCurrency": "KRW",
+                "taxCurrency": "Japanese Yen"}
+        with mock.patch.object(hc, "read_mode", return_value=data), \
+                mock.patch.object(hc, "fetch_krw_rate") as fx:
+            out = hc.read_cash_month(page, "2026-12")
+        fx.assert_not_called()
+        self.assertFalse(out["verified"])
+        self.assertEqual(out["guard"], "cash_currency_unverified")
+        self.assertIsNone(out["rows"][0]["cashKrw"])
+
+    def test_yen_labels_never_become_won(self):
+        page = mock.Mock()
+        yen = ("December 2 through December 3, ¥65,176 average per night for 1 night. "
+               "Honors Discount. Choose room.")
+        data = {"days": [{"label": yen}], "loading": False, "cashCurrency": "KRW",
+                "taxCurrency": None}
+        with mock.patch.object(hc, "read_mode", return_value=data):
+            out = hc.read_cash_month(page, "2026-12")
+        self.assertFalse(out["verified"])
+        self.assertIsNone(out["rows"][0]["cashKrw"])
+
+    def test_recovery_reload_fixes_currency(self):
+        page = mock.Mock()
+        broken = {"days": [{"label": CASH}], "loading": False, "cashCurrency": "KRW",
+                  "taxCurrency": "Japanese Yen"}
+        fixed = {"days": [{"label": CASH}], "loading": False, "cashCurrency": "KRW",
+                 "taxCurrency": "South Korean Won"}
+        with mock.patch.object(hc, "read_mode", return_value=broken), \
+                mock.patch.object(hc, "reload_with_currency", return_value=fixed):
+            out = hc.read_cash_month(page, "2026-12", hotel="SELCICI")
+        self.assertTrue(out["verified"])
+        self.assertEqual((out["rows"][0]["cashKrw"], out["guard"]), (574200, None))
+
+    def test_jpy_hotel_still_converted(self):
+        """정상 해외 호텔(JPY)은 그대로 환산된다 — 가드의 오탐이 없어야 한다."""
+        page = mock.Mock()
+        yen = ("December 2 through December 3, ¥137,178 average per night for 1 night. "
+               "Honors Discount. Choose room.")
+        data = {"days": [{"label": yen}], "loading": False, "cashCurrency": "JPY",
+                "taxCurrency": "Japanese Yen"}
+        with mock.patch.object(hc, "read_mode", return_value=data), \
+                mock.patch.object(hc, "fetch_krw_rate", return_value=8.3233):
+            out = hc.read_cash_month(page, "2026-12")
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["rows"][0]["cashKrw"], 1141774)
+
+
 class FxRateTests(unittest.TestCase):
     """실시간 환율 — 1회 조회 후 메모리·파일 캐시(6시간), 실패 시 None."""
 

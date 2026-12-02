@@ -127,6 +127,17 @@ CURRENCY_NAMES = {
 FX_PRIMARY = "https://open.er-api.com/v6/latest/{code}"
 FX_FALLBACK = "https://api.frankfurter.app/latest?from={code}&to=KRW"
 
+# ── 단가 대역 가드(마지막 방어선) ────────────────────────────────────────────
+# 2026-12-02 사고: 콘래드 서울(SELCICI) 한 달 현금가가 실제 원화가의 1/9.836 로 저장됐다
+# (₩574,200 → 58,378원, 원/P 0.73). 라벨 기호가 ₩ 로 보였기 때문에 통화 대조만으로는 걸러지지
+# 않았다. 그래서 **금액·1포인트 가치 대역**을 뒤에 둔다 — 어떤 경로로 단위가 틀어져도 여기서 멈춘다.
+#   · 하이엔드 119곳 디렉터리 실측: 1박 최저 145,785원 · 원/P 2.19~13.67
+#   · 대역은 그보다 넉넉히 넓게 잡아 정상 데이터를 자르지 않는다(최저가의 절반 · 원/P 1.5).
+MIN_NIGHT_KRW = 80_000
+MAX_NIGHT_KRW = 20_000_000
+MIN_VALUE_PER_POINT = 1.5
+MAX_VALUE_PER_POINT = 40.0
+
 
 def _default_rate_cache() -> Path:
     override = (os.environ.get("HILTON_RATE_CACHE") or "").strip()
@@ -293,6 +304,61 @@ def symbol_currency(symbol: str, preferred: str | None = None) -> str | None:
     return None
 
 
+def label_currency_evidence(label: str) -> tuple[set[str], set[str]]:
+    """현금 라벨 1건의 통화 근거 → (코드 집합, 기호 집합). 금액 앞부분만 본다."""
+    body = " ".join(str(label or "").split())
+    marker = re.search(r"average per night", body, re.I)
+    head = body[:marker.start()] if marker else body
+    codes: set[str] = set()
+    for match in CODE_BEFORE_RE.finditer(head):
+        codes.add(match.group(1).upper())
+    for match in CODE_AFTER_RE.finditer(head):
+        codes.add(match.group(2).upper())
+    symbols: set[str] = set()
+    for match in SYMBOL_AMOUNT_RE.finditer(head):
+        symbols.add(match.group(1))
+    return codes, symbols
+
+
+def label_currency_ok(label: str, currency: str | None) -> bool:
+    """라벨 금액이 `currency`(또는 저장 기준 통화 KRW)로 확정되는지.
+
+    통화 근거가 **전혀 없는 숫자**, 그리고 `¥`·`$` 처럼 여러 나라가 쓰는 기호를 선택 통화로
+    확정할 수 없는 라벨은 통과시키지 않는다. 이전 구현은 근거가 없으면 조용히 통과시켜
+    "통화가 다른 화면을 KRW로 읽는" 문을 열어 두었다(2026-12-02 콘래드 서울 사고).
+    """
+    expected = str(currency or "").upper()
+    if not expected:
+        return False
+    codes, symbols = label_currency_evidence(label)
+    if codes:
+        return codes <= {expected, "KRW"}
+    if not symbols:
+        return False
+    for symbol in symbols:
+        candidates = SYMBOL_CURRENCIES.get(symbol, ())
+        if len(candidates) == 1:
+            if candidates[0] not in (expected, "KRW"):
+                return False
+        elif expected not in candidates:
+            return False
+    return True
+
+
+def tax_currency_agrees(data: dict, currency: str | None) -> bool:
+    """`Prices include all taxes and fees in …` 문구가 선택 통화와 같은지.
+
+    문구가 없으면(현금 모드 화면이 덜 그려짐) 판단하지 않고 True — 라벨 근거가 최종 판정이다.
+    """
+    expected = str(currency or "").upper()
+    if not expected:
+        return False
+    code = currency_from_name(data.get("taxCurrency"))
+    if not code:
+        return True
+    return code in (expected, "KRW")
+
+
 def parse_cash_amount(text: str, currency: str | None = None):
     """현금 라벨 → (금액, 통화 코드). 통화를 확정할 수 없으면 (금액, None).
 
@@ -434,6 +500,48 @@ def merge_month(month: str, points_rows: list[dict], cash_rows: list[dict],
     return [merged[key] for key in sorted(merged)]
 
 
+def sanitize_cash(days: list[dict]) -> tuple[list[dict], dict]:
+    """단위·통화 오류 방어 — 범위를 벗어난 현금가를 비운다(2026-12-02 콘래드 서울 사고).
+
+    두 단계로 본다.
+      1) 달 전체의 **원/P 중앙값**이 1.5 미만이거나 40 초과면 그 달 현금가를 전부 비운다.
+         통화 배율 오류는 30일 전부를 같은 비율로 어긋나게 만든다(실측 0.63 원/P ⇒ 전부 폐기).
+      2) 남은 날짜 중 1박 80,000원 미만·2,000만 원 초과는 그 날짜만 비운다.
+    포인트·숙박권 라벨은 건드리지 않는다(단가만 의심스러운 경우가 많다).
+    반환: (days, guard) — guard = {reason, dropped, cleared, medianValuePerPoint}
+    """
+    guard = {"reason": None, "dropped": 0, "cleared": False, "medianValuePerPoint": None}
+    cash_days = [day for day in days if (day.get("cashKrw") or 0) > 0]
+    if not cash_days:
+        return days, guard
+
+    ratios = sorted(day["cashKrw"] / day["points"] for day in cash_days
+                    if (day.get("points") or 0) > 0)
+    if ratios:
+        middle = len(ratios) // 2
+        median = ratios[middle] if len(ratios) % 2 else (ratios[middle - 1] + ratios[middle]) / 2
+        guard["medianValuePerPoint"] = round(median, 2)
+        if median < MIN_VALUE_PER_POINT or median > MAX_VALUE_PER_POINT:
+            guard.update({"reason": "value_per_point_out_of_band", "dropped": len(cash_days),
+                          "cleared": True})
+            cleared = []
+            for day in days:
+                if day.get("cashKrw"):
+                    day = dict(day, cashKrw=None, valuePerPoint=None)
+                cleared.append(day)
+            return cleared, guard
+
+    out = []
+    for day in days:
+        cash = day.get("cashKrw") or 0
+        if cash and (cash < MIN_NIGHT_KRW or cash > MAX_NIGHT_KRW):
+            guard["dropped"] += 1
+            guard["reason"] = guard["reason"] or "cash_out_of_band"
+            day = dict(day, cashKrw=None, valuePerPoint=None)
+        out.append(day)
+    return out, guard
+
+
 def all_sold_out(days: list[dict]) -> bool:
     """한 달 전 날짜가 매진으로만 채워졌는지 — 화면이 덜 그려진 경우가 많다."""
     if len(days) < 20:
@@ -441,12 +549,20 @@ def all_sold_out(days: list[dict]) -> bool:
     return all(day.get("rewardType") == "sold_out" for day in days)
 
 
-def build_month_url(hotel: str, month: str, adults: int, arrival: str | None = None) -> str:
-    """달력 주소 — arrival 은 '오늘+1'(세션 stay 문맥). 대상 월 탭은 클릭으로 고른다."""
+def build_month_url(hotel: str, month: str, adults: int, arrival: str | None = None,
+                    display_currency: str | None = None) -> str:
+    """달력 주소 — arrival 은 '오늘+1'(세션 stay 문맥). 대상 월 탭은 클릭으로 고른다.
+
+    `display_currency` 를 주면 `&displayCurrency=XXX` 를 붙인다 — 화면의 `Select currency`
+    전환이 반영되지 않을 때 통화를 서버 state(URL)로 확정해 다시 여는 경로다(2026-12-02 실측).
+    """
     code = hotel.upper()
     arrival = arrival or (now_kst().date() + timedelta(days=1)).isoformat()
     departure = (date.fromisoformat(arrival) + timedelta(days=1)).isoformat()
-    return CALENDAR_URL.format(code=code, arrival=arrival, departure=departure, adults=int(adults))
+    url = CALENDAR_URL.format(code=code, arrival=arrival, departure=departure, adults=int(adults))
+    if display_currency:
+        url += "&displayCurrency=" + str(display_currency).upper()
+    return url
 
 
 # ──────────────────────────────────────────────────────── 토큰·업로드(네트워크)
@@ -752,6 +868,15 @@ def read_calendar(page) -> dict:
     return page.evaluate(READ_JS)
 
 
+def read_calendar_safe(page) -> dict:
+    """`read_calendar` 의 방어판 — 페이지나 mock 이 dict 가 아닌 값을 주면 빈 dict."""
+    try:
+        data = read_calendar(page)
+    except Exception:                             # noqa: BLE001 — 재판독 실패는 수집을 막지 않는다
+        return {}
+    return dict(data) if isinstance(data, dict) else {}
+
+
 def select_month_tab(page, month: str, timeout_ms: int = 20000) -> bool:
     """대상 월 탭을 클릭하고 제목이 그 달로 바뀌는지 확인한다."""
     for name in month_tab_names(month):
@@ -865,16 +990,22 @@ def cash_labels(data: dict, month: str) -> list[str]:
 
 
 def labels_match_currency(labels: list[str], currency: str | None) -> bool:
-    """현금 라벨이 모두 그 통화(또는 원화 표기)로 읽히는지 — 다른 통화가 하나라도 섞이면 False."""
+    """현금 라벨이 모두 그 통화(또는 원화 표기)로 읽히는지 — 근거가 약한 라벨도 통과시키지 않는다.
+
+    금액이 있는 라벨마다 `label_currency_ok` 를 적용한다(통화 코드·기호 중 하나는 있어야 한다).
+    통화를 확정할 수 없는 라벨이 하나라도 섞이면 False.
+    """
     if not labels:
         return False
+    checked = 0
     for label in labels:
-        amount, code = parse_cash_amount(label, currency)
+        amount, _code = parse_cash_amount(label, currency)
         if amount is None:
             continue
-        if code and code != currency and code != "KRW":
+        if not label_currency_ok(label, currency):
             return False
-    return True
+        checked += 1
+    return checked > 0
 
 
 def wait_cash_currency(page, month: str, currency: str,
@@ -910,26 +1041,107 @@ def parse_cash_rows(data: dict, month: str, currency: str | None = None,
     return rows
 
 
-def read_cash_month(page, month: str, timeout_ms: int = 60000, log=None) -> dict:
-    """현금 모드 한 달 판독 — 통화 결정 → (비KRW면) 환율 1회 → 라벨 파싱.
+def reload_with_currency(page, hotel: str, month: str, adults: int, currency: str,
+                         timeout_ms: int = 60000, log=None) -> dict | None:
+    """통화 표기가 어긋났을 때 `displayCurrency` 로 달력을 한 번 다시 연다.
 
-    반환: { data, currency, rate, rows }. 통화를 못 정하거나 환율을 못 받으면
-    cashKrw 는 비고 points/rewardType 만 남는다(다른 통화 숫자를 원화로 읽지 않는다).
+    `Select currency` 의 change 이벤트가 사이트 state 에 반영되지 않으면 선택값만 바뀐 채
+    금액이 이전 통화로 남을 수 있다(2026-12-02 콘래드 서울 사고의 유력 경로). URL 파라미터는
+    서버 state 라서 그 경우에도 통화가 확정된다. 실패하면 None(원래 판독을 그대로 쓴다).
+    """
+    log = log or (lambda message: None)
+    code = hotel.upper()
+    target = str(currency or "").upper()
+    if not target:
+        return None
+    url = build_month_url(code, month, adults, display_currency=target)
+    log(f"  CURRENCY-RELOAD {target} — displayCurrency 로 달력 재로드")
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+        page.wait_for_selector("[role='tab']", timeout=timeout_ms)
+        page.wait_for_timeout(900)
+        open_month(page, month, f"{code} calendar(reload)", timeout_ms=timeout_ms)
+        data = read_mode(page, month, want_cash=True, timeout_ms=timeout_ms, log=log)
+        return dict(data or {})
+    except Halt as exc:
+        log(f"  CURRENCY-RELOAD 실패 — {exc.kind}")
+        return None
+    except Exception as exc:                     # noqa: BLE001 — 재로드 실패는 수집을 막지 않는다
+        log(f"  CURRENCY-RELOAD 실패 — {type(exc).__name__}")
+        return None
+
+
+def cash_currency_verified(data: dict, month: str, currency: str | None) -> bool:
+    """선택 통화·세금 문구·라벨 기호가 한 방향인지 — 셋 중 하나라도 어긋나면 False."""
+    if not currency:
+        return False
+    labels = cash_labels(data, month)
+    return labels_match_currency(labels, currency) and tax_currency_agrees(data, currency)
+
+
+def read_cash_month(page, month: str, timeout_ms: int = 60000, log=None,
+                    hotel: str | None = None, adults: int = 2, recover: bool = True) -> dict:
+    """현금 모드 한 달 판독 — 통화 결정 → 검증 → (비KRW면) 환율 1회 → 라벨 파싱.
+
+    검증(`cash_currency_verified`)은 ①`Select currency` 선택값 ②`Prices include … in …` 문구
+    ③ 라벨의 통화 기호/코드 셋을 동시에 본다. 하나라도 어긋난 상태로 금액을 저장하면
+    2026-12-02 처럼 다른 통화 금액이 원화로 들어간다 — 그래서 검증에 실패하면
+    `displayCurrency` URL 로 **한 번 다시 열어** 보고, 그래도 어긋나면 그 달 현금가를 비운다.
+
+    반환: { data, currency, rate, rows, guard, verified }.
     """
     log = log or (lambda message: None)
     data = read_mode(page, month, want_cash=True, timeout_ms=timeout_ms, log=log)
     currency = str(data.get("cashCurrency") or "").upper() or detect_cash_currency(data)
-    rate = 1.0 if currency == "KRW" else (fetch_krw_rate(currency, log=log) if currency else None)
-    rows = parse_cash_rows(data, month, currency=currency, rate=rate)
-    if currency and rate and not any(row.get("cashKrw") for row in rows):
-        # 통화 전환 반영이 늦어 라벨이 아직 다른 통화인 경우 — 한 번만 더 기다려 다시 읽는다.
+    verified = cash_currency_verified(data, month, currency)
+
+    if not verified:
+        # 통화 전환 반영이 늦은 경우가 대부분 — 2.5초 뒤 한 번만 다시 읽는다.
         page.wait_for_timeout(2500)
-        data = dict(read_calendar(page) or {})
+        retry = read_calendar_safe(page)
+        if retry.get("days"):
+            if currency:
+                retry["cashCurrency"] = currency
+            data = retry
+            currency = str(data.get("cashCurrency") or "").upper() or detect_cash_currency(data)
+            verified = cash_currency_verified(data, month, currency)
+
+    if not verified and recover and hotel:
+        reloaded = reload_with_currency(page, hotel, month, adults, currency or "KRW",
+                                       timeout_ms=timeout_ms, log=log)
+        if reloaded:
+            data = reloaded
+            currency = (str(data.get("cashCurrency") or "").upper()
+                        or detect_cash_currency(data) or currency)
+            verified = cash_currency_verified(data, month, currency)
+
+    guard = None
+    if not verified:
+        guard = "cash_currency_unverified"
+        log(f"  CURRENCY-GUARD {currency or '-'} — 선택 통화·세금 문구·라벨이 일치하지 않는다 · 현금가 비움")
+
+    rate = None
+    if verified:
+        rate = 1.0 if currency == "KRW" else fetch_krw_rate(currency, log=log)
+    rows = parse_cash_rows(data, month, currency=currency if verified else None,
+                          rate=rate if verified else None)
+    if not verified:
+        rows = [dict(row, cashKrw=None) for row in rows]
+    elif currency and rate and not any(row.get("cashKrw") for row in rows):
+        # 라벨 통화는 맞는데 금액을 읽지 못한 경우 — 통화 전환 반영이 늦었을 수 있다.
+        page.wait_for_timeout(2500)
+        data = read_calendar_safe(page)
         data["cashCurrency"] = currency
         rows = parse_cash_rows(data, month, currency=currency, rate=rate)
-    if currency and currency != "KRW" and not rate:
+        if not any(row.get("cashKrw") for row in rows):
+            verified = False
+            guard = "cash_labels_unreadable"
+            log("  CASH-GUARD 라벨 금액을 읽지 못함 — 현금가 비움")
+    if currency and currency != "KRW" and not rate and verified:
+        guard = guard or "fx_unavailable"
         log(f"  cash {currency}: 환율 없음 — 현금가를 비운다")
-    return {"data": data, "currency": currency, "rate": rate, "rows": rows}
+    return {"data": data, "currency": currency, "rate": rate, "rows": rows,
+            "guard": guard, "verified": verified}
 
 
 def open_month(page, month: str, where: str, timeout_ms: int = 45000) -> dict:
@@ -988,11 +1200,17 @@ def collect_month(hotel: str, month: str, adults: int, cdp: str,
             points_data = read_mode(page, month, want_cash=False, timeout_ms=timeout_ms)
             points_rows = [row for row in (parse_day_label(day.get("label"), month)
                                            for day in points_data.get("days") or []) if row]
-            cash = read_cash_month(page, month, timeout_ms=timeout_ms, log=log)
+            cash = read_cash_month(page, month, timeout_ms=timeout_ms, log=log,
+                                  hotel=code, adults=adults)
             cash_data, cash_rows = cash["data"], cash["rows"]
 
             days = merge_month(month, points_rows, cash_rows,
                                tax_included=bool(cash_data.get("taxIncluded")))
+            # 단위·통화 오류 마지막 방어선 — 범위를 벗어난 현금가는 저장하지 않는다.
+            days, cash_guard = sanitize_cash(days)
+            if cash_guard["dropped"]:
+                log(f"  CASH-GUARD {cash_guard['reason']} — {cash_guard['dropped']}일 현금가 버림"
+                    f" (원/P 중앙값 {cash_guard['medianValuePerPoint']})")
 
             # 4) 달 전체가 매진이면 경고만 남긴다 — 탭 전환의 자리표시자는 wait_month_ready 가 걸러 낸다.
             if all_sold_out(days):
@@ -1013,6 +1231,10 @@ def collect_month(hotel: str, month: str, adults: int, cdp: str,
                     "taxCurrency": cash_data.get("taxCurrency"),
                     "cashCurrency": cash["currency"],
                     "fxRate": cash["rate"],
+                    "cashVerified": bool(cash.get("verified")),
+                    "cashGuard": cash.get("guard") or cash_guard["reason"],
+                    "cashDropped": cash_guard["dropped"],
+                    "medianValuePerPoint": cash_guard["medianValuePerPoint"],
                     "tabs": len(points_data.get("tabs") or []),
                     "pointCells": len(points_data.get("days") or []),
                     "cashCells": len(cash_data.get("days") or []),
@@ -1186,6 +1408,55 @@ def self_test() -> int:
     check("라벨 통화 불일치(฿·USD)", labels_match_currency([thb_label], "USD"), False)
     check("라벨 통화 일치(₩·USD)", labels_match_currency([FIXTURES[3][0]], "USD"), True)
     check("KRW 환율은 1.0", fetch_krw_rate("KRW"), 1.0)
+
+    # ── 통화 근거·단가 대역 가드 (2026-12-02 콘래드 서울 사고) ──
+    bare_label = "December 2 through December 3, 58,378 average per night for 1 night. Choose room."
+    check("¥ 라벨은 KRW 근거가 아니다", label_currency_ok(FIXTURES[5][0], "KRW"), False)
+    check("₩ 라벨은 KRW 근거", label_currency_ok(FIXTURES[3][0], "KRW"), True)
+    check("₩ 라벨은 USD 선택에서도 인정", label_currency_ok(FIXTURES[3][0], "USD"), True)
+    check("¥ 라벨은 JPY 근거", label_currency_ok(FIXTURES[5][0], "JPY"), True)
+    check("통화 근거 없는 숫자는 불인정", label_currency_ok(bare_label, "KRW"), False)
+    check("¥·KRW 라벨은 대기 대상", labels_match_currency([FIXTURES[5][0]], "KRW"), False)
+    check("금액 없는 라벨만 있으면 불인정", labels_match_currency(["Hotel sold out for December 8."], "KRW"), False)
+    check("세금 문구 불일치(JPY·KRW)", tax_currency_agrees({"taxCurrency": "Japanese Yen"}, "KRW"), False)
+    check("세금 문구 일치(원화)", tax_currency_agrees({"taxCurrency": "South Korean Won"}, "KRW"), True)
+    check("세금 문구 없으면 라벨로 판단", tax_currency_agrees({}, "KRW"), True)
+
+    # 사고 재현 — 30일 전체가 실제 원화가의 1/9.836 (원/P 0.6~0.9) → 현금 전부 폐기
+    incident = [{"date": f"2026-12-{day:02d}", "points": 80000 + 1000 * index,
+                 "cashKrw": int(round(krw / 9.8359)), "rewardType": "standard"}
+                for index, (day, krw) in enumerate(
+                    ((2, 574200), (3, 554400), (4, 742500), (5, 935550), (6, 594000)))]
+    for row in incident:
+        row["valuePerPoint"] = round(row["cashKrw"] / row["points"], 2)
+    cleaned, guard = sanitize_cash(incident)
+    check("사고 재현 — 원/P 대역으로 현금 전부 폐기",
+          (guard["reason"], guard["dropped"], all(row["cashKrw"] is None for row in cleaned)),
+          ("value_per_point_out_of_band", 5, True))
+    check("사고 재현 — 포인트는 남긴다", [row["points"] for row in cleaned],
+          [row["points"] for row in incident])
+
+    healthy = [{"date": "2026-12-02", "points": 80000, "cashKrw": 574200, "valuePerPoint": 7.18},
+               {"date": "2026-12-05", "points": 277000, "cashKrw": 935550, "valuePerPoint": 3.38}]
+    kept, healthy_guard = sanitize_cash(healthy)
+    check("정상 원화가는 그대로", (kept[0]["cashKrw"], kept[1]["cashKrw"], healthy_guard["dropped"]),
+          (574200, 935550, 0))
+    check("정상 원/P 중앙값 기록", healthy_guard["medianValuePerPoint"], 5.28)
+
+    mixed = [{"date": "2026-12-02", "points": 80000, "cashKrw": 574200, "valuePerPoint": 7.18},
+             {"date": "2026-12-03", "points": 80000, "cashKrw": 58378, "valuePerPoint": 0.73}]
+    cleaned_mixed, mixed_guard = sanitize_cash(mixed)
+    check("한 날만 범위 밖이면 그 날만 비움",
+          (mixed_guard["dropped"], cleaned_mixed[0]["cashKrw"], cleaned_mixed[1]["cashKrw"],
+           mixed_guard["medianValuePerPoint"]), (1, 574200, None, 3.95))
+    check("달 전체 매진(현금 없음)은 가드 통과", sanitize_cash([{"date": "2026-12-08", "points": None,
+                                                          "cashKrw": None,
+                                                          "rewardType": "sold_out"}])[1]["dropped"], 0)
+    check("displayCurrency 달력 주소", "displayCurrency=KRW" in
+          build_month_url("SELCICI", "2026-12", 2, arrival="2026-12-03", display_currency="KRW"),
+          True)
+    check("표시 통화 없으면 쿼리 그대로", "displayCurrency" in
+          build_month_url("SELCICI", "2026-12", 2, arrival="2026-12-03"), False)
 
     if fails:
         print(f"SELFTEST FAILED — {len(fails)}/{checks}건")

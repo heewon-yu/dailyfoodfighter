@@ -2,6 +2,7 @@ import {
   FRESH_POLICY,
   activeRequest,
   adultsValue,
+  authorized,
   ensureSchema,
   hotelCode,
   hotelKnown,
@@ -41,9 +42,19 @@ import {
  *   invalid_hotel_code · invalid_month · invalid_adults · **unknown_hotel**
  *   past_month_not_allowed · month_too_far(오늘+24개월 초과)
  * D1 바인딩(HOTEL_DB)이 없으면 503 database_unavailable.
+ *
+ * 운영자 강제 재수집 (2026-12-02 추가)
+ *   24시간 신선도에 걸려 `fresh_enough` 로 막히는 경우가 있다. 잘못된 값이 들어간 호텔·월은
+ *   바로 다시 받아야 하므로, **수집 토큰**(Authorization: Bearer)을 함께 주고 body 에
+ *   `force: true` 를 넣으면 신선도 패스를 건너뛰고 큐에 넣는다(대기·처리 중이면 그대로 deduped).
+ *   public 경로는 그대로다 — 토큰 없는 강제 요청은 무시된다.
  */
 
 const FAILED_COOLDOWN_MINUTES = 30;
+
+function operatorRequest(request, env) {
+  return !authorized(request, env).response;
+}
 
 function scopeOf(source) {
   const code = hotelCode(source && source.hotelCode);
@@ -93,8 +104,10 @@ export async function onRequestPost({ request, env }) {
 
     const fresh = await monthFreshness(db, code, month, adults);
 
-    // 1) 24시간 안에 이미 확인됨 — 큐에 넣지 않는다.
-    if (fresh.fresh) {
+    // 1) 24시간 안에 이미 확인됨 — 큐에 넣지 않는다(운영자 force 만 예외).
+    const force = Boolean(body && (body.force === true || body.force === 1))
+      && operatorRequest(request, env);
+    if (fresh.fresh && !force) {
       const current = await activeRequest(db, code, month, adults);
       return json({
         ok: true, status: 'fresh_enough', item: itemOf(current), fresh,
@@ -125,15 +138,16 @@ export async function onRequestPost({ request, env }) {
     // 4) 등록 — 요청자 해시는 추적용으로만 남긴다.
     const nowIso = new Date().toISOString();
     const requester = await requesterId(request);
+    const note = force ? 'forced_by_operator' : null;
     let inserted;
     try {
       inserted = await db
         .prepare(
           `INSERT INTO hotel_refresh_queue
-             (hotel_code, month, adults, status, retry_count, requested_at, updated_at, requester)
-           VALUES (?, ?, ?, 'pending', 0, ?, ?, ?)`
+             (hotel_code, month, adults, status, retry_count, requested_at, updated_at, requester, note)
+           VALUES (?, ?, ?, 'pending', 0, ?, ?, ?, ?)`
         )
-        .bind(code, month, adults, nowIso, nowIso, requester)
+        .bind(code, month, adults, nowIso, nowIso, requester, note)
         .run();
     } catch (err) {
       if (String(err).toUpperCase().includes('UNIQUE')) {
@@ -150,7 +164,7 @@ export async function onRequestPost({ request, env }) {
     const saved = id ? await db.prepare(`SELECT * FROM hotel_refresh_queue WHERE id = ?`).bind(id).first() : null;
 
     return json({
-      ok: true, status: 'queued', item: itemOf(saved), fresh,
+      ok: true, status: force ? 'queued_force' : 'queued', item: itemOf(saved), fresh,
       queue: await queueCounts(db), fresh_policy: FRESH_POLICY
     });
   } catch (err) {

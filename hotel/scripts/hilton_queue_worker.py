@@ -53,6 +53,10 @@ RUNTIME = HERE / ".runtime"
 COOLDOWN_FILE = RUNTIME / "hilton-cooldown.json"
 LOCK_FILE = RUNTIME / "hilton-worker.lock"
 STATUS_LOG = RUNTIME / "hilton-worker-status.json"
+# 수집기 코드 파일의 mtime — 바뀌면 워커가 스스로 재시작한다(깃허브 푸시만으로 반영).
+CODE_FILE = Path(collector.__file__).resolve()
+CODE_MTIME = CODE_FILE.stat().st_mtime if CODE_FILE.exists() else 0.0
+RESTART_MARGIN_SECONDS = 1.0
 
 API_BASE = os.environ.get("HILTON_API_BASE", "https://dailyfoodfighter.com/api/hotel")
 AIR_STATUS_URL = os.environ.get("MILEMAP_STATUS_URL", "https://dailyfoodfighter.com/api/air/worker-status")
@@ -198,6 +202,29 @@ def read_json(path) -> dict:
     return value if isinstance(value, dict) else {}
 
 
+def code_changed(mtime: float | None = None, margin: float = RESTART_MARGIN_SECONDS) -> bool:
+    """수집기 코드가 임포트 뒤에 바뀌었는지 — 5분 pull 로 파일만 갱신되고 프로세스가
+
+    옛 코드를 들고 도는 일을 막는다(2026-12-02 유희원 님: "깃허브로 명령 줘서 못함?").
+    """
+    try:
+        current = CODE_FILE.stat().st_mtime
+    except OSError:
+        return False
+    return current > (mtime if mtime is not None else CODE_MTIME) + margin
+
+
+def restart_for_new_code(log=log) -> None:
+    """새 코드로 자기 자신을 다시 실행한다(launchd KeepAlive 가 같은 프로세스를 이어받는다)."""
+    log(f"  RELOAD {CODE_FILE.name} 변경 감지 — 워커 재시작")
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    except Exception:
+        pass
+    os.execv(sys.executable, [sys.executable, *sys.argv])
+
+
 def milemap_runtime() -> Path | None:
     for candidate in MILEMAP_RUNTIME_CANDIDATES:
         if candidate.is_dir():
@@ -340,7 +367,10 @@ def handle_item(item: dict, fresh: dict | None, token: str, args, schedule_paths
     if result.get("status") == "ok":
         meta = result.get("meta") or {}
         note = (f"days={result.get('days')} standard={meta.get('standard')} "
-                f"premium={meta.get('premium')} soldOut={meta.get('soldOut')}")
+                f"premium={meta.get('premium')} soldOut={meta.get('soldOut')} "
+                f"cur={meta.get('cashCurrency') or '-'} fx={meta.get('fxRate')}")
+        if meta.get("cashGuard"):
+            note += f" guard={meta.get('cashGuard')}({meta.get('cashDropped')})"
         log(f"  INGEST ok {label} — {note}")
         if args.dry_run:
             return {"status": "ok", "reason": "DRY_RUN", "report": result}
@@ -425,6 +455,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout-ms", type=int, default=60000)
     parser.add_argument("--lock-wait-seconds", type=int, default=120)
     parser.add_argument("--peek", action="store_true", help="대기 목록만 출력")
+    parser.add_argument("--no-self-restart", action="store_true",
+                        help="수집기 코드가 바뀌어도 재시작하지 않는다(시험용)")
     args = parser.parse_args(argv)
 
     COOLDOWN_SECONDS = max(60, int(args.cooldown_seconds))
@@ -471,6 +503,8 @@ def main(argv: list[str] | None = None) -> int:
 
         processed = 0
         while True:
+            if not args.no_self_restart and code_changed():
+                restart_for_new_code()
             until = cooldown_until()
             if until is not None:
                 remaining = max(1, int((until - now_kst()).total_seconds()))

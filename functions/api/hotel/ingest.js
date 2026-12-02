@@ -30,11 +30,22 @@ import {
  *   · 저장 통화는 KRW 고정. 다른 통화가 오면 cashKrw 를 버리고 points/rewardType 만 남긴다
  *     (원화가 아닌 금액을 원화처럼 보여 주는 사고를 막는다 — 2026-11-28 현금가 오염 교훈).
  *   · `value_per_point = (cashKrw − extraKrw) / points` 를 서버가 다시 계산해 저장한다.
+ *   · **단가·통화 경보**(2026-12-02 콘래드 서울 58,378원 사고): 1박 80,000원 미만·2,000만 원 초과,
+ *     또는 1포인트 가치 1.5원 미만·40원 초과면 cash_krw 를 비우고 points/rewardType 만 저장한다.
+ *     응답의 `cashDropped`·`cashDroppedDays` 로 몇 날짜를 버렸는지 돌려준다.
  *   · 같은 날짜·인원은 UPSERT(덮어쓰기) — 하루에 여러 번 조회해도 한 행만 남는다.
  *   · 호텔 코드는 `hotel_master` 로 검증한다(비어 있으면 형식 검사만).
  */
 
 const MAX_DAYS = 40;
+
+// 단위·통화 오류 방어 (2026-12-02 콘래드 서울 58,378원 사고)
+//  수집기(아이맥)가 옛 코드를 들고 돌아도 D1 에는 상식 밖 금액이 들어가지 않게 서버가 한 번 더 본다.
+//  실측 근거: 하이엔드 119곳 디렉터리 1박 최저 145,785원 · 원/P 2.19~13.67
+const MIN_NIGHT_KRW = 80000;
+const MAX_NIGHT_KRW = 20000000;
+const MIN_VALUE_PER_POINT = 1.5;
+const MAX_VALUE_PER_POINT = 40;
 
 function cleanNumber(value) {
   const number = typeof value === 'string' ? Number(value.replace(/[^\d.\-]/g, '')) : Number(value);
@@ -57,12 +68,29 @@ function readDay(raw, month, today) {
   const currency = String(raw.currency || 'KRW').trim().toUpperCase();
 
   const cleanPoints = points !== null && points > 0 ? Math.round(points) : null;
-  const cashKrw = currency === 'KRW' && cash !== null && cash > 0 ? cash : null;
+  let cashKrw = currency === 'KRW' && cash !== null && cash > 0 ? cash : null;
+
+  // 단가·통화 경보 — 원화가 맞다면 하이엔드 호텔 대역을 벗어날 수 없다.
+  //  · 1박 80,000원 미만 / 2,000만 원 초과
+  //  · 포인트가 있는 날의 1포인트 가치가 1.5원 미만 / 40원 초과(콘래드 서울 사고는 0.63~0.94원)
+  //  해당하면 현금가만 버리고 포인트·숙박권 라벨은 남긴다.
+  let cashDropped = null;
+  if (cashKrw !== null) {
+    const ratio = cleanPoints ? cashKrw / cleanPoints : null;
+    if (cashKrw < MIN_NIGHT_KRW || cashKrw > MAX_NIGHT_KRW) {
+      cashDropped = 'cash_out_of_band';
+    } else if (ratio !== null && (ratio < MIN_VALUE_PER_POINT || ratio > MAX_VALUE_PER_POINT)) {
+      cashDropped = 'value_per_point_out_of_band';
+    }
+    if (cashDropped) cashKrw = null;
+  }
+
   const valuePerPoint = cleanPoints && cashKrw
     ? Math.round(((cashKrw - extra) / cleanPoints) * 100) / 100
     : null;
 
   return {
+    cashDropped,
     day: {
       date,
       points: cleanPoints,
@@ -122,16 +150,20 @@ export async function onRequestPost({ request, env }) {
 
     const days = [];
     const skipped = [];
+    const cashDropped = [];
     for (const raw of rawDays) {
       const parsed = readDay(raw, month, today);
       if (parsed.error) return json({ ok: false, error: parsed.error, day: raw }, 400);
       if (parsed.skip) { skipped.push({ date: raw && raw.date, reason: parsed.skip }); continue; }
+      if (parsed.cashDropped) {
+        cashDropped.push({ date: parsed.day.date, reason: parsed.cashDropped });
+      }
       days.push(parsed.day);
     }
 
     if (!days.length) {
       return json({ ok: true, hotelCode: code, month, adults, upserted: 0, skipped,
-                    observedAt, valueDays: 0 });
+                    observedAt, valueDays: 0, cashDropped: cashDropped.length });
     }
 
     const statement = db.prepare(
@@ -171,7 +203,10 @@ export async function onRequestPost({ request, env }) {
       upserted: days.length,
       skipped,
       observedAt,
-      valueDays: days.filter(day => day.valuePerPoint !== null).length
+      valueDays: days.filter(day => day.valuePerPoint !== null).length,
+      // 단가·통화 경보로 현금가를 버린 날 — 수집기 로그/큐 note 와 대조해 원인 추적에 쓴다.
+      cashDropped: cashDropped.length,
+      cashDroppedDays: cashDropped.slice(0, 8)
     });
   } catch (err) {
     return json({ ok: false, error: 'ingest_failed', detail: String(err).slice(0, 200) }, 500);

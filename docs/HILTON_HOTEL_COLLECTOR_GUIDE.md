@@ -632,6 +632,49 @@ bash hotel/scripts/imac/install_hilton_worker.sh
 
 - 저장소를 `~/hilton-automation` 에 처음 한 번 클론하고, 이후에는 pull 한다.
 - 파이썬은 **마일지도 venv**(`~/milemap-automation/.venv-stable/bin/python`)를 그대로 쓴다(playwright 재사용).
-- 설치 전 `--self-test`(74항목)와 `test_hilton_calendar_collector.py`(79개)를 돌려 확인한다.
+- 설치 전 `--self-test`(92항목)와 `test_hilton_calendar_collector.py`(88개)를 돌려 확인한다.
 - 등록 후 상태: `launchctl print gui/$(id -u)/com.hilton.queue-worker`,
   밖에서 확인: `curl https://dailyfoodfighter.com/api/hotel/worker-status`.
+
+### 11-6. 현금가 단위·통화 오류 사고와 방어 (2026-12-02)
+
+**증상.** 콘래드 서울(`SELCICI`) `2026-12` 달력 현금가가 1박 `58,378원`·원/P `0.73` 처럼 비정상 저가로 저장됐다.
+
+**규명(실서버·실페이지 대조).**
+
+| 확인 | 결과 |
+|---|---|
+| 실페이지(KRW) 실측 | 2026-12-02 07:35 라벨 `₩574,200` ~ `₩977,533` — 사이트 자체는 정상 |
+| D1 저장값과 실측 라벨의 비 | 30일 전부 **9.83585~9.83598**(일정) → 오타가 아니라 **환산 배율이 한 번 잘못 곱해진 단위 오류** |
+| 발생 시점 | `70fdce4`(08:38 KST, 통화 전환·환율 환산 추가)가 아이맥에 반영된 뒤 10:00:33 KST 실행분(큐 #1). 같은 날 06:02 `hotels.json`(478,515원)은 정상 |
+| 같은 코드의 해외 호텔 | `OSAWAWA`(JPY) 120,000P·1,141,777원(원/P 9.51), `BKKWAWA` 85,000P·539,475원 — **정상 환산** |
+| 실 Chrome 재현 | `Select currency` JPY↔KRW 전환을 100ms 간격으로 관찰 — 전환 중엔 전 셀이 `Hotel sold out` 자리표시자(로딩)로 바뀌고 "₩ 기호 + 엔화 숫자" 혼합은 나타나지 않음 |
+
+→ 원인은 **KRW 지원 호텔에서 통화 상태가 어긋난 순간의 판독**이다. 그 실행의 `meta.cashCurrency`·`fxRate`·
+`taxCurrency` 가 어디에도 남지 않아(큐 note 는 `days=…` 뿐) 정확한 통화는 사후 확정하지 못했다 → 아래처럼 남기도록 고쳤다.
+
+**방어(3중).**
+
+1. **통화 3중 대조** — `Select currency` 값 · `Prices include all taxes and fees in …` 문구 · 라벨 기호/코드가 같은 통화여야 저장.
+   어긋나면 2.5초 뒤 재판독 → `&displayCurrency=KRW` 로 재로드 → 그래도 어긋나면 현금가 비움(`CURRENCY-GUARD`).
+2. **단가 대역 가드** — 달 전체 원/P 중앙값이 1.5원 미만·40원 초과면 현금 전부 폐기(사고값 0.63~0.94 ⇒ 폐기,
+   정상 2.19~13.67 ⇒ 통과). 1박 80,000원 미만·2,000만 원 초과는 그 날짜만 폐기(`CASH-GUARD`).
+3. **서버측 최종 방어**(`functions/api/hotel/ingest.js`) — 같은 대역을 ingest 에서 한 번 더 검사해
+   `cashDropped` 로 돌려준다. 아이맥이 옛 코드를 들고 있어도 D1 에 저가가 들어가지 않는다.
+
+**진단 기록.** 워커가 큐 note 에 `cur=KRW fx=1.0 …`(필요 시 `guard=cash_currency_unverified(3)`)를 남기고,
+`hilton_queue_worker.py` 는 **수집기 코드 파일이 바뀌면 스스로 재시작**한다(깃허브 푸시만으로 5분 내 반영).
+
+**강제 재수집(24시간 신선도 우회).** `/api/hotel/refresh-request` 는 24시간 안에 확인된 호텔-월이면
+`fresh_enough` 로 끝난다. 잘못된 값을 즉시 다시 받을 때는 **수집 토큰 + `force:true`** 를 쓴다.
+
+```bash
+curl -s -X POST https://dailyfoodfighter.com/api/hotel/refresh-request \
+  -H "Authorization: Bearer $(cat ~/.config/milemap/air-ingest-token)" \
+  -H 'Content-Type: application/json' \
+  -d '{"hotelCode":"SELCICI","month":"2026-12","adults":2,"force":true}'
+# → {"ok":true,"status":"queued_force",…}  (대기·처리 중이면 'deduped')
+```
+
+토큰 없는 공개 요청은 예전 그대로다(force 무시). 재수집 없이 이미 받은 정상 라벨로 D1 만 바로 고칠 때는
+`POST /api/hotel/ingest` 에 `days` 를 직접 보내면 된다(2026-12-02 12:42 KST 실페이지 라벨 = `hotel/scripts/data/calendar/live-2026-12-02-selcici.json`).
