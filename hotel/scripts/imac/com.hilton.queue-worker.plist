@@ -14,9 +14,10 @@
   해제:
     launchctl bootout gui/$(id -u)/com.hilton.queue-worker
 
-  주의: 마일지도 워커와 **같은 전용 Chrome**(127.0.0.1:9223)을 쓰되, 마일지도 pending 이 0 이거나
-        마일지도가 30분 휴지 중일 때만 1건씩 돈다(마일지도 우선). 실제 Chrome 창이 필요하므로
-        로그인한 GUI 세션에서만 동작한다. KeepAlive 로 상주하며, 죽으면 60초 뒤 다시 뜬다.
+  주의: 마일지도 워커와 **독립해서** 돈다(2026-12-02). 힐튼은 전용 프로필 `~/.hilton-chrome-stable`
+        (포트 9223)을 쓰고, 마일지도 큐 상태를 보지 않고 요청이 있으면 바로 1건 처리한다.
+        실제 Chrome 창이 필요하므로 로그인한 GUI 세션에서만 동작한다.
+        KeepAlive 로 상주하며, 죽으면 60초 뒤 다시 뜬다.
 -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">

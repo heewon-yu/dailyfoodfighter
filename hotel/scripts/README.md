@@ -165,7 +165,7 @@ python3 hotel/scripts/build_hotel_data.py --observed scripts/data/observed_locat
 | 파일 | 역할 |
 |---|---|
 | `hilton_calendar_collector.py` | 한 달 판독기(실 Chrome CDP). `--self-test` 92항목 · `--once --hotel-code --month` |
-| `hilton_queue_worker.py` | 웹큐 워커. **마일지도 pending 0 또는 30분 휴지 중일 때만** 1건. 힐튼 전용 30분 쿨다운 · **수집기 코드가 바뀌면 스스로 재시작** |
+| `hilton_queue_worker.py` | 웹큐 워커. **마일지도와 독립** — 큐에 요청이 있으면 바로 1건(전용 프로필 `~/.hilton-chrome-stable`). 힐튼 전용 30분 쿨다운 · **수집기·워커 코드가 바뀌면 스스로 재시작** |
 | `imac/com.hilton.queue-worker.plist` | launchd 상주(KeepAlive) |
 | `imac/run_hilton_worker.sh` | 실행 래퍼(마일지도 venv 의 파이썬 재사용) |
 | `imac/install_hilton_worker.sh` | 클론/풀 · 자체검증 · launchd 등록 원클릭 |

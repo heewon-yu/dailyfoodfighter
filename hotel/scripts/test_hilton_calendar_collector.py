@@ -5,7 +5,10 @@
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -640,64 +643,90 @@ class CooldownTests(unittest.TestCase):
         self.assertIsNone(hw.cooldown_until())
 
 
-class MilemapGateTests(unittest.TestCase):
-    def test_turn_when_milemap_idle(self):
-        allowed, why = hw.hilton_turn({"pending": 0, "processing": 0}, None)
-        self.assertTrue(allowed)
-        self.assertIn("MILEMAP_IDLE", why)
+class IndependenceTests(unittest.TestCase):
+    """2026-12-02 유희원 님 — 힐튼 워커는 마일지도와 완전히 독립해서 돈다."""
 
-    def test_wait_when_milemap_has_work(self):
-        allowed, why = hw.hilton_turn({"pending": 84, "processing": 1}, None)
-        self.assertFalse(allowed)
-        self.assertIn("MILEMAP_BUSY", why)
+    def test_milemap_gate_helpers_are_gone(self):
+        for name in ("hilton_turn", "milemap_status", "milemap_runtime",
+                     "milemap_rest_until", "milemap_blocked", "borrow_schedule_lock"):
+            self.assertFalse(hasattr(hw, name), f"{name} 는 제거돼야 한다")
 
-    def test_rest_window_allows_hilton(self):
-        rest = hw.now_kst() + timedelta(minutes=20)
-        allowed, why = hw.hilton_turn({"pending": 12, "processing": 0}, rest)
-        self.assertTrue(allowed)
-        self.assertIn("MILEMAP_RESTING", why)
+    def test_default_profile_is_hilton(self):
+        with mock.patch.dict(os.environ, {"HILTON_CHROME_PROFILE": ""}):
+            os.environ.pop("HILTON_CHROME_PROFILE", None)
+            profile = hw.chrome_profile()
+        self.assertEqual(profile, str(pathlib.Path.home() / ".hilton-chrome-stable"))
+        self.assertNotIn("milemap", profile)
 
-    def test_unknown_status_is_conservative(self):
-        allowed, why = hw.hilton_turn(None, None)
-        self.assertFalse(allowed)
-        self.assertEqual(why, "MILEMAP_STATUS_UNAVAILABLE")
+    def test_profile_env_wins(self):
+        with mock.patch.dict(os.environ, {"HILTON_CHROME_PROFILE": "/tmp/hilton-prof"}):
+            self.assertEqual(hw.chrome_profile(), "/tmp/hilton-prof")
 
-    def test_rest_file_is_read_from_runtime(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
-            future = (hw.now_kst() + timedelta(minutes=15)).isoformat()
-            (root / "daily-not-before.json").write_text(json.dumps({"not_before": future}))
-            self.assertIsNotNone(hw.milemap_rest_until(root))
-            past = (hw.now_kst() - timedelta(minutes=5)).isoformat()
-            (root / "daily-not-before.json").write_text(json.dumps({"not_before": past}))
-            self.assertIsNone(hw.milemap_rest_until(root))
+    def test_ensure_chrome_uses_hilton_profile_on_9223(self):
+        opened = []
+
+        def fake_run(argv, **kwargs):
+            opened.append(argv)
+            return mock.Mock()
+
+        with mock.patch.object(hw, "cdp_ready", return_value=False), \
+                mock.patch.object(hw.sys, "platform", "darwin"), \
+                mock.patch.object(hw.subprocess, "run", side_effect=fake_run), \
+                mock.patch.object(hw.time, "sleep", lambda *_: None), \
+                mock.patch.dict(os.environ, {"HILTON_CHROME_PROFILE": ""}):
+            os.environ.pop("HILTON_CHROME_PROFILE", None)
+            ready = hw.ensure_chrome("http://127.0.0.1:9223", log=lambda *_: None, wait_seconds=0)
+        self.assertFalse(ready, "CDP 가 응답하지 않으면 대기 뒤 실패로 끝난다")
+        self.assertTrue(opened, "Chrome 실행을 시도해야 한다")
+        argv = opened[0]
+        self.assertIn("--remote-debugging-port=9223", argv)
+        self.assertIn(f"--user-data-dir={pathlib.Path.home() / '.hilton-chrome-stable'}", argv)
+        self.assertFalse(any("milemap-chrome" in str(arg) for arg in argv))
+
+    def test_dry_run_snapshot_has_no_milemap_gate(self):
+        output = io.StringIO()
+        with mock.patch.object(collector_module(), "read_token", return_value="tok"), \
+                mock.patch.object(hw, "cdp_ready", return_value=True), \
+                contextlib.redirect_stdout(output):
+            code = hw.main(["--dry-run"])
+        self.assertEqual(code, 0)
+        payload = json.loads(output.getvalue())
+        self.assertTrue(payload["independent"])
+        self.assertEqual(payload["browser"]["profile"], hw.chrome_profile())
+        self.assertNotIn("milemap", json.dumps(payload))
 
 
-class ScheduleLockTests(unittest.TestCase):
-    def test_borrow_without_lock_file(self):
-        with hw.borrow_schedule_lock([]) as acquired:
-            self.assertTrue(acquired)
+class RestartWatchTests(unittest.TestCase):
+    """수집기뿐 아니라 워커 파일 자체가 바뀌어도 재시작을 감지한다."""
 
-    def test_busy_lock_is_not_taken(self):
-        import fcntl
-        with tempfile.TemporaryDirectory() as tmp:
-            path = pathlib.Path(tmp) / "schedule.lock"
-            path.write_text("")
-            handle = open(path, "a")
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            try:
-                with hw.borrow_schedule_lock([path], wait_seconds=0) as acquired:
-                    self.assertFalse(acquired)
-            finally:
-                fcntl.flock(handle, fcntl.LOCK_UN)
-                handle.close()
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.temp.name)
+        self.addCleanup(self.temp.cleanup)
+        self.collector_file = self.root / "hilton_calendar_collector.py"
+        self.worker_file = self.root / "hilton_queue_worker.py"
+        for path in (self.collector_file, self.worker_file):
+            path.write_text("# code\n", encoding="utf-8")
+        self.code_base = self.collector_file.stat().st_mtime
+        self.worker_base = self.worker_file.stat().st_mtime
+        for patcher in (mock.patch.object(hw, "CODE_FILE", self.collector_file),
+                        mock.patch.object(hw, "WORKER_FILE", self.worker_file)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
-    def test_free_lock_is_taken_and_released(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = pathlib.Path(tmp) / "schedule.lock"
-            path.write_text("")
-            with hw.borrow_schedule_lock([path], wait_seconds=0) as acquired:
-                self.assertTrue(acquired)
+    def changed(self):
+        return hw.code_changed(code_mtime=self.code_base, worker_mtime=self.worker_base)
+
+    def test_no_change(self):
+        self.assertFalse(self.changed())
+
+    def test_collector_change(self):
+        os.utime(self.collector_file, (self.code_base + 30, self.code_base + 30))
+        self.assertTrue(self.changed())
+
+    def test_worker_change(self):
+        os.utime(self.worker_file, (self.worker_base + 30, self.worker_base + 30))
+        self.assertTrue(self.changed())
 
 
 class WorkerFlowTests(unittest.TestCase):
@@ -719,7 +748,7 @@ class WorkerFlowTests(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
         self.args = mock.Mock(attach="http://127.0.0.1:9223", api_base="https://example.test/api/hotel",
-                              dry_run=False, timeout_ms=1000, lock_wait_seconds=0)
+                              dry_run=False, timeout_ms=1000)
 
     def fake_report(self, token, item_id, status, reason=None, note=None):
         self.reports.append({"id": item_id, "status": status, "reason": reason, "note": note})
@@ -730,7 +759,7 @@ class WorkerFlowTests(unittest.TestCase):
         with mock.patch.object(hw, "report", self.fake_report), \
                 mock.patch.object(collector_module(), "collect_and_ingest") as collect:
             outcome = hw.handle_item(item, {"fresh": True, "hours": 3.0, "collected_at": "x"},
-                                     "tok", self.args, [])
+                                     "tok", self.args)
         collect.assert_not_called()
         self.assertEqual(outcome["status"], "ok")
         self.assertEqual(self.reports[0]["status"], "done")
@@ -741,7 +770,7 @@ class WorkerFlowTests(unittest.TestCase):
         result = {"status": "ok", "days": 31, "meta": {"standard": 20, "premium": 5, "soldOut": 2}}
         with mock.patch.object(hw, "report", self.fake_report), \
                 mock.patch.object(collector_module(), "collect_and_ingest", return_value=result):
-            outcome = hw.handle_item(item, {"fresh": False}, "tok", self.args, [])
+            outcome = hw.handle_item(item, {"fresh": False}, "tok", self.args)
         self.assertEqual(outcome["status"], "ok")
         self.assertEqual(self.reports[0]["status"], "done")
         self.assertIn("days=31", self.reports[0]["note"])
@@ -751,7 +780,7 @@ class WorkerFlowTests(unittest.TestCase):
         result = {"status": "failed", "reason": "HALT_CALENDAR_EMPTY", "detail": "0건"}
         with mock.patch.object(hw, "report", self.fake_report), \
                 mock.patch.object(collector_module(), "collect_and_ingest", return_value=result):
-            outcome = hw.handle_item(item, {"fresh": False}, "tok", self.args, [])
+            outcome = hw.handle_item(item, {"fresh": False}, "tok", self.args)
         self.assertEqual(outcome["status"], "failed")
         self.assertEqual(self.reports[0]["status"], "failed")
         self.assertEqual(self.reports[0]["reason"], "HALT_CALENDAR_EMPTY")
@@ -765,9 +794,6 @@ class WorkerFlowTests(unittest.TestCase):
                 mock.patch.object(hw, "claim",
                                   lambda token: (200, {"item": item, "fresh": {"fresh": False},
                                                        "counts": {"pending": 0, "processing": 1}})), \
-                mock.patch.object(hw, "milemap_status",
-                                  lambda url=None, timeout=12: {"pending": 0, "processing": 0}), \
-                mock.patch.object(hw, "milemap_runtime", return_value=None), \
                 mock.patch.object(collector_module(), "collect_and_ingest", return_value=result):
             outcome = hw.run_round("tok", self.args)
         self.assertEqual(outcome["status"], "cooldown")
@@ -775,47 +801,47 @@ class WorkerFlowTests(unittest.TestCase):
         self.assertEqual(json.loads((self.root / "hilton-cooldown.json").read_text())["reason"],
                          "HALT_HTTP_403")
 
-    def test_busy_milemap_means_no_claim(self):
+    def test_queue_is_claimed_without_milemap_check(self):
+        """마일지도가 바쁘든 말든 힐튼 큐는 즉시 1건을 가져온다(완전 독립)."""
         claimed = []
         statuses = []
-        with mock.patch.object(hw, "claim", lambda token: claimed.append(token) or (200, {})), \
-                mock.patch.object(hw, "milemap_status",
-                                  lambda url=None, timeout=12: {"pending": 84, "processing": 1}), \
-                mock.patch.object(hw, "milemap_runtime", return_value=None), \
+        item = {"id": 21, "hotelCode": "SELCICI", "month": "2026-12", "adults": 2}
+        result = {"status": "ok", "days": 31, "meta": {"standard": 20}}
+        with mock.patch.object(hw, "claim",
+                               lambda token: claimed.append(token) or (200, {
+                                   "item": item, "fresh": {"fresh": False},
+                                   "counts": {"pending": 3, "processing": 1}})), \
+                mock.patch.object(hw, "report", self.fake_report), \
                 mock.patch.object(hw, "post_status",
-                                  lambda *a, **k: statuses.append((a, k)) or 200):
+                                  lambda *a, **k: statuses.append((a, k)) or 200), \
+                mock.patch.object(collector_module(), "collect_and_ingest", return_value=result):
             outcome = hw.run_round("tok", self.args)
-        self.assertEqual(outcome["status"], "waited")
-        self.assertEqual(claimed, [])
+        self.assertEqual(claimed, ["tok"], "마일지도 확인 없이 큐를 바로 인출한다")
+        self.assertEqual(outcome["status"], "ok")
         self.assertEqual(statuses[0][0][:2], ("tok", "running"))
-        self.assertEqual(statuses[0][1]["reason"], "MILEMAP_BUSY pending=84 processing=1")
+        self.assertNotIn("reason", statuses[0][1])
 
     def test_idle_when_queue_empty(self):
         with mock.patch.object(hw, "claim",
                                lambda token: (200, {"item": None, "counts": {"pending": 0}})), \
-                mock.patch.object(hw, "post_status", lambda *a, **k: 200), \
-                mock.patch.object(hw, "milemap_status",
-                                  lambda url=None, timeout=12: {"pending": 0, "processing": 0}), \
-                mock.patch.object(hw, "milemap_runtime", return_value=None):
+                mock.patch.object(hw, "post_status", lambda *a, **k: 200):
             outcome = hw.run_round("tok", self.args)
         self.assertEqual(outcome["status"], "idle")
+        self.assertEqual(outcome["reason"], "QUEUE_EMPTY")
 
     def test_missing_browser_is_reported_not_collected(self):
         item = {"id": 11, "hotelCode": "SELCICI", "month": "2026-12", "adults": 2}
         with mock.patch.object(hw, "ensure_chrome", lambda *a, **k: False), \
                 mock.patch.object(hw, "report", self.fake_report), \
                 mock.patch.object(collector_module(), "collect_and_ingest") as collect:
-            outcome = hw.handle_item(item, {"fresh": False}, "tok", self.args, [])
+            outcome = hw.handle_item(item, {"fresh": False}, "tok", self.args)
         collect.assert_not_called()
         self.assertEqual((outcome["status"], outcome["reason"]), ("failed", "CHROME_NOT_READY"))
         self.assertEqual(self.reports[0]["reason"], "CHROME_NOT_READY")
 
     def test_queue_auth_failure_stops(self):
         with mock.patch.object(hw, "claim", lambda token: (403, {"error": "forbidden"})), \
-                mock.patch.object(hw, "post_status", lambda *a, **k: 200), \
-                mock.patch.object(hw, "milemap_status",
-                                  lambda url=None, timeout=12: {"pending": 0, "processing": 0}), \
-                mock.patch.object(hw, "milemap_runtime", return_value=None):
+                mock.patch.object(hw, "post_status", lambda *a, **k: 200):
             outcome = hw.run_round("tok", self.args)
         self.assertEqual(outcome["status"], "stop")
         self.assertEqual(outcome["reason"], "QUEUE_AUTH_403")

@@ -571,10 +571,10 @@ hotel/assets/hotel-api.js                 ← mode: static | live
 | 항목 | 지금 |
 |---|---|
 | 수집 단위 | **사용자가 화면에서 고른 호텔 1곳 × 한 달 × 성인 N명 = 1건** (전수 사전 수집 아님) |
-| 실행 위치 | 집 아이맥의 **실제 Chrome**(CDP 127.0.0.1:9223) — 마일지도와 같은 브라우저·같은 세션 |
+| 실행 위치 | 집 아이맥의 **실제 Chrome**(CDP 127.0.0.1:9223) — 힐튼 전용 프로필 `~/.hilton-chrome-stable` |
 | 저장 | D1 `hotel_calendar_observations` (날짜별 포인트·세금 포함 KRW·원/P·Standard/Premium/매진) |
 | 신선도 | **rolling 24시간** — 24시간 안에 확인한 호텔-월은 다시 긁지 않는다 |
-| 순서 | 마일지도 pending 0 이거나 30분 휴지 중일 때만 힐튼 1건 (마일지도 우선) |
+| 순서 | **마일지도와 완전 독립** — 힐튼 큐에 요청이 있으면 마일지도가 돌고 있어도 바로 1건 (2026-12-02 변경) |
 | 차단 시 | 힐튼 전용 30분 쿨다운(`hotel/scripts/.runtime/hilton-cooldown.json`) 후 재개 |
 | robots | `/book/` 은 여전히 `Disallow` 다. **사이트가 아니라 사용자가 요청한 1건만** 읽는 범위로 제한했다. |
 
@@ -609,7 +609,7 @@ functions/api/hotel/refresh-queue.js    GET/POST /api/hotel/refresh-queue   (워
 functions/api/hotel/ingest.js           POST /api/hotel/ingest         (날짜별 UPSERT)
 functions/api/hotel/worker-status.js    GET/POST /api/hotel/worker-status   (가동·멈춤)
 hotel/scripts/hilton_calendar_collector.py   실 Chrome 한 달 판독기
-hotel/scripts/hilton_queue_worker.py         힐튼 웹큐 워커(마일지도 우선 게이트)
+hotel/scripts/hilton_queue_worker.py         힐튼 웹큐 워커(마일지도와 독립 · 전용 Chrome 프로필)
 hotel/scripts/imac/                          launchd plist·실행/설치 스크립트
 ```
 
@@ -635,6 +635,29 @@ bash hotel/scripts/imac/install_hilton_worker.sh
 - 설치 전 `--self-test`(92항목)와 `test_hilton_calendar_collector.py`(88개)를 돌려 확인한다.
 - 등록 후 상태: `launchctl print gui/$(id -u)/com.hilton.queue-worker`,
   밖에서 확인: `curl https://dailyfoodfighter.com/api/hotel/worker-status`.
+
+**마일지도와 완전 독립 (2026-12-02 유희원 님 지시).**
+
+| 항목 | 지금 |
+|---|---|
+| 브라우저 프로필 | `~/.hilton-chrome-stable` (환경변수 `HILTON_CHROME_PROFILE` 우선) · 포트 `9223` 유지 |
+| 마일지도 상태 | 보지 않는다 — `MILEMAP_BUSY` 대기·`schedule.lock` 차용 제거 |
+| 동시 실행 | 마일지도가 크롤 중이어도 힐튼 큐가 들어오면 즉시 1건 |
+| 그대로 유지 | 힐튼 전용 403·429·캡차 30분 쿨다운, 수집기·워커 코드 변경 시 자동 재시작 |
+
+프로필을 나누므로 두 워커가 같은 Chrome 세션을 동시에 건드리지 않는다. 확인:
+
+```bash
+python3 hotel/scripts/hilton_queue_worker.py --dry-run
+# → "independent": true, "browser": {"profile": "~/.hilton-chrome-stable", "cdp_ready": true}
+```
+
+포트 9223을 마일지도 Chrome이 먼저 점유하고 있으면 힐튼 Chrome은 그 포트를 열지 못한다.
+그때는 힐튼만 다른 포트로 돌린다(기본값은 지시대로 9223):
+
+```bash
+export HILTON_CDP=http://127.0.0.1:9224    # run_hilton_worker.sh 에 넣거나 launchd EnvironmentVariables 로
+```
 
 ### 11-6. 현금가 단위·통화 오류 사고와 방어 (2026-12-02)
 
@@ -663,7 +686,7 @@ bash hotel/scripts/imac/install_hilton_worker.sh
    `cashDropped` 로 돌려준다. 아이맥이 옛 코드를 들고 있어도 D1 에 저가가 들어가지 않는다.
 
 **진단 기록.** 워커가 큐 note 에 `cur=KRW fx=1.0 …`(필요 시 `guard=cash_currency_unverified(3)`)를 남기고,
-`hilton_queue_worker.py` 는 **수집기 코드 파일이 바뀌면 스스로 재시작**한다(깃허브 푸시만으로 5분 내 반영).
+`hilton_queue_worker.py` 는 **수집기 또는 워커 코드 파일이 바뀌면 스스로 재시작**한다(깃허브 푸시만으로 5분 내 반영).
 
 **강제 재수집(24시간 신선도 우회).** `/api/hotel/refresh-request` 는 24시간 안에 확인된 호텔-월이면
 `fresh_enough` 로 끝난다. 잘못된 값을 즉시 다시 받을 때는 **수집 토큰 + `force:true`** 를 쓴다.
