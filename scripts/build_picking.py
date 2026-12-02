@@ -301,8 +301,16 @@ def render(data: dict) -> str:
 <header class="air-hero"><p class="air-hero__eyebrow">DAILY CARDS · 피킹률 계산기</p>
 <h1>신용카드 피킹률 계산기 — 내 소비로 TOP 5</h1>
 <p class="air-hero__kw">신용카드 피킹률 · 카드 실질 혜택 계산 · 전월실적 반영 · 바우처·숙박권 가치</p>
-<p>월 소비 항목을 입력하면 전월실적과 할인 한도, 연회비, 바우처, 신규 발급 캐시백을 반영해 연간 순혜택이 큰 신용카드 5장을 계산합니다.</p>
+<p>월 소비 항목을 입력하면 전월실적 포함·제외와 할인·적립 결제의 실적 인정까지 반영해 연간 순혜택이 큰 신용카드 5장을 계산합니다.</p>
 <p class="air-hero__meta"><span>비공식 계산 도구</span><span>{esc(data["confirmDateText"])}</span><span>신용카드만 · 체크카드 제외</span><a href="/editorial-policy/">검증 기준</a></p></header>
+
+<section class="topic-guide"><h2>이 계산기가 다른 점</h2>
+<ul>
+<li><strong>전월실적을 결제 항목별로 판정</strong> — 카드마다 실적에서 빠지는 항목(관리비·세금·교통 등)이 달라, 입력한 소비에서 그 항목을 빼고 실적 충족 여부를 계산합니다.</li>
+<li><strong>할인·적립 결제건 인정 여부 반영</strong> — 할인받은 결제가 실적에서 빠지는 카드는 그만큼 실적 인정액을 줄여 계산합니다(카드별 ‘할인·적립 결제건’ 표기 기준).</li>
+<li><strong>연 단위 비용·혜택</strong> — 연회비·바우처·신규 캐시백은 연간 합산으로 넣고, 월 순수 결제 효율은 따로 표시합니다.</li>
+<li><strong>첫해와 2년차 분리</strong> — 신규 발급 캐시백은 첫해 피킹률에만 더해, 유지 피킹률과 섞이지 않게 병기합니다.</li>
+</ul></section>
 
 <section class="topic-guide"><h2>피킹률 계산 공식</h2>
 <ul class="pick-formula">
