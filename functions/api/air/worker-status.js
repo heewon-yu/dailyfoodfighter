@@ -32,6 +32,9 @@
  *   CREATE TABLE IF NOT EXISTS 로 한 번 만들어 준다 — 첫 보고부터 바로 동작한다.
  */
 
+import { authorizeBearer } from '../../_shared/auth.js';
+import { json } from '../../_shared/http.js';
+
 const WORKER = 'queue_worker';
 const MAX_REASON = 120;
 const MAX_DETAIL = 300;
@@ -51,36 +54,8 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS air_worker_status (
   updated_at   TEXT NOT NULL
 )`;
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store'
-    }
-  });
-}
-
-function bearer(request) {
-  const header = request.headers.get('Authorization') || '';
-  const m = /^Bearer\s+(.+)$/i.exec(header.trim());
-  return m ? m[1].trim() : null;
-}
-
 function authorized(request, env) {
-  const expected = env.AIR_INGEST_TOKEN;
-  if (!expected) return { response: json({ ok: false, error: 'ingest_token_not_configured' }, 503) };
-
-  const provided = bearer(request);
-  if (!provided) return { response: json({ ok: false, error: 'unauthorized' }, 401) };
-  if (provided.length !== expected.length) return { response: json({ ok: false, error: 'forbidden' }, 403) };
-
-  let mismatch = 0;
-  for (let i = 0; i < expected.length; i += 1) {
-    mismatch |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  if (mismatch !== 0) return { response: json({ ok: false, error: 'forbidden' }, 403) };
-  return {};
+  return authorizeBearer(request, env, ['AIR_INGEST_TOKEN']);
 }
 
 /** 저장·노출 전 정리 — 제어문자 제거, 길이 제한, 토큰 모양 문자열 마스킹. */

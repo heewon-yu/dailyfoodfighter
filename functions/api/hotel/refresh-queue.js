@@ -14,6 +14,7 @@ import {
   monthWindowProblem,
   queueCounts
 } from '../../_lib/hotel-calendar.js';
+import { sinceIso } from '../../_shared/time.js';
 
 /**
  * 힐튼포숙지도 — 월별 달력 재조회 큐 워커용 엔드포인트 (집 아이맥 전용)
@@ -45,10 +46,6 @@ import {
 const STALE_PROCESSING_MINUTES = 30;
 const CLAIM_ATTEMPTS = 3;
 const REPORT_STATUSES = new Set(['done', 'failed']);
-
-function sinceIso(minutes) {
-  return new Date(Date.now() - minutes * 60 * 1000).toISOString();
-}
 
 /** 30분 넘게 processing 인 행을 pending 으로 되돌린다(워커 중단 복구). */
 async function recoverStale(db) {

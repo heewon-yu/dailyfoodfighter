@@ -29,19 +29,10 @@
  */
 
 import { withEdgeCache } from '../../_lib/air-cache.js';
+import { json } from '../../_shared/http.js';
 
 const SOURCE = 'KOREAN_AIR_PUBLIC_AWARD_CALENDAR';
 const SOURCE_URL = 'https://www.koreanair.com/booking/book-and-manage/award-seat-availability';
-
-function json(data, status = 200, cache = 'no-store') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': cache
-    }
-  });
-}
 
 /** 월별 집계(month → {total, collected_max, updated_max, source_min})와 노선 목록으로 응답을 만든다. */
 function buildPayload(months, routeList, statsSource) {

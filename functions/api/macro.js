@@ -8,19 +8,17 @@
  */
 
 import { collectMacro } from "../_shared/macro.js";
+import { json } from "../_shared/http.js";
 
 const CACHE_SECONDS = 300;
 
 function jsonResponse(body, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(body), {
+  return json(
+    body,
     status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": `public, max-age=60, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=300`,
-      "Access-Control-Allow-Origin": "*",
-      ...extraHeaders,
-    },
-  });
+    `public, max-age=60, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=300`,
+    { "Access-Control-Allow-Origin": "*", ...extraHeaders }
+  );
 }
 
 async function loadSnapshot(request) {

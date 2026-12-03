@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-02",
-  "rate": 14.091,
+  "date": "2026-12-03",
+  "rate": 14.3227,
   "source": "우리채권 (이오플러스)",
   "url": "https://wooribond.com/sub/1_2.htm?code=today&ptype=list",
-  "crossCheck": "https://lawss.co.kr/lawpro/homepage/siga/auto_siga_kjaa.php (2026-12-01 기준일 표시, 할인율 미표시; 2026-12-02 교차검증 미완료)",
+  "crossCheck": "https://lawss.co.kr/lawpro/homepage/siga/auto_siga_kjaa.php (2026-12-02 기준 14.0911%; 2026-12-03 동일 기준일 교차검증 미완료)",
   "type": "third-party-reference"
 }

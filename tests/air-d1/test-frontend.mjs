@@ -192,6 +192,7 @@ async function main() {
     const before = await SnapshotAir.loadRows({});
     const staticScoped = before.rows.filter(row =>
       row.origin === target.origin && row.destination === target.destination && row.month === target.month).length;
+    const staticOther = before.rows.length - staticScoped;
 
     const collectedAt = new Date(Date.parse(index.generated_at) + 3 * 3600e3).toISOString();
     addRefreshUpload(d1, { ...target, collected_at: collectedAt, status: 'available' });
@@ -208,16 +209,21 @@ async function main() {
     const scoped = payload.rows.filter(row =>
       row.origin === target.origin && row.destination === target.destination && row.month === target.month);
 
-    eq(scoped.length, 62, '오버레이한 노선-월 행 수(31일 × 2등급)');
+    const todayKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const visibleDays = Array.from({ length: 31 }, (_, index) => `${target.month}-${String(index + 1).padStart(2, '0')}`)
+      .filter(date => date >= todayKst).length;
+    const expectedScoped = visibleDays * 2;
+    eq(scoped.length, expectedScoped, '오버레이한 노선-월 행 수(지난 날짜 제외 × 2등급)');
     ok(scoped.every(row => row.status === 'available'), '오버레이 행은 D1 상태를 따른다');
     ok(scoped.every(row => row.collectedAt === collectedAt), '오버레이 행은 D1 수집 시각을 따른다');
-    ok(payload.rows.some(row => row.origin === 'ICN' && row.destination === 'ORD' && row.month === '2026-11'),
-      '같은 노선의 다른 달(스냅숏) 행은 유지');
-    eq(payload.rows.length, seeded.rowCount - staticScoped + 62,
-      `다른 노선-월은 스냅숏 그대로(교체 ${staticScoped} → 62행)`);
+    eq(payload.rows.filter(row =>
+      !(row.origin === target.origin && row.destination === target.destination && row.month === target.month)).length,
+      staticOther, '대상 밖의 미래 스냅숏 행은 유지');
+    eq(payload.rows.length, staticOther + expectedScoped,
+      `다른 노선-월은 스냅숏 그대로(교체 ${staticScoped} → ${expectedScoped}행)`);
     ok(d1Rows < 400, '오버레이 포함 D1 읽기 수백 행 이하', d1Rows);
 
-    console.log(`[2] 오버레이: ${target.origin}-${target.destination}-${target.month} 62행 교체 · 총 ${payload.rows.length.toLocaleString()}행 · D1 ${d1Rows}행`);
+    console.log(`[2] 오버레이: ${target.origin}-${target.destination}-${target.month} ${expectedScoped}행 교체 · 총 ${payload.rows.length.toLocaleString()}행 · D1 ${d1Rows}행`);
   }
 
   /* --------------------------------------------- 3) D1 장애 — 스냅숏만으로 동작 */

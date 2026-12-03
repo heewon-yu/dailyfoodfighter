@@ -51,7 +51,7 @@ Authorization: Bearer $AIR_INGEST_TOKEN
 
 ## 재조회 요청 큐 (`air_refresh_queue`)
 
-웹에서 **오늘(KST) 아직 확인하지 않은** 노선-월을 조회하면 그 노선-월만 집 PC 수집기가 다시 조회하도록 요청을 쌓는 큐입니다(당일 1회).
+웹에서 **최근 24시간 안에 확인하지 않은** 노선-월을 조회하면 그 노선-월만 집 PC 수집기가 다시 조회하도록 요청을 쌓는 큐입니다.
 테이블·인덱스는 `schema.sql`(부분 유니크 인덱스 `idx_air_refresh_queue_active`)에 있습니다.
 
 ### 요청 (공개 — `/air/` 프론트가 호출)
@@ -66,7 +66,7 @@ POST /api/air/refresh-request
 | status | 뜻 |
 |---|---|
 | `queued` | 새 요청을 큐에 넣었다 |
-| `fresh_enough` | 그 노선-월을 오늘(KST) 이미 확인했다(수집 `collected_at` 또는 성공 조회 `finished_at`) — 넣지 않고 최근 결과를 보여 준다 |
+| `fresh_enough` | 그 노선-월을 최근 24시간 안에 확인했다(수집 `collected_at` 또는 성공 조회 `finished_at`) — 넣지 않고 최근 결과를 보여 준다 |
 | `deduped` | 같은 노선-월이 이미 pending/processing — 새로 넣지 않았다 |
 | `failed_cooldown` | 30분 안에 실패한 요청이 있다 — `retry_after_seconds` 뒤에 다시 |
 
@@ -75,8 +75,8 @@ GET /api/air/refresh-request?origin=ICN&destination=ORD&month=2026-12
 ```
 
 프론트 상태 배지용 공개 조회. `{ ok, status:"none|pending|processing|done|failed", item, fresh, queue }`.
-`fresh` 는 `{ rows, collected_at, hours, fresh, fresh_policy:"daily_kst", fresh_date, today }` 이고
-`fresh.fresh` 가 true 면 오늘(KST) 이미 확인한 노선-월입니다. `queue.daily_limit`·`requester_limit` 는 `null`(상한 폐지).
+`fresh` 는 `{ rows, collected_at, hours, fresh, fresh_policy:"rolling_24h", fresh_date, today }` 이고
+`fresh.fresh` 가 true 면 최근 24시간 안에 확인한 노선-월입니다. `queue.daily_limit`·`requester_limit` 는 `null`(상한 폐지).
 
 ### 워커 (집 PC 전용 — `Authorization: Bearer $AIR_INGEST_TOKEN`)
 

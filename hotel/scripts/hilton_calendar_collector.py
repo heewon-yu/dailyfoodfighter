@@ -560,13 +560,15 @@ def all_sold_out(days: list[dict]) -> bool:
 
 def build_month_url(hotel: str, month: str, adults: int, arrival: str | None = None,
                     display_currency: str | None = None) -> str:
-    """달력 주소 — arrival 은 '오늘+1'(세션 stay 문맥). 대상 월 탭은 클릭으로 고른다.
+    """달력 주소 — arrival 은 대상 월의 첫 선택 가능일이다.
 
     `display_currency` 를 주면 `&displayCurrency=XXX` 를 붙인다 — 화면의 `Select currency`
     전환이 반영되지 않을 때 통화를 서버 state(URL)로 확정해 다시 여는 경로다(2026-12-02 실측).
     """
     code = hotel.upper()
-    arrival = arrival or (now_kst().date() + timedelta(days=1)).isoformat()
+    if arrival is None:
+        month_start = date(int(month[:4]), int(month[5:7]), 1)
+        arrival = max(now_kst().date() + timedelta(days=1), month_start).isoformat()
     departure = (date.fromisoformat(arrival) + timedelta(days=1)).isoformat()
     url = CALENDAR_URL.format(code=code, arrival=arrival, departure=departure, adults=int(adults))
     if display_currency:
@@ -1489,6 +1491,9 @@ def collect_and_ingest(hotel: str, month: str, adults: int, cdp: str | None,
                 "blocked": exc.kind.startswith(("HTTP_403", "HTTP_429", "BLOCKED", "CAPTCHA"))}
     except ValueError as exc:
         return {"status": "failed", "reason": str(exc), "detail": None, "blocked": False}
+    except Exception as exc:  # Playwright navigation/selector errors must not kill the queue worker.
+        return {"status": "failed", "reason": f"COLLECT_{type(exc).__name__}",
+                "detail": str(exc)[:500], "blocked": False}
 
     report = {"status": "ok", "reason": None, "hotelCode": hotel.upper(), "month": month,
               "adults": int(adults), "days": len(result["days"]), "meta": result["meta"],

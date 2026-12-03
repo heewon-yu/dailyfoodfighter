@@ -1,6 +1,6 @@
 /**
  * 마일지도 재조회 정책 (2026-11-30 유희원 님 지시)
- *   · 당일 1회(KST): 오늘 이미 수집·성공 조회된 노선-월은 재조회하지 않고 최근 결과를 보여 준다.
+ *   · rolling 24시간: 최근 24시간 안에 수집·성공 조회된 노선-월은 최근 결과를 보여 준다.
  *   · 일일 40건 상한(daily_limit_reached)·요청자 10건 상한(rate_limited)은 폐지.
  *   · 남는 보호: deduped(pending/processing), failed_cooldown(30분), 부분 유니크 인덱스.
  *   node tests/air-d1/test-refresh-policy.mjs
@@ -41,7 +41,7 @@ for (const destination of seen) {
   assert.equal(payload.status, 'queued', `queued (${destination})`);
   assert.equal(payload.queue.daily_limit, null);
   assert.equal(payload.queue.requester_limit, null);
-  assert.equal(payload.fresh.fresh_policy, 'daily_kst');
+  assert.equal(payload.fresh.fresh_policy, 'rolling_24h');
   assert.equal(payload.fresh_hours, null);
   queued += 1;
 }
@@ -82,13 +82,13 @@ db.db.prepare(`INSERT INTO air_award_dates(origin,destination,departure_date,mon
   assert.equal(payloadGet.queue.daily_limit, null);
 }
 
-/* 5) 어제(KST) 수집된 노선-월은 오늘 다시 조회 대상 — 같은 노선-월이라도 날짜가 바뀌면 queued */
-const yesterdayStamp = new Date(Date.parse(`${kstToday}T00:00:00+09:00`) - 60000).toISOString();
+/* 5) 24시간을 넘긴 수집은 다시 조회 대상 — KST 날짜 경계가 아니라 경과 시간 기준 */
+const yesterdayStamp = new Date(Date.now() - 24 * 3600000 - 60000).toISOString();
 db.db.prepare(`INSERT INTO air_award_dates(origin,destination,departure_date,month,cabin,status,collected_at,updated_at) VALUES(?,?,?,?,?,?,?,?)`)
   .run('ICN', 'KIX', '2027-01-01', '2027-01', 'business', 'unknown', yesterdayStamp, yesterdayStamp);
 {
   const { payload } = await post({ origin: 'ICN', destination: 'KIX', month: '2027-01' });
-  assert.equal(payload.status, 'queued', 'yesterday KST is stale today');
+  assert.equal(payload.status, 'queued', 'older than rolling 24h is stale');
   assert.equal(payload.fresh.fresh, false);
   assert.equal(payload.fresh.fresh_date, new Date(Date.parse(yesterdayStamp) + 9 * 3600000).toISOString().slice(0, 10));
 }
@@ -103,4 +103,4 @@ db.db.prepare(`INSERT INTO air_award_dates(origin,destination,departure_date,mon
   assert.ok(payload.retry_after_seconds > 0 && payload.retry_after_seconds <= 25 * 60);
 }
 
-console.log('PASS: daily KST policy, 40-item and 10-per-requester caps removed, dedupe and 30-minute failure cooldown kept');
+console.log('PASS: rolling 24h policy, caps removed, dedupe and 30-minute failure cooldown kept');

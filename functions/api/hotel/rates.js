@@ -10,25 +10,11 @@
  * 이 엔드포인트를 사용한다.
  */
 
+import { json } from '../../_shared/http.js';
+import { KST_OFFSET_MS } from '../../_shared/time.js';
+import { integerInRange, isoDate } from '../../_shared/validation.js';
+
 const STALE_HOURS = 24;
-const KST_OFFSET_MS = 9 * 3600 * 1000;
-
-function json(data, status = 200, cache = 'no-store') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache }
-  });
-}
-
-function isoDate(value) {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
-}
-
-function validCount(value, fallback, min, max) {
-  const n = Number.parseInt(value, 10);
-  if (!Number.isFinite(n) || n < min || n > max) return fallback;
-  return n;
-}
 
 /* 체크인이 금·토·일(KST)인지 — 주말숙박권 필터 */
 export function isWeekendStay(checkIn) {
@@ -44,8 +30,8 @@ export async function onRequestGet({ request, env }) {
   const hotelCode = url.searchParams.get('hotelCode');
   const checkIn = isoDate(url.searchParams.get('checkIn'));
   const checkOut = isoDate(url.searchParams.get('checkOut'));
-  const adults = validCount(url.searchParams.get('adults'), 2, 1, 8);
-  const rooms = validCount(url.searchParams.get('rooms'), 1, 1, 5);
+  const adults = integerInRange(url.searchParams.get('adults'), 2, 1, 8);
+  const rooms = integerInRange(url.searchParams.get('rooms'), 1, 1, 5);
   const weekendOnly = url.searchParams.get('weekendOnly') === '1';
 
   if (!checkIn || !checkOut) return json({ ok: false, error: 'invalid_dates' }, 400);

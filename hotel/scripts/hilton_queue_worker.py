@@ -48,6 +48,8 @@ RUNTIME = HERE / ".runtime"
 COOLDOWN_FILE = RUNTIME / "hilton-cooldown.json"
 LOCK_FILE = RUNTIME / "hilton-worker.lock"
 STATUS_LOG = RUNTIME / "hilton-worker-status.json"
+CDP_RECOVERY_FILE = RUNTIME / "hilton-cdp-recovery.json"
+CDP_RECOVERY_LIMIT = 3
 # 수집기·워커 코드 파일의 mtime — 바뀌면 워커가 스스로 재시작한다(깃허브 푸시만으로 반영).
 CODE_FILE = Path(collector.__file__).resolve()
 WORKER_FILE = Path(__file__).resolve()
@@ -159,6 +161,72 @@ def ensure_chrome(url: str, log=log, wait_seconds: int = 30) -> bool:
             return True
         time.sleep(1)
     return False
+
+
+def _write_runtime_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    temp.replace(path)
+
+
+def cdp_connect_failure(reason: str | None, detail: str | None) -> bool:
+    """HTTP 200과 구분되는 실제 Playwright CDP 연결 Timeout만 복구 대상으로 삼는다."""
+    text = f"{reason or ''} {detail or ''}".lower()
+    return "connect_over_cdp" in text and "timeout" in text
+
+
+def clear_cdp_recovery() -> None:
+    """실제 수집·INGEST 성공 뒤에만 동일 장애의 복구 횟수를 초기화한다."""
+    try:
+        CDP_RECOVERY_FILE.unlink()
+    except OSError:
+        pass
+
+
+def restart_hotel_chrome(url: str, log=log, wait_seconds: int = 30) -> dict:
+    """힐튼 프로필 Chrome만 종료·재기동한다. 항공 Chrome/워커에는 손대지 않는다."""
+    try:
+        state = json.loads(CDP_RECOVERY_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        state = {}
+    attempts = int(state.get("attempts") or 0)
+    if attempts >= CDP_RECOVERY_LIMIT:
+        state.update(status="MANUAL_REQUIRED", updated_at=now_kst().isoformat())
+        _write_runtime_json(CDP_RECOVERY_FILE, state)
+        log(f"  CDP RECOVERY 자동 복구 {attempts}회 실패 — 수동 확인 필요")
+        return {"status": "MANUAL_REQUIRED", "attempts": attempts}
+
+    attempts += 1
+    state = {"status": "RECOVERING", "attempts": attempts,
+             "started_at": now_kst().isoformat(), "profile": chrome_profile(), "cdp": url}
+    _write_runtime_json(CDP_RECOVERY_FILE, state)
+    if sys.platform != "darwin":
+        state.update(status="UNSUPPORTED_PLATFORM", updated_at=now_kst().isoformat())
+        _write_runtime_json(CDP_RECOVERY_FILE, state)
+        return state
+
+    # 전용 user-data-dir 인자가 있는 Chrome만 TERM한다. 포트만으로 다른 Chrome을 종료하지 않는다.
+    pattern = f"--user-data-dir={chrome_profile()}"
+    stopped = subprocess.run(["pkill", "-TERM", "-f", pattern], check=False,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if stopped.returncode not in (0, 1):
+        state.update(status="TERMINATE_FAILED", updated_at=now_kst().isoformat())
+        _write_runtime_json(CDP_RECOVERY_FILE, state)
+        return state
+    deadline = time.monotonic() + 10
+    while cdp_ready(url) and time.monotonic() < deadline:
+        time.sleep(1)
+    if cdp_ready(url):
+        state.update(status="MANUAL_REQUIRED", reason="HILTON_CHROME_STILL_RESPONDING",
+                     updated_at=now_kst().isoformat())
+        _write_runtime_json(CDP_RECOVERY_FILE, state)
+        return state
+    ready = ensure_chrome(url, log=log, wait_seconds=wait_seconds)
+    state.update(status="BROWSER_RESTARTED" if ready else "RESTART_FAILED",
+                 browser_ready=ready, updated_at=now_kst().isoformat())
+    _write_runtime_json(CDP_RECOVERY_FILE, state)
+    return state
 
 
 def _mtime_changed(path: Path, baseline: float, margin: float) -> bool:
@@ -279,6 +347,7 @@ def handle_item(item: dict, fresh: dict | None, token: str, args) -> dict:
         status, _ = report(token, item["id"], "done", note=note)
         if status != 200:
             return {"status": "failed", "reason": f"QUEUE_REPORT_{status}"}
+        clear_cdp_recovery()
         return {"status": "ok", "reason": None, "report": result}
 
     reason = str(result.get("reason") or "COLLECT_FAILED")
@@ -289,8 +358,13 @@ def handle_item(item: dict, fresh: dict | None, token: str, args) -> dict:
         return {"status": "blocked", "reason": reason, "detail": result.get("detail")}
     if status != 200:
         return {"status": "failed", "reason": f"QUEUE_REPORT_{status}"}
-    return {"status": "failed", "reason": reason,
-            "requeued": bool(payload.get("requeued"))}
+    outcome = {"status": "failed", "reason": reason,
+               "requeued": bool(payload.get("requeued"))}
+    # 현재 요청의 failed 보고가 서버에 확정된 뒤에만 브라우저를 복구한다.
+    # 실제 수집 경로에서 나온 CDP Timeout을 신호로 쓰므로 정상 Chrome에 별도 probe를 반복하지 않는다.
+    if cdp_connect_failure(reason, result.get("detail")):
+        outcome["cdp_recovery"] = restart_hotel_chrome(args.attach, log=log)
+    return outcome
 
 
 def run_round(token: str, args) -> dict:

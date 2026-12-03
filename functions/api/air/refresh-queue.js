@@ -1,4 +1,7 @@
 import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
+import { authorizeBearer } from '../../_shared/auth.js';
+import { json } from '../../_shared/http.js';
+import { isoToMs, sinceIso } from '../../_shared/time.js';
 
 /**
  * 마일지도 (MILEMAP · /air/) — 재조회 큐 워커용 엔드포인트 (집 PC 전용)
@@ -35,46 +38,8 @@ const MAX_RETRY_ATTEMPTS = 3;
 const REPORT_STATUSES = new Set(['done', 'failed']);
 const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
 
-function json(data, status = 200, cache = 'no-store') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': cache
-    }
-  });
-}
-
-function bearer(request) {
-  const header = request.headers.get('Authorization') || '';
-  const m = /^Bearer\s+(.+)$/i.exec(header.trim());
-  return m ? m[1].trim() : null;
-}
-
 function authorized(request, env) {
-  const expected = env.AIR_INGEST_TOKEN;
-  if (!expected) return { response: json({ ok: false, error: 'ingest_token_not_configured' }, 503) };
-
-  const provided = bearer(request);
-  if (!provided) return { response: json({ ok: false, error: 'unauthorized' }, 401) };
-  if (provided.length !== expected.length) return { response: json({ ok: false, error: 'forbidden' }, 403) };
-
-  let mismatch = 0;
-  for (let i = 0; i < expected.length; i += 1) {
-    mismatch |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  if (mismatch !== 0) return { response: json({ ok: false, error: 'forbidden' }, 403) };
-  return {};
-}
-
-function isoToMs(value) {
-  if (!value) return null;
-  const t = Date.parse(String(value));
-  return Number.isFinite(t) ? t : null;
-}
-
-function sinceIso(minutes) {
-  return new Date(Date.now() - minutes * 60 * 1000).toISOString();
+  return authorizeBearer(request, env, ['AIR_INGEST_TOKEN']);
 }
 
 function itemOf(row) {

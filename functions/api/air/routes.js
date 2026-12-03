@@ -39,6 +39,9 @@
  */
 
 import { withEdgeCache } from '../../_lib/air-cache.js';
+import { authorizeBearer } from '../../_shared/auth.js';
+import { json } from '../../_shared/http.js';
+import { iata, isoMonth } from '../../_shared/validation.js';
 
 const PROGRAM_DEFAULT = 'KE_SKYPASS';
 const CABINS = new Set(['business', 'first']);
@@ -48,26 +51,6 @@ const READ_LIMIT_DEFAULT = 3000;
 const READ_LIMIT_MAX = 20000;
 const SCOPES_MAX = 50;
 const SCOPES_ROW_LIMIT = 20000;
-
-function json(data, status = 200, cache = 'no-store') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': cache
-    }
-  });
-}
-
-function iata(value) {
-  const v = String(value || '').trim().toUpperCase();
-  return /^[A-Z]{3}$/.test(v) ? v : null;
-}
-
-function isoMonth(value) {
-  const v = String(value || '').trim();
-  return /^\d{4}-(0[1-9]|1[0-2])$/.test(v) ? v : null;
-}
 
 function isoDate(value) {
   const v = String(value || '').trim();
@@ -330,25 +313,9 @@ async function refreshManifestSummary(db, origin, destination, month) {
   }
 }
 
-function bearer(request) {
-  const header = request.headers.get('Authorization') || '';
-  const m = /^Bearer\s+(.+)$/i.exec(header.trim());
-  return m ? m[1].trim() : null;
-}
-
 export async function onRequestPost({ request, env }) {
-  const expected = env.AIR_INGEST_TOKEN;
-  // 토큰이 설정돼 있지 않으면 쓰기를 열지 않는다(무단 외부 쓰기 차단).
-  if (!expected) return json({ ok: false, error: 'ingest_token_not_configured' }, 503);
-
-  const provided = bearer(request);
-  if (!provided) return json({ ok: false, error: 'unauthorized' }, 401);
-  if (provided.length !== expected.length) return json({ ok: false, error: 'forbidden' }, 403);
-  let mismatch = 0;
-  for (let i = 0; i < expected.length; i += 1) {
-    mismatch |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  if (mismatch !== 0) return json({ ok: false, error: 'forbidden' }, 403);
+  const auth = authorizeBearer(request, env, ['AIR_INGEST_TOKEN']);
+  if (auth.response) return auth.response;
 
   let body;
   try {

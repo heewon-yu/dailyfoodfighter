@@ -16,7 +16,13 @@
  * KST 는 서머타임이 없는 UTC+9 고정이라 Intl 없이 +9시간으로 계산한다.
  */
 
-const KST_OFFSET_MS = 9 * 3600 * 1000;
+import { authorizeBearer } from '../_shared/auth.js';
+import { json } from '../_shared/http.js';
+import { anonymizedRequester } from '../_shared/requester.js';
+import { kstDate, kstMonth } from '../_shared/time.js';
+import { isoDate as sharedIsoDate, isoMonth as sharedIsoMonth } from '../_shared/validation.js';
+
+export { json, kstDate, kstMonth };
 
 export const FRESH_POLICY = 'rolling_24h';
 export const FRESH_HOURS = 24;
@@ -105,29 +111,6 @@ export async function ensureSchema(db) {
   return schemaPromise;
 }
 
-export function json(data, status = 200, cache = 'no-store') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': cache
-    }
-  });
-}
-
-/** KST 기준 오늘 날짜(YYYY-MM-DD). */
-export function kstDate(value = Date.now()) {
-  const ms = typeof value === 'number' ? value : Date.parse(String(value));
-  if (!Number.isFinite(ms)) return null;
-  return new Date(ms + KST_OFFSET_MS).toISOString().slice(0, 10);
-}
-
-/** KST 기준 이번 달(YYYY-MM). */
-export function kstMonth(value = Date.now()) {
-  const date = kstDate(value);
-  return date ? date.slice(0, 7) : null;
-}
-
 /** 'YYYY-MM' 에 개월 수를 더한다(음수 허용). */
 export function addMonths(month, count) {
   const match = /^(\d{4})-(\d{2})$/.exec(String(month || ''));
@@ -153,13 +136,11 @@ export function hotelCode(value) {
 }
 
 export function isoMonth(value) {
-  const month = String(value || '').trim();
-  return /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : null;
+  return sharedIsoMonth(value);
 }
 
 export function isoDateValue(value) {
-  const date = String(value || '').trim();
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  return sharedIsoDate(value);
 }
 
 export function adultsValue(value, fallback = 2) {
@@ -317,45 +298,16 @@ export async function hotelKnown(db, code) {
   return { known: !!row, checked: true };
 }
 
-function bearer(request) {
-  const header = request.headers.get('Authorization') || '';
-  const match = /^Bearer\s+(.+)$/i.exec(header.trim());
-  return match ? match[1].trim() : null;
-}
-
 /**
  * 워커 인증 — `HOTEL_INGEST_TOKEN` 이 있으면 그것을, 없으면 기존 `AIR_INGEST_TOKEN` 을 쓴다.
  * (아이맥에 이미 있는 토큰 파일을 그대로 재사용하기 위한 2026-12-02 요청 사항)
  * 반환: {response?} — response 가 있으면 그대로 돌려준다.
  */
 export function authorized(request, env) {
-  const expected = env.HOTEL_INGEST_TOKEN || env.AIR_INGEST_TOKEN;
-  if (!expected) return { response: json({ ok: false, error: 'ingest_token_not_configured' }, 503) };
-
-  const provided = bearer(request);
-  if (!provided) return { response: json({ ok: false, error: 'unauthorized' }, 401) };
-  if (provided.length !== expected.length) return { response: json({ ok: false, error: 'forbidden' }, 403) };
-
-  let mismatch = 0;
-  for (let i = 0; i < expected.length; i += 1) {
-    mismatch |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  if (mismatch !== 0) return { response: json({ ok: false, error: 'forbidden' }, 403) };
-  return {};
+  return authorizeBearer(request, env, ['HOTEL_INGEST_TOKEN', 'AIR_INGEST_TOKEN']);
 }
 
 /** 요청자 구분값 — 원본 IP 는 저장하지 않고 해시 앞 12자만 남긴다(문제 추적용). */
 export async function requesterId(request) {
-  const ip = request.headers.get('CF-Connecting-IP') || '';
-  if (!ip) return 'anon';
-  try {
-    const data = new TextEncoder().encode('hotel-calendar-refresh:' + ip);
-    const digest = await crypto.subtle.digest('SHA-256', data);
-    return 'ip:' + [...new Uint8Array(digest)]
-      .slice(0, 6)
-      .map(byte => byte.toString(16).padStart(2, '0'))
-      .join('');
-  } catch (err) {
-    return 'anon';
-  }
+  return anonymizedRequester(request, 'hotel-calendar-refresh');
 }
