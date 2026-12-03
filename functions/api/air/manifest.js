@@ -182,11 +182,15 @@ export async function onRequestGet({ request, env }) {
     name: 'manifest',
     ttl: 3600,
     params: {},
+    /* 상단 '마지막 데이터 생성' 시각을 그리는 응답 — 브라우저/CDN 이 예전 시각을
+       재사용하지 않도록 no-store 로 내보낸다. 엣지 캐시(caches.default)는 키에
+       데이터 세대(air_ingest_runs MAX(id))가 들어가 업로드 즉시 새 값으로 바뀐다. */
+    clientCache: 'no-store, must-revalidate',
     produce: async () => {
       try {
         const summary = await fromSummary(db);
-        if (summary) return json(summary, 200, 'public, max-age=60');
-        return json(await fromGroupBy(db), 200, 'public, max-age=60');
+        if (summary) return json(summary, 200, 'no-store, must-revalidate');
+        return json(await fromGroupBy(db), 200, 'no-store, must-revalidate');
       } catch (err) {
         return json({ ok: false, error: 'query_failed', detail: String(err).slice(0, 200) }, 500);
       }

@@ -123,20 +123,25 @@ export async function withEdgeCache(request, env, options) {
   const name = options.name;
   const ttl = options.ttl;
   const produce = options.produce;
+  /* 브라우저·CDN 쪽 캐시 지시문. 기본은 지금까지의 'public, max-age=60'.
+     실시간 시각을 보여 주는 응답(예: /api/air/manifest 의 generated_at)은
+     'no-store, must-revalidate' 를 넘겨 브라우저가 예전 시각을 재사용하지 않게 한다.
+     엣지 캐시(D1 읽기 절감)는 그대로 쓰고, 키에 데이터 세대가 들어가 업로드 즉시 바뀐다. */
+  const clientCache = options.clientCache || 'public, max-age=60';
 
-  if (cacheBypass(request)) return tag(await produce(), 'BYPASS');
+  if (cacheBypass(request)) return tag(await produce(), 'BYPASS', clientCache);
 
   const gen = await dataGeneration(env);
-  if (gen === null) return tag(await produce(), 'NOGEN');
+  if (gen === null) return tag(await produce(), 'NOGEN', clientCache);
 
-  if (!edgeCache()) return tag(await produce(), 'OFF');
+  if (!edgeCache()) return tag(await produce(), 'OFF', clientCache);
 
   const keyUrl = cacheKeyUrl(request, name, gen, options.params);
   const hit = await edgeMatch(keyUrl);
-  if (hit) return replay(hit.body, hit.status, 'HIT');
+  if (hit) return replay(hit.body, hit.status, 'HIT', clientCache);
 
   const response = await produce();
-  if (!response || response.status !== 200) return tag(response, 'MISS');
+  if (!response || response.status !== 200) return tag(response, 'MISS', clientCache);
 
   let body;
   try {
@@ -145,27 +150,28 @@ export async function withEdgeCache(request, env, options) {
     return response;
   }
   await edgePut(keyUrl, body, ttl);
-  return replay(body, response.status, 'MISS');
+  return replay(body, response.status, 'MISS', clientCache);
 }
 
-function replay(body, status, state) {
+function replay(body, status, state, clientCache) {
   return new Response(body, {
     status: status || 200,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'public, max-age=60',
+      'Cache-Control': clientCache || 'public, max-age=60',
       'X-Air-Cache': state
     }
   });
 }
 
-function tag(response, state) {
+function tag(response, state, clientCache) {
   if (!response) return response;
   try {
     const copy = new Response(response.body, {
       status: response.status,
       headers: response.headers
     });
+    if (clientCache) copy.headers.set('Cache-Control', clientCache);
     copy.headers.set('X-Air-Cache', state);
     return copy;
   } catch (err) {

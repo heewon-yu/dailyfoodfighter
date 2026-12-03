@@ -206,7 +206,9 @@
     /* 정적 스냅숏 위에 겹쳐 그릴 D1 변경분 { since, at, scopes:Map } */
     overlay: null,
     overlaySince: null,
-    overlayPromise: null
+    overlayPromise: null,
+    /* 상단 기준 시각용 D1 조회(/api/air/manifest) 응답 1회 캐시 */
+    d1StampPromise: null
   };
 
   async function fetchJson(url, cacheMode) {
@@ -226,7 +228,7 @@
 
   /** D1 매니페스트(/api/air/manifest) → 정적 index.json 과 같은 모양으로 맞춘다. */
   async function d1Manifest() {
-    const payload = await fetchJson(API_ROOT + "manifest", "default");
+    const payload = await fetchJson(API_ROOT + "manifest", "no-store");
 
     if (!payload || payload.ok !== true) throw new Error("D1_MANIFEST_UNAVAILABLE");
     if (!Array.isArray(payload.files) || !payload.files.length) throw new Error("D1_MANIFEST_EMPTY");
@@ -761,9 +763,46 @@
     return data({});
   }
 
+  /* 상단 '마지막 데이터 생성' 시각용 D1 조회 — 아주 가벼운 응답(요약 표 13행,
+     엣지 캐시에 맞으면 세대 확인 1행)만 쓴다. 정적 스냅숏이 48시간 안이라
+     getManifest() 가 D1 을 부르지 않아도, 상단 시각은 D1 의 최신 generated_at 을
+     반영하기 위해 이 호출 하나만 따로 한다(같은 화면에서 한 번만).
+     cache: "no-store" — 새로고침 때 브라우저 캐시에 남은 예전 시각을 쓰지 않는다. */
+  function d1StampMeta() {
+    if (!state.d1StampPromise) {
+      state.d1StampPromise = fetchJson(API_ROOT + "manifest", "no-store")
+        .then(payload => (payload && payload.ok === true)
+          ? {
+            generated_at: payload.generated_at || null,
+            updated_at: payload.updated_at || null,
+            last_success_at: payload.last_success_at || null
+          }
+          : null)
+        .catch(() => null);
+    }
+    return state.d1StampPromise;
+  }
+
+  /** 두 시각 문자열 중 더 최근 것 — 파싱 불가면 첫 값을 그대로 둔다. */
+  function laterStamp(a, b) {
+    const ta = Date.parse(String(a || ""));
+    const tb = Date.parse(String(b || ""));
+    if (!Number.isFinite(ta)) return Number.isFinite(tb) ? b : (a || null);
+    if (!Number.isFinite(tb)) return a || null;
+    return tb > ta ? b : a;
+  }
+
   async function manifestMeta() {
     const manifest = await getManifest();
-    const generatedAt = manifest.generated_at || null;
+    let generatedAt = manifest.generated_at || null;
+
+    /* 정적 스냅숏을 읽고 있으면 D1 최신 시각과 비교해 더 최근 것으로 상단 시각을 올린다.
+       ?data=static (정적만) 으로 열었을 때는 D1 을 부르지 않는다. */
+    if (manifest.data_source !== "d1" && sourceOverride() !== "static") {
+      const live = await d1StampMeta();
+      if (live) generatedAt = laterStamp(generatedAt, live.generated_at);
+    }
+
     const ageHours = hoursSince(generatedAt);
     const stale = ageHours !== null && ageHours > FRESH_HOURS;
     const todayMonth = todayKst().slice(0, 7);
