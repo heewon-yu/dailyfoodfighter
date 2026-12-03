@@ -6,7 +6,7 @@ import { ensureSchema, json, kstDate, FRESH_HOURS } from '../../_lib/hotel-calen
  * GET /api/hotel/latest            (공개 — 토큰 없음)
  *   응답: { ok:true, source:"d1", observedAt:"2026-12-03T01:20:00.000Z",
  *           observedAtKst:"2026-12-03 10:20 KST", observedDate:"2026-12-03",
- *           ageSeconds:132, fresh:true, freshHours:24, cache:"no-store" }
+ *           ageSeconds:132, fresh:true, freshHours:12, cache:"no-store" }
  *   한 번도 적재된 행이 없으면 observedAt/observedAtKst 가 null 인 ok:true.
  *   D1 바인딩(HOTEL_DB)이 없으면 503 database_unavailable.
  *

@@ -31,12 +31,12 @@
     mode: "static",                        // "static" | "live"
     hotelsUrl: "/hotel/data/hotels.json",
     ratesEndpoint: "/api/hotel/rates",
-    calendarEndpoint: "/api/hotel/calendar",           // 월별 달력(D1 · 24시간 신선도)
+    calendarEndpoint: "/api/hotel/calendar",           // 월별 달력(D1 · 12시간 신선도)
     latestEndpoint: "/api/hotel/latest",               // D1 최신 적재 시각(상단 기준 시각)
     calendarRequestEndpoint: "/api/hotel/refresh-request", // 월별 달력 웹큐 등록·상태
     timeoutMs: 8000,
     calendarTimeoutMs: 15000,
-    staleHours: 24                         // 관측 후 24시간 초과 → STALE
+    staleHours: 12                         // 관측 후 12시간 초과 → STALE
   };
 
   var STATUS = {
@@ -202,7 +202,7 @@
       });
   }
 
-  /* 월별 달력 웹큐 등록 — 24시간 안에 확인된 건은 fresh_enough 로 바로 끝난다.
+  /* 월별 달력 웹큐 등록 — 12시간 안에 확인된 건은 fresh_enough 로 바로 끝난다.
      POST /api/hotel/refresh-request  { hotelCode, month, adults } */
   function requestCalendar(params) {
     var url = HOTEL_API_CONFIG.calendarRequestEndpoint;

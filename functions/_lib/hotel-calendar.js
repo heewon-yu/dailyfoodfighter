@@ -6,11 +6,11 @@
  *
  *  · 테이블 2개
  *    - hotel_calendar_observations : 날짜별 관측(포인트·세금 포함 KRW 현금가·숙박권 라벨)
- *    - hotel_refresh_queue         : 웹 재조회 요청 큐(24시간 신선도·중복·재시도)
+ *    - hotel_refresh_queue         : 웹 재조회 요청 큐(12시간 신선도·중복·재시도)
  *  · 스키마는 **요청이 들어올 때 자동으로 준비**한다(CREATE TABLE IF NOT EXISTS).
  *    별도 `wrangler d1 execute` 없이 배포만으로 동작하는 것이 2026-12-02 요청 사항이다.
  *    문장은 전부 IF NOT EXISTS 라 여러 번 실행해도 안전하고, isolate 안에서는 1회만 돈다.
- *  · 신선도는 **rolling 24시간**(FRESH_POLICY = 'rolling_24h'). 24시간 안에 수집·성공 조회한
+ *  · 신선도는 **rolling 12시간**(FRESH_POLICY = 'rolling_12h'). 12시간 안에 수집·성공 조회한
  *    호텔-월은 큐에 넣지 않고 저장된 달력을 그대로 보여 준다.
  *
  * KST 는 서머타임이 없는 UTC+9 고정이라 Intl 없이 +9시간으로 계산한다.
@@ -24,8 +24,8 @@ import { isoDate as sharedIsoDate, isoMonth as sharedIsoMonth } from '../_shared
 
 export { json, kstDate, kstMonth };
 
-export const FRESH_POLICY = 'rolling_24h';
-export const FRESH_HOURS = 24;
+export const FRESH_POLICY = 'rolling_12h';
+export const FRESH_HOURS = 12;
 export const MAX_ADULTS = 8;
 export const MONTH_HORIZON = 24; // 오늘 포함 24개월까지 조회·요청할 수 있다.
 export const MAX_RETRY = 3; // failed → 맨 뒷순위 재시도는 최대 3회

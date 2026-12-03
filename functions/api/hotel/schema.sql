@@ -3,7 +3,7 @@
 --
 -- 설계 원칙 (staypoint-v3 validator 계약 계승)
 --  · status 는 AVAILABLE / SOLD_OUT / NOT_QUERIED / FAILED 만 저장하고,
---    조회 시 관측 후 24시간이 지나면 API가 STALE 로 강등한다.
+--    조회 시 관측 후 12시간이 지나면 API가 STALE 로 강등한다.
 --  · AVAILABLE 레코드만 points·cash·reward_type이 채워진다.
 --  · provenance(source, observed_at)와 조건 플래그(tax_included, conditions_matched)를 강제한다.
 --  · PK는 (hotel_code, check_in, check_out, adults, rooms, reward_type) — 같은 날짜의 Standard/Premium을 함께 저장.

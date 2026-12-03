@@ -71,7 +71,7 @@ python3 hotel/scripts/build_hotel_data.py --observed hotel/scripts/data/observed
 
 `/api/hotel/rates` 응답 스키마와 프론트 정규화 규칙은 `assets/hotel-api.js` 상단 주석에 있다.
 바인딩이 없을 때 API는 `503 {"ok":false,"error":"database_unavailable"}` 을 돌려주고,
-프론트는 static 스냅샷으로 그대로 동작한다(무중단). `observed_at`이 24시간을 넘은 레코드는 `STALE`로 강등된다.
+프론트는 static 스냅샷으로 그대로 동작한다(무중단). `observed_at`이 12시간을 넘은 레코드는 `STALE`로 강등된다.
 
 ## 판정 규칙
 

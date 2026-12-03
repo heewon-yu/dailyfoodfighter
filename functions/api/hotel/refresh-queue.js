@@ -23,7 +23,7 @@ import { sinceIso } from '../../_shared/time.js';
  *   pending 중 가장 오래된 1건을 원자적으로 가져간다(status → processing).
  *   응답: { ok:true,
  *           item:{id, hotelCode, month, adults, status, retryCount, requestedAt, …} | null,
- *           fresh:{rows, collected_at, hours, fresh},   ← 24시간 안에 확인됐으면 수집 없이 done 보고
+ *           fresh:{rows, collected_at, hours, fresh},   ← 12시간 안에 확인됐으면 수집 없이 done 보고
  *           counts:{pending, processing, done_24h, failed_24h},
  *           stale_recovered }
  *
@@ -38,7 +38,7 @@ import { sinceIso } from '../../_shared/time.js';
  *     토큰이 설정되지 않았으면 503 — 무인증 큐 조작을 열지 않는다.
  *   · processing 인 채 30분이 지난 행은 pending 으로 되돌린다(워커가 죽어도 큐가 막히지 않게).
  *   · 인출 시 지난 달·오늘+24개월 초과·마스터에 없는 호텔은 조회 없이 done(사유 note).
- *   · 인출한 건이 이미 24시간 안에 확인된 상태면 워커는 브라우저를 열지 않고 done 보고한다.
+ *   · 인출한 건이 이미 12시간 안에 확인된 상태면 워커는 브라우저를 열지 않고 done 보고한다.
  *   · failed 보고는 **최대 3회까지 맨 뒷순위로 재시도**한다(retry_count 증가, requested_at 갱신).
  *     3회를 다 쓰면 failed 로 끝난다. 실패 사유는 reason 컬럼에 남긴다.
  */

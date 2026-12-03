@@ -25,7 +25,7 @@ import {
  *
  *   · 저장된 달력이 없으면 `days: []`, `empty: true`, `freshness.fresh: false`.
  *     프론트는 이때 `POST /api/hotel/refresh-request` 로 웹큐에 넣고 상태를 지켜본다.
- *   · 24시간이 지난 관측도 **지우지 않고** 내려 주되 `freshness.fresh:false` 로 알린다
+ *   · 12시간이 지난 관측도 **지우지 않고** 내려 주되 `freshness.fresh:false` 로 알린다
  *     (화면은 '오래된 값' 표시 + 재조회 버튼).
  *   · 오늘(KST) 이전 날짜는 결과에서 뺀다(지난 날짜는 예약할 수 없다).
  *   · D1 바인딩(HOTEL_DB)이 없으면 503 database_unavailable.

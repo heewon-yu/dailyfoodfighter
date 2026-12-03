@@ -546,12 +546,12 @@
 
   /* 상단 검색(포인트 조회 · 주말숙박권)을 하면 그 도시 호텔들의 '체크인 월' 달력을
      D1 에서 먼저 확인한다.
-       · days[].date === checkIn 인 24시간 안 저장값이 있으면 그 날짜 값으로 바꾼다.
-       · 그 달이 24시간 안에 수집됐는데도(신선한 달) 그 날짜 행이 없을 때만 — 힐튼 달력에
+       · days[].date === checkIn 인 12시간 안 저장값이 있으면 그 날짜 값으로 바꾼다.
+       · 그 달이 12시간 안에 수집됐는데도(신선한 달) 그 날짜 행이 없을 때만 — 힐튼 달력에
          아직 날짜가 열리지 않은 경우 — 카드를 결과에서 뺀다.
-       · 달 자체가 아직 수집 전이거나 24시간이 지났으면 카드는 그대로 두고
+       · 달 자체가 아직 수집 전이거나 12시간이 지났으면 카드는 그대로 두고
          그 호텔-월만 웹큐에 넣어 대기열 안내를 띄운다(수집이 끝나면 자동 반영).
-       · 24시간이 지난 행은 우선 보여 주되 그 호텔-월만 웹큐에서 갱신한다. */
+       · 12시간이 지난 행은 우선 보여 주되 그 호텔-월만 웹큐에서 갱신한다. */
   var D1SYNC_POLL_MS = 9000;
   var D1SYNC_POLL_MAX = 40;      // 9초 × 40 ≈ 6분
   var D1SYNC = { timer: null, tries: 0, token: 0, ctx: "", month: "", checkIn: "", checkOut: "", adults: "2", codes: [], item: {} };
@@ -598,7 +598,7 @@
     var bits = [];
     if (c.waiting) bits.push("웹큐 대기열 <b>" + c.waiting + "</b>건 등록됨 · 완료 시 자동 반영");
     if (c.applied) bits.push("D1 " + shortDate(D1SYNC.checkIn) + " 값 <b>" + c.applied + "</b>곳 반영");
-    if (c.stale) bits.push("24시간 지난 값 <b>" + c.stale + "</b>곳");
+    if (c.stale) bits.push("12시간 지난 값 <b>" + c.stale + "</b>곳");
     if (c.missing) bits.push("공식 달력 미오픈 <b>" + c.missing + "</b>곳 제외");
     if (c.cooldown || c.failed) bits.push("확인 못 한 " + (c.cooldown + c.failed) + "곳");
     var kind = c.applied ? (c.waiting ? "queued" : "ok") : (c.queued || c.stale ? "queued" : "loading");
@@ -639,7 +639,7 @@
     if (note) {
       var clock = kstStamp(day.observedAt, true);
       note.textContent = day.date + " 기준 D1" + (clock ? " · " + clock + " KST" : "") +
-        (stale ? " · 24시간 경과" : "") + " · " + rewardLabel(day.rewardType);
+        (stale ? " · 12시간 경과" : "") + " · " + rewardLabel(day.rewardType);
     }
     var save = $(".hcard__save", el);
     if (save && ctx === "weekend") {
@@ -768,7 +768,7 @@
   }
 
   /* 한 호텔 — 선택 날짜가 있으면 즉시 표시하고, 달 자체가 없거나 오래됐을 때만 웹큐에 넣는다.
-     카드를 숨기는 경우는 '24시간 안에 수집된 달(days 있음)에 그 날짜 행이 없는' 때뿐이다. */
+     카드를 숨기는 경우는 '12시간 안에 수집된 달(days 있음)에 그 날짜 행이 없는' 때뿐이다. */
   function syncOneHotel(code, run) {
     var ctx = D1SYNC.ctx;
     var st = D1SYNC.item[code];
@@ -791,16 +791,16 @@
           st.settled = true;
           return;
         }
-        st.stale = true;   // 24시간 지난 값도 보여 주고, 이 호텔-월만 웹큐에서 갱신
+        st.stale = true;   // 12시간 지난 값도 보여 주고, 이 호텔-월만 웹큐에서 갱신
       } else if (fresh && days.length > 0) {
-        /* 24시간 안에 수집된 달인데도 그 날짜 행이 없다 = 힐튼 달력에 아직 날짜가 안 열렸다.
+        /* 12시간 안에 수집된 달인데도 그 날짜 행이 없다 = 힐튼 달력에 아직 날짜가 안 열렸다.
            이때만 결과에서 빼고, 바로 다시 요청해도 나오지 않으므로 웹큐에는 넣지 않는다. */
         hideD1MissingDay(ctx, code);
         st.missing = true;
         st.settled = true;
         return;
       }
-      /* 여기까지 왔으면 달 자체가 아직 수집 전(days 없음)이거나 24시간이 지난 상태다.
+      /* 여기까지 왔으면 달 자체가 아직 수집 전(days 없음)이거나 12시간이 지난 상태다.
          카드는 그대로 두고(기존 30일 스냅샷 유지) 그 호텔-월만 웹큐에 등록한다. */
       markD1Waiting(ctx, code);
       if (st.queued) return;  // 이미 웹큐에 있음 — 다음 폴링에서 다시 읽는다
@@ -1072,7 +1072,7 @@
   /* ------------------------------------------------ 월별 달력 (D1 · 웹큐) */
 
   /* 카드의 '월별 달력' → 이번 달부터 24개월 중 하나를 골라 조회한다.
-     · D1 에 24시간 안 값이 있으면 바로 달력 그리드
+     · D1 에 12시간 안 값이 있으면 바로 달력 그리드
      · 없으면 POST /api/hotel/refresh-request 로 웹큐에 넣고 8초마다 자동 갱신 */
   var HCAL_MONTHS = 24;          // 월별 달력 조회 범위 — 이번 달부터 24개월(API 상한과 같다)
   var CAL_POLL_MS = 8000;
@@ -1119,7 +1119,7 @@
     var hours = fresh.hours;
     var ago = (hours == null) ? "" : (hours < 1 ? "방금 전" : Math.round(hours) + "시간 전");
     var clock = kstStamp(fresh.collected_at);
-    return "마지막 수집 " + (clock ? clock + " KST" : ago) + (clock && ago ? " (" + ago + ")" : "") + " · 24시간 안 값" +
+    return "마지막 수집 " + (clock ? clock + " KST" : ago) + (clock && ago ? " (" + ago + ")" : "") + " · 12시간 안 값" +
       (fresh.fresh === true ? "" : " (새로 조회 요청함)");
   }
 
@@ -1152,7 +1152,7 @@
         '<div class="hcal__bar">' +
           '<label class="hcal__pick" for="hcal-month">조회 월</label>' +
           '<select class="select" id="hcal-month"></select>' +
-          '<span class="hcal__policy">마일지도처럼 24시간 기준 · D1 저장값</span>' +
+          '<span class="hcal__policy">12시간 기준 · D1 저장값</span>' +
         "</div>" +
         '<div class="hcal__status" id="hcal-status" aria-live="polite"></div>' +
         '<div class="hcal__grid" id="hcal-grid"></div>' +
@@ -1197,7 +1197,7 @@
         if (data.freshness && data.freshness.fresh === true) {
           calStatus(calFreshLabel(data.freshness), "ok");
         } else {
-          calStatus("24시간이 지난 값입니다 — 새로 조회를 요청했습니다.", "warn");
+          calStatus("12시간이 지난 값입니다 — 새로 조회를 요청했습니다.", "warn");
           queueCalendar(ctx);
         }
         return;
@@ -1213,7 +1213,7 @@
     HotelApi.requestCalendar(ctx).then(function (res) {
       if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
       if (res.status === "fresh_enough") {
-        calStatus("24시간 안에 확인했지만 이 달은 Standard·Premium 재고가 잡히지 않았습니다. 공식 날짜 조회로 확인해 보세요.", "warn");
+        calStatus("12시간 안에 확인했지만 이 달은 Standard·Premium 재고가 잡히지 않았습니다. 공식 날짜 조회로 확인해 보세요.", "warn");
         return;
       }
       if (res.status === "queued" || res.status === "deduped") {

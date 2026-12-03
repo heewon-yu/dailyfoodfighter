@@ -160,7 +160,7 @@ python3 hotel/scripts/build_hotel_data.py --observed scripts/data/observed_locat
 
 `/hotel/` 카드의 **월별 달력** 버튼이 요청한 `호텔 + 월 + 성인` 1건을 **집 아이맥의 실제 Chrome**이
 읽어 D1(`hotel_calendar_observations`)에 저장한다. 화면은 저장값을 달력으로 그리고,
-24시간이 지났거나 없는 달은 `/api/hotel/refresh-queue` 큐에 넣고 워커가 1건씩 처리한다.
+12시간이 지났거나 없는 달은 `/api/hotel/refresh-queue` 큐에 넣고 워커가 1건씩 처리한다.
 
 | 파일 | 역할 |
 |---|---|

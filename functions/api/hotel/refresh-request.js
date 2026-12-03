@@ -31,8 +31,8 @@ import {
  *   프론트가 진행 상태를 갱신할 때 쓰는 상태 조회. 같은 모양을 돌려주되 최근 요청이 없으면
  *   status 는 "none".
  *
- * 재조회 기준 (마일지도와 동일 — rolling 24시간)
- *   · 그 호텔-월의 관측(observed_at) 또는 성공한 조회(finished_at)가 24시간 안이면 큐에 넣지 않고
+ * 재조회 기준 (rolling 12시간)
+ *   · 그 호텔-월의 관측(observed_at) 또는 성공한 조회(finished_at)가 12시간 안이면 큐에 넣지 않고
  *     "fresh_enough" 로 끝난다(화면은 저장된 달력을 그대로 보여 준다).
  *   · 같은 호텔-월의 pending/processing 이 있으면 새로 넣지 않는다(deduped).
  *     부분 유니크 인덱스(idx_hotel_refresh_queue_active)가 동시 요청도 막는다.
@@ -44,7 +44,7 @@ import {
  * D1 바인딩(HOTEL_DB)이 없으면 503 database_unavailable.
  *
  * 운영자 강제 재수집 (2026-12-02 추가)
- *   24시간 신선도에 걸려 `fresh_enough` 로 막히는 경우가 있다. 잘못된 값이 들어간 호텔·월은
+ *   12시간 신선도에 걸려 `fresh_enough` 로 막히는 경우가 있다. 잘못된 값이 들어간 호텔·월은
  *   바로 다시 받아야 하므로, **수집 토큰**(Authorization: Bearer)을 함께 주고 body 에
  *   `force: true` 를 넣으면 신선도 패스를 건너뛰고 큐에 넣는다(대기·처리 중이면 그대로 deduped).
  *   public 경로는 그대로다 — 토큰 없는 강제 요청은 무시된다.
@@ -104,7 +104,7 @@ export async function onRequestPost({ request, env }) {
 
     const fresh = await monthFreshness(db, code, month, adults);
 
-    // 1) 24시간 안에 이미 확인됨 — 큐에 넣지 않는다(운영자 force 만 예외).
+    // 1) 12시간 안에 이미 확인됨 — 큐에 넣지 않는다(운영자 force 만 예외).
     const force = Boolean(body && (body.force === true || body.force === 1))
       && operatorRequest(request, env);
     if (fresh.fresh && !force) {

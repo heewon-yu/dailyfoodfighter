@@ -877,7 +877,7 @@ img { max-width: 100%; }
 }
 
 /* ------------------------------------------------ 월별 달력 오버레이 (2026-12-02)
-   카드의 '월별 달력' → D1 저장값(24시간 기준) · 없으면 웹큐 등록 후 자동 갱신 */
+   카드의 '월별 달력' → D1 저장값(12시간 기준) · 없으면 웹큐 등록 후 자동 갱신 */
 .hcal-layer{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;
   padding:24px 16px;overflow:auto;background:rgba(29,23,48,.55)}
 .hcal{width:min(1000px,100%);background:#fff;border-radius:22px;padding:22px 22px 18px;

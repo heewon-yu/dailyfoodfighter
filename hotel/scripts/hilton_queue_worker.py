@@ -12,7 +12,7 @@
 
 한 바퀴
   1) `GET /api/hotel/refresh-queue` 로 pending 1건을 가져온다.
-  2) 이미 24시간 안에 확인된 건이면 브라우저를 열지 않고 done 보고.
+  2) 이미 12시간 안에 확인된 건이면 브라우저를 열지 않고 done 보고.
   3) `hilton_calendar_collector.collect_month` 로 그 호텔·월을 읽어 `POST /api/hotel/ingest`.
   4) `POST /api/hotel/refresh-queue` 로 done/failed 보고(실패는 서버가 최대 3회 재시도).
   5) 403·429·캡차는 **힐튼 전용** 30분 쿨다운(`.runtime/hilton-cooldown.json`)을 남기고 멈춘다.
@@ -318,7 +318,7 @@ def handle_item(item: dict, fresh: dict | None, token: str, args) -> dict:
     label = f"{hotel} {month} (성인 {adults})"
 
     if isinstance(fresh, dict) and fresh.get("fresh") is True:
-        log(f"  FRESH {label} — 24시간 안에 확인됨({fresh.get('hours')}시간 전) · 브라우저 생략")
+        log(f"  FRESH {label} — 12시간 안에 확인됨({fresh.get('hours')}시간 전) · 브라우저 생략")
         status, _ = report(token, item["id"], "done",
                            note=f"skipped_fresh collected_at={fresh.get('collected_at')}")
         return {"status": "ok" if status == 200 else "failed",
