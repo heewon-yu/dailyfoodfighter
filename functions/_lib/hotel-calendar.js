@@ -49,6 +49,10 @@ const DDL = [
      ON hotel_calendar_observations (hotel_code, month, adults)`,
   `CREATE INDEX IF NOT EXISTS idx_hotel_cal_date
      ON hotel_calendar_observations (hotel_code, stay_date)`,
+  /* /api/hotel/latest — 최신 적재 시각을 1행만 읽기 위한 인덱스
+     (ORDER BY observed_at DESC LIMIT 1 이 역방향 인덱스 탐색으로 끝난다). */
+  `CREATE INDEX IF NOT EXISTS idx_hotel_cal_observed
+     ON hotel_calendar_observations (observed_at)`,
   `CREATE TABLE IF NOT EXISTS hotel_refresh_queue (
      id           INTEGER PRIMARY KEY AUTOINCREMENT,
      hotel_code   TEXT    NOT NULL,

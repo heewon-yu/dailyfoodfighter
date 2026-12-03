@@ -24,6 +24,11 @@
     dir: { brand: "", region: "", q: "", standardOnly: false, sort: "points-asc", limit: 24,
            checkIn: "", checkOut: "", adults: "2" },
     obs: { start: "", end: "" },
+    /* 상단 전체 데이터 기준 시각 — hotels.json 스냅샷과 D1(웹큐 적재) 중 더 최근 값.
+       asOfLive = 지금 보이는 시각이 D1 적재 시각(from 웹큐)일 때 true. */
+    asOf: "",
+    asOfLive: false,
+    latestAt: 0,
     /* 카드 한 장의 현재 값 — 날짜 검색 D1 반영·제외 때마다 갱신해 요약 뱃지와 맞춘다. */
     cards: { points: {}, weekend: {} }
   };
@@ -146,6 +151,61 @@
     var gen = kstStamp((meta && meta.generatedAt) || raw);
     if (gen) return gen + " KST";
     return raw.slice(0, 10);
+  }
+
+  /* 'YYYY-MM-DD HH:MM KST'·ISO 를 epoch(ms)로 — 두 시각 중 더 최근을 고르는 데만 쓴다. */
+  function stampMs(stamp) {
+    var s = String(stamp || "").trim();
+    if (!s) return null;
+    if (/KST\s*$/.test(s)) s = s.replace(/\s*KST\s*$/, "");
+    var t = Date.parse(s.indexOf("T") > 0 ? s : s.replace(" ", "T") + "+09:00");
+    return isFinite(t) ? t : null;
+  }
+
+  /* ISO·'YYYY-MM-DD HH:MM'·'… KST' → 상단 표기 'YYYY-MM-DD HH:MM KST'. */
+  function asOfStamp(value) {
+    var s = String(value || "").trim();
+    if (!s) return "";
+    if (/KST\s*$/.test(s)) return s;
+    if (!/\d{1,2}:\d{2}/.test(s)) return s;   // 날짜만 있으면 시각을 지어내지 않는다
+    var clock = kstStamp(s);
+    return clock ? clock + " KST" : "";
+  }
+
+  /* 상단 기준 시각을 화면 전체(요약 뱃지·주의 문구·가이드 데이터 칸)에 한 번에 반영한다.
+     더 이른 시각으로는 내리지 않는다 — 스냅샷과 D1 중 늘 최근 값을 보여 준다. */
+  function setAsOf(stamp, live) {
+    if (!stamp) return;
+    var prev = state.asOf;
+    var a = stampMs(prev), b = stampMs(stamp);
+    if (a !== null && b !== null && b <= a) return;   // 같거나 더 이른 시각이면 그대로 둔다
+    if (live === true) state.asOfLive = true;
+    state.asOf = stamp;
+    $$("[data-asof]").forEach(function (el) { el.textContent = stamp; });
+    $$("[data-observed-at]").forEach(function (el) { el.textContent = stamp; });
+    var status = $("#data-status");
+    if (status) {
+      status.textContent = stamp + " 기준" + (state.asOfLive ? " · 웹큐 D1 최신 적재 반영" : "");
+    }
+  }
+
+  /* D1 최신 적재 시각을 읽어 상단 기준 시각을 올린다 — /api/hotel/latest (1행 읽기).
+     실패하면 스냅샷 시각을 그대로 둔다(사용자에게 에러를 띄우지 않는다). */
+  function refreshLiveAsOf() {
+    if (!HotelApi.loadLatest) return Promise.resolve();
+    state.latestAt = Date.now();
+    return HotelApi.loadLatest().then(function (latest) {
+      if (!latest || !latest.observedAt) return;
+      var live = asOfStamp(latest.observedAtKst || latest.observedAt);
+      if (live) setAsOf(live, true);
+    });
+  }
+
+  /* 월별 달력·날짜 조회 응답의 freshness.collected_at — 방금 읽은 D1 값이 더 최근이면
+     상단 기준 시각도 같이 올린다(카드 하단 'D1 · HH:MM KST'와 같은 원천). */
+  function noteD1Stamp(iso) {
+    var live = asOfStamp(iso);
+    if (live) setAsOf(live, true);
   }
 
   function badgeOf(h) {
@@ -722,6 +782,7 @@
         if (days[i].date === D1SYNC.checkIn) { day = days[i]; break; }
       }
       var fresh = Boolean(data && data.freshness && data.freshness.fresh === true);
+      if (data && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
       if (day) {
         var applied = applyD1Day(ctx, code, day, !fresh);
         if (!applied) { st.settled = true; return; }   // 이 목록에 없는 카드
@@ -1132,6 +1193,7 @@
       if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
       if (data.days && data.days.length) {
         renderCalendar(data);
+        if (data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
         if (data.freshness && data.freshness.fresh === true) {
           calStatus(calFreshLabel(data.freshness), "ok");
         } else {
@@ -1486,12 +1548,12 @@
     var c = state.meta.counts || {};
     var el = $("#hero-stats");
     if (!el) return;
-    var stamp = obsStamp(state.meta);
+    var stamp = state.asOf || obsStamp(state.meta);
     el.innerHTML = '' +
       '<li><b>' + num(state.meta.masterCount || 119) + "</b>곳 하이엔드</li>" +
       '<li><b>' + num((c.standard || 0) + (c.premium || 0) + (c.other || 0)) + "</b>곳 포인트 확인</li>" +
       '<li><b>' + num(c.standard || 0) + "</b>곳 숙박권 가능</li>" +
-      '<li><b>' + esc(stamp) + "</b> 기준</li>";
+      '<li><b data-asof>' + esc(stamp) + "</b> 기준</li>";
   }
 
   /* 관측 창(30일) 표기 — '향후 30일'이 어느 날짜까지인지 화면에 명시한다. */
@@ -1504,7 +1566,7 @@
     $$("[data-obs-end]").forEach(function (el) { el.textContent = shortDate(o.end); });
     $$("[data-obs-start]").forEach(function (el) { el.textContent = shortDate(o.start); });
     $$("[data-observed-date]").forEach(function (el) { el.textContent = o.start; });
-    var stamp = obsStamp(state.meta);
+    var stamp = state.asOf || obsStamp(state.meta);
     $$("[data-observed-at]").forEach(function (el) { el.textContent = stamp || o.start; });
   }
 
@@ -1528,6 +1590,8 @@
       state.hotels = (data.hotels || []).filter(function (h) { return h.status === "open"; });
       state.cities = data.cities || [];
 
+      state.asOf = asOfStamp(obsStamp(state.meta));
+      state.asOfLive = false;
       renderHeroStats();
       state.obs = obsWindow(state.meta);
       fillObsWindow();
@@ -1539,7 +1603,16 @@
       if (!$("#p-city").value && $("#p-city").options.length > 1) $("#p-city").selectedIndex = 1;
       if (!$("#w-city").value && $("#w-city").options.length > 1) $("#w-city").selectedIndex = 1;
       renderDirectory();
-      $("#data-status").textContent = (obsStamp(state.meta) || "") + " 기준";
+      $("#data-status").textContent = (state.asOf || obsStamp(state.meta) || "") + " 기준";
+
+      /* 상단 기준 시각은 웹큐가 D1 에 적재한 최신 시각까지 올라간다(/api/hotel/latest, 1행).
+         탭으로 돌아올 때도 한 번 더 확인해 오래된 시각에 머무르지 않게 한다. */
+      refreshLiveAsOf();
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState !== "visible") return;
+        if (Date.now() - state.latestAt < 60000) return;
+        refreshLiveAsOf();
+      });
 
       /* 처음 들어오면 검색 폼만 보여 준다 — 결과 카드·요약·D1 동기화는 [조회]를 눌렀을 때만. */
     }).catch(function (err) {

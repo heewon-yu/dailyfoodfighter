@@ -32,6 +32,7 @@
     hotelsUrl: "/hotel/data/hotels.json",
     ratesEndpoint: "/api/hotel/rates",
     calendarEndpoint: "/api/hotel/calendar",           // 월별 달력(D1 · 24시간 신선도)
+    latestEndpoint: "/api/hotel/latest",               // D1 최신 적재 시각(상단 기준 시각)
     calendarRequestEndpoint: "/api/hotel/refresh-request", // 월별 달력 웹큐 등록·상태
     timeoutMs: 8000,
     calendarTimeoutMs: 15000,
@@ -226,6 +227,27 @@
     });
   }
 
+  /* D1 최신 적재(관측) 시각 — GET /api/hotel/latest.
+     /hotel/ 상단 '기준 시각'이 hotels.json 스냅샷보다 최신이면 이 값으로 올라간다.
+     실패·D1 없음이면 null 을 돌려주고 화면은 스냅샷 시각을 그대로 쓴다(에러 표시 없음). */
+  function loadLatest() {
+    return withTimeout(HOTEL_API_CONFIG.latestEndpoint, HOTEL_API_CONFIG.timeoutMs)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        if (!json || json.ok !== true) throw new Error((json && json.error) || "latest_failed");
+        return {
+          observedAt: json.observedAt || null,
+          observedAtKst: json.observedAtKst || null,
+          ageSeconds: json.ageSeconds == null ? null : json.ageSeconds,
+          fresh: json.fresh === true
+        };
+      })
+      .catch(function () { return null; });
+  }
+
   /* 웹큐 진행 상태 — GET /api/hotel/refresh-request?...
      status: none | pending | processing | done | failed (+ fresh_enough·deduped 는 등록 응답에만) */
   function calendarStatus(params) {
@@ -249,6 +271,7 @@
     loadHotels: loadHotels,
     queryRates: queryRates,
     loadCalendar: loadCalendar,
+    loadLatest: loadLatest,
     requestCalendar: requestCalendar,
     calendarStatus: calendarStatus,
     normalizeRecord: normalizeRecord,
