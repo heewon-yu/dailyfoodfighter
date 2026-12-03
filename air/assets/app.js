@@ -1656,8 +1656,8 @@
     ]);
   }
 
-  /* 두 화면 공통: 노선·월 전체 자동 갱신 — 최근 24시간 안에 확인하지 않은 범위만 요청. 수동 요청 버튼 없음. */
-  const REFRESH = { pollMs: 20000, pollTries: 9, sessionTtlMs: 2 * 3600000 };
+  /* 두 화면 공통: 노선·월 전체 자동 갱신 — 최근 12시간 안에 확인하지 않은 범위만 요청. 수동 요청 버튼 없음. */
+  const REFRESH = { pollMs: 20000, pollTries: 9, sessionTtlMs: 2 * 3600000, freshnessHours: 12 };
   /* KST(서머타임 없는 UTC+9) 달력 날짜 — 화면 날짜 표시와 지난 날짜 제외에 사용한다. */
   function kstDateValue(value) {
     const at = typeof value === "number" ? value : Date.parse(String(value || ""));
@@ -1693,7 +1693,7 @@
     const hours = latest === null ? null : (Date.now() - latest) / 36e5;
     const today = kstDateValue(Date.now());
     return { rows: count, collectedAt: latest === null ? null : new Date(latest).toISOString(), hours,
-      fresh: hours !== null && hours < 24, freshDate: latest === null ? null : kstDateValue(latest), today };
+      fresh: hours !== null && hours < REFRESH.freshnessHours, freshDate: latest === null ? null : kstDateValue(latest), today };
   }
   async function refreshResponse(response) {
     const payload = await response.json().catch(() => ({}));
@@ -1730,14 +1730,14 @@
       const saved = refreshMemory.get(key) || {};
       const stamp = info.collectedAt ? `마지막 확인: ${fmtDateTime(info.collectedAt)} · ${fmtAge(info.collectedAt)}` : "아직 확인한 좌석 정보가 없습니다";
       let state = "stale"; let message;
-      if (info.fresh) { state = "fresh"; message = "24시간 내 조회 완료"; }
+      if (info.fresh) { state = "fresh"; message = "12시간 내 조회 완료"; }
       else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
       else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "최신 좌석 확인 중"; }
       else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "최신 좌석 확인 대기 중"; }
       else if (saved.status === "done") { state = "done"; message = "월 전체 최신 좌석 확인이 완료되었습니다"; }
       else if (["failed", "failed_cooldown", "error", "daily_limit_reached", "rate_limited"].includes(saved.status)) { state = "failed"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
       else if (saved.status === "submitting") { state = "processing"; message = "최신 좌석 확인을 자동 요청하고 있습니다"; }
-      else message = "조회 시 24시간 지난 노선만 자동 갱신";
+      else message = "조회 시 12시간 지난 노선만 자동 갱신";
       bar.dataset.state = state; dot.dataset.state = state;
       text.textContent = `${stamp} · ${message}`;
     }

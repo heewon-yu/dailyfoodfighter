@@ -16,17 +16,17 @@ db.db.prepare(`INSERT INTO air_award_dates(origin,destination,departure_date,mon
  .run('ICN','JFK','2027-02-01','2027-02','business','unknown',old,old);
 db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
  .run('ICN','JFK','2027-02','done',sameDayEarly,sameDayEarly,'upserted=0 skipped=1 failed=0');
-/* 24시간 이내면 날짜 경계와 무관하게 재사용한다 */
+/* 12시간 이내면 날짜 경계와 무관하게 재사용한다 */
 let fresh=await routeMonthFreshness(db,'KE_SKYPASS','ICN','JFK','2027-02',noon);
-assert.equal(fresh.fresh,true,'a collection earlier today (KST) stays fresh all day, even 10.5 hours later');
+assert.equal(fresh.fresh,true,'a collection 10.5 hours earlier remains fresh inside the rolling 12h window');
 assert.equal(fresh.collected_at,sameDayEarly);
-assert.equal(fresh.fresh_policy,'rolling_24h');
+assert.equal(fresh.fresh_policy,'rolling_12h');
 assert.equal(fresh.fresh_date,'2026-11-30');
 assert.equal(fresh.today,'2026-11-30');
 assert.equal(kstDate('2026-11-30T14:59:00Z'),'2026-11-30','UTC 14:59 is still 11-30 in KST');
 assert.equal(kstDate('2026-11-30T15:00:00Z'),'2026-12-01','UTC 15:00 is 12-01 00:00 KST');
 
-/* KST 자정을 넘어도 24시간 이내면 신선하다 */
+/* KST 자정을 넘어도 12시간 이내면 신선하다 */
 db.db.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,finished_at,note) VALUES(?,?,?,?,?,?,?)`)
  .run('ICN','NRT','2027-03','done','2026-11-30T14:59:00Z','2026-11-30T14:59:00Z','upserted=1');
 assert.equal((await routeMonthFreshness(db,'KE_SKYPASS','ICN','NRT','2027-03',noon)).fresh,true,'23:59 KST is still today');
@@ -46,7 +46,7 @@ for(let i=0;i<2;i++){
  const payload=await response.json();
  assert.equal(payload.status,'fresh_enough');
  assert.equal(payload.fresh.fresh,true);
- assert.equal(payload.fresh.fresh_policy,'rolling_24h');
+ assert.equal(payload.fresh.fresh_policy,'rolling_12h');
  assert.equal(payload.fresh_hours,null,'hour window is retired');
  assert.equal(payload.queue.daily_limit,null,'daily cap is retired');
  assert.equal(payload.queue.requester_limit,null,'requester cap is retired');
@@ -83,8 +83,8 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  const bar=b.Air.refreshBar({...scope,rows:[row(todayStamp)]});
  b.Air.refreshBar({...scope,rows:[row(todayStamp)]});await tick();
  assert.equal(b.calls.length,0);assert.equal(bar.children.length,2,'status only: no manual button');
- assert.match(bar.children[1].textContent,/24시간 내 조회 완료/,'rolling-24h collection is shown as an already-updated result');
- assert.doesNotMatch(bar.children[1].textContent,/2시간/);
+ assert.match(bar.children[1].textContent,/12시간 내 조회 완료/,'rolling-12h collection is shown as an already-updated result');
+ assert.doesNotMatch(bar.children[1].textContent,/(^|[^0-9])2시간/);
 }
 {
  const b=browser(()=>response({ok:true,status:'queued',item:{id:7,status:'pending'},fresh:{fresh:false}}));
@@ -116,4 +116,4 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  b.Air.refreshBar({...scope,rows:[row(old)]});await tick();await b.timers[0]();
  assert.equal(b.box.reloads,1,'completed month automatically updates the displayed results');
 }
-console.log('PASS: rolling 24h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');
+console.log('PASS: rolling 12h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');

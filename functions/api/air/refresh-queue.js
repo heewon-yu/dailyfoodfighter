@@ -1,4 +1,4 @@
-import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
+import { routeMonthFreshness, FRESH_HOURS } from '../../_lib/air-refresh-freshness.js';
 import { authorizeBearer } from '../../_shared/auth.js';
 import { json } from '../../_shared/http.js';
 import { isoToMs, sinceIso } from '../../_shared/time.js';
@@ -114,11 +114,11 @@ async function recoverStale(db) {
   }
 }
 
-/** 과거 월·제외 공항·최근 24시간 내 기조회 pending 건을 개수 제한 없이 일괄 패스 처리한다. */
+/** 과거 월·제외 공항·최근 신선도 창 내 기조회 pending 건을 개수 제한 없이 일괄 패스 처리한다. */
 async function prunePendingQueue(db) {
   const nowIso = new Date().toISOString();
   const todayMonth = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 7);
-  const cutoff24h = sinceIso(24 * 60);
+  const freshnessCutoff = sinceIso(FRESH_HOURS * 60);
   try {
     await db
       .prepare(
@@ -151,7 +151,7 @@ async function prunePendingQueue(db) {
               )
             )`
       )
-      .bind(nowIso, PROGRAM, cutoff24h, cutoff24h)
+      .bind(nowIso, PROGRAM, freshnessCutoff, freshnessCutoff)
       .run();
   } catch (err) {
     /* 일괄 정리 실패 시 아래 루프로 폴백 */

@@ -13,7 +13,7 @@ import { iata, isoMonth } from '../../_shared/validation.js';
  *           item:{id, origin, destination, month, status, requested_at,
  *                 started_at, finished_at, error_msg, attempts},
  *           fresh:{rows, collected_at, hours, fresh, fresh_policy, fresh_date, today},
- *           fresh_policy:"rolling_24h", fresh_hours:null, ← fresh_hours 는 호환용 null
+ *           fresh_policy:"rolling_12h", fresh_hours:null, ← fresh_hours 는 호환용 null
  *           queue:{pending, processing, requested_24h, daily_limit, requester_limit},
  *           retry_after_seconds? }
  *
@@ -21,16 +21,16 @@ import { iata, isoMonth } from '../../_shared/validation.js';
  *   프론트가 상태 배지를 갱신할 때 쓰는 상태 조회. 같은 모양(ok/status/item/fresh/queue)을
  *   돌려주되, 큐에 아무 요청도 없으면 status 는 "none" 이다.
  *
- * 재조회 기준 (rolling 24시간)
+ * 재조회 기준 (rolling 12시간)
  *   · 그 노선-월의 좌석 수집(collected_at) 또는 실제 성공 조회(finished_at)가
- *     24시간 이내면 큐에 넣지 않고 최근 조회 결과를 그대로 보여 준다(fresh_enough).
+ *     12시간 이내면 큐에 넣지 않고 최근 조회 결과를 그대로 보여 준다(fresh_enough).
  *     성공한 조회 기록도 좌석 기록도 없으면 큐에 넣는다.
  *   · 전체 일일 상한(40건)·요청자별 상한(10건)은 없다 — 먼저 조회한 결과가 그날 반영되면
  *     다른 사람의 같은 노선-월은 fresh_enough 로 끝나므로 도배가 쌓이지 않는다.
  *     (요청자 해시는 문제 추적용으로만 남기고 차단에는 쓰지 않는다.)
  *
  * 안전장치 (Akamai 403 · D1 무료 한도 보호)
- *   · 당일(KST) 이미 조회된 노선-월은 다시 넣지 않는다(fresh_enough).
+ *   · 최근 12시간 안에 조회된 노선-월은 다시 넣지 않는다(fresh_enough).
  *   · 같은 노선-월에 pending/processing 이 있으면 새로 넣지 않는다(deduped).
  *     부분 유니크 인덱스(idx_air_refresh_queue_active)가 동시 요청도 막는다.
  *   · 최근 FAILED_COOLDOWN_MINUTES(30분) 안에 실패한 요청이 있으면 다시 넣지 않는다.
@@ -150,7 +150,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const fresh = await freshness(db, origin, destination, month);
 
-    // 1) 최근 24시간 안에 이미 조회됨 — 큐에 넣지 않고 최근 결과를 그대로 보여 준다.
+    // 1) 최근 12시간 안에 이미 조회됨 — 큐에 넣지 않고 최근 결과를 그대로 보여 준다.
     if (fresh.fresh) {
       const current = await activeRequest(db, origin, destination, month);
       return json({

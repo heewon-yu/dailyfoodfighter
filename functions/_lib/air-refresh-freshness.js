@@ -1,9 +1,9 @@
 /**
- * 마일지도 재조회 신선도 — '최근 24시간 안에 확인했는가' 한 가지 기준.
+ * 마일지도 재조회 신선도 — '최근 12시간 안에 확인했는가' 한 가지 기준.
  *
- * 2026-12-02 운영 기준으로 2시간 창을 없애고 **rolling 24시간**으로 바꿨다.
+ * 2026-12-04 운영 기준으로 **rolling 12시간**으로 바꿨다.
  *  · 그 노선-월의 좌석 수집(collected_at) 또는 실제 성공 조회(finished_at)가
- *    현재 시각부터 24시간 이내면 fresh — 웹은 재조회를 요청하지 않고 최근 결과를 그대로 보여 준다.
+ *    현재 시각부터 12시간 이내면 fresh — 웹은 재조회를 요청하지 않고 최근 결과를 그대로 보여 준다.
  *  · 성공한 조회 기록도 좌석 기록도 없으면 fresh=false — 큐에 넣어 다시 조회한다.
  *  · note 가 'skipped_fresh…' 인 행(조회 없이 신선도만 보고 건너뛴 기록)은 신선도를 연장하지 않는다.
  *
@@ -13,11 +13,11 @@
 import { kstDate } from '../_shared/time.js';
 
 export { kstDate };
-export const FRESH_POLICY = 'rolling_24h';
-export const FRESH_HOURS = 24;
+export const FRESH_POLICY = 'rolling_12h';
+export const FRESH_HOURS = 12;
 
 /** KST 기준 달력 날짜 YYYY-MM-DD. 값이 없거나 해석할 수 없으면 null. */
-/** Actual successful route-month checks remain fresh for rolling 24 hours. */
+/** Actual successful route-month checks remain fresh for rolling 12 hours. */
 export async function routeMonthFreshness(db, program, origin, destination, month, now = Date.now()) {
   const observed = await db.prepare(`SELECT COUNT(*) AS n, MAX(collected_at) AS latest
     FROM air_award_dates WHERE program = ? AND origin = ? AND destination = ? AND month = ?`)
