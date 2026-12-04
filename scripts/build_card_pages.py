@@ -424,6 +424,7 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
         )
     body_parts.append(faq_html(faqs))
     body_parts.append(f'<section class="topic-guide"><h2>다른 신용카드 비교 페이지</h2>{related_nav(slug)}</section>')
+    share_prompt = f"{cfg['label']} 순위, 지인에게 공유해 보세요"
 
     page = f"""<!doctype html>
 <html lang="ko"><head>
@@ -451,6 +452,8 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
 <body><main class="card-main">
 <a class="dff-home-back" href="/card/">← 이달의 카드지도</a>
 {"".join(body_parts)}
+<div class="dff-share" data-dff-share="{share_prompt}" data-dff-share-note="링크를 복사해 카카오톡·단톡방에 붙여넣으면 같은 비교표가 열립니다."></div>
+<script src="/assets/dff-share.js" defer></script>
 <footer class="card-foot">정보 제공 목적의 비공식 비교 서비스입니다. 카드 발급·결제 대행을 하지 않습니다. 혜택·실적·지급 조건은 변경될 수 있으며 최종 판단은 카드사 공식 약관을 기준으로 합니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">콘텐츠 검증 기준</a> · <a href="/">쓸모있는 모음.zip</a></footer>
 </main></body></html>
 """

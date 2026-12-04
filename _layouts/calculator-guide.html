@@ -315,6 +315,7 @@
   <a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
   <nav class="guide-crumb" aria-label="현재 위치"><a href="/cal/">한번에 계산기</a> › {% if page.calculator_guide %}<a href="/cal/guides/">사용법과 안내</a>{% elsif page.parent_guide %}<a href="/cal/{{ page.parent_guide }}/">{{ site.data.calculator_guides[page.parent_guide].heading }}</a>{% else %}<span>사용법과 안내</span>{% endif %}{% if page.calc_detail %} › <span>{{ page.title | split: ' | ' | first }}</span>{% endif %}</nav>
   {{ content }}
+  {% include share-bar.html text="이 계산 결과가 도움이 됐다면 공유해 주세요" note="링크를 복사해 카카오톡·단톡방에 붙여넣으면 그대로 열립니다." accent="#a93d30" %}
   <footer class="cal-footer">
     <p>계산 결과는 참고용이며 실제 고지·신고액 또는 의료적 판단과 다를 수 있습니다.</p>
     <p><strong>쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>

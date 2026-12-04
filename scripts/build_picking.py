@@ -592,6 +592,9 @@ def render(data: dict) -> str:
 </nav></section>
 </div>
 
+<div class="dff-share" data-dff-share="내 소비로 계산한 피킹률, 공유해 보세요" data-dff-share-note="링크를 복사해 카카오톡·단톡방에 붙여넣으면 같은 계산기가 열립니다."></div>
+<script src="/assets/dff-share.js" defer></script>
+
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 계산 가정(마일 1마일=15원, 주유 1,700원/L, 한도 미확인 시 카테고리 기본 한도, 숙박권 보수적 기준)은 화면에 표시했으며, 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">콘텐츠 검증 기준</a></footer>
 </main>
 <script src="/card/assets/picking.js?v=2" defer></script>

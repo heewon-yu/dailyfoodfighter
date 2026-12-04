@@ -1,0 +1,11 @@
+{%- comment -%}
+  쓸모있는 모음.zip 결과 공유 바 (2026-12-04)
+  결과·계산·조회 페이지에서 지인·단톡방으로 링크를 바로 보낼 수 있게 한다.
+  - Web Share API(모바일) + 클립보드 복사, GA4 share 이벤트 기록
+  - 동작은 /assets/dff-share.js 하나가 맡고, 이 include는 자리와 문구만 정한다.
+  사용: {% include share-bar.html text="내 조건에 맞는 지원금 찾기" note="링크를 복사해 단톡방에 붙여넣으세요" accent="#a93d30" %}
+{%- endcomment -%}
+{%- assign sb_text = include.text | default: '이 결과가 도움이 됐다면 공유해 주세요' -%}
+{%- assign sb_note = include.note | default: '링크를 복사해 카카오톡·단톡방에 붙여넣으면 그대로 열립니다.' -%}
+<div class="dff-share" data-dff-share="{{ sb_text | escape }}" data-dff-share-note="{{ sb_note | escape }}"{% if include.accent %} style="--dff-share-accent:{{ include.accent }}"{% endif %}></div>
+<script src="/assets/dff-share.js" defer></script>

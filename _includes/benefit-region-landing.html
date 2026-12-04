@@ -80,6 +80,7 @@
     <a href="/benefits/?sido={{ r.sido | url_encode }}">{{ r.sido }} 전체 공고 보기</a>
     {% for rel in r.related %}<a href="{{ rel.url }}">{{ rel.label | escape }}</a>{% endfor %}
   </nav>
+  {% include share-bar.html text="이 지역 지원금 정리, 가족·지인에게 보내주세요" note="링크를 복사해 보내면 같은 지역 조건으로 다시 확인할 수 있습니다." accent="#2c7655" %}
 </article>
 {% capture br_faq %}{% for faq in r.faqs %}{"@type":"Question","name":{{ faq.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":{{ r.h1 | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/"},"publisher":{"@type":"Organization","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/"}}</script>
