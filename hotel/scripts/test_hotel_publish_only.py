@@ -7,6 +7,8 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 import daily_locations_update as daily
+import hotel_locations_publish as publisher
+import hotel_locations_common as common
 
 
 def observation(day, points=30111):
@@ -37,8 +39,8 @@ class ReplayTests(unittest.TestCase):
                     out=" M "+change+"\n"
                 if cmd[:2] == ["git","rev-parse"]: out="test-commit\n"
                 return subprocess.CompletedProcess(cmd,0,out,"")
-            with patch.object(daily,"run",side_effect=run), \
-                 patch.object(daily,"validate_app_data"), \
+            with patch.object(publisher,"run",side_effect=run), patch.object(common,"run",side_effect=run), \
+                 patch.object(publisher,"validate_app_data"), \
                  patch("urllib.request.urlopen",side_effect=AssertionError("public traffic")) as public:
                 if rejection:
                     with self.assertRaisesRegex(daily.UpdateError,rejection):
@@ -91,7 +93,7 @@ class ReplayTests(unittest.TestCase):
 class BoundedRetryTests(unittest.TestCase):
     def test_pending_retry_waits_then_stops_after_repeat_failures(self):
         with tempfile.TemporaryDirectory() as t, patch.object(
-                daily, "publish_saved_snapshot", side_effect=daily.UpdateError("git unavailable")) as push:
+                publisher, "publish_saved_snapshot", side_effect=daily.UpdateError("git unavailable")) as push:
             rt=Path(t)
             start=datetime.now(timezone.utc)
             daily.publish_receipt(rt,"2026-12-05","PENDING",createdAt=start.isoformat())
@@ -106,7 +108,7 @@ class BoundedRetryTests(unittest.TestCase):
 
     def test_does_not_repush_after_verified_git_main(self):
         with tempfile.TemporaryDirectory() as t, patch.object(
-                daily, "publish_saved_snapshot", return_value={"result":"REPLAY_ALREADY_ON_MAIN","commit":"git"}) as push:
+                publisher, "publish_saved_snapshot", return_value={"result":"REPLAY_ALREADY_ON_MAIN","commit":"git"}) as push:
             rt=Path(t)
             start=datetime.now(timezone.utc)
             daily.publish_receipt(rt,"2026-12-05","PENDING",createdAt=start.isoformat())
@@ -118,7 +120,7 @@ class BoundedRetryTests(unittest.TestCase):
             push.assert_called_once()
 
     def test_expired_receipt_never_retries(self):
-        with tempfile.TemporaryDirectory() as t, patch.object(daily, "publish_saved_snapshot") as push:
+        with tempfile.TemporaryDirectory() as t, patch.object(publisher, "publish_saved_snapshot") as push:
             rt=Path(t)
             start=datetime.now(timezone.utc)
             daily.publish_receipt(rt,"2026-12-05","PENDING",createdAt=start.isoformat())
@@ -150,3 +152,14 @@ class DailyIsolationTests(unittest.TestCase):
             self.assertEqual(len(calls),2)
             self.assertTrue((rt/"snapshots/2026-12-05.json").is_file())
             self.assertEqual(daily.load_json(rt/"pending-publish.json")["state"],"PENDING")
+
+
+class ModuleContractTests(unittest.TestCase):
+    def test_entry_exports_publish_and_validation_and_keeps_status_encoding(self):
+        self.assertIs(daily.publish_saved_snapshot, publisher.publish_saved_snapshot)
+        self.assertIs(daily.retry_saved_receipt, publisher.retry_saved_receipt)
+        self.assertIs(daily.validate_observation, common.validate_observation)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            daily.write_status(path, {"result": "PUSHED", "text": "한글"})
+            self.assertEqual(path.read_text(), '{\n  "result": "PUSHED",\n  "text": "한글"\n}\n')
