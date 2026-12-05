@@ -2,7 +2,7 @@
 layout: post
 title: "닭가슴살 삶는 팁"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "육류"
 tags: [닭가슴살, 단백질, BCAA, 이미다졸디펩티드, 근합성]

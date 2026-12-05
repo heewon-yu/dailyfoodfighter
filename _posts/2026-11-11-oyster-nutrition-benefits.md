@@ -2,7 +2,7 @@
 layout: post
 title: "굴 아연 섭취 팁"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "수산물"
 tags: [굴, 아연, 타우린, 글리코겐, 간기능, 테스토스테론]

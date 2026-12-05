@@ -2,7 +2,7 @@
 layout: post
 title: "고등어 굽기 팁"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "수산물"
 tags: [고등어, 오메가3, DHA, EPA, 뇌건강, 혈관건강]

@@ -2,7 +2,7 @@
 layout: post
 title: "토마토 익혀 먹기"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "과일"
 tags: [토마토, 토마토 칼로리, 라이코펜, 생토마토, 토마토 조리법]

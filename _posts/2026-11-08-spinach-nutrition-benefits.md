@@ -2,7 +2,7 @@
 layout: post
 title: "시금치 데치는 팁"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "채소"
 tags: [시금치, 루테인, 질산염, 비타민K, 엽산]

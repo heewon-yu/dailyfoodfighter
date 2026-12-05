@@ -2,7 +2,7 @@
 layout: post
 title: "연어 훈제 비교"
 date: 2026-11-06 18:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "수산물"
 tags: [연어, 오메가3, 아스타잔틴, 비타민D, 심혈관건강]

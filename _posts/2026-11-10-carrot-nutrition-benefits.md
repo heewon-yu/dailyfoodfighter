@@ -2,7 +2,7 @@
 layout: post
 title: "당근 익혀 먹기"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "채소"
 tags: [당근, 베타카로틴, 비타민A, 팔카리놀, 당근보관법]

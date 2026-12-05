@@ -2,7 +2,7 @@
 layout: post
 title: "바나나 숙성도 팁"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "과일"
 tags: [바나나, 칼륨, 비타민B6, 저항성전분, 장건강]

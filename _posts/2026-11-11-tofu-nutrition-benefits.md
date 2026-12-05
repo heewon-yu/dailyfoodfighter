@@ -2,7 +2,7 @@
 layout: post
 title: "두부 칼로리 얼마"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "육류"
 tags: [두부, 식물성단백질, 이소플라본, 제니스테인, 콜레스테롤]

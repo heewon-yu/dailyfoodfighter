@@ -2,7 +2,7 @@
 layout: post
 title: "아보카도 후숙 팁"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "과일"
 tags: [아보카도, 올레산, 단일불포화지방산, 칼륨, 아보카도후숙]

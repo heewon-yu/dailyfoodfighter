@@ -2,7 +2,7 @@
 layout: post
 title: "블루베리 냉동 팁"
 date: 2026-11-04 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "과일"
 tags: [블루베리, 블루베리 칼로리, 냉동 블루베리, 안토시아닌, 블루베리 먹는 법]

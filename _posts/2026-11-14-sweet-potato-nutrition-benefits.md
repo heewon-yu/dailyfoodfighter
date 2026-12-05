@@ -2,7 +2,7 @@
 layout: post
 title: "고구마 칼로리 차이"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "채소"
 tags: [고구마, 고구마효능, 고구마칼로리, 베타카로틴, 저항성전분]

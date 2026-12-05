@@ -2,7 +2,7 @@
 layout: post
 title: "마늘 으깨 두는 팁"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "채소"
 tags: [마늘, 알리신, 유기유황, 면역력, 혈관건강]

@@ -2,7 +2,7 @@
 layout: post
 title: "계란 칼로리 정리"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "육류"
 tags: [달걀, 계란단백질, 콜린, 루테인, 반숙란칼로리]

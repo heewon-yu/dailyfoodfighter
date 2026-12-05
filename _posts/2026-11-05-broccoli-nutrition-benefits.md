@@ -2,7 +2,7 @@
 layout: post
 title: "브로콜리 데치기 팁"
 date: 2026-11-05 08:00:00 +0900
-last_modified_at: 2026-12-06 09:10:00 +0900
+last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
 category: "채소"
 tags: [브로콜리, 설포라판, 십자화과채소, 글루코시놀레이트, 조리법]
