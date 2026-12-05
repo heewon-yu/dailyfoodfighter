@@ -41,7 +41,7 @@
   <section class="guide-panel" aria-labelledby="calculator-guide-faq"><h2 id="calculator-guide-faq">자주 묻는 질문</h2>{% for faq in guide.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.question | escape }}</h3><p>{{ faq.answer | escape }}</p></div>{% endfor %}</section>
   <p class="guide-actions"><a class="guide-button" href="/cal/">12종 계산기 전체 보기 →</a></p>
   {% assign detail_links = site.data.calculator_detail_index[page.calculator_guide] %}
-  <nav class="calculator-guide__related" aria-label="관련 계산기">{% if detail_links %}{% for item in detail_links %}<a href="{{ item.url }}">{{ item.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %} · {% endif %}<a href="/cal/guides/">계산기별 안내 전체</a>{% if page.calculator_guide == 'hotel' %} · <a href="/hotel/">호텔 포인트 안내</a>{% elsif page.calculator_guide == 'miles' %} · <a href="/air/">항공 마일리지 안내</a>{% endif %}</nav>
+  <nav class="calculator-guide__related" aria-label="관련 계산기">{% if detail_links %}{% for item in detail_links %}<a href="{{ item.url }}">{{ item.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %} · {% endif %}<a href="/cal/guides/">계산기별 안내 전체</a>{% if page.calculator_guide == 'hotel' %} · <a href="/hotel/">호텔 포인트 안내</a>{% elsif page.calculator_guide == 'miles' %} · <a href="/air/">마일지도 — 대한항공 보너스 좌석 조회</a>{% endif %}</nav>
 </article>
 {% capture faq_json %}{% for faq in guide.faqs %}{"@type":"Question","name":{{ faq.question | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.answer | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_json }}]}</script>
