@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const code = fs.readFileSync(new URL('../../hotel/assets/hotel-stay-v29.js', import.meta.url), 'utf8');
+const code = fs.readFileSync(new URL('../../hotel/assets/hotel-stay-v30.js', import.meta.url), 'utf8');
 const start = code.indexOf('function syncOneHotel(');
 const end = code.indexOf('/* ------------------------------------------------------------ directory */', start);
 assert.ok(start > 0 && end > start, 'date-search sync function exists');
@@ -61,7 +61,7 @@ assert.ok(!code.includes('observedAt || "").slice(0, 10)'),
 
 const html = fs.readFileSync(new URL('../../hotel/index.html', import.meta.url), 'utf8');
 has(html, 'data-observed-at', 'the footer uses the full reference stamp element');
-has(html, '/hotel/assets/hotel-stay-v29.js', 'nightly UI uses a fresh pathname, independent of query-string caching');
+has(html, '/hotel/assets/hotel-stay-v30.js', 'nightly UI uses a fresh pathname, independent of query-string caching');
 
 /* 죽은 live 모드 분기는 남기지 않는다. */
 assert.ok(!code.includes('mode === "live"'), 'no dead live-mode branch remains in the app');
@@ -97,3 +97,14 @@ has(html, 'id="weekend-result" aria-live="polite" hidden', 'weekend results star
 
 console.log('PASS: date search keeps cards while queued, excludes only dates Hilton has not opened, '
   + 'keeps summary badges in sync, prints KST timestamps and waits for [조회] on first load');
+
+
+// The modal reads stored results; only a user click may enqueue a month.
+const loadStart = code.indexOf('function loadCalendarMonth(');
+const openStart = code.indexOf('function openCalendar(');
+const modalReads = code.slice(openStart, calendarStart);
+assert.ok(!modalReads.includes('queueCalendar('), 'opening or switching a month cannot create a queue request');
+has(modalReads, 'selectedRange(context)[0]', 'calendar opens in the clicked search card month');
+has(modalReads, 'state[context].adults', 'calendar passes through the clicked search adult count');
+has(code.slice(loadStart, calendarStart), 'HotelApi.calendarStatus(ctx)', 'an existing pending job is watched without submitting again');
+has(code, 'if (refresh && !refresh.disabled && CAL.code)', 'only the enabled refresh button starts the request');

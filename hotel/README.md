@@ -11,7 +11,7 @@
 hotel/
   index.html                 # 4개 탭: 포인트 숙박 조회 / 주말숙박권 조회 / 호텔 디렉터리 / 가이드
   og-hotel-illustrated.jpg   # OG 이미지 (1200×630)
-  assets/hotel-app.css       # 퍼플 디자인 시스템 (#6d28d9 / #7c3aed / #f5f3ff)
+  assets/hotel-layout-v12.css       # 퍼플 디자인 시스템 (#6d28d9 / #7c3aed / #f5f3ff)
   assets/hotel-api.js        # 데이터 접근 계층 (static ↔ live 전환점)
   assets/hotel-app.js        # 화면 로직 (조회·주말 판정·가치 계산기)
   data/hotels.json           # 119곳 영업 중 마스터 + 전수 관측 스냅샷 + 도시 목록 + 환율

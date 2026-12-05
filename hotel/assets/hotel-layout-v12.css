@@ -877,7 +877,7 @@ img { max-width: 100%; }
 }
 
 /* ------------------------------------------------ 월별 달력 오버레이 (2026-12-02)
-   카드의 '월별 달력' → D1 저장값(12시간 기준) · 없으면 웹큐 등록 후 자동 갱신 */
+   카드의 '월별 달력' → 저장값 우선 · 새 조회는 사용자 요청 */
 .hcal-layer{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;
   padding:24px 16px;overflow:auto;background:rgba(29,23,48,.55)}
 .hcal{width:min(1000px,100%);background:#fff;border-radius:22px;padding:22px 22px 18px;
@@ -896,7 +896,18 @@ img { max-width: 100%; }
 .hcal__status.is-warn{background:var(--amber-50);color:#8a5a06}
 .hcal__status.is-err{background:var(--red-50);color:var(--red)}
 .hcal__status.is-queued{background:var(--blue-50);color:#1e40af}
-.hcal__sum{margin:0 0 10px;font-size:.86rem;color:var(--ink-2)}
+.hcal__sum{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-size:.86rem;color:var(--ink-2)}
+.hcal__sum span{white-space:nowrap}
+.hcal__refresh{margin-left:auto}
+.hcal__refresh:disabled{opacity:.5;cursor:default}
+.hcal__detail{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;margin:0 0 10px;padding:8px 10px;
+  border:1px solid var(--p100);border-radius:10px;background:var(--p50);color:var(--ink-2);font-size:.8rem}
+.hcal__detail[hidden]{display:none}
+.hcal__detail strong{color:var(--p800);white-space:nowrap}
+.hcal__mobile-label,.hcal__mobile-points,.hcal__mobile-tip{display:none}
+button.hcal__cell{text-align:left;font-family:inherit;cursor:pointer}
+.hcal__cell[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--p500)}
+button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px}
 .hcal__sum b{color:var(--p800)}
 .hcal__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .hcal__dow{padding:2px 0;text-align:center;font-size:.74rem;font-weight:800;color:var(--ink-3)}
@@ -923,11 +934,28 @@ img { max-width: 100%; }
 @media(max-width:760px){
   .hcal-layer{padding:10px}
   .hcal{padding:16px 13px 14px;border-radius:18px}
-  .hcal__policy{margin-left:0;width:100%}
   .hcal__days{gap:4px}
-  .hcal__cell{min-height:78px;padding:4px;font-size:.66rem}
-  .hcal__points{font-size:.8rem}
-  .hcal__cash,.hcal__vpp{font-size:.62rem}
+}
+@media(max-width:490px){
+  .hcal-layer{padding:6px}
+  .hcal{padding:12px 9px 10px;border-radius:14px}
+  .hcal__title{font-size:1.02rem;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+  .hcal__bar{gap:6px;margin:10px 0 8px;padding:8px}
+  .hcal__bar .select{min-width:0;width:auto;flex:1;font-size:.8rem}
+  .hcal__bar .hcal__refresh{padding-inline:7px;font-size:.72rem;white-space:nowrap}
+  .hcal__status,.hcal__detail{padding:7px 8px;font-size:.76rem}
+  .hcal__sum{gap:2px 8px;font-size:.74rem}
+  .hcal__days{gap:3px}
+  .hcal__cell,button.hcal__cell{min-width:0;min-height:57px;gap:1px;padding:3px 1px;border-radius:7px;align-items:center;text-align:center}
+  .hcal__day{font-size:.78rem;line-height:1.25}
+  .hcal__points,.hcal__cash,.hcal__vpp,.hcal__reward{display:none}
+  .hcal__mobile-points,.hcal__mobile-label{display:block;white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums}
+  .hcal__mobile-points{font-size:.69rem;font-weight:800;letter-spacing:-.025em}
+  .hcal__mobile-label{font-size:.55rem;font-weight:750;color:var(--ink-3)}
+  [data-reward="standard"] .hcal__mobile-label{color:#0f6b3e}
+  [data-reward="premium"] .hcal__mobile-label{color:#805100}
+  [data-reward="sold_out"] .hcal__mobile-label{color:#a4221b}
+  .hcal__mobile-tip{display:block;margin:0 0 5px;font-size:.71rem;line-height:1.35;color:var(--ink-3);word-break:keep-all}
 }
 
 /* Individual nights are estimates, not a quote for an entire stay. */

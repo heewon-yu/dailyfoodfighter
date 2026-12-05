@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const file=path.join(__dirname,"../assets/hotel-stay-v29.js");
+const file=path.join(__dirname,"../assets/hotel-stay-v30.js");
 const original=fs.readFileSync(file,"utf8");
 const entry=original.lastIndexOf('  if (document.readyState === "loading")');
 assert(entry>0);
