@@ -187,6 +187,8 @@
     }]
   }
   </script>
+  {%- comment -%} 홈(/, /en/)은 위 WebSite 블록이 이미 사이트 엔터티이므로 중복 정의하지 않는다. {%- endcomment -%}
+  {% unless canonical_path == '/' or canonical_path == '/en/' %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -200,6 +202,7 @@
     "publisher": { "@id": "https://dailyfoodfighter.com/#organization" }
   }
   </script>
+  {% endunless %}
 
   {% if page.layout == 'post' %}
   <!-- BreadcrumbList: 검색 결과 경로 표시 + 크롤러 계층 구조 인식 -->
