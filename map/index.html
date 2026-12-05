@@ -30,32 +30,58 @@ dialog{max-height:90dvh}#place-dialog{overscroll-behavior:contain}.dialog-head{m
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
+  "@type": "WebApplication",
+  "@id": "https://dailyfoodfighter.com/map/#app",
+  "name": "한입지도 · 한밤지도 · 해외지도",
+  "alternateName": [
+    "쓸모있는 모음.zip 맛집·숙소 지도",
+    "한입지도",
+    "한밤지도",
+    "해외지도",
+    "유튜브 맛집 지도",
+    "미슐랭 맛집 지도",
+    "국내 숙소 지도",
+    "해외 호텔 지도"
+  ],
+  "url": "https://dailyfoodfighter.com/map/",
+  "description": "유튜브에 소개된 국내 맛집·숙소(미쉐린 가이드 서울·부산 등재 식당 포함)와 해외 호텔·미쉐린 레스토랑을 한곳에서 찾아보고, 원본 영상과 지도로 확인하는 지도 서비스입니다.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "쓸모있는 모음.zip",
+    "url": "https://dailyfoodfighter.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "쓸모있는 모음.zip",
+    "url": "https://dailyfoodfighter.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@type": "WebApplication",
-      "@id": "https://dailyfoodfighter.com/map/#app",
-      "name": "한입지도 · 한밤지도 · 해외지도",
-      "alternateName": "쓸모있는 모음.zip 맛집·숙소 지도",
-      "url": "https://dailyfoodfighter.com/map/",
-      "description": "유튜브에 소개된 국내 맛집·숙소(미쉐린 가이드 서울·부산 등재 식당 포함)와 해외 호텔·미쉐린 레스토랑을 한곳에서 찾아보고, 원본 영상과 지도로 확인하는 지도 서비스입니다.",
-      "applicationCategory": "TravelApplication",
-      "operatingSystem": "Any (웹 브라우저)",
-      "inLanguage": "ko",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "isPartOf": { "@type": "WebSite", "name": "쓸모있는 모음.zip", "url": "https://dailyfoodfighter.com/" },
-      "publisher": {
-        "@type": "Organization",
-        "name": "쓸모있는 모음.zip",
-        "url": "https://dailyfoodfighter.com/"
-      }
+      "@type": "ListItem",
+      "position": 1,
+      "name": "쓸모있는 모음.zip",
+      "item": "https://dailyfoodfighter.com/"
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "쓸모있는 모음.zip", "item": "https://dailyfoodfighter.com/" },
-        { "@type": "ListItem", "position": 2, "name": "한입지도 · 한밤지도 · 해외지도", "item": "https://dailyfoodfighter.com/map/" }
-      ]
+      "@type": "ListItem",
+      "position": 2,
+      "name": "한입지도 · 한밤지도 · 해외지도",
+      "item": "https://dailyfoodfighter.com/map/"
     }
   ]
 }

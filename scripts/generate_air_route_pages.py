@@ -505,13 +505,13 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         )
     elif rec["p_out_avail"] == 0:
         description = (
-            f"{route_name} 대한항공 마일리지 좌석(비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 확인했습니다. "
+            f"{route_name} 대한항공 마일리지 좌석(보너스 항공권·비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 확인했습니다. "
             f"조회된 날짜에는 비즈니스(프레스티지) 좌석 표식이 없었고, 공제 마일은 편도 {won(miles['P'][0])}마일(성수기 {won(miles['P'][1])}마일)입니다."
         )
     else:
         p_months = len(rec["months_with_p"])
         description = (
-            f"{route_name} 대한항공 마일리지 좌석(비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 정리했습니다. "
+            f"{route_name} 대한항공 마일리지 좌석(보너스 항공권·비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 정리했습니다. "
             f"비즈니스(프레스티지) 편도 {won(miles['P'][0])}마일부터, 좌석이 확인된 달 {p_months}개월과 월별 확인일수·성수기 공제표를 표로 비교하세요."
         )
 
@@ -814,7 +814,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     faqs.append((f"{o_name}–{d_name} 노선에 일등석 보너스 좌석도 있나요?", faq3_a))
 
     faq4_a = (
-        f"마일지도에서는 마일리지 좌석만 조회합니다. 마일리지 예매(보너스 항공권 발권)와 비즈니스 예약·퍼스트 예약은 "
+        f"마일지도에서는 마일리지 좌석만 조회합니다. 마일리지 예매(보너스 항공권 예매·발권)와 비즈니스 예약·퍼스트 예약은 "
         f"대한항공 공식 사이트나 앱에서 SKYPASS 계정으로 진행하고, 필요 마일은 이 페이지 공제표의 "
         f"비즈니스 편도 {won(miles['P'][0])}마일(성수기 {won(miles['P'][1])}마일)을 기준으로 예상할 수 있습니다."
     )
