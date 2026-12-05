@@ -8186,13 +8186,13 @@
       "destination": "DAD",
       "departure_date": "2027-01-14",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T03:41:27.533Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8214,13 +8214,13 @@
       "destination": "DAD",
       "departure_date": "2027-01-15",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T03:41:27.533Z"
     },
     {
       "program": "KE_SKYPASS",
