@@ -372,7 +372,8 @@
         "</div>" +
         '<h3 class="hcard__name">' + esc(h.name) + "</h3>" +
         '<p class="hcard__loc">' + esc(loc) + "</p>" +
-        (multi ? '<div class="hcard__stay" data-stay aria-label="날짜별 1박 요금">날짜별 요금을 확인 중이에요.</div>'
+        (multi ? '<div class="hcard__stay" data-stay aria-label="날짜별 1박 요금">' +
+            initialStayRows(ctx) + '</div>'
           : '<div class="hcard__main"><div>' + pointsLine + '</div><div class="hcard__side">' + cashLine + vppLine + '</div></div>' +
             saveLine + '<p class="hcard__note">' + esc(noteBits.join(" · ")) + '</p>') +
         '<div class="hcard__actions">' +
@@ -813,6 +814,11 @@
     });
   }
 
+  function initialStayRows(ctx) {
+    var range = selectedRange(ctx);
+    return stayRowsHtml(stayRows(stayDates(range[0], range[1]), {}), nightCount(range[0], range[1]));
+  }
+
   function stayRowsHtml(rows, nights) {
     return '<p class="hcard__stay-title">날짜별 1박 참고 요금' +
       (nights > rows.length ? " · 처음 " + rows.length + "박만 표시" : "") + '</p>' +
@@ -820,7 +826,10 @@
         var day = row.day || {};
         var price = day.points == null ? "포인트 미표시" : num(day.points) + "P";
         var cash = day.cashKrw == null ? "현금가 미표시" : "현금가 " + won(day.cashKrw);
-        return '<li><span><strong>' + esc(shortDate(row.date)) + '</strong> ' + esc(row.label) +
+        var checkout = addDays(row.date, 1);
+        var end = parts(checkout);
+        return '<li data-night="' + esc(row.date) + '"><span><strong>' + esc(shortDate(row.date)) +
+          ' → ' + end.m + '/' + end.d + '</strong> ' + esc(row.label) +
           (row.stale ? ' <small>이전 조회</small>' : '') + '</span><span>' + price + ' · ' + cash + '</span></li>';
       }).join("") + '</ul><p class="hcard__stay-note">연박 가능 여부·전체 요금은 힐튼 공식 조회에서 확인하세요.</p>';
   }
@@ -850,9 +859,9 @@
       return HotelApi.loadCalendar(params).then(function (data) {
         if (!d1Alive(ctx, run)) return;
         bucket.days = Object.create(null);
-        (data.days || []).forEach(function (day) { bucket.days[day.date] = day; });
-        bucket.fresh = !!(data.freshness && data.freshness.fresh === true);
-        if (data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
+        ((data && data.days) || []).forEach(function (day) { bucket.days[day.date] = day; });
+        bucket.fresh = !!(data && data.freshness && data.freshness.fresh === true);
+        if (data && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
         if (bucket.fresh) { bucket.done = true; return; }
         if (bucket.queued) return;
         return HotelApi.requestCalendar(params).then(function (res) {
@@ -1302,7 +1311,7 @@
       if (CAL.code !== ctx.hotelCode || CAL.month !== ctx.month) return;
       if (data.days && data.days.length) {
         renderCalendar(data);
-        if (data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
+        if (data && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
         if (data.freshness && data.freshness.fresh === true) {
           calStatus(calFreshLabel(data.freshness), "ok");
         } else {

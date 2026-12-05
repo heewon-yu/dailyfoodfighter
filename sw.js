@@ -75,7 +75,9 @@ function isCacheable(response) {
 /* HTML: 네트워크 우선, 실패하면 캐시 → /offline (오프라인 안내) */
 async function handleNavigation(request) {
   try {
-    const response = await fetch(request);
+    const path = new URL(request.url).pathname;
+    const isHotelSearch = path === '/hotel/' || path === '/hotel' || path === '/hotel/index.html';
+    const response = isHotelSearch ? await fetch(request, { cache: 'no-cache' }) : await fetch(request);
     if (isCacheable(response)) {
       const copy = response.clone();
       caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
