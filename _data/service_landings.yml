@@ -317,8 +317,8 @@ map_overseas:
 hotel_points:
   service: "힐튼포숙지도"
   eyebrow: "Hilton Honors 포인트 숙박"
-  heading: "힐튼 포인트 숙박 계산 및 호텔 조회"
-  intro: "월도프 아스토리아·콘래드·LXR 호텔의 관측 포인트와 현금가를 비교하고, 같은 날짜 조건에서 힐튼 포인트 숙박 계산과 Honors 1포인트 가치를 한 번에 확인하세요."
+  heading: "힐튼 포인트 숙박 조회와 힐튼 포인트 가치 계산"
+  intro: "힐튼포숙지도(dailyfoodfighter.com/hotel/)에서 월도프 아스토리아·콘래드·LXR 호텔의 힐튼 포인트 숙박가와 현금가를 비교하고, 같은 날짜 조건에서 힐튼 포인트 가치(Honors 1포인트)를 한 번에 확인하세요."
   action_label: "힐튼 포인트 숙박 조회"
   action_url: "/hotel/#points"
   notice: "표시된 포인트와 현금가는 관측 시점의 참고값이며 선택한 날짜의 실시간 요금이 아닙니다. 예약 전 힐튼 공식 예약 화면에서 Standard/Premium 라벨과 세금 포함 총액을 확인하세요."
@@ -389,6 +389,8 @@ hotel_points:
           1포인트 가치를 계산할 때는 세금과 봉사료가 포함된 총액을 넣어야 합니다. 표시 요금만 입력하면 가치가 실제보다 낮게 나옵니다.
           조식이 포함된 요금제와 아닌 요금제를 섞어 비교하지 않도록, 같은 조건의 현금가를 기준으로 계산하세요.
   faqs:
+    - question: "힐튼 포인트 숙박은 어떻게 조회하나요?"
+      answer: "힐튼포숙지도(dailyfoodfighter.com/hotel/)에서 도시와 체크인·체크아웃 날짜를 고르면 콘래드·월도프 아스토리아·LXR의 힐튼 포인트 숙박가와 현금가, 힐튼 포인트 가치(원/P)를 한 화면에서 비교합니다. 회원가입·로그인 없이 무료입니다."
     - question: "표시된 포인트로 바로 예약할 수 있나요?"
       answer: "표시 값은 브랜드 디렉터리에서 관측한 향후 기간의 참고값입니다. 실제 날짜의 재고와 필요 포인트는 힐튼 공식 예약 화면에서 확인해야 합니다."
     - question: "Standard Room Reward와 Premium Room Reward는 무엇이 다른가요?"
@@ -408,8 +410,8 @@ hotel_points:
 hotel_weekend:
   service: "힐튼포숙지도"
   eyebrow: "Free Night Reward"
-  heading: "힐튼 주말숙박권 사용 가능 호텔"
-  intro: "금·토·일 숙박 기준으로 Standard Room Reward가 관측된 월도프 아스토리아·콘래드·LXR 호텔을 찾고 공식 예약 화면에서 최종 확인하세요."
+  heading: "힐튼 주말숙박권 · 힐튼 숙박권 사용 가능 호텔"
+  intro: "힐튼포숙지도(dailyfoodfighter.com/hotel/)에서 금·토·일 숙박 기준 힐튼 주말숙박권(Standard Room Reward)을 쓸 수 있는 월도프 아스토리아·콘래드·LXR 호텔을 찾고, 힐튼 숙박권 조건을 공식 예약 화면에서 최종 확인하세요."
   action_label: "주말숙박권 호텔 조회"
   action_url: "/hotel/#weekend"
   notice: "주말숙박권 사용 조건은 발급 카드사와 힐튼 Honors 약관에 따라 달라집니다. 이 페이지의 분류는 관측 시점 기준이며 사용 가능 여부를 보장하지 않습니다."
@@ -488,6 +490,8 @@ hotel_weekend:
           숙박권은 대체로 발급일로부터 정해진 사용 기한이 있고, 본인 사용을 원칙으로 하되 양도 조건은 카드사마다 다릅니다.
           기한이 임박했는데 쓸 날짜가 없다면 가까운 도시의 Standard 보상이 열려 있는 날짜를 먼저 확인해 보세요.
   faqs:
+    - question: "힐튼 숙박권과 힐튼 주말숙박권은 무엇이 다른가요?"
+      answer: "힐튼 Honors 무료 숙박권(Free Night Reward)은 요일 제한 없이 Standard Room Reward 1박에 쓰는 것이 기본이고, 국내 제휴카드 힐튼 주말숙박권은 금·토·일 체크인 1박으로 조건이 좁습니다. 두 경우 모두 Premium Room Reward만 열린 날에는 쓸 수 없습니다."
     - question: "힐튼 주말숙박권은 평일에도 쓸 수 있나요?"
       answer: "힐튼 글로벌 제도와 국내 제휴카드 조건이 다를 수 있습니다. 이 서비스는 국내 제휴카드의 금·토·일 조건을 기준으로 안내하므로 보유 카드의 최신 약관을 확인해야 합니다."
     - question: "Premium Room Reward에도 숙박권을 쓸 수 있나요?"
