@@ -6422,13 +6422,13 @@
       "destination": "CXR",
       "departure_date": "2026-12-18",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T21:05:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:22:05.942Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -6786,13 +6786,13 @@
       "destination": "CXR",
       "departure_date": "2026-12-31",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-04T01:30:00+09:00",
-      "collected_at": "2026-12-04T11:21:08.298Z"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:22:05.942Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -6842,13 +6842,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-06",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -6870,13 +6870,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-07",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -6898,13 +6898,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-08",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -6926,13 +6926,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-09",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -6954,13 +6954,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-10",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -7010,13 +7010,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-12",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -7066,13 +7066,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-14",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -7178,13 +7178,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-18",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -7206,13 +7206,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-19",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -7234,13 +7234,13 @@
       "destination": "DAD",
       "departure_date": "2026-12-20",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T13:20:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:18:50.498Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8382,13 +8382,13 @@
       "destination": "HKT",
       "departure_date": "2026-12-07",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:15:21.042Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8410,13 +8410,13 @@
       "destination": "HKT",
       "departure_date": "2026-12-08",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:15:21.042Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8578,13 +8578,13 @@
       "destination": "HKT",
       "departure_date": "2026-12-14",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:15:21.042Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9054,13 +9054,13 @@
       "destination": "HKT",
       "departure_date": "2026-12-31",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T11:15:21.042Z"
     },
     {
       "program": "KE_SKYPASS",
