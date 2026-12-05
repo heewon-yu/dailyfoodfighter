@@ -211,6 +211,24 @@ class CurrencySelectionTests(unittest.TestCase):
         self.assertEqual(hc.currency_from_name("Japanese yen"), "JPY")
         self.assertIsNone(hc.currency_from_name("gibberish"))
 
+    def test_north_korean_won_cannot_pass_as_krw(self):
+        self.assertEqual(hc.currency_from_name("North Korean Won"), "KPW")
+        self.assertEqual(hc.currency_from_name("South Korean Won"), "KRW")
+        self.assertIsNone(hc.option_currency_code("KRW", "North Korean Won"))
+        self.assertIsNone(hc.option_currency_code("KPW", "North Korean Won"))
+        self.assertFalse(hc.tax_currency_agrees({"taxCurrency": "North Korean Won"}, "KRW"))
+        self.assertFalse(hc.label_currency_ok("KPW 493 average per night", "KRW"))
+        self.assertIsNone(hc.detect_cash_currency({"taxCurrency": "North Korean Won"}))
+        self.assertIsNone(hc.krw_amount(493, "KPW", 1.0, "KPW"))
+
+    def test_macao_pataca_is_explicit_and_not_krw(self):
+        self.assertEqual(hc.currency_from_name("Macau Pataca"), "MOP")
+        self.assertEqual(hc.option_currency_code("mop", "Macau Pataca"), "MOP")
+        self.assertEqual(hc.parse_cash_amount("MOP 2,060 average per night", "MOP"), (2060.0, "MOP"))
+        self.assertEqual(hc.parse_cash_amount("MOP$ 2,060 average per night", "MOP"), (2060.0, "MOP"))
+        self.assertFalse(hc.label_currency_ok("MOP 2060 average per night", "KRW"))
+        self.assertEqual(hc.krw_amount(2060, "MOP", 177.5, "MOP"), 365650)
+
     def test_detect_cash_currency(self):
         self.assertEqual(hc.detect_cash_currency({"taxCurrency": "US dollars"}), "USD")
         self.assertEqual(hc.detect_cash_currency({"taxCurrency": "Thai baht"}), "THB")

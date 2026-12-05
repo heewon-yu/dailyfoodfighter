@@ -95,11 +95,11 @@ POINTS_LABEL = re.compile(r"([\d,]+)\s+Points per night", re.I)
 # USD → EUR → JPY → GBP → 페이지 기본 통화 순으로 현금가를 읽고 실시간 환율을 곱해 KRW 로 저장한다.
 # 환율을 받지 못하면 현금가는 비운다 — 다른 통화 숫자를 원화로 보여 주는 사고(2026-11-28)를 막는다.
 CURRENCY_CODES = ("KRW", "USD", "EUR", "JPY", "GBP", "SGD", "AUD", "THB", "AED", "CHF",
-                  "CAD", "HKD", "TWD", "CNY", "NZD", "MXN", "IDR", "MYR", "PHP", "VND",
+                  "CAD", "HKD", "MOP", "TWD", "CNY", "NZD", "MXN", "IDR", "MYR", "PHP", "VND",
                   "INR", "BRL", "SEK", "NOK", "DKK", "PLN", "TRY", "ZAR")
 CURRENCY_PRIORITY = ("KRW", "USD", "EUR", "JPY", "GBP")
-_CODE_ALTERNATION = "|".join(CURRENCY_CODES)
-CODE_BEFORE_RE = re.compile(r"\b(" + _CODE_ALTERNATION + r")\s*([\d][\d,]*(?:\.\d+)?)")
+_CODE_ALTERNATION = "|".join((*CURRENCY_CODES, "KPW"))
+CODE_BEFORE_RE = re.compile(r"\b(" + _CODE_ALTERNATION + r")\s*\$?\s*([\d][\d,]*(?:\.\d+)?)")
 CODE_AFTER_RE = re.compile(r"([\d][\d,]*(?:\.\d+)?)\s*(" + _CODE_ALTERNATION + r")\b")
 SYMBOL_AMOUNT_RE = re.compile(r"([₩$€£¥฿₹₫])\s*([\d][\d,]*(?:\.\d+)?)")
 # 기호 하나가 여러 나라 화폐인 경우($·¥) — 확정 근거(선택된 통화 코드)가 있을 때만 정한다.
@@ -122,6 +122,7 @@ CURRENCY_NAMES = {
     "swiss franc": "CHF", "swiss francs": "CHF",
     "canadian dollar": "CAD", "canadian dollars": "CAD",
     "hong kong dollar": "HKD", "hong kong dollars": "HKD",
+    "macau pataca": "MOP", "macao pataca": "MOP", "macanese pataca": "MOP",
     "new taiwan dollar": "TWD", "new taiwan dollars": "TWD", "taiwan dollar": "TWD",
     "chinese yuan": "CNY", "yuan": "CNY", "renminbi": "CNY",
     "new zealand dollar": "NZD", "new zealand dollars": "NZD",
@@ -293,6 +294,9 @@ def currency_from_name(text: str | None) -> str | None:
     lowered = " ".join(str(text or "").split()).lower()
     if not lowered:
         return None
+    # Recognise unsupported KPW explicitly before the broader Korean won alias.
+    if re.search(r"\b(?:kpw|north korean won|dprk won)\b", lowered):
+        return "KPW"
     if lowered in CURRENCY_NAMES:
         return CURRENCY_NAMES[lowered]
     for name, code in CURRENCY_NAMES.items():
@@ -337,7 +341,7 @@ def label_currency_ok(label: str, currency: str | None) -> bool:
     "통화가 다른 화면을 KRW로 읽는" 문을 열어 두었다(2026-12-02 콘래드 서울 사고).
     """
     expected = str(currency or "").upper()
-    if not expected:
+    if expected not in CURRENCY_CODES:
         return False
     codes, symbols = label_currency_evidence(label)
     if codes:
@@ -360,7 +364,7 @@ def tax_currency_agrees(data: dict, currency: str | None) -> bool:
     문구가 없으면(현금 모드 화면이 덜 그려짐) 판단하지 않고 True — 라벨 근거가 최종 판정이다.
     """
     expected = str(currency or "").upper()
-    if not expected:
+    if expected not in CURRENCY_CODES:
         return False
     code = currency_from_name(data.get("taxCurrency"))
     if not code:
@@ -407,6 +411,8 @@ def krw_amount(amount, code: str | None, rate: float | None,
     if amount is None:
         return None
     code = str(code or "").upper() or None
+    if code not in CURRENCY_CODES:
+        return None
     if code == "KRW":
         return int(round(float(amount)))
     if not code or not rate or float(rate) <= 0:
@@ -695,6 +701,8 @@ def is_currency_select(item: dict) -> bool:
 def option_currency_code(value, label) -> str | None:
     """select option → 통화 코드. value 가 코드면 그대로, 아니면 label 에서 찾는다."""
     text = str(value or "").strip().upper()
+    if text == "KPW" or currency_from_name(label) == "KPW":
+        return None
     if text in CURRENCY_CODES:
         return text
     for token in re.findall(r"\b[A-Z]{3}\b", str(label or "").upper()):
@@ -771,7 +779,7 @@ def detect_cash_currency(data: dict) -> str | None:
     """
     from_name = currency_from_name(data.get("taxCurrency"))
     if from_name:
-        return from_name
+        return from_name if from_name in CURRENCY_CODES else None
     codes = set()
     for day in data.get("days") or []:
         label = str(day.get("label") or "")
@@ -780,7 +788,7 @@ def detect_cash_currency(data: dict) -> str | None:
         amount, code = parse_cash_amount(label, None)
         if amount is not None and code:
             codes.add(code)
-    return codes.pop() if len(codes) == 1 else None
+    return next(iter(codes)) if len(codes) == 1 and codes <= set(CURRENCY_CODES) else None
 
 
 # ───────────────────────────────────────────────────────── 환율(네트워크·캐시)
