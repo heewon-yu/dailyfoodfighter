@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const file=path.join(__dirname,"../assets/hotel-stay-v30.js");
+const file=path.join(__dirname,"../assets/hotel-stay-v31.js");
 const original=fs.readFileSync(file,"utf8");
 const entry=original.lastIndexOf('  if (document.readyState === "loading")');
 assert(entry>0);
@@ -43,6 +43,16 @@ const reward=stayRowsHtml(stayRows(dates,{"2027-06":{fresh:true,days:data}}),3,"
 assert.equal((reward.match(/숙박권 사용 불가/g)||[]).length,2);
 assert.match(reward,/스탠다드 객실.*숙박권 사용 가능/);
 assert.doesNotMatch(reward,/172,000P|현금가/);
+for (const size of ["1", "2", "3", "4"]) {
+  const html = stayRowsHtml(stayRows(dates,{"2027-06":{fresh:true,days:data}}),3,"weekend",size);
+  assert.equal((html.match(/숙박권 사용 불가/g)||[]).length,2);
+  assert.match(html,/스탠다드 객실 2인 기준/);
+  if (+size <= 2) assert.match(html,/숙박권 사용 가능/);
+  else {
+    assert.match(html,/인원 조건 확인/);
+    assert.doesNotMatch(html,/숙박권 사용 가능/);
+  }
+}
 const staleReward=stayRowsHtml(stayRows(dates,{"2027-06":{fresh:false,days:data}}),3,"weekend");
 assert.equal((staleReward.match(/숙박권 사용 미확인/g)||[]).length,3);
 const missing=stayRowsHtml(stayRows(dates,{"2027-06":{fresh:true,days:{}}}),3);

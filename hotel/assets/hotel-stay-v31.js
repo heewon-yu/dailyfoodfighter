@@ -816,17 +816,17 @@
 
   function initialStayRows(ctx) {
     var range = selectedRange(ctx);
-    return stayRowsHtml(stayRows(stayDates(range[0], range[1]), {}), nightCount(range[0], range[1]), ctx);
+    return stayRowsHtml(stayRows(stayDates(range[0], range[1]), {}), nightCount(range[0], range[1]), ctx, state[ctx].adults);
   }
 
-  function rewardEligibility(row) {
+  function rewardEligibility(row, adults) {
     if (!row.day || row.stale) return "숙박권 사용 미확인";
-    if (row.day.rewardType === "standard") return "숙박권 사용 가능";
+    if (row.day.rewardType === "standard") return Number(adults) > 2 ? "인원 조건 확인" : "숙박권 사용 가능";
     if (row.day.rewardType === "premium" || row.day.rewardType === "sold_out") return "숙박권 사용 불가";
     return "숙박권 사용 미확인";
   }
 
-  function stayRowsHtml(rows, nights, ctx) {
+  function stayRowsHtml(rows, nights, ctx, adults) {
     var weekend = ctx === "weekend";
     return '<p class="hcard__stay-title">' + (weekend ? "날짜별 숙박권 사용 여부" : "날짜별 1박 참고 요금") +
       (nights > rows.length ? " · 처음 " + rows.length + "박만 표시" : "") + '</p>' +
@@ -839,9 +839,9 @@
         return '<li data-night="' + esc(row.date) + '"><span><strong>' + esc(shortDate(row.date)) +
           ' → ' + end.m + '/' + end.d + '</strong> ' + esc(weekend && !row.day ? (row.label === "확인 중" ? "확인 중" : "객실 미확인") : row.label) +
           (row.stale ? ' <small>이전 조회</small>' : '') + '</span><span>' +
-          (weekend ? rewardEligibility(row) : price + ' · ' + cash) + '</span></li>';
+          (weekend ? rewardEligibility(row, adults) : price + ' · ' + cash) + '</span></li>';
       }).join("") + '</ul><p class="hcard__stay-note">' +
-      (weekend ? "실제 숙박권 사용 및 연박 가능 여부는 힐튼에서 확인하세요."
+      (weekend ? "숙박권은 스탠다드 객실 2인 기준입니다. 실제 사용 및 연박 가능 여부는 힐튼에서 확인하세요."
         : "연박 가능 여부·전체 요금은 힐튼 공식 조회에서 확인하세요.") + '</p>';
   }
 
@@ -851,7 +851,7 @@
     var place = cardEl && $("[data-stay]", cardEl);
     if (!place) return;
     var rows = stayRows(D1SYNC.dates, months);
-    place.innerHTML = stayRowsHtml(rows, nightCount(D1SYNC.checkIn, D1SYNC.checkOut), ctx);
+    place.innerHTML = stayRowsHtml(rows, nightCount(D1SYNC.checkIn, D1SYNC.checkOut), ctx, D1SYNC.adults);
     var cardState = state.cards[ctx] && state.cards[ctx][code];
     if (cardState) {
       cardState.standard = rows.some(function (r) { return r.day && !r.stale && r.day.rewardType === "standard"; });

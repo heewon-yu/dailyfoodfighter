@@ -5,7 +5,7 @@
  *
  * 확인하는 것
  *   · hotel-api.js 가 /api/hotel/latest 를 부르고(loadLatest) 실패하면 null 로 조용히 넘긴다.
- *   · hotel-stay-v30.js 가 스냅숏 시각과 D1 시각을 비교해 더 최근 것만 상단에 쓰고,
+ *   · hotel-stay-v31.js 가 스냅숏 시각과 D1 시각을 비교해 더 최근 것만 상단에 쓰고,
  *     더 이른 시각으로는 내리지 않는다(새로고침·폴링 순서가 뒤바뀌어도 기준 시각이 줄지 않는다).
  *   · 상단 표기(hero-stats 의 [data-asof], #data-status)와 가이드의 [data-observed-at] 이 같은 값을 쓴다.
  *   · 웹큐가 적재한 시각(freshness.collected_at)을 읽는 순간에도 상단이 같이 올라간다.
@@ -22,7 +22,7 @@ const repoRoot = path.resolve(here, '../..');
 const read = rel => fs.readFileSync(path.join(repoRoot, rel), 'utf8');
 
 const api = read('hotel/assets/hotel-api.js');
-const app = read('hotel/assets/hotel-stay-v30.js');
+const app = read('hotel/assets/hotel-stay-v31.js');
 const html = read('hotel/index.html');
 const endpoint = read('functions/api/hotel/latest.js');
 
@@ -38,7 +38,7 @@ has(endpoint, 'ORDER BY observed_at DESC', 'D1 은 최신 observed_at 1건만 �
 has(endpoint, 'LIMIT 1', '한 행으로 끊는다');
 has(endpoint, 'no-store, must-revalidate', '엣지·브라우저 캐시 금지');
 
-/* ---------------------------------------------------------- hotel-stay-v30.js */
+/* ---------------------------------------------------------- hotel-stay-v31.js */
 has(app, 'asOf: "",', 'state.asOf — 상단 기준 시각 보관');
 has(app, 'asOfLive: false', 'state.asOfLive — D1 반영 여부');
 has(app, 'function stampMs(stamp)', '시각 비교용 파서');
@@ -70,7 +70,7 @@ has(app, 'var clock = kstStamp(day.observedAt, true);', '카드 하단 D1 시각
 assert.equal(count(app, 'kstStamp(day.observedAt, true)'), 1, '카드 하단 표기는 한 곳에서만');
 
 /* ---------------------------------------------------------- index.html */
-has(html, '/hotel/assets/hotel-stay-v30.js', '호텔 연박 UI는 새 경로로 캐시 버스팅');
+has(html, '/hotel/assets/hotel-stay-v31.js', '호텔 연박 UI는 새 경로로 캐시 버스팅');
 has(html, '/hotel/assets/hotel-api.js?v=7', '호텔 데이터 JS 버전 지정');
 has(html, 'id="data-status"', '주의 문구의 기준 시각 자리');
 has(html, 'data-observed-at', '가이드 데이터 칸의 기준 시각 자리');

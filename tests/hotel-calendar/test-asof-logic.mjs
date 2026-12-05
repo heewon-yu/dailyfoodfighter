@@ -3,7 +3,7 @@
  *
  *   node tests/hotel-calendar/test-asof-logic.mjs
  *
- * hotel-stay-v30.js 안의 stampMs / asOfStamp / setAsOf 를 그대로 떼어 내 vm 에서 돌려,
+ * hotel-stay-v31.js 안의 stampMs / asOfStamp / setAsOf 를 그대로 떼어 내 vm 에서 돌려,
  * 스냅숏(06:00)과 D1(10:20) 중 더 최근 것만 상단에 쓰고 더 이른 시각으로는 내리지 않는지 본다.
  */
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
-const code = fs.readFileSync(path.join(repoRoot, 'hotel/assets/hotel-stay-v30.js'), 'utf8');
+const code = fs.readFileSync(path.join(repoRoot, 'hotel/assets/hotel-stay-v31.js'), 'utf8');
 
 /** `function name(...) { ... }` 본문을 중괄호 균형으로 떼어 낸다. */
 function extract(name) {
