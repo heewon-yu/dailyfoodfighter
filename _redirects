@@ -1,4 +1,5 @@
-/hotel/assets/hotel-app.js /hotel/assets/hotel-stay-v28.js 302
+/hotel/assets/hotel-stay-v28.js /hotel/assets/hotel-stay-v29.js 302
+/hotel/assets/hotel-app.js /hotel/assets/hotel-stay-v29.js 302
 # ── 카테고리 통합(2026-11-27) ─────────────────────────────────────
 # 기존 4개 카테고리를 '식재료 백과'(KO) / 'Food Guide'(EN) 한 페이지로 통합하고
 # 페이지 안에서 과일·채소 / 육류·수산 필터로 나눈다.

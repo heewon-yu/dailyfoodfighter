@@ -303,15 +303,15 @@
     return dates;
   }
 
-  function isMultiStay(ctx) {
+  function usesNightlyRows(ctx) {
     if (ctx !== "points" && ctx !== "weekend") return false;
     var range = selectedRange(ctx);
-    return !!(range[0] && range[1] && nightCount(range[0], range[1]) > 1);
+    return !!(range[0] && range[1] && (ctx === "weekend" || nightCount(range[0], range[1]) > 1));
   }
 
   function card(h, ctx) {
-    var multi = isMultiStay(ctx);
-    var badge = multi ? { cls: "badge--unknown", text: "날짜별 요금" } : ctx === "weekend"
+    var multi = usesNightlyRows(ctx);
+    var badge = multi ? { cls: "badge--unknown", text: ctx === "weekend" ? "숙박권 사용 여부" : "날짜별 요금" } : ctx === "weekend"
       ? { cls: "badge--unknown", text: "날짜 확인 중" }
       : badgeOf(h);
     var loc = (h.cityKo || h.city) + " · " + (h.countryKo || h.country);
@@ -372,7 +372,7 @@
         "</div>" +
         '<h3 class="hcard__name">' + esc(h.name) + "</h3>" +
         '<p class="hcard__loc">' + esc(loc) + "</p>" +
-        (multi ? '<div class="hcard__stay" data-stay aria-label="날짜별 1박 요금">' +
+        (multi ? '<div class="hcard__stay" data-stay aria-label="' + (ctx === "weekend" ? "날짜별 숙박권 사용 여부" : "날짜별 1박 요금") + '">' +
             initialStayRows(ctx) + '</div>'
           : '<div class="hcard__main"><div>' + pointsLine + '</div><div class="hcard__side">' + cashLine + vppLine + '</div></div>' +
             saveLine + '<p class="hcard__note">' + esc(noteBits.join(" · ")) + '</p>') +
@@ -428,7 +428,7 @@
       '<div class="result__summary">' + summaryChips("points") + "</div>" +
       '<div class="queue-banner" id="points-sync" role="status" aria-live="polite" hidden></div>' +
       '<div class="notice notice--amber"><span class="notice__icon" aria-hidden="true">!</span><div>' +
-        (isMultiStay("points") ? "날짜별 1박 참고값이에요. 연박 가능 여부와 전체 요금은 힐튼에서 확인해 주세요."
+        (usesNightlyRows("points") ? "날짜별 1박 참고값이에요. 연박 가능 여부와 전체 요금은 힐튼에서 확인해 주세요."
           : "스탠다드룸 매진 시 프리미엄·매진으로 표시되며, 현금가 미표시는 별도 조회가 필요한 상태예요.") +
       "</div></div>" +
       '<div class="cards' + (list.length === 1 ? " cards--single" : "") + '" id="points-cards">' +
@@ -492,7 +492,7 @@
       (excluded.length
         ? '<p class="hint">올인클루시브 등 숙박권 제외 유형 ' + excluded.length + "곳은 목록에서 제외했습니다.</p>"
         : "") +
-      (isMultiStay("weekend") ? '<p class="hint">표준 객실은 각 날짜의 1박 조회 기준입니다. 연박 가능 여부와 숙박권 사용은 힐튼에서 확인해 주세요.</p>'
+      (usesNightlyRows("weekend") ? '<p class="hint">스탠다드 객실은 각 날짜의 1박 조회 기준입니다. 연박 가능 여부와 숙박권 사용은 힐튼에서 확인해 주세요.</p>'
         : '<p class="hint">절약액은 30일 최저 현금가 기준이에요. 리조트피·도시세는 별도입니다.</p>');
 
     hydrateCalcs($("#weekend-result"));
@@ -525,7 +525,7 @@
   function setCardState(ctx, list, blankWeekend) {
     var map = {};
     list.forEach(function (h) {
-      if (blankWeekend || isMultiStay(ctx)) {
+      if (blankWeekend || usesNightlyRows(ctx)) {
         map[h.code] = { standard: false, points: null, cashKrw: null, hidden: false };
       } else {
         map[h.code] = {
@@ -543,9 +543,9 @@
     var map = state.cards[ctx] || {};
     var list = Object.keys(map).map(function (k) { return map[k]; }).filter(function (c) { return !c.hidden; });
     var standard = list.filter(function (c) { return c.standard; });
-    if (isMultiStay(ctx)) {
+    if (usesNightlyRows(ctx)) {
       return '<span class="sum-chip">하이엔드 <b>' + list.length + '</b>곳</span>' +
-        '<span class="sum-chip">표준 객실 확인 <b>' + standard.length + '</b>곳 (1박 기준)</span>';
+        '<span class="sum-chip">스탠다드 객실 확인 <b>' + standard.length + '</b>곳 (1박 기준)</span>';
     }
     if (ctx === "points") {
       var pts = list.map(function (c) { return c.points; }).filter(function (v) { return v != null; });
@@ -739,11 +739,11 @@
     D1SYNC.codes = list.map(function (h) { return h.code; });
     D1SYNC.tries = 0;
     D1SYNC.item = {};
-    D1SYNC.dates = isMultiStay(ctx) ? stayDates(checkIn, D1SYNC.checkOut) : [];
+    D1SYNC.dates = usesNightlyRows(ctx) ? stayDates(checkIn, D1SYNC.checkOut) : [];
     D1SYNC.months = Array.from(new Set(D1SYNC.dates.map(function (date) { return date.slice(0, 7); })));
     D1SYNC.codes.forEach(function (code) { D1SYNC.item[code] = { months: {} }; });
 
-    setSyncBox(ctx, D1SYNC.dates.length ? "날짜별 요금을 확인하고 있어요…" : D1SYNC.checkIn + " 달력을 D1에서 확인하고 있어요…", "loading");
+    setSyncBox(ctx, D1SYNC.dates.length ? "선택한 날짜를 확인하고 있어요…" : D1SYNC.checkIn + " 달력을 D1에서 확인하고 있어요…", "loading");
     runD1SyncPass(D1SYNC.token);
   }
 
@@ -798,13 +798,13 @@
   function showStayStatus(ctx, counts, finished) {
     var issues = counts.failed + counts.cooldown;
     var text = counts.waiting ? "조회 요청했습니다. 완료 시 자동 반영됩니다."
-      : finished ? (issues ? "일부 날짜를 확인하지 못했어요." : "날짜별 1박 참고값이에요. 연박 요금은 힐튼에서 확인해 주세요.")
-        : "날짜별 요금을 확인하고 있어요…";
+      : finished ? (issues ? "일부 날짜를 확인하지 못했어요." : (ctx === "weekend" ? "날짜별 숙박권 사용 여부를 확인했어요." : "날짜별 1박 참고값이에요. 연박 요금은 힐튼에서 확인해 주세요."))
+        : "선택한 날짜를 확인하고 있어요…";
     setSyncBox(ctx, text, issues ? "warn" : finished && !counts.waiting ? "ok" : "loading");
   }
 
   function stayRows(dates, months) {
-    var labels = { standard: "표준 객실", premium: "프리미엄만", sold_out: "매진" };
+    var labels = { standard: "스탠다드 객실", premium: "프리미엄만", sold_out: "매진" };
     return dates.map(function (date) {
       var month = months[date.slice(0, 7)] || {};
       var day = month.days && month.days[date];
@@ -816,11 +816,19 @@
 
   function initialStayRows(ctx) {
     var range = selectedRange(ctx);
-    return stayRowsHtml(stayRows(stayDates(range[0], range[1]), {}), nightCount(range[0], range[1]));
+    return stayRowsHtml(stayRows(stayDates(range[0], range[1]), {}), nightCount(range[0], range[1]), ctx);
   }
 
-  function stayRowsHtml(rows, nights) {
-    return '<p class="hcard__stay-title">날짜별 1박 참고 요금' +
+  function rewardEligibility(row) {
+    if (!row.day || row.stale) return "숙박권 사용 미확인";
+    if (row.day.rewardType === "standard") return "숙박권 사용 가능";
+    if (row.day.rewardType === "premium" || row.day.rewardType === "sold_out") return "숙박권 사용 불가";
+    return "숙박권 사용 미확인";
+  }
+
+  function stayRowsHtml(rows, nights, ctx) {
+    var weekend = ctx === "weekend";
+    return '<p class="hcard__stay-title">' + (weekend ? "날짜별 숙박권 사용 여부" : "날짜별 1박 참고 요금") +
       (nights > rows.length ? " · 처음 " + rows.length + "박만 표시" : "") + '</p>' +
       '<ul class="hcard__stay-list">' + rows.map(function (row) {
         var day = row.day || {};
@@ -829,9 +837,12 @@
         var checkout = addDays(row.date, 1);
         var end = parts(checkout);
         return '<li data-night="' + esc(row.date) + '"><span><strong>' + esc(shortDate(row.date)) +
-          ' → ' + end.m + '/' + end.d + '</strong> ' + esc(row.label) +
-          (row.stale ? ' <small>이전 조회</small>' : '') + '</span><span>' + price + ' · ' + cash + '</span></li>';
-      }).join("") + '</ul><p class="hcard__stay-note">연박 가능 여부·전체 요금은 힐튼 공식 조회에서 확인하세요.</p>';
+          ' → ' + end.m + '/' + end.d + '</strong> ' + esc(weekend && !row.day ? (row.label === "확인 중" ? "확인 중" : "객실 미확인") : row.label) +
+          (row.stale ? ' <small>이전 조회</small>' : '') + '</span><span>' +
+          (weekend ? rewardEligibility(row) : price + ' · ' + cash) + '</span></li>';
+      }).join("") + '</ul><p class="hcard__stay-note">' +
+      (weekend ? "실제 숙박권 사용 및 연박 가능 여부는 힐튼에서 확인하세요."
+        : "연박 가능 여부·전체 요금은 힐튼 공식 조회에서 확인하세요.") + '</p>';
   }
 
   function renderStay(ctx, code, months) {
@@ -840,7 +851,7 @@
     var place = cardEl && $("[data-stay]", cardEl);
     if (!place) return;
     var rows = stayRows(D1SYNC.dates, months);
-    place.innerHTML = stayRowsHtml(rows, nightCount(D1SYNC.checkIn, D1SYNC.checkOut));
+    place.innerHTML = stayRowsHtml(rows, nightCount(D1SYNC.checkIn, D1SYNC.checkOut), ctx);
     var cardState = state.cards[ctx] && state.cards[ctx][code];
     if (cardState) {
       cardState.standard = rows.some(function (r) { return r.day && !r.stale && r.day.rewardType === "standard"; });

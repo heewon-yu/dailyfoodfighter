@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const code = fs.readFileSync(new URL('../../hotel/assets/hotel-stay-v28.js', import.meta.url), 'utf8');
+const code = fs.readFileSync(new URL('../../hotel/assets/hotel-stay-v29.js', import.meta.url), 'utf8');
 const start = code.indexOf('function syncOneHotel(');
 const end = code.indexOf('/* ------------------------------------------------------------ directory */', start);
 assert.ok(start > 0 && end > start, 'date-search sync function exists');
@@ -61,7 +61,7 @@ assert.ok(!code.includes('observedAt || "").slice(0, 10)'),
 
 const html = fs.readFileSync(new URL('../../hotel/index.html', import.meta.url), 'utf8');
 has(html, 'data-observed-at', 'the footer uses the full reference stamp element');
-has(html, '/hotel/assets/hotel-stay-v28.js', 'nightly UI uses a fresh pathname, independent of query-string caching');
+has(html, '/hotel/assets/hotel-stay-v29.js', 'nightly UI uses a fresh pathname, independent of query-string caching');
 
 /* 죽은 live 모드 분기는 남기지 않는다. */
 assert.ok(!code.includes('mode === "live"'), 'no dead live-mode branch remains in the app');
