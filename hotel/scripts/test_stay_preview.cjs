@@ -1,0 +1,50 @@
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const file=path.join(__dirname,"../assets/hotel-app.js");
+const original=fs.readFileSync(file,"utf8");
+const entry=original.lastIndexOf('  if (document.readyState === "loading")');
+assert(entry>0);
+const ready=[];
+const place={innerHTML:""};
+const root={querySelector:()=>({querySelector:()=>place})};
+let queries=[],queue=[];
+const context={document:{querySelector:s=>s.endsWith("-cards")?root:null},
+  HotelApi:{pad:n=>String(n).padStart(2,"0"),loadCalendar:async p=>{queries.push(p.month);return fixtures[p.month];},
+    requestCalendar:async p=>{queue.push(p.month);return {status:"queued"};}
+  },Promise,Date,Set,Number,Math,Array,Object};
+vm.createContext(context);
+vm.runInContext(original.slice(0,entry)+'globalThis.checks={stayDates,stayRows,stayRowsHtml,syncStayHotel,D1SYNC,state};})();',context);
+const {stayDates,stayRows,stayRowsHtml,syncStayHotel,D1SYNC}=context.checks;
+const array=x=>JSON.parse(JSON.stringify(x));
+assert.deepEqual(array(stayDates("2028-02-28","2028-03-02")),["2028-02-28","2028-02-29","2028-03-01"]);
+assert.equal(stayDates("2027-06-01","2027-08-01").length,31);
+const dates=stayDates("2027-06-25","2027-06-28");
+const data={
+ "2027-06-25":{rewardType:"premium",points:172000},
+ "2027-06-26":{rewardType:"premium",points:245000},
+ "2027-06-27":{rewardType:"standard",points:46000},
+ "2027-06-28":{rewardType:"standard",points:1}
+};
+const output=stayRowsHtml(stayRows(dates,{"2027-06":{fresh:true,days:data}}),3);
+assert.match(output,/6\.25.*프리미엄만.*172,000P/);
+assert.match(output,/6\.26.*프리미엄만.*245,000P/);
+assert.match(output,/6\.27.*표준 객실.*46,000P/);
+assert.doesNotMatch(output,/6\.28|463,000|숙박권 가능/);
+assert.match(output,/현금가 미표시.*전체 요금은 힐튼 공식 조회/);
+const missing=stayRowsHtml(stayRows(dates,{"2027-06":{fresh:true,days:{}}}),3);
+assert.match(missing,/달력에 미표시/);
+assert.doesNotMatch(missing,/매진/);
+const fixtures={"2027-06":{freshness:{fresh:true},days:[{date:"2027-06-30",rewardType:"standard",points:46000,cashKrw:200000}]},
+"2027-07":{freshness:{fresh:false},days:[{date:"2027-07-01",rewardType:"premium",points:98000}]}};
+Object.assign(D1SYNC,{ctx:"points",token:1,adults:"2",month:"2027-06",checkIn:"2027-06-30",checkOut:"2027-07-02",
+ dates:stayDates("2027-06-30","2027-07-02"),months:["2027-06","2027-07"],item:{MFMCSCI:{months:{}}}});
+(async()=>{await syncStayHotel("MFMCSCI",1);await syncStayHotel("MFMCSCI",1);
+assert.deepEqual(queries,["2027-06","2027-07","2027-07"]);
+assert.deepEqual(queue,["2027-07"]);
+assert.match(place.innerHTML,/6\.30.*표준 객실.*46,000P.*₩200,000/);
+assert.match(place.innerHTML,/7\.1.*프리미엄만.*이전 조회.*98,000P/);
+console.log("PASS: Macau 3 nights, cross-month, dedupe, missing, leap day, no misleading total");})()
+.catch(err=>{console.error(err);process.exitCode=1;});
