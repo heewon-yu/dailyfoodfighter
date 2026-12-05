@@ -10454,13 +10454,13 @@
       "destination": "LAX",
       "departure_date": "2027-08-02",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:42:58.646Z"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T05:53:10.406Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10538,13 +10538,13 @@
       "destination": "LAX",
       "departure_date": "2027-08-05",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:42:58.646Z"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T05:53:10.406Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10594,13 +10594,13 @@
       "destination": "LAX",
       "departure_date": "2027-08-07",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:42:58.646Z"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T05:53:10.406Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10734,13 +10734,13 @@
       "destination": "LAX",
       "departure_date": "2027-08-12",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:42:58.646Z"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T05:53:10.406Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10818,13 +10818,13 @@
       "destination": "LAX",
       "departure_date": "2027-08-15",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:42:58.646Z"
+      "source_updated_at": "2026-12-05T01:30:00+09:00",
+      "collected_at": "2026-12-05T05:53:10.406Z"
     },
     {
       "program": "KE_SKYPASS",
