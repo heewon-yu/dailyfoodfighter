@@ -1735,3 +1735,14 @@ body {
   .tool-links__grid { grid-template-columns: 1fr; }
   .tool-links__desc { font-size: .78rem; }
 }
+
+/* 비교·보관 표(구매 기준형) — 첫 열 고정폭·우측 정렬 규칙에서 제외, 모바일은 가로 스크롤 */
+.post-content table.cmp { table-layout: auto; }
+.post-content table.cmp th:first-child { width: auto; white-space: nowrap; }
+.post-content table.cmp th:nth-child(n+2),
+.post-content table.cmp td:nth-child(n+2) { text-align: left; font-variant-numeric: normal; }
+@media (max-width: 640px) {
+  .post-content table.cmp { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .post-content table.cmp th:first-child { white-space: normal; }
+  .post-content table.cmp th, .post-content table.cmp td { white-space: normal; }
+}
