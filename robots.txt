@@ -2,11 +2,18 @@
 permalink: /robots.txt
 layout: null
 ---
+# 쓸모있는 모음.zip — https://dailyfoodfighter.com
+# 정책 기준일: 2026-12-05 (KST). 아래 4개 공식 문서를 직접 확인하고 토큰을 적었다.
+#   Google AI 최적화  https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+#   OpenAI 크롤러     https://developers.openai.com/api/docs/bots
+#   Anthropic 크롤러  https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+#   Perplexity 크롤러 https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+# 운영 원칙: 공개 정보 사이트이므로 검색·인용·학습 크롤러를 모두 허용한다(차단 규칙 없음).
+# 실측: 2026-12-05 위 토큰 14종으로 /, /robots.txt, /llms.txt, /air/, 대표 글을 요청 → 전부 HTTP 200.
+# AI 검색·답변엔진용 사이트 안내문: https://dailyfoodfighter.com/llms.txt
+
 User-agent: *
 Allow: /
-
-# AI 검색용 사이트 안내 문서 (서비스 목록·URL·데이터 특징)
-# https://dailyfoodfighter.com/llms.txt
 
 # 서브앱도 색인 허용 (2026-11-27) — 별도 차단 규칙 없이 전체 허용
 Allow: /map/
@@ -22,84 +29,109 @@ Allow: /macro/
 Allow: /ads.txt
 Allow: /app-ads.txt
 Allow: /sitemap.xml
+Allow: /robots.txt
 Allow: /llms.txt
 
-# Major Search Engine Crawlers
+# ── 검색엔진 ────────────────────────────────────────────────
+# Googlebot: 구글 검색·AI Overviews/AI Mode의 근거 페이지 수집 (색인 필수)
 User-agent: Googlebot
 Allow: /
 
+# Yeti: 네이버 검색 수집 로봇 / Daum·Daumoa: 다음·카카오 수집 로봇
 User-agent: Yeti
 Allow: /
 
 User-agent: Daum
 Allow: /
 
-# 다음·카카오 이미지/문서 수집 크롤러
 User-agent: Daumoa
 Allow: /
 
+# Bingbot: Bing 검색 및 Copilot 답변의 근거 수집
 User-agent: Bingbot
 Allow: /
 
-# AI Search & Retrieval Crawlers (ChatGPT Search, Perplexity, Claude, Apple, Google AI)
-User-agent: GPTBot
-Allow: /
-
+# ── AI 검색·인용 크롤러 (OpenAI) ────────────────────────────
+# OAI-SearchBot: ChatGPT 검색 결과에 사이트를 노출. 막으면 검색 답변에서 빠진다.
 User-agent: OAI-SearchBot
 Allow: /
 
+# GPTBot: 생성형 모델 학습용 수집. 검색 노출과 별개 설정이지만 우리는 허용.
+User-agent: GPTBot
+Allow: /
+
+# ChatGPT-User: 사용자가 질문할 때 그 요청으로 페이지를 방문(사용자 발동이라 robots 적용이 제한적).
 User-agent: ChatGPT-User
 Allow: /
 
+# ── AI 검색·인용 크롤러 (Anthropic) ─────────────────────────
+# Claude-SearchBot: Claude 검색 품질용 인덱싱 → 막으면 검색 노출·정확도 하락
 User-agent: Claude-SearchBot
 Allow: /
 
+# Claude-User: Claude 사용자가 질문할 때 페이지 접근
 User-agent: Claude-User
 Allow: /
 
+# ClaudeBot: 모델 학습용 수집. robots.txt에 직접 명시한 규칙이 우선 적용된다.
 User-agent: ClaudeBot
 Allow: /
 
+# anthropic-ai: 구 표기 토큰 (호환용)
 User-agent: anthropic-ai
 Allow: /
 
+# ── AI 검색·인용 크롤러 (Perplexity) ────────────────────────
+# PerplexityBot: Perplexity 검색 결과에 사이트 표시·링크 (학습용 아님)
 User-agent: PerplexityBot
 Allow: /
 
+# Perplexity-User: 사용자 질문 시 해당 페이지만 방문. 문서상 "일반적으로 robots.txt를 무시"한다.
 User-agent: Perplexity-User
 Allow: /
 
+# ── 기타 AI·확장 크롤러 ────────────────────────────────────
+# Google-Extended: 구글 생성형 AI 학습·grounding 제어 토큰 (허용)
 User-agent: Google-Extended
 Allow: /
 
+# Applebot / Applebot-Extended: Apple 검색·Siri·Apple Intelligence
 User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
+# Amazonbot: Alexa·Amazon 검색 / meta-externalagent: Meta AI / CCBot: Common Crawl
 User-agent: Amazonbot
 Allow: /
 
 User-agent: meta-externalagent
 Allow: /
 
+User-agent: CCBot
+Allow: /
+
+# MistralAI-User: Mistral 사용자 요청 / cohere-ai: Cohere 수집
 User-agent: MistralAI-User
 Allow: /
 
+User-agent: cohere-ai
+Allow: /
+
+# Google-CloudVertexBot: Vertex AI 검색 그라운딩 / DuckDuckBot: DuckDuckGo
 User-agent: Google-CloudVertexBot
 Allow: /
 
 User-agent: DuckDuckBot
 Allow: /
 
-User-agent: CCBot
-Allow: /
+# 참고(미기재 토큰):
+#  - OAI-AdsBot: ChatGPT 광고 랜딩 검증용. 광고를 집행하지 않아 기재하지 않는다.
+#  - Claude-Agent: Anthropic 에이전트 브라우저(크롤러 아님). 기본 허용 상태이며 별도 규칙이 필요 없다.
+#  - robots.txt 변경 반영은 OpenAI·Perplexity 모두 최대 약 24시간이 걸린다.
 
-User-agent: cohere-ai
-Allow: /
-
-# Sitemaps & RSS Feeds
+# ── 사이트맵·RSS ───────────────────────────────────────────
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
 Sitemap: {{ '/feed.xml' | absolute_url }}
 Sitemap: {{ '/feed-ko.xml' | absolute_url }}

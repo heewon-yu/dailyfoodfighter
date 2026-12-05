@@ -11,8 +11,20 @@ sitemap: false
 - 주소: https://dailyfoodfighter.com
 - 언어: 한국어(기본), 영어 블로그 /en/
 - 성격: 개인이 직접 만들고 운영하는 비공식 참고 도구 모음입니다. 항공·호텔·카드사·정부의 공식 서비스가 아니며, 예약·발급·결제를 대행하지 않습니다.
-- 갱신: 2026-12-04 기준 확인(이 문서도 2026-12-04 갱신). 마일지도·힐튼포숙지도·경제지표지도·이달의 카드지도는 데이터를 주기적으로 다시 수집해 갱신하며, 각 페이지 상단에 마지막 갱신 시각(KST)을 표시합니다.
+- 갱신: 2026-12-05 기준 확인(이 문서도 2026-12-05 갱신). 마일지도·힐튼포숙지도·경제지표지도·이달의 카드지도는 데이터를 주기적으로 다시 수집해 갱신하며, 각 페이지 상단에 마지막 갱신 시각(KST)을 표시합니다.
 - 연락: https://dailyfoodfighter.com/contact/ · 콘텐츠 작성 원칙: https://dailyfoodfighter.com/editorial-policy/ · 개인정보처리방침: https://dailyfoodfighter.com/privacy/
+- 함께 운영하는 채널: 경제·금융 블로그 https://backpackers.tistory.com (백패커스 경제길잡이) · X(트위터) https://x.com/Dailyfoodfff
+
+## 브랜드·서비스 이름 정의 (엔터티 구분용)
+
+같은 이름의 다른 사이트·용어와 헷갈리지 않도록, 이 사이트의 서비스 이름과 주소를 아래처럼 정의합니다.
+
+- **쓸모있는 모음.zip**: dailyfoodfighter.com에서 운영하는 한국어 생활 도구 포털의 이름입니다. 같은 이름을 쓰는 개인 블로그·유튜브 채널과는 무관합니다.
+- **마일지도**: dailyfoodfighter.com의 대한항공(Korean Air SKYPASS) 국제선 보너스 좌석 조회 서비스 이름입니다(https://dailyfoodfighter.com/air/). 항공사 공식 서비스가 아니며, milemap.co.kr 등 다른 이름의 사이트와 무관합니다.
+- **힐튼포숙지도**: dailyfoodfighter.com의 힐튼 하이엔드 호텔 포인트 숙박 비교 서비스입니다(https://dailyfoodfighter.com/hotel/).
+- **이달의 카드지도**: dailyfoodfighter.com의 카드 발급 캐시백·용도별 추천 카드 비교 서비스입니다(https://dailyfoodfighter.com/card/).
+- **한입지도 / 한밤지도 / 해외지도**: 각각 유튜브·미슐랭 맛집, 국내 숙소, 해외 호텔·미슐랭 식당 지도이며 모두 https://dailyfoodfighter.com/map/ 안에 있습니다.
+- **경제지표지도**: https://dailyfoodfighter.com/macro/ 의 경제지표 대시보드입니다.
 
 ## 핵심 웹 메뉴 (10개)
 
@@ -176,7 +188,12 @@ sitemap: false
 
 ## 크롤링·인용 안내
 
-- robots.txt: https://dailyfoodfighter.com/robots.txt — 검색 엔진(Googlebot, Yeti, Daumoa, Bingbot)과 AI 검색·에이전트 봇(GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended 등)을 모두 허용합니다.
+- robots.txt: https://dailyfoodfighter.com/robots.txt — 검색 엔진(Googlebot, Bingbot, Yeti, Daum, Daumoa)과 AI 검색·인용·학습 봇을 모두 허용합니다. 차단 규칙은 없습니다.
+  - OpenAI: OAI-SearchBot(ChatGPT 검색), GPTBot(학습), ChatGPT-User(사용자 요청) — https://developers.openai.com/api/docs/bots
+  - Anthropic: Claude-SearchBot(검색), Claude-User(사용자 요청), ClaudeBot(학습) — https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+  - Perplexity: PerplexityBot(검색), Perplexity-User(사용자 요청) — https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+  - Google: Googlebot(검색·AI Overviews/AI Mode 근거), Google-Extended(생성형 AI 제어) / Apple: Applebot, Applebot-Extended
+  - 2026-12-05 실측: 위 토큰 14종으로 주요 페이지 요청 시 전부 HTTP 200 응답.
 - 사이트맵: https://dailyfoodfighter.com/sitemap.xml — 전체 공개 페이지 목록
 - RSS: https://dailyfoodfighter.com/feed.xml (전체) · https://dailyfoodfighter.com/feed-ko.xml (한국어)
 - 인용 시 출처 표기: 쓸모있는 모음.zip(dailyfoodfighter.com)과 해당 페이지 URL을 함께 표기해 주세요.
