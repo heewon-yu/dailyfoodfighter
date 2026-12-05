@@ -317,8 +317,8 @@ map_overseas:
 hotel_points:
   service: "힐튼포숙지도"
   eyebrow: "Hilton Honors 포인트 숙박"
-  heading: "힐튼 포인트 숙박 조회와 힐튼 포인트 가치 계산"
-  intro: "힐튼포숙지도(dailyfoodfighter.com/hotel/)에서 월도프 아스토리아·콘래드·LXR 호텔의 힐튼 포인트 숙박가와 현금가를 비교하고, 같은 날짜 조건에서 힐튼 포인트 가치(Honors 1포인트)를 한 번에 확인하세요."
+  heading: "힐튼 아너스 포인트 숙박 조회와 1포인트 가치 계산 — 콘래드·월도프 아스토리아·LXR"
+  intro: "힐튼포숙지도(dailyfoodfighter.com/hotel/)에서 콘래드·월도프 아스토리아·LXR 호텔의 힐튼 아너스(Hilton Honors) 포인트 숙박가와 세금 포함 현금가를 비교하고, 같은 날짜 조건에서 힐튼 1포인트 가치를 한 번에 확인하세요. 포인트 숙박 달력으로 날짜별 Standard·Premium 여부도 볼 수 있습니다."
   action_label: "힐튼 포인트 숙박 조회"
   action_url: "/hotel/#points"
   notice: "표시된 포인트와 현금가는 관측 시점의 참고값이며 선택한 날짜의 실시간 요금이 아닙니다. 예약 전 힐튼 공식 예약 화면에서 Standard/Premium 라벨과 세금 포함 총액을 확인하세요."
@@ -401,6 +401,8 @@ hotel_points:
       answer: "브랜드보다 개별 호텔의 현금가가 더 큰 변수입니다. 관측 기준 1포인트 가치 상위권은 대부분 월도프 아스토리아 리조트였고, 도심 콘래드는 5원대 중반이 많았습니다."
     - question: "포인트가 모자라면 일부만 결제할 수 있나요?"
       answer: "힐튼 Honors는 포인트와 현금을 섞는 결제 방식을 운영합니다. 가능 여부와 비율은 예약 화면에서 확인해야 하며, 이 사이트는 그 조건을 대신 계산하지 않습니다."
+    - question: "콘래드·월도프 아스토리아 포인트 숙박은 어떻게 비교하나요?"
+      answer: "포인트 숙박 탭에서 도시를 고르면 콘래드·월도프 아스토리아·LXR 호텔의 필요 포인트와 세금 포함 현금가, 1포인트 가치(원/P)가 나란히 표시됩니다. 브랜드로 좁혀 볼 수 있고, 포인트 숙박 달력에서 날짜별 Standard·Premium·매진 여부를 확인할 수 있습니다."
   related:
     - label: "힐튼 주말숙박권 가능 호텔"
       url: "/hotel/weekend-reward/"
@@ -410,8 +412,8 @@ hotel_points:
 hotel_weekend:
   service: "힐튼포숙지도"
   eyebrow: "Free Night Reward"
-  heading: "힐튼 주말숙박권 · 힐튼 숙박권 사용 가능 호텔"
-  intro: "힐튼포숙지도(dailyfoodfighter.com/hotel/)에서 금·토·일 숙박 기준 힐튼 주말숙박권(Standard Room Reward)을 쓸 수 있는 월도프 아스토리아·콘래드·LXR 호텔을 찾고, 힐튼 숙박권 조건을 공식 예약 화면에서 최종 확인하세요."
+  heading: "힐튼 무료숙박권(FNC)·힐튼 주말숙박권 사용 가능 호텔"
+  intro: "힐튼포숙지도(dailyfoodfighter.com/hotel/)에서 금·토·일 숙박 기준 힐튼 주말숙박권(롯데 힐튼 아멕스 등 국내 제휴카드, Standard Room Reward)과 힐튼 무료숙박권(FNC)을 쓸 수 있는 콘래드·월도프 아스토리아·LXR 호텔을 찾고, 힐튼 숙박권 조건을 공식 예약 화면에서 최종 확인하세요."
   action_label: "주말숙박권 호텔 조회"
   action_url: "/hotel/#weekend"
   notice: "주말숙박권 사용 조건은 발급 카드사와 힐튼 Honors 약관에 따라 달라집니다. 이 페이지의 분류는 관측 시점 기준이며 사용 가능 여부를 보장하지 않습니다."
@@ -502,6 +504,10 @@ hotel_weekend:
       answer: "1박 단위 사용이 원칙이며 연속 숙박을 원하면 박 수만큼 숙박권이 필요합니다. 연박 가능 여부는 힐튼 예약 화면과 카드사 약관을 확인하세요."
     - question: "리조트피나 조식도 포함되나요?"
       answer: "숙박권은 객실 1박을 대신하며 리조트피·도시세·조식 등은 별도로 결제하는 경우가 많습니다. 호텔별 부과 항목을 예약 전에 확인하세요."
+    - question: "힐튼 아멕스·롯데 힐튼 아멕스 주말숙박권도 조회할 수 있나요?"
+      answer: "네. 힐튼 아멕스 카드와 국내 제휴카드(롯데 힐튼 아멕스 등)로 받는 주말숙박권을 같은 기준으로 확인합니다. 주말숙박권 탭에서 도시와 금·토·일 체크인 날짜를 고르면 Standard Room Reward가 열린 호텔이 표시되며, 카드별 블랙아웃·연간 한도는 카드사 약관에서 확인하세요."
+    - question: "힐튼 FNC(무료숙박권)가 무엇인가요?"
+      answer: "힐튼 FNC는 Free Night Certificate의 약자로 힐튼 Honors 무료숙박권을 뜻합니다. Standard Room Reward 1박에 쓰는 것이 기본이고 요일 제한은 없지만, Premium Room Reward만 열린 날에는 쓸 수 없습니다. 사용 기한과 양도 조건은 숙박권을 받은 카드·프로모션 약관을 따릅니다."
   related:
     - label: "힐튼 포인트 숙박 조회"
       url: "/hotel/points-stay/"
