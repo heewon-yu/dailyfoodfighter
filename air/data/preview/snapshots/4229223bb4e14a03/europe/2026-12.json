@@ -4490,13 +4490,13 @@
       "destination": "BUD",
       "departure_date": "2026-12-10",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T05:58:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T05:20:36.171Z"
     },
     {
       "program": "KE_SKYPASS",
