@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Bellflower Root (Doraji) Benefits, Calories & Cough Tea"
-date: 2026-12-07 06:00:00 +0900
-last_modified_at: 2026-12-07 06:25:00 +0900
+date: 2026-12-07 05:47:00 +0900
+last_modified_at: 2026-12-07 06:20:00 +0900
 lang: en
 category: "Vegetables"
 tags: [Immunity & Energy, Cooking & Storage]

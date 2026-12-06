@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Octopus (Nakji) Benefits, Calories & How Long to Boil"
-date: 2026-12-07 06:03:00 +0900
-last_modified_at: 2026-12-07 06:25:00 +0900
+date: 2026-12-07 05:50:00 +0900
+last_modified_at: 2026-12-07 06:20:00 +0900
 lang: en
 category: "Seafood"
 tags: [High Protein, Cooking & Storage]
