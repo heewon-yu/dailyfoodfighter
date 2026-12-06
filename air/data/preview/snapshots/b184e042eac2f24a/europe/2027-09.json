@@ -5526,13 +5526,13 @@
       "destination": "AMS",
       "departure_date": "2027-09-18",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-03T01:30:00+09:00",
-      "collected_at": "2026-12-03T08:56:47.650Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T07:45:48.189Z"
     },
     {
       "program": "KE_SKYPASS",
