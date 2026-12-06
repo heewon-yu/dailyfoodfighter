@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "굴비 보관법"
+title: "굴비 보관법과 칼로리, 받은 날 할 일"
 date: 2026-12-06 06:05:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 lang: ko

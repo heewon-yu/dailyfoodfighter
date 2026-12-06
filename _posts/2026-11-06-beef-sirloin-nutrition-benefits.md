@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "소고기 등심 굽기"
+title: "소고기 등심 칼로리와 단백질, 헴철 흡수까지"
 date: 2026-11-06 08:00:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

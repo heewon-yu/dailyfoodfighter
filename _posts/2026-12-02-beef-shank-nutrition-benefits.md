@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "사태 삶는 시간"
+title: "사태 칼로리와 단백질, 삶는 시간"
 date: 2026-12-02 00:05:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 category: "육류"

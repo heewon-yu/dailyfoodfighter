@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "귤 하루 몇 개"
+title: "귤 칼로리와 효능, 하루에 몇 개가 적당할까"
 date: 2026-11-16 22:30:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

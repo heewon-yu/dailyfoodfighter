@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "감자 식히는 팁"
+title: "감자 칼로리와 효능, 식히면 달라지는 전분"
 date: 2026-11-27 08:00:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "문어 삶는 법"
+title: "문어 칼로리와 효능, 삶는 법과 단백질"
 date: 2026-11-27 08:05:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

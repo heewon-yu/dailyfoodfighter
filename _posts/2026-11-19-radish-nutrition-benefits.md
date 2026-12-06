@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "무즙 기침에 좋나"
+title: "무 효능과 칼로리, 무즙이 기침에 좋은 이유"
 date: 2026-11-19 07:45:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

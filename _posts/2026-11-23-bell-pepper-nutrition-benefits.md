@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "파프리카 고르기"
+title: "파프리카 칼로리와 효능, 고르는 법과 비타민C"
 date: 2026-11-23 07:45:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

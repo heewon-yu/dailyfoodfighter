@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "콜리플라워 삶는 팁"
+title: "콜리플라워 칼로리와 효능, 삶는 법과 영양"
 date: 2026-11-25 07:45:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

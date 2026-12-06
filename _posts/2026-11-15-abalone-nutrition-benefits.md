@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "전복 손질과 삶기"
+title: "전복 효능과 칼로리, 손질과 삶는 시간"
 date: 2026-11-15 08:00:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

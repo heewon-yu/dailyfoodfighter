@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "다시마 육수 팁"
+title: "다시마 칼로리와 효능, 육수 내는 법과 요오드"
 date: 2026-11-25 07:45:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

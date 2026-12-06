@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "황태 해장국 팁"
+title: "황태 효능과 칼로리, 해장국 끓이는 법"
 date: 2026-12-01 07:52:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 category: "수산물"

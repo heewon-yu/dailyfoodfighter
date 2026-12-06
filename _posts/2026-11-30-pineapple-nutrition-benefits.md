@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "파인애플 연육 팁"
+title: "파인애플 칼로리와 효능, 연육 효과의 이유"
 date: 2026-11-30 07:40:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 category: "과일"

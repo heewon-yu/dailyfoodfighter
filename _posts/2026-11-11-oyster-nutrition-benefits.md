@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "굴 아연 섭취 팁"
+title: "굴 효능과 칼로리, 아연 하루 권장량과 주의점"
 date: 2026-11-11 08:00:00 +0900
 last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "딸기 씻는 법"
+title: "딸기 칼로리와 효능, 씻는 법이 영양을 지킨다"
 date: 2026-11-14 08:00:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "유자차 당 줄이기"
+title: "유자차 칼로리와 효능, 당 줄이는 법"
 date: 2026-11-22 07:40:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

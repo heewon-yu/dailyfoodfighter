@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "연근 데치는 팁"
+title: "연근 효능과 칼로리, 데치는 법"
 date: 2026-11-21 07:40:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

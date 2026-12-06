@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "고구마 칼로리 차이"
+title: "고구마 칼로리와 효능, 생것과 군것의 차이"
 date: 2026-11-14 08:00:00 +0900
 last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko

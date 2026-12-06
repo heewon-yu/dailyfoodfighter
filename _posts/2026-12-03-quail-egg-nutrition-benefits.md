@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "메추리알 삶는 시간"
+title: "메추리알 칼로리와 단백질, 삶는 시간"
 date: 2026-12-03 07:20:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 category: "육류"

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "오징어 데치는 팁"
+title: "오징어 칼로리와 효능, 데치는 시간과 아연"
 date: 2026-11-13 08:00:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

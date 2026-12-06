@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "혈당 낮추는 음식"
+title: "혈당 낮추는 음식, GI·GL 비교표"
 date: 2026-11-16 08:06:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "레몬즙만 짜면 손해"
+title: "레몬 효능과 칼로리, 즙만 짜면 손해인 이유"
 date: 2026-11-28 07:40:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

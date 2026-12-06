@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "김 요오드 주의"
+title: "김 칼로리와 효능, 요오드 과다 섭취 주의"
 date: 2026-11-16 22:50:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "사골 맑게 우리기"
+title: "사골 칼로리와 효능, 맑게 우리는 법과 단백질"
 date: 2026-11-15 15:45:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

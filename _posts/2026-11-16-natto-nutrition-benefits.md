@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "낫토 제대로 먹기"
+title: "낫토 효능과 칼로리, 제대로 먹는 법"
 date: 2026-11-16 22:38:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

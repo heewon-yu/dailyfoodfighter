@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "체리 수면 효과"
+title: "체리 효능과 칼로리, 수면에 도움이 되는 이유"
 date: 2026-11-16 22:42:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

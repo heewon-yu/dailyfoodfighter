@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "청경채 볶는 순서"
+title: "청경채 칼로리와 효능, 볶는 순서와 영양"
 date: 2026-12-02 07:20:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 category: "채소"

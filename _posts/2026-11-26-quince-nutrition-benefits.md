@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "모과 못 먹는 이유"
+title: "모과 효능과 칼로리, 생으로 못 먹는 이유"
 date: 2026-11-26 07:45:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "비트 혈압 효과"
+title: "비트 효능과 칼로리, 혈압에 좋은 이유와 먹는 법"
 date: 2026-11-15 15:30:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: ko

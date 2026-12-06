@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "게장 덜 짜게 먹기"
+title: "꽃게 칼로리와 효능, 게장 짜지 않게 먹는 법"
 date: 2026-11-23 07:40:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

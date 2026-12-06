@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "미나리 데치는 법"
+title: "미나리 효능과 칼로리, 데치는 법"
 date: 2026-12-01 07:38:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 category: "채소"

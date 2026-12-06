@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "단백질 많은 음식"
+title: "단백질 많은 음식 순위, 100g당 함량 TOP 10"
 date: 2026-11-16 08:05:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "수박 고르는 법"
+title: "수박 칼로리와 효능, 고르는 법"
 date: 2026-12-03 07:20:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 category: "과일"

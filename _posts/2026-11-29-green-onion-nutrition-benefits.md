@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "대파 향 살리는 법"
+title: "대파 칼로리와 효능, 향 살리는 법과 비타민K"
 date: 2026-11-29 07:20:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 category: "채소·야채"

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "두부 칼로리 얼마"
+title: "두부 칼로리와 단백질, 반 모·한 모 기준 정리"
 date: 2026-11-11 08:00:00 +0900
 last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko

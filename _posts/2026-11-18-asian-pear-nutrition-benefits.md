@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "배즙 하루 얼마"
+title: "배 칼로리와 효능, 배즙 하루 섭취량"
 date: 2026-11-18 07:50:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

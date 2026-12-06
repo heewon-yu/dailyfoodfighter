@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "노화 막는 음식 팁"
+title: "노화 막는 음식, 항산화 성분 순위와 실제 근거"
 date: 2026-11-16 08:08:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

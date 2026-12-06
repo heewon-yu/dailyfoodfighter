@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "키위 변비 효과"
+title: "키위 효능과 칼로리, 변비에 좋은 이유"
 date: 2026-11-16 07:55:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

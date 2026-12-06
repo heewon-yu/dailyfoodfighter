@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "배추 하루 몇 장"
+title: "배추 칼로리와 효능, 하루에 몇 장이 적당할까"
 date: 2026-11-17 08:00:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

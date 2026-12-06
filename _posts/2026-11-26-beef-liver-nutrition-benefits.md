@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "쇠간 과다 주의"
+title: "소간 칼로리와 효능, 철분과 비타민A 과다 주의"
 date: 2026-11-26 07:50:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

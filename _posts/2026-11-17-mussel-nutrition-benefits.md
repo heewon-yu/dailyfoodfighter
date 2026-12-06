@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "홍합 철분 효능"
+title: "홍합 효능과 칼로리, 철분 함량과 주의점"
 date: 2026-11-17 08:04:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

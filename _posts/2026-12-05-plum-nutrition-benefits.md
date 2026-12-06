@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "건자두 변비 팁"
+title: "건자두 효능과 칼로리, 변비에 좋은 이유"
 date: 2026-12-05 07:40:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 lang: ko

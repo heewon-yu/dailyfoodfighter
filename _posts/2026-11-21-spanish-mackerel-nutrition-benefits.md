@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "삼치 굽기 팁"
+title: "삼치 칼로리와 효능, 굽는 법과 DHA"
 date: 2026-11-21 07:50:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

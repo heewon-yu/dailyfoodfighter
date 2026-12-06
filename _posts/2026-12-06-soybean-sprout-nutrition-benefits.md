@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "콩나물국 끓이는 법"
+title: "콩나물국 끓이는 법, 비린내 잡는 순서"
 date: 2026-12-06 06:00:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 lang: ko

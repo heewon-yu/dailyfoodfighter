@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "양고기 냄새 잡기"
+title: "양고기 칼로리와 효능, 냄새 잡는 법"
 date: 2026-11-30 07:50:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 category: "육류·단백질"

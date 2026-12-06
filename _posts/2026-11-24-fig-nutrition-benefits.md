@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "무화과 변비 효과"
+title: "무화과 효능과 칼로리, 변비에 좋은 이유"
 date: 2026-11-24 07:40:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "감 변비 논란 정리"
+title: "감 칼로리와 효능, 변비 논란 정리"
 date: 2026-11-16 22:34:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

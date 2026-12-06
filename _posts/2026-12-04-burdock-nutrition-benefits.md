@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "우엉 갈변 막는 법"
+title: "우엉 효능과 칼로리, 갈변 막는 법"
 date: 2026-12-04 07:40:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 lang: ko

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "서리태 불리기 팁"
+title: "서리태 효능과 칼로리, 불리는 법과 단백질"
 date: 2026-11-24 07:42:00 +0900
 last_modified_at: 2026-12-06 10:10:00 +0900
 lang: ko

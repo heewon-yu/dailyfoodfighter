@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "삼겹살 굽는 법"
+title: "삼겹살 칼로리와 단백질, 굽는 법과 기름 제거"
 date: 2026-11-20 06:10:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

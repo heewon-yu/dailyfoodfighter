@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "새우 먹어도 되나"
+title: "새우 칼로리와 효능, 콜레스테롤 걱정과 아연"
 date: 2026-11-09 08:00:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

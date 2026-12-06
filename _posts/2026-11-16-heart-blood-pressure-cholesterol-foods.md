@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "혈압 내리는 음식"
+title: "혈압 내리는 음식, 칼륨과 나트륨 균형 정리"
 date: 2026-11-16 08:09:00 +0900
 last_modified_at: 2026-12-06 09:45:00 +0900
 lang: ko

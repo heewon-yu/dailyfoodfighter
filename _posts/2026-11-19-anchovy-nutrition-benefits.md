@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "멸치 육수 내기"
+title: "멸치 칼로리와 효능, 육수 내는 법과 칼슘"
 date: 2026-11-19 07:50:00 +0900
 last_modified_at: 2026-12-06 10:05:00 +0900
 lang: ko

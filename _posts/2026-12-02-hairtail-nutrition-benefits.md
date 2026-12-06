@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "갈치 바삭하게 굽기"
+title: "갈치 칼로리와 효능, 바삭하게 굽는 법"
 date: 2026-12-02 07:30:00 +0900
 last_modified_at: 2026-12-06 10:35:00 +0900
 category: "수산물"

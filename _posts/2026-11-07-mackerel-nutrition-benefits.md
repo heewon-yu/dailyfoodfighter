@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "고등어 굽기 팁"
+title: "고등어 칼로리와 오메가3, 굽기와 EPA·DHA 함량"
 date: 2026-11-07 14:30:00 +0900
 last_modified_at: 2026-12-06 08:20:00 +0900
 lang: ko
