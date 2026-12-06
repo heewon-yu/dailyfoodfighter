@@ -2,10 +2,10 @@
 layout: post
 title: "Oyster Benefits, Calories & Zinc Content"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Oyster Benefits, Oyster Calories, Oyster Nutrition, Zinc, Iron]
+tags: [Liver Health, Vitamins & Minerals]
 description: "Oyster benefits and calories: 68 kcal, 7.1 g protein, 16.6 mg zinc and 5.1 mg iron per 100 g. Why oysters rank first for zinc, plus norovirus cautions."
 permalink: /en/posts/oyster-nutrition-benefits/
 image: "/assets/images/oyster.jpg"

@@ -2,10 +2,10 @@
 layout: post
 title: "아스파라거스 효능과 칼로리, 영양성분과 먹는 법"
 date: 2026-11-16 22:46:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [아스파라거스, 아스파라거스효능, 엽산, 이눌린, 글루타치온]
+tags: [비타민·미네랄, 장건강]
 description: "아스파라거스 100g은 20kcal·엽산 52µg·식이섬유 2.1g입니다. 5~6줄기(100g)가 20kcal로, 프리바이오틱 이눌린과 글루타치온·아스파라긴산의 근거와 조리법을 정리했습니다."
 permalink: /posts/asparagus-nutrition-benefits/
 image: "/assets/images/asparagus.jpg"

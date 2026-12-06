@@ -2,11 +2,11 @@
 layout: post
 title: "콩나물국 끓이는 법, 비린내 잡는 순서"
 date: 2026-12-06 06:00:00 +0900
-last_modified_at: 2026-12-06 10:35:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소·야채"
-tags: [콩나물국, 콩나물, 콩나물비린내, 콩나물삶기, 콩나물효능]
-description: "콩나물국이 비린 이유는 오래 끓이고 뚜껑을 덮었기 때문입니다. 멸치·다시마 육수를 먼저 내고 콩나물은 뚜껑 열고 4분, 간은 마지막 1분에. 콩나물 100g 영양과 칼륨 주의점."
+tags: [조리·보관, 한식]
+description: "콩나물국이 비린 이유는 오래 끓이거나 뚜껑을 덮었기 때문입니다. 멸치·다시마 육수를 10분 우려내고 콩나물은 뚜껑 열고 4분, 간은 마지막 1분에. 콩나물 100g은 43kcal·단백질 4.66g·칼륨 218mg입니다."
 permalink: /posts/soybean-sprout-nutrition-benefits/
 image: "/assets/images/soybean-sprout.jpg"
 nutrition:

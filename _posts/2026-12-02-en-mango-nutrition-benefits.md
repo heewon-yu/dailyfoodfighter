@@ -2,10 +2,10 @@
 layout: post
 title: "Mango Benefits, Calories & How to Ripen"
 date: 2026-12-02 00:10:00 +0900
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Mango Benefits, Mango Calories, Mango Nutrition, Ripening, Vitamin C]
+tags: [Cooking & Storage, Blood Sugar]
 description: "Mango benefits and calories: 60 kcal and 0.82 g protein per 100 g. Why a hard mango will not ripen in the fridge, and the 18°C method at home."
 permalink: /en/posts/mango-nutrition-benefits/
 image: "/assets/images/mango.jpg"

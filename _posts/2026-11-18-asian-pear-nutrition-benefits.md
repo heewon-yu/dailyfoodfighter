@@ -2,11 +2,11 @@
 layout: post
 title: "배 칼로리와 효능, 배즙 하루 섭취량"
 date: 2026-11-18 07:50:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [배, 배칼로리, 배즙효능, 소르비톨, 식이섬유]
-description: "배 100g은 45kcal·당류 7g·식이섬유 1.7g입니다. 배즙 하루 적정량, 소르비톨이 변비와 설사에 미치는 영향, 기침에 좋다는 근거의 실제 수준까지 정리했습니다."
+tags: [장건강, 조리·보관]
+description: "배 100g은 45kcal·당류 7.0g·식이섬유 1.7g·칼륨 130mg입니다. 소르비톨이 변비에는 도움이 되고 과민성대장증후군에는 부담이 될 수 있으며, 배즙은 하루 1컵(200ml) 이내가 적당합니다."
 permalink: /posts/asian-pear-nutrition-benefits/
 image: "/assets/images/asian-pear.jpg"
 nutrition:

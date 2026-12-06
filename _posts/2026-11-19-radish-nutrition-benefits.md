@@ -2,11 +2,11 @@
 layout: post
 title: "무 효능과 칼로리, 무즙이 기침에 좋은 이유"
 date: 2026-11-19 07:45:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [무, 무우효능, 무칼로리, 무즙, 이소티오시아네이트]
-description: "무 100g은 21kcal·비타민C 15mg·칼륨 257mg입니다. 무즙과 무 삶은 물이 기침에 좋다는 근거의 실제 수준, 갑상선·위장 주의점까지 정리했습니다."
+tags: [비타민·미네랄, 조리·보관]
+description: "무 100g은 21kcal·비타민C 15mg·칼륨 257mg·식이섬유 1.2g입니다. 무즙을 습관처럼 마시면 칼륨과 매운맛 성분이 한꺼번에 들어오므로 무즙은 하루 반 컵(100ml) 이내, 생무는 200g 안팎이 적당합니다."
 permalink: /posts/radish-nutrition-benefits/
 image: "/assets/images/radish.jpg"
 nutrition:

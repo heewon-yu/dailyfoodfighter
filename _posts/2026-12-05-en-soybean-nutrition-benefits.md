@@ -2,10 +2,10 @@
 layout: post
 title: "Soy Milk Calories, Protein & How to Make It Safely"
 date: 2026-12-05 08:05:00 +0900
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Soy Milk Benefits, Soy Milk Calories, Soy Milk Protein, Soy Milk Nutrition, Plant Protein]
+tags: [High Protein, Cooking & Storage]
 description: "Soy milk nutrition: one 200 ml glass is about 220 kcal with 18 g protein. Soak beans 8-12 hours and boil 20 minutes; raw soy lectins cause upset."
 permalink: /en/posts/soybean-nutrition-benefits/
 image: "/assets/images/soybean.jpg"

@@ -2,11 +2,11 @@
 layout: post
 title: "멸치 칼로리와 효능, 육수 내는 법과 칼슘"
 date: 2026-11-19 07:50:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [멸치, 멸치효능, 마른멸치, 멸치육수, 칼슘]
-description: "마른멸치 100g은 302kcal·단백질 59g·칼슘 2,088mg·나트륨 2,180mg입니다. 멸치육수에 칼슘이 실제로 우러나는지, 통풍·나트륨 주의점까지 정리했습니다."
+tags: [비타민·미네랄, 조리·보관]
+description: "마른멸치 100g은 302kcal·단백질 59.3g·칼슘 2,088mg·나트륨 2,180mg입니다. 칼슘은 통째로 씹어야 들어오고 육수에는 거의 우러나지 않으며, 하루 10~15g이 나트륨을 감당하는 현실적인 범위입니다."
 permalink: /posts/anchovy-nutrition-benefits/
 image: "/assets/images/anchovy.jpg"
 nutrition:

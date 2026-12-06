@@ -2,10 +2,10 @@
 layout: post
 title: "Prune Benefits, Calories & How Many a Day"
 date: 2026-12-05 07:50:00 +0900
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Prune Benefits, Prune Calories, Prune Nutrition, Fiber, Constipation]
+tags: [Gut Health, Cooking & Storage]
 description: "Prune benefits and calories: 240 kcal, 7.1 g fiber and 732 mg potassium per 100 g. Three to five a day with water, and why sorbitol bloats."
 permalink: /en/posts/plum-nutrition-benefits/
 image: "/assets/images/plum.jpg"

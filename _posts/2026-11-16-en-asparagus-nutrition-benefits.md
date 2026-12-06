@@ -4,7 +4,7 @@ title: "Asparagus Benefits, Calories & Folate"
 date: 2026-11-16 22:48:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Asparagus Benefits, Asparagus Calories, Asparagus Nutrition, Folate, Prebiotics]
+tags: [Vitamins & Minerals, Gut Health]
 description: "Asparagus benefits and calories: 20 kcal, 52 mcg folate and 2.1 g fiber per 100 g. Prebiotic fructans, glutathione, cooking losses and FODMAP cautions."
 permalink: /en/posts/asparagus-nutrition-benefits/
 image: "/assets/images/asparagus.jpg"

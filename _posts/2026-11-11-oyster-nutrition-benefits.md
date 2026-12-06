@@ -2,11 +2,11 @@
 layout: post
 title: "굴 효능과 칼로리, 아연 하루 권장량과 주의점"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [굴, 아연, 타우린, 글리코겐, 간기능, 테스토스테론]
-description: "생굴 100g은 68kcal·단백질 7.1g·아연 16.6mg(권장량의 151%)·철분 5.1mg입니다. 테스토스테론 합성과 간 회복 연구, 노로바이러스 예방법을 정리했습니다."
+tags: [간건강, 비타민·미네랄]
+description: "생굴 100g은 68kcal·단백질 7.13g·아연 16.6mg(권장량의 151%)입니다. 테스토스테론 합성과 면역 세포 분열에 관여하는 아연, 숙취 뒤 간 대사를 돕는 타우린·글리코겐과 노로바이러스 예방법을 정리했습니다."
 permalink: /posts/oyster-nutrition-benefits/
 image: "/assets/images/oyster.jpg"
 nutrition:

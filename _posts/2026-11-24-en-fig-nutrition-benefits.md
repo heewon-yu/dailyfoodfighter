@@ -4,7 +4,7 @@ title: "Fig Benefits, Calories & Constipation Fiber"
 date: 2026-11-24 07:50:00 +0900
 lang: en
 category: "Fruits"
-tags: [Fig Benefits, Fig Calories, Fig Nutrition, Fiber, Potassium]
+tags: [Gut Health, Antioxidants]
 description: "Fig benefits and calories: 47 to 74 kcal per 100 g fresh, with 1.3 to 2.9 g fiber and up to 232 mg potassium. Why fig fiber is oversold."
 permalink: /en/posts/fig-nutrition-benefits/
 image: "/assets/images/fig.jpg"

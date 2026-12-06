@@ -2,11 +2,11 @@
 layout: post
 title: "우엉 효능과 칼로리, 갈변 막는 법"
 date: 2026-12-04 07:40:00 +0900
-last_modified_at: 2026-12-06 10:35:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [우엉, 우엉손질, 갈변, 우엉조림, 식이섬유]
-description: "우엉은 깎은 뒤 3분이면 갈색으로 변합니다. 필러 대신 칼등으로 긁는 순서, 식초물 5분, 사선 썰기, 조림 전 3분 데치기까지 직접 해보고 남긴 요령입니다."
+tags: [장건강, 조리·보관]
+description: "우엉 생것 100g은 69kcal·식이섬유 4.6g·칼륨 406mg입니다. 깎은 뒤 식초물 5분이면 갈변이 멈추고, 필러보다 칼등으로 긁어야 향이 남으며, 조림 전 3분 데치기까지 직접 해보고 남긴 요령입니다."
 permalink: /posts/burdock-nutrition-benefits/
 image: "/assets/images/burdock.jpg"
 nutrition:

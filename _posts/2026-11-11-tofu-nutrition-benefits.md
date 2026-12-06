@@ -2,11 +2,11 @@
 layout: post
 title: "두부 칼로리와 단백질, 반 모·한 모 기준 정리"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [두부, 식물성단백질, 이소플라본, 제니스테인, 콜레스테롤]
-description: "USDA 황산칼슘 응고 일반 두부 100g은 76kcal·단백질 8.08g입니다. 150g과 300g 한 모의 환산량, 제품별 차이를 확인하세요."
+tags: [고단백, 비타민·미네랄]
+description: "황산칼슘으로 응고한 일반 두부 100g은 76kcal·단백질 8.08g이고 300g 한 모는 약 228kcal·24.2g입니다. 150g 반 모 기준 환산과 수분·응고제에 따른 제품별 차이, 포장지 영양표를 확인하는 요령을 정리했습니다."
 permalink: /posts/tofu-nutrition-benefits/
 image: "/assets/images/tofu.jpg"
 nutrition:

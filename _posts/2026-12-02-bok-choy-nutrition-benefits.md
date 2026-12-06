@@ -2,10 +2,10 @@
 layout: post
 title: "청경채 칼로리와 효능, 볶는 순서와 영양"
 date: 2026-12-02 07:20:00 +0900
-last_modified_at: 2026-12-06 10:35:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "채소"
 lang: ko
-tags: [청경채, 볶음, 비타민K, 칼슘, 옥살산]
+tags: [비타민·미네랄, 조리·보관]
 description: "청경채는 줄기와 잎을 같이 넣으면 줄기가 질기고 잎이 물러집니다. 100g 13kcal, 비타민C 45mg, 비타민K 45.5µg, 칼슘 105mg. 줄기 1분·잎 30초 순서와 흙 빼는 법입니다."
 permalink: /posts/bok-choy-nutrition-benefits/
 image: "/assets/images/bok-choy.jpg"

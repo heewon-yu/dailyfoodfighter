@@ -4,7 +4,7 @@ title: "Cherry Benefits, Calories & Sleep Evidence"
 date: 2026-11-16 22:44:00 +0900
 lang: en
 category: "Fruits"
-tags: [Cherry Benefits, Cherry Calories, Cherry Nutrition, Melatonin, Sleep]
+tags: [Brain & Sleep, Antioxidants]
 description: "Cherry benefits and calories: 63 kcal and 2.1 g fiber per 100 g, with 0.13 mcg melatonin. What sleep and gout trials show, and daily limits."
 permalink: /en/posts/cherry-nutrition-benefits/
 image: "/assets/images/cherry.jpg"

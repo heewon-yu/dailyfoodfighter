@@ -2,10 +2,10 @@
 layout: post
 title: "Beef Liver Benefits, Calories & Vitamin A Risk"
 date: 2026-11-26 08:00:00 +0900
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Beef Liver Benefits, Beef Liver Calories, Beef Liver Nutrition, Vitamin A, Iron]
+tags: [Vitamins & Minerals, Food Safety]
 description: "Beef liver benefits and calories: 135 kcal, 20.4 g protein, 59.3 mcg B12 and 4,968 mcg vitamin A per 100 g. Why one portion hits the A ceiling."
 permalink: /en/posts/beef-liver-nutrition-benefits/
 image: "/assets/images/beef-liver.jpg"

@@ -2,10 +2,10 @@
 layout: post
 title: "Octopus Benefits, Calories & Boiling Tips"
 date: 2026-11-27 07:55:00 +0900
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Octopus Benefits, Octopus Calories, Octopus Nutrition, Vitamin B12, Selenium]
+tags: [High Protein, Cooking & Storage]
 description: "Octopus benefits and calories: 82 kcal and 20 mcg B12 per 100 g raw, 164 kcal cooked. The gap is water loss, plus boiling and sodium notes."
 permalink: /en/posts/octopus-nutrition-benefits/
 image: "/assets/images/octopus.jpg"

@@ -2,11 +2,11 @@
 layout: post
 title: "김 칼로리와 효능, 요오드 과다 섭취 주의"
 date: 2026-11-16 22:50:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [김, 김칼로리, 마른김영양, 요오드, 비타민C]
-description: "마른김 100g은 202kcal·단백질 38.5g·비타민C 148mg이며 김 1장(2g)은 4kcal입니다. 요오드와 조미김 주의사항을 정리했습니다."
+tags: [비타민·미네랄, 식품안전]
+description: "마른김 100g은 202kcal·단백질 38.5g·식이섬유 45.6g·비타민C 148mg이고 김 1장(2g)은 4kcal입니다. 5장이면 단백질 3.9g으로 달걀 1개의 60%이며, 요오드는 100g당 1,000~3,000µg으로 제품·산지 편차가 큽니다."
 permalink: /posts/laver-nutrition-benefits/
 image: "/assets/images/laver.jpg"
 nutrition:

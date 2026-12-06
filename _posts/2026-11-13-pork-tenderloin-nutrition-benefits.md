@@ -2,11 +2,11 @@
 layout: post
 title: "돼지고기 안심 칼로리와 단백질, 굽는 법과 티아민"
 date: 2026-11-13 08:00:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [돼지고기안심, 비타민B1, 티아민, 저지방단백질, 피로회복]
-description: "돼지고기 안심 100g은 120kcal·단백질 21.8g·칼륨 420mg입니다. 티아민이 탄수화물 대사와 피로 회복에 작용하는 원리, 닭가슴살 대체 섭취법을 정리했습니다."
+tags: [고단백, 면역·피로]
+description: "돼지고기 안심 100g은 120kcal·단백질 21.8g·칼륨 420mg입니다. 닭가슴살과 열량은 비슷하지만 티아민(비타민B1)이 많아 탄수화물 대사와 피로 회복에 유리합니다. 굽는 온도와 대체 섭취법까지 정리했습니다."
 permalink: /posts/pork-tenderloin-nutrition-benefits/
 image: "/assets/images/pork-tenderloin.jpg"
 nutrition:

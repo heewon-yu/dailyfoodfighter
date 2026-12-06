@@ -2,10 +2,10 @@
 layout: post
 title: "시금치 효능과 칼로리, 데치면 옥살산이 줄어든다"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [시금치, 루테인, 질산염, 비타민K, 엽산]
+tags: [비타민·미네랄, 항산화]
 description: "시금치 100g은 23kcal·철분 2.71mg·엽산 194mcg·칼륨 558mg·비타민K 483mcg입니다. 철분 흡수가 어려운 이유, 데치기와 볶기의 옥살산 차이, 결석·와파린 주의점을 정리했습니다."
 permalink: /posts/spinach-nutrition-benefits/
 image: "/assets/images/spinach.jpg"

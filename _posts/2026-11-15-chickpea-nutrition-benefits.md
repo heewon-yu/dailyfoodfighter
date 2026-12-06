@@ -2,10 +2,10 @@
 layout: post
 title: "병아리콩 효능과 칼로리, 불리는 법과 단백질"
 date: 2026-11-15 08:00:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [병아리콩, 병아리콩효능, 식물성단백질, 저항성전분, 혈당관리]
+tags: [고단백, 혈당관리]
 description: "삶은 병아리콩 100g은 164kcal·식이섬유 7.6g·단백질 8.86g·엽산 172mcg입니다. 저항성 전분이 식후 혈당을 완만하게 만드는 원리, 불리는 시간과 소화 팁을 정리했습니다."
 permalink: /posts/chickpea-nutrition-benefits/
 image: "/assets/images/chickpea.jpg"

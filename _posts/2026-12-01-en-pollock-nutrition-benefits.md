@@ -2,10 +2,10 @@
 layout: post
 title: "Pollock Benefits, Calories & Dried Pollock Soup"
 date: 2026-12-01 07:58:00 +0900
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Pollock Benefits, Pollock Calories, Pollock Nutrition, Protein, Korean Food]
+tags: [High Protein, Korean Food]
 description: "Pollock benefits and calories: 56 kcal and 12.2 g protein per 100 g; Korean dried pollock concentrates it to 79 g. Soak 20-30 minutes for clear soup."
 permalink: /en/posts/pollock-nutrition-benefits/
 image: "/assets/images/pollock.jpg"

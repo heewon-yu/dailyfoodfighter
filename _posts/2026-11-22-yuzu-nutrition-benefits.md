@@ -2,11 +2,11 @@
 layout: post
 title: "유자차 칼로리와 효능, 당 줄이는 법"
 date: 2026-11-22 07:40:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [유자, 유자효능, 유자칼로리, 비타민C, 유자차]
-description: "유자 100g은 49kcal·비타민C 95mg·식이섬유 3.7g입니다. 레몬의 두 배인 비타민C가 껍질에 몰린 이유와 유자청·유자차의 당 함량을 정리했습니다."
+tags: [비타민·미네랄, 조리·보관]
+description: "유자 100g은 49kcal·비타민C 95mg·식이섬유 3.7g입니다. 비타민C는 레몬의 두 배로 껍질(104.74mg)에 더 많지만, 유자청 20g에 당이 12g 붙어 유자차 두 잔이면 각설탕 다섯 개를 마시는 셈입니다."
 permalink: /posts/yuzu-nutrition-benefits/
 image: "/assets/images/yuzu.jpg"
 nutrition:

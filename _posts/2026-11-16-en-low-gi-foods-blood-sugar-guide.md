@@ -2,10 +2,10 @@
 layout: post
 title: "10 Low-GI Foods That Lower Blood Sugar"
 date: 2026-11-16 08:06:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Low GI Foods, Glycemic Index Chart, Glycemic Load, Blood Sugar, Diabetes Diet]
+tags: [Blood Sugar, Cooking & Storage]
 description: "Ten low-GI foods and their glycemic load: chickpeas 28-37, lentils 16-32, and vegetables with no measured GI. A ranked chart for blood sugar."
 permalink: /en/posts/low-gi-foods-blood-sugar-guide/
 image: "/assets/images/low-gi-foods-blood-sugar-guide.jpg"

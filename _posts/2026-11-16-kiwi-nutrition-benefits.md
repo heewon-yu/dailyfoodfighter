@@ -2,10 +2,10 @@
 layout: post
 title: "키위 효능과 칼로리, 변비에 좋은 이유"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [키위, 키위효능, 골드키위비타민C, 액티니딘, 변비과일]
+tags: [비타민·미네랄, 장건강]
 description: "생그린키위 100g은 61kcal·비타민C 92.7mg·식이섬유 3.0g이며 골드키위는 비타민C 161.3mg입니다. 하루 2개 변비 개선 임상시험, 액티니딘과 껍질째 먹는 법을 정리했습니다."
 permalink: /posts/kiwi-nutrition-benefits/
 image: "/assets/images/kiwi.jpg"

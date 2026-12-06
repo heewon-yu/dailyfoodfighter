@@ -2,10 +2,10 @@
 layout: post
 title: "Bean Sprout Benefits, Calories & Soup Tips"
 date: 2026-12-06 06:05:00 +0900
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Bean Sprout Benefits, Bean Sprout Calories, Bean Sprout Nutrition, Soybean Sprouts, Korean Food]
+tags: [Cooking & Storage, Korean Food]
 description: "Bean sprout benefits and calories: 43 kcal and 4.66 g protein per 100 g. Cook soup uncovered 4 minutes so it stays crisp and loses the fishy smell."
 permalink: /en/posts/soybean-sprout-nutrition-benefits/
 image: "/assets/images/soybean-sprout.jpg"

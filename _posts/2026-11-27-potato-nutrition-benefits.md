@@ -2,11 +2,11 @@
 layout: post
 title: "감자 칼로리와 효능, 식히면 달라지는 전분"
 date: 2026-11-27 08:00:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [감자, 저항전분, 감자혈당지수, 감자칼로리, 감자보관]
-description: "감자 생것 100g 영양성분과 삶은 감자·식힌 감자·으깬 감자의 혈당지수 차이를 연구 수치로 비교하고, 저항전분이 실제로 얼마나 늘어나는지 계산해 정리했습니다."
+tags: [혈당관리, 조리·보관]
+description: "감자 생것 100g은 70kcal·탄수화물 16.07g·칼륨 335mg입니다. 삶은 감자 GI 78이 식히면 50 안팎으로 내려가지만, 늘어난 저항전분은 100g당 0.3g(약 1kcal)에 그친다는 점을 계산해 정리했습니다."
 permalink: /posts/potato-nutrition-benefits/
 image: "/assets/images/potato.jpg"
 nutrition:

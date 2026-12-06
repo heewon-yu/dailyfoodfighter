@@ -2,10 +2,10 @@
 layout: post
 title: "연어 칼로리와 오메가3, 훈제와 생연어 영양 차이"
 date: 2026-11-06 18:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [연어, 오메가3, 아스타잔틴, 비타민D, 심혈관건강]
+tags: [혈관건강, 뇌·수면]
 description: "연어 100g은 208kcal·단백질 20.4g·EPA+DHA 2,150mg입니다. 생연어와 훈제연어의 나트륨·영양 차이, 일주일 섭취량, 기생충과 수은 주의점을 USDA 기준으로 정리했습니다."
 permalink: /posts/salmon-nutrition-benefits/
 image: "/assets/images/salmon.jpg"

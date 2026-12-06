@@ -2,10 +2,10 @@
 layout: post
 title: "Tofu Calories, Protein & Nutrition Facts"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-11-25 09:50:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [Tofu Benefits, Tofu Calories, Tofu Protein, Tofu Nutrition, Plant Protein]
+tags: [High Protein, Vitamins & Minerals]
 description: "Tofu calories and protein: USDA calcium-sulfate tofu has 76 kcal and 8.08 g protein per 100 g. What 150 g and 300 g portions give, and label differences."
 permalink: /en/posts/tofu-nutrition-benefits/
 image: "/assets/images/tofu.jpg"

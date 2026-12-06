@@ -2,11 +2,11 @@
 layout: post
 title: "닭다리살 칼로리와 단백질, 껍질에 따라 달라진다"
 date: 2026-11-18 07:45:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [닭다리살, 닭다리살칼로리, 닭가슴살비교, 단백질, 캠필로박터]
-description: "닭다리살 100g은 119kcal·단백질 19.7g입니다. 껍질을 벗기면 211kcal에서 44% 줄고, 닭가슴살과의 영양 차이와 중심온도 74℃ 조리법까지 정리했습니다."
+tags: [고단백, 식품안전]
+description: "껍질을 벗긴 닭다리살 100g은 119kcal·단백질 19.7g·지방 3.9g입니다. 닭가슴살과 열량은 비슷하면서 철분 2.5배, 아연 2.4배가 많고, 껍질을 붙이면 같은 100g이 211kcal이 됩니다. 중심온도 74℃ 조리법까지 정리했습니다."
 permalink: /posts/chicken-thigh-nutrition-benefits/
 image: "/assets/images/chicken-thigh.jpg"
 nutrition:

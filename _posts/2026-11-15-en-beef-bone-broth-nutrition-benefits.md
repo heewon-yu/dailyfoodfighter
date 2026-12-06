@@ -2,10 +2,10 @@
 layout: post
 title: "Bone Broth Benefits, Calories & Collagen"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [Bone Broth Benefits, Bone Broth Calories, Bone Broth Nutrition, Collagen, Joint Health]
+tags: [Korean Food, Cooking & Storage]
 description: "Bone broth benefits and calories: 17 kcal, 3.3 g protein and 10 mg calcium per 100 g unsalted. What 12 vs 24 hours changes, and sodium cautions."
 permalink: /en/posts/beef-bone-broth-nutrition-benefits/
 image: "/assets/images/beef-bone-broth.jpg"

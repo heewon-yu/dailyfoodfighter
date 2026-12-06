@@ -2,10 +2,10 @@
 layout: post
 title: "토마토 칼로리와 효능, 익혀 먹으면 달라지는 영양"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [토마토, 토마토 칼로리, 라이코펜, 생토마토, 토마토 조리법]
+tags: [항산화, 조리·보관]
 description: "생토마토 100g은 18kcal·비타민C 13.7mg·칼륨 237mg입니다. 라이코펜은 기름과 열을 더할 때 흡수가 늘어나는 이유, 생과와 토마토소스의 차이, 역류성 식도염 주의점을 정리했습니다."
 permalink: /posts/tomato-nutrition-benefits/
 image: "/assets/images/tomato.jpg"

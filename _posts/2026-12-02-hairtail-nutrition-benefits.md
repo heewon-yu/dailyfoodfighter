@@ -2,10 +2,10 @@
 layout: post
 title: "갈치 칼로리와 효능, 바삭하게 굽는 법"
 date: 2026-12-02 07:30:00 +0900
-last_modified_at: 2026-12-06 10:35:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "수산물"
 lang: ko
-tags: [갈치, 은갈치, 먹갈치, 나트륨, DHA]
+tags: [고단백, 조리·보관]
 description: "갈치 100g은 149kcal, 단백질 18.5g, 지방 7.5g입니다. 염장한 먹갈치는 나트륨이 2,056mg으로 20배입니다. 붙지 않고 바삭하게 굽는 온도와 물기 처리 순서입니다."
 permalink: /posts/hairtail-nutrition-benefits/
 image: "/assets/images/hairtail.jpg"

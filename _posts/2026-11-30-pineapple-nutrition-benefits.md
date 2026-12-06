@@ -2,10 +2,10 @@
 layout: post
 title: "파인애플 칼로리와 효능, 연육 효과의 이유"
 date: 2026-11-30 07:40:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "과일"
 lang: ko
-tags: [파인애플, 브로멜라인, 고기연육, 파인애플보관, 비타민C]
+tags: [조리·보관, 비타민·미네랄]
 description: "파인애플 100g은 53kcal에 비타민C 40.5mg입니다. 고기를 물러지게 하는 브로멜라인은 70℃에서 멈추고 30분을 넘기면 살이 퍼석해집니다. 재우는 시간과 통조림 차이를 정리했습니다."
 permalink: /posts/pineapple-nutrition-benefits/
 image: "/assets/images/pineapple.jpg"

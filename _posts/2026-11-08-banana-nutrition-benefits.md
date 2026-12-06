@@ -2,10 +2,10 @@
 layout: post
 title: "바나나 칼로리와 효능, 숙성도에 따라 달라지는 당"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [바나나, 칼륨, 비타민B6, 저항성전분, 장건강]
+tags: [혈당관리, 장건강]
 description: "바나나 1개(중간 크기 118g)는 105kcal·탄수화물 27g·당류 14g·식이섬유 3.1g입니다. 100g 기준은 89kcal·22.8g, 작은 것 23g·큰 것 31g이며 숙성도별 저항성전분과 혈당 차이, 공복 섭취 주의점을 정리했습니다."
 permalink: /posts/banana-nutrition-benefits/
 image: "/assets/images/banana.jpg"

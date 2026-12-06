@@ -2,11 +2,11 @@
 layout: post
 title: "꽃게 칼로리와 효능, 게장 짜지 않게 먹는 법"
 date: 2026-11-23 07:40:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [꽃게, 꽃게효능, 꽃게칼로리, 간장게장, 타우린]
-description: "꽃게 100g은 77kcal·단백질 16.2g·타우린 527mg입니다. 11월 암꽃게가 유리한 이유와 간장게장 나트륨 1,500mg, 죽은 게를 피해야 하는 이유를 정리했습니다."
+tags: [한식, 고단백]
+description: "꽃게 100g은 77kcal·단백질 16.2g·타우린 527mg·아연 2.05mg입니다. 고단백 저지방이지만 간장게장 100g에는 나트륨이 1,500mg(하루 기준치의 75%) 들어 있어, 문제는 꽃게가 아니라 간장입니다."
 permalink: /posts/crab-nutrition-benefits/
 image: "/assets/images/crab.jpg"
 nutrition:

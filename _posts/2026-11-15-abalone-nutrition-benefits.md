@@ -2,10 +2,10 @@
 layout: post
 title: "전복 효능과 칼로리, 손질과 삶는 시간"
 date: 2026-11-15 08:00:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [전복, 전복효능, 타우린, 글리코겐, 기력회복]
+tags: [면역·피로, 간건강]
 description: "생전복 100g은 105kcal·단백질 17.1g·철분 3.19mg·아연 0.82mg입니다. 타우린과 글리코겐이 간 해독과 기력 회복에 작용하는 원리, 손질법과 익혀 먹는 기준을 정리했습니다."
 permalink: /posts/abalone-nutrition-benefits/
 image: "/assets/images/abalone.jpg"

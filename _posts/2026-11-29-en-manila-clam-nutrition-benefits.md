@@ -2,10 +2,10 @@
 layout: post
 title: "Manila Clam Benefits, Calories & Purging"
 date: 2026-11-29 07:35:00 +0900
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood & Seaweed"
-tags: [Manila Clam Benefits, Clam Benefits, Manila Clam Calories, Manila Clam Nutrition, Vitamin B12]
+tags: [Cooking & Storage, Food Safety]
 description: "Manila clam benefits and calories: purging needs a 3% brine, darkness and 20-25°C; B12 and iron numbers, plus why the fridge slows purging."
 permalink: /en/posts/manila-clam-nutrition-benefits/
 image: "/assets/images/manila-clam.jpg"

@@ -2,11 +2,11 @@
 layout: post
 title: "케일 효능과 칼로리, 데치는 법과 비타민K"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [케일, 케일효능, 비타민K, 루테인, 십자화과채소]
-description: "생케일 100g은 35kcal·비타민K 389.6mcg·비타민C 93.4mg·칼슘 254mg입니다. 생주스와 데치기의 영양 차이, 갑상선·와파린 환자 섭취 기준을 정리했습니다."
+tags: [항산화, 비타민·미네랄]
+description: "생케일 100g은 35kcal·비타민K 389.6mcg·비타민C 93.4mg·칼슘 254mg입니다. 비타민K가 권장량의 4배를 넘어 와파린 복용 시 섭취량을 일정하게 유지해야 하고, 생주스와 데치기의 영양 차이를 정리했습니다."
 permalink: /posts/kale-nutrition-benefits/
 image: "/assets/images/kale.jpg"
 nutrition:

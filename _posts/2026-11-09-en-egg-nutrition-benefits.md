@@ -2,10 +2,10 @@
 layout: post
 title: "Egg Calories, Protein & Nutrition by Size"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-11-25 09:50:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [Egg Benefits, Egg Calories, Egg Protein, Egg Nutrition, Choline]
+tags: [High Protein, Cooking & Storage]
 description: "Egg calories and protein: a large egg (50 g) has 72 kcal and 6.3 g protein, a medium 5.5 g. Protein by egg size, white vs yolk, and daily targets."
 permalink: /en/posts/egg-nutrition-benefits/
 image: "/assets/images/egg.jpg"

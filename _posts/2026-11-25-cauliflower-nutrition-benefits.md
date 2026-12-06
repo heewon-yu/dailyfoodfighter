@@ -2,11 +2,11 @@
 layout: post
 title: "콜리플라워 칼로리와 효능, 삶는 법과 영양"
 date: 2026-11-25 07:45:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [콜리플라워, 콜리플라워효능, 콜리플라워칼로리, 설포라판, 콜리플라워삶기]
-description: "콜리플라워 생것 100g의 칼로리·식이섬유·비타민C를 확인하고, 조리법별 설포라판 변화와 식사 활용법을 알아보세요."
+tags: [항산화, 조리·보관]
+description: "콜리플라워 생것 100g은 27kcal·식이섬유 4.6g·비타민C 33mg입니다. 20분 조리 조건에서 설포라판은 삶으면 76.2%, 찌면 66.1% 줄었다는 연구가 있어 조리 시간을 짧게 가져가는 편이 좋습니다."
 permalink: /posts/cauliflower-nutrition-benefits/
 image: "/assets/images/cauliflower.jpg"
 nutrition:

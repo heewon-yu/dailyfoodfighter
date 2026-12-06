@@ -2,11 +2,11 @@
 layout: post
 title: "낫토 효능과 칼로리, 제대로 먹는 법"
 date: 2026-11-16 22:38:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [낫토, 낫토효능, 나토키나아제, 비타민K2, 발효식품]
-description: "낫토 100g은 212kcal·단백질 17.72g·비타민K2 939~1,103µg입니다. 1팩(50g)은 106kcal로, 나토키나아제와 와파린 주의사항을 정리했습니다."
+tags: [비타민·미네랄, 장건강]
+description: "낫토 100g은 212kcal·단백질 17.72g·식이섬유 5.4g이고 비타민K2가 939~1,103µg입니다. 한 팩(50g)은 106kcal로 단백질 식품으로 쓸 만하지만, 와파린 복용자는 비타민K2 때문에 의사와 상의해야 합니다."
 permalink: /posts/natto-nutrition-benefits/
 image: "/assets/images/natto.jpg"
 nutrition:

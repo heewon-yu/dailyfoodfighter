@@ -2,11 +2,11 @@
 layout: post
 title: "사과 칼로리와 효능, 껍질째 먹어야 하는 이유"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [사과, 펙틴, 케르세틴, 장건강, 혈관건강]
-description: "사과 100g은 52kcal·식이섬유 2.4g·칼륨 107mg입니다. 껍질에 몰린 펙틴과 폴리페놀, 아침 사과가 좋다는 속설의 근거, 공복 섭취와 혈당 주의점을 정리했습니다."
+tags: [항산화, 장건강]
+description: "사과 100g은 52kcal·식이섬유 2.4g·칼륨 107mg입니다. 펙틴과 폴리페놀은 껍질에 더 많아 껍질째 씻어 먹는 편이 유리하고, 아침·저녁보다 하루 총 섭취량이 혈당에 더 크게 작용합니다. 세척과 보관 요령까지 정리했습니다."
 permalink: /posts/apple-nutrition-benefits/
 image: "/assets/images/apple.jpg"
 nutrition:

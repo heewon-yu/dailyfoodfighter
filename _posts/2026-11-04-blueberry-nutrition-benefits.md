@@ -2,10 +2,10 @@
 layout: post
 title: "블루베리 칼로리와 효능, 냉동해도 영양이 남는 먹는 법"
 date: 2026-11-04 08:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [블루베리, 블루베리 칼로리, 냉동 블루베리, 안토시아닌, 블루베리 먹는 법]
+tags: [항산화, 조리·보관]
 description: "생블루베리 100g은 57kcal·식이섬유 2.4g·비타민C 9.7mg입니다. 냉동 블루베리의 안토시아닌 손실 여부와 하루 섭취량, 신장 질환·와파린 주의사항까지 USDA 기준으로 정리했습니다."
 permalink: /posts/blueberry-nutrition-benefits/
 image: "/assets/images/blueberry.jpg"

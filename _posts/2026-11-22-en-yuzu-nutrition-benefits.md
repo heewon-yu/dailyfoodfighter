@@ -4,7 +4,7 @@ title: "Yuzu Benefits, Calories & Yuja Tea Sugar"
 date: 2026-11-22 07:50:00 +0900
 lang: en
 category: "Fruits"
-tags: [Yuzu Benefits, Yuzu Calories, Yuzu Nutrition, Vitamin C, Yuja Tea]
+tags: [Vitamins & Minerals, Cooking & Storage]
 description: "Yuzu benefits and calories: 49 kcal and 95 mg vitamin C per 100 g, mostly in the peel. What the evidence says about colds, and yuja tea sugar."
 permalink: /en/posts/yuzu-nutrition-benefits/
 image: "/assets/images/yuzu.jpg"

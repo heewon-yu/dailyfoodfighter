@@ -2,11 +2,11 @@
 layout: post
 title: "연근 효능과 칼로리, 데치는 법"
 date: 2026-11-21 07:40:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [연근, 연근칼로리, 연근효능, 식이섬유, 연근조림]
-description: "연근 100g은 75kcal·탄수화물 17.3g·식이섬유 3.3g·칼륨 478mg입니다. 데치면 비타민C가 39% 줄어드는 이유와 위에 좋다는 말의 근거 수준을 정리했습니다."
+tags: [장건강, 조리·보관]
+description: "연근 100g은 75kcal·탄수화물 17.28g·식이섬유 3.3g·칼륨 478mg입니다. 채소보다 탄수화물 식품에 가깝고, 데치면 비타민C가 39% 줄어 두껍게 썰어 짧게 익히는 편이 손실이 적습니다."
 permalink: /posts/lotus-root-nutrition-benefits/
 image: "/assets/images/lotus-root.jpg"
 nutrition:

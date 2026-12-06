@@ -2,11 +2,11 @@
 layout: post
 title: "노화 막는 음식, 항산화 성분 순위와 실제 근거"
 date: 2026-11-16 08:08:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [항산화 음식, 노화 방지 음식, 폴리페놀, 안토시아닌, 라이코펜, 항산화 성분 순위]
-description: "블루베리 안토시아닌, 석류 푸니칼라진, 케일 루테인 6,261mcg. 항산화·노화 방지 음식 10종을 대표 성분과 100g당 함량, 흡수율 높이는 조리법으로 비교했습니다."
+tags: [항산화, 조리·보관]
+description: "블루베리 안토시아닌, 석류 푸니칼라진, 시금치 루테인+제아잔틴 12,198µg, 당근 베타카로틴 8,285µg. 항산화·노화 방지 음식 10종을 100g당 성분 함량과 지용성 성분 흡수를 높이는 조리법으로 비교했습니다."
 permalink: /posts/antioxidant-anti-aging-foods-guide/
 image: "/assets/images/antioxidant-anti-aging-foods-guide.jpg"
 pinned: true

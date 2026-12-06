@@ -2,10 +2,10 @@
 layout: post
 title: "Quince Benefits, Calories & Why Cook It"
 date: 2026-11-26 07:55:00 +0900
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Quince Benefits, Quince Calories, Quince Nutrition, Pectin, Vitamin C]
+tags: [Vitamins & Minerals, Cooking & Storage]
 description: "Quince benefits and calories: 57 kcal, 15 mg vitamin C and 1.9 g fiber per 100 g, but eaten cooked. What the peel, boiling and sugar really change."
 permalink: /en/posts/quince-nutrition-benefits/
 image: "/assets/images/quince.jpg"

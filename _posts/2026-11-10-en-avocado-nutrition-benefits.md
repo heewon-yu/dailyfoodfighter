@@ -2,10 +2,10 @@
 layout: post
 title: "Avocado Benefits, Calories & Ripening Tips"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Avocado Benefits, Avocado Calories, Avocado Nutrition, Healthy Fats, Potassium]
+tags: [Heart Health, Cooking & Storage]
 description: "Avocado benefits and calories: 160 kcal, 6.7 g fiber, 485 mg potassium and 14.7 g fat per 100 g, mostly oleic acid. Ripeness, browning and daily amounts."
 permalink: /en/posts/avocado-nutrition-benefits/
 image: "/assets/images/avocado.jpg"

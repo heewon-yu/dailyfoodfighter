@@ -2,10 +2,10 @@
 layout: post
 title: "아보카도 칼로리와 효능, 후숙과 먹는 양"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [아보카도, 올레산, 단일불포화지방산, 칼륨, 아보카도후숙]
+tags: [혈관건강, 조리·보관]
 description: "아보카도 100g은 160kcal·식이섬유 6.7g·칼륨 485mg·올레산이 풍부합니다. 후숙 판별법과 갈변을 막는 보관법, 하루 반 개 권장량, 칼륨 제한 환자의 주의점을 정리했습니다."
 permalink: /posts/avocado-nutrition-benefits/
 image: "/assets/images/avocado.jpg"

@@ -3,9 +3,9 @@ layout: post
 lang: en
 title: "Onion Benefits, Calories & Raw vs Cooked"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "Vegetables"
-tags: [Onion Benefits, Onion Calories, Onion Nutrition, Quercetin, Heart Health]
+tags: [Antioxidants, Cooking & Storage]
 description: "Onion benefits and calories: 40 kcal, 1.7 g fiber and 7.4 mg vitamin C per 100 g. How cooking shifts quercetin, why soaking leaches it, and how to cut the bite."
 permalink: /en/posts/onion-nutrition-benefits/
 image: "/assets/images/onion.jpg"

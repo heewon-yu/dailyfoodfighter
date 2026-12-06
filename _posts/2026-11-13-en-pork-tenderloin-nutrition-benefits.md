@@ -2,10 +2,10 @@
 layout: post
 title: "Pork Tenderloin Calories, Protein & Cooking Tips"
 date: 2026-11-13 08:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [Pork Tenderloin Benefits, Pork Tenderloin Calories, Pork Tenderloin Protein, Thiamine, Lean Protein]
+tags: [High Protein, Immunity & Energy]
 description: "Pork tenderloin calories and protein: 120 kcal, 21.8 g protein and 2.8 g fat per 100 g. Thiamine for energy metabolism and tender cooking methods."
 permalink: /en/posts/pork-tenderloin-nutrition-benefits/
 image: "/assets/images/pork-tenderloin.jpg"

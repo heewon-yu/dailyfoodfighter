@@ -2,10 +2,10 @@
 layout: post
 title: "고등어 칼로리와 오메가3, 굽기와 EPA·DHA 함량"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [고등어, 오메가3, DHA, EPA, 뇌건강, 혈관건강]
+tags: [혈관건강, 뇌·수면]
 description: "고등어 100g은 205kcal·단백질 18.6g·EPA 898mg·DHA 1,401mg입니다. 구이와 조림에서 오메가-3가 얼마나 남는지, 등푸른생선 섭취량과 등 푸른 부위 주의점을 정리했습니다."
 permalink: /posts/mackerel-nutrition-benefits/
 image: "/assets/images/mackerel.jpg"

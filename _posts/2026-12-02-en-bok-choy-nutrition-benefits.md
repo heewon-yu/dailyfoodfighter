@@ -2,10 +2,10 @@
 layout: post
 title: "Bok Choy Benefits, Calories & Cooking Tips"
 date: 2026-12-02 07:25:00 +0900
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Bok Choy Benefits, Bok Choy Calories, Bok Choy Nutrition, Vitamin K, Calcium]
+tags: [Vitamins & Minerals, Cooking & Storage]
 description: "Bok choy benefits and calories: 13 kcal and 1.5 g protein per 100 g. Stems take three times longer than leaves, so split, stir-fry stems and salt last."
 permalink: /en/posts/bok-choy-nutrition-benefits/
 image: "/assets/images/bok-choy.jpg"

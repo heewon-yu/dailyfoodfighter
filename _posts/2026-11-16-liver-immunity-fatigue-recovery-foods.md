@@ -2,11 +2,11 @@
 layout: post
 title: "피로 풀리는 음식, 면역력에 좋은 성분 순위"
 date: 2026-11-16 08:10:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [피로 회복 음식, 면역력 음식, 아연 음식, 비타민C 순위, 간 건강, 기력 회복]
-description: "굴 아연 16.6mg, 케일 비타민C 93.4mg, 오징어 타우린 450mg. 피로 회복과 면역력에 필요한 아연·비타민·타우린을 기준으로 음식 10종을 비교했습니다."
+tags: [면역·피로, 간건강]
+description: "아연은 굴 100g에 16.6mg으로 압도적이고, 비타민C는 케일 93.4mg·키위 92.7mg·브로콜리 89.2mg이 앞섭니다. 간 대사와 피로 회복에 쓰이는 오징어·전복 타우린, 사골육수 글리신까지 음식 10종을 비교했습니다."
 permalink: /posts/liver-immunity-fatigue-recovery-foods/
 image: "/assets/images/liver-immunity-fatigue-recovery-foods.jpg"
 pinned: true

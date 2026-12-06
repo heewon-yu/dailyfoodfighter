@@ -2,10 +2,10 @@
 layout: post
 title: "Kale Benefits, Calories & Steam vs Juice"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Kale Benefits, Kale Calories, Kale Nutrition, Vitamin K, Lutein]
+tags: [Antioxidants, Vitamins & Minerals]
 description: "Kale benefits and calories: 35 kcal, 389.6 mcg vitamin K, 93.4 mg vitamin C and 254 mg calcium per 100 g. Juice vs steaming, and warfarin guidance."
 permalink: /en/posts/kale-nutrition-benefits/
 image: "/assets/images/kale.jpg"

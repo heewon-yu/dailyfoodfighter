@@ -2,10 +2,10 @@
 layout: post
 title: "Pomegranate Benefits, Calories & Juice vs Fruit"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Pomegranate Benefits, Pomegranate Calories, Pomegranate Nutrition, Antioxidants, Urolithin A]
+tags: [Antioxidants, Gut Health]
 description: "Pomegranate benefits and calories: 83 kcal, 4.0 g fiber and 10.2 mg vitamin C per 100 g arils. Ellagitannin to urolithin A, and juice vs whole fruit."
 permalink: /en/posts/pomegranate-nutrition-benefits/
 image: "/assets/images/pomegranate.jpg"

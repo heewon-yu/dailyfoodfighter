@@ -2,10 +2,10 @@
 layout: post
 title: "Salmon Calories, Omega-3 & Raw vs Smoked"
 date: 2026-11-06 18:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Salmon Benefits, Salmon Calories, Salmon Nutrition, Omega-3, Vitamin D]
+tags: [Heart Health, Brain & Sleep]
 description: "Salmon calories and benefits: 208 kcal, 20.4 g protein and 2,150 mg EPA plus DHA per 100 g. Wild vs farmed, smoked sodium and servings per week."
 permalink: /en/posts/salmon-nutrition-benefits/
 image: "/assets/images/salmon.jpg"

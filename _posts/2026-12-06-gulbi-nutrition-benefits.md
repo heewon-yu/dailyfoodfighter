@@ -2,11 +2,11 @@
 layout: post
 title: "굴비 보관법과 칼로리, 받은 날 할 일"
 date: 2026-12-06 06:05:00 +0900
-last_modified_at: 2026-12-06 10:35:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [굴비, 굴비보관법, 참조기, 굴비냉동, 굴비굽는법]
-description: "굴비는 받은 날 소분해 냉동해야 합니다. 냉장 보관은 2주가 한계고, 해동은 냉장 4~6시간. 굴비 표면 흰 가루가 소금인지 곰팡이인지 구별하는 법과 참조기 100g 영양까지 정리했습니다."
+tags: [조리·보관, 식품안전]
+description: "굴비는 받은 날 2~3마리씩 소분해 냉동해야 하고, 진공 포장을 뜬 뒤 냉장 보관은 2주가 한계입니다. 참조기 100g은 131kcal·단백질 19.02g이고, 표면 흰 가루가 소금인지 곰팡이인지 구별하는 법까지 정리했습니다."
 permalink: /posts/gulbi-nutrition-benefits/
 image: "/assets/images/gulbi.jpg"
 nutrition:

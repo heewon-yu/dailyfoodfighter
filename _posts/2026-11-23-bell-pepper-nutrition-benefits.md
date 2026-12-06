@@ -2,11 +2,11 @@
 layout: post
 title: "파프리카 칼로리와 효능, 고르는 법과 비타민C"
 date: 2026-11-23 07:45:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [파프리카, 파프리카효능, 파프리카칼로리, 비타민C, 베타카로틴]
-description: "파프리카 100g은 30kcal·비타민C 119mg·베타카로틴 3,052µg입니다. 초록이 비타민C 1위, 빨강이 베타카로틴 1위인 색깔별 차이와 기름 조리법을 정리했습니다."
+tags: [비타민·미네랄, 항산화]
+description: "파프리카 100g은 30kcal·비타민C 119mg·베타카로틴 3,052µg입니다. 비타민C 1위는 초록(162mg), 베타카로틴 1위는 빨강(3,052µg)이라 한 색만 사면 손해입니다. 기름과 함께 익히는 조리법까지 정리했습니다."
 permalink: /posts/bell-pepper-nutrition-benefits/
 image: "/assets/images/bell-pepper.jpg"
 nutrition:

@@ -2,11 +2,11 @@
 layout: post
 title: "양배추 효능과 칼로리, 위 건강에 좋은 이유"
 date: 2026-11-12 08:00:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [양배추, 비타민U, 설포라판, 비타민K, 위건강]
-description: "생양배추 100g은 25kcal·비타민C 36.6mg·비타민K 76mcg입니다. 비타민 U의 위점막 재생 연구, 설포라판을 살리는 조리법과 갑상선 주의점을 정리했습니다."
+tags: [항산화, 비타민·미네랄]
+description: "생양배추 100g은 25kcal·비타민C 36.6mg·비타민K 76mcg입니다. 비타민 U(S-메틸메티오닌)와 설포라판은 열에 약해 생으로 먹거나 짧게 데치는 편이 낫고, 위염·궤양을 치료하는 식품은 아니라는 점을 정리했습니다."
 permalink: /posts/cabbage-nutrition-benefits/
 image: "/assets/images/cabbage.jpg"
 nutrition:

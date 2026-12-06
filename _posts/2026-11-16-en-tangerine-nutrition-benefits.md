@@ -4,7 +4,7 @@ title: "Tangerine Benefits, Calories & How Many a Day"
 date: 2026-11-16 22:32:00 +0900
 lang: en
 category: "Fruits"
-tags: [Tangerine Benefits, Tangerine Calories, Tangerine Nutrition, Vitamin C, Glycemic Index]
+tags: [Vitamins & Minerals, Antioxidants]
 description: "Tangerine benefits and calories: 53 kcal and 26.7 mg vitamin C per 100 g, GI 42-52. How many a day, blood sugar effects and hesperidin."
 permalink: /en/posts/tangerine-nutrition-benefits/
 image: "/assets/images/tangerine.jpg"

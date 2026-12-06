@@ -2,11 +2,11 @@
 layout: post
 title: "단백질 많은 음식 순위, 100g당 함량 TOP 10"
 date: 2026-11-16 08:05:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [단백질 많은 음식, 고단백 식품, 단백질 함량 순위, PDCAAS, 닭가슴살 단백질, 두부 단백질, 렌틸콩 단백질]
-description: "닭가슴살 23.1g, 연어 20.4g, 계란 12.6g. 단백질 많은 음식 10종을 100g당 함량과 100kcal당 밀도, 흡수율(PDCAAS)까지 같은 기준으로 비교했습니다."
+tags: [고단백, 체중관리]
+description: "건조 렌틸콩 24.6g, 닭가슴살 23.1g, 연어 20.4g. 단백질 많은 음식 10종을 100g당 함량과 100kcal당 단백질 밀도, 흡수율(PDCAAS)까지 같은 기준으로 비교하고 하루 단백질 배분까지 정리했습니다."
 permalink: /posts/high-protein-foods-ranking/
 image: "/assets/images/high-protein-foods-ranking.jpg"
 pinned: true

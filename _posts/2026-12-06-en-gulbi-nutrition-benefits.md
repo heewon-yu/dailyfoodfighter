@@ -2,10 +2,10 @@
 layout: post
 title: "Gulbi (Dried Corvina) Benefits, Calories & Storage"
 date: 2026-12-06 06:15:00 +0900
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Gulbi Benefits, Dried Corvina Benefits, Gulbi Calories, Gulbi Nutrition, Vitamin D]
+tags: [Cooking & Storage, Food Safety]
 description: "Gulbi benefits and calories: 131 kcal and 19.02 g protein per 100 g. Portion and freeze the day it arrives; fridge storage tops out at two weeks."
 permalink: /en/posts/gulbi-nutrition-benefits/
 image: "/assets/images/gulbi.jpg"

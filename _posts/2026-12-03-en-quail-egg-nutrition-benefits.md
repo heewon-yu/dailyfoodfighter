@@ -2,10 +2,10 @@
 layout: post
 title: "Quail Egg Benefits, Calories & Boiling Time"
 date: 2026-12-03 07:35:00 +0900
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Quail Egg Benefits, Quail Egg Calories, Quail Egg Protein, Quail Egg Nutrition, Cholesterol]
+tags: [High Protein, Vitamins & Minerals]
 description: "Quail egg benefits and calories: 158 kcal and 13.05 g protein per 100 g; one 9 g egg is 14 kcal and 76 mg cholesterol. Boil 3 or 4 minutes."
 permalink: /en/posts/quail-egg-nutrition-benefits/
 image: "/assets/images/quail-egg.jpg"

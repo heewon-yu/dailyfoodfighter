@@ -2,10 +2,10 @@
 layout: post
 title: "Orange Benefits, Calories & Juice vs Fruit"
 date: 2026-11-12 08:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Orange Benefits, Orange Calories, Orange Nutrition, Vitamin C, Hesperidin]
+tags: [Heart Health, Vitamins & Minerals]
 description: "Orange benefits and calories: 47 kcal, 53.2 mg vitamin C and 30 mcg folate per 100 g. Hesperidin research, whole fruit vs juice, and drug interactions."
 permalink: /en/posts/orange-nutrition-benefits/
 image: "/assets/images/orange.jpg"

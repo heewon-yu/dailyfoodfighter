@@ -2,10 +2,10 @@
 layout: post
 title: "Watermelon Benefits, Calories & How to Pick"
 date: 2026-12-03 07:25:00 +0900
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Watermelon Benefits, Watermelon Calories, Watermelon Nutrition, Lycopene, Glycemic Index]
+tags: [Antioxidants, Cooking & Storage]
 description: "Watermelon benefits and calories: 30 kcal and 4,532 mcg lycopene per 100 g. Pick by stem and weight, not sound, and store cut fruit three days."
 permalink: /en/posts/watermelon-nutrition-benefits/
 image: "/assets/images/watermelon.jpg"

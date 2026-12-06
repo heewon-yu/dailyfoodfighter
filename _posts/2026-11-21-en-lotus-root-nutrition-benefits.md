@@ -4,7 +4,7 @@ title: "Lotus Root Benefits, Calories & Boiling Loss"
 date: 2026-11-21 07:45:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Lotus Root Benefits, Lotus Root Calories, Lotus Root Nutrition, Fiber, Vitamin C]
+tags: [Gut Health, Cooking & Storage]
 description: "Lotus root benefits and calories: 74 kcal, 4.9 g fiber and 44 mg vitamin C per 100 g. How much vitamin C boiling destroys and why slices brown."
 permalink: /en/posts/lotus-root-nutrition-benefits/
 image: "/assets/images/lotus-root.jpg"

@@ -4,7 +4,7 @@ title: "Spanish Mackerel Calories, Omega-3 & Grilling"
 date: 2026-11-21 07:55:00 +0900
 lang: en
 category: "Seafood"
-tags: [Spanish Mackerel Benefits, Spanish Mackerel Calories, Spanish Mackerel Nutrition, Omega-3, Vitamin B12]
+tags: [Heart Health, High Protein]
 description: "Spanish mackerel calories and benefits: 139 kcal, 19.3 g protein and 1 g EPA plus DHA per 100 g. Why grilled portions read higher, and histamine risk."
 permalink: /en/posts/spanish-mackerel-nutrition-benefits/
 image: "/assets/images/spanish-mackerel.jpg"

@@ -4,7 +4,7 @@ title: "Radish Benefits, Calories & Juice Safety"
 date: 2026-11-19 07:55:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Radish Benefits, Radish Calories, Radish Nutrition, Daikon, Vitamin C]
+tags: [Vitamins & Minerals, Cooking & Storage]
 description: "Radish benefits and calories: 18 kcal, 22 mg vitamin C and 227 mg potassium per 100 g daikon. How much its enzymes aid digestion, plus thyroid limits."
 permalink: /en/posts/radish-nutrition-benefits/
 image: "/assets/images/radish.jpg"

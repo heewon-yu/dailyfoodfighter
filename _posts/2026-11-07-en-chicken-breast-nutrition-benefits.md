@@ -2,10 +2,10 @@
 layout: post
 title: "Chicken Breast Calories, Protein & Boiling Time"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [Chicken Breast Benefits, Chicken Breast Calories, Chicken Breast Protein, Lean Protein, Meal Prep]
+tags: [High Protein, Weight Management]
 description: "Chicken breast calories and protein: 22.5 g protein, 120 kcal and 2.62 g fat per 100 g (USDA). Poaching that keeps it moist, and protein across the day."
 permalink: /en/posts/chicken-breast-nutrition-benefits/
 image: "/assets/images/chicken-breast.jpg"

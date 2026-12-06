@@ -4,7 +4,7 @@ title: "Black Soybean Benefits, Calories & Soaking"
 date: 2026-11-24 07:52:00 +0900
 lang: en
 category: "Protein"
-tags: [Black Soybean Benefits, Black Soybean Calories, Black Soybean Protein, Anthocyanins, Fiber]
+tags: [High Protein, Antioxidants]
 description: "Black soybean benefits and calories: 381 kcal, 36 g protein and 20.6 g fiber per 100 g dry, plus skin anthocyanins. Cooked weight matters."
 permalink: /en/posts/black-soybean-nutrition-benefits/
 image: "/assets/images/black-soybean.jpg"

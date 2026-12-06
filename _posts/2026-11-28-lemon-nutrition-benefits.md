@@ -2,11 +2,11 @@
 layout: post
 title: "레몬 효능과 칼로리, 즙만 짜면 손해인 이유"
 date: 2026-11-28 07:40:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [레몬, 레몬껍질, 레몬즙, 비타민C, 리모넨]
-description: "레몬 과육 100g과 껍질 100g의 비타민C·식이섬유 함량을 공식 성분표로 비교하고, 즙 30ml에 실제로 든 비타민C와 껍질을 먹는 현실적인 방법을 정리했습니다."
+tags: [비타민·미네랄, 조리·보관]
+description: "레몬 과육 100g은 36kcal·비타민C 52.07mg이고 껍질 100g은 129mg·식이섬유 10.6g입니다. 즙만 짜면 한 개에서 비타민C 12~15mg만 얻으므로 제스트·레몬청으로 껍질까지 쓰는 법을 정리했습니다."
 permalink: /posts/lemon-nutrition-benefits/
 image: "/assets/images/lemon.jpg"
 nutrition:

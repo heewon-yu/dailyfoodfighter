@@ -2,11 +2,11 @@
 layout: post
 title: "혈당 낮추는 음식, GI·GL 비교표"
 date: 2026-11-16 08:06:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [혈당 낮추는 음식, 저혈당 지수, GI 지수 표, 혈당 스파이크, 당뇨 식단, GL 지수]
-description: "시금치·브로콜리·아보카도는 국제 GI 표에 측정값이 없고, 병아리콩은 28~37, 렌틸콩은 16~32입니다. 혈당 낮추는 음식 10종의 GI와 GL, 조리법에 따른 혈당 반응 차이를 표로 정리했습니다."
+tags: [혈당관리, 조리·보관]
+description: "시금치·브로콜리·아보카도는 국제 GI 표에 측정값이 없고, 병아리콩은 28~37, 렌틸콩은 16~32입니다. 삶은 고구마 46~63이 구우면 80~90으로 오르는 이유까지, 혈당 낮추는 음식 10종의 GI·GL과 조리법별 혈당 반응을 표로 정리했습니다."
 permalink: /posts/low-gi-foods-blood-sugar-guide/
 image: "/assets/images/low-gi-foods-blood-sugar-guide.jpg"
 pinned: true

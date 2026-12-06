@@ -79,12 +79,12 @@
 ```yaml
 ---
 layout: post
-title: "{한글식재료명} {서술형 마무리}"  # 10자 이내(공백 포함). ~팁 / ~삶는 법 / ~먹는 법 / ~고르는 법 / ~효과 / ~이유 / ~주의 / ~차이 로 끝낸다. 명사 나열(`서리태 단백질`) 금지. 예: `서리태 불리기 팁`
+title: "{한글식재료명} 칼로리와 효능, {핵심 포인트}"  # 2026-12-06 규칙: 실제 검색어(칼로리·효능)를 앞에 두고 서술형으로 끝낸다(글자 수 제한 없음). 명사 나열(`서리태 단백질`) 금지. 예: `블루베리 칼로리와 효능, 냉동해도 영양이 남는 먹는 법`
 date: YYYY-MM-DD 00:00:00 +0900
 lang: ko
 category: "과일" # 과일, 채소, 육류, 수산물 중 택 1
-tags: [{식재료명}, {핵심영양소}, 항산화, 영양학, 건강식단]
-description: "{식재료명}의 핵심 생리활성 물질 분석과 흡수율을 극대화하는 조리 섭취법 및 과학적 건강 효능을 정리합니다."
+tags: [{핵심 주제 태그 2개}]  # docs/WRITING_MANUAL.md의 13개 주제(혈관건강, 혈당관리, 장건강, 고단백, 항산화, 비타민·미네랄, 체중관리, 면역·피로, 뇌·수면, 간건강, 조리·보관, 한식, 식품안전) 중 2개만. 식재료명·영양소 태그 금지
+description: "{식재료명} 100g은 {칼로리}kcal·{핵심영양소 수치}입니다. {비교·주의사항·섭취법 요약}"  # 110~150자, 100g 수치 포함
 permalink: /posts/{식재료영문소문자}-nutrition-benefits/
 ---
 ```
@@ -96,11 +96,11 @@ permalink: /posts/{식재료영문소문자}-nutrition-benefits/
 ---
 layout: post
 lang: en
-title: "{English Food Name} {Key Point}"  # 28자 이내(공백 포함). Tips / How to / Guide / Why / Benefits / Warning 등 서술 신호 포함, 명사 덩어리(`Beef Sirloin Nutrition`) 금지. 예: `How to Boil Chicken Breast`
+title: "{English Food Name} Benefits, Calories & {Key Point}"  # 2026-12-06 rule: real search keywords first, no character cap. e.g. `Onion Benefits, Calories & Raw vs Cooked`
 date: YYYY-MM-DD 00:00:00 +0900
 category: "Fruits" # Fruits, Vegetables, Meat, Seafood
-tags: [{English Name}, {Key Nutrient}, Antioxidants, NutritionScience, EvidenceBased]
-description: "A comprehensive clinical review evaluating {Scientific Name}, examining bioavailability kinetics, systemic health mechanisms, and culinary optimization."
+tags: [{Core Topic 1}, {Core Topic 2}]  # 2 core topics only: Heart Health, Blood Sugar, Gut Health, High Protein, Antioxidants, Vitamins & Minerals, Weight Management, Immunity & Energy, Brain & Sleep, Liver Health, Cooking & Storage, Korean Food, Food Safety
+description: "{English Food Name} benefits and calories: {calories} kcal, {protein} g protein and {key nutrient} per 100 g. {comparison or caution summary}"  # 140~160 chars, numbers required
 permalink: /en/posts/{식재료영문소문자}-nutrition-benefits/
 ---
 ```

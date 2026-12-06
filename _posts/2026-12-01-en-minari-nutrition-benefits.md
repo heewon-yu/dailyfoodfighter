@@ -2,10 +2,10 @@
 layout: post
 title: "Minari Benefits, Calories & Blanching Time"
 date: 2026-12-01 07:56:00 +0900
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Minari Benefits, Water Dropwort Benefits, Minari Calories, Minari Nutrition, Vitamin C]
+tags: [Vitamins & Minerals, Cooking & Storage]
 description: "Minari benefits and calories: 18 kcal and 280 mg potassium per 100 g. Blanch 20-30 seconds; at one minute the aroma fades and vitamin C drops."
 permalink: /en/posts/minari-nutrition-benefits/
 image: "/assets/images/minari.jpg"

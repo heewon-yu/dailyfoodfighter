@@ -2,10 +2,10 @@
 layout: post
 title: "계란 칼로리와 단백질, 1개·2개·3개 기준 정리"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [달걀, 계란단백질, 콜린, 루테인, 반숙란칼로리]
+tags: [고단백, 조리·보관]
 description: "생계란 1개(가식부 50g)는 72kcal·단백질 6.3g, 삶은 계란 1개는 수분이 빠져 약 77kcal입니다. 크기별 칼로리·단백질 표와 흰자·노른자 배분, 하루 단백질 목표에 넣는 법을 정리했습니다."
 permalink: /posts/egg-nutrition-benefits/
 image: "/assets/images/egg.jpg"

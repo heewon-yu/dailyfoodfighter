@@ -2,11 +2,11 @@
 layout: post
 title: "오리고기 칼로리와 효능, 껍질 벗기면 달라진다"
 date: 2026-11-22 07:45:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류·단백질"
-tags: [오리고기, 오리고기칼로리, 불포화지방산, 철분, 오리백숙]
-description: "오리 살코기 100g은 135kcal·단백질 18.3g·철분 2.4mg입니다. 껍질을 붙이면 404kcal이 되는 이유와 오리 기름·훈제 오리의 주의점을 정리했습니다."
+tags: [고단백, 혈관건강]
+description: "오리 살코기 100g은 135kcal·단백질 18.28g·철분 2.4mg입니다. 삼겹살(372kcal)의 3분의 1 수준이지만 껍질을 붙이면 같은 100g이 404kcal이 되므로, 껍질과 기름을 어떻게 처리하느냐가 핵심입니다."
 permalink: /posts/duck-meat-nutrition-benefits/
 image: "/assets/images/duck-meat.jpg"
 nutrition:

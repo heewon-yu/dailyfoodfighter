@@ -2,11 +2,11 @@
 layout: post
 title: "문어 칼로리와 효능, 삶는 법과 단백질"
 date: 2026-11-27 08:05:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [문어, 문어숙회, 문어삶는법, 타우린, 문어칼로리]
-description: "생문어 100g과 문어숙회 100g의 열량·단백질·나트륨 차이를 국립수산과학원 성분표로 비교하고, 타우린 435mg의 근거 수준과 문어 삶는 시간을 정리했습니다."
+tags: [고단백, 조리·보관]
+description: "생문어 100g은 70kcal·단백질 15.5g·타우린 435mg이고, 데친 숙회는 수분이 빠져 101kcal·21.7g이 됩니다. 숙회 200g이 생문어 280g과 열량이 비슷하고, 초고추장이 나트륨을 두 배로 올립니다."
 permalink: /posts/octopus-nutrition-benefits/
 image: "/assets/images/octopus.jpg"
 nutrition:

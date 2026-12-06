@@ -2,11 +2,11 @@
 layout: post
 title: "오징어 칼로리와 효능, 데치는 시간과 아연"
 date: 2026-11-13 08:00:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [오징어, 타우린, 고단백수산물, 피로회복, 콜레스테롤개선]
-description: "생오징어 100g의 칼로리·단백질·지방과 타우린을 살펴보고, 건조·조리 상태에 따른 차이와 섭취 시 주의점을 확인하세요."
+tags: [고단백, 조리·보관]
+description: "생오징어 100g은 92kcal·단백질 15.6g·지방 1.4g입니다. 타우린이 담즙산 합성에 관여하고 저지방 고단백이라 다이어트 중 단백질 공급원으로 쓸 만하지만, 콜레스테롤은 100g당 233mg입니다. 데치는 시간과 아연까지 정리했습니다."
 permalink: /posts/squid-nutrition-benefits/
 image: "/assets/images/squid.jpg"
 nutrition:

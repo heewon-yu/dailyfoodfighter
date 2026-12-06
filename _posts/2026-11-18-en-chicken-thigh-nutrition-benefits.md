@@ -4,7 +4,7 @@ title: "Chicken Thigh Calories, Protein & Skin Facts"
 date: 2026-11-18 07:55:00 +0900
 lang: en
 category: "Meat"
-tags: [Chicken Thigh Benefits, Chicken Thigh Calories, Chicken Thigh Protein, Iron, Food Safety]
+tags: [High Protein, Food Safety]
 description: "Chicken thigh calories and protein: 119 kcal, 19.7 g protein, 1 mg iron and 1.7 mg zinc per 100 g skinless. How skin-on changes it and 165°F safety."
 permalink: /en/posts/chicken-thigh-nutrition-benefits/
 image: "/assets/images/chicken-thigh.jpg"

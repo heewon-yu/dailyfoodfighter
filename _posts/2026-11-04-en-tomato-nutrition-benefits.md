@@ -3,9 +3,9 @@ layout: post
 lang: en
 title: "Tomato Benefits, Calories & Lycopene When Cooked"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "Fruits"
-tags: [Tomato Benefits, Tomato Calories, Tomato Nutrition, Lycopene, Heart Health]
+tags: [Antioxidants, Cooking & Storage]
 description: "Tomato benefits and calories: 18 kcal, 13.7 mg vitamin C and 237 mg potassium per 100 g. Why cooking with fat raises lycopene absorption, and reflux cautions."
 permalink: /en/posts/tomato-nutrition-benefits/
 image: "/assets/images/tomato.jpg"

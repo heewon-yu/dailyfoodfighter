@@ -2,10 +2,10 @@
 layout: post
 title: "Lemon Benefits, Calories & Zest vs Juice"
 date: 2026-11-28 07:50:00 +0900
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Lemon Benefits, Lemon Calories, Lemon Nutrition, Vitamin C, Limonene]
+tags: [Vitamins & Minerals, Cooking & Storage]
 description: "Lemon benefits and calories: flesh has 53 mg vitamin C per 100 g, the peel 129 mg and 10.6 g fiber. What juicing leaves behind, and limonene."
 permalink: /en/posts/lemon-nutrition-benefits/
 image: "/assets/images/lemon.jpg"

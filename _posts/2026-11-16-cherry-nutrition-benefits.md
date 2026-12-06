@@ -2,11 +2,11 @@
 layout: post
 title: "체리 효능과 칼로리, 수면에 도움이 되는 이유"
 date: 2026-11-16 22:42:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [체리, 체리칼로리, 체리수면, 통풍체리, 안토시아닌]
-description: "체리 100g은 63kcal·식이섬유 2.1g, 1컵(154g)은 97kcal입니다. 멜라토닌 수면 효과와 통풍 발작 35% 감소 연구, 하루 적정량을 정리했습니다."
+tags: [뇌·수면, 항산화]
+description: "생체리 100g은 63kcal·당류 12.82g·식이섬유 2.1g이고 1컵(약 21알)은 97kcal입니다. GI는 22~46, 통풍 발작 위험이 35% 낮았다는 관찰연구와 수면 효과의 근거 수준, 하루 적정량을 정리했습니다."
 permalink: /posts/cherry-nutrition-benefits/
 image: "/assets/images/cherry.jpg"
 nutrition:

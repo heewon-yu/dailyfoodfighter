@@ -2,11 +2,11 @@
 layout: post
 title: "소간 칼로리와 효능, 철분과 비타민A 과다 주의"
 date: 2026-11-26 07:50:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류·단백질"
-tags: [쇠간, 소간효능, 소간칼로리, 비타민A, 철분]
-description: "소간 100g의 칼로리·철분·비타민A·B12 함량을 성분표로 정리하고, 비타민A·구리 상한 초과와 임신 중 주의점, 1회 50g 섭취법을 설명합니다."
+tags: [비타민·미네랄, 식품안전]
+description: "소간 100g은 135kcal·단백질 20.4g·철분 4.9mg·비타민A 4,968µg RAE입니다. 비타민A가 성인 상한의 1.66배라 1회 50g·주 1회 이하로 쓰는 농축 식품이고, 임신 중에는 섭취를 피하는 것이 권고입니다."
 permalink: /posts/beef-liver-nutrition-benefits/
 image: "/assets/images/beef-liver.jpg"
 nutrition:

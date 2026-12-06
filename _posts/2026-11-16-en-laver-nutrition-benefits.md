@@ -4,7 +4,7 @@ title: "Laver (Nori) Benefits, Calories & Iodine"
 date: 2026-11-16 22:52:00 +0900
 lang: en
 category: "Seafood"
-tags: [Laver Benefits, Nori Benefits, Laver Calories, Laver Nutrition, Iodine, Iron]
+tags: [Vitamins & Minerals, Food Safety]
 description: "Laver and nori benefits by weight: 202 kcal and 38.5 g protein per 100 g dried, yet one sheet is 4 kcal. Iodine limits and seasoned nori compared."
 permalink: /en/posts/laver-nutrition-benefits/
 image: "/assets/images/laver.jpg"

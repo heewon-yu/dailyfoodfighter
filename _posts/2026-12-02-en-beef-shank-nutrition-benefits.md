@@ -2,10 +2,10 @@
 layout: post
 title: "Beef Shank Calories, Protein & Boiling Time"
 date: 2026-12-02 00:15:00 +0900
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [Beef Shank Benefits, Beef Shank Calories, Beef Shank Protein, Collagen, Protein]
+tags: [High Protein, Korean Food]
 description: "Beef shank calories and protein: 201 kcal and 33.7 g protein per 100 g cooked. Braise 35-40 minutes for soup, or 90 at 85-90°C for slicing."
 permalink: /en/posts/beef-shank-nutrition-benefits/
 image: "/assets/images/beef-shank.jpg"

@@ -2,10 +2,10 @@
 layout: post
 title: "대파 칼로리와 효능, 향 살리는 법과 비타민K"
 date: 2026-11-29 07:20:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "채소·야채"
 lang: ko
-tags: [대파, 파기름, 비타민K, 황화합물, 대파보관]
+tags: [조리·보관, 비타민·미네랄]
 description: "대파 100g은 23kcal에 비타민K 87.5µg, 칼륨 181mg입니다. 흰 줄기와 초록 잎에 든 성분이 달라 넣는 순서가 맛을 가릅니다. 고르기·파기름·보관 요령까지 정리했습니다."
 permalink: /posts/green-onion-nutrition-benefits/
 image: "/assets/images/green-onion.jpg"

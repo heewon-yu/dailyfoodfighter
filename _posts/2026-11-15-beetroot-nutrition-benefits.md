@@ -2,10 +2,10 @@
 layout: post
 title: "비트 효능과 칼로리, 혈압에 좋은 이유와 먹는 법"
 date: 2026-11-15 15:30:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [비트, 비트효능, 식이질산염, 베타레인, 베투리아]
+tags: [혈관건강, 비타민·미네랄]
 description: "생비트 100g은 43kcal·엽산 109mcg·칼륨 325mg·식이섬유 2.8g입니다. 식이 질산염이 산화질소로 바뀌어 혈압을 낮추는 경로, 찌면 옥살산이 줄어드는 이유와 베투리아를 정리했습니다."
 permalink: /posts/beetroot-nutrition-benefits/
 image: "/assets/images/beetroot.jpg"

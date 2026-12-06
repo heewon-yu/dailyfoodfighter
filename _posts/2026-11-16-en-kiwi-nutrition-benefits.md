@@ -2,10 +2,10 @@
 layout: post
 title: "Kiwi Benefits, Calories & Constipation"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Kiwi Benefits, Kiwi Calories, Kiwi Nutrition, Constipation, Vitamin C]
+tags: [Vitamins & Minerals, Gut Health]
 description: "Kiwi benefits and calories: 61 kcal, 92.7 mg vitamin C and 3.0 g fiber per 100 g. The two-kiwi constipation trial, actinidin and eating the skin."
 permalink: /en/posts/kiwi-nutrition-benefits/
 image: "/assets/images/kiwi.jpg"

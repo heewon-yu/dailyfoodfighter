@@ -2,10 +2,10 @@
 layout: post
 title: "미나리 효능과 칼로리, 데치는 법"
 date: 2026-12-01 07:38:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "채소"
 lang: ko
-tags: [미나리, 데치기, 비타민C, 칼륨, 겨울나물]
+tags: [비타민·미네랄, 조리·보관]
 description: "미나리 100g은 18kcal에 칼륨 280mg, 비타민C 11.5mg입니다. 30초와 3분 사이에서 향과 비타민C가 갈립니다. 데치는 온도·소금·찬물 헹굼 순서와 담수 채소 주의점을 정리했습니다."
 permalink: /posts/minari-nutrition-benefits/
 image: "/assets/images/minari.jpg"

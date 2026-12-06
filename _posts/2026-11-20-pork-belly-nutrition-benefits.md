@@ -2,11 +2,11 @@
 layout: post
 title: "삼겹살 칼로리와 단백질, 굽는 법과 기름 제거"
 date: 2026-11-20 06:10:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류·단백질"
-tags: [삼겹살, 삼겹살칼로리, 수육, 티아민, 돼지고기]
-description: "삼겹살 100g은 372kcal·지방 33.3g입니다. 팬구이 484kcal·수육 427kcal가 되는 이유, 티아민 0.48mg의 의미, 태우지 않고 굽는 법까지 정리했습니다."
+tags: [혈관건강, 조리·보관]
+description: "생삼겹살 100g은 372kcal·지방 33.3g·단백질 13.9g으로 열량의 84%가 지방입니다. 팬구이 484kcal·수육 427kcal가 되는 이유와 티아민 0.48mg의 의미, 태우지 않고 굽는 법과 한 끼 150g 기준을 정리했습니다."
 permalink: /posts/pork-belly-nutrition-benefits/
 image: "/assets/images/pork-belly.jpg"
 nutrition:

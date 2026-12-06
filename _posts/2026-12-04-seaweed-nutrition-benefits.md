@@ -2,11 +2,11 @@
 layout: post
 title: "미역 효능과 칼로리, 불리면 무게가 10배가 된다"
 date: 2026-12-04 07:35:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [미역, 미역불리기, 요오드, 미역국, 마른미역]
-description: "마른미역은 찬물에 10분, 국에는 30분 불립니다. 불리는 시간이 요오드 양을 바꾸는 이유와 5g이 50g으로 늘어나는 무게, 미역국 간 맞추는 순서까지 정리했습니다."
+tags: [비타민·미네랄, 한식]
+description: "마른미역 100g은 150kcal·식이섬유 35.6g·칼슘 1,109mg·요오드 16mg입니다. 5g이면 국 한 냄비(요오드 약 800µg)가 되므로 30분 이상 불려 서너 번 헹구는 게 핵심이고, 무침 10분·국 30분 기준을 정리했습니다."
 permalink: /posts/seaweed-nutrition-benefits/
 image: "/assets/images/seaweed.jpg"
 nutrition:

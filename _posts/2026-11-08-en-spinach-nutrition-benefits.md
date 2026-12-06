@@ -2,10 +2,10 @@
 layout: post
 title: "Spinach Benefits, Calories & Blanching Tips"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Spinach Benefits, Spinach Calories, Spinach Nutrition, Iron, Vitamin K]
+tags: [Vitamins & Minerals, Antioxidants]
 description: "Spinach benefits and calories: 23 kcal, 194 mcg folate, 2.71 mg iron and 483 mcg vitamin K per 100 g raw. Why its iron absorbs poorly, and oxalate."
 permalink: /en/posts/spinach-nutrition-benefits/
 image: "/assets/images/spinach.jpg"

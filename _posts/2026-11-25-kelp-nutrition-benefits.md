@@ -2,11 +2,11 @@
 layout: post
 title: "다시마 칼로리와 효능, 육수 내는 법과 요오드"
 date: 2026-11-25 07:45:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [다시마, 다시마효능, 다시마요오드, 다시마칼로리, 알긴산]
-description: "마른 다시마 100g의 칼로리와 요오드 함량을 1~2g 단위로 환산하고, 육수로 우려낼 때의 요오드 과잉 위험과 주의사항을 설명합니다."
+tags: [비타민·미네랄, 조리·보관]
+description: "마른 다시마 100g은 110kcal·칼슘 708mg·요오드 179,060µg입니다. 한 장(1~2g)에 요오드가 1,790~3,580µg 들어 하루 상한 2,400µg을 넘길 수 있어, 소량으로 강하게 작용하는 식품입니다."
 permalink: /posts/kelp-nutrition-benefits/
 image: "/assets/images/kelp.jpg"
 nutrition:

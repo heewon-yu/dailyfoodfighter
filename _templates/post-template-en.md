@@ -5,7 +5,7 @@ title: "{English Food Name} Benefits, Calories & {Key Point}"  # 2026-12-06 rule
 date: YYYY-MM-DD 00:00:00 +0900
 last_modified_at: YYYY-MM-DD HH:MM:SS +0900   # update on revision (dateModified, last reviewed)
 category: "{Fruits | Vegetables | Meat | Seafood}"
-tags: [{English Food Name} Benefits, {English Food Name} Calories, {Key Nutrient}, {Topic 1}, {Topic 2}]  # 5-6 total: 2-3 search-keyword tags first, then topical tags
+tags: [{Core Topic 1}, {Core Topic 2}]  # 2026-12-06 rule: exactly 2 core topic tags from Heart Health, Blood Sugar, Gut Health, High Protein, Antioxidants, Vitamins & Minerals, Weight Management, Immunity & Energy, Brain & Sleep, Liver Health, Cooking & Storage, Korean Food, Food Safety. No ingredient-name or per-post keyword tags.
 description: "{English Food Name} benefits and calories: {calories} kcal, {protein} g protein and {key nutrient} per 100 g. {comparison or caution summary}"  # 140~160 chars, keyword first, include key numbers
 permalink: /en/posts/{lowercase-hyphenated-name}-nutrition-benefits/
 ---

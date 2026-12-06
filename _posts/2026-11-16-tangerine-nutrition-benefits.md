@@ -2,11 +2,11 @@
 layout: post
 title: "귤 칼로리와 효능, 하루에 몇 개가 적당할까"
 date: 2026-11-16 22:30:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [귤, 귤칼로리, 귤하루섭취량, 헤스페리딘, 비타민C]
-description: "귤 100g은 39kcal·비타민C 30.69mg·식이섬유 1.0g에 GI 42~52입니다. 중간 크기 1개(80g)는 31kcal·당류 7g으로 하루 2~3개가 적당합니다."
+tags: [비타민·미네랄, 항산화]
+description: "귤 100g은 39kcal·비타민C 30.69mg·식이섬유 1.0g에 GI 42~52입니다. 중간 크기 1개(80g)는 31kcal·당류 7g으로 하루 2~3개가 적당하고, 당뇨가 있으면 1~2개를 나눠 먹는 편이 안전합니다."
 permalink: /posts/tangerine-nutrition-benefits/
 image: "/assets/images/tangerine.jpg"
 nutrition:

@@ -2,10 +2,10 @@
 layout: post
 title: "Sweet Potato Calories, Benefits & GI Explained"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Sweet Potato Benefits, Sweet Potato Calories, Sweet Potato Nutrition, Glycemic Index, Beta-Carotene]
+tags: [Blood Sugar, Antioxidants]
 description: "Sweet potato calories and benefits: 86 kcal per 100 g in USDA data, 147 kcal in the Korean table. Why water splits them, plus GI and beta-carotene."
 permalink: /en/posts/sweet-potato-nutrition-benefits/
 image: "/assets/images/sweet-potato.jpg"

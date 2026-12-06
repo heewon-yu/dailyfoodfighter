@@ -2,10 +2,10 @@
 layout: post
 title: "양고기 칼로리와 효능, 냄새 잡는 법"
 date: 2026-11-30 07:50:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "육류·단백질"
 lang: ko
-tags: [양고기, 양갈비, 가지사슬지방산, 램, 양고기손질]
+tags: [고단백, 조리·보관]
 description: "양고기 100g은 205kcal에 단백질 18.8g, 철분 2.5mg입니다. 특유의 향은 지방의 가지사슬지방산에서 나옵니다. 부위·지방·온도로 냄새를 줄이는 손질법과 주의점을 정리했습니다."
 permalink: /posts/lamb-nutrition-benefits/
 image: "/assets/images/lamb.jpg"

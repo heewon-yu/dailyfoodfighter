@@ -4,7 +4,7 @@ title: "Anchovy Benefits, Calories & Calcium in Broth"
 date: 2026-11-19 08:00:00 +0900
 lang: en
 category: "Seafood"
-tags: [Anchovy Benefits, Anchovy Calories, Anchovy Nutrition, Calcium, Omega-3]
+tags: [Vitamins & Minerals, Cooking & Storage]
 description: "Anchovy benefits and calories: 131 kcal, 20 g protein, 1.45 g omega-3s and 147 mg calcium per 100 g raw. What broth extracts, and purine cautions."
 permalink: /en/posts/anchovy-nutrition-benefits/
 image: "/assets/images/anchovy.jpg"

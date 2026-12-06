@@ -2,10 +2,10 @@
 layout: post
 title: "사골 칼로리와 효능, 맑게 우리는 법과 단백질"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [사골육수, 도가니, 콜라겐펩타이드, 글리신, 곰탕]
+tags: [한식, 조리·보관]
 description: "무염 사골 육수 100g은 17kcal·단백질 3.3g·칼슘 10mg입니다. 12시간과 24시간 끓일 때 달라지는 콜라겐 펩타이드와 글리신, 나트륨·퓨린 주의점과 맑게 우리는 법을 정리했습니다."
 permalink: /posts/beef-bone-broth-nutrition-benefits/
 image: "/assets/images/beef-bone-broth.jpg"

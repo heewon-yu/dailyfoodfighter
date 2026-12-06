@@ -2,10 +2,10 @@
 layout: post
 title: "Banana Calories, Carbs & Nutrition Facts"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Banana Benefits, Banana Calories, Banana Carbs, Banana Nutrition, Potassium, Resistant Starch]
+tags: [Blood Sugar, Gut Health]
 description: "Banana calories, carbs and nutrition: a medium 118 g banana has 27 g carbs, 3.1 g fiber and 105 kcal. Green vs ripe starch, net carbs and portion sizes."
 permalink: /en/posts/banana-nutrition-benefits/
 image: "/assets/images/banana.jpg"

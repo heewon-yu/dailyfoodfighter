@@ -2,10 +2,10 @@
 layout: post
 title: "Garlic Benefits, Calories & Why Crush It First"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Garlic Benefits, Garlic Calories, Garlic Nutrition, Allicin, Immune Support]
+tags: [Heart Health, Antioxidants]
 description: "Garlic benefits and calories: 149 kcal, 31.2 mg vitamin C and 6.4 g protein per 100 g. How crushing and resting 10 minutes raises allicin, and how much a day."
 permalink: /en/posts/garlic-nutrition-benefits/
 image: "/assets/images/garlic.jpg"

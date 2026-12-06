@@ -2,10 +2,10 @@
 layout: post
 title: "Pineapple Benefits, Calories & Marinade Time"
 date: 2026-11-30 07:55:00 +0900
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Pineapple Benefits, Pineapple Calories, Pineapple Nutrition, Bromelain, Vitamin C]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Pineapple benefits and calories: 50 kcal and 47.8 mg vitamin C per 100 g, plus bromelain that stops at 70°C. How long to marinate before mush."
 permalink: /en/posts/pineapple-nutrition-benefits/
 image: "/assets/images/pineapple.jpg"

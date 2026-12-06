@@ -2,10 +2,10 @@
 layout: post
 title: "Burdock Root Benefits, Calories & Browning"
 date: 2026-12-04 07:50:00 +0900
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Burdock Root Benefits, Burdock Root Calories, Burdock Root Nutrition, Fiber, Korean Food]
+tags: [Gut Health, Cooking & Storage]
 description: "Burdock root benefits and calories: 69 kcal and 2.61 g protein per 100 g. It browns in 3 minutes, so scrape, soak in vinegar water and blanch."
 permalink: /en/posts/burdock-nutrition-benefits/
 image: "/assets/images/burdock.jpg"

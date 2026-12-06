@@ -2,10 +2,10 @@
 layout: post
 title: "Dried Seaweed Benefits, Calories & Soaking"
 date: 2026-12-04 07:40:00 +0900
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Seaweed Benefits, Dried Seaweed Calories, Seaweed Nutrition, Iodine, Wakame]
+tags: [Vitamins & Minerals, Korean Food]
 description: "Dried seaweed benefits and calories: 150 kcal and 20.31 g protein per 100 g dry; 5 g becomes 50. Soak 10 minutes for salad, 30 for soup."
 permalink: /en/posts/seaweed-nutrition-benefits/
 image: "/assets/images/seaweed.jpg"

@@ -2,10 +2,10 @@
 layout: post
 title: "딸기 칼로리와 효능, 씻는 법이 영양을 지킨다"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [딸기, 딸기효능, 딸기칼로리, 비타민C, 엘라그산]
+tags: [항산화, 비타민·미네랄]
 description: "생딸기 100g은 32kcal·비타민C 58.8mg·식이섬유 2.0g·엽산 24mcg입니다. 엘라그산의 항산화 연구와 식후 혈당 반응, 농약을 줄이는 세척 순서와 보관법을 정리했습니다."
 permalink: /posts/strawberry-nutrition-benefits/
 image: "/assets/images/strawberry.jpg"

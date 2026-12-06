@@ -4,7 +4,7 @@ title: "Napa Cabbage Benefits, Calories & Kimchi"
 date: 2026-11-17 08:02:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Napa Cabbage Benefits, Napa Cabbage Calories, Napa Cabbage Nutrition, Kimchi, Vitamin K]
+tags: [Vitamins & Minerals, Korean Food]
 description: "Napa cabbage benefits and calories: 16 kcal and 27 mg vitamin C per 100 g. Kimchi sodium, thyroid cautions and how many leaves count as a serving."
 permalink: /en/posts/napa-cabbage-nutrition-benefits/
 image: "/assets/images/napa-cabbage.jpg"

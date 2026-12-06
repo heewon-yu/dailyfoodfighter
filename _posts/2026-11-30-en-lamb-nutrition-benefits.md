@@ -2,10 +2,10 @@
 layout: post
 title: "Lamb Benefits, Calories & Why It Smells Strong"
 date: 2026-11-30 08:05:00 +0900
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Lamb Benefits, Lamb Calories, Lamb Nutrition, Iron, Vitamin B12]
+tags: [High Protein, Cooking & Storage]
 description: "Lamb benefits and calories: 230 kcal, 17.9 g protein, 1.66 mg iron and 2.5 mcg B12 per 100 g. The smell comes from fat, plus cooking tips."
 permalink: /en/posts/lamb-nutrition-benefits/
 image: "/assets/images/lamb.jpg"

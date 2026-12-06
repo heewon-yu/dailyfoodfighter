@@ -2,10 +2,10 @@
 layout: post
 title: "석류 효능과 칼로리, 석류즙과 생과일 영양 차이"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [석류, 석류효능, 우롤리틴A, 엘라지타닌, 석류즙]
+tags: [항산화, 장건강]
 description: "생석류 과육 100g은 83kcal·식이섬유 4.0g·비타민C 10.2mg입니다. 엘라지타닌이 장내 미생물을 거쳐 우롤리틴 A로 바뀌는 경로, 석류즙과 생과의 차이를 정리했습니다."
 permalink: /posts/pomegranate-nutrition-benefits/
 image: "/assets/images/pomegranate.jpg"

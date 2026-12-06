@@ -2,11 +2,11 @@
 layout: post
 title: "배추 칼로리와 효능, 하루에 몇 장이 적당할까"
 date: 2026-11-17 08:00:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [배추, 배추칼로리, 김장배추, 글루코시놀레이트, 비타민C]
-description: "배추 100g은 15kcal·비타민C 27mg·식이섬유 1.2g입니다. 김장배추 하루 섭취량과 김치 나트륨, 갑상선 주의점, 배추즙 효과까지 정리했습니다."
+tags: [비타민·미네랄, 한식]
+description: "배추 100g은 15kcal·비타민C 27mg·식이섬유 1.2g·칼륨 238mg입니다. 하루 200~300g(잎 5~8장)을 먹어도 50kcal가 안 되지만, 김치로 먹으면 나트륨이 문제라 하루 김치 100g(약 700mg)이 기준입니다."
 permalink: /posts/napa-cabbage-nutrition-benefits/
 image: "/assets/images/napa-cabbage.jpg"
 nutrition:

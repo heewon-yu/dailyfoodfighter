@@ -2,10 +2,10 @@
 layout: post
 title: "10 Best Antioxidant Foods and Their Benefits"
 date: 2026-11-16 08:08:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Fruits"
-tags: [Antioxidant Foods, Anti-Aging Foods, Polyphenols, Anthocyanins, Lycopene, Lutein]
+tags: [Antioxidants, Cooking & Storage]
 description: "Antioxidant foods ranked by evidence: blueberry anthocyanins, pomegranate punicalagin and 6,261 mcg lutein in kale, with calories and cooking tips."
 permalink: /en/posts/antioxidant-anti-aging-foods-guide/
 image: "/assets/images/antioxidant-anti-aging-foods-guide.jpg"

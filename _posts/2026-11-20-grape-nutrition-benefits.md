@@ -2,11 +2,11 @@
 layout: post
 title: "포도 칼로리와 효능, 하루 적당량"
 date: 2026-11-20 06:00:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [포도, 포도칼로리, 포도당, 레스베라트롤, 샤인머스캣]
-description: "포도 100g은 57kcal·당류 14.3g·칼륨 180mg입니다. 한 송이와 포도즙의 당류, 혈당지수 53의 실제 의미, 껍질 레스베라트롤의 근거 수준까지 정리했습니다."
+tags: [항산화, 혈당관리]
+description: "포도 100g은 57kcal·당류 14.3g·칼륨 180mg입니다. 한 송이를 다 먹으면 당류 60g을 넘고 GI 53의 실제 의미는 크지 않아, 혈당 관리가 필요하면 한 번에 15알(약 100g) 이내로 정하는 편이 좋습니다."
 permalink: /posts/grape-nutrition-benefits/
 image: "/assets/images/grape.jpg"
 nutrition:

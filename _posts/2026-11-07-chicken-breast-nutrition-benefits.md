@@ -2,10 +2,10 @@
 layout: post
 title: "닭가슴살 칼로리와 단백질, 삶는 법과 영양 손실"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-06 08:20:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [닭가슴살, 단백질, BCAA, 이미다졸디펩티드, 근합성]
+tags: [고단백, 체중관리]
 description: "닭가슴살 100g(생것·껍질 제거)은 120kcal·단백질 22.5g·지방 2.62g입니다. USDA FDC 171077 기준 수치와 국내 성분표 차이, 퍽퍽해지지 않게 삶는 온도, 단백질 배분을 정리했습니다."
 permalink: /posts/chicken-breast-nutrition-benefits/
 image: "/assets/images/chicken-breast.jpg"

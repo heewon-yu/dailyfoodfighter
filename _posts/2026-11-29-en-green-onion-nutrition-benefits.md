@@ -2,10 +2,10 @@
 layout: post
 title: "Green Onion Benefits, Calories & White vs Green"
 date: 2026-11-29 07:25:00 +0900
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Green Onion Benefits, Scallion Benefits, Green Onion Calories, Green Onion Nutrition, Vitamin K]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Green onion benefits and calories: 32 kcal, 2.6 g fiber and 207 mcg vitamin K per 100 g. Why the white base and green tops cook differently."
 permalink: /en/posts/green-onion-nutrition-benefits/
 image: "/assets/images/green-onion.jpg"

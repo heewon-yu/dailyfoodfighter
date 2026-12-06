@@ -2,10 +2,10 @@
 layout: post
 title: "Lentil Benefits, Calories & Cooking Time"
 date: 2026-11-15 15:30:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [Lentil Benefits, Lentil Calories, Lentil Protein, Lentil Nutrition, Fiber]
+tags: [High Protein, Blood Sugar]
 description: "Lentil benefits and calories: 352 kcal, 24.63 g protein and 10.7 g fiber per 100 g dry. The 15 to 25 minute cooking window and why GI 32 matters."
 permalink: /en/posts/lentil-nutrition-benefits/
 image: "/assets/images/lentil.jpg"

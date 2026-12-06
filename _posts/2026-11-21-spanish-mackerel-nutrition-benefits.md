@@ -2,10 +2,10 @@
 layout: post
 title: "삼치 칼로리와 효능, 굽는 법과 DHA"
 date: 2026-11-21 07:50:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [삼치, 삼치칼로리, 오메가3, DHA, 등푸른생선]
+tags: [혈관건강, 고단백]
 description: "삼치 100g은 112kcal·단백질 20.08g·EPA+DHA 1,000mg입니다. 구우면 184kcal가 되는 이유, 11월 제철 삼치를 비린내 없이 굽는 법, 히스타민 주의까지 정리했습니다."
 permalink: /posts/spanish-mackerel-nutrition-benefits/
 image: "/assets/images/spanish-mackerel.jpg"

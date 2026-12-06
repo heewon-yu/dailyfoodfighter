@@ -2,11 +2,11 @@
 layout: post
 title: "혈압 내리는 음식, 칼륨과 나트륨 균형 정리"
 date: 2026-11-16 08:09:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [혈압 낮추는 음식, 콜레스테롤 관리, 혈관 건강, 오메가3, 질산염, 칼륨 음식]
-description: "비트 질산염 150~250mg, 마늘 알린, 고등어 EPA+DHA 2,299mg. 혈압과 콜레스테롤 관리에 근거가 있는 음식 10종을 성분과 섭취법으로 비교했습니다."
+tags: [혈관건강, 비타민·미네랄]
+description: "혈압에는 비트 질산염 150~250mg과 마늘 알린 1,000~1,500mg, 중성지방에는 고등어 EPA+DHA 2,299mg이 근거가 탄탄합니다. 칼륨은 아보카도 485mg·바나나 358mg으로 채우고 나트륨은 2,000mg 이하로 줄이는 법을 정리했습니다."
 permalink: /posts/heart-blood-pressure-cholesterol-foods/
 image: "/assets/images/heart-blood-pressure-cholesterol-foods.jpg"
 pinned: true

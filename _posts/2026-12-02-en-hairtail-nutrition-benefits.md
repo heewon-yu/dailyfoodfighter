@@ -2,10 +2,10 @@
 layout: post
 title: "Hairtail Fish Benefits, Calories & Pan-Frying"
 date: 2026-12-02 07:35:00 +0900
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Hairtail Benefits, Hairtail Calories, Hairtail Nutrition, DHA, Sodium]
+tags: [High Protein, Cooking & Storage]
 description: "Hairtail benefits and calories: 149 kcal and 18.5 g protein per 100 g. Dry it 10 minutes and preheat the pan; salted cuts carry 2,056 mg sodium."
 permalink: /en/posts/hairtail-nutrition-benefits/
 image: "/assets/images/hairtail.jpg"

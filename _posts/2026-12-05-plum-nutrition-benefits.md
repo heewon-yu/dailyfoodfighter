@@ -2,11 +2,11 @@
 layout: post
 title: "건자두 효능과 칼로리, 변비에 좋은 이유"
 date: 2026-12-05 07:40:00 +0900
-last_modified_at: 2026-12-06 10:35:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [건자두, 푸룬, 변비, 식이섬유, 소르비톨]
-description: "건자두는 하루 3~5알이면 충분합니다. 4주 동안 5.9알씩 먹은 연구에서 배변 횟수가 늘었고, 물 한 컵을 함께 마셔야 효과가 납니다. 직접 겪은 복통과 마트에서 고르는 법까지 정리했습니다."
+tags: [장건강, 조리·보관]
+description: "건자두는 하루 3~5알(30~50g)을 물 한 컵과 함께 먹는 게 기본입니다. 4주간 하루 5.9알을 먹은 변비 성인 51명 연구에서 배변 횟수가 늘었고, 건자두 100g은 240kcal·식이섬유 7.1g·칼륨 732mg입니다."
 permalink: /posts/plum-nutrition-benefits/
 image: "/assets/images/plum.jpg"
 nutrition:

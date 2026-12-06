@@ -2,10 +2,10 @@
 layout: post
 title: "수박 칼로리와 효능, 고르는 법"
 date: 2026-12-03 07:20:00 +0900
-last_modified_at: 2026-12-06 10:35:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "과일"
 lang: ko
-tags: [수박, 고르는법, 라이코펜, 보관법, 당지수]
+tags: [항산화, 조리·보관]
 description: "수박은 두드리는 소리보다 꼭지와 무게로 고릅니다. 100g 30kcal, 라이코펜 4,532µg. 잘라 놓은 수박 고르기와 자른 뒤 사흘 보관, 당지수 76의 의미까지 정리했습니다."
 permalink: /posts/watermelon-nutrition-benefits/
 image: "/assets/images/watermelon.jpg"

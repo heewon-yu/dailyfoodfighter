@@ -2,11 +2,11 @@
 layout: post
 title: "홍합 효능과 칼로리, 철분 함량과 주의점"
 date: 2026-11-17 08:04:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "수산물"
-tags: [홍합, 홍합칼로리, 비타민B12, 셀레늄, 철분]
-description: "홍합은 100g에 86kcal·철분 3.9mg·비타민B12 12µg입니다. 겨울철 홍합 손질법과 하루 섭취량, 통풍·나트륨 주의점까지 정리했습니다."
+tags: [비타민·미네랄, 면역·피로]
+description: "홍합 100g은 86kcal·단백질 11.9g·철분 3.9mg·비타민B12 12µg·셀레늄 44.8µg입니다. B12는 권장량의 5배를 한 번에 채우지만 나트륨이 286mg이라 홍합탕 국물은 1~2국자로 제한하는 편이 좋습니다."
 permalink: /posts/mussel-nutrition-benefits/
 image: "/assets/images/mussel.jpg"
 nutrition:

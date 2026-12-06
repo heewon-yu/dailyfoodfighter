@@ -2,10 +2,10 @@
 layout: post
 title: "서리태 효능과 칼로리, 불리는 법과 단백질"
 date: 2026-11-24 07:42:00 +0900
-last_modified_at: 2026-12-06 10:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류·단백질"
-tags: [서리태, 검은콩효능, 서리태효능, 안토시아닌, 식물성단백질]
+tags: [고단백, 항산화]
 description: "서리태 100g은 413kcal에 단백질 38.7g·식이섬유 20.8g·칼륨 1,848mg입니다. 마른콩과 삶은콩의 차이, 안토시아닌 C3G, 하루 적정량과 소화시키는 법까지 정리했습니다."
 permalink: /posts/black-soybean-nutrition-benefits/
 image: "/assets/images/black-soybean.jpg"

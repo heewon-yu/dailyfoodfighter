@@ -2,10 +2,10 @@
 layout: post
 title: "포만감 높은 음식, 저칼로리 순위 TOP 10"
 date: 2026-11-16 08:07:00 +0900
-last_modified_at: 2026-12-06 09:45:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "채소"
-tags: [저칼로리 음식, 포만감 음식, 다이어트 식단, 칼로리 낮은 음식, 포만감 지수, 고단백 다이어트]
+tags: [체중관리, 고단백]
 description: "시금치 23kcal, 양배추 25kcal, 케일 35kcal. 칼로리는 낮고 포만감은 높은 음식 10종을 100g당 칼로리와 포만감 성분, 한 끼 300kcal 조합까지 비교했습니다."
 permalink: /posts/low-calorie-high-satiety-foods/
 image: "/assets/images/low-calorie-high-satiety-foods.jpg"

@@ -2,11 +2,11 @@
 layout: post
 title: "바지락 칼로리와 효능, 해감하는 법"
 date: 2026-11-29 07:30:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "수산물·해조류"
 lang: ko
-tags: [바지락, 해감, 비타민B12, 조개손질, 바지락보관]
-description: "바지락 해감은 소금물 농도 3%와 어두운 환경, 20~25℃가 핵심입니다. 실패 원인과 체 받침, 물 갈이, 죽은 조개 구별법까지 실험 자료와 함께 정리했습니다."
+tags: [조리·보관, 식품안전]
+description: "바지락 100g은 74kcal·단백질 12.27g·나트륨 383mg입니다. 해감은 물 1L에 소금 30g(3%)을 풀고 20~25℃ 어두운 곳에서 2~3시간이 핵심이며, 실패 원인과 체 받침, 죽은 조개 구별법을 실험 자료와 함께 정리했습니다."
 permalink: /posts/manila-clam-nutrition-benefits/
 image: "/assets/images/manila-clam.jpg"
 nutrition:

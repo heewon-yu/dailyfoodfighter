@@ -2,10 +2,10 @@
 layout: post
 title: "Mackerel Calories, Omega-3 & Grilled vs Braised"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-11-23 09:10:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Seafood"
-tags: [Mackerel Benefits, Mackerel Calories, Mackerel Nutrition, Omega-3, Brain Health]
+tags: [Heart Health, Brain & Sleep]
 description: "Mackerel calories and benefits: 205 kcal, 18.6 g protein and 2,299 mg EPA plus DHA per 100 g. Omega-3 per serving, and grilling vs braising losses."
 permalink: /en/posts/mackerel-nutrition-benefits/
 image: "/assets/images/mackerel.jpg"

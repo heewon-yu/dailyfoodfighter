@@ -2,11 +2,11 @@
 layout: post
 title: "목살 칼로리와 단백질, 삼겹살 대신 쓰는 이유"
 date: 2026-11-28 08:00:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 category: "육류·단백질"
 lang: ko
-tags: [목살, 목심, 삼겹살, 돼지고기칼로리, 포화지방]
-description: "같은 150g을 구워 먹을 때 목살과 삼겹살의 열량·포화지방·단백질 차이를 국가표준식품성분표로 계산하고, 목살 고르기·굽기·보관 요령까지 정리했습니다."
+tags: [고단백, 조리·보관]
+description: "목심 생것 100g은 227kcal·단백질 17.21g·지방 16.36g으로, 삼겹살(372kcal)보다 열량 145kcal·지방 17g이 적습니다. 팬구이 150g 기준 396kcal 대 726kcal 차이와 고르기·굽기·보관 요령을 정리했습니다."
 permalink: /posts/pork-shoulder-nutrition-benefits/
 image: "/assets/images/pork-shoulder.jpg"
 nutrition:

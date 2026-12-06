@@ -2,11 +2,11 @@
 layout: post
 title: "감 칼로리와 효능, 변비 논란 정리"
 date: 2026-11-16 22:34:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "과일"
-tags: [감, 단감칼로리, 감변비, 홍시차이, 베타카로틴]
-description: "단감 100g은 57kcal·비타민C 28.84mg·식이섬유 1.9g, 1개는 약 97kcal입니다. 변비 논란과 공복 섭취, 홍시·곶감 차이를 근거와 함께 정리했습니다."
+tags: [장건강, 항산화]
+description: "단감 100g은 57kcal·비타민C 28.84mg·식이섬유 1.9g이고 1개(170g)는 약 97kcal입니다. 변비 논란은 떫은감 수용성 탄닌에서 나온 이야기로 단감에는 근거가 약하고, 공복에 다량 먹으면 위석 위험이 있습니다."
 permalink: /posts/persimmon-nutrition-benefits/
 image: "/assets/images/persimmon.jpg"
 nutrition:

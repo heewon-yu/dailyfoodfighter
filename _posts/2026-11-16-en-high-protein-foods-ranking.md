@@ -2,10 +2,10 @@
 layout: post
 title: "Top 10 High-Protein Foods, Ranked"
 date: 2026-11-16 08:05:00 +0900
-last_modified_at: 2026-11-16 08:48:19 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: en
 category: "Meat"
-tags: [High Protein Foods, Protein Ranking, PDCAAS, Chicken Breast Protein, Tofu Protein, Protein Density]
+tags: [High Protein, Weight Management]
 description: "High-protein foods ranked: chicken breast 23.1 g, salmon 20.4 g and egg 12.6 g. Ten foods compared per 100 g, per 100 kcal and by PDCAAS score."
 permalink: /en/posts/high-protein-foods-ranking/
 image: "/assets/images/high-protein-foods-ranking.jpg"

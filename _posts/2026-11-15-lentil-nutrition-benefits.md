@@ -2,11 +2,11 @@
 layout: post
 title: "렌틸콩 칼로리와 단백질, 삶는 시간과 식이섬유"
 date: 2026-11-15 15:30:00 +0900
-last_modified_at: 2026-12-06 10:05:00 +0900
+last_modified_at: 2026-12-06 12:20:00 +0900
 lang: ko
 category: "육류"
-tags: [렌틸콩, 렌틸콩효능, 렌틸콩삶는시간, 식물성단백질, 저GI]
-description: "건조 렌틸콩 100g은 352kcal·단백질 24.6g·식이섬유 10.7g입니다. 불리지 않고 15~25분이면 익는 이유, GI 32의 혈당 특성과 병아리콩 비교를 정리했습니다."
+tags: [고단백, 혈당관리]
+description: "건조 렌틸콩 100g은 352kcal·단백질 24.63g·식이섬유 10.7g입니다. 불리지 않고 15~25분이면 익고 GI는 16~32로 낮은 편이며, 실제 혈당 반응은 품종·조리 정도·같이 먹는 음식에 따라 달라집니다. 병아리콩 비교도 정리했습니다."
 permalink: /posts/lentil-nutrition-benefits/
 image: "/assets/images/lentil.jpg"
 nutrition:
