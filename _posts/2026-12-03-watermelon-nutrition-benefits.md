@@ -2,11 +2,11 @@
 layout: post
 title: "수박 칼로리와 효능, 고르는 법"
 date: 2026-12-03 07:20:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-06 12:40:00 +0900
 category: "과일"
 lang: ko
 tags: [항산화, 조리·보관]
-description: "수박은 두드리는 소리보다 꼭지와 무게로 고릅니다. 100g 30kcal, 라이코펜 4,532µg. 잘라 놓은 수박 고르기와 자른 뒤 사흘 보관, 당지수 76의 의미까지 정리했습니다."
+description: "수박 100g은 30kcal·라이코펜 4,532µg·칼륨 112mg입니다. 두드리는 소리보다 꼭지가 마르고 오그라든 것, 같은 크기라면 묵직한 것, 바닥에 누런 반점이 있는 것을 고르세요. 자른 수박은 밀착 포장해 냉장 3일 안에 먹는 법까지 정리했습니다."
 permalink: /posts/watermelon-nutrition-benefits/
 image: "/assets/images/watermelon.jpg"
 nutrition:

@@ -2,11 +2,11 @@
 layout: post
 title: "당근 칼로리와 효능, 익혀 먹으면 흡수되는 베타카로틴"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-06 12:40:00 +0900
 lang: ko
 category: "채소"
 tags: [항산화, 조리·보관]
-description: "당근 100g은 41kcal·식이섬유 2.8g·칼륨 320mg이며 베타카로틴이 풍부합니다. 기름과 함께 익혀 흡수율을 높이는 방법, 껍질 효능, 과다 섭취 시 피부 변색을 정리했습니다."
+description: "당근 100g은 41kcal·식이섬유 2.8g·칼륨 320mg입니다. 베타카로틴은 지용성이라 기름과 함께 익히면 흡수율이 크게 오르고, 생으로 먹을 때는 잘게 썰어 지방이 있는 식재료와 함께 먹는 편이 좋습니다. 껍질 효능과 과다 섭취 시 피부 변색까지 정리했습니다."
 permalink: /posts/carrot-nutrition-benefits/
 image: "/assets/images/carrot.jpg"
 nutrition:

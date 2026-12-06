@@ -2,11 +2,11 @@
 layout: post
 title: "포만감 높은 음식, 저칼로리 순위 TOP 10"
 date: 2026-11-16 08:07:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-06 12:40:00 +0900
 lang: ko
 category: "채소"
 tags: [체중관리, 고단백]
-description: "시금치 23kcal, 양배추 25kcal, 케일 35kcal. 칼로리는 낮고 포만감은 높은 음식 10종을 100g당 칼로리와 포만감 성분, 한 끼 300kcal 조합까지 비교했습니다."
+description: "100g당 열량이 가장 낮은 것은 시금치 23kcal·양배추 25kcal이고, 가장 오래 배부른 것은 닭가슴살(110kcal·단백질 23.1g)과 달걀입니다. 300kcal 한 끼는 닭가슴살 100g+양배추 200g+키위 1개로 채웁니다."
 permalink: /posts/low-calorie-high-satiety-foods/
 image: "/assets/images/low-calorie-high-satiety-foods.jpg"
 pinned: true

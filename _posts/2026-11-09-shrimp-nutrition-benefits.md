@@ -2,11 +2,11 @@
 layout: post
 title: "새우 칼로리와 효능, 콜레스테롤 걱정과 아연"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-06 12:40:00 +0900
 lang: ko
 category: "수산물"
 tags: [고단백, 비타민·미네랄]
-description: "새우 100g은 85kcal·단백질 20.1g·아연 1.34mg입니다. 새우 콜레스테롤 수치의 실제 영향과 크레아티닌 검사 전 섭취, 머리·껍질의 키토산, 알레르기 주의점을 정리했습니다."
+description: "새우 100g은 85kcal·단백질 20.1g·아연 1.34mg입니다. 콜레스테롤은 포화지방이 적어 혈중 수치에 미치는 영향이 작고, 중간 크기 8~10마리가 1인분(70~85kcal)입니다. 크레아티닌 검사 전 섭취와 알레르기 주의점을 정리했습니다."
 permalink: /posts/shrimp-nutrition-benefits/
 image: "/assets/images/shrimp.jpg"
 nutrition:

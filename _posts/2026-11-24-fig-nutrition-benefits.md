@@ -2,11 +2,11 @@
 layout: post
 title: "무화과 효능과 칼로리, 변비에 좋은 이유"
 date: 2026-11-24 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-06 12:40:00 +0900
 lang: ko
 category: "과일"
 tags: [장건강, 항산화]
-description: "무화과 100g은 47kcal·식이섬유 1.3g·칼륨 176mg·당류 10.6g입니다. 변비에 좋다는 말의 실체, 위산에 무력화되는 피신 효소, 말린 무화과의 당 함정까지 정리했습니다."
+description: "무화과 100g은 47kcal·식이섬유 1.3g·칼륨 176mg·당류 10.6g입니다. 변비에 좋다는 통설은 절반만 맞습니다. 식이섬유는 사과(2.4g)의 절반이고 피신 효소는 위산에서 불활성화되며, 수분 86.5%와 펙틴, 껍질째 씹는 식감이 실제 이유입니다."
 permalink: /posts/fig-nutrition-benefits/
 image: "/assets/images/fig.jpg"
 nutrition:

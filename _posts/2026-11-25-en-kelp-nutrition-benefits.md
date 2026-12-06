@@ -2,11 +2,11 @@
 layout: post
 title: "Kelp Benefits, Calories & Iodine in Broth"
 date: 2026-11-25 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-06 12:40:00 +0900
 lang: en
 category: "Seafood"
 tags: [Vitamins & Minerals, Cooking & Storage]
-description: "Kelp benefits and calories: why iodine in kelp and broth varies so widely, with raw vs dried nutrition, thyroid precautions and safe servings."
+description: "Kelp benefits and calories: raw kelp has 43 kcal and 168 mg calcium per 100 g, yet a 1-2 g dried strip can carry 1,790-3,580 ug iodine. Thyroid limits."
 permalink: /en/posts/kelp-nutrition-benefits/
 image: "/assets/images/kelp.jpg"
 nutrition:
