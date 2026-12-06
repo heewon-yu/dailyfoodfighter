@@ -7514,13 +7514,13 @@
       "destination": "BUD",
       "departure_date": "2027-01-21",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T05:58:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T13:43:36.630Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10482,13 +10482,13 @@
       "destination": "IST",
       "departure_date": "2027-01-03",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T08:45:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T13:49:29.923Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11182,13 +11182,13 @@
       "destination": "IST",
       "departure_date": "2027-01-28",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T08:45:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T13:49:29.923Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14878,13 +14878,13 @@
       "destination": "PRG",
       "departure_date": "2027-01-05",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-03T01:30:00+09:00",
-      "collected_at": "2026-12-03T13:14:07.962Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T14:33:13.672Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -15074,13 +15074,13 @@
       "destination": "PRG",
       "departure_date": "2027-01-12",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-03T01:30:00+09:00",
-      "collected_at": "2026-12-03T13:14:07.962Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T14:33:13.672Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -15186,13 +15186,13 @@
       "destination": "PRG",
       "departure_date": "2027-01-16",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T12:31:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T14:33:13.672Z"
     },
     {
       "program": "KE_SKYPASS",
