@@ -4574,13 +4574,13 @@
       "destination": "ICN",
       "departure_date": "2027-06-14",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T04:11:38.762Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T03:54:01.054Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4994,13 +4994,13 @@
       "destination": "ICN",
       "departure_date": "2027-06-29",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T04:11:38.762Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T03:54:01.054Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9278,13 +9278,13 @@
       "destination": "HKT",
       "departure_date": "2027-06-02",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T04:11:32.044Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T03:50:31.882Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9894,13 +9894,13 @@
       "destination": "HKT",
       "departure_date": "2027-06-24",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T04:11:32.044Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T03:50:31.882Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9978,13 +9978,13 @@
       "destination": "HKT",
       "departure_date": "2027-06-27",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T04:11:32.044Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T03:50:31.882Z"
     },
     {
       "program": "KE_SKYPASS",
