@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "How to Clean Mussels"
+title: "Mussel Benefits, Calories & How to Clean"
 date: 2026-11-17 08:06:00 +0900
 lang: en
 category: "Seafood"
-tags: [Mussels, Vitamin B12, Selenium, Iron, Omega-3]
-description: "Mussels deliver 86 calories, 11.9 g protein and 12 µg vitamin B12 per 100 g, plus selenium and iron. Sodium, gout and how many to eat per serving."
+tags: [Mussel Benefits, Mussel Calories, Mussel Nutrition, Vitamin B12, Iron]
+description: "Mussel benefits and calories: 86 kcal, 11.9 g protein and 12 mcg vitamin B12 per 100 g. Sodium, gout and how many to eat per serving, plus cleaning."
 permalink: /en/posts/mussel-nutrition-benefits/
 image: "/assets/images/mussel.jpg"
 nutrition:

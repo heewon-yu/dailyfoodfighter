@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "How Many Napa Leaves?"
+title: "Napa Cabbage Benefits, Calories & Kimchi"
 date: 2026-11-17 08:02:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Napa Cabbage, Vitamin C, Vitamin K, Glucosinolates, Kimchi]
-description: "Napa cabbage has 16 calories and 27 mg vitamin C per 100 g, plus vitamin K and glucosinolates. Kimchi sodium, thyroid cautions and how much to eat."
+tags: [Napa Cabbage Benefits, Napa Cabbage Calories, Napa Cabbage Nutrition, Kimchi, Vitamin K]
+description: "Napa cabbage benefits and calories: 16 kcal and 27 mg vitamin C per 100 g. Kimchi sodium, thyroid cautions and how many leaves count as a serving."
 permalink: /en/posts/napa-cabbage-nutrition-benefits/
 image: "/assets/images/napa-cabbage.jpg"
 nutrition:

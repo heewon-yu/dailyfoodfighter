@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "How Much Pear Juice?"
+title: "Asian Pear Benefits, Calories & Juice Limits"
 date: 2026-11-18 08:00:00 +0900
 lang: en
 category: "Fruits"
-tags: [Asian Pear, Nashi Pear, Fiber, Sorbitol, Potassium]
-description: "An Asian pear has 42 calories, 3.6 g fiber and 121 mg potassium per 100 g, plus sorbitol that softens stool. Sugar per fruit and juice limits explained."
+tags: [Asian Pear Benefits, Asian Pear Calories, Asian Pear Nutrition, Fiber, Sorbitol]
+description: "Asian pear benefits and calories: 42 kcal, 3.6 g fiber and 121 mg potassium per 100 g. The sorbitol behind softer stool, sugar per fruit and juice limits."
 permalink: /en/posts/asian-pear-nutrition-benefits/
 image: "/assets/images/asian-pear.jpg"
 nutrition:

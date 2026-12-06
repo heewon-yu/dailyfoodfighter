@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Why Lamb Smells So Strong"
+title: "Lamb Benefits, Calories & Why It Smells Strong"
 date: 2026-11-30 08:05:00 +0900
 last_modified_at: 2026-11-30
 lang: en
 category: "Meat & Protein"
-tags: [Lamb, Branched-Chain Fatty Acids, Lamb Rack, Iron, Cooking Tips]
-description: "Lamb leg has 230 kcal, 17.9 g protein, 1.66 mg iron and 2.5 µg vitamin B12 per 100 g. The smell comes from the fat, not the meat itself."
+tags: [Lamb Benefits, Lamb Calories, Lamb Nutrition, Iron, Vitamin B12]
+description: "Lamb benefits and calories: 230 kcal, 17.9 g protein, 1.66 mg iron and 2.5 mcg B12 per 100 g. The smell comes from fat, plus cooking tips."
 permalink: /en/posts/lamb-nutrition-benefits/
 image: "/assets/images/lamb.jpg"
 nutrition:

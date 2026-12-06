@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "10 Foods to Beat Fatigue"
+title: "10 Foods for Fatigue, Immunity and Liver"
 date: 2026-11-16 08:10:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Seafood"
 tags: [Fatigue Recovery Foods, Immunity Foods, Zinc Foods, Vitamin C, Liver Health, Taurine]
-description: "Oysters carry 16.6 mg zinc, kale 93.4 mg vitamin C, squid 450 mg taurine. Ten foods ranked by what fatigue recovery and immunity actually need."
+description: "Ten foods for fatigue and immunity: oysters 16.6 mg zinc, kale 93.4 mg vitamin C and squid 450 mg taurine. Ranked by what recovery needs."
 permalink: /en/posts/liver-immunity-fatigue-recovery-foods/
 image: "/assets/images/liver-immunity-fatigue-recovery-foods.jpg"
 pinned: true

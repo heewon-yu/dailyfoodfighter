@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How Long to Boil Quail Eggs and Peel the Shell"
+title: "Quail Egg Benefits, Calories & Boiling Time"
 date: 2026-12-03 07:35:00 +0900
 last_modified_at: 2026-12-03
 lang: en
 category: "Meat & Protein"
-tags: [Quail Eggs, Boiling Time, Cholesterol, Vitamin B12, Peeling]
-description: "Quail eggs are soft-boiled at 3 minutes and hard-boiled at 4. One egg is 9 g, so its 76 mg of cholesterol is a fifth of the 844 mg the table shows."
+tags: [Quail Egg Benefits, Quail Egg Calories, Quail Egg Protein, Quail Egg Nutrition, Cholesterol]
+description: "Quail egg benefits and calories: 158 kcal and 13.05 g protein per 100 g; one 9 g egg is 14 kcal and 76 mg cholesterol. Boil 3 or 4 minutes."
 permalink: /en/posts/quail-egg-nutrition-benefits/
 image: "/assets/images/quail-egg.jpg"
 nutrition:

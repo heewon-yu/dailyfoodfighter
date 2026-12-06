@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Kelp Broth Iodine Tips"
+title: "Kelp Benefits, Calories & Iodine in Broth"
 date: 2026-11-25 07:50:00 +0900
 last_modified_at: 2026-11-25
 lang: en
 category: "Seafood"
-tags: [Kelp, Iodine, Alginate, Thyroid, Magnesium]
-description: "Compare raw and dried kelp nutrition and understand why iodine in kelp and broth varies, with practical precautions and sources."
+tags: [Kelp Benefits, Kelp Calories, Kelp Nutrition, Iodine, Thyroid Health]
+description: "Kelp benefits and calories: why iodine in kelp and broth varies so widely, with raw vs dried nutrition, thyroid precautions and safe servings."
 permalink: /en/posts/kelp-nutrition-benefits/
 image: "/assets/images/kelp.jpg"
 nutrition:

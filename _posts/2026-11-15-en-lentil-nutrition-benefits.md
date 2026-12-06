@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How Long to Cook Lentils"
+title: "Lentil Benefits, Calories & Cooking Time"
 date: 2026-11-15 15:30:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Meat"
-tags: [Lentils, Plant Protein, Phytic Acid, Glycemic Index, Fiber]
-description: "Dry lentils have 352 calories, 24.63 g protein, 10.7 g fiber and 479 mcg folate per 100 g, with 15 to 25 minute cooking and GI 32 explained."
+tags: [Lentil Benefits, Lentil Calories, Lentil Protein, Lentil Nutrition, Fiber]
+description: "Lentil benefits and calories: 352 kcal, 24.63 g protein and 10.7 g fiber per 100 g dry. The 15 to 25 minute cooking window and why GI 32 matters."
 permalink: /en/posts/lentil-nutrition-benefits/
 image: "/assets/images/lentil.jpg"
 nutrition:

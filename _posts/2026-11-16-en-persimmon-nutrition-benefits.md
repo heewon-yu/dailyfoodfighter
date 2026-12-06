@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Persimmon Constipation Myth"
+title: "Persimmon Benefits, Calories & Tannin Facts"
 date: 2026-11-16 22:36:00 +0900
 lang: en
 category: "Fruits"
-tags: [Persimmon, Tannins, Fiber, Vitamin A, Fuyu]
-description: "A persimmon has 70 calories and 3.6 g fiber per 100 g. Why astringent varieties form bezoars, the constipation myth, and dried fruit sugar."
+tags: [Persimmon Benefits, Persimmon Calories, Persimmon Nutrition, Tannins, Fiber]
+description: "Persimmon benefits and calories: 70 kcal and 3.6 g fiber per 100 g. Why astringent varieties form bezoars, the constipation myth and dried fruit sugar."
 permalink: /en/posts/persimmon-nutrition-benefits/
 image: "/assets/images/persimmon.jpg"
 nutrition:

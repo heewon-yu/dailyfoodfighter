@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Grapes: Blood Sugar Guide"
+title: "Grape Benefits, Calories & Blood Sugar"
 date: 2026-11-20 06:05:00 +0900
 lang: en
 category: "Fruits"
-tags: [Grapes, Resveratrol, Fruit Sugar, Anthocyanins, Glycemic Index]
-description: "Grapes carry 69 calories and 15 g of sugar per 100 g. What a whole bunch does to blood sugar, how much resveratrol you really get, and safe serving sizes."
+tags: [Grape Benefits, Grape Calories, Grape Nutrition, Blood Sugar, Resveratrol]
+description: "Grape benefits and calories: 69 kcal and 15 g sugar per 100 g. What a whole bunch does to blood sugar, how much resveratrol you get, and serving sizes."
 permalink: /en/posts/grape-nutrition-benefits/
 image: "/assets/images/grape.jpg"
 nutrition:

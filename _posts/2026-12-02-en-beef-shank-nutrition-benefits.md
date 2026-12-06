@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How Long to Boil Beef Shank"
+title: "Beef Shank Calories, Protein & Boiling Time"
 date: 2026-12-02 00:15:00 +0900
 last_modified_at: 2026-12-02
 lang: en
 category: "Meat"
-tags: [Beef Shank, Braising, Collagen, Gelatin, Protein]
-description: "Beef shank needs 35-40 minutes as soup meat and 90 minutes at 85-90 C for slicing. A hard boil for 30 minutes guarantees tough meat."
+tags: [Beef Shank Benefits, Beef Shank Calories, Beef Shank Protein, Collagen, Protein]
+description: "Beef shank calories and protein: 201 kcal and 33.7 g protein per 100 g cooked. Braise 35-40 minutes for soup, or 90 at 85-90°C for slicing."
 permalink: /en/posts/beef-shank-nutrition-benefits/
 image: "/assets/images/beef-shank.jpg"
 nutrition:

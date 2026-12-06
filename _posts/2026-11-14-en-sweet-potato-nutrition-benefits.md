@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Sweet Potato Calorie Gap"
+title: "Sweet Potato Calories, Benefits & GI Explained"
 date: 2026-11-14 08:00:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Vegetables"
-tags: [Sweet Potato, Beta-Carotene, Resistant Starch, Glycemic Index, Dietary Fiber]
-description: "Sweet potato is 86 kcal per 100 g in USDA data and 147 kcal in the Korean national table. Why water content splits the two, plus steamed and baked figures, beta-carotene and GI."
+tags: [Sweet Potato Benefits, Sweet Potato Calories, Sweet Potato Nutrition, Glycemic Index, Beta-Carotene]
+description: "Sweet potato calories and benefits: 86 kcal per 100 g in USDA data, 147 kcal in the Korean table. Why water splits them, plus GI and beta-carotene."
 permalink: /en/posts/sweet-potato-nutrition-benefits/
 image: "/assets/images/sweet-potato.jpg"
 nutrition:

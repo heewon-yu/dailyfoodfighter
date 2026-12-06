@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Lotus Root Boiling Loss"
+title: "Lotus Root Benefits, Calories & Boiling Loss"
 date: 2026-11-21 07:45:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Lotus Root, Dietary Fiber, Vitamin C, Potassium, Manganese]
-description: "Raw lotus root has 74 calories, 4.9 g fiber and 44 mg vitamin C per 100 g. How much vitamin C survives boiling, why slices brown, and who should limit it."
+tags: [Lotus Root Benefits, Lotus Root Calories, Lotus Root Nutrition, Fiber, Vitamin C]
+description: "Lotus root benefits and calories: 74 kcal, 4.9 g fiber and 44 mg vitamin C per 100 g. How much vitamin C boiling destroys and why slices brown."
 permalink: /en/posts/lotus-root-nutrition-benefits/
 image: "/assets/images/lotus-root.jpg"
 nutrition:

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Why Lemon Zest Beats Juice"
+title: "Lemon Benefits, Calories & Zest vs Juice"
 date: 2026-11-28 07:50:00 +0900
 last_modified_at: 2026-11-28
 lang: en
 category: "Fruits"
-tags: [Lemon, Lemon Peel, Vitamin C, Limonene, Citrus]
-description: "Lemon flesh has 53 mg vitamin C per 100 g; the peel has 129 mg and 10.6 g fiber. Here is what juicing a lemon actually leaves in the bin."
+tags: [Lemon Benefits, Lemon Calories, Lemon Nutrition, Vitamin C, Limonene]
+description: "Lemon benefits and calories: flesh has 53 mg vitamin C per 100 g, the peel 129 mg and 10.6 g fiber. What juicing leaves behind, and limonene."
 permalink: /en/posts/lemon-nutrition-benefits/
 image: "/assets/images/lemon.jpg"
 nutrition:

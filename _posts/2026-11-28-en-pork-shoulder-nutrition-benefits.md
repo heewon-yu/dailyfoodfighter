@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Swap Pork Belly for Shoulder"
+title: "Pork Shoulder Calories, Protein & Belly Swap"
 date: 2026-11-28 08:10:00 +0900
 last_modified_at: 2026-11-28
 lang: en
 category: "Meat & Protein"
-tags: [Pork Shoulder, Pork Belly, Saturated Fat, Protein, Korean BBQ]
-description: "Grilled pork shoulder has 264 kcal per 100 g against pork belly's 484, with more protein. Here is what a 150 g swap saves and how to cook it."
+tags: [Pork Shoulder Benefits, Pork Shoulder Calories, Pork Shoulder Protein, Saturated Fat, Korean BBQ]
+description: "Pork shoulder calories and protein: 264 kcal per 100 g grilled against pork belly's 484, with more protein. What a 150 g swap saves and how to cook it."
 permalink: /en/posts/pork-shoulder-nutrition-benefits/
 image: "/assets/images/pork-shoulder.jpg"
 nutrition:

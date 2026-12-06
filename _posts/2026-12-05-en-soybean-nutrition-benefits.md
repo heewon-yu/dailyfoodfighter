@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Make Soy Milk from Raw Soybeans Safely"
+title: "Soy Milk Calories, Protein & How to Make It Safely"
 date: 2026-12-05 08:05:00 +0900
 last_modified_at: 2026-12-05
 lang: en
 category: "Meat & Protein"
-tags: [Soy Milk, Soybeans, Plant Protein, Lectin, Soaking]
-description: "Soy milk needs beans soaked 8–12 hours and boiled 20 minutes before blending. Raw soy carries lectins that cause stomach upsets. One 200 ml glass is 18 g protein."
+tags: [Soy Milk Benefits, Soy Milk Calories, Soy Milk Protein, Soy Milk Nutrition, Plant Protein]
+description: "Soy milk calories and protein: one 200 ml glass has about 18 g protein. Soak beans 8-12 hours and boil 20 minutes; raw soy lectins cause upset."
 permalink: /en/posts/soybean-nutrition-benefits/
 image: "/assets/images/soybean.jpg"
 nutrition:

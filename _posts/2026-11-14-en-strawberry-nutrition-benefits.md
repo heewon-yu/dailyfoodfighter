@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Wash Strawberries"
+title: "Strawberry Benefits, Calories & How to Wash"
 date: 2026-11-14 08:00:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Fruits"
-tags: [Strawberry, Vitamin C, Anthocyanins, Ellagic Acid, Glycemic Control]
-description: "Strawberries have 32 calories, 58.8 mg vitamin C and 2.0 g fiber per 100 g, with ellagic acid research, glucose response and a residue-cutting wash."
+tags: [Strawberry Benefits, Strawberry Calories, Strawberry Nutrition, Vitamin C, Food Safety]
+description: "Strawberry benefits and calories: 32 kcal, 58.8 mg vitamin C and 2.0 g fiber per 100 g. Ellagic acid research, glucose response and a residue-cutting wash."
 permalink: /en/posts/strawberry-nutrition-benefits/
 image: "/assets/images/strawberry.jpg"
 nutrition:

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Raw or Cooked Carrot?"
+title: "Carrot Benefits, Calories & Raw vs Cooked"
 date: 2026-11-10 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Carrot, Beta-Carotene, Provitamin A, Falcarinol, Bioavailability]
-description: "Carrots have 41 calories, 835 mcg vitamin A (8,285 mcg beta-carotene) and 2.8 g fiber per 100 g. Which vitamins they hold, and why fat raises absorption."
+tags: [Carrot Benefits, Carrot Calories, Carrot Nutrition, Beta-Carotene, Vitamin A]
+description: "Carrot benefits and calories: 41 kcal, 835 mcg vitamin A (8,285 mcg beta-carotene) and 2.8 g fiber per 100 g. Why fat raises absorption."
 permalink: /en/posts/carrot-nutrition-benefits/
 image: "/assets/images/carrot.jpg"
 nutrition:

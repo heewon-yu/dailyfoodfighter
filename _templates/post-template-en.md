@@ -1,12 +1,12 @@
 ---
 layout: post
 lang: en
-title: "{English Food Name} {Key Point}"  # 2026-11-27 rule: max 28 chars (spaces included), and it must end in a descriptive signal — Tips / How to / Guide / Why / Benefits / Warning / vs / or / ?. Bare noun stacks such as `Beef Sirloin Nutrition` or `Kelp Iodine Intake` are banned. e.g. `Frozen Blueberry Tips`, `How to Boil Chicken Breast`, `Why Crush Garlic First`, `Soy Crab Too Salty?`
+title: "{English Food Name} Benefits, Calories & {Key Point}"  # 2026-12-06 rule: lead with the real search keywords (Benefits / Calories / Nutrition), then one short specific hook. No character cap; drop filler. e.g. `Onion Benefits, Calories & Raw vs Cooked`, `Quail Egg Benefits, Calories & Boiling Time`. For listicle guides use the topic query itself (`10 Low-GI Foods That Lower Blood Sugar`).
 date: YYYY-MM-DD 00:00:00 +0900
 last_modified_at: YYYY-MM-DD HH:MM:SS +0900   # update on revision (dateModified, last reviewed)
 category: "{Fruits | Vegetables | Meat | Seafood}"
-tags: [{English Food Name}, {Key Nutrient}, Antioxidants, NutritionScience, EvidenceBased]
-description: "{English Food Name} has {calories} calories, {protein} g protein and {key nutrient} per 100 g. {comparison or caution summary}"  # 130~155 chars, include key numbers
+tags: [{English Food Name} Benefits, {English Food Name} Calories, {Key Nutrient}, {Topic 1}, {Topic 2}]  # 5-6 total: 2-3 search-keyword tags first, then topical tags
+description: "{English Food Name} benefits and calories: {calories} kcal, {protein} g protein and {key nutrient} per 100 g. {comparison or caution summary}"  # 140~160 chars, keyword first, include key numbers
 permalink: /en/posts/{lowercase-hyphenated-name}-nutrition-benefits/
 ---
 

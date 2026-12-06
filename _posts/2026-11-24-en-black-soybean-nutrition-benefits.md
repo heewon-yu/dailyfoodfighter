@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "How to Soak Black Soybeans"
+title: "Black Soybean Benefits, Calories & Soaking"
 date: 2026-11-24 07:52:00 +0900
 lang: en
 category: "Protein"
-tags: [Black Soybean, Anthocyanin, Plant Protein, Fiber, Potassium]
-description: "Dry black soybeans have 36 g of protein, 20.6 g of fiber and 1,800 mg potassium per 100 g, plus cyanidin-3-glucoside in the skin. Cooked weight matters."
+tags: [Black Soybean Benefits, Black Soybean Calories, Black Soybean Protein, Anthocyanins, Fiber]
+description: "Black soybean benefits and calories: 36 g protein, 20.6 g fiber and 1,800 mg potassium per 100 g dry, plus skin anthocyanins. Cooked weight matters."
 permalink: /en/posts/black-soybean-nutrition-benefits/
 image: "/assets/images/black-soybean.jpg"
 nutrition:

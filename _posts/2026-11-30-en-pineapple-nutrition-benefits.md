@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Pineapple Marinade Timing"
+title: "Pineapple Benefits, Calories & Marinade Time"
 date: 2026-11-30 07:55:00 +0900
 last_modified_at: 2026-11-30
 lang: en
 category: "Fruits"
-tags: [Pineapple, Bromelain, Meat Tenderizing, Vitamin C, Food Science]
-description: "Pineapple has 50 kcal and 47.8 mg vitamin C per 100 g, plus bromelain, an enzyme that stops at 70°C. How long to marinate meat before it turns mushy."
+tags: [Pineapple Benefits, Pineapple Calories, Pineapple Nutrition, Bromelain, Vitamin C]
+description: "Pineapple benefits and calories: 50 kcal and 47.8 mg vitamin C per 100 g, plus bromelain that stops at 70°C. How long to marinate before mush."
 permalink: /en/posts/pineapple-nutrition-benefits/
 image: "/assets/images/pineapple.jpg"
 nutrition:

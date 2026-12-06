@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Beetroot for Blood Pressure"
+title: "Beetroot Benefits, Calories & Blood Pressure"
 date: 2026-11-15 15:30:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Vegetables"
-tags: [Beetroot, Dietary Nitrate, Betalains, Blood Pressure, Oxalate]
-description: "Raw beetroot has 43 calories, 109 mcg folate and 325 mg potassium per 100 g, with the nitrate pathway, oxalate in boiled beets and beeturia."
+tags: [Beetroot Benefits, Beetroot Calories, Beetroot Nutrition, Blood Pressure, Dietary Nitrate]
+description: "Beetroot benefits and calories: 43 kcal, 109 mcg folate and 325 mg potassium per 100 g. The nitrate blood pressure pathway, oxalate and beeturia."
 permalink: /en/posts/beetroot-nutrition-benefits/
 image: "/assets/images/beetroot.jpg"
 nutrition:

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Chickpea Soaking Tips"
+title: "Chickpea Benefits, Calories & Soaking Tips"
 date: 2026-11-15 08:00:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Meat"
-tags: [Chickpea, Garbanzo Beans, Resistant Starch, Plant Protein, Glycemic Control]
-description: "Boiled chickpeas have 164 calories, 7.6 g fiber and 8.86 g protein per 100 g, with resistant starch, post-meal glucose and soaking advice."
+tags: [Chickpea Benefits, Chickpea Calories, Chickpea Protein, Chickpea Nutrition, Plant Protein]
+description: "Chickpea benefits and calories: 164 kcal, 7.6 g fiber and 8.86 g protein per 100 g boiled. Resistant starch, post-meal glucose and soaking advice."
 permalink: /en/posts/chickpea-nutrition-benefits/
 image: "/assets/images/chickpea.jpg"
 nutrition:

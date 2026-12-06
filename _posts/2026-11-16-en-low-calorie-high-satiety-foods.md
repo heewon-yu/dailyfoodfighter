@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "10 Filling Low-Cal Foods"
+title: "10 Low-Calorie, High-Satiety Foods"
 date: 2026-11-16 08:07:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Vegetables"
 tags: [Low Calorie Foods, High Satiety Foods, Weight Loss Diet, Satiety Index, High Protein Diet]
-description: "Spinach 23 kcal, cabbage 25 kcal, kale 35 kcal. Ten low-calorie, high-satiety foods ranked per 100 g, with a 300 kcal meal plan."
+description: "Ten low-calorie, high-satiety foods: spinach 23 kcal, cabbage 25 and kale 35, ranked per 100 g with a 300 kcal meal plan and protein picks."
 permalink: /en/posts/low-calorie-high-satiety-foods/
 image: "/assets/images/low-calorie-high-satiety-foods.jpg"
 pinned: true

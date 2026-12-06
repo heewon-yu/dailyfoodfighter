@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Soy Crab Too Salty?"
+title: "Crab Benefits, Calories & Soy Crab Sodium"
 date: 2026-11-23 07:50:00 +0900
 lang: en
 category: "Seafood"
-tags: [Blue Crab, Vitamin B12, Taurine, Zinc, Ganjang Gejang]
-description: "Blue crab has 83 calories and 17.9 g protein per 100 g, with 139% of the daily vitamin B12 value. What the numbers say about sodium, purines and raw crab."
+tags: [Crab Benefits, Crab Calories, Crab Nutrition, Vitamin B12, Sodium]
+description: "Crab benefits and calories: 83 kcal and 17.9 g protein per 100 g, with 139% of daily vitamin B12. What soy crab's sodium and purines mean."
 permalink: /en/posts/crab-nutrition-benefits/
 image: "/assets/images/crab.jpg"
 nutrition:

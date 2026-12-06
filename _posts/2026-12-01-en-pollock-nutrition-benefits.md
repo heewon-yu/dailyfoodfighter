@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Dried Pollock Soup Tips"
+title: "Pollock Benefits, Calories & Dried Pollock Soup"
 date: 2026-12-01 07:58:00 +0900
 last_modified_at: 2026-12-01
 lang: en
 category: "Seafood"
-tags: [Pollock, Dried Pollock, Hangover Soup, Protein, Korean Food]
-description: "Alaska pollock has 56 kcal and 12.2 g protein per 100 g; Korean dried pollock concentrates it to 79 g. Soak in cold water 20-30 min and keep the broth clear."
+tags: [Pollock Benefits, Pollock Calories, Pollock Nutrition, Protein, Korean Food]
+description: "Pollock benefits and calories: 56 kcal and 12.2 g protein per 100 g; Korean dried pollock concentrates it to 79 g. Soak 20-30 minutes for clear soup."
 permalink: /en/posts/pollock-nutrition-benefits/
 image: "/assets/images/pollock.jpg"
 nutrition:

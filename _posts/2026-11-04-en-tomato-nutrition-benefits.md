@@ -1,12 +1,12 @@
 ---
 layout: post
 lang: en
-title: "Cook Tomato for Lycopene"
+title: "Tomato Benefits, Calories & Lycopene When Cooked"
 date: 2026-11-04 00:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 category: "Fruits"
-tags: [Tomato, Lycopene, Antioxidants, NutritionScience, CardiovascularHealth]
-description: "A raw tomato has 18 calories, 13.7 mg vitamin C and 237 mg potassium per 100 g. Why cooking it with fat raises lycopene absorption, and reflux cautions."
+tags: [Tomato Benefits, Tomato Calories, Tomato Nutrition, Lycopene, Heart Health]
+description: "Tomato benefits and calories: 18 kcal, 13.7 mg vitamin C and 237 mg potassium per 100 g. Why cooking with fat raises lycopene absorption, and reflux cautions."
 permalink: /en/posts/tomato-nutrition-benefits/
 image: "/assets/images/tomato.jpg"
 nutrition:

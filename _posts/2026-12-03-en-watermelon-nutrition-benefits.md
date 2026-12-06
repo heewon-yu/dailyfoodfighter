@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Pick a Sweet Watermelon Without Knocking"
+title: "Watermelon Benefits, Calories & How to Pick"
 date: 2026-12-03 07:25:00 +0900
 last_modified_at: 2026-12-03
 lang: en
 category: "Fruits"
-tags: [Watermelon, Picking, Lycopene, Storage, Glycemic Index]
-description: "A watermelon is picked by stem and weight, not by sound. 30 kcal and 4,532 µg of lycopene per 100 g, plus three days of storage once it is cut."
+tags: [Watermelon Benefits, Watermelon Calories, Watermelon Nutrition, Lycopene, Glycemic Index]
+description: "Watermelon benefits and calories: 30 kcal and 4,532 mcg lycopene per 100 g. Pick by stem and weight, not sound, and store cut fruit three days."
 permalink: /en/posts/watermelon-nutrition-benefits/
 image: "/assets/images/watermelon.jpg"
 nutrition:

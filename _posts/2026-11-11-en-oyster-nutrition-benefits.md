@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Oyster Zinc: Why It Wins"
+title: "Oyster Benefits, Calories & Zinc Content"
 date: 2026-11-11 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 lang: en
 category: "Seafood"
-tags: [Oyster, Zinc, Taurine, Glycogen, Liver Function, Testosterone]
-description: "Raw oysters have 68 calories, 7.1 g protein, 16.6 mg zinc and 5.1 mg iron per 100 g. Why oysters rank first for zinc, plus norovirus and cooking guidance."
+tags: [Oyster Benefits, Oyster Calories, Oyster Nutrition, Zinc, Iron]
+description: "Oyster benefits and calories: 68 kcal, 7.1 g protein, 16.6 mg zinc and 5.1 mg iron per 100 g. Why oysters rank first for zinc, plus norovirus cautions."
 permalink: /en/posts/oyster-nutrition-benefits/
 image: "/assets/images/oyster.jpg"
 nutrition:

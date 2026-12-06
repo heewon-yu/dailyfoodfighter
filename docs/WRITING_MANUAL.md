@@ -100,8 +100,8 @@ ChatGPT, Claude, 또는 VS Code Copilot/Codex에 아래 한 줄만 입력하면 
 
 - 허용되는 끝맺음: `팁`, `법`(삶는 법·먹는 법·고르는 법·굽는 법·씻는 법), `효과`, `효능`, `이유`, `주의`, `차이`, `비교`, `시간`, `정리`, `~기`(불리기·데치기·벗기기·줄이기·우리기·내기), 질문형(`~얼마`, `~몇 개`, `~몇 장`, `~되나`).
 - `~낮추는 음식`, `~풀리는 음식`, `~높은 음식`처럼 관형형 수식을 받은 명사는 허용한다.
-- 영문은 `Frozen Blueberry Tips`, `How to Boil Chicken Breast`, `Why Crush Garlic First`, `Soy Crab Too Salty?`처럼 서술 신호를 반드시 포함한다.
-- 검증: `python3 scripts/retitle_compact_20261127.py` (길이·중복·명사 나열 `noun_dump=0` 확인). 이 스크립트의 `KO_ENDINGS`/`EN_MARKERS`가 규칙의 실행 기준이다.
+- 영문은 2026-12-06 확정 규칙으로 `Onion Benefits, Calories & Raw vs Cooked`처럼 **실제 검색어(`{Ingredient} Benefits, Calories, Nutrition`)를 제목 앞에** 두고 핵심 팁을 뒤에 짧게 붙인다(글자 수 제한 없음). 목록형 가이드는 주제 검색어 자체를 쓴다(`10 Low-GI Foods That Lower Blood Sugar`).
+- 검증: 국문은 `python3 scripts/retitle_compact_20261127.py`의 `KO_ENDINGS` 기준을 쓰되, 영문은 2026-12-06 규칙(검색어 선배치)이 우선이라 같은 스크립트의 28자·`EN_MARKERS` 검사는 적용하지 않는다(스크립트는 11-27 이력용).
 
 ### 신뢰(E-E-A-T) 표기
 `_layouts/post.html`이 모든 글 제목 아래에 `검증 기준: USDA FoodData Central · PubMed 문헌` / `최종 검토일` 배지를 자동 출력한다(영문 `Reviewed against USDA FoodData Central & PubMed literature`). 별도 마크업을 추가하지 않는다.

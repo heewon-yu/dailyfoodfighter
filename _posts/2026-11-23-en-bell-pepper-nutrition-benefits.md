@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Bell Pepper Color Guide"
+title: "Bell Pepper Benefits, Calories & Color Guide"
 date: 2026-11-23 07:55:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Bell Pepper, Vitamin C, Beta-Carotene, Capsanthin, Lutein]
-description: "A red bell pepper has 31 calories and 127.7 mg vitamin C per 100 g, plus 1,624 µg beta-carotene. How color, cooking and fat change what you absorb."
+tags: [Bell Pepper Benefits, Bell Pepper Calories, Bell Pepper Nutrition, Vitamin C, Beta-Carotene]
+description: "Bell pepper benefits and calories: 31 kcal and 127.7 mg vitamin C per 100 g red, plus 1,624 mcg beta-carotene. How color and cooking change absorption."
 permalink: /en/posts/bell-pepper-nutrition-benefits/
 image: "/assets/images/bell-pepper.jpg"
 nutrition:

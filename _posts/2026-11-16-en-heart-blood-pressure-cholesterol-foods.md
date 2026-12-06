@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "10 Foods for Blood Pressure"
+title: "10 Foods for Blood Pressure and Cholesterol"
 date: 2026-11-16 08:09:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Seafood"
-tags: [Blood Pressure Foods, Lower Cholesterol, Heart Health, Omega-3, Dietary Nitrate, Potassium]
-description: "Beetroot nitrate 150-250 mg, garlic alliin, 2,299 mg EPA plus DHA in mackerel. Ten evidence-based foods for blood pressure and cholesterol."
+tags: [Blood Pressure Foods, Lower Cholesterol, Heart Health, Omega-3, Potassium]
+description: "Ten foods for blood pressure and cholesterol: beetroot nitrate 150-250 mg, garlic alliin and 2,299 mg EPA plus DHA in mackerel, with the evidence."
 permalink: /en/posts/heart-blood-pressure-cholesterol-foods/
 image: "/assets/images/heart-blood-pressure-cholesterol-foods.jpg"
 pinned: true

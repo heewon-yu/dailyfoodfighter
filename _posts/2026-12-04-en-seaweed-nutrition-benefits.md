@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How Long to Soak Dried Seaweed for Soup"
+title: "Dried Seaweed Benefits, Calories & Soaking"
 date: 2026-12-04 07:40:00 +0900
 last_modified_at: 2026-12-06
 lang: en
 category: "Seafood"
-tags: [Seaweed, Wakame, Iodine, Seaweed Soup, Rehydration]
-description: "Soak dried seaweed 10 minutes in cold water for salad, 30 for soup. Five grams becomes 50, and carries about 800 µg of iodine, five times the daily need."
+tags: [Seaweed Benefits, Dried Seaweed Calories, Seaweed Nutrition, Iodine, Wakame]
+description: "Dried seaweed benefits and calories: 150 kcal and 20.31 g protein per 100 g dry; 5 g becomes 50. Soak 10 minutes for salad, 30 for soup."
 permalink: /en/posts/seaweed-nutrition-benefits/
 image: "/assets/images/seaweed.jpg"
 nutrition:

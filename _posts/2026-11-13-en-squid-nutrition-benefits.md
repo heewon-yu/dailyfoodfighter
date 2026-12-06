@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Why Squid Is Taurine Rich"
+title: "Squid Benefits, Calories & Taurine Content"
 date: 2026-11-13 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 lang: en
 category: "Seafood"
-tags: [Squid, Calamari, Taurine, Marine Protein, Hepatic Health]
-description: "Raw squid has 92 calories, 15.6 g protein and 1.4 g fat per 100 g, rich in taurine. What taurine does for bile acids and liver lipids, plus cooking losses."
+tags: [Squid Benefits, Squid Calories, Squid Nutrition, Taurine, Lean Protein]
+description: "Squid benefits and calories: 92 kcal, 15.6 g protein and 1.4 g fat per 100 g, rich in taurine. What taurine does for bile acids and liver lipids."
 permalink: /en/posts/squid-nutrition-benefits/
 image: "/assets/images/squid.jpg"
 nutrition:

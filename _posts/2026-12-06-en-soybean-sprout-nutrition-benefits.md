@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Cook Bean Sprout Soup Without the Smell"
+title: "Bean Sprout Benefits, Calories & Soup Tips"
 date: 2026-12-06 06:05:00 +0900
 last_modified_at: 2026-12-06
 lang: en
 category: "Vegetables"
-tags: [Bean Sprouts, Soybean Sprout Soup, Blanching, Anchovy Stock, Potassium]
-description: "A fishy bean sprout soup comes from a closed lid and a long boil. Make the stock 10 minutes, then cook the sprouts uncovered for 4 minutes and season last."
+tags: [Bean Sprout Benefits, Bean Sprout Calories, Bean Sprout Nutrition, Soybean Sprouts, Korean Food]
+description: "Bean sprout benefits and calories: 43 kcal and 4.66 g protein per 100 g. Cook soup uncovered 4 minutes so it stays crisp and loses the fishy smell."
 permalink: /en/posts/soybean-sprout-nutrition-benefits/
 image: "/assets/images/soybean-sprout.jpg"
 nutrition:

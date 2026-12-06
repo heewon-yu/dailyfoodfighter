@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Chilling Potato Lowers GI"
+title: "Potato Calories, GI & Resistant Starch"
 date: 2026-11-27 08:10:00 +0900
 last_modified_at: 2026-11-27
 lang: en
 category: "Vegetables"
-tags: [Potato, Resistant Starch, Glycemic Index, Potassium, Food Storage]
-description: "Cooling boiled potatoes lifts resistant starch from 3.3% to 5.2% and drops GI to about 50. Here is what changes, and what 0.3 g per 100 g really buys."
+tags: [Potato Benefits, Potato Calories, Potato Nutrition, Glycemic Index, Resistant Starch]
+description: "Potato calories, GI and benefits: cooling boiled potatoes lifts resistant starch from 3.3% to 5.2% and drops GI to about 50. What 0.3 g really buys."
 permalink: /en/posts/potato-nutrition-benefits/
 image: "/assets/images/potato.jpg"
 nutrition:

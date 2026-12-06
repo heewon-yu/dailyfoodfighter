@@ -1,12 +1,12 @@
 ---
 layout: post
 lang: en
-title: "Broccoli Steaming Tips"
+title: "Broccoli Benefits, Calories & Steaming Time"
 date: 2026-11-05 08:00:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 category: "Vegetables"
-tags: [Broccoli, Sulforaphane, Nrf2, Chemoprotection, CruciferousVegetables]
-description: "Broccoli has 34 calories, 89.2 mg vitamin C, 101.6 mcg vitamin K and 63 mcg folate per 100 g. A steaming window that keeps sulforaphane."
+tags: [Broccoli Benefits, Broccoli Calories, Broccoli Nutrition, Sulforaphane, Vitamin K]
+description: "Broccoli benefits and calories: 34 kcal, 89.2 mg vitamin C and 101.6 mcg vitamin K per 100 g. The steaming window that keeps sulforaphane."
 permalink: /en/posts/broccoli-nutrition-benefits/
 image: "/assets/images/broccoli.jpg"
 nutrition:

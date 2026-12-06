@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Anchovy Broth: Any Calcium?"
+title: "Anchovy Benefits, Calories & Calcium in Broth"
 date: 2026-11-19 08:00:00 +0900
 lang: en
 category: "Seafood"
-tags: [Anchovy, Omega-3, Calcium, Purines, Umami]
-description: "Anchovies pack 20 g protein, 1.45 g omega-3s and 147 mg calcium per 100 g raw, plus very high purines. Canned, dried and fresh amounts compared."
+tags: [Anchovy Benefits, Anchovy Calories, Anchovy Nutrition, Calcium, Omega-3]
+description: "Anchovy benefits and calories: 20 g protein, 1.45 g omega-3s and 147 mg calcium per 100 g raw. What broth really extracts, and purine cautions."
 permalink: /en/posts/anchovy-nutrition-benefits/
 image: "/assets/images/anchovy.jpg"
 nutrition:

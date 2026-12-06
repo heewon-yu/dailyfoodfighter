@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "How to Eat Natto Right"
+title: "Natto Benefits, Calories & Vitamin K2"
 date: 2026-11-16 22:40:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Natto, Vitamin K2, Nattokinase, Probiotics, Fermented Soy]
-description: "Natto has 212 calories and 17.7 g protein per 100 g, with 939-1,103 mcg of vitamin K2 MK-7. One 50 g pack, nattokinase evidence, and warfarin cautions."
+tags: [Natto Benefits, Natto Calories, Natto Nutrition, Vitamin K2, Probiotics]
+description: "Natto benefits and calories: 212 kcal and 17.7 g protein per 100 g, with 939-1,103 mcg vitamin K2 MK-7. One 50 g pack, nattokinase and warfarin."
 permalink: /en/posts/natto-nutrition-benefits/
 image: "/assets/images/natto.jpg"
 nutrition:

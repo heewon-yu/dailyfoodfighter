@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Pan-Fry Hairtail"
+title: "Hairtail Fish Benefits, Calories & Pan-Frying"
 date: 2026-12-02 07:35:00 +0900
 last_modified_at: 2026-12-02
 lang: en
 category: "Seafood"
-tags: [Hairtail, Cutlassfish, Pan-Frying, Sodium, DHA]
-description: "Hairtail sticks because of surface water and a cold pan. Dry it 10 minutes, preheat hard, skin side down 3 minutes. Salted cuts carry 2,056 mg sodium."
+tags: [Hairtail Benefits, Hairtail Calories, Hairtail Nutrition, DHA, Sodium]
+description: "Hairtail benefits and calories: 149 kcal and 18.5 g protein per 100 g. Dry it 10 minutes and preheat the pan; salted cuts carry 2,056 mg sodium."
 permalink: /en/posts/hairtail-nutrition-benefits/
 image: "/assets/images/hairtail.jpg"
 nutrition:

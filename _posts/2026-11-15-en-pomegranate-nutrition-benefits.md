@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Pomegranate: Juice or Fruit?"
+title: "Pomegranate Benefits, Calories & Juice vs Fruit"
 date: 2026-11-15 15:45:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Fruits"
-tags: [Pomegranate, Urolithin A, Ellagitannins, Punicalagin, Antioxidants]
-description: "Raw arils have 83 calories, 4.0 g fiber and 10.2 mg vitamin C per 100 g, with ellagitannin to urolithin A conversion and juice versus whole fruit."
+tags: [Pomegranate Benefits, Pomegranate Calories, Pomegranate Nutrition, Antioxidants, Urolithin A]
+description: "Pomegranate benefits and calories: 83 kcal, 4.0 g fiber and 10.2 mg vitamin C per 100 g arils. Ellagitannin to urolithin A, and juice vs whole fruit."
 permalink: /en/posts/pomegranate-nutrition-benefits/
 image: "/assets/images/pomegranate.jpg"
 nutrition:

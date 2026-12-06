@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Cabbage Vitamin U Benefits"
+title: "Cabbage Benefits, Calories & Vitamin U"
 date: 2026-11-12 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Cabbage, Vitamin U, Sulforaphane, Vitamin K, Gastric Health]
-description: "Raw cabbage has 25 calories, 36.6 mg vitamin C and 76 mcg vitamin K per 100 g. Vitamin U research, how cooking changes it, and thyroid-related notes."
+tags: [Cabbage Benefits, Cabbage Calories, Cabbage Nutrition, Vitamin U, Gut Health]
+description: "Cabbage benefits and calories: 25 kcal, 36.6 mg vitamin C and 76 mcg vitamin K per 100 g. Vitamin U research, cooking losses and thyroid notes."
 permalink: /en/posts/cabbage-nutrition-benefits/
 image: "/assets/images/cabbage.jpg"
 nutrition:

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Pork Belly Grilling Tips"
+title: "Pork Belly Calories, Fat & Grilling Tips"
 date: 2026-11-20 06:15:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Pork Belly, Thiamin, Saturated Fat, Grilling Safety, Protein Sources]
-description: "Raw pork belly has 518 calories and 53 g of fat per 100 g, with 9.3 g protein. Why cooked slices read higher, how much B1 you get, and safer grilling."
+tags: [Pork Belly Benefits, Pork Belly Calories, Pork Belly Nutrition, Saturated Fat, Grilling]
+description: "Pork belly calories and fat: 518 kcal and 53 g fat per 100 g raw, with 9.3 g protein. Why cooked slices read higher and how to grill safely."
 permalink: /en/posts/pork-belly-nutrition-benefits/
 image: "/assets/images/pork-belly.jpg"
 nutrition:

@@ -1,12 +1,12 @@
 ---
 layout: post
 lang: en
-title: "How to Grill Beef Sirloin"
+title: "Beef Sirloin Calories, Protein & Grilling Guide"
 date: 2026-11-06 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 category: "Meat"
-tags: [BeefSirloin, HemeIron, Creatine, LCarnitine, MuscleProteinSynthesis]
-description: "Beef sirloin has 201 calories, 20.3 g protein, 1.48 mg heme iron and 3.55 mg zinc per 100 g. How heme iron absorbs, leaner cuts, and grilling safety."
+tags: [Beef Sirloin Benefits, Beef Sirloin Calories, Beef Sirloin Protein, Heme Iron, Grilling]
+description: "Beef sirloin calories and benefits: 201 kcal, 20.3 g protein, 1.48 mg heme iron and 3.55 mg zinc per 100 g. How heme iron absorbs and grilling safety."
 permalink: /en/posts/beef-sirloin-nutrition-benefits/
 image: "/assets/images/beef-sirloin.jpg"
 nutrition:

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Manila Clam Purging Tips"
+title: "Manila Clam Benefits, Calories & Purging"
 date: 2026-11-29 07:35:00 +0900
 last_modified_at: 2026-11-29
 lang: en
 category: "Seafood & Seaweed"
-tags: [Manila Clam, Clam Purging, Vitamin B12, Iron, Seafood Prep]
-description: "Clams purge sand only when water, light and temperature suit them: 3% brine, darkness and 20–25 °C. Why the fridge slows purging, and the rack trick."
+tags: [Manila Clam Benefits, Clam Benefits, Manila Clam Calories, Manila Clam Nutrition, Vitamin B12]
+description: "Manila clam benefits and calories: purging needs a 3% brine, darkness and 20-25°C; B12 and iron numbers, plus why the fridge slows purging."
 permalink: /en/posts/manila-clam-nutrition-benefits/
 image: "/assets/images/manila-clam.jpg"
 nutrition:

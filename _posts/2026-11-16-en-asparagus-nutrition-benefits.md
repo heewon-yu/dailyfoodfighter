@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Asparagus Nutrition Tips"
+title: "Asparagus Benefits, Calories & Folate"
 date: 2026-11-16 22:48:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Asparagus, Folate, Inulin, Glutathione, Prebiotics]
-description: "Asparagus has 20 calories, 52 mcg folate and 2.1 g fiber per 100 g. Prebiotic fructans, glutathione, cooking losses and FODMAP cautions."
+tags: [Asparagus Benefits, Asparagus Calories, Asparagus Nutrition, Folate, Prebiotics]
+description: "Asparagus benefits and calories: 20 kcal, 52 mcg folate and 2.1 g fiber per 100 g. Prebiotic fructans, glutathione, cooking losses and FODMAP cautions."
 permalink: /en/posts/asparagus-nutrition-benefits/
 image: "/assets/images/asparagus.jpg"
 nutrition:

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How Many Calories in an Egg?"
+title: "Egg Calories, Protein & Nutrition by Size"
 date: 2026-11-09 08:00:00 +0900
 last_modified_at: 2026-11-25 09:50:00 +0900
 lang: en
 category: "Meat"
-tags: [Egg, Biological Value, Choline, Lutein, Dietary Cholesterol]
-description: "A large egg (50 g edible) has 6.3 g protein and 72 kcal; a medium egg has 5.5 g, and two large eggs 12.6 g. Protein by egg size, white vs yolk, and how eggs fit a day's target."
+tags: [Egg Benefits, Egg Calories, Egg Protein, Egg Nutrition, Choline]
+description: "Egg calories and protein: a large egg (50 g) has 72 kcal and 6.3 g protein, a medium 5.5 g. Protein by egg size, white vs yolk, and daily targets."
 permalink: /en/posts/egg-nutrition-benefits/
 image: "/assets/images/egg.jpg"
 nutrition:

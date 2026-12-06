@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Ripen a Mango Fast"
+title: "Mango Benefits, Calories & How to Ripen"
 date: 2026-12-02 00:10:00 +0900
 last_modified_at: 2026-12-02
 lang: en
 category: "Fruits"
-tags: [Mango, Ripening, Ethylene, Chilling Injury, Fruit Storage]
-description: "A hard mango will not ripen in the fridge. Hold it at 18 C for 3-4 days, or 2 days in a paper bag, test ripeness by feel not color, then chill it."
+tags: [Mango Benefits, Mango Calories, Mango Nutrition, Ripening, Vitamin C]
+description: "Mango benefits and calories: 60 kcal and 0.82 g protein per 100 g. Why a hard mango will not ripen in the fridge, and the 18°C method at home."
 permalink: /en/posts/mango-nutrition-benefits/
 image: "/assets/images/mango.jpg"
 nutrition:

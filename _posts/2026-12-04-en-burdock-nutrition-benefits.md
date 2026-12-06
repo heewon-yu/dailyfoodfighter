@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Stop Burdock Root Turning Brown"
+title: "Burdock Root Benefits, Calories & Browning"
 date: 2026-12-04 07:50:00 +0900
 last_modified_at: 2026-12-04
 lang: en
 category: "Vegetables"
-tags: [Burdock Root, Browning, Vinegar Water, Braised Burdock, Fiber]
-description: "Burdock root browns within 3 minutes of peeling. Scrape it with the back of a knife, soak in vinegar water for 5 minutes, and blanch 3 minutes before braising."
+tags: [Burdock Root Benefits, Burdock Root Calories, Burdock Root Nutrition, Fiber, Korean Food]
+description: "Burdock root benefits and calories: 69 kcal and 2.61 g protein per 100 g. It browns in 3 minutes, so scrape, soak in vinegar water and blanch."
 permalink: /en/posts/burdock-nutrition-benefits/
 image: "/assets/images/burdock.jpg"
 nutrition:

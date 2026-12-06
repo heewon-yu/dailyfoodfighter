@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How Many Carbs in a Banana?"
+title: "Banana Calories, Carbs & Nutrition Facts"
 date: 2026-11-08 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 lang: en
 category: "Fruits"
-tags: [Banana, Potassium, Vitamin B6, Resistant Starch, Gut Microbiome]
-description: "A medium banana (118 g) has about 27 g carbs, 14 g sugars, 3.1 g fiber and 105 kcal; per 100 g: 22.8 g carbs, 12.2 g sugars, 2.6 g fiber, 358 mg potassium. Green vs ripe starch, net carbs and portion sizes."
+tags: [Banana Benefits, Banana Calories, Banana Carbs, Banana Nutrition, Potassium, Resistant Starch]
+description: "Banana calories, carbs and nutrition: a medium 118 g banana has 27 g carbs, 3.1 g fiber and 105 kcal. Green vs ripe starch, net carbs and portion sizes."
 permalink: /en/posts/banana-nutrition-benefits/
 image: "/assets/images/banana.jpg"
 nutrition:

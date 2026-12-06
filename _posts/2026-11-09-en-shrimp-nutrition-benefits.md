@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Shrimp Cholesterol Myth"
+title: "Shrimp Calories, Protein & Cholesterol Myth"
 date: 2026-11-09 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 lang: en
 category: "Seafood"
-tags: [Shrimp, Astaxanthin, Taurine, Dietary Cholesterol, Chitin Chitosan]
-description: "Shrimp has 85 calories, 20.1 g protein and 1.34 mg zinc per 100 g. How shrimp affects a creatinine test, the cholesterol myth, shells and allergy cautions."
+tags: [Shrimp Benefits, Shrimp Calories, Shrimp Protein, Shrimp Nutrition, Cholesterol]
+description: "Shrimp calories and protein: 85 kcal, 20.1 g protein and 1.34 mg zinc per 100 g. How shrimp affects a creatinine test, the cholesterol myth and allergies."
 permalink: /en/posts/shrimp-nutrition-benefits/
 image: "/assets/images/shrimp.jpg"
 nutrition:

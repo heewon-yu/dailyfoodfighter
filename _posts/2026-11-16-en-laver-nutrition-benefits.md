@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Laver Iodine Warning"
+title: "Laver (Nori) Benefits, Calories & Iodine"
 date: 2026-11-16 22:52:00 +0900
 lang: en
 category: "Seafood"
-tags: [Laver, Nori, Iodine, Iron, Seaweed]
-description: "Dried laver has 202 calories and 38.5 g protein per 100 g, yet one sheet is 4 calories. Iodine limits and seasoned nori compared."
+tags: [Laver Benefits, Nori Benefits, Laver Calories, Laver Nutrition, Iodine, Iron]
+description: "Laver and nori benefits by weight: 202 kcal and 38.5 g protein per 100 g dried, yet one sheet is 4 kcal. Iodine limits and seasoned nori compared."
 permalink: /en/posts/laver-nutrition-benefits/
 image: "/assets/images/laver.jpg"
 nutrition:

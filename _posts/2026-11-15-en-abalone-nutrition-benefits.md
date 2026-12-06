@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Abalone: How to Clean It"
+title: "Abalone Benefits, Calories & How to Clean"
 date: 2026-11-15 08:00:00 +0900
 last_modified_at: 2026-11-16 08:48:19 +0900
 lang: en
 category: "Seafood"
-tags: [Abalone, Taurine, Selenium, Marine Protein, Liver Health]
-description: "Raw abalone has 105 calories, 17.1 g protein and 3.19 mg iron per 100 g, with kelp-fed taurine, glycogen and liver recovery research plus cooking."
+tags: [Abalone Benefits, Abalone Calories, Abalone Nutrition, Taurine, Iron]
+description: "Abalone benefits and calories: 105 kcal, 17.1 g protein and 3.19 mg iron per 100 g. Kelp-fed taurine, glycogen, liver research and how to clean it."
 permalink: /en/posts/abalone-nutrition-benefits/
 image: "/assets/images/abalone.jpg"
 nutrition:

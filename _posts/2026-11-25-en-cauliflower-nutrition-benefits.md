@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Cauliflower Boiling Tips"
+title: "Cauliflower Benefits, Calories & Boiling Tips"
 date: 2026-11-25 07:50:00 +0900
 last_modified_at: 2026-11-25
 lang: en
 category: "Vegetables"
-tags: [Cauliflower, Vitamin C, Glucosinolates, Sulforaphane, Low-Carb]
-description: "Raw cauliflower provides 25 calories, 2 g fiber and 48.2 mg vitamin C per 100 g in USDA data. Compare boiling and steaming in a controlled study."
+tags: [Cauliflower Benefits, Cauliflower Calories, Cauliflower Nutrition, Vitamin C, Low Carb]
+description: "Cauliflower benefits and calories: 25 kcal, 2 g fiber and 48.2 mg vitamin C per 100 g raw. A controlled comparison of boiling vs steaming losses."
 permalink: /en/posts/cauliflower-nutrition-benefits/
 image: "/assets/images/cauliflower.jpg"
 nutrition:

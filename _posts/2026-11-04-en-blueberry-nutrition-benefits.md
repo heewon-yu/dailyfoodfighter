@@ -1,12 +1,12 @@
 ---
 layout: post
 lang: en
-title: "Frozen Blueberry Tips"
+title: "Blueberry Benefits, Calories & Frozen vs Fresh"
 date: 2026-11-04 08:00:00 +0900
 last_modified_at: 2026-11-23 09:10:00 +0900
 category: "Fruits"
-tags: [Blueberries, Anthocyanins, Neuroprotection, VascularHealth, EvidenceBased]
-description: "Blueberries have 57 calories, 2.4 g fiber and 9.7 mg vitamin C per 100 g. Fresh vs frozen anthocyanins, how much a day, and kidney or warfarin cautions."
+tags: [Blueberry Benefits, Blueberry Calories, Blueberry Nutrition, Anthocyanins, Gut Health]
+description: "Blueberry benefits and calories: 57 kcal, 2.4 g fiber and 9.7 mg vitamin C per 100 g. Fresh vs frozen anthocyanins, daily limits, kidney or warfarin cautions."
 permalink: /en/posts/blueberry-nutrition-benefits/
 image: "/assets/images/blueberry.jpg"
 nutrition:

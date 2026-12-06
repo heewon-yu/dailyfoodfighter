@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Can You Drink Radish Juice?"
+title: "Radish Benefits, Calories & Juice Safety"
 date: 2026-11-19 07:55:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Radish, Daikon, Vitamin C, Glucosinolates, Low Calorie]
-description: "Daikon radish has 18 calories, 22 mg vitamin C and 227 mg potassium per 100 g. How much its enzymes aid digestion, plus thyroid and GI limits."
+tags: [Radish Benefits, Radish Calories, Radish Nutrition, Daikon, Vitamin C]
+description: "Radish benefits and calories: 18 kcal, 22 mg vitamin C and 227 mg potassium per 100 g daikon. How much its enzymes aid digestion, plus thyroid limits."
 permalink: /en/posts/radish-nutrition-benefits/
 image: "/assets/images/radish.jpg"
 nutrition:

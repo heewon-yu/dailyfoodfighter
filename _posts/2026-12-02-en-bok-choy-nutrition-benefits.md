@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "How to Cook Bok Choy Right"
+title: "Bok Choy Benefits, Calories & Cooking Tips"
 date: 2026-12-02 07:25:00 +0900
 last_modified_at: 2026-12-02
 lang: en
 category: "Vegetables"
-tags: [Bok Choy, Stir-Fry, Vitamin K, Calcium, Oxalate]
-description: "Bok choy stems take three times longer to cook than the leaves. Split them, stir-fry the stems a minute, add leaves for 30 seconds, and salt at the end."
+tags: [Bok Choy Benefits, Bok Choy Calories, Bok Choy Nutrition, Vitamin K, Calcium]
+description: "Bok choy benefits and calories: 13 kcal and 1.5 g protein per 100 g. Stems take three times longer than leaves, so split, stir-fry stems and salt last."
 permalink: /en/posts/bok-choy-nutrition-benefits/
 image: "/assets/images/bok-choy.jpg"
 nutrition:

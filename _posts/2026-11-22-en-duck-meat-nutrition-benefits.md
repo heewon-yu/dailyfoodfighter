@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Duck Meat: Skin or Not?"
+title: "Duck Meat Calories, Protein & Skin or Not"
 date: 2026-11-22 07:55:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Duck Meat, Monounsaturated Fat, Iron, Niacin, Roast Duck]
-description: "Duck meat has 135 calories, 18.3 g protein and 2.4 mg iron per 100 g with the skin off. With skin it hits 404 calories. Cooking and safety guide."
+tags: [Duck Meat Benefits, Duck Meat Calories, Duck Meat Protein, Iron, Vitamin B12]
+description: "Duck meat calories and protein: 135 kcal, 18.3 g protein and 2.4 mg iron per 100 g without skin; 404 kcal with it. Cooking and safety guide."
 permalink: /en/posts/duck-meat-nutrition-benefits/
 image: "/assets/images/duck-meat.jpg"
 nutrition:
