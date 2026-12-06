@@ -7066,13 +7066,13 @@
       "destination": "CDG",
       "departure_date": "2027-02-01",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T22:10:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T04:46:58.780Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -7262,13 +7262,13 @@
       "destination": "CDG",
       "departure_date": "2027-02-08",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-04T01:30:00+09:00",
-      "collected_at": "2026-12-04T10:03:32.952Z"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T04:46:58.780Z"
     },
     {
       "program": "KE_SKYPASS",
