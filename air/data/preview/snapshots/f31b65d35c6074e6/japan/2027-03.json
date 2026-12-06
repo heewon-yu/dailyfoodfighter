@@ -1550,13 +1550,13 @@
       "destination": "HND",
       "departure_date": "2027-03-25",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T06:45:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-06T01:30:00+09:00",
+      "collected_at": "2026-12-06T03:27:32.987Z"
     },
     {
       "program": "KE_SKYPASS",

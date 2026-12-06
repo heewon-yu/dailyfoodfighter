@@ -1,477 +1,477 @@
 {
   "mode": "production",
   "schema_version": 3,
-  "generated_at": "2026-12-06T01:21:20.373215+00:00",
+  "generated_at": "2026-12-06T03:27:59.318373+00:00",
   "total": 84352,
-  "snapshot": "fde97fb829b877f7",
+  "snapshot": "f31b65d35c6074e6",
   "files": [
     {
       "region": "china",
       "month": "2026-12",
       "total": 728,
-      "path": "snapshots/fde97fb829b877f7/china/2026-12.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2026-12.json"
     },
     {
       "region": "china",
       "month": "2027-01",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/china/2027-01.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-01.json"
     },
     {
       "region": "china",
       "month": "2027-02",
       "total": 784,
-      "path": "snapshots/fde97fb829b877f7/china/2027-02.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-02.json"
     },
     {
       "region": "china",
       "month": "2027-03",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/china/2027-03.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-03.json"
     },
     {
       "region": "china",
       "month": "2027-04",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/china/2027-04.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-04.json"
     },
     {
       "region": "china",
       "month": "2027-05",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/china/2027-05.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-05.json"
     },
     {
       "region": "china",
       "month": "2027-06",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/china/2027-06.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-06.json"
     },
     {
       "region": "china",
       "month": "2027-07",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/china/2027-07.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-07.json"
     },
     {
       "region": "china",
       "month": "2027-08",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/china/2027-08.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-08.json"
     },
     {
       "region": "china",
       "month": "2027-09",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/china/2027-09.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-09.json"
     },
     {
       "region": "china",
       "month": "2027-10",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/china/2027-10.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-10.json"
     },
     {
       "region": "china",
       "month": "2027-11",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/china/2027-11.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-11.json"
     },
     {
       "region": "china",
       "month": "2027-12",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/china/2027-12.json"
+      "path": "snapshots/f31b65d35c6074e6/china/2027-12.json"
     },
     {
       "region": "europe",
       "month": "2026-12",
       "total": 1248,
-      "path": "snapshots/fde97fb829b877f7/europe/2026-12.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2026-12.json"
     },
     {
       "region": "europe",
       "month": "2027-01",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-01.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-01.json"
     },
     {
       "region": "europe",
       "month": "2027-02",
       "total": 1456,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-02.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-02.json"
     },
     {
       "region": "europe",
       "month": "2027-03",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-03.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-03.json"
     },
     {
       "region": "europe",
       "month": "2027-04",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-04.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-04.json"
     },
     {
       "region": "europe",
       "month": "2027-05",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-05.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-05.json"
     },
     {
       "region": "europe",
       "month": "2027-06",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-06.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-06.json"
     },
     {
       "region": "europe",
       "month": "2027-07",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-07.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-07.json"
     },
     {
       "region": "europe",
       "month": "2027-08",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-08.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-08.json"
     },
     {
       "region": "europe",
       "month": "2027-09",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-09.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-09.json"
     },
     {
       "region": "europe",
       "month": "2027-10",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-10.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-10.json"
     },
     {
       "region": "europe",
       "month": "2027-11",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-11.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-11.json"
     },
     {
       "region": "europe",
       "month": "2027-12",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/europe/2027-12.json"
+      "path": "snapshots/f31b65d35c6074e6/europe/2027-12.json"
     },
     {
       "region": "japan",
       "month": "2026-12",
       "total": 728,
-      "path": "snapshots/fde97fb829b877f7/japan/2026-12.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2026-12.json"
     },
     {
       "region": "japan",
       "month": "2027-01",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-01.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-01.json"
     },
     {
       "region": "japan",
       "month": "2027-02",
       "total": 784,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-02.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-02.json"
     },
     {
       "region": "japan",
       "month": "2027-03",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-03.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-03.json"
     },
     {
       "region": "japan",
       "month": "2027-04",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-04.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-04.json"
     },
     {
       "region": "japan",
       "month": "2027-05",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-05.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-05.json"
     },
     {
       "region": "japan",
       "month": "2027-06",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-06.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-06.json"
     },
     {
       "region": "japan",
       "month": "2027-07",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-07.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-07.json"
     },
     {
       "region": "japan",
       "month": "2027-08",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-08.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-08.json"
     },
     {
       "region": "japan",
       "month": "2027-09",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-09.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-09.json"
     },
     {
       "region": "japan",
       "month": "2027-10",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-10.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-10.json"
     },
     {
       "region": "japan",
       "month": "2027-11",
       "total": 840,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-11.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-11.json"
     },
     {
       "region": "japan",
       "month": "2027-12",
       "total": 868,
-      "path": "snapshots/fde97fb829b877f7/japan/2027-12.json"
+      "path": "snapshots/f31b65d35c6074e6/japan/2027-12.json"
     },
     {
       "region": "north-america",
       "month": "2026-12",
       "total": 1352,
-      "path": "snapshots/fde97fb829b877f7/north-america/2026-12.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2026-12.json"
     },
     {
       "region": "north-america",
       "month": "2027-01",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-01.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-01.json"
     },
     {
       "region": "north-america",
       "month": "2027-02",
       "total": 1456,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-02.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-02.json"
     },
     {
       "region": "north-america",
       "month": "2027-03",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-03.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-03.json"
     },
     {
       "region": "north-america",
       "month": "2027-04",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-04.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-04.json"
     },
     {
       "region": "north-america",
       "month": "2027-05",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-05.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-05.json"
     },
     {
       "region": "north-america",
       "month": "2027-06",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-06.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-06.json"
     },
     {
       "region": "north-america",
       "month": "2027-07",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-07.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-07.json"
     },
     {
       "region": "north-america",
       "month": "2027-08",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-08.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-08.json"
     },
     {
       "region": "north-america",
       "month": "2027-09",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-09.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-09.json"
     },
     {
       "region": "north-america",
       "month": "2027-10",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-10.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-10.json"
     },
     {
       "region": "north-america",
       "month": "2027-11",
       "total": 1560,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-11.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-11.json"
     },
     {
       "region": "north-america",
       "month": "2027-12",
       "total": 1612,
-      "path": "snapshots/fde97fb829b877f7/north-america/2027-12.json"
+      "path": "snapshots/f31b65d35c6074e6/north-america/2027-12.json"
     },
     {
       "region": "oceania",
       "month": "2026-12",
       "total": 416,
-      "path": "snapshots/fde97fb829b877f7/oceania/2026-12.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2026-12.json"
     },
     {
       "region": "oceania",
       "month": "2027-01",
       "total": 496,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-01.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-01.json"
     },
     {
       "region": "oceania",
       "month": "2027-02",
       "total": 448,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-02.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-02.json"
     },
     {
       "region": "oceania",
       "month": "2027-03",
       "total": 496,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-03.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-03.json"
     },
     {
       "region": "oceania",
       "month": "2027-04",
       "total": 480,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-04.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-04.json"
     },
     {
       "region": "oceania",
       "month": "2027-05",
       "total": 496,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-05.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-05.json"
     },
     {
       "region": "oceania",
       "month": "2027-06",
       "total": 480,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-06.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-06.json"
     },
     {
       "region": "oceania",
       "month": "2027-07",
       "total": 496,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-07.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-07.json"
     },
     {
       "region": "oceania",
       "month": "2027-08",
       "total": 496,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-08.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-08.json"
     },
     {
       "region": "oceania",
       "month": "2027-09",
       "total": 480,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-09.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-09.json"
     },
     {
       "region": "oceania",
       "month": "2027-10",
       "total": 496,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-10.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-10.json"
     },
     {
       "region": "oceania",
       "month": "2027-11",
       "total": 480,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-11.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-11.json"
     },
     {
       "region": "oceania",
       "month": "2027-12",
       "total": 496,
-      "path": "snapshots/fde97fb829b877f7/oceania/2027-12.json"
+      "path": "snapshots/f31b65d35c6074e6/oceania/2027-12.json"
     },
     {
       "region": "southeast-asia",
       "month": "2026-12",
       "total": 1040,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2026-12.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2026-12.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-01",
       "total": 1240,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-01.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-01.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-02",
       "total": 1120,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-02.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-02.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-03",
       "total": 1240,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-03.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-03.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-04",
       "total": 1200,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-04.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-04.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-05",
       "total": 1240,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-05.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-05.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-06",
       "total": 1200,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-06.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-06.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-07",
       "total": 1240,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-07.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-07.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-08",
       "total": 1240,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-08.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-08.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-09",
       "total": 1200,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-09.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-09.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-10",
       "total": 1240,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-10.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-10.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-11",
       "total": 1200,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-11.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-11.json"
     },
     {
       "region": "southeast-asia",
       "month": "2027-12",
       "total": 1240,
-      "path": "snapshots/fde97fb829b877f7/southeast-asia/2027-12.json"
+      "path": "snapshots/f31b65d35c6074e6/southeast-asia/2027-12.json"
     }
   ],
   "source": "KOREAN_AIR_PUBLIC_AWARD_CALENDAR",
@@ -605,8 +605,8 @@
       "2027-11",
       "2027-12"
     ],
-    "last_success_at": "2026-12-06T01:21:20.373215+00:00"
+    "last_success_at": "2026-12-06T03:27:59.318373+00:00"
   },
-  "last_success_at": "2026-12-06T01:21:20.373215+00:00",
+  "last_success_at": "2026-12-06T03:27:59.318373+00:00",
   "last_error": null
 }
