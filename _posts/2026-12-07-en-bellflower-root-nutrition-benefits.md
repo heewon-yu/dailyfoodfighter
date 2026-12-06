@@ -37,7 +37,7 @@ This piece skips the encyclopedia list of benefits. It answers two questions peo
 
 A root vegetable sounds heavy, but 100 g of raw doraji is 65 kcal. Water makes up 82 g, and of the 15.15 g of carbohydrate, 4.2 g is fiber. For the same weight, that is about a fifth of a bowl of cooked rice.
 
-What sets doraji apart from other roots is that much of its carbohydrate is **inulin and fiber**. Inulin is poorly digested by human enzymes, so it raises blood sugar slowly and pulls water into the gut, softening stool. Burdock, onion and garlic contain the same type of fiber.
+What sets doraji apart from other roots is that **4.2 g of its 15.15 g of carbohydrate is fiber**, and it also contains inulin. Inulin is poorly digested by human enzymes, so it barely raises blood sugar and pulls water into the gut, softening stool. Burdock, onion and garlic contain the same type of fiber.
 
 It is not a protein or vitamin food, though. Per 100 g it has 2.01 g protein and 7.58 mg vitamin C. Doraji is **a root you eat for a cough and for texture**, not a staple that fills nutrient gaps. That distinction matters for the syrup section below.
 
