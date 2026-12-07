@@ -20282,13 +20282,13 @@
       "destination": "ICN",
       "departure_date": "2027-08-12",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:40:43.328Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T07:21:35.499Z"
     },
     {
       "program": "KE_SKYPASS",
