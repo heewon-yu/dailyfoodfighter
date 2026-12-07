@@ -8886,13 +8886,13 @@
       "destination": "JFK",
       "departure_date": "2027-08-08",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-02T01:30:00+09:00",
-      "collected_at": "2026-12-02T06:40:26.244Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T06:04:24.789Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9082,13 +9082,13 @@
       "destination": "JFK",
       "departure_date": "2027-08-15",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:42:28.639Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T06:04:24.789Z"
     },
     {
       "program": "KE_SKYPASS",

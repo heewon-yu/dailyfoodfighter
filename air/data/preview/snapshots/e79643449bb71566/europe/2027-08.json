@@ -10622,13 +10622,13 @@
       "destination": "IST",
       "departure_date": "2027-08-08",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-03T01:30:00+09:00",
-      "collected_at": "2026-12-03T06:20:04.278Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T06:20:06.757Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -20954,13 +20954,13 @@
       "destination": "ICN",
       "departure_date": "2027-08-05",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:40:58.398Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T05:08:00.390Z"
     },
     {
       "program": "KE_SKYPASS",
