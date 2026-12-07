@@ -8522,13 +8522,13 @@
       "destination": "DPS",
       "departure_date": "2027-11-05",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-28T16:29:00+09:00",
-      "source_updated_at": "2026-11-28T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-07T19:40:15.343Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9054,13 +9054,13 @@
       "destination": "DPS",
       "departure_date": "2027-11-24",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-04T01:30:00+09:00",
-      "collected_at": "2026-12-03T22:43:44.790Z"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-07T19:40:15.343Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9138,13 +9138,13 @@
       "destination": "DPS",
       "departure_date": "2027-11-27",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-02T01:30:00+09:00",
-      "collected_at": "2026-12-02T08:41:20.453Z"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-07T19:40:15.343Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9194,13 +9194,13 @@
       "destination": "DPS",
       "departure_date": "2027-11-29",
       "cabin": "business",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-28T16:29:00+09:00",
-      "source_updated_at": "2026-11-28T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-07T19:40:15.343Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9222,13 +9222,13 @@
       "destination": "DPS",
       "departure_date": "2027-11-30",
       "cabin": "business",
-      "status": "unknown",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-28T16:29:00+09:00",
-      "source_updated_at": "2026-11-28T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-07T19:40:15.343Z"
     },
     {
       "program": "KE_SKYPASS",
