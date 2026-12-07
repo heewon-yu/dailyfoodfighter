@@ -4154,13 +4154,13 @@
       "destination": "MFM",
       "departure_date": "2027-11-29",
       "cabin": "business",
-      "status": "unknown",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-28T12:51:00+09:00",
-      "source_updated_at": "2026-11-28T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T01:04:17.560Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4182,13 +4182,13 @@
       "destination": "MFM",
       "departure_date": "2027-11-30",
       "cabin": "business",
-      "status": "unknown",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-28T12:51:00+09:00",
-      "source_updated_at": "2026-11-28T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T01:04:17.560Z"
     },
     {
       "program": "KE_SKYPASS",
