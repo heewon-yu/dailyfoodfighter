@@ -95,7 +95,7 @@ nutrition:
 4. **물기를 탈수기나 체에 밭쳐 뺍니다.** 물기가 남으면 무침이나 쌈에서 간이 묽어집니다.
 5. **바로 먹거나, 먹을 만큼만 씻습니다.**
 
-소금물이나 식초물에 담그면 농약이 더 잘 빠진다는 말이 있지만, **담그는 방식이 흐르는 물로 씻는 것보다 낫다는 일관된 근거는 확인되지 않았습니다.** 미국 FDA도 생채소는 <a href="https://www.fda.gov/consumers/consumer-updates/7-tips-cleaning-fruits-vegetables" target="_blank" rel="nofollow noopener">흐르는 물에 씻고 비누는 쓰지 말라고 안내</a>합니다. 소금·식초는 세척 효과보다 잎을 무르게 할 위험이 더 큽니다.
+소금물이나 식초물에 담그면 농약이 더 잘 빠진다는 말이 있지만, **담그는 방식이 흐르는 물로 씻는 것보다 낫다는 일관된 근거는 확인되지 않았습니다.** 미국 FDA도 생채소는 <a href="https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely" target="_blank" rel="nofollow noopener">흐르는 물에 씻고 비누·세제는 쓰지 말라고 안내</a>합니다. 소금·식초는 세척 효과보다 잎을 무르게 할 위험이 더 큽니다.
 
 ## 4. 쌈 채소 5종, 같은 100g으로 비교하면
 

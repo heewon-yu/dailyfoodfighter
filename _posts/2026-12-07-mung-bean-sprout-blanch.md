@@ -75,7 +75,7 @@ nutrition:
 | 데치는 시간 | 3~5분 | 30초 |
 {: .cmp}
 
-¹ <a href="https://koreanfood.rda.go.kr/" target="_blank" rel="nofollow noopener">농촌진흥청 국가표준식품성분 DB 10.4</a> '콩나물, 생것' 가식부 100g 값(기존 [콩나물 글](/posts/soybean-sprout-nutrition-benefits/)의 표와 같습니다). ² USDA FDC 169957. 두 값은 분석 기관과 시료가 달라 직접 비교에는 주의가 필요합니다.
+¹ <a href="https://www.nics.go.kr/" target="_blank" rel="nofollow noopener">농촌진흥청 국가표준식품성분 DB 10.4</a> '콩나물, 생것' 가식부 100g 값(기존 [콩나물 글](/posts/soybean-sprout-nutrition-benefits/)의 표와 같습니다). ² USDA FDC 169957. 두 값은 분석 기관과 시료가 달라 직접 비교에는 주의가 필요합니다.
 
 표에서 가장 큰 차이는 **비타민C**입니다. 콩나물은 발아 과정에서 비타민C가 생기지만 100g에 1.63mg으로 적고, 숙주나물은 13.2mg으로 8배가량입니다. 다만 숙주나물을 오래 데치면 이 비타민C가 물에 녹아 빠지므로, **30초 데치기의 이유**가 여기에도 있습니다.
 
