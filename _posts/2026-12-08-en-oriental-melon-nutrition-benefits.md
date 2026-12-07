@@ -200,7 +200,7 @@ Yes, if you wash it well. The peel has more flavonoid and phenol than the flesh.
 ## 11. Related reading
 
 - <strong>[Watermelon benefits and calories](/en/posts/watermelon-nutrition-benefits/):</strong> the other summer melon, compared per 100 g on water and sugars.
-- <strong>[Cucumber calories and storage temperature](/en/posts/cucumber-storage-temperature/):</strong> a cousin that also suffers below 10℃ in the fridge.
+- <strong>[Strawberry benefits and calories](/en/posts/strawberry-nutrition-benefits/):</strong> another fruit that keeps far longer if you wash it just before eating.
 - <strong>[Bellflower root benefits](/en/posts/bellflower-root-nutrition-benefits/):</strong> if you liked the bitterness section, this root has its own story.
 
 To work out the sugar and calories in one melon, use the <a href="/nutrition-calculator/">ingredient calorie and protein calculator</a> (dailyfoodfighter.com/nutrition-calculator/) and enter the weight. If you are balancing sugars against a daily target, the <a href="/cal/">calculator hub</a> (dailyfoodfighter.com/cal/) has BMI and calorie tools to start from.
@@ -222,7 +222,7 @@ To work out the sugar and calories in one melon, use the <a href="/nutrition-cal
 - [Journal of Life Sciences 2008](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001268854) — Shin et al., antioxidant effects by fruit part
 - [Journal of the Korean Society for Applied Biological Chemistry 2008](https://dspace.kci.go.kr/handle/kci/95918) — phenol and flavonoid content by extract type
 - [Seongju Agricultural Technology Center](https://www.sj.go.kr/sj-atc/page.do?mnu_uid=4179) — nutrition table and the bitter stem record
-- [USDA FoodData Central](https://fdc.nal.usda.gov/food-details/168409/nutrients) — FDC 168409, cucumber with peel, raw, for the comparison table
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — record 168409, cucumber with peel, raw, for the comparison table
 - [Ministry of Food and Drug Safety](https://www.mfds.go.kr/) — daily values for a 2,000 kcal diet
 
 *Photo: AI-generated image, 2026-12-08.*
