@@ -151,9 +151,9 @@ nutrition:
 
 ## 9. 양파와 함께 먹으면 좋은 음식은?
 
-- **[소고기 등심 (Beef Sirloin)]({{ site.baseurl }}/posts/beef-sirloin-nutrition-benefits/)**: 양파의 황화알릴(Allicin 전구체)이 소고기의 비타민 B1과 결합하여 체내 흡수율이 10배 높은 '알리티아민'을 합성, 피로 회복과 단백질 대사를 가속합니다.
-- **[사과 (Apple)]({{ site.baseurl }}/posts/apple-nutrition-benefits/)**: 양파와 사과는 식물계에서 케르세틴 농도가 가장 높은 두 식재료로, 함께 섭취 시 기관지 평활근 이완과 항히스타민 시너지가 폭발적으로 상승합니다.
-- **[연어 (Salmon)]({{ site.baseurl }}/posts/salmon-nutrition-benefits/)**: 양파의 유기황 화합물이 혈소판 응집을 억제하고 연어의 EPA 성분과 상호작용하여 혈액 점도를 개선하고 중성지방 수치를 강하시킵니다.
+- **[소고기 등심 (Beef Sirloin)]({{ site.baseurl }}/posts/beef-sirloin-nutrition-benefits/)**: 양파의 함황 화합물이 소고기의 비타민 B1과 결합해 체내에서 쓰기 쉬운 '알리티아민'으로 전환된다는 연구가 있습니다. 다만 사람에서 흡수율이 몇 배 높아지는지까지 확인된 것은 아니므로, 함께 먹는 조합 정도로 이해하세요.
+- **[사과 (Apple)]({{ site.baseurl }}/posts/apple-nutrition-benefits/)**: 양파와 사과는 케르세틴을 비교적 많이 함유한 식재료입니다. 함께 먹을 때 항히스타민 효과가 커진다는 설명은 사람 대상 임상으로 확인된 바 없어, 식사 조합으로만 참고하세요.
+- **[연어 (Salmon)]({{ site.baseurl }}/posts/salmon-nutrition-benefits/)**: 양파의 유기황 화합물과 연어의 EPA를 함께 섭취하는 조합입니다. 혈액 점도나 중성지방 수치는 식단 전체와 약물의 영향을 크게 받으므로, 특정 음식 조합으로 개선된다고 단정하지 않습니다.
 
 ---
 
