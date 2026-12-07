@@ -268,10 +268,10 @@ nutrition:
 
 ---
 
-## 12. 두부 수치의 원자료
+## 12. 두부 원자료 링크 모음
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+세부 영양소와 연구 초록을 확인하려면 아래 원자료 검색을 참고하세요.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [USDA FoodData Central에서 "tofu" 검색](https://fdc.nal.usda.gov/food-search/?query=tofu) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "tofu" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=tofu+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 1일 기준치(%DV) 계산 방식 안내
+- [USDA FoodData Central에서 "tofu" 검색](https://fdc.nal.usda.gov/food-search/?query=tofu) — 본문 수치를 같은 이름으로 조회
+- [PubMed에서 "tofu" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=tofu+nutrition) — 1차 문헌 검색(초록 확인)

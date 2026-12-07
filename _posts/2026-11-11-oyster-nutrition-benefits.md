@@ -251,10 +251,10 @@ nutrition:
 
 ---
 
-## 12. 굴 수치의 원자료
+## 12. 굴 수치 출처 한눈에 보기
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+숫자를 다시 대조하려면 아래 원자료를 참고하세요.
 
 - [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양성분 기준치 고시와 식품 안전 기준
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국내 식품 성분 DB와 안전 자료

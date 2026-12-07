@@ -225,9 +225,9 @@ nutrition:
 
 ---
 
-## 7. 렌틸콩 원자료 직접 조회
+## 7. 렌틸콩 영양 수치 원본 보기
 
-인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
+성분 수치를 직접 대조해 볼 수 있는 공공 데이터베이스 검색 링크입니다.
 
 - [USDA FoodData Central에서 "lentil" 검색](https://fdc.nal.usda.gov/food-search/?query=lentil) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "lentil" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=lentil+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [PubMed에서 "lentil" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=lentil+nutrition) — 본문 인용 연구를 포함한 논문 검색

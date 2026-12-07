@@ -261,11 +261,11 @@ nutrition:
 
 ---
 
-## 9. 파인애플 수치의 원자료
+## 9. 파인애플 원자료 직접 조회
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+세부 영양소와 연구 초록을 확인하려면 아래 원자료 검색을 참고하세요.
 
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
+- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 기준치(2,000kcal)와 안전 기준
 - [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
-- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — 인용한 연구 문헌 검색
+- [농촌진흥청](https://www.rda.go.kr/) — 국내산 재료의 품종·성분 정보
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — 인용 연구의 초록 검색

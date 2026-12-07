@@ -248,9 +248,9 @@ nutrition:
 
 ---
 
-## 12. 브로콜리 원자료 직접 조회
+## 12. 브로콜리 데이터 원자료 확인 경로
 
 인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
 
-- [USDA FoodData Central에서 "broccoli" 검색](https://fdc.nal.usda.gov/food-search/?query=broccoli) — 이 글 영양 수치의 원자료를 직접 조회
+- [USDA FoodData Central에서 "broccoli" 검색](https://fdc.nal.usda.gov/food-search/?query=broccoli) — 성분값을 직접 대조
 - [PubMed에서 "broccoli" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=broccoli+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌

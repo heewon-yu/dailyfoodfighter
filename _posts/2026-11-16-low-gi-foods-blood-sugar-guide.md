@@ -257,9 +257,9 @@ GI와 GL이 낮은 과일(딸기 3.1, 사과 5.0~6.1, 키위 5.7~7.8)은 하루 
 
 ---
 
-## 12. 혈당 수치의 원자료
+## 12. GI·GL 수치 출처
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+세부 영양소와 연구 초록을 확인하려면 아래 원자료 검색을 참고하세요.
 
 - [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [PubMed에서 "GI와 GL" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=glycemic+index+glycemic+load) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [PubMed에서 "GI와 GL" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=glycemic+index+glycemic+load) — 본문 인용 연구를 포함한 논문 검색

@@ -307,10 +307,10 @@ USDA FoodData Central의 콜리플라워(생것) 100g은 <strong>25kcal, 식이�
 
 ---
 
-## 8. 콜리플라워 수치의 원자료
+## 8. 콜리플라워 수치 출처 한눈에 보기
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+본문에 쓴 수치는 아래 기관의 공개 자료를 기준으로 했습니다.
 
 - [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB 검색과 안전 정보
+- [농촌진흥청](https://www.rda.go.kr/) — 국내 식재료 성분·재배 자료

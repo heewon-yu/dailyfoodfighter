@@ -251,11 +251,11 @@ nutrition:
 
 ---
 
-## 8. 오리고기 수치의 원자료
+## 8. 오리고기 영양 데이터 출처
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+글에 인용한 기준과 수치를 확인할 수 있는 원자료 목록입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치를 확인한 공식 데이터베이스
+- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 기준치(2,000kcal)와 안전 기준
 - [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
+- [농촌진흥청](https://www.rda.go.kr/) — 국내산 재료의 품종·성분 정보

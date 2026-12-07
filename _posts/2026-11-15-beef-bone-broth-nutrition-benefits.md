@@ -213,10 +213,10 @@ nutrition:
 
 ---
 
-## 7. 사골 수치의 원자료
+## 7. 사골 데이터 원자료 확인 경로
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+직접 검색해 비교해 볼 수 있도록 원자료 링크를 걸어 두었습니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [USDA FoodData Central에서 "beef bone broth" 검색](https://fdc.nal.usda.gov/food-search/?query=beef+bone+broth) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "beef bone broth" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=beef+bone+broth+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 미국 농무부 식품영양 데이터베이스, 100g 기준 성분값
+- [USDA FoodData Central에서 "beef bone broth" 검색](https://fdc.nal.usda.gov/food-search/?query=beef+bone+broth) — 본문 수치를 같은 이름으로 조회
+- [PubMed에서 "beef bone broth" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=beef+bone+broth+nutrition) — 1차 문헌 검색(초록 확인)

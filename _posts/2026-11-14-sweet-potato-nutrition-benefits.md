@@ -251,10 +251,10 @@ nutrition:
 
 ---
 
-## 12. 고구마 수치의 원자료
+## 12. 고구마 성분표 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+세부 영양소와 연구 초록을 확인하려면 아래 원자료 검색을 참고하세요.
 
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB, 식품 안전 정보
 - [USDA FoodData Central에서 "sweet potato" 검색](https://fdc.nal.usda.gov/food-search/?query=sweet+potato) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "sweet potato" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=sweet+potato+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [PubMed에서 "sweet potato" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=sweet+potato+nutrition) — 본문 인용 연구를 포함한 논문 검색

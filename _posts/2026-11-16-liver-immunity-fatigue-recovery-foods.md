@@ -254,9 +254,9 @@ itemlist:
 
 ---
 
-## 12. 피로 수치의 원자료
+## 12. 피로·면역 관련 수치 출처
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [PubMed에서 "영양과 면역·피로" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=nutrition+immune+function+fatigue) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치를 확인한 공식 데이터베이스
+- [PubMed에서 "영양과 면역·피로" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=nutrition+immune+function+fatigue) — 1차 문헌 검색(초록 확인)

@@ -252,11 +252,11 @@ nutrition:
 
 ---
 
-## 8. 유자차 수치의 원자료
+## 8. 유자차 성분 수치 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+인용한 수치의 바탕이 된 공공 데이터베이스입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 성분값 대조에 쓰는 미국 농무부 DB
 - [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
-- [세계보건기구(WHO)](https://www.who.int/) — 당류·나트륨 등 영양 권고 기준
+- [농촌진흥청](https://www.rda.go.kr/) — 국내산 재료의 품종·성분 정보
+- [세계보건기구(WHO)](https://www.who.int/) — WHO 영양 권고 자료

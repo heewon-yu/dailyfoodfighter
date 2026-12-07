@@ -243,10 +243,10 @@ nutrition:
 
 ---
 
-## 12. 새우 수치의 원자료
+## 12. 새우 영양성분 원본 자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+직접 검색해 비교해 볼 수 있도록 원자료 링크를 걸어 두었습니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [USDA FoodData Central에서 "shrimp" 검색](https://fdc.nal.usda.gov/food-search/?query=shrimp) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "shrimp" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=shrimp+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 1일 기준치(%DV) 계산 방식 안내
+- [USDA FoodData Central에서 "shrimp" 검색](https://fdc.nal.usda.gov/food-search/?query=shrimp) — 본문 수치를 같은 이름으로 조회
+- [PubMed에서 "shrimp" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=shrimp+nutrition) — 1차 문헌 검색(초록 확인)

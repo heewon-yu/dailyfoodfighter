@@ -255,10 +255,10 @@ nutrition:
 
 ---
 
-## 12. 소고기 수치의 원자료
+## 12. 소고기 근거 문헌 찾기
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+성분 수치를 직접 대조해 볼 수 있는 공공 데이터베이스 검색 링크입니다.
 
 - [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [USDA FoodData Central에서 "beef loin" 검색](https://fdc.nal.usda.gov/food-search/?query=beef+loin) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "beef loin" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=beef+loin+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [USDA FoodData Central에서 "beef loin" 검색](https://fdc.nal.usda.gov/food-search/?query=beef+loin) — 재료명으로 성분값 직접 조회
+- [PubMed에서 "beef loin" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=beef+loin+nutrition) — 인용 연구와 관련 논문 목록

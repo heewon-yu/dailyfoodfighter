@@ -268,10 +268,10 @@ nutrition:
 
 ---
 
-## 8. 서리태 수치의 원자료
+## 8. 서리태 수치 검증용 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+아래는 이 글에서 참고한 공공 기관 자료입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치를 확인한 공식 데이터베이스
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB, 식품 안전 정보
 - [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료

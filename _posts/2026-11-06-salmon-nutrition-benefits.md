@@ -255,10 +255,10 @@ EPA·DHA를 하루 2~4g 수준으로 먹인 임상시험에서는 혈중 중성�
 
 ---
 
-## 12. 연어 수치의 원자료
+## 12. 연어 표준 성분표 조회
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+수치를 확인한 기관과 다시 찾아볼 수 있는 원자료를 함께 두었습니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 미국 농무부 식품영양 데이터베이스, 100g 기준 성분값
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국내 식품 성분 DB와 안전 자료
+- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료 품종·성분 데이터

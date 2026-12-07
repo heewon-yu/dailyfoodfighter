@@ -250,8 +250,8 @@ nutrition:
 
 ---
 
-## 12. 당근 수치의 원자료
+## 12. 당근 영양값은 어디서 왔나
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+인용한 수치의 바탕이 된 공공 데이터베이스입니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 영양성분 표시의 %DV 기준

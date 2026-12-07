@@ -239,10 +239,10 @@ nutrition:
 
 ---
 
-## 12. 아보카도 수치의 원자료
+## 12. 아보카도 수치 검증용 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+영양 수치의 근거를 직접 조회할 수 있는 검색 링크입니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [USDA FoodData Central에서 "avocado" 검색](https://fdc.nal.usda.gov/food-search/?query=avocado) — 이 글 영양 수치의 원자료를 직접 조회
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV 표기와 계산 기준 설명
+- [USDA FoodData Central에서 "avocado" 검색](https://fdc.nal.usda.gov/food-search/?query=avocado) — 성분값을 직접 대조
 - [PubMed에서 "avocado" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=avocado+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌

@@ -253,10 +253,10 @@ nutrition:
 
 ---
 
-## 12. 사과 수치의 원자료
+## 12. 사과 원자료 직접 조회
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+표 안의 값은 아래 기관 DB에서 재료명으로 다시 찾아볼 수 있습니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [USDA FoodData Central에서 "apple" 검색](https://fdc.nal.usda.gov/food-search/?query=apple) — 이 글 영양 수치의 원자료를 직접 조회
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV 표기와 계산 기준 설명
+- [USDA FoodData Central에서 "apple" 검색](https://fdc.nal.usda.gov/food-search/?query=apple) — 성분값을 직접 대조
 - [PubMed에서 "apple" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=apple+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌

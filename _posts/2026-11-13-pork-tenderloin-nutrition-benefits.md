@@ -249,10 +249,10 @@ nutrition:
 
 ---
 
-## 12. 돼지고기 수치의 원자료
+## 12. 돼지고기 100g 값의 근거
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+본문에 쓴 수치는 아래 기관의 공개 자료를 기준으로 했습니다.
 
 - [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양성분 기준치 고시와 식품 안전 기준
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국내 식품 성분 DB와 안전 자료

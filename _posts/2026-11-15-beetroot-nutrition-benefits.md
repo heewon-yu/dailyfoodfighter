@@ -218,9 +218,9 @@ nutrition:
 
 ---
 
-## 7. 비트 원자료 직접 조회
+## 7. 비트 근거 문헌 찾기
 
-인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
+영양 수치의 근거를 직접 조회할 수 있는 검색 링크입니다.
 
-- [USDA FoodData Central에서 "beet" 검색](https://fdc.nal.usda.gov/food-search/?query=beet) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "beet" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=beet+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [USDA FoodData Central에서 "beet" 검색](https://fdc.nal.usda.gov/food-search/?query=beet) — 본문 수치를 같은 이름으로 조회
+- [PubMed에서 "beet" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=beet+nutrition) — 1차 문헌 검색(초록 확인)

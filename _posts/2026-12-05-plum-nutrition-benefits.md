@@ -258,11 +258,11 @@ nutrition:
 
 ---
 
-## 12. 건자두 수치의 원자료
+## 12. 건자두 근거 문헌 찾기
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치를 확인한 공식 데이터베이스
+- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 기준치(2,000kcal)와 안전 기준
 - [USDA FoodData Central에서 "plum dried" 검색](https://fdc.nal.usda.gov/food-search/?query=plum+dried) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "plum dried" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=plum+dried+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [PubMed에서 "plum dried" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=plum+dried+nutrition) — 본문 인용 연구를 포함한 논문 검색

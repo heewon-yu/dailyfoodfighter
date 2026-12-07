@@ -260,9 +260,9 @@ itemlist:
 
 ---
 
-## 12. 포만감 수치의 원자료
+## 12. 포만감 지표와 열량 밀도 자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+성분 수치를 직접 대조해 볼 수 있는 공공 데이터베이스 검색 링크입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 성분값 대조에 쓰는 미국 농무부 DB
 - [PubMed에서 "포만감과 열량 밀도" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=satiety+low+energy+density+diet) — 본문에서 인용한 연구를 포함한 1차 문헌

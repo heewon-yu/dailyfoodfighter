@@ -235,12 +235,12 @@ USDA 연구진의 2016년 비교(PubMed 27132853)에서 감자 저항전분은 <
 
 ---
 
-## 8. 감자 수치의 원자료
+## 8. 감자 수치의 바탕 자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+성분 수치를 직접 대조해 볼 수 있는 공공 데이터베이스 검색 링크입니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 1일 기준치(%DV) 계산 방식 안내
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양소 기준치·식품 안전 정보
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB, 식품 안전 정보
 - [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
-- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — 인용한 연구 문헌 검색
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — 1차 문헌 검색

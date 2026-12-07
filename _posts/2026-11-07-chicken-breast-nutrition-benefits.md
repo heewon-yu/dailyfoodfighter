@@ -269,9 +269,9 @@ nutrition:
 
 ---
 
-## 12. 닭가슴살 수치의 원자료
+## 12. 닭가슴살 영양 수치 원본 보기
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+인용한 수치의 바탕이 된 공공 데이터베이스입니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 영양성분 표시의 %DV 기준
 - [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보

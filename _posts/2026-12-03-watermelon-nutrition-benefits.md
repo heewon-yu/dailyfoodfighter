@@ -277,10 +277,10 @@ nutrition:
 
 ---
 
-## 11. 수박 수치의 원자료
+## 11. 수박 영양성분 원본 자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+글에 인용한 기준과 수치를 확인할 수 있는 원자료 목록입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 성분값 대조에 쓰는 미국 농무부 DB
 - [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양성분 기준치 고시와 식품 안전 기준

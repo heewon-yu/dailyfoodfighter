@@ -226,9 +226,9 @@ nutrition:
 
 ---
 
-## 7. 석류 원자료 직접 조회
+## 7. 석류 수치 대조용 원자료
 
-인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
+세부 영양소와 연구 초록을 확인하려면 아래 원자료 검색을 참고하세요.
 
-- [USDA FoodData Central에서 "pomegranate" 검색](https://fdc.nal.usda.gov/food-search/?query=pomegranate) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "pomegranate" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=pomegranate+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [USDA FoodData Central에서 "pomegranate" 검색](https://fdc.nal.usda.gov/food-search/?query=pomegranate) — 재료명으로 성분값 직접 조회
+- [PubMed에서 "pomegranate" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=pomegranate+nutrition) — 인용 연구와 관련 논문 목록

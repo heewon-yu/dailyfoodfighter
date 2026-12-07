@@ -257,11 +257,11 @@ nutrition:
 
 ---
 
-## 10. 망고 수치의 원자료
+## 10. 망고 성분 수치 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+본문에 쓴 수치는 아래 기관의 공개 자료를 기준으로 했습니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 미국 농무부 식품영양 데이터베이스, 100g 기준 성분값
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양소 기준치·식품 안전 정보
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB, 식품 안전 정보
 - [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료

@@ -277,12 +277,12 @@ nutrition:
 
 ---
 
-## 11. 황태 수치의 원자료
+## 11. 황태 수치 대조용 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+숫자를 다시 대조하려면 아래 원자료를 참고하세요.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 미국 농무부 식품영양 데이터베이스, 100g 기준 성분값
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양소 기준치·식품 안전 정보
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB, 식품 안전 정보
 - [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
-- [국립수산과학원](https://www.nifs.go.kr/) — 수산물 표준 성분표
+- [국립수산과학원](https://www.nifs.go.kr/) — 수산물 표준성분표

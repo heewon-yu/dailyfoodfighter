@@ -258,9 +258,9 @@ nutrition:
 
 ---
 
-## 12. 바나나 수치의 원자료
+## 12. 바나나 영양 데이터 출처
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+아래는 이 글에서 참고한 공공 기관 자료입니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV 표기와 계산 기준 설명
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB, 식품 안전 정보

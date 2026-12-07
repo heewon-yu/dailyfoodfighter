@@ -264,10 +264,10 @@ nutrition:
 
 ---
 
-## 12. 고등어 수치의 원자료
+## 12. 고등어 수치가 나온 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
-- [USDA FoodData Central에서 "mackerel" 검색](https://fdc.nal.usda.gov/food-search/?query=mackerel) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "mackerel" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=mackerel+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 1일 기준치(%DV) 계산 방식 안내
+- [USDA FoodData Central에서 "mackerel" 검색](https://fdc.nal.usda.gov/food-search/?query=mackerel) — 본문 수치를 같은 이름으로 조회
+- [PubMed에서 "mackerel" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=mackerel+nutrition) — 1차 문헌 검색(초록 확인)

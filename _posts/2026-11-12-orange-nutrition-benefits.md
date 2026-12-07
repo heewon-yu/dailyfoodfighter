@@ -249,10 +249,10 @@ nutrition:
 
 ---
 
-## 12. 오렌지 수치의 원자료
+## 12. 오렌지 성분표는 어디서 볼까
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+직접 검색해 비교해 볼 수 있도록 원자료 링크를 걸어 두었습니다.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 영양성분 표시의 %DV 기준
 - [USDA FoodData Central에서 "orange" 검색](https://fdc.nal.usda.gov/food-search/?query=orange) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "orange" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=orange+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [PubMed에서 "orange" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=orange+nutrition) — 본문 인용 연구를 포함한 논문 검색

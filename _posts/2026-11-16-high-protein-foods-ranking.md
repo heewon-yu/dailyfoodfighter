@@ -264,9 +264,9 @@ PDCAAS는 식품 단독 기준입니다. 콩류와 곡물(쌀·보리)을 한 �
 
 ---
 
-## 12. 단백질 수치의 원자료
+## 12. 단백질 함량 수치 출처
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+성분 수치를 직접 대조해 볼 수 있는 공공 데이터베이스 검색 링크입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [PubMed에서 "단백질 섭취 기준" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=dietary+protein+requirements) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치를 확인한 공식 데이터베이스
+- [PubMed에서 "단백질 섭취 기준" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=dietary+protein+requirements) — 1차 문헌 검색(초록 확인)

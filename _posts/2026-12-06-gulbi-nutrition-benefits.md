@@ -234,10 +234,10 @@ nutrition:
 
 ---
 
-## 12. 굴비 수치의 원자료
+## 12. 굴비 영양소 기준 자료
 
 이 글의 수치와 기준을 확인한 원자료입니다.
 
 - [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [국립수산과학원](https://www.nifs.go.kr/) — 수산물 표준 성분표
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB 검색과 안전 정보
+- [국립수산과학원](https://www.nifs.go.kr/) — 수산물 성분 기준표

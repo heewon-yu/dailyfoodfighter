@@ -246,9 +246,9 @@ nutrition:
 
 ---
 
-## 12. 키위 원자료 직접 조회
+## 12. 키위 수치 검증용 원자료
 
-인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
+표 안의 값은 아래 기관 DB에서 재료명으로 다시 찾아볼 수 있습니다.
 
 - [USDA FoodData Central에서 "kiwi fruit" 검색](https://fdc.nal.usda.gov/food-search/?query=kiwi+fruit) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "kiwi fruit" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=kiwi+fruit+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [PubMed에서 "kiwi fruit" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=kiwi+fruit+nutrition) — 본문 인용 연구를 포함한 논문 검색

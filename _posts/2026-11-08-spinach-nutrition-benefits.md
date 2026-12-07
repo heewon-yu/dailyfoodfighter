@@ -256,10 +256,10 @@ nutrition:
 
 ---
 
-## 12. 시금치 수치의 원자료
+## 12. 시금치 성분 수치 원자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+세부 영양소와 연구 초록을 확인하려면 아래 원자료 검색을 참고하세요.
 
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — 영양성분 표시의 %DV 기준
 - [USDA FoodData Central에서 "spinach" 검색](https://fdc.nal.usda.gov/food-search/?query=spinach) — 이 글 영양 수치의 원자료를 직접 조회
-- [PubMed에서 "spinach" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=spinach+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [PubMed에서 "spinach" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=spinach+nutrition) — 본문 인용 연구를 포함한 논문 검색

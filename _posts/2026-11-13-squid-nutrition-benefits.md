@@ -252,9 +252,9 @@ nutrition:
 
 ---
 
-## 12. 오징어 수치의 원자료
+## 12. 오징어 수치의 바탕 자료
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+수치를 확인한 기관과 다시 찾아볼 수 있는 원자료를 함께 두었습니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 미국 농무부 식품영양 데이터베이스, 100g 기준 성분값
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV 표기와 계산 기준 설명

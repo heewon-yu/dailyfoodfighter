@@ -268,12 +268,12 @@ nutrition:
 
 ---
 
-## 11. 갈치 수치의 원자료
+## 11. 갈치 영양 데이터 출처
 
 이 글의 수치와 기준을 확인한 원자료입니다.
 
 - [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양성분 기준치 고시와 식품 안전 기준
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국내 식품 성분 DB와 안전 자료
+- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료 품종·성분 데이터
 - [국립수산과학원](https://www.nifs.go.kr/) — 수산물 표준 성분표

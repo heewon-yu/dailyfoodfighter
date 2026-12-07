@@ -283,11 +283,11 @@ nutrition:
 
 ---
 
-## 8. 삼겹살 수치의 원자료
+## 8. 삼겹살 원자료 링크 모음
 
 이 글의 수치와 기준을 확인한 원자료입니다.
 
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
+- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 기준치(2,000kcal)와 안전 기준
 - [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
-- [세계보건기구(WHO)](https://www.who.int/) — 당류·나트륨 등 영양 권고 기준
+- [농촌진흥청](https://www.rda.go.kr/) — 국내산 재료의 품종·성분 정보
+- [세계보건기구(WHO)](https://www.who.int/) — WHO 영양 권고 자료

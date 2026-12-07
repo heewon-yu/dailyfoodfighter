@@ -244,11 +244,11 @@ nutrition:
 
 ---
 
-## 9. 대파 수치의 원자료
+## 9. 대파 영양값의 출처
 
 이 글의 수치와 기준을 확인한 원자료입니다.
 
 - [NIH Office of Dietary Supplements](https://ods.od.nih.gov/) — 비타민·미네랄 상한 섭취량과 결핍 기준
-- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
-- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보
-- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료의 품종·재배·성분 자료
+- [식품의약품안전처](https://www.mfds.go.kr/) — 영양성분 기준치 고시와 식품 안전 기준
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국내 식품 성분 DB와 안전 자료
+- [농촌진흥청](https://www.rda.go.kr/) — 국내산 식재료 품종·성분 데이터

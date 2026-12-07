@@ -257,9 +257,9 @@ itemlist:
 
 ---
 
-## 12. 혈압 수치의 원자료
+## 12. 혈압 관련 영양 수치 출처
 
-이 글의 수치와 기준을 확인한 원자료입니다.
+인용한 수치를 직접 확인할 수 있는 원자료 검색 링크입니다.
 
-- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
-- [PubMed에서 "칼륨과 혈압" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=dietary+potassium+blood+pressure) — 본문에서 인용한 연구를 포함한 1차 문헌
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 미국 농무부 식품영양 데이터베이스, 100g 기준 성분값
+- [PubMed에서 "칼륨과 혈압" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=dietary+potassium+blood+pressure) — 인용 연구와 관련 논문 목록
