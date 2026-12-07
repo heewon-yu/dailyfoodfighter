@@ -117,7 +117,7 @@ UC Davis <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/eggplant"
 
 가지는 **키친타월이나 신문지에 싸서** 비닐봉지에 넣고 야채칸에 두는 것이 좋습니다. 껍질이 쭈글쭈글해지고 광택이 없어지면 수분이 빠진 것이고, 꼭지가 갈색으로 변하면 오래된 것입니다. 가지를 고를 때는 ① 껍질에 **광택**이 있고 ② 꼭지가 **초록색**이며 ③ 들었을 때 **묵직하고 단단**한 것을 고릅니다.
 
-## 7. 자주 묻는 질문 (FAQ)
+## 7. 가지 기름 흡수 Q&A
 
 **Q1. 가지를 튀기면 왜 기름이 금방 없어지나요?**  
 가지는 수분 92%의 스펀지 구조라 표면의 물이 수증기로 빠져나가면서 생긴 빈 공간으로 기름이 들어갑니다. <strong>소금물에 10분 절이거나 전자레인지에 1~2분 익힌 뒤</strong> 조리하면 세포가 먼저 변해 기름 흡수가 줄어듭니다.
@@ -163,7 +163,7 @@ UC Davis <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/eggplant"
 
 ---
 
-## 8. 함께 보면 좋은 글
+## 8. 가지와 이어지는 재료
 
 - <strong>[토마토 칼로리와 효능](/posts/tomato-nutrition-benefits/):</strong> 가지와 함께 가지과 채소입니다. 생토마토의 수분과 열량을 같은 기준으로 비교해 보세요.
 - <strong>[파프리카 칼로리와 효능](/posts/bell-pepper-nutrition-benefits/):</strong> 팬에 볶을 때 기름 양에 따라 열량이 어떻게 달라지는지 비교할 수 있습니다.
@@ -174,7 +174,7 @@ UC Davis <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/eggplant"
 
 ---
 
-## 9. 한 줄 정리
+## 9. 가지 핵심 요약
 
 - 가지(생것) 100g은 <strong>25kcal, 식이섬유 3.0g, 수분 92.3%</strong>입니다.
 - 기름을 빨아들이는 건 <strong>수분이 빠져나간 기공</strong>으로 기름이 들어가기 때문입니다.

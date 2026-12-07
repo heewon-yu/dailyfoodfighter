@@ -109,7 +109,7 @@ nutrition:
 
 ---
 
-## 4. 자른 수박, 사흘을 버티는 보관
+## 4. 수박 보관 온도와 기간
 
 반 통을 사 오면 <strong>사흘 안에</strong> 먹는 게 기준입니다. 그 이상 두면 맛이 떨어지는 정도가 아니라, 잘린 면에서 <strong>산패 냄새</strong>가 올라옵니다.
 
@@ -198,7 +198,7 @@ nutrition:
 
 ---
 
-## 8. 자주 묻는 질문 (FAQ)
+## 8. 수박 FAQ
 
 **Q1. 수박은 두드려서 고르면 되나요?**  
 <strong>비슷한 크기의 수박을 나란히 놓고 비교할 때만</strong> 도움이 됩니다. 맑게 울리면 속이 찼고, 둔탁하고 짧으면 과숙한 경우가 많습니다. 한 통만 있는 매장에서는 <strong>꼭지 자국이 마른 것, 바닥 흰 반점이 넓고 노란 것, 같은 크기에서 무거운 것</strong>을 먼저 보세요.
@@ -244,7 +244,7 @@ nutrition:
 
 ---
 
-## 9. 함께 보면 좋은 글
+## 9. 수박과 이어지는 재료
 
 - <strong>[토마토 (Tomato)](/posts/tomato-nutrition-benefits/):</strong> 라이코펜을 기름과 열로 끌어올리는 쪽입니다. 생것 2,573µg, 조리 가공품은 흡수율이 더 높습니다.
 - <strong>[혈당 낮추는 음식 가이드](/posts/low-gi-foods-blood-sugar-guide/):</strong> GI와 GL을 같이 보는 이유를 정리했습니다. 수박처럼 'GI는 높지만 한 번에 먹는 탄수화물이 적은' 식품을 읽는 법이 나옵니다.
@@ -263,7 +263,7 @@ nutrition:
 
 ---
 
-## 10. 한 줄 정리
+## 10. 수박 결론
 
 - 수박 과육 100g은 <strong>30kcal, 수분 91.45g, 라이코펜 4,532µg, 칼륨 112mg</strong>입니다.
 - 고를 때는 <strong>마른 꼭지 자국 → 넓고 노란 바닥 반점 → 같은 크기에서 무거운 것</strong> 순서로.
@@ -274,3 +274,13 @@ nutrition:
 - 시트룰린은 <strong>100g당 190mg 안팎</strong>인데, 임상 연구 용량(1~3g)에는 과육 500g~1.5kg이 필요합니다.
 
 **추가 근거:** 영양 수치는 USDA FoodData Central SR Legacy 품목 09326 'Watermelon, raw'의 과육 100g 값이고, 1일 기준치 비율은 식품의약품안전처 1일 영양성분 기준치(2,000kcal)로 계산했습니다. 토마토 비교값은 같은 자료의 품목 11529 'Tomatoes, red, ripe, raw'입니다. 시트룰린 함량은 멜론 품종 14종을 분석한 Rimando & Perkins-Veazie(2005, J Agric Food Chem)의 과육 1.9mg/g 신선중량 값을 중심으로, 품종별 0.5~3.6mg/g 범위를 보고한 후속 연구들을 함께 참고했습니다. 당지수는 국제 당지수 데이터베이스의 수박 값(76 안팎)을, 혈당 부하는 GI×탄수화물량/100으로 계산했습니다. 보관 기준은 식품의약품안전처의 절단 과일 냉장 보관 안내(4℃ 이하)를 따랐습니다.
+
+---
+
+## 11. 수박 수치의 원자료
+
+이 글의 수치와 기준을 확인한 원자료입니다.
+
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
+- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준

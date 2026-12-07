@@ -166,7 +166,7 @@ nutrition:
 
 ---
 
-## 7. 주의할 사람
+## 7. 청경채 많이 먹으면 생기는 일
 
 - <strong>와파린(항응고제)을 복용 중이라면</strong> 비타민K 섭취를 <strong>일정하게</strong> 유지하는 것이 원칙입니다. 청경채를 갑자기 매일 먹기 시작하거나 끊는 변화가 INR을 흔들 수 있습니다. 먹을 거면 양을 정해 두고 꾸준히, 그리고 복용 중이라는 사실을 의사에게 알리세요.
 - <strong>갑상선 기능이 저하된 경우</strong> 브라시카과 채소의 글루코시놀레이트가 이야기됩니다. 다만 <strong>익혀 먹으면 효소가 불활성화</strong>되고, 일반적인 식사량으로 문제가 되는 사례는 드뭅니다. 생으로 즙을 내 매일 마시는 식습관은 피하세요.
@@ -190,7 +190,7 @@ nutrition:
 
 ---
 
-## 8. 자주 묻는 질문 (FAQ)
+## 8. 청경채 문답
 
 **Q1. 청경채는 줄기와 잎을 같이 넣으면 안 되나요?**  
 같이 넣으면 <strong>줄기가 익을 때까지 기다리는 동안 잎이 절어집니다.</strong> 줄기를 먼저 1분 볶고 잎을 마지막 30초에 넣으세요. 데칠 때도 줄기 30초 뒤 잎 10초로 나눕니다. 팬을 두 번 옮기기 싫다면 잎을 팬 위쪽에 얹어 두었다가 마지막에 섞으면 됩니다.
@@ -236,7 +236,7 @@ nutrition:
 
 ---
 
-## 9. 함께 보면 좋은 글과 다음 단계
+## 9. 청경채와 연결된 가이드
 
 - <strong>[시금치 (Spinach)](/posts/spinach-nutrition-benefits/):</strong> 칼슘 숫자는 비슷해 보이지만 옥살산 때문에 흡수율이 5% 수준입니다. 같은 '녹색 잎채소'라도 칼슘 대책으로는 역할이 다릅니다.
 - <strong>[양배추 (Cabbage)](/posts/cabbage-nutrition-benefits/):</strong> 같은 브라시카과입니다. 양배추는 오래 익혀도 단단함이 남지만 청경채는 2분을 넘기면 무너집니다.
@@ -256,7 +256,7 @@ nutrition:
 
 ---
 
-## 10. 한 줄 정리
+## 10. 청경채, 이 세 가지만
 
 - 청경채 100g은 <strong>13kcal, 칼슘 105mg, 비타민C 45mg, 비타민K 45.5µg, 엽산 66µg DFE</strong>입니다.
 - <strong>줄기 1분 → 잎 30초</strong>. 소금은 불을 끈 뒤에 넣습니다.
@@ -267,3 +267,15 @@ nutrition:
 - <strong>와파린 복용자</strong>는 비타민K 섭취량을 일정하게 유지하세요.
 
 **추가 근거:** 영양 수치는 USDA FoodData Central SR Legacy 품목 11116 'Cabbage, chinese (pak-choi), raw'의 가식부 100g 값이고, 1일 기준치 비율은 식품의약품안전처 '식품등의 표시기준' 1일 영양성분 기준치(2,000kcal)로 계산했습니다. 줄기·잎의 익는 시간 차이는 조리 온도와 펙틴 분해에 관한 일반 조리과학 서술을 따랐고, 칼슘 흡수율 비교는 저옥살산 채소의 칼슘 생체이용률을 측정한 USDA-ARS·퍼듀대 계열 연구 결과(청경채·케일 약 50%, 시금치 약 5%)를 참고했습니다. 비타민K와 항응고제 상호작용은 국내 의약품 안내와 NIH Office of Dietary Supplements의 비타민K 자료를 따랐습니다.
+
+---
+
+## 11. 청경채 수치의 원자료
+
+이 글의 수치와 기준을 확인한 원자료입니다.
+
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
+- [FDA 영양성분 표시 안내](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label) — %DV(1일 기준치 대비 비율) 계산 기준
+- [NIH Office of Dietary Supplements](https://ods.od.nih.gov/) — 비타민·미네랄 상한 섭취량과 결핍 기준
+- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
+- [식품안전나라 (식약처)](https://www.foodsafetykorea.go.kr/) — 국가표준식품성분 DB와 식품 안전 정보

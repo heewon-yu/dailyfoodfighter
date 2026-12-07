@@ -92,7 +92,7 @@ nutrition:
 - <strong>외출 전날은 먹지 않기.</strong> 처음 먹기 시작한 날은 집에 있는 날로 잡는 게 좋습니다.
 - <strong>복통이 2시간 이상 이어지면 그날은 그만두기.</strong> 억지로 더 먹을 이유가 없습니다.
 
-## 6. 마트에서 고르는 법과 보관
+## 6. 건자두 보관 기한 늘리기
 
 봉지째 만져보고 고르는 게 제일 정확합니다. 제가 실패한 기준부터 적어 두겠습니다.
 
@@ -186,7 +186,7 @@ nutrition:
 
 임신 중이거나 아이에게 먹일 때도 건자두 자체는 무리할 식품이 아닙니다. 다만 <strong>양을 늘릴 때는 천천히</strong>, 그리고 복통이 있으면 줄이는 게 먼저입니다.
 
-## 9. 자주 묻는 질문 (FAQ)
+## 9. 건자두에서 자주 나오는 질문
 
 **Q1. 건자두는 하루 몇 알이 적당한가요?**  
 성인은 <strong>3~5알(30~50g)</strong>이 기준입니다. 처음에는 2알로 시작해 3일 간격으로 늘리세요. 변비가 심한 날에도 5알을 넘기지 않는 게 좋습니다. 아이는 1~2알이면 충분합니다.
@@ -232,7 +232,7 @@ nutrition:
 
 ---
 
-## 10. 함께 보면 좋은 글
+## 10. 건자두와 이어지는 재료
 
 - <strong>[우엉 갈변 막는 법](/posts/burdock-nutrition-benefits/):</strong> 불용성 섬유질이 많은 뿌리채소를 다루는 요령입니다.
 - <strong>[고구마 칼로리 차이](/posts/sweet-potato-nutrition-benefits/):</strong> 식이섬유가 많은 식재료의 열량을 읽는 법이 이어집니다.
@@ -243,7 +243,7 @@ nutrition:
 
 ---
 
-## 11. 한 줄 정리
+## 11. 건자두 정리
 
 - 건자두는 <strong>하루 3~5알(30~50g)</strong>, 물 200~300ml와 함께.
 - 효과를 내는 건 <strong>식이섬유 7.1g</strong>과 <strong>소르비톨</strong>입니다. 둘 다 물이 있어야 일합니다.
@@ -255,3 +255,14 @@ nutrition:
 **추가 근거:** 영양 수치는 USDA FoodData Central의 'Plums, dried (prunes), uncooked'(FDC 168162, SR Legacy) 가식부 100g 값이며, 1일 기준치 비율은 식약처 1일 영양성분 기준치(2,000kcal)로 계산했습니다. 한 알 9.5g·23kcal 환산은 같은 자료의 씨 뺀 것 기준입니다. 소르비톨 함량(100g당 14.7g)은 USDA 성분표에 항목이 없어 문헌에 보고된 값을 인용했습니다. 변비 개선 효과는 대한지역사회영양학회지 13권 3호(2008)의 건자두 보충 연구(성인 51명, 4주, 하루 건자두 56~59g과 주스 200ml)와 국제학술지 Clinical Nutrition의 4주 연구(성인 120명, 하루 80g 또는 120g)를 참고했습니다. 포만감 관련 내용은 Eating Behaviors에 실린 성인 45명 연구를 따랐습니다. 개인차가 크고 복용 중인 약에 따라 달라질 수 있으니, 질환이 있다면 의료진과 상의하세요.
 
 *사진: Wikimedia Commons 'Prune2.jpg' (CC BY-SA 4.0).*
+
+---
+
+## 12. 건자두 수치의 원자료
+
+이 글의 수치와 기준을 확인한 원자료입니다.
+
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 영양성분 수치의 원자료(미국 농무부 식품영양 데이터베이스)
+- [식품의약품안전처](https://www.mfds.go.kr/) — 1일 영양성분 기준치와 식품 안전 기준
+- [USDA FoodData Central에서 "plum dried" 검색](https://fdc.nal.usda.gov/food-search/?query=plum+dried) — 이 글 영양 수치의 원자료를 직접 조회
+- [PubMed에서 "plum dried" 관련 문헌 검색](https://pubmed.ncbi.nlm.nih.gov/?term=plum+dried+nutrition) — 본문에서 인용한 연구를 포함한 1차 문헌
