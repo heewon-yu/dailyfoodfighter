@@ -35,7 +35,7 @@ This page answers two questions instead of listing benefits: **can you actually 
 
 ## 1. Why 100 g of chamoe is 40 calories, not 30
 
-Oriental melon is mostly water. Per 100 g it has 40 kcal, 88.1 g water, 10.49 g carbohydrate, 0.59 g protein and 0.04 g fat. That is lower than an apple (about 57 kcal per 100 g) and close to a pear.
+Oriental melon is mostly water. Per 100 g it has 40 kcal, 88.1 g water, 10.49 g carbohydrate, 0.59 g protein and 0.04 g fat. That is slightly lower than an apple (about 52 kcal per 100 g) and a pear (about 45 kcal).
 
 The table below uses the Korean Rural Development Administration National Standard Food Composition Database 10.4, entry 1570, "oriental melon, raw, seeds removed", edible portion per 100 g.
 
@@ -154,7 +154,7 @@ If you have already cut one and it is still firm, it works as a crunchy componen
 ## 10. Questions people actually ask
 
 **Q1. How many calories are in one oriental melon?**  
-About **100 kcal** for a whole fruit, based on 40 kcal per 100 g and roughly 250 g of edible flesh after the 24% discard. A 250 g apple is around 140 kcal by comparison.
+About **100 kcal** for a whole fruit, based on 40 kcal per 100 g and roughly 250 g of edible flesh after the 24% discard. A 250 g apple is around 130 kcal by comparison.
 
 **Q2. Can you eat the seeds?**  
 Yes. The Rural Development Administration notes that the stomachache warning is not supported, and the seeds and pulp carry minerals and fiber. Eat less of them if your gut is sensitive.
@@ -172,7 +172,7 @@ Yes, if you wash it well. The peel has more flavonoid and phenol than the flesh.
       "name": "How many calories are in one oriental melon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "About 100 kcal for a whole fruit, based on 40 kcal per 100 g and roughly 250 g of edible flesh after the 24% discard. A 250 g apple is around 140 kcal by comparison."
+        "text": "About 100 kcal for a whole fruit, based on 40 kcal per 100 g and roughly 250 g of edible flesh after the 24% discard. A 250 g apple is around 130 kcal by comparison."
       }
     },
     {
