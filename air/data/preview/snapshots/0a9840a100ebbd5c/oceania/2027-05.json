@@ -3594,13 +3594,13 @@
       "destination": "BNE",
       "departure_date": "2027-05-05",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-28T10:26:00+09:00",
-      "source_updated_at": "2026-11-28T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T08:38:42.203Z"
     },
     {
       "program": "KE_SKYPASS",
