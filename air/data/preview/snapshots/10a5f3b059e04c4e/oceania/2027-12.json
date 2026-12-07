@@ -5218,13 +5218,13 @@
       "destination": "SYD",
       "departure_date": "2027-12-01",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-07T01:30:00+09:00",
-      "collected_at": "2026-12-06T18:57:33.816Z"
+      "collected_at": "2026-12-07T14:58:09.963Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5246,13 +5246,13 @@
       "destination": "SYD",
       "departure_date": "2027-12-02",
       "cabin": "business",
-      "status": "unknown",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-06T01:30:00+09:00",
-      "collected_at": "2026-12-05T18:57:34.890Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T14:58:09.963Z"
     },
     {
       "program": "KE_SKYPASS",
