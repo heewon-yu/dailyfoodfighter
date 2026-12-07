@@ -13170,13 +13170,13 @@
       "destination": "SIN",
       "departure_date": "2027-08-06",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:07:23.026Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T10:19:05.273Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -13226,13 +13226,13 @@
       "destination": "SIN",
       "departure_date": "2027-08-08",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:07:23.026Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T10:19:05.273Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -13254,13 +13254,13 @@
       "destination": "SIN",
       "departure_date": "2027-08-09",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:07:23.026Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T10:19:05.273Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -13366,13 +13366,13 @@
       "destination": "SIN",
       "departure_date": "2027-08-13",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T11:07:23.026Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T10:19:05.273Z"
     },
     {
       "program": "KE_SKYPASS",
