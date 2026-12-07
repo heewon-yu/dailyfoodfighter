@@ -122,13 +122,13 @@
       "destination": "ICN",
       "departure_date": "2027-04-05",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-02T01:30:00+09:00",
-      "collected_at": "2026-12-02T04:12:00.782Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T08:13:52.129Z"
     },
     {
       "program": "KE_SKYPASS",
