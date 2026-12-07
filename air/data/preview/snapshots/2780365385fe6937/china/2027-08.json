@@ -4182,13 +4182,13 @@
       "destination": "MFM",
       "departure_date": "2027-08-26",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T10:33:10.346Z"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T01:14:41.839Z"
     },
     {
       "program": "KE_SKYPASS",
