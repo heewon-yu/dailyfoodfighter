@@ -168,8 +168,27 @@
 ## 6. 검증 명령 기록
 
 - YAML·permalink: `python3` + `yaml.safe_load`로 `_posts/*.md` 181편 검사 → 오류 0
-- 내부 링크: 신규 5편의 `/posts/…` 링크를 전체 permalink 집합과 대조 → 누락 0
+- 내부 링크: 신규 5편의 마크다운 `](/posts/…)` 링크 14개를 전체 permalink 집합과 대조 → 누락 0, 기존 글 10편 실서버 HTTP 200
 - JSON-LD: 신규 5편의 `application/ld+json` 블록 `json.loads` → 오류 0
 - 태그 균형: `div`·`table`·`script` 열림/닫힘 개수 대조 → 불일치 0
-- 이미지: PIL로 크기·모드 확인 → 5장 모두 1200×800 RGB
-- 실서버: 배포 후 `curl -o /dev/null -w "%{http_code}"`로 신규 5편·`/sitemap.xml`·이미지 확인(결과는 6.1에 추가)
+- 이미지: PIL로 크기·모드 확인 → 5장 모두 1200×800 RGB, 실서버 200
+- 외부 출처 URL: USDA FDC(FDC 168409 페이지에서 표 값 15kcal·수분 95.2g·비타민K 16.4µg 직접 대조), UC Davis(서버가 curl을 403으로 막지만 검색 색인·본문 인용으로 내용 확인), WHO·FDA·PubMed·NICS(농진청)·학술지 200 응답 확인. FDC는 curl에 404를 주지만 실제 브라우저에서는 정상 렌더됨
+
+### 6.1 실서버 배포·검증 결과 (2026-12-07 19:55~20:05 KST)
+
+| 항목 | 결과 | 근거 |
+| :--- | :--- | :--- |
+| 커밋·푸시 | 완료 | `5b90125`(글 5편·이미지·추적표), `44169b9`(양파 문장), `4deb520`(robots·계산기), `109599c`(이 문서) → `b37fe4c`(출처 링크 2건 교체) |
+| 신규 5편 HTTP | PASS (5/5 200) | `/posts/cucumber-storage-temperature/` 등 5개 URL |
+| 본문 렌더 | PASS | 5편 모두 `<h1>` 1개, `answer-first` 블록, 영양표, `FAQPage` JSON-LD, 관련 글·도구 링크 렌더 |
+| 대표 이미지 | PASS (5/5 200) | `/assets/images/{cucumber,lettuce,mung-bean-sprout,eggplant,celery}.jpg` (117~271KB) |
+| sitemap 반영 | PASS | `sitemap.xml` 총 365 URL, 신규 5편 포함 |
+| blog 목록 반영 | PASS | `/blog/`에서 신규 글 노출 |
+| 계산기 안내 | PASS | `/nutrition-calculator/`에 “332kcal” 예시 문장 렌더 |
+| 양파 문장 | PASS | 실서버 글에서 “흡수율이 10배” 0건 |
+| IndexNow | PASS | 5 URL 전송, HTTP 200 accepted |
+| robots.txt | **부분 확인** | 원본(캐시 우회)에는 광고 크롤러 4종 추가 확인. 엣지 캐시가 이전 사본을 최대 1시간 제공할 수 있어 일반 URL은 아직 이전 내용. `User-agent: *` 허용은 종전과 같아 색인·광고 수집에는 영향 없음 |
+| 로컬 Jekyll 빌드 | N/A | Ruby/Jekyll 미설치. 운영 빌드(Cloudflare Pages)와 실서버 렌더로 대체 확인 |
+
+- 배포 후 확인 시각: 2026-12-07 19:57 KST
+- 남은 확인: 모바일 실기에서 표 가로 스크롤·글자 크기(사람 검토 체크리스트 3.4), 광고 승인 후 앱 경로 광고 제외

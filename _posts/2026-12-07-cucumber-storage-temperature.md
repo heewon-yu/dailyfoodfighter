@@ -46,7 +46,7 @@ nutrition:
 | - 식이섬유 (Dietary Fiber) | 0.5 g | 2.0% |
 | **칼슘 (Calcium)** | 16 mg | 2.3% |
 | **철분 (Iron)** | 0.28 mg | 2.3% |
-| **마그네슘 (Magnesium)** | 13 mg | 3.5% |
+| **마그네슘 (Magnesium)** | 13 mg | 4.1% |
 | **칼륨 (Potassium)** | 147 mg | 4.2% |
 | **나트륨 (Sodium)** | 2 mg | 0.1% |
 | **비타민C (Vitamin C)** | 2.8 mg | 2.8% |
