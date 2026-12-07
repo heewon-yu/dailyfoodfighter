@@ -5246,13 +5246,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-02",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5274,13 +5274,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-03",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5302,13 +5302,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-04",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5358,13 +5358,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-06",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5414,13 +5414,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-08",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5442,13 +5442,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-09",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5470,13 +5470,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-10",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5554,13 +5554,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-13",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5638,13 +5638,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-16",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5666,13 +5666,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-17",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5722,13 +5722,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-19",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5750,13 +5750,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-20",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5778,13 +5778,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-21",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5806,13 +5806,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-22",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5974,13 +5974,13 @@
       "destination": "BKK",
       "departure_date": "2027-03-28",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T20:45:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T02:22:56.966Z"
     },
     {
       "program": "KE_SKYPASS",
