@@ -5638,13 +5638,13 @@
       "destination": "HNL",
       "departure_date": "2026-12-08",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-07T01:30:00+09:00",
+      "collected_at": "2026-12-07T12:53:55.056Z"
     },
     {
       "program": "KE_SKYPASS",
