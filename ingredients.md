@@ -41,18 +41,18 @@
 - [x] 파프리카 (Bell Pepper) - 2026-11-23 한/영 발행완료
 - [ ] 대파 (Green Onion)
 - [ ] 부추 (Garlic Chives)
-- [ ] 오이 (Cucumber)
-- [ ] 가지 (Eggplant)
+- [x] 오이 (Cucumber) - 2026-12-07 국문 발행완료
+- [x] 가지 (Eggplant) - 2026-12-07 국문 발행완료
 - [ ] 호박 (Pumpkin / Zucchini)
 - [x] 감자 (Potato) - 2026-11-27 한/영 발행완료
 - [x] 고구마 (Sweet Potato) - 2026-11-14 한/영 발행완료
 - [ ] 아스파라거스 (Asparagus)
-- [ ] 샐러리 (Celery)
+- [x] 샐러리 (Celery) - 2026-12-07 국문 발행완료
 - [x] 케일 (Kale) - 2026-11-16 한/영 발행완료
-- [ ] 상추 (Lettuce)
+- [x] 상추 (Lettuce) - 2026-12-07 국문 발행완료
 - [ ] 깻잎 (Perilla Leaf)
 - [ ] 콩나물 (Soybean Sprout)
-- [ ] 숙주나물 (Mung Bean Sprout)
+- [x] 숙주나물 (Mung Bean Sprout) - 2026-12-07 국문 발행완료
 - [x] 미나리 (Water Dropwort) - 2026-12-01 한/영 발행완료
 - [x] 비트 (Beetroot) - 2026-11-15 한/영 발행완료
 - [x] 연근 (Lotus Root) - 2026-11-21 한/영 발행완료
