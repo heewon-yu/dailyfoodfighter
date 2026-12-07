@@ -37,6 +37,22 @@ Allow: /llms.txt
 User-agent: Googlebot
 Allow: /
 
+# ── Google 광고 크롤러 ──────────────────────────────────────
+# Mediapartners-Google: AdSense 광고 게재·콘텐츠 매칭용. 광고를 켜면 이 크롤러가 페이지를 읽는다.
+User-agent: Mediapartners-Google
+Allow: /
+
+# Google-Display-Ads-Bot: 디스플레이 광고 랜딩 페이지의 정책·품질 확인용
+User-agent: Google-Display-Ads-Bot
+Allow: /
+
+# AdsBot-Google: 광고 랜딩 페이지 검증용 (모바일은 AdsBot-Google-Mobile)
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
 # Yeti: 네이버 검색 수집 로봇 / Daum·Daumoa: 다음·카카오 수집 로봇
 User-agent: Yeti
 Allow: /
