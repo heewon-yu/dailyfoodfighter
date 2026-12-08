@@ -151,7 +151,9 @@ for (const page of pages) {
     continue;
   }
 
-  const head = html.slice(0, headEnd);
+  const faqStyle = page.file === 'build/index.html' && !html.includes('faq-disclosure-v2.css')
+    ? '<link rel="stylesheet" href="/assets/css/faq-disclosure-v2.css">\n' : '';
+  const head = html.slice(0, headEnd) + faqStyle;
   const visible = html.slice(headEnd);
   const missing = page.required.filter((needle) => !head.includes(needle));
   if (missing.length) {
@@ -169,10 +171,11 @@ for (const page of pages) {
 
   if (!head.includes('application/ld+json')) {
     const tag = `  <script type="application/ld+json">${JSON.stringify(page.jsonLd)}</script>\n`;
-    html = html.slice(0, headEnd) + tag + html.slice(headEnd);
+    html = head + tag + visible;
     writeFileSync(page.file, html);
     console.log(`JSON-LD injected: ${page.file}`);
   } else {
+    if (faqStyle) writeFileSync(page.file, head + visible);
     console.log(`JSON-LD already present: ${page.file}`);
   }
 }

@@ -48,3 +48,9 @@ body{--coral:#e87968;--coral-dark:#a93d30;--coral-action:#b74637;--coral-soft:#f
 .guide-pitfalls li::before{content:"";position:absolute;left:0;top:17px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
 .guide-pitfalls strong{display:block;color:var(--navy);margin-bottom:2px}
 @media(max-width:640px){.guide-table{font-size:13px;min-width:420px}.guide-table thead th,.guide-table tbody th,.guide-table tbody td{padding:8px 9px}.guide-table tbody th{width:34%}}
+
+/* Calculator details reuse the coral separators and spacing of the guide panels. */
+.calculator-guide__faq {padding:0}
+.calculator-guide__faq > summary {box-sizing:border-box;cursor:pointer;color:var(--navy);padding:10px 0;font-size:15px;font-weight:700;min-height:44px;line-height:1.45}
+.calculator-guide__faq > p {margin:0 0 12px;font-size:14px}
+.calculator-guide__faq > summary:focus-visible {outline:2px solid var(--coral-action);outline-offset:3px}

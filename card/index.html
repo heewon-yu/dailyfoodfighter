@@ -292,7 +292,7 @@ body{
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/faq-disclosure.css">
+<link rel="stylesheet" href="/assets/css/faq-disclosure-v2.css">
 </head>
 <body>
 <main class="card-main">
@@ -1248,18 +1248,14 @@ body{
 
 <style>
 /* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
-.svc-faq{--svc-ink:#2f2418;--svc-line:#ecdfcc;--svc-muted:#8a7355;--svc-body:#57483a;--svc-accent:#b45309;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
+.svc-faq{--faq-width:1120px;--faq-edge:20px;--faq-edge-mobile:14px;--faq-radius:16px;--svc-line:var(--line,#ecdfcc);--svc-card:var(--card,#fff);--svc-ink:var(--ink,#2f2418);--svc-accent:#b45309;--faq-size:15px;--faq-pad:13px 16px;--faq-shadow:var(--shadow-sm,none);--svc-muted:#8a7355;--svc-body:#57483a;max-width:var(--faq-width);margin:36px auto 0;padding:0 var(--faq-edge);color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
 .svc-faq *{box-sizing:border-box}
 .svc-faq__inner{border-top:1px solid var(--svc-line,#e2e8f0);padding-top:26px}
 .svc-faq h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;color:var(--svc-ink,#202c36);letter-spacing:-.01em}
 .svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
 .svc-faq__list{display:grid;gap:10px}
-.svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
-.svc-faq__item summary{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
-.svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
 .svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
 .svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.svc-faq{margin-top:34px;padding:0 16px;font-size:14.5px}.svc-faq__item{padding:12px 13px}}
 .card-tabs-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:20px 0 0}
 .card-tabs-row .card-tabs{margin:0;display:flex;gap:8px;flex-wrap:wrap}
 .card-tabs-row .card-tab-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-line);background:#fff;color:var(--ink-2);font-weight:800;font-size:14.5px;line-height:1.2;text-decoration:none;white-space:nowrap}

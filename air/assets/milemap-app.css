@@ -998,24 +998,29 @@ img { max-width: 100%; }
 .air-prose table { font-size: 13.5px; }
 
 .air-faq { border-top: 1px solid var(--line); }
-.air-faq details {
+:is(.air-faq,.route-faq) details {
   border-bottom: 1px solid var(--line);
   padding: 12px 0;
 }
-.air-faq summary {
+:is(.air-faq,.route-faq) details > summary {
   cursor: pointer;
   font-weight: 700;
   color: var(--navy);
   font-size: 14.5px;
+  min-height:44px;
+  align-items:center;
+  margin:0;
   list-style: none;
   display: flex;
   justify-content: space-between;
   gap: 10px;
 }
-.air-faq summary::-webkit-details-marker { display: none; }
-.air-faq summary::after { content: "＋"; color: var(--ink-3); font-weight: 700; }
-.air-faq details[open] summary::after { content: "−"; }
-.air-faq details p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+:is(.air-faq,.route-faq) summary::-webkit-details-marker { display: none; }
+:is(.air-faq,.route-faq) summary::after { content: "＋"; color: var(--ink-3); font-weight: 700; }
+:is(.air-faq,.route-faq) details[open] summary::after { content: "−"; }
+:is(.air-faq,.route-faq) details > p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+
+:is(.air-faq,.route-faq) details > summary:focus-visible {outline:2px solid var(--navy);outline-offset:3px}
 
 .air-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; flex-wrap: wrap; }
 .air-tabs a, .air-tabs button {

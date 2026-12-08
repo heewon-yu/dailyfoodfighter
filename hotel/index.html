@@ -64,7 +64,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/faq-disclosure.css">
+<link rel="stylesheet" href="/assets/css/faq-disclosure-v2.css">
 </head>
 <body>
 <a class="skip-link" href="#hotel-main">본문으로 바로 가기</a>
@@ -399,18 +399,14 @@
 
 <style>
 /* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
-.svc-faq{--svc-ink:#2b2140;--svc-line:#e6e1f0;--svc-muted:#6f6889;--svc-body:#4a4361;--svc-accent:#6d28d9;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
+.svc-faq{--faq-width:var(--max,1120px);--faq-edge:20px;--faq-edge-mobile:16px;--faq-radius:var(--radius,16px);--svc-line:var(--line,#e6e1f0);--svc-card:var(--card,#fff);--svc-ink:var(--ink,#2b2140);--svc-accent:var(--p700,#6d28d9);--faq-size:1rem;--faq-pad:15px 19px;--faq-shadow:var(--shadow-sm,none);--svc-muted:#6f6889;--svc-body:#4a4361;max-width:var(--faq-width);margin:36px auto 0;padding:0 var(--faq-edge);color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
 .svc-faq *{box-sizing:border-box}
 .svc-faq__inner{border-top:1px solid var(--svc-line,#e2e8f0);padding-top:26px}
 .svc-faq h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;color:var(--svc-ink,#202c36);letter-spacing:-.01em}
 .svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
 .svc-faq__list{display:grid;gap:10px}
-.svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
-.svc-faq__item summary{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
-.svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
 .svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
 .svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.svc-faq{margin-top:34px;padding:0 16px;font-size:14.5px}.svc-faq__item{padding:12px 13px}}
 </style>
 <section class="svc-faq" id="svc-faq" aria-labelledby="svc-faq-title">
   <div class="svc-faq__inner">
