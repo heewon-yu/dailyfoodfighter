@@ -80,6 +80,21 @@
 - 최대 혜택은 광고성 숫자이므로 기본 혜택(실수령)을 먼저 쓰고, 추가 조건은 별도 문장으로 적는다.
 - 확인할 수 없는 수치는 추측해 채우지 않고 "카드사 공식 페이지 확인"으로 남긴다.
 
+## 국제브랜드 등급 혜택 (`/card/network-benefits/`, 2026-12-09)
+
+Visa Infinite · AMEX Platinum · Mastercard World 세 등급의 **브랜드 공식 공통 혜택**만 비교하는 정적 서브페이지. 카드사 전용 프로모션과 카드별 전월실적·발렛 횟수는 다루지 않고, 상단 고지로 "발급 카드사 및 상품 약관에 따라 다름"을 명시한다(2026-12-09 사용자 확정: "기본 카드 브랜드 공통혜택만").
+
+| 요소 | 내용 |
+| --- | --- |
+| 파일 | `card/network-benefits/index.html` (정적 HTML, 다른 `card/{topic}/`과 같은 헤더 규격 — `milemap-app.css`+`card-topics.css`, `← 이달의 카드지도`) |
+| 구성 | ① 3대 등급 한눈에 비교표 ② 이용 영역별 4개 비교표(호텔·공항/트래블·다이닝·쇼핑/면세) ③ 등급별 상세 + 공식 링크 ④ 국내 카드사별 해당 등급 대표 카드 3표 ⑤ 유의사항 ⑥ FAQ |
+| 구조화 데이터 | `CollectionPage` · `BreadcrumbList` · `ItemList`(브랜드 3종) · `FAQPage` |
+| 출처 | Visa Korea(`visakorea.com/pay-with-visa/find-a-card/visa-infinite.html`), American Express Korea(`americanexpress.com/ko-kr/network/benefits/` 하위 다이닝·여행·쇼핑), Mastercard Korea(`mastercard.co.kr/.../world-mastercard-credit.html`) + 카드사 공통서비스 안내장(하나 `MW002_20260209.pdf`, KB·신한·삼성 Mastercard World 안내장) |
+
+**카드 목록 원칙** — 등급이 공식 목록/상품 안내에서 확인된 **현재 발급 가능한 신용카드**만 넣는다. 초대·별도 자격 전용(현대 the Black, 우리 TWO CHAIRS W는 각주 표기), 발급 중단(삼성 American Express Platinum, 2023-04-30 중단)은 제외. 브랜드를 고르는 상품(JADE Classic·HERITAGE Smart)은 마스터카드 선택 시에만 월드 등급이 붙는다는 점을 각주로 밝힌다.
+
+**갱신** — 브랜드 공통 서비스는 대부분 1년(1.1~12.31) 단위로 바뀐다. 12월 갱신 때 브랜드 3사 공식 페이지의 기간 표기를 다시 확인하고, `최종 확인` 표기와 `dateModified`를 함께 고친다.
+
 ## 관련 문서
 
 - `docs/CARD_ARCHITECTURE.md` (이 문서)
