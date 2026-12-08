@@ -2866,13 +2866,13 @@
       "destination": "HKG",
       "departure_date": "2027-01-10",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T22:10:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T09:35:26.019Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -3342,13 +3342,13 @@
       "destination": "HKG",
       "departure_date": "2027-01-27",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T22:10:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T09:35:26.019Z"
     },
     {
       "program": "KE_SKYPASS",
