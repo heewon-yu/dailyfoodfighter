@@ -1,6 +1,7 @@
 {% assign r = site.data.benefit_regions[include.region] %}
 <article class="benefit-region">
-  <style>
+  <link rel="stylesheet" href="/assets/css/faq-disclosure.css">
+<style>
     .benefit-region{max-width:920px;margin:0 auto;padding:clamp(24px,5vw,54px) 20px 70px;color:#27272a;line-height:1.72}
     .benefit-region *{box-sizing:border-box}
     .benefit-region a{text-underline-offset:3px}
@@ -23,7 +24,7 @@
     .br-chips a:hover{background:#e4f0e6;border-color:#bcd6c4}
     .br-chips a.is-current{background:#23573d;border-color:#23573d;color:#fff}
     .br-faq{padding:14px 0;border-bottom:1px solid #e4e4e7}
-    .br-faq h3{margin:0 0 5px;font-size:1rem}
+    .br-faq summary{margin:0 0 5px;font-size:1rem}
     .br-faq p{margin:0;color:#52525b;font-size:.94rem}
     .br-related{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px;padding-top:20px;border-top:1px solid #d4d4d8}
     .br-related a{padding:8px 13px;border:1px solid #d4d4d8;border-radius:999px;color:#3f3f46;font-weight:700;font-size:.9rem;text-decoration:none}
@@ -71,7 +72,7 @@
 
   <section class="br-section" aria-labelledby="br-faq">
     <h2 id="br-faq">자주 묻는 질문</h2>
-    {% for faq in r.faqs %}<div class="br-faq"><h3>{{ faq.q | escape }}</h3><p>{{ faq.a | escape }}</p></div>{% endfor %}
+    {% for faq in r.faqs %}<details class="br-faq"><summary>{{ faq.q | escape }}</summary><p>{{ faq.a | escape }}</p></details>{% endfor %}
   </section>
 
   <aside class="br-notice"><strong>안내</strong> 이 페이지는 정부·공공기관이 운영하는 사이트가 아닙니다. 지역 전용 사업은 공고마다 대상·금액·기간이 달라지므로, 신청 전 해당 지자체 공고 원문을 확인하세요. 마감이 확인된 공고는 검색 결과에서 기본으로 제외됩니다.</aside>

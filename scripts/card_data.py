@@ -240,7 +240,7 @@ def load(index_path: Path | None = None) -> dict:
     issue_html["src-list"] = f'<div class="src-list">{official.group(1)}</div>' if official else ""
 
     faq = []
-    for m in re.finditer(r'<div class="svc-faq__item"><h3>Q\.\s*(.*?)</h3><p>(.*?)</p></div>', raw, re.S):
+    for m in re.finditer(r'<(?:div|details) class="svc-faq__item"><(?:h3|summary)>(?:Q\.\s*)?(.*?)</(?:h3|summary)><p>(.*?)</p></(?:div|details)>', raw, re.S):
         faq.append({"q": _clean(m.group(1)), "a": _clean(m.group(2))})
 
     data = {

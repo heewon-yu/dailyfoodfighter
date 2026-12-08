@@ -10,7 +10,7 @@
 
 하는 일
   1) 운영 제외 공항(CNX·MEL)을 뺀 노선 각각에 air/route/{o}-{d}/index.html 생성
-     - 노선 고유 제목·설명·H1·공제표·13개월 월별 잔여석 표·성수기 기간·노선 팁·FAQ 3문항
+     - 노선 고유 제목·설명·H1·공제표·13개월 월별 잔여석 표·성수기 기간·노선 팁·접이식 FAQ 4문항
      - WebPage + BreadcrumbList + FAQPage JSON-LD (본문 문구와 동일)
   2) air/route/index.html 안의 <!-- ROUTE-INDEX-START/END --> 블록에 전체 노선 목차 재생성
 
@@ -299,7 +299,7 @@ ROUTE_CSS = """<style>
 .route-prose h3{font-size:16px;margin:20px 0 6px;color:#1e293b}
 .route-prose ul{margin:6px 0 12px;padding-left:20px}
 .route-prose li{margin:4px 0}
-.route-faq h3{font-size:15.5px;margin:18px 0 6px;color:#0f2340}
+.route-faq summary{font-size:15.5px;font-weight:700;cursor:pointer;margin:12px 0 6px;color:#0f2340;overflow-wrap:anywhere}
 .route-faq p{margin:0 0 10px;font-size:14.5px;line-height:1.8;color:#334155}
 .route-siblings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
 .route-siblings a{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;font-size:13.5px;font-weight:700;color:#0f2340;text-decoration:none}
@@ -821,7 +821,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     faqs.append((f"대한항공 {o_name}–{d_name} 마일리지 예매·비즈니스 예약은 어떻게 하나요?", faq4_a))
 
     faq_html = "".join(
-        f"<h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in faqs
+        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs
     )
 
     # --- 같은 권역 노선 ----------------------------------------------------

@@ -183,6 +183,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/faq-disclosure.css">
 </head>
 <body data-air-page="mileage">
 <main id="air-main" class="air-main">
@@ -271,7 +272,7 @@
 .svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
 .svc-faq__list{display:grid;gap:10px}
 .svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
-.svc-faq__item h3{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
+.svc-faq__item summary{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
 .svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
 .svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
 .svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -280,15 +281,14 @@
 <section class="svc-faq" id="air-faq" aria-labelledby="air-faq-title">
   <div class="svc-faq__inner">
     <h2 id="air-faq-title">대한항공 마일리지 공제표 — 자주 묻는 질문</h2>
-    <p class="svc-faq__lead">공제표를 읽고 왕복·성수기 마일을 계산하는 방법입니다.</p>
     <div class="svc-faq__list">
-      <div class="svc-faq__item"><h3>Q. 마일리지 잔여좌석 조회와 공제표는 어떻게 함께 보나요?</h3><p>마일지도(<a href="/air/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">https://dailyfoodfighter.com/air/</a>)에서 대한항공 마일리지 잔여좌석이 있는 날짜를 먼저 찾고, 이 공제표에서 그 노선·등급의 평수기·성수기 공제 마일을 확인하면 됩니다. 보너스 핫픽 대상 기간이면 할인 적용 마일을 함께 보세요.</p></div>
-      <div class="svc-faq__item"><h3>Q. 대한항공 마일리지 공제표는 어떻게 읽나요?</h3><p>출발 권역과 도착 권역, 좌석 등급(프레스티지·일등석), 평수기·성수기, 편도·왕복 기준으로 공제 마일을 확인합니다. 표의 값은 편도 기준이며 왕복은 가는 편과 오는 편의 공제 마일을 각각 더합니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 성수기에는 마일리지가 얼마나 더 필요한가요?</h3><p>탑승일이 성수기 기간에 들면 성수기 공제 마일이 적용됩니다. 왕복은 가는 편·오는 편의 성수기 여부를 각각 판단해 더하므로 한쪽만 성수기면 그 구간만 성수기 마일이 붙습니다. 6월·11월처럼 성수기가 없는 달은 평수기로 계산합니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 프레스티지와 일등석 공제 마일은 얼마나 차이 나나요?</h3><p>같은 권역이라도 일등석 공제 마일이 프레스티지보다 높습니다. 정확한 값은 위 공제표에서 좌석 등급을 바꿔 확인하세요.</p></div>
-      <div class="svc-faq__item"><h3>Q. 세금과 유류할증료도 마일에 포함되나요?</h3><p>포함되지 않습니다. 보너스 항공권을 발권할 때 세금·유류할증료는 마일리지와 별도로 현금 부과됩니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 보너스 핫픽 할인은 어떻게 적용되나요?</h3><p>대한항공이 특정 노선·기간에 공제 마일을 할인하는 프로모션으로, 신규 발권에만 적용됩니다. 공제표 화면에 핫픽 적용 마일리지를 함께 표시하며, 실제 적용 여부는 대한항공 예매 화면의 할인 표시로 확인해야 합니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 보유 마일리지로 어디까지 갈 수 있는지 계산할 수 있나요?</h3><p>공제표 상단의 '내 마일리지로 어디 갈 수 있을까?' 계산기에 보유 마일리지를 넣으면 갈 수 있는 권역과 등급을 확인할 수 있고, 마일지도(/air/)에서 실제 보너스 좌석과 함께 비교할 수 있습니다.</p></div>
+      <details class="svc-faq__item"><summary>마일리지 잔여좌석 조회와 공제표는 어떻게 함께 보나요?</summary><p>마일지도(<a href="/air/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">https://dailyfoodfighter.com/air/</a>)에서 대한항공 마일리지 잔여좌석이 있는 날짜를 먼저 찾고, 이 공제표에서 그 노선·등급의 평수기·성수기 공제 마일을 확인하면 됩니다. 보너스 핫픽 대상 기간이면 할인 적용 마일을 함께 보세요.</p></details>
+      <details class="svc-faq__item"><summary>대한항공 마일리지 공제표는 어떻게 읽나요?</summary><p>출발 권역과 도착 권역, 좌석 등급(프레스티지·일등석), 평수기·성수기, 편도·왕복 기준으로 공제 마일을 확인합니다. 표의 값은 편도 기준이며 왕복은 가는 편과 오는 편의 공제 마일을 각각 더합니다.</p></details>
+      <details class="svc-faq__item"><summary>성수기에는 마일리지가 얼마나 더 필요한가요?</summary><p>탑승일이 성수기 기간에 들면 성수기 공제 마일이 적용됩니다. 왕복은 가는 편·오는 편의 성수기 여부를 각각 판단해 더하므로 한쪽만 성수기면 그 구간만 성수기 마일이 붙습니다. 6월·11월처럼 성수기가 없는 달은 평수기로 계산합니다.</p></details>
+      <details class="svc-faq__item"><summary>프레스티지와 일등석 공제 마일은 얼마나 차이 나나요?</summary><p>같은 권역이라도 일등석 공제 마일이 프레스티지보다 높습니다. 정확한 값은 위 공제표에서 좌석 등급을 바꿔 확인하세요.</p></details>
+      <details class="svc-faq__item"><summary>세금과 유류할증료도 마일에 포함되나요?</summary><p>포함되지 않습니다. 보너스 항공권을 발권할 때 세금·유류할증료는 마일리지와 별도로 현금 부과됩니다.</p></details>
+      <details class="svc-faq__item"><summary>보너스 핫픽 할인은 어떻게 적용되나요?</summary><p>대한항공이 특정 노선·기간에 공제 마일을 할인하는 프로모션으로, 신규 발권에만 적용됩니다. 공제표 화면에 핫픽 적용 마일리지를 함께 표시하며, 실제 적용 여부는 대한항공 예매 화면의 할인 표시로 확인해야 합니다.</p></details>
+      <details class="svc-faq__item"><summary>보유 마일리지로 어디까지 갈 수 있는지 계산할 수 있나요?</summary><p>공제표 상단의 '내 마일리지로 어디 갈 수 있을까?' 계산기에 보유 마일리지를 넣으면 갈 수 있는 권역과 등급을 확인할 수 있고, 마일지도(/air/)에서 실제 보너스 좌석과 함께 비교할 수 있습니다.</p></details>
     </div>
     <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/air/">보너스 좌석 조회</a><a href="/air/first/">일등석 보너스 좌석</a><a href="/cal/miles/">마일리지 가치 계산기</a></nav>
   </div>

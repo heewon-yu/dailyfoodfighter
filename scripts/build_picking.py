@@ -579,7 +579,7 @@ def render(data: dict) -> str:
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq()],
         },
     ]
-    faq_html = "".join(f'<div class="faq-item"><h3>Q. {esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faq())
+    faq_html = "".join(f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq())
     total = sum(EXAMPLE.values())
 
     page = f"""<!doctype html>

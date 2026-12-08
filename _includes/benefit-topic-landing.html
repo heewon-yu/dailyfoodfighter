@@ -1,6 +1,7 @@
 {% assign t = site.data.benefit_topics[include.topic] %}
 <article class="benefit-topic pal-benefits">
-  <style>
+  <link rel="stylesheet" href="/assets/css/faq-disclosure.css">
+<style>
     .benefit-topic{max-width:920px;margin:0 auto;padding:clamp(24px,5vw,54px) 20px 70px;color:#27272a;line-height:1.72}
     .benefit-topic *{box-sizing:border-box}
     .benefit-topic a{text-underline-offset:3px}
@@ -33,7 +34,7 @@
     .bt-chips a:hover{background:#e4f0e6;border-color:#bcd6c4}
     .bt-chips a.is-current{background:#23573d;border-color:#23573d;color:#fff}
     .bt-faq{padding:14px 0;border-bottom:1px solid #e4e4e7}
-    .bt-faq h3{margin:0 0 5px;font-size:1rem}
+    .bt-faq summary{margin:0 0 5px;font-size:1rem}
     .bt-faq p{margin:0;color:#52525b;font-size:.94rem}
     .bt-related{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px;padding-top:20px;border-top:1px solid #d4d4d8}
     .bt-related a{padding:8px 13px;border:1px solid #d4d4d8;border-radius:999px;color:#3f3f46;font-weight:700;font-size:.9rem;text-decoration:none}
@@ -92,7 +93,7 @@
 
   <section class="bt-section" aria-labelledby="bt-faq">
     <h2 id="bt-faq">자주 묻는 질문</h2>
-    {% for faq in t.faqs %}<div class="bt-faq"><h3>{{ faq.q | escape }}</h3><p>{{ faq.a | escape }}</p></div>{% endfor %}
+    {% for faq in t.faqs %}<details class="bt-faq"><summary>{{ faq.q | escape }}</summary><p>{{ faq.a | escape }}</p></details>{% endfor %}
   </section>
 
   <aside class="bt-notice"><strong>안내</strong> 이 페이지는 정부·공공기관이 운영하는 사이트가 아닌 민간 정보 탐색 서비스입니다. 제도명과 공식 링크는 확인된 공식 출처를 기준으로 정리했으며, 지원 금액·기간·자격은 공고마다 달라질 수 있습니다.</aside>

@@ -118,39 +118,32 @@ def main() -> int:
         for prop in ("og:title", "og:description", "og:image", "og:url", "twitter:card"):
             if f'property="{prop}"' not in raw and f'name="{prop}"' not in raw:
                 problems.append(f"{slug}: {prop} 없음")
-        json_ld_count = raw.count('type="application/ld+json"')
-        if json_ld_count != 1:
-            problems.append(f"{slug}: JSON-LD 블록 {json_ld_count}개")
-
-        # 2) JSON-LD
+        # 2) JSON-LD may be emitted as separate blocks or a single @graph.
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
+        nodes = []
         for block in blocks:
             try:
                 payload = json.loads(block)
             except json.JSONDecodeError as error:
                 problems.append(f"{slug}: JSON-LD 파싱 실패 {error}")
                 continue
-            graph = payload.get("@graph", [payload])
-            types = {node.get("@type") for node in graph}
-            for need in ("WebPage", "BreadcrumbList", "FAQPage"):
-                if need not in types:
-                    problems.append(f"{slug}: {need} 없음")
-            faq = next((n for n in graph if n.get("@type") == "FAQPage"), None)
-            if faq:
-                entries = faq.get("mainEntity", [])
-                if len(entries) != 3:
-                    problems.append(f"{slug}: FAQ {len(entries)}문항(3 기대)")
-                body_text = html.unescape(text_of(raw))
-                for entry in entries:
-                    question = text_of(entry.get("name", ""))
-                    answer = text_of(entry.get("acceptedAnswer", {}).get("text", ""))
-                    if question not in body_text:
-                        problems.append(f"{slug}: FAQ 질문이 본문에 없음 — {question[:40]}")
-                    if answer not in body_text:
-                        problems.append(f"{slug}: FAQ 답변이 본문에 없음 — {answer[:40]}")
-            breadcrumb = next((n for n in graph if n.get("@type") == "BreadcrumbList"), None)
-            if breadcrumb and len(breadcrumb.get("itemListElement", [])) != 4:
-                problems.append(f"{slug}: Breadcrumb 단계 {len(breadcrumb.get('itemListElement', []))}")
+            nodes.extend(payload.get("@graph", [payload]))
+        for need in ("WebPage", "BreadcrumbList", "FAQPage"):
+            if sum(n.get("@type") == need for n in nodes) != 1:
+                problems.append(f"{slug}: {need} 누락 또는 중복")
+        faq = next((n for n in nodes if n.get("@type") == "FAQPage"), None)
+        if faq:
+            entries = faq.get("mainEntity", [])
+            view = re.search(r'<section class="air-section route-prose route-faq"[^>]*>(.*?)</section>', raw, re.S)
+            visible = re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', view[1] if view else "", re.S)
+            if len(entries) != 4 or len(visible) != 4:
+                problems.append(f"{slug}: 펼침 질문 {len(visible)}개 / 구조화 데이터 {len(entries)}개(4 기대)")
+            for entry, (q, a) in zip(entries, visible):
+                if text_of(q) != text_of(entry.get("name", "")) or text_of(a) != text_of(entry.get("acceptedAnswer", {}).get("text", "")):
+                    problems.append(f"{slug}: FAQ 구조화 데이터와 화면 문구가 다름 — {q[:40]}")
+        breadcrumb = next((n for n in nodes if n.get("@type") == "BreadcrumbList"), None)
+        if breadcrumb and len(breadcrumb.get("itemListElement", [])) != 4:
+            problems.append(f"{slug}: Breadcrumb 단계 {len(breadcrumb.get('itemListElement', []))}")
 
         # 3) 태그 균형
         checker = Balance()

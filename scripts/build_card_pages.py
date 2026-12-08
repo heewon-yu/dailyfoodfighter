@@ -161,7 +161,7 @@ def card_block(card: dict) -> str:
 
 
 def faq_html(items: list[tuple[str, str]]) -> str:
-    body = "".join(f'<div class="faq-item"><h3>Q. {esc(q)}</h3><p>{a}</p></div>' for q, a in items)
+    body = "".join(f'<details class="faq-item"><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in items)
     return f'<section class="topic-guide" aria-labelledby="faq-h"><h2 id="faq-h">자주 묻는 질문</h2><div class="faq-list">{body}</div></section>'
 
 

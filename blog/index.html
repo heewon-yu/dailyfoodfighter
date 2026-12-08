@@ -61,55 +61,7 @@ permalink: /blog/
   </section>
 
   {% include tool-links.html variant="page" lang="ko" %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://dailyfoodfighter.com/blog/#faq",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "영양학 블로그에서는 어떤 글을 볼 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "식재료별 영양성분과 효능, 고르는 법, 손질·보관, 조리법을 실제로 장보고 조리해 먹어본 경험과 함께 정리합니다. 글마다 기준량(100g 등)과 출처를 밝히고, 표와 계산 예시를 함께 담습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "영양성분 수치는 어떤 자료를 기준으로 하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "식품의약품안전처 식품영양성분 DB, 농촌진흥청 국가표준식품성분표, 미국 USDA FoodData Central 등 공개 자료를 기준으로 정리하고, 글마다 기준 중량과 출처를 표시합니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "영어로 쓴 글도 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 같은 주제를 영어로 쓴 글을 /en/에서 볼 수 있고, 각 글 상단의 English 링크로 바로 이동할 수 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "식재료 영양을 직접 계산해 볼 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "식재료 영양 계산(/nutrition-calculator/)에서 재료와 중량을 넣어 열량과 영양소를 계산할 수 있습니다. 식재료 백과(/category/ingredients/)와 태그(/tags/)에서 주제별로 글을 찾을 수 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "레시피와 보관 팁도 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "있습니다. 손질 순서와 보관 기간, 실제 조리 과정을 사진과 함께 담고, 그 요리에서 챙길 수 있는 영양 포인트를 함께 설명합니다."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://dailyfoodfighter.com/blog/#faq","mainEntity":[{"@type":"Question","name":"어떤 글을 읽을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"식재료별 영양성분, 고르는 법, 손질·보관과 조리법을 소개합니다."}},{"@type":"Question","name":"영양성분 수치는 어디에서 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"식약처 식품영양성분 DB, 농촌진흥청 국가표준식품성분표 등 글에 표시한 자료를 참고합니다."}},{"@type":"Question","name":"영어로도 읽을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"영문 블로그나 각 글 상단의 English 링크를 이용하세요."}},{"@type":"Question","name":"식재료 영양을 계산할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"식재료 영양 계산기에 재료와 무게를 넣으면 열량과 주요 영양소를 확인할 수 있습니다."}}]}</script>
 <style>
 /* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
 .svc-faq{--svc-ink:#18181b;--svc-line:#e5e7eb;--svc-muted:#6b7280;--svc-body:#3f3f46;--svc-accent:#18181b;max-width:1120px;margin:44px auto 0;padding:0 20px;color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
@@ -119,7 +71,7 @@ permalink: /blog/
 .svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
 .svc-faq__list{display:grid;gap:10px}
 .svc-faq__item{background:var(--svc-card,#fff);border:1px solid var(--svc-line,#e2e8f0);border-radius:12px;padding:14px 16px}
-.svc-faq__item h3{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
+.svc-faq__item summary{margin:0 0 6px;font-size:.98rem;line-height:1.45;color:var(--svc-ink,#202c36)}
 .svc-faq__item p{margin:0;font-size:.92rem;line-height:1.7;color:var(--svc-body,#475569)}
 .svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
 .svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -128,13 +80,11 @@ permalink: /blog/
 <section class="svc-faq" id="svc-faq" aria-labelledby="svc-faq-title">
   <div class="svc-faq__inner">
     <h2 id="svc-faq-title">자주 묻는 질문</h2>
-    <p class="svc-faq__lead">영양학 블로그의 글과 자료 기준을 정리했습니다.</p>
     <div class="svc-faq__list">
-      <div class="svc-faq__item"><h3>Q. 영양학 블로그에서는 어떤 글을 볼 수 있나요?</h3><p>식재료별 영양성분과 효능, 고르는 법, 손질·보관, 조리법을 실제로 장보고 조리해 먹어본 경험과 함께 정리합니다. 글마다 기준량(100g 등)과 출처를 밝히고, 표와 계산 예시를 함께 담습니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 영양성분 수치는 어떤 자료를 기준으로 하나요?</h3><p>식품의약품안전처 식품영양성분 DB, 농촌진흥청 국가표준식품성분표, 미국 USDA FoodData Central 등 공개 자료를 기준으로 정리하고, 글마다 기준 중량과 출처를 표시합니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 영어로 쓴 글도 있나요?</h3><p>네. 같은 주제를 영어로 쓴 글을 /en/에서 볼 수 있고, 각 글 상단의 English 링크로 바로 이동할 수 있습니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 식재료 영양을 직접 계산해 볼 수 있나요?</h3><p>식재료 영양 계산(/nutrition-calculator/)에서 재료와 중량을 넣어 열량과 영양소를 계산할 수 있습니다. 식재료 백과(/category/ingredients/)와 태그(/tags/)에서 주제별로 글을 찾을 수 있습니다.</p></div>
-      <div class="svc-faq__item"><h3>Q. 레시피와 보관 팁도 있나요?</h3><p>있습니다. 손질 순서와 보관 기간, 실제 조리 과정을 사진과 함께 담고, 그 요리에서 챙길 수 있는 영양 포인트를 함께 설명합니다.</p></div>
+      <details class="svc-faq__item"><summary>어떤 글을 읽을 수 있나요?</summary><p>식재료별 영양성분, 고르는 법, 손질·보관과 조리법을 소개합니다.</p></details>
+      <details class="svc-faq__item"><summary>영양성분 수치는 어디에서 가져오나요?</summary><p>식약처 식품영양성분 DB, 농촌진흥청 국가표준식품성분표 등 글에 표시한 자료를 참고합니다.</p></details>
+      <details class="svc-faq__item"><summary>영어로도 읽을 수 있나요?</summary><p><a href="/en/">영문 블로그</a>나 각 글 상단의 English 링크를 이용하세요.</p></details>
+      <details class="svc-faq__item"><summary>식재료 영양을 계산할 수 있나요?</summary><p><a href="/nutrition-calculator/">식재료 영양 계산기</a>에 재료와 무게를 넣으면 열량과 주요 영양소를 확인할 수 있습니다.</p></details>
     </div>
     <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/cal/">생활 계산기 12종</a><a href="/nutrition-calculator/">식재료 영양 계산</a><a href="/map/">맛집·숙소 지도</a></nav>
   </div>

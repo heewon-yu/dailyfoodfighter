@@ -81,7 +81,7 @@ faqs:
 
   <section class="guide-panel" aria-labelledby="guide-faq">
     <h2 id="guide-faq">자주 묻는 질문</h2>
-    {% for faq in page.faqs %}<div class="calculator-guide__faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}
+    {% for faq in page.faqs %}<details class="calculator-guide__faq"><summary>{{ faq.q }}</summary><p>{{ faq.a }}</p></details>{% endfor %}
   </section>
 
   <nav class="calculator-guide__related" aria-label="관련 계산기">
