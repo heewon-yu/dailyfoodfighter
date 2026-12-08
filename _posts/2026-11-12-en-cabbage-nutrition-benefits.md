@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Cabbage Benefits, Calories & Vitamin U"
+title: "Cabbage's ‘Vitamin U’: What the Stomach Health Studies Found"
 date: 2026-11-12 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Antioxidants, Vitamins & Minerals]
@@ -35,7 +35,7 @@ Using USDA FoodData Central entry 169975, this guide sets out the nutrient profi
 
 ---
 
-## 1. Raw Juice or Steamed Cabbage? Preserving Vitamin U
+## 1. What changes when you steam cabbage rather than juice it?
 
 Raw green cabbage exhibits an exceptionally low energetic footprint (25 kcal/100g) while harboring dense concentrations of phylloquinone, ascorbic acid, and organosulfur glucosinolates.
 
@@ -81,7 +81,7 @@ Cabbage is eaten by the leaf or by the cup. Weights below are USDA portion weigh
 
 ---
 
-## 2. What Are the Benefits of Cabbage? Four Evidence-Backed Effects
+## 2. How strong is the research on cabbage compounds and digestion?
 
 ### ① Vitamin U (S-methylmethionine): old research, limited evidence
 The claim that cabbage speeds ulcer healing rests on small 1950s studies that were not reproduced in later placebo-controlled trials. Laboratory work suggests S-methylmethionine can affect methylation reactions in cells, but it has not been shown to heal ulcers in people. Suspected gastritis or ulcers need medical assessment and standard treatment.
@@ -97,7 +97,7 @@ Cabbage supplies 2.5 g of fibre per 100 g. Gut bacteria ferment fibre into short
 
 ---
 
-## 3. Storing and Portioning Cabbage
+## 3. How should whole and cut cabbage be stored?
 
 ### Preserving Thermolabile Sulfonium and Myrosinase via Minimal Heat
 S-methylmethionine and plant myrosinase are heat labile. Long boiling substantially reduces myrosinase activity, so less sulforaphane forms. Shredding cabbage raw or steaming it for under three minutes limits that loss.
@@ -107,7 +107,7 @@ Vitamin K1 is fat soluble, so it is absorbed better when the meal contains some 
 
 ---
 
-## 4. Who Should Avoid Cabbage? Side Effects and Cautions
+## 4. When can cabbage portions cause gas or affect dietary restrictions?
 
 ### Colonic Gas Distension in High-FODMAP and Irritable Bowel Cohorts
 Cabbage contains indigestible oligosaccharides (raffinose and fructans) that bypass upper gastrointestinal hydrolysis. Rapid bacterial fermentation in the cecum produces carbon dioxide and hydrogen, precipitating meteorism and visceral distension in irritable bowel syndrome (IBS) patients. Symptomatic individuals should limit single-meal portions to 80g and prefer light steam cooking.
@@ -117,7 +117,7 @@ Cruciferous plants synthesize indole glucosinolates that hydrolyze into thiocyan
 
 ---
 
-## 5. Cabbage per Day: How Much Do You Need?
+## 5. What does a normal portion of raw or cooked cabbage look like?
 
 1. **Vitamin U (S-methylmethionine):** the stomach-soothing reputation rests on small 1950s studies; modern clinical evidence is limited.
 2. **Sulforaphane:** antibacterial and antioxidant activity shown mainly in laboratory and animal work.
@@ -125,7 +125,7 @@ Cruciferous plants synthesize indole glucosinolates that hydrolyze into thiocyan
 
 ---
 
-## 6. What Foods Pair Best with Cabbage?
+## 6. Which foods go well with cabbage in a meal?
 
 - **[Apple (Apple)]({{ site.baseurl }}/en/posts/apple-nutrition-benefits/)**: Soluble pectin and organic malic acids in apples complement cabbage Vitamin U, forming a dual-action soothing protective gel across irritated gastric linings.
 - **[Tofu (Tofu)]({{ site.baseurl }}/en/posts/tofu-nutrition-benefits/)**: Hypoallergenic, easily digestible plant protein from firm tofu combines with cabbage Vitamin K to supply optimal substrates for tissue recovery post-gastritis.
@@ -133,7 +133,7 @@ Cruciferous plants synthesize indole glucosinolates that hydrolyze into thiocyan
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. Does pasteurized cabbage juice behave like fresh cabbage?
 
 ### Q1. How does commercial pasteurized cabbage juice compare to fresh raw cabbage?
 **A:** Heat treatment reduces heat-sensitive S-methylmethionine (vitamin U) and inactivates myrosinase, so freshly shredded raw cabbage forms more sulforaphane than a pasteurised juice. That is a difference in enzyme activity, not proof that either form heals the stomach lining.
@@ -151,6 +151,14 @@ Cruciferous plants synthesize indole glucosinolates that hydrolyze into thiocyan
     <li><a href="/en/posts/low-gi-foods-blood-sugar-guide/">Top 10 Low-GI Foods to Lower Blood Sugar: GI and GL Chart</a></li>
   </ul>
 </div>
+
+## What do the raw cabbage record and vitamin C facts show?
+
+Raw cabbage composition and vitamin C references do not validate 'vitamin U' as an essential vitamin; the blanching guide covers preparation.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Cabbage, raw (FDC 169975)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
 
 <script type="application/ld+json">
 {

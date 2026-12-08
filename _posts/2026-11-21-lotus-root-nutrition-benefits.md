@@ -2,10 +2,10 @@
 layout: post
 title: "연근 데치는 시간, 남은 연근은 어떻게 보관할까"
 date: 2026-11-21 07:40:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [장건강, 조리·보관]
+tags: [조리·보관, 장건강]
 description: "연근 100g은 75kcal·탄수화물 17.28g·식이섬유 3.3g·칼륨 478mg입니다. 채소보다 탄수화물 식품에 가깝고, 데치면 비타민C가 39% 줄어 두껍게 썰어 짧게 익히는 편이 손실이 적습니다."
 permalink: /posts/lotus-root-nutrition-benefits/
 image: "/assets/images/lotus-root.jpg"

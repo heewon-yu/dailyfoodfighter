@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Pomegranate Benefits, Calories & Juice vs Fruit"
+title: "Pomegranate Arils or Juice: Fiber and Absorption Compared"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
 tags: [Antioxidants, Gut Health]
@@ -37,7 +37,7 @@ Drawing on USDA FoodData Central analytical profiles and published human trials,
 
 ---
 
-## 1. How Many Calories Are in Pomegranate? (4.0 g fiber, 10.2 mg vitamin C per 100 g)
+## 1. What do whole pomegranate arils supply per 100 g?
 
 Edible arils are roughly 78% water, essentially free of cholesterol and saturated fat, and provide a meaningful share of vitamin K and copper alongside a high polyphenol load.
 
@@ -86,7 +86,7 @@ By comparison, **100% pressed pomegranate juice** provides about 54 kcal, 12.7 g
 
 ---
 
-## 2. What Are the Benefits of Pomegranate? Four Evidence-Backed Effects
+## 2. What do pomegranate studies actually test: arils, juice or extracts?
 
 ### 1) Urolithin A Production and Mitochondrial Quality Control
 Colonic bacteria convert punicalagin and ellagic acid into urolithin A, which activates the PINK1/Parkin pathway and removes depolarized mitochondria through mitophagy while improving respiratory efficiency in remaining organelles.
@@ -110,7 +110,7 @@ Nutritionally, 100 g of arils supplies 23% of the Korean adequate intake for vit
 
 ---
 
-## 3. Juice or Arils? Which Pomegranate Form Absorbs Better
+## 3. How does removing the seeds and pulp change a pomegranate serving?
 
 - **Keep the inner membranes, discard only the outer rind:** Punicalagin sits mainly in the mesocarp and the white membranes around the arils, and analyses find much higher ellagitannin levels there than in the juicy pulp, though the ratio varies by fruit. Home juicing that leaves some white membrane in keeps more of them. Remove the tough outer skin, which holds bitter tannins and surface residues.
 - **Chew or crush the seeds:** Pomegranate seeds carry punicic acid, a conjugated linoleic acid isomer, plus insoluble fiber. Swallowed whole, they pass through undigested; crushing them releases both.
@@ -119,7 +119,7 @@ Nutritionally, 100 g of arils supplies 23% of the Korean adequate intake for vit
 
 ---
 
-## 4. Who Should Avoid Pomegranate? Side Effects and Cautions
+## 4. When should you pay attention to pomegranate juice portions or medication?
 
 - **Warfarin and vitamin K antagonists:** At 16.4 mcg of vitamin K per 100 g, a large swing in pomegranate intake can destabilize the INR. Keep intake consistent and coordinate monitoring intervals with your clinician.
 - **Statins and CYP-mediated clearance:** Pomegranate juice inhibits CYP3A4 and CYP2C9 in vitro and in small human studies, and has been reported to raise rosuvastatin exposure by roughly 1.4-fold. Clinical significance appears limited, but persistent muscle pain or elevated liver enzymes warrant disclosure of both the drug and the juice.
@@ -129,7 +129,7 @@ Nutritionally, 100 g of arils supplies 23% of the Korean adequate intake for vit
 
 ---
 
-## 5. What Foods Pair Best with Pomegranate?
+## 5. What flavors and textures go well with pomegranate arils?
 
 - **[Orange (Citrus × sinensis)]({{ site.baseurl }}/en/posts/orange-nutrition-benefits/)**: High ascorbic acid regenerates oxidized polyphenol radicals, extending pomegranate's antioxidant network while brightening its astringent edge.
 - **[Spinach (Spinacia oleracea)]({{ site.baseurl }}/en/posts/spinach-nutrition-benefits/)**: Pomegranate vitamin C enhances reduction of spinach's non-heme iron, while spinach folate and vitamin K complement pomegranate polyphenols for endothelial support.
@@ -137,7 +137,7 @@ Nutritionally, 100 g of arils supplies 23% of the Korean adequate intake for vit
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. Can pomegranate juice stand in for the whole fruit?
 
 ### Q1. Is pomegranate juice as nutritious as eating the arils?
 **A:** No. Per 100 ml, 100% pressed juice contains 12.7 g of sugars but only 0.1 g of fiber, versus 4.0 g of fiber in 100 g of fresh arils. Fiber slows glucose absorption and prolongs satiety, and much of the punicalagin in the inner membranes is lost during commercial pressing. If you prefer juice, blend whole arils with a little of the white membrane at home.
@@ -154,6 +154,14 @@ Nutritionally, 100 g of arils supplies 23% of the Korean adequate intake for vit
     <li><a href="/en/posts/antioxidant-anti-aging-foods-guide/">Top 10 Antioxidant Foods for Anti-Aging: Polyphenol List</a></li>
   </ul>
 </div>
+
+## Which references separate pomegranate fruit from juice on a label?
+
+The USDA record describes whole raw pomegranate. The other references help with safe preparation and reading labels on juice products.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Pomegranates, raw (FDC 169134)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: added sugars on the Nutrition Facts label](https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {

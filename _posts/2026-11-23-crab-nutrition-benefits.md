@@ -2,10 +2,10 @@
 layout: post
 title: "꽃게 게장, 짜지 않게 먹는 양과 주의"
 date: 2026-11-23 07:40:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "수산물"
-tags: [한식, 고단백]
+tags: [식품안전, 한식]
 description: "꽃게 100g은 77kcal·단백질 16.2g·타우린 527mg·아연 2.05mg입니다. 고단백 저지방이지만 간장게장 100g에는 나트륨이 1,500mg(하루 기준치의 75%) 들어 있어, 문제는 꽃게가 아니라 간장입니다."
 permalink: /posts/crab-nutrition-benefits/
 image: "/assets/images/crab.jpg"

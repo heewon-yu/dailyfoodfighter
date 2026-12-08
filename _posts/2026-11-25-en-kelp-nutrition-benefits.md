@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Kelp Benefits, Calories & Iodine in Broth"
+title: "Kelp Broth Steeping: Why Timing Matters for Iodine"
 date: 2026-11-25 07:50:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [Vitamins & Minerals, Cooking & Storage]
+tags: [Food Safety, Vitamins & Minerals]
 description: "Kelp benefits and calories: raw kelp has 43 kcal and 168 mg calcium per 100 g, yet a 1-2 g dried strip can carry 1,790-3,580 ug iodine. Thyroid limits."
 permalink: /en/posts/kelp-nutrition-benefits/
 image: "/assets/images/kelp.jpg"
@@ -34,7 +34,7 @@ The questions that bring people here are practical, not academic: <strong>“How
 
 ---
 
-## 1. Kelp Nutrition Facts (per 100 g)
+## 1. How different are dried and rehydrated kelp portions?
 
 Values below are the USDA FoodData Central SR Legacy entry for raw kelp (FDC 168457), edible portion. Dried kelp is a different product with roughly two and a half times the solids per gram.
 
@@ -104,7 +104,7 @@ For reference points: the U.S. Recommended Dietary Allowance for iodine is 150 �
 
 ---
 
-## 2. Four Evidence-Based Health Benefits
+## 2. What do kelp's minerals and soluble compounds tell us about the food?
 
 ### Iodine and the thyroid: benefit and risk from the same molecule
 
@@ -142,7 +142,7 @@ The white powder on the surface of dried kelp is mannitol, a sugar alcohol — n
 
 ---
 
-## 3. Cooking and Eating Guide That Preserves Nutrients
+## 3. Why does the time kelp spends in hot water matter for broth?
 
 - <strong>Steep at 60–80°C, not at a rolling boil.</strong> Glutamate extracts best below boiling. Put kelp into cold water, heat gently, and remove it just before the water boils. Boiling longer than five minutes releases alginate and bitter compounds that cloud the broth.
 - <strong>Cold-steep for one hour in summer, three in winter.</strong> Cold water extracts glutamate cleanly with almost no bitterness. If you are short on time, use the gentle-heat method above.
@@ -155,7 +155,7 @@ The white powder on the surface of dried kelp is mannitol, a sugar alcohol — n
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. Who should be cautious about regular high-iodine kelp intake?
 
 - <strong>Thyroid disease:</strong> people with thyroid conditions may be more susceptible to excess iodine. Discuss kelp concentrates, broth and food portions with a clinician.
 - <strong>Pregnancy and lactation:</strong> iodine needs rise to 220–290 µg/day, but the upper limit does not. Kelp is a poor way to supplement because the dose cannot be controlled; prenatal supplements with defined iodine are safer.
@@ -168,7 +168,7 @@ The white powder on the surface of dried kelp is mannitol, a sugar alcohol — n
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Does removing kelp from broth remove the iodine already dissolved in it?
 
 **How much iodine is in a piece of kelp?**  
 At the cited measured concentration of 179,060 µg per 100 g of dried kelp, a 1–2 g piece contains about 1,790–3,580 µg before preparation. Concentration and transfer to broth vary, so this is an estimate rather than a universal serving value.
@@ -178,6 +178,14 @@ Daily kelp broth cannot be assumed safe. Using the cited dry-kelp measurement, 1
 
 **Does kelp lower cholesterol?**  
 Probably a little, through alginate's viscosity, but the evidence is weak. Small trials with alginate-enriched foods show reduced energy intake and slower glucose absorption; there is no large trial showing that eating kelp lowers LDL in a clinically meaningful way. Treat kelp as a low-calorie, high-mineral seasoning rather than a lipid-lowering intervention.
+
+## Which records separate raw kelp from iodine guidance on dried seaweed?
+
+USDA's wet, raw kelp entry does not describe dried kelp or the finished stock. NIH and the NIFS database help frame the separate iodine question.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Seaweed, kelp, raw (FDC 168457)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: iodine intake and upper limits](https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
 
 <script type="application/ld+json">
 {
@@ -214,7 +222,7 @@ Probably a little, through alginate's viscosity, but the evidence is weak. Small
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What can you cook with kelp stock without adding more seaweed?
 
 - **[Anchovy](/en/posts/anchovy-nutrition-benefits/):** kelp supplies glutamate, anchovy supplies inosinate, and the two combine into a much stronger umami signal than either alone. Stronger umami means less salt for the same taste — the most practical blood-pressure strategy in Korean cooking.
 - **[Radish](/en/posts/radish-nutrition-benefits/):** radish brings about 300 mg potassium per 100 g and its own digestive enzymes, balancing kelp's 233 mg sodium in a soup pot.
@@ -231,7 +239,7 @@ Probably a little, through alginate's viscosity, but the evidence is weak. Small
 
 ---
 
-## 7. Key Takeaways
+## 7. How should you decide between using kelp for flavor and eating the strips?
 
 - Raw kelp is **43 kcal, 168 mg calcium, 121 mg magnesium (29% DV), 2.85 mg iron and 180 µg folate (45% DV)** per 100 g.
 - **Iodine is the variable that decides how to use kelp.** Dried kelp measures 179,060 µg per 100 g; a single 3×5 cm strip carries 1,790–3,580 µg.

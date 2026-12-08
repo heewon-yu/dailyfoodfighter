@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "10 Foods for Blood Pressure and Cholesterol"
+title: "Foods for Blood Pressure: 10 Picks, With Potassium and Sodium in Context"
 date: 2026-11-16 08:09:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
 tags: [Heart Health, Vitamins & Minerals]
@@ -72,7 +72,7 @@ The ranking below places ten ingredients already covered on this site into those
 
 ---
 
-## 1. Which foods support blood pressure and heart health?
+## 1. Which foods supply the nutrients this heart-health guide compares?
 
 | Food | Heart-related compounds (per 100 g) | How to eat it |
 | :--- | :--- | :--- |
@@ -87,20 +87,20 @@ The ranking below places ten ingredients already covered on this site into those
 | **9. Kiwi** | 312 mg potassium, 92.7 mg vitamin C | One or two a day; keep steady on anticoagulants |
 | **10. Tofu** | Isoflavones, 350 mg calcium, 121 mg potassium | Swap in for animal protein; multiple LDL trials |
 
-## 2. How does each route lower blood pressure?
+## 2. How do potassium, nitrate and other dietary compounds affect blood pressure?
 
 - **Nitrate (beetroot, spinach):** oral bacteria convert nitrate to nitrite, which the vessel lining turns into nitric oxide, relaxing the artery. Small trials show systolic pressure dropping for hours after beetroot juice. Antibacterial mouthwash can blunt this pathway.
 - **Potassium (avocado, banana, kiwi):** potassium opposes sodium and lowers pressure. The American Heart Association suggests 3,500–5,000 mg a day for adults, but reduced kidney function makes high potassium dangerous, so confirm first.
 - **Omega-3 (mackerel, salmon):** EPA and DHA reduce triglyceride synthesis in the liver and calm platelet aggregation and inflammation. For prevention, 250–500 mg of EPA plus DHA a day is the usual target, which one 100 g serving of mackerel covers.
 
-## 3. Which foods lower cholesterol?
+## 3. Which foods have evidence relevant to LDL cholesterol?
 
 - **Soluble fiber traps bile acids.** Oats, legumes and apple pectin bind bile acids for excretion, and the liver spends cholesterol rebuilding them, which pulls LDL down.
 - **Replacing saturated fat comes first.** Swapping butter, pork belly and processed meat for avocado, nuts and olive oil lowers LDL reliably. Substitution beats addition.
 - **Soy protein (tofu) and plant protein:** meta-analyses show soy protein lowering LDL modestly. The larger benefit is that it delivers protein with little saturated fat.
 - **Eggs are not automatically harmful.** Many studies find one egg a day does not meaningfully raise cholesterol in healthy adults. With diabetes or high cholesterol, judge it alongside total fat intake.
 
-## 4. Why does cooking method matter?
+## 4. How do preparation and sodium change a heart-healthy meal?
 
 | Food | Best method | Avoid |
 | :--- | :--- | :--- |
@@ -112,14 +112,14 @@ The ranking below places ten ingredients already covered on this site into those
 
 Sodium should stay under 2,000 mg a day (about 5 g salt). Broths, pickles and processed meat supply most of it, so halving soy sauce in cooking does more than adding a new superfood.
 
-## 5. What should you watch out for?
+## 5. What should you consider if you take heart medication or limit potassium?
 
 - **Do not stop medication for food.** Beetroot and garlic are supporting measures. Never stop or reduce prescribed drugs on your own, and tell your doctor about diet changes.
 - **Potassium-sparing diuretics and kidney disease require caution.** Avocado, banana, spinach and kiwi carry 300–560 mg of potassium per 100 g, which can be unsafe when potassium is restricted.
 - **Keep vitamin K steady on anticoagulants.** Spinach and kale affect INR, so keep portions consistent rather than spiking intake.
 - **Fish oil plus aspirin may raise bleeding risk.** Discuss high-dose omega-3 supplements with your doctor if you take antiplatelet drugs.
 
-## 6. Related ingredient guides
+## 6. Which ingredient guides show how to put heart-healthy foods on the plate?
 
 - **[Beetroot](/en/posts/beetroot-nutrition-benefits/)** — 43 kcal with 150–250 mg nitrate and betaine.
 - **[Garlic](/en/posts/garlic-nutrition-benefits/)** — 149 kcal with alliin and 14.2 mcg selenium.
@@ -132,7 +132,7 @@ Sodium should stay under 2,000 mg a day (about 5 g salt). Broths, pickles and pr
 - **[Kiwi](/en/posts/kiwi-nutrition-benefits/)** — 61 kcal with 312 mg potassium and 92.7 mg vitamin C.
 - **[Tofu](/en/posts/tofu-nutrition-benefits/)** — 76 kcal with isoflavones and 350 mg calcium.
 
-## 7. Frequently asked questions
+## 7. What can a heart-healthy eating pattern do that no single food can?
 
 **Q1. Which food lowers blood pressure fastest?**
 Beetroot (nitrate) and garlic (alliin) have the strongest evidence. The effect is a few mmHg with wide individual variation, so cutting sodium and managing weight come first.
@@ -142,6 +142,15 @@ Total omega-3 is slightly higher in mackerel (2,299 mg) than salmon (2,150 mg), 
 
 **Q3. Should I stop eating eggs if my cholesterol is high?**
 For most people one egg a day is not a problem. Cutting saturated fat from pork belly, butter and processed meat and reducing total calories affects LDL more. If your numbers are high, set portions with your doctor.
+
+## Which DASH sources explain blood pressure, sodium and potassium?
+
+Use the beet record as an example of food composition, the DASH program for the overall pattern, and NIH to interpret dietary potassium.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Beets, raw (FDC 169145)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH NHLBI: DASH eating plan](https://www.nhlbi.nih.gov/health/dash-eating-plan)
+- [DASH-Sodium randomized feeding trial](https://pubmed.ncbi.nlm.nih.gov/11136953/)
+- [NIH Office of Dietary Supplements: potassium](https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/)
 
 <script type="application/ld+json">
 {

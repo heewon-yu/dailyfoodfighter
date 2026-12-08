@@ -2,10 +2,10 @@
 layout: post
 title: "가지 기름 흡수, 튀기기 전에 물기를 빼야 하는 이유"
 date: 2026-12-07 13:45:00 +0900
-last_modified_at: 2026-12-07 13:45:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [조리·보관, 장건강]
+tags: [조리·보관, 체중관리]
 description: "가지 100g은 25kcal·식이섬유 3.0g입니다. 수분 92%의 스펀지 구조라 튀기면 기름을 빨아들여 열량이 6배 넘게 오릅니다. 소금물 절임과 전자레인지 전처리, 조리법별 열량 계산, 10~12℃ 보관법을 정리했습니다."
 permalink: /posts/eggplant-oil-absorption/
 image: "/assets/images/eggplant.jpg"

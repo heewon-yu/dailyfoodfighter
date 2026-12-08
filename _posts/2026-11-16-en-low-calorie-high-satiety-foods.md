@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "10 Low-Calorie, High-Satiety Foods"
+title: "Low-Calorie Foods That Fill You Up: 10 Portions Compared"
 date: 2026-11-16 08:07:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Weight Management, High Protein]
@@ -68,7 +68,7 @@ This guide ranks ten low-calorie ingredients already covered on this site by cal
 
 ---
 
-## 1. Which foods are lowest in calories? (Top 10 per 100 g)
+## 1. Which filling foods come in lowest in calories per 100 g?
 
 | Food (per 100 g) | Calories | What creates satiety |
 | :--- | :--- | :--- |
@@ -85,7 +85,7 @@ This guide ranks ten low-calorie ingredients already covered on this site by cal
 
 Figures are per 100 g raw, except sweet potato and tofu listed as sold. Cooking fat adds substantially, so count oils separately.
 
-## 2. What the Satiety Index shows
+## 2. What does the Satiety Index measure, and where does it fall short?
 
 A University of Sydney team measured how filling 38 foods were against white bread (set at 100) and found **boiled potato at 323**, fish 225, oatmeal 209, apple 197, beef 176, egg 150 and lentils 133. Croissants (47) and cakes (65) were the least filling per calorie (Holt et al., 1995).
 
@@ -95,14 +95,14 @@ Three lessons follow.
 - **Protein keeps hunger away longer.** Foods with a high protein share, such as chicken breast, eggs, tofu and squid, blunt hunger three to four hours later. Protein at 20–30% of meal energy performs best in most trials.
 - **Liquids fill you less.** The same calories as juice leave you hungry sooner than whole fruit, because chewing and fiber structure generate satiety signals.
 
-## 3. Which cooking methods help a diet?
+## 3. Which cooking choices can add or avoid extra calories in a meal?
 
 - **Boil or steam instead of baking.** Roasting sweet potato pushes GI to 80–90 and removes water, raising calories per 100 g. Steaming keeps GI at 45–55 and preserves volume.
 - **Oil doubles the calorie count.** One tablespoon (15 g) of cooking oil is about 120 kcal, more than 100 g of chicken breast. Blanch, steam or air-fry, then finish with a small drizzle.
 - **Shred cabbage and kale to stretch chewing time.** Bulking up the plate slows eating, and meals lasting over 20 minutes allow satiety signals to arrive.
 - **Keep 20–30 g of protein per meal.** Vegetable-only plans last two weeks before muscle loss and appetite rebound. Put chicken breast, eggs or tofu in every meal.
 
-## 4. How do you build a 300 kcal meal?
+## 4. How can you put together a balanced meal around 300 calories?
 
 | Plate | Calories | Protein |
 | :--- | :--- | :--- |
@@ -113,14 +113,14 @@ Three lessons follow.
 
 These plates are side dishes without rice. Adding half a bowl of rice (about 150 kcal) brings a meal to 350–380 kcal.
 
-## 5. What are the traps of a low-calorie diet?
+## 5. What can go wrong when you focus only on calorie density?
 
 - **Protein shortage is the biggest risk.** Below 1,200 kcal a day with under 50 g of protein, muscle loss, hair shedding and menstrual irregularity can follow. Keep at least 1.0–1.2 g per kilogram of body weight.
 - **Too much raw cruciferous vegetable upsets the gut.** More than 500 g a day of raw broccoli and cabbage causes bloating and gas. Blanch or steam, and moderate the amount.
 - **Watch sodium in dressings and broths.** A single dressing can add 200 kcal to a low-calorie salad. Swapping to soy, vinegar and mustard cuts that to a third.
 - **Do not drive fat to zero.** Fat is needed for hormones and fat-soluble vitamin absorption. Keep roughly 20% of daily calories from fat.
 
-## 6. Related ingredient guides
+## 6. Which ingredient guides turn the satiety comparisons into meals?
 
 - **[Spinach](/en/posts/spinach-nutrition-benefits/)** — 23 kcal per 100 g with 91% water, the lowest energy density here.
 - **[Cabbage](/en/posts/cabbage-nutrition-benefits/)** — 25 kcal, with vitamin U supporting the stomach lining.
@@ -134,7 +134,7 @@ These plates are side dishes without rice. Adding half a bowl of rice (about 150
 - **[Egg](/en/posts/egg-nutrition-benefits/)** — 143 kcal with 12.6 g protein and a Satiety Index of 150.
 - **[Asparagus](/en/posts/asparagus-nutrition-benefits/):** 20 kcal per 100 g with 93% water puts it at the bottom of this ranking.
 
-## 7. Frequently asked questions
+## 7. Why can two meals with the same calories feel very different?
 
 **Q1. Which food has the fewest calories?**
 Spinach (23 kcal) and cabbage (25 kcal). Eating only those leaves you short on protein, so pair them with chicken breast, tofu or eggs, which deliver the most protein per calorie.
@@ -144,6 +144,15 @@ Start with 100–150 g of cabbage, spinach or broccoli, then the protein, then t
 
 **Q3. Can I eat sweet potato at night?**
 Yes. At 86 kcal per 100 g it is lower than rice (about 130 kcal per 100 g) and higher in fiber. Roasted sweet potato raises both GI and calories, so choose steamed portions of 100–150 g.
+
+## Which study compared eating more volume at lower energy density?
+
+Per-100-g composition is only one input. Labels, serving size and fiber help explain why equal volumes are not necessarily equal meals.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Cauliflower, raw (FDC 169986)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Randomized crossover feeding study: salad energy density and meal intake](https://pubmed.ncbi.nlm.nih.gov/15389416/)
+- [NIH NIDDK: dietary fiber and constipation](https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition)
+- [FDA: how to read the Nutrition Facts label](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label)
 
 <script type="application/ld+json">
 {

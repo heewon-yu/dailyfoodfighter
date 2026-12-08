@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Mango Benefits, Calories & How to Ripen"
+title: "Mango Ripeness: How to Tell by Touch and When to Refrigerate"
 date: 2026-12-02 00:10:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
 tags: [Cooking & Storage, Blood Sugar]
@@ -33,7 +33,7 @@ This piece is about the ripening window, not a list of benefits. When the starch
 
 ---
 
-## 1. What is actually in 100 g of mango
+## 1. How much sugar, fiber and vitamin C does mango flesh supply?
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -72,7 +72,7 @@ This piece is about the ripening window, not a list of benefits. When the starch
 
 ---
 
-## 2. Ripeness is a touch test, not a color test
+## 2. Why is feel a better ripeness check for mangoes than color?
 
 The most common mistake is reading red skin as ripeness. The National Mango Board is explicit that <strong>skin color is not a reliable indicator</strong>; the red blush on many cultivars comes from sun exposure on the tree, so a scarlet mango can be rock hard and a green one can be ready.
 
@@ -87,7 +87,7 @@ What I do, in order:
 
 ---
 
-## 3. Three to four days on the counter, two in a paper bag
+## 3. Can a paper bag make a firm mango ripen faster?
 
 Korean rural-development guidance is to hold mango at about <strong>18 °C for 3–4 days</strong>, which raises sweetness noticeably. In a typical 21–23 °C kitchen it goes faster.
 
@@ -104,7 +104,7 @@ Mango is a climacteric fruit: it keeps producing <strong>ethylene</strong> after
 
 ---
 
-## 4. The fridge comes after ripening, never before
+## 4. When should you move a ripe mango from the counter to the fridge?
 
 Put an unripe mango in the refrigerator and two things happen at once: ripening nearly stops, and <strong>chilling injury</strong> begins. The skin darkens, the flesh either collapses or turns spongy, and the aroma never develops. The National Mango Board's handling guidance is not to store whole mangoes below <strong>10 °C (50 °F)</strong>. A home refrigerator runs at 4–5 °C, well under that line.
 
@@ -130,7 +130,7 @@ Read that table with the order in mind: <strong>those numbers assume ripe fruit.
 
 ---
 
-## 5. Cutting around the pit
+## 5. How do you cut mango cheeks away from the flat pit?
 
 The pit is large and flat, which is why mango feels harder to cut than it should.
 
@@ -143,7 +143,7 @@ The pit is large and flat, which is why mango feels harder to cut than it should
 
 ---
 
-## 6. Sugar load and the peel reaction
+## 6. Who should pay attention to mango portions or a reaction to its peel?
 
 - <strong>Half a fruit at a time.</strong> 200 g of flesh is 27 g of sugars — comparable carbohydrate to half a bowl of rice. With yogurt, cheese or nuts, absorption is slower than eating it alone.
 - <strong>The peel is not the flesh.</strong> Mango belongs to the cashew family (Anacardiaceae), and its skin and sap contain <strong>urushiol-type compounds</strong>. The redness and itch around the lips that some people get after handling mango peel is that, not a fruit allergy. The flesh is usually fine; gloves solve the peel.
@@ -153,7 +153,7 @@ The pit is large and flat, which is why mango feels harder to cut than it should
 
 ---
 
-## 7. Frequently asked questions
+## 7. Will cutting or chilling an unripe mango help it finish ripening?
 
 **Q1. How many days does a mango take to ripen?**
 Three to four days at around 18 °C, two to three in a warmer 21–23 °C kitchen, and about two days in a closed paper bag. Feel matters more than the calendar: 2–3 mm of give under your thumb means ready.
@@ -163,6 +163,14 @@ No. Below 10 °C ripening stops and chilling injury starts — dark skin, watery
 
 **Q3. Is a mango with black spots on the skin still good?**
 Small dry spots confined to the skin are usually ripening marks, and the fruit is fine if the flesh underneath is clean. Throw it out if the spots are sunken and wet, if the darkening reaches the flesh, or if it smells sour or fermented. When unsure, cut a generous centimeter around the spot and taste.
+
+## What do the raw mango record and cut-fruit handling sources cover?
+
+The USDA mango record describes the edible flesh. Use storage and produce-handling guidance once the fruit is ripe or cut.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Mangos, raw (FDC 169910)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: FoodKeeper storage database](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {
@@ -199,7 +207,7 @@ Small dry spots confined to the skin are usually ripening marks, and the fruit i
 
 ---
 
-## 8. What pairs with it
+## 8. Which ingredients go well with mango's soft texture and sweetness?
 
 - <strong>[Avocado](/en/posts/avocado-nutrition-benefits/):</strong> the other climacteric fruit in most kitchens. Both ripen on the counter, but the apple-in-a-bag method is documented for avocado and not for mango.
 - <strong>[Banana](/en/posts/banana-nutrition-benefits/):</strong> put them together and both ripen faster, because each one's ethylene feeds the other. Banana usually wins the race and browns first.
@@ -217,7 +225,7 @@ To see what a whole 350 g fruit costs you rather than 100 g, the <a href="/nutri
   </ul>
 </div>
 
-## 9. The short version
+## 9. How do you decide whether to buy, ripen or refrigerate a mango today?
 
 - Raw mango: <strong>60 kcal, 13.66 g sugars, 1.6 g fiber, 168 mg potassium and 36.4 mg vitamin C per 100 g</strong>. One fruit is about <strong>120 kcal and 27 g sugars</strong>.
 - Ripen at <strong>room temperature, around 18 °C, for 3–4 days</strong>; a closed paper bag cuts it to about <strong>2 days</strong>.

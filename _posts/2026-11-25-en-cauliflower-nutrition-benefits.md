@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Cauliflower Benefits, Calories & Boiling Tips"
+title: "Cauliflower Boiled or Steamed: Keeping Texture and Vitamin C"
 date: 2026-11-25 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Antioxidants, Cooking & Storage]
+tags: [Cooking & Storage, Antioxidants]
 description: "Cauliflower benefits and calories: 25 kcal, 2 g fiber and 48.2 mg vitamin C per 100 g raw. A controlled comparison of boiling vs steaming losses."
 permalink: /en/posts/cauliflower-nutrition-benefits/
 image: "/assets/images/cauliflower.jpg"
@@ -35,7 +35,7 @@ The questions people actually type are narrow: <strong>“Is cauliflower really 
 
 ---
 
-## 1. Cauliflower Nutrition Facts (per 100 g)
+## 1. What does raw cauliflower provide per 100 g before cooking?
 
 Values below are the USDA FoodData Central SR Legacy entry for raw cauliflower, edible portion.
 
@@ -128,7 +128,7 @@ A 200 g bowl of cooked white rice runs about 260 kcal and 56 g of carbohydrate, 
 
 ---
 
-## 2. Four Evidence-Based Health Benefits
+## 2. Which cauliflower nutrients and compounds have been studied?
 
 ### Does cauliflower really deliver half your vitamin C?
 
@@ -168,7 +168,7 @@ Folate (57 µg DFE, 14% DV) and vitamin K (15.5 µg, 13% DV) round out the micro
 
 ---
 
-## 3. Cooking and Eating Guide That Preserves Nutrients
+## 3. How do steaming and boiling change cauliflower texture and nutrient loss?
 
 - <strong>Steaming:</strong> try four to five minutes for texture, checking the stems. The reported 20-minute experimental losses cannot be extrapolated to this shorter cooking time.
 - <strong>If you boil, boil briefly in little water.</strong> Three minutes with a lid in half a cup of water beats twenty minutes in a liter. Use the cooking water in soup or a stew and you recover much of what leached out.
@@ -182,7 +182,7 @@ Folate (57 µg DFE, 14% DV) and vitamin K (15.5 µg, 13% DV) round out the micro
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When can cauliflower cause gas or affect a restricted diet?
 
 - <strong>Thyroid disease:</strong> cauliflower contains progoitrin, which can convert to goitrin and interfere with iodine uptake by the thyroid. At normal intakes of 100–200 g per day this is not a clinical concern, and cooking reduces the compound substantially. People with hypothyroidism on levothyroxine should avoid <em>habitual juicing or powdered</em> cruciferous supplements rather than the vegetable itself, and should ensure iodine intake is adequate.
 - <strong>IBS and bloating:</strong> cauliflower contains mannitol and fermentable oligosaccharides. Start at 50 g, and prefer cooked over raw if symptoms appear.
@@ -194,7 +194,7 @@ Folate (57 µg DFE, 14% DV) and vitamin K (15.5 µg, 13% DV) round out the micro
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Can cauliflower stems and leaves be cooked alongside the florets?
 
 **How much cauliflower should I eat per day?**  
 A 100 g serving is a useful reference for nutrition comparisons, not a prescribed daily amount. If thyroid disease, kidney disease or warfarin use requires dietary adjustments, follow advice from your clinician or dietitian.
@@ -204,6 +204,14 @@ Not all nutrients disappear. In one 20-minute trial, sulforaphane decreased by 7
 
 **Is cauliflower rice good for weight loss?**  
 Only when it replaces rice. 100 g of cauliflower is 25 calories against about 130 for cooked white rice, so a straight swap cuts roughly 200 calories from a meal. It fails when pan-fried in oil (adds 120 calories per tablespoon) or eaten alongside rice instead of replacing it, and its 1.92 g protein per 100 g will not keep you full on its own.
+
+## How can you check raw cauliflower composition and blanching guidance?
+
+The USDA record is for uncooked florets. The blanching guide covers preparation, and NIH puts vitamin C amounts in dietary context.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Cauliflower, raw (FDC 169986)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
+- [NIH Office of Dietary Supplements: vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/)
 
 <script type="application/ld+json">
 {
@@ -240,7 +248,7 @@ Only when it replaces rice. 100 g of cauliflower is 25 calories against about 13
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What can you pair with cauliflower without burying its flavor?
 
 - **[Broccoli](/en/posts/broccoli-nutrition-benefits/):** same species, different organ. Broccoli carries more glucoraphanin, the direct sulforaphane precursor, while cauliflower delivers more vitamin C per calorie. Steam both together and dress with lemon.
 - **[Egg](/en/posts/egg-nutrition-benefits/):** cauliflower supplies 48 mg of vitamin C, eggs supply 250 mg of choline per 100 g — each covers what the other lacks. Two eggs plus 200 g of cauliflower is a 12 g protein side dish.
@@ -257,7 +265,7 @@ Only when it replaces rice. 100 g of cauliflower is 25 calories against about 13
 
 ---
 
-## 7. Key Takeaways
+## 7. Which cauliflower cooking method fits a crisp side versus a soft mash?
 
 - Raw cauliflower is **25 kcal, 4.97 g carbohydrate, 2.0 g fiber and 48.2 mg vitamin C (54% DV)** per 100 g.
 - **Steam it.** Twenty minutes of boiling costs 76.2% of its sulforaphane and about 40% of its vitamin C; steaming cuts those losses substantially.

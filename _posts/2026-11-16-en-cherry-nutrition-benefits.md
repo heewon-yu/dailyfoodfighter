@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Cherry Benefits, Calories & Sleep Evidence"
+title: "Cherries and Sleep: Tart Juice Is Not the Same as Sweet Fruit"
 date: 2026-11-16 22:44:00 +0900
 lang: en
 category: "Fruits"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "2.1 g"
   sugarContent: "12.82 g"
   sodiumContent: "0 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/cherry.jpg" alt="Fresh Dark Red Sweet Cherries with Stems and Water Droplets in a Ceramic Bowl" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Sweet cherries provide 63 calories, 2.1 g fiber and 222 mg potassium per 100 g. A one-cup serving (154 g with pits) is 97 calories and delivers 20–60 mg of anthocyanins, the pigments behind most of the fruit's research interest.*
@@ -31,7 +32,7 @@ The three recurring questions are **whether cherries help you sleep**, **whether
 
 ---
 
-## 1. Cherry Calories and Nutrition (63 kcal per 100 g)
+## 1. What do the numbers for fresh sweet cherries include?
 
 Values are for **raw sweet cherries, weighed with pits**. Roughly 15% of the weight is pit and stem, so a level cup (154 g) provides about 130 g of edible fruit.
 
@@ -78,7 +79,7 @@ Ten cherries at 44 calories make an easy snack. Juice and concentrate are where 
 
 ---
 
-## 2. Four Evidence-Based Benefits
+## 2. What have tart cherry studies measured about sleep and exercise?
 
 ### H3. Do cherries actually help you sleep?
 
@@ -108,11 +109,11 @@ Cherry anthocyanins—mainly cyanidin-3-rutinoside and cyanidin-3-glucoside—in
 
 ---
 
-## 3. Preparation and Absorption Tips
+## 3. How should you prepare, freeze or portion cherries?
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When do cherries cause digestive symptoms or an allergic reaction?
 
 - **Fructose load:** a cup of cherries carries about 20 g of sugar with a high fructose fraction. People with IBS or fructose malabsorption may notice bloating and loose stools; 10 cherries is a safer trial dose.
 - **Chronic kidney disease:** potassium at 222 mg per 100 g is high for a fruit. If you are on potassium restriction, keep servings to 10 cherries.
@@ -121,7 +122,7 @@ Cherry anthocyanins—mainly cyanidin-3-rutinoside and cyanidin-3-glucoside—in
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Do tart cherry juice trials tell us what a handful of sweet cherries will do?
 
 **Q1. How many cherries should I eat a day?**  
 Fifteen to twenty cherries—one cup or less, 70–97 kcal—suits most adults. Because a cup carries 13–20 g of sugar, people with diabetes should cap intake at 10 cherries (44 kcal) and eat them after a meal. For sleep, 10–15 cherries one to two hours before bed matches trial protocols.
@@ -134,7 +135,7 @@ Their glycemic index of 22–46 is low, so the rise is gradual. But a full cup c
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What can you serve with cherries that balances their sweetness?
 
 - **[Blueberry](/en/posts/blueberry-nutrition-benefits/):** blueberry anthocyanins and cherry cyanidins act through different antioxidant pathways; a frozen berry mix covers more ground per bowl than either alone.
 - **[Kiwi](/en/posts/kiwi-nutrition-benefits/):** kiwi's 92.7 mg vitamin C per 100 g fills the water-soluble antioxidant gap that cherries leave. One kiwi plus ten cherries is a pre-bed snack under 100 calories.
@@ -152,13 +153,21 @@ Their glycemic index of 22–46 is low, so the rise is gradual. But a full cup c
 
 ---
 
-## 7. Bottom Line
+## 7. How do you choose between fresh cherries and juice for an everyday serving?
 
 - **Calories:** 63 kcal per 100 g, 97 kcal per cup, 44 kcal per 10 cherries—one of the easiest fruits to fit into a deficit.
 - **Sleep:** objective sleep efficiency and total sleep time improve in pooled trials; the melatonin dose (0.13 µg) is too small to be the mechanism on its own.
 - **Gout:** cherry intake is linked to 35% fewer flares, but urate does not fall. Keep urate-lowering medication.
 - **Anthocyanins:** 20–60 mg per 100 g with credible anti-inflammatory and recovery evidence at small scale.
 - **Cautions:** fructose, potassium, platelet effects with anticoagulants, and pesticide residue—rinse well and keep portions moderate.
+
+## Did sleep studies test sweet cherries or tart cherry products?
+
+The composition entry is for sweet cherries. Both sleep studies used tart-cherry products and should not be read as evidence for an ordinary portion of sweet cherries.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Cherries, sweet, raw (FDC 171719)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Small randomized study: tart cherry juice, melatonin and sleep](https://pubmed.ncbi.nlm.nih.gov/22038497/)
+- [Randomized trial with no sleep effect from a tart cherry supplement](https://pubmed.ncbi.nlm.nih.gov/35790450/)
 
 <script type="application/ld+json">
 {

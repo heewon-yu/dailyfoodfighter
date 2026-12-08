@@ -2,10 +2,10 @@
 layout: post
 title: "우엉 갈변, 물과 식초물 중 무엇이 나을까"
 date: 2026-12-04 07:40:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [장건강, 조리·보관]
+tags: [조리·보관, 장건강]
 description: "우엉 생것 100g은 69kcal·식이섬유 4.6g·칼륨 406mg입니다. 깎은 뒤 식초물 5분이면 갈변이 멈추고, 필러보다 칼등으로 긁어야 향이 남으며, 조림 전 3분 데치기까지 직접 해보고 남긴 요령입니다."
 permalink: /posts/burdock-nutrition-benefits/
 image: "/assets/images/burdock.jpg"

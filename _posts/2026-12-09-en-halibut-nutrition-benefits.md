@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Halibut (Gwang-eo) Benefits, Calories & Sashimi vs Grilled"
+title: "Halibut and Korean Flounder: What Changes From Sashimi to Grilled?"
 date: 2026-12-09 05:55:00 +0900
-last_modified_at: 2026-12-09 06:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [High Protein, Food Safety]
+tags: [Food Safety, High Protein]
 description: "Halibut has 91 kcal and 18.6 g protein per 100 g. Korean gwang-eo sashimi reads 125 kcal and a plate 250–375 kcal. Grilling, storage and Kudoa."
 permalink: /en/posts/halibut-nutrition-benefits/
 image: "/assets/images/halibut.jpg"

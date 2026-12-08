@@ -2,10 +2,10 @@
 layout: post
 title: "오렌지 생과와 주스, 식이섬유와 당 차이"
 date: 2026-11-12 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "과일"
-tags: [혈관건강, 비타민·미네랄]
+tags: [장건강, 비타민·미네랄]
 description: "네이블오렌지 100g은 47kcal·비타민C 53.2mg·엽산 30mcg·칼륨 181mg입니다. 헤스페리딘이 혈관 내피 기능에 작용하는 방식, 생과와 주스의 차이, 약물 상호작용을 정리했습니다."
 permalink: /posts/orange-nutrition-benefits/
 image: "/assets/images/orange.jpg"

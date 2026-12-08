@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Octopus (Nakji) Benefits, Calories & How Long to Boil"
+title: "Small Octopus (Nakji) Blanching: Why the Legs Go In Before the Head"
 date: 2026-12-07 05:50:00 +0900
-last_modified_at: 2026-12-07 06:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [High Protein, Cooking & Storage]
+tags: [Cooking & Storage, High Protein]
 description: "Octopus benefits and calories: 81 kcal, 16.3 g protein and 479 mg sodium per 100 g. Boil legs 20–30 seconds, head 10 seconds first, or it turns rubbery."
 permalink: /en/posts/small-octopus-nutrition-benefits/
 image: "/assets/images/small-octopus.jpg"
@@ -33,7 +33,7 @@ Now I simmer the radish for ten minutes to build the broth and add the octopus o
 
 This piece is not a list of benefits. It is **one question — why does it toughen, and how many seconds does it need** — plus how to wash off the slime and keep the broth clear. All of it from pots I have actually burned.
 
-## 1. Octopus is 81 calories with 16.3 g protein
+## 1. What does a raw serving of nakji contribute in protein?
 
 Octopus is a high-protein food with almost no fat. Per 100 g: 81 kcal, 16.3 g protein, 0.43 g fat. Nearly all of the calories come from protein. Compared with the same weight of chicken breast (106 kcal, 22.97 g protein) it has less protein but also fewer calories, which makes it easy to eat in larger portions.
 
@@ -41,7 +41,7 @@ The headline micronutrient is **taurine**: 854 mg per 100 g in the Korean Nation
 
 The catch is **sodium at 479 mg per 100 g**, seawater still present in the flesh. Season it and it turns salty fast. Drink the whole pot of yeonpotang and a single meal's sodium jumps.
 
-## 2. Why long cooking makes it tougher
+## 2. Why does small octopus toughen if you leave it in hot broth too long?
 
 Octopus flesh is dense muscle fiber wrapped in collagen. Heat makes the muscle proteins contract and squeeze water out. **A short blast cooks only the outside, leaving it springy; a long cook drives out water and sets the fibers firm.** It is the same reason a well-done steak chews harder than a rare one.
 
@@ -49,7 +49,7 @@ The worst zone is **60–70°C**, where collagen contracts hardest. A gentle sim
 
 So octopus is not a **"cook it for a long time"** ingredient. It is a **"put it in last"** ingredient. Even in soup, one minute at the end. Even in a stir-fry, no more than three minutes.
 
-## 3. How many seconds by dish
+## 3. How long does nakji need to blanch for a cold dish, stir-fry or soup?
 
 The right timing depends on the dish. This is the table I settled on after repeated tries.
 
@@ -68,7 +68,7 @@ The easiest dish to ruin is **tangtangi**. If the water is not at a rolling boil
 
 I put the **head in ten seconds before the legs**. The head is thick and the legs are thin; added together, the legs overcook while the head is still raw. That one change keeps the leg tips tender.
 
-## 4. Cleaning: flour takes off the slime
+## 4. How can flour help clean the suckers and surface of small octopus?
 
 Rubbing octopus with plain water leaves slime on your hands and smell on the fish. **Coarse salt or wheat flour** is the reliable way.
 
@@ -80,7 +80,7 @@ Rubbing octopus with plain water leaves slime on your hands and smell on the fis
 
 When buying, choose **tight suckers and a firm head**. A soft head means old stock, and torn leg tips mean damage. Winter, December through February, is when nakji is firm and sweet, so the same size holds up better than in summer.
 
-## 5. Yeonpotang: broth first, octopus in the last minute
+## 5. Why does nakji go into yeonpotang just before serving?
 
 Yeonpotang is a clear soup of octopus and radish. Put the octopus in at the start and the broth tastes strongly of octopus while the flesh turns tough. I build the broth from radish first.
 
@@ -92,7 +92,7 @@ Yeonpotang is a clear soup of octopus and radish. Put the octopus in at the star
 
 Once the octopus is in, **do not stir.** Chopsticks break the legs and cloud the broth. Swirl the pot gently instead.
 
-## 6. Octopus nutrition per 100 g
+## 6. What do the raw nakji nutrition figures include?
 
 The values below are the **Korean Ministry of Oceans and Fisheries, National Institute of Fisheries Science standard seafood composition table, "octopus, flesh, raw, representative average"**, edible portion per 100 g. This is cleaned raw flesh, not a seasoned dish or broth.
 
@@ -124,7 +124,7 @@ The values below are the **Korean Ministry of Oceans and Fisheries, National Ins
 - **1.48 mg iron** is 8% of the daily value. It is not the heme iron of red meat, but it adds up.
 - **854 mg taurine** has no daily value to compare against; 200 g of octopus is around 1,700 mg.
 
-## 7. Before you eat it
+## 7. What safety problems can arise when serving raw or undercooked nakji?
 
 - **Cook it through.** Sannakji (raw, still-moving octopus) must be chewed carefully; pieces of leg have caused airway blockages. Cut it small, chew fully, and do not offer it to young children or older adults.
 - **Count the sodium.** Raw flesh already carries 479 mg, so season yeonpotang lightly and leave some broth in the bowl.
@@ -132,7 +132,7 @@ The values below are the **Korean Ministry of Oceans and Fisheries, National Ins
 - **Shellfish allergy** applies: reactions to octopus, squid and shrimp can overlap.
 - **In pregnancy,** eat it fully cooked; raw seafood carries Listeria and parasite risk.
 
-## 8. Frequently asked questions
+## 8. Can briefly blanched small octopus stay tender after chilling?
 
 **Q1. How long should I boil octopus so it stays tender?**  
 <strong>20–30 seconds for the legs and 10 seconds earlier for the head</strong>, in rolling boiling water. Long cooking at 60–70°C contracts the collagen and makes it toughest, so add it at a full boil and lift it as soon as the water returns to a boil. In soup, one minute at the end is enough.
@@ -142,6 +142,15 @@ Yes — <strong>coarse salt</strong> works for the slime. Flour is more effectiv
 
 **Q3. How many calories are in octopus, and is it good for weight loss?**  
 Raw octopus is <strong>81 kcal, 16.3 g protein and 0.43 g fat per 100 g</strong>. Very low fat makes it useful for weight loss, but spicy stir-fries and salted ferments add sodium and sugar. Boiling and dipping in chojang keeps the calories low.
+
+## Which Korean reference identifies nakji, and which guidance covers seafood handling?
+
+Korean fisheries sources distinguish nakji from other octopus. FDA advice covers seafood handling and the limits of relying on allergen declarations alone.
+
+- [Korea NIFS: the Korean nakji species identification](https://www.nifs.go.kr/board/actionBoard0008View.do?BBS_CL_CD=E&BBS_ID=20250307110043606VAA&MENU_ID=M0000054)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- [FDA: what U.S. food allergy labels cover](https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know)
 
 <script type="application/ld+json">
 {
@@ -178,7 +187,7 @@ Raw octopus is <strong>81 kcal, 16.3 g protein and 0.43 g fat per 100 g</strong>
 
 ---
 
-## 9. Related reading
+## 9. Which other seafood cooking guides help with preparing nakji?
 
 - <strong>[Octopus benefits and calories](/en/posts/octopus-nutrition-benefits/):</strong> the larger common octopus, which is simmered long rather than blanched — the opposite method.
 - <strong>[Squid cooking tips](/en/posts/squid-nutrition-benefits/):</strong> the same cephalopod rule about short cooking, with its own timing.
@@ -189,7 +198,7 @@ To work out the calories and protein in one octopus, enter the weight in the <a 
 
 ---
 
-## 10. The short version
+## 10. What can you get ready before nakji goes into the pot?
 
 - Raw octopus flesh is <strong>81 kcal, 16.3 g protein and 0.43 g fat per 100 g</strong>.
 - It toughens from <strong>long cooking at 100°C</strong>: legs 20–30 seconds, head 10 seconds earlier.

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Kale Benefits, Calories & Steam vs Juice"
+title: "Kale Raw or Steamed: Does Cooking Reduce Oxalates?"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Antioxidants, Vitamins & Minerals]
+tags: [Cooking & Storage, Antioxidants]
 description: "Kale benefits and calories: 35 kcal, 389.6 mcg vitamin K, 93.4 mg vitamin C and 254 mg calcium per 100 g. Juice vs steaming, and warfarin guidance."
 permalink: /en/posts/kale-nutrition-benefits/
 image: "/assets/images/kale.jpg"
@@ -34,7 +34,7 @@ Drawing on USDA FoodData Central analytical profiles, below is the 100 g breakdo
 
 ---
 
-## 1. How Many Calories Are in Kale? (389.6 mcg vitamin K, 254 mg calcium per 100 g)
+## 1. How much vitamin K and calcium does raw kale contain?
 
 The figures below reflect **raw green kale leaves (*Brassica oleracea*) per 100 g**. Even a 50 g salad portion supplies well over 100% of the daily vitamin K requirement and substantial lutein.
 
@@ -84,7 +84,7 @@ Raw kale provides **254 mg of calcium per 100 g** alongside just **10–20 mg of
 
 ---
 
-## 2. What Are the Benefits of Kale? Four Evidence-Backed Effects
+## 2. What can kale studies tell us about carotenoids and other plant compounds?
 
 ### ① Macular Protection from 6,261 mcg Lutein & Zeaxanthin
 Kale ranks near the very top of common vegetables for **lutein and zeaxanthin**. These macular carotenoids filter high-energy blue light in the retina and quench photo-oxidative stress, supporting long-term visual contrast and macular health.
@@ -100,7 +100,7 @@ Experimental digestion assays show that kale fiber and protein fractions bind bi
 
 ---
 
-## 3. Raw Kale Juice or Steamed Kale? What Changes
+## 3. How do juicing and steaming change what ends up in a kale serving?
 
 - **De-Stem & Massage with Olive Oil:** Strip the tough central rib from the leaves, chop, and **massage for 1–2 minutes with a teaspoon of extra-virgin olive oil, lemon juice, and a pinch of salt**. This breaks down the waxy cuticle, eliminates bitterness, and supplies the lipid needed to absorb lutein and vitamin K.
 - **Keep Heat Brief (2–3 Minutes):** Prolonged boiling leaches water-soluble vitamin C (93.4 mg) and folate into the cooking water. **Light steaming for 2–3 minutes or a quick 30–60 second sauté** softens tough fibers while keeping most micronutrients intact.
@@ -108,7 +108,7 @@ Experimental digestion assays show that kale fiber and protein fractions bind bi
 
 ---
 
-## 4. Kale Cautions: Thyroid, Oxalate and Warfarin
+## 4. When do thyroid medication, warfarin or oxalate concerns matter for kale?
 
 - **Warfarin (Coumadin) Consistency:** Because kale is extraordinarily rich in vitamin K (389.6 mcg/100 g), sudden spikes or drops in kale intake can alter INR stability on warfarin. Patients on vitamin K antagonists do not necessarily have to ban kale, but must **keep daily vitamin K intake consistent** under clinician guidance.
 - **Raw Kale & Thyroid Goitrogens:** Cruciferous vegetables contain glucosinolate-derived compounds that can compete with iodine uptake **if consumed raw in massive quantities daily** alongside iodine deficiency. Moderate portions—especially lightly steamed or sautéed—pose no issue for most people, though those with hypothyroidism should avoid extreme daily raw-kale juicing.
@@ -116,7 +116,7 @@ Experimental digestion assays show that kale fiber and protein fractions bind bi
 
 ---
 
-## 5. Frequently Asked Questions (FAQ)
+## 5. Can kale juice replace a serving of whole kale?
 
 **Q1. Is kale healthier raw or cooked?**  
 Both have strengths: raw kale massaged with olive oil maximizes vitamin C and active myrosinase for sulforaphane, whereas lightly steaming kale for 2–3 minutes with oil softens fiber, reduces potential goitrogenic activity, and enhances bile-acid binding and carotenoid release.
@@ -129,7 +129,7 @@ For raw salads, yes—removing the thick central rib dramatically improves textu
 
 ---
 
-## 6. What Foods Pair Best with Kale?
+## 6. What can you eat alongside kale to use its fat-soluble nutrients?
 
 - **[Avocado](/en/posts/avocado-nutrition-benefits/):** Avocado's monounsaturated fats dramatically boost intestinal micelle formation and absorption of kale's 6,261 mcg lutein + zeaxanthin and vitamin K.
 - **[Spinach](/en/posts/spinach-nutrition-benefits/):** Blanching kale with spinach puts vitamin K, folate and lutein from two leafy greens on one plate.
@@ -137,7 +137,7 @@ For raw salads, yes—removing the thick central rib dramatically improves textu
 
 ---
 
-## 7. Kale per Day: How Much Do You Need?
+## 7. How much cooked kale comes from a typical bunch?
 
 - Per 100 g raw, kale packs **389.6 mcg vitamin K, 93.4 mg vitamin C, 254 mg bioavailable calcium, and 6,261 mcg lutein + zeaxanthin** for just **35 kcal**.
 - Unlike spinach, kale is **low in oxalates (~10–20 mg/100 g)**, making it a safer green for calcium absorption and kidney-stone prevention.
@@ -150,6 +150,14 @@ For raw salads, yes—removing the thick central rib dramatically improves textu
     <li><a href="/en/posts/low-calorie-high-satiety-foods/">Top 10 Low-Calorie High-Satiety Foods: 100g Calories</a></li>
   </ul>
 </div>
+
+## Where can you check raw kale data and vitamin K precautions?
+
+Use the raw record when comparing leafy greens and the NIH reference for drug interactions involving vitamin K.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Kale, raw (FDC 168421)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin K and anticoagulants](https://ods.od.nih.gov/factsheets/vitaminK-HealthProfessional/)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
 
 <script type="application/ld+json">
 {

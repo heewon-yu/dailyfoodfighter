@@ -2,10 +2,10 @@
 layout: post
 title: "딸기 씻는 법, 비타민C 손실 줄이는 순서"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "과일"
-tags: [항산화, 비타민·미네랄]
+tags: [조리·보관, 비타민·미네랄]
 description: "생딸기 100g은 32kcal·비타민C 58.8mg·식이섬유 2.0g입니다. 과일 중에서도 당부담이 낮아 식후 혈당 상승이 완만하고, 비타민C는 10개 안팎이면 하루 권장량을 채웁니다. 엘라그산 연구와 농약을 줄이는 세척 순서, 보관법을 정리했습니다."
 permalink: /posts/strawberry-nutrition-benefits/
 image: "/assets/images/strawberry.jpg"

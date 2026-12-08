@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Lemon Benefits, Calories & Zest vs Juice"
+title: "Lemon Zest vs. Juice: What Is Left Behind and How to Save It"
 date: 2026-11-28 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
 tags: [Vitamins & Minerals, Cooking & Storage]
@@ -30,7 +30,7 @@ Most recipes treat a lemon as a disposable juice packet. You cut, squeeze, and t
 
 What changed my habit was making lemon syrup at home. The peeled rind, packed with sugar for a few days, smelled nothing like the juice — deeper, almost floral. That was the first time it occurred to me that the part I was discarding might be the more concentrated half of the fruit. So I put the official numbers side by side, and the gap turned out to be larger than the smell suggested.
 
-## 1. What "lemon" means in a nutrition table
+## 1. Which parts of a lemon count in the nutrition table?
 
 This matters more than it sounds. The standard entry for lemon in most databases — USDA's "Lemons, raw, without peel," Korea's national table — is <strong>flesh only</strong>. The Korean standard food composition table even lists a 37% refuse rate for lemon, meaning more than a third of the fruit's purchase weight is peel and seed, and it is excluded from the analysis.
 
@@ -74,7 +74,7 @@ So when a label says lemon has 29 or 36 calories per 100 g, it is describing the
 
 **How to read the table.** One medium lemon weighs 120–150 g, but once peel and seeds are gone the edible part is roughly 80–95 g. So the 53 mg of vitamin C in the table is the figure for eating a whole lemon's flesh — not for squeezing it over a salad.
 
-## 2. What the juice leaves behind
+## 2. What fiber and peel compounds does lemon juice leave behind?
 
 Here is the same fruit, peel against flesh, per 100 g.
 
@@ -99,7 +99,7 @@ The smell of lemon is mostly <strong>limonene</strong>. Korea's Ministry of Agri
 
 Limonene is an aroma compound, not a nutrient you can dose, but it explains something practical: lemon's ability to cut fishiness comes from the oil in the peel as much as from the acid. Squeeze-only cooking uses half of that tool.
 
-## 3. The arithmetic of lemon water
+## 3. How much lemon is actually in a glass of lemon water?
 
 Lemon water is the most common way people try to "get vitamin C" from lemon, and it is the place where expectations run furthest ahead of the numbers.
 
@@ -119,7 +119,7 @@ Two things to keep straight:
 - **Hot water costs you vitamin C.** The warmer the water and the longer the juice sits, the more ascorbic acid is lost. Room temperature is gentler.
 - **Lemon syrup is a sugar product, not a juice product.** Traditional recipes pack peel and sugar at roughly 1:1. A tablespoon carries 8–10 g of sugar — more than the vitamin C is worth if you are drinking it for health.
 
-## 4. In my kitchen: washing, zesting, freezing
+## 4. How do you wash, zest and freeze lemons for later?
 
 If you decide to use the peel, the first obstacle is wax. Imported lemons are often coated to extend shelf life, and that coating ends up on your grater.
 
@@ -131,7 +131,7 @@ When zesting, stop before you reach the white pith. The yellow layer is fragrant
 
 Honestly, I switched from a microplane to a vegetable peeler. Thin strips of peel, then a knife, gave me less bitterness and far less wrist ache. Whatever tool you use, <strong>freeze the leftovers</strong>: press zest into a small bag, flatten it, and scrape out what you need. It keeps usable aroma for about three months.
 
-## 5. Cautions worth knowing
+## 5. When can lemon's acidity affect teeth or reflux?
 
 - **Enamel first.** Citric acid softens tooth enamel. Sipping lemon water all day, or brushing right after, does more damage than the vitamin C is worth. Use a straw, rinse with plain water, and wait 30 minutes to brush.
 - **Skip it on an empty stomach if you have reflux.** Lemon is acidic enough to trigger heartburn in people with GERD or gastritis. With meals is safer.
@@ -139,7 +139,7 @@ Honestly, I switched from a microplane to a vegetable peeler. Thin strips of pee
 - **The grapefruit warning does not transfer cleanly.** Grapefruit inhibits CYP3A4 and can raise blood levels of some drugs; lemon has far weaker clinical evidence for that interaction. Still, if you take daily medication and plan to drink lemon juice in quantity, mention it to a pharmacist rather than assuming.
 - **Quantity.** One to two lemons a day is plenty. More mostly buys stomach discomfort.
 
-## 6. Frequently asked questions
+## 6. Does lemon water deliver the same nutrients as eating the fruit?
 
 **Q1. Can I just eat lemon peel?**
 You can, but the quantity is self-limiting: peel is bitter and tough, so in practice it goes into zest, preserves or pickles rather than being eaten by the handful. Wash off wax first, and avoid the white pith when zesting.
@@ -149,6 +149,14 @@ No. A whole lemon yields 30–40 ml of juice, which is 12–15 mg of vitamin C �
 
 **Q3. Is lemon syrup healthier than lemon juice?**
 Not nutritionally. It is made by layering peel with roughly its own weight in sugar, so a tablespoon brings 8–10 g of sugar. You gain the peel's aroma and fiber, and you also gain the sugar — count both.
+
+## Where are the separate food records for lemon pulp and peel?
+
+Use the right USDA entry for zest or pulp. NIH vitamin C information and FDA washing advice answer questions the composition records cannot.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Lemons, raw, without peel (FDC 167746); Lemon peel, raw (FDC 167749)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {
@@ -183,7 +191,7 @@ Not nutritionally. It is made by layering peel with roughly its own weight in su
 }
 </script>
 
-## 7. What to pair it with
+## 7. What can a squeeze of lemon add to an iron-rich or savory meal?
 
 - **[Yuzu](/en/posts/yuzu-nutrition-benefits/):** a citrus with an even more aggressive peel aroma. A little lemon zest in yuzu tea sharpens the top note.
 - **[Quince](/en/posts/quince-nutrition-benefits/):** too astringent to eat raw, so it is always cooked. Lemon's acid pulls back quince's tannic edge in preserves.
@@ -198,7 +206,7 @@ Not nutritionally. It is made by layering peel with roughly its own weight in su
   </ul>
 </div>
 
-## 8. Bottom line
+## 8. When should a recipe call for lemon juice rather than zest?
 
 - Lemon flesh without peel: <strong>29 kcal, 53 mg vitamin C, 2.8 g fiber per 100 g</strong>.
 - Lemon peel: <strong>129 mg vitamin C, 10.6 g fiber, 130 mg calcium per 100 g</strong> — 2.4× and 3.8× the flesh.

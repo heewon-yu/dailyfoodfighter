@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Soy Milk Calories, Protein & How to Make It Safely"
+title: "Soy Milk at Home: Why Raw Soybeans Need to Be Boiled First"
 date: 2026-12-05 08:05:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat & Protein"
-tags: [High Protein, Cooking & Storage]
+tags: [Cooking & Storage, Food Safety]
 description: "Soy milk nutrition: one 200 ml glass is about 220 kcal with 18 g protein. Soak beans 8-12 hours and boil 20 minutes; raw soy lectins cause upset."
 permalink: /en/posts/soybean-nutrition-benefits/
 image: "/assets/images/soybean.jpg"
@@ -35,7 +35,7 @@ Now I boil a bag of beans on Sunday and freeze it, then blend a portion on weekd
 
 ---
 
-## 1. Why raw soybeans cannot go straight into the blender
+## 1. Why should you cook soybeans before using them for homemade soy milk?
 
 Soybeans contain <strong>phytohaemagglutinin (a lectin)</strong> and <strong>trypsin inhibitors</strong>. Both are proteins the bean uses to protect itself before sprouting. Eaten by people, they interfere with digestion and, in quantity, cause vomiting, diarrhoea and abdominal pain.
 
@@ -45,7 +45,7 @@ There is one more thing to skim off. Boiling beans throws up <strong>a white foa
 
 ---
 
-## 2. Setup: one cup of beans, three times the water
+## 2. How much soaking water do you need for a cup of soybeans?
 
 The base recipe is <strong>1 cup (150 g) of dry beans</strong>, which makes 500–600 ml of soy milk, or two or three bowls as a soup base.
 
@@ -58,7 +58,7 @@ I put them in water at night and boil in the morning. Hot water is a shortcut th
 
 ---
 
-## 3. Boiling: 20 minutes, skimming the foam
+## 3. What should you watch for when boiling and skimming soybeans?
 
 1. Put the soaked beans in a pan and <strong>cover with water.</strong>
 2. Bring to the boil over high heat. <strong>Skim off the foam as it rises.</strong>
@@ -71,7 +71,7 @@ If the smell bothers you, <strong>boil a piece of spring onion root or a strip o
 
 ---
 
-## 4. Blending: the water ratio sets the thickness
+## 4. How does the blending water determine the thickness of soy milk?
 
 If you cannot wait for them to cool, take them to lukewarm and blend. Boiling beans in a blender jug can deform it.
 
@@ -85,7 +85,7 @@ If the skins bother you, rub them off the boiled beans by hand. The colour light
 
 ---
 
-## 5. The last step that makes it taste of something
+## 5. What can you add to homemade soy milk for a less flat flavor?
 
 Blended beans alone are flat. Season <strong>just before drinking.</strong>
 
@@ -96,7 +96,7 @@ Blended beans alone are flat. Season <strong>just before drinking.</strong>
 
 ---
 
-## 6. Storage: three days cold, two weeks frozen
+## 6. How should you chill or freeze homemade soy milk?
 
 Homemade soy milk has no preservatives. <strong>Two to three days refrigerated</strong> is the limit.
 
@@ -107,7 +107,7 @@ Homemade soy milk has no preservatives. <strong>Two to three days refrigerated</
 
 ---
 
-## 7. What is in 100 g of raw soybeans
+## 7. What do raw soybean figures tell you about the beans, not the finished drink?
 
 The figures below are <strong>100 g of edible portion from USDA FoodData Central, "Soybeans, mature seeds, raw" (FDC 174270).</strong> Soy milk adds water, so the glass calculation is below the table.
 
@@ -157,7 +157,7 @@ The figures below are <strong>100 g of edible portion from USDA FoodData Central
 
 ---
 
-## 8. Drinking it for weight loss
+## 8. When does unsweetened soy milk fit into a weight-management plan?
 
 Soy milk is a good choice for protein and fullness. But following a "lost 3 kg on soy milk" story literally causes problems.
 
@@ -169,7 +169,7 @@ Soy milk is a good choice for protein and fullness. But following a "lost 3 kg o
 
 ---
 
-## 9. Frequently asked questions
+## 9. How can you reduce the raw-bean flavor in homemade soy milk?
 
 **Q1. Can I blend raw soybeans straight into soy milk?**
 <strong>No.</strong> Raw soybeans contain lectins and trypsin inhibitors that can cause vomiting, diarrhoea and stomach pain. Use beans boiled at least 20 minutes in boiling water. That is also why the beans for soy noodle broth are boiled.
@@ -179,6 +179,14 @@ One 200 ml glass from 50 g of beans is <strong>about 220 kcal and 18 g of protei
 
 **Q3. How long does homemade soy milk keep?**
 <strong>2–3 days refrigerated, two weeks frozen.</strong> It separates as it stands, so shake before drinking. A sour smell or bubbles means it has spoiled and should be thrown out.
+
+## What separates dry soybean composition from the numbers for soy milk?
+
+The raw and boiled bean entries are not a ready-made soy milk record. Use the Korean database to compare drinks and FDA for soy allergen information.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Soybeans, mature seeds, raw (FDC 174270); Soybeans, mature cooked, boiled, without salt (FDC 174271)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [FDA: what U.S. food allergy labels cover](https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know)
 
 <script type="application/ld+json">
 {
@@ -215,7 +223,7 @@ One 200 ml glass from 50 g of beans is <strong>about 220 kcal and 18 g of protei
 
 ---
 
-## 10. What to eat alongside it
+## 10. What can you serve with homemade soy milk as part of a meal?
 
 - <strong>[Tofu](/en/posts/tofu-nutrition-benefits/):</strong> soy curded with a coagulant, for comparing protein per serving.
 - <strong>[Black soybeans](/en/posts/black-soybean-nutrition-benefits/):</strong> how soaking time changes with the variety of bean.
@@ -234,7 +242,7 @@ If you are replacing meals and want to see where your weight band sits, start wi
 
 ---
 
-## 11. The short version
+## 11. What are the key cooking and storage steps for a batch of soy milk?
 
 - Order: <strong>1 cup (150 g) dry beans → soak 8–12 hours → boil 20 minutes → blend with 500–800 ml of water</strong>.
 - <strong>Never blend raw beans.</strong> Lectins and trypsin inhibitors are only removed by adequate heat.

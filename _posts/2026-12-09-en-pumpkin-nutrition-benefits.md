@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Pumpkin vs Zucchini: Benefits, Calories & How to Store Them"
+title: "Pumpkin vs. Zucchini: How to Store Three Korean Squashes"
 date: 2026-12-09 05:50:00 +0900
-last_modified_at: 2026-12-09 06:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Vitamins & Minerals, Cooking & Storage]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Pumpkin has 26 kcal per 100 g, zucchini 17 kcal, but beta-carotene differs 25-fold. Korean squash types and their very different storage temperatures."
 permalink: /en/posts/pumpkin-nutrition-benefits/
 image: "/assets/images/pumpkin.jpg"

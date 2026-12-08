@@ -2,10 +2,10 @@
 layout: post
 title: "사과는 껍질째 먹어야 하는 이유와 세척법"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "과일"
-tags: [항산화, 장건강]
+tags: [조리·보관, 장건강]
 description: "사과 100g은 52kcal·식이섬유 2.4g·칼륨 107mg입니다. 펙틴과 폴리페놀은 껍질에 더 많아 껍질째 씻어 먹는 편이 유리하고, 아침·저녁보다 하루 총 섭취량이 혈당에 더 크게 작용합니다. 세척과 보관 요령까지 정리했습니다."
 permalink: /posts/apple-nutrition-benefits/
 image: "/assets/images/apple.jpg"

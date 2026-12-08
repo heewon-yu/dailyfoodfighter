@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Spanish Mackerel Calories, Omega-3 & Grilling"
+title: "Spanish Mackerel Prep: How to Tame the Smell Before Grilling"
 date: 2026-11-21 07:55:00 +0900
 lang: en
 category: "Seafood"
-tags: [Heart Health, High Protein]
+tags: [Cooking & Storage, Heart Health]
 description: "Spanish mackerel calories and benefits: 139 kcal, 19.3 g protein and 1 g EPA plus DHA per 100 g. Why grilled portions read higher, and histamine risk."
 permalink: /en/posts/spanish-mackerel-nutrition-benefits/
 image: "/assets/images/spanish-mackerel.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "0 g"
   sugarContent: "0 g"
   sodiumContent: "59 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/spanish-mackerel.jpg" alt="A whole fresh Spanish mackerel with silver-blue spotted skin resting on crushed ice with lemon slices and parsley" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Raw Spanish mackerel supplies 139 calories, 19.3 g of protein and 1 g of EPA plus DHA per 100 g. The same 100 g grilled reads 184 calories because water leaves and the flesh concentrates.*
@@ -33,7 +34,7 @@ Below are the USDA figures, the gap between raw and grilled, what 1 g of omega-3
 
 ---
 
-## 1. How Many Calories Are in Spanish Mackerel? (139 kcal per 100 g)
+## 1. What do fresh Spanish mackerel numbers say about protein and omega-3s?
 
 The values below describe **raw Spanish mackerel, edible portion**, from USDA FoodData Central (SR Legacy record 173673).
 
@@ -116,7 +117,7 @@ Spanish mackerel has a 56% waste rate — head, bones and viscera — so a 600 g
 
 ---
 
-## 2. Four Evidence-Based Findings
+## 2. How much of the evidence relates to Spanish mackerel itself?
 
 ### Is Spanish mackerel a protein food?
 
@@ -157,7 +158,7 @@ On mercury, Spanish mackerel sits low on the food chain and accumulates little. 
 
 ---
 
-## 3. Cooking Spanish Mackerel Without the Fishy Smell
+## 3. How can you grill Spanish mackerel without making it dry or overpowering?
 
 - **Brine it for 10 minutes.** A 3% salt solution (30 g salt per liter of water) pulls blood and surface slime out of the flesh and firms it. Pat completely dry before cooking.
 - **Start skin-side down in a dry pan.** The skin releases its own fat within three minutes. Press gently with a spatula so the skin stays flat and crisp.
@@ -169,7 +170,7 @@ On mercury, Spanish mackerel sits low on the food chain and accumulates little. 
 
 ---
 
-## 4. Who Should Be Careful With Spanish Mackerel?
+## 4. Which Spanish mackerel safety questions depend on species and handling?
 
 - **Anyone handling a scombroid fish.** Keep it cold from purchase to pan. Reject fish with dull eyes, soft flesh or a sour smell, and never leave it in a warm car.
 - **People with fish allergy.** Parvalbumin is the main fish allergen and steaming fish can trigger reactions through inhaled vapor. Avoid the species entirely if you react to other fish.
@@ -181,7 +182,7 @@ On mercury, Spanish mackerel sits low on the food chain and accumulates little. 
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. What goes into deciding whether a Spanish mackerel is fresh enough to cook?
 
 **Q1. How much Spanish mackerel should I eat?**  
 **About 100 g per serving, two to three times a week.** One 100 g serving gives 139 calories, 19.3 g of protein and roughly 1 g of EPA plus DHA. Rotate it with salmon, sardines or mackerel so the omega-3 intake stays consistent.
@@ -194,7 +195,7 @@ On mercury, Spanish mackerel sits low on the food chain and accumulates little. 
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What sides work with the oily flavor of Spanish mackerel?
 
 - **[Radish](/en/posts/radish-nutrition-benefits/):** the classic Korean braise. Radish absorbs soy sauce and releases water and potassium, so the fish tastes seasoned while carrying less sodium. Add 100 g of radish per serving.
 - **[Mackerel](/en/posts/mackerel-nutrition-benefits/):** the other oily fish in the same family, with 1.5–1.8 g of EPA plus DHA per 100 g and more fat. Alternating the two across the week covers omega-3 without monotony.
@@ -211,7 +212,7 @@ On mercury, Spanish mackerel sits low on the food chain and accumulates little. 
 
 ---
 
-## 7. Key Takeaways
+## 7. Which Spanish mackerel cooking choices matter most for texture?
 
 - Raw Spanish mackerel is **139 calories, 19.3 g protein, 6.3 g fat and about 1.3 g of EPA plus DHA** per 100 g.
 - Korean tables record **112 calories and 2.9 g fat** for a leaner sample; both are valid, and November fish sit nearer the higher end.
@@ -220,6 +221,15 @@ On mercury, Spanish mackerel sits low on the food chain and accumulates little. 
 - As a scombroid fish it can form **histamine** if it is not kept cold; cooking does not destroy it.
 - **Mercury is low** compared with large tuna, so it fits a varied two-fish-meals-a-week pattern, pregnancy included.
 - Braises and salted preparations, not the fish, are where the **sodium** comes from.
+
+## Which source identifies the species known as samchi in Korea?
+
+Korea's fisheries entry identifies samchi as Scomberomorus niphonius. Do not substitute a different species called Spanish mackerel for the nutrient table.
+
+- [Korea NIFS: the Korean samchi species record](https://www.nifs.go.kr/portal/bt/frctA/actionSpeciesSearchView.do?taxonId=11724)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- [NIH Office of Dietary Supplements: omega-3 fatty acids](https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/)
 
 <script type="application/ld+json">
 {

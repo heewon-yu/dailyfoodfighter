@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Quince Benefits, Calories & Why Cook It"
+title: "Quince Tea: Why the Fruit Is Usually Cooked First"
 date: 2026-11-26 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
-tags: [Vitamins & Minerals, Cooking & Storage]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Quince benefits and calories: 57 kcal, 15 mg vitamin C and 1.9 g fiber per 100 g, but eaten cooked. What the peel, boiling and sugar really change."
 permalink: /en/posts/quince-nutrition-benefits/
 image: "/assets/images/quince.jpg"
@@ -34,7 +34,7 @@ The practical questions people ask are narrow: <strong>“Is quince healthy?”<
 
 ---
 
-## 1. Quince Nutrition Facts (per 100 g)
+## 1. What does raw quince contribute before sugar or syrup is added?
 
 Values below are from the USDA FoodData Central SR Legacy entry for raw quinces (FDC 168163), edible portion.
 
@@ -96,7 +96,7 @@ A cup of quince tea and 100 g of raw quince carry similar calories, but the tea 
 
 ---
 
-## 2. Four Evidence-Based Health Points
+## 2. Which qualities of quince come from pectin and other plant compounds?
 
 ### Vitamin C: modest in the fruit, minimal in the tea
 
@@ -132,7 +132,7 @@ Red flags that mean the tea is not the answer: a cough lasting more than three w
 
 ---
 
-## 3. Prep, Cooking and Eating Guide
+## 3. Why is quince usually poached or cooked instead of eaten raw?
 
 - <strong>Scrub the fuzz off, do not peel.</strong> Quince skin carries a sticky wax layer that traps dust. Rub with baking soda or coarse salt, then rinse well. Keeping the skin keeps the polyphenols.
 - <strong>Remove seeds and the core entirely.</strong> Quince seeds contain amygdalin, the cyanogenic glycoside also found in apple and apricot seeds, and they taste bitter. Cut around the core rather than scooping after slicing.
@@ -145,7 +145,7 @@ Red flags that mean the tea is not the answer: a cough lasting more than three w
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. Which parts of a quince need to be removed before cooking?
 
 - <strong>Diabetes and blood sugar:</strong> quince tea and paste are sugary drinks and preserves. One cup carries about 10 g of sugar; three cups, about 30 g, or 60% of the 50 g added-sugar budget for a 2,000-calorie diet.
 - <strong>Seeds:</strong> remove them. Amygdalin releases cyanide when metabolized, and while a few accidentally swallowed seeds are not dangerous, they should never be crushed into a preserve.
@@ -157,7 +157,7 @@ Red flags that mean the tea is not the answer: a cough lasting more than three w
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Why does quince sometimes turn pink as it cooks?
 
 **Can you eat quince raw?**  
 Technically yes, but the flesh is hard, sour and astringent, so raw quince is rarely eaten. If you try it, remove the seeds and core and slice it very thin. Most quince is cooked into paste, tea, chutney or poached desserts.
@@ -167,6 +167,14 @@ Using a 1:1 fruit-to-sugar preserve, one tablespoon (about 20 g) contains roughl
 
 **Does quince tea help a cough?**  
 Warm quince tea soothes a sore throat mainly by hydrating the mucosa; no human trial shows that quince itself treats a cough. Seek medical care if a cough lasts more than three weeks, or comes with breathlessness, blood in the sputum or a persistent fever.
+
+## What sources describe raw quince and added sugar in the finished recipe?
+
+The USDA record is raw quince. Added sugar in a poaching syrup is a separate number; a cooked recipe is not interchangeable with the raw comparison.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Quinces, raw (FDC 168163)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/)
+- [FDA: added sugars on the Nutrition Facts label](https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label)
 
 <script type="application/ld+json">
 {
@@ -203,7 +211,7 @@ Warm quince tea soothes a sore throat mainly by hydrating the mucosa; no human t
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which foods work with tart cooked quince?
 
 - **[Yuzu](/en/posts/yuzu-nutrition-benefits/):** both are late-autumn fruits whose peel carries the aroma and polyphenols. Mixing a little yuzu preserve into quince tea brightens the flavor but adds sugar; for a low-sugar version, steep dried quince with a strip of fresh yuzu peel instead.
 - **[Asian Pear](/en/posts/asian-pear-nutrition-benefits/):** pear brings water and potassium, quince brings acid and pectin. Simmered together they make a traditional soothing drink that needs no added sugar.
@@ -219,7 +227,7 @@ Warm quince tea soothes a sore throat mainly by hydrating the mucosa; no human t
 
 ---
 
-## 7. Key Takeaways
+## 7. When does quince need a long poach rather than a quick bake?
 
 - Raw quince is **57 kcal, 15 mg vitamin C, 1.9 g fiber, 197 mg potassium and 0.13 mg copper (14% DV)** per 100 g.
 - Korean *mogwa* tables list **78 kcal and 81 mg vitamin C** because they describe a related species measured decades ago. Treat the true value as a range.

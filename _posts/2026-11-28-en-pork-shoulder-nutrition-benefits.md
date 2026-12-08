@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Pork Shoulder Calories, Protein & Belly Swap"
+title: "Pork Shoulder vs. Belly: What a 150 g Swap Changes"
 date: 2026-11-28 08:10:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat & Protein"
 tags: [High Protein, Cooking & Storage]
@@ -30,7 +30,7 @@ Pork belly is the cut that defines a barbecue night, but it is not the cut that 
 
 I started buying both together out of thrift, not nutrition. A shoulder steak was cheaper per 100 g, so half the tray became shoulder. What I noticed after a few weeks was not the price but the morning after: the shoulder nights sat lighter. That is the kind of impression that deserves a calculation rather than a feeling, so I ran the numbers.
 
-## 1. First, the labels
+## 1. Which pork shoulder cuts are sold under different names?
 
 In Korea the cut is registered as <strong>moksim</strong> (목심), with <em>moksimsal</em> as the sub-cut name; <em>moksal</em> is the everyday word butchers and shoppers use. Under US butchery it maps loosely onto the shoulder family — blade, Boston butt, pork shoulder steak. Labels matter because "pork shoulder" in a US supermarket often means a roast for pulling, not a steak for grilling.
 
@@ -39,7 +39,7 @@ Two traps worth knowing:
 - **"Ogyeopsal" is not an official cut name** in Korea's meat labelling standard. Shops use it differently, so ask whether skin is attached rather than trusting the word.
 - **Fat is trimmed at the shop, not in the table.** Two pieces labelled identically can differ by 20–30 kcal per 100 g depending on how much of the outer fat cap was left on.
 
-## 2. Nutrition facts (per 100 g, raw)
+## 2. What do the raw pork shoulder figures cover before fat cooks out?
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ Two traps worth knowing:
 
 **How to read the table.** A 100 g piece is one thick steak, about 1.5 cm. A restaurant portion of 150–200 g means one and a half to two times these numbers. Note also that protein at 17.18 g per 100 g is higher than pork belly's 13.9 g — leaner meat means the protein is packed more densely.
 
-## 3. The 150 g comparison that actually matters
+## 3. What changes if you replace 150 g of pork belly with shoulder?
 
 These are the numbers I keep coming back to. Both are grilled in a pan, both at 150 g, which is a realistic single serving.
 
@@ -77,7 +77,7 @@ Three things stand out:
 - **More protein from the leaner cut.** 24.06 g against 22.78 g per 100 g. You are not trading protein away for fat.
 - **Tenderloin goes further still**, at 258 kcal for 150 g, but it is so lean that people expecting a fatty, juicy bite are usually disappointed. Shoulder is the compromise most people can actually keep eating.
 
-## 4. Why cooked pork reads higher per 100 g
+## 4. Why do cooked pork shoulder figures look higher per 100 g?
 
 Here is a puzzle that trips up calorie counting. Raw shoulder is 227 kcal per 100 g; grilled, 264; boiled, 282. Cooking does not add energy.
 
@@ -93,7 +93,7 @@ The practical consequence: pick one basis and stay on it. Weigh raw meat at the 
 
 Boiled pork reading highest of all is the same illusion — plus a genuine trade. Boiling renders fat into the liquid, so if you skim it off, actual intake drops below grilling. Korea's National Institute of Animal Science measured firmness too: boiled belly was 71.5% less firm than grilled, boiled shoulder 63.3% less. If chewing is a concern, simmering is the gentler method.
 
-## 5. Buying, grilling, storing
+## 5. How do you buy, grill and keep thicker cuts of pork shoulder?
 
 **Buying.** Look at the cross-section, not just the label. Good shoulder has fat threaded through the muscle in thin veins; a thick white cap along one edge means a fattier piece. Colour should be pink-red and the surface should look moist, not pooled with liquid. A 1.2–1.5 cm steak is the sweet spot — thinner dries out, thicker burns outside before the centre is done.
 
@@ -103,7 +103,7 @@ Boiled pork reading highest of all is the same illusion — plus a genuine trade
 
 **Storing.** Refrigerate 2–3 days. Freeze in portions — a piece thawed and refrozen loses juice and picks up off-flavours. Thaw overnight in the fridge; room-temperature thawing warms only the surface, which is where bacteria grow.
 
-## 6. Cautions
+## 6. Which cooking and serving choices matter for safer pork shoulder?
 
 - **Leaner is not free.** Shoulder still carries 16.36 g of fat per 100 g. Portion, not the cut name, decides the total: 100–150 g per meal is realistic.
 - **Cured products are a different food.** Shoulder bacon, sausage and smoked shoulder carry far more sodium and fat than the raw cut in this table.
@@ -111,7 +111,7 @@ Boiled pork reading highest of all is the same illusion — plus a genuine trade
 - **Seasoning can undo the swap.** A 330 kcal saving disappears behind salty dipping sauce and rice. Garlic, pepper and herbs carry the flavour with far less sodium.
 - **Kidney disease or gout:** 17–24 g protein per 100 g is substantial. Set portions with your clinician.
 
-## 7. Frequently asked questions
+## 7. Can a leaner pork shoulder cut still work in a belly recipe?
 
 **Q1. Are moksal and moksim different cuts?**
 No — same cut. Moksim is the official Korean cut name; moksal is the everyday term. The sub-cut label reads moksimsal. If you cannot find "moksal" on a package, look for "moksim."
@@ -121,6 +121,15 @@ Yes, both raw and cooked. Grilled, shoulder has 24.06 g protein per 100 g agains
 
 **Q3. Is boiled pork lower in calories?**
 Per 100 g of cooked meat, boiled shoulder reads 282 kcal against 264 for grilled, because more water is driven out. But boiling renders fat into the broth — skim it and your actual intake can end up lower than grilling.
+
+## How do the official sources define and classify pork shoulder?
+
+Whole shoulder contains different amounts of lean and fat from a trimmed slice. The storage and temperature tables use categories independent of nutrient figures.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Pork, fresh, shoulder, whole, separable lean and fat, raw (FDC 167843)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: refrigerator and freezer storage charts](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [USDA AMS: fresh pork cut specifications](https://www.ams.usda.gov/sites/default/files/media/IMPS_400_Fresh_Pork%5B1%5D.pdf#page=24)
 
 <script type="application/ld+json">
 {
@@ -155,7 +164,7 @@ Per 100 g of cooked meat, boiled shoulder reads 282 kcal against 264 for grilled
 }
 </script>
 
-## 8. What to serve with it
+## 8. What can you serve with grilled pork shoulder to balance a fatty cut?
 
 - **[Pork belly](/en/posts/pork-belly-nutrition-benefits/):** the same animal, a different fat profile. Buying both and mixing them keeps flavour high and the total moderate.
 - **[Pork tenderloin](/en/posts/pork-tenderloin-nutrition-benefits/):** the leanest option, at 172 kcal per 100 g grilled. Better for a weekday stir-fry than for a grill night.
@@ -170,7 +179,7 @@ Per 100 g of cooked meat, boiled shoulder reads 282 kcal against 264 for grilled
   </ul>
 </div>
 
-## 9. Bottom line
+## 9. When is shoulder a better choice than pork belly?
 
 - Raw pork shoulder: <strong>236 kcal, 17.18 g protein, 17.99 g fat, 6.24 g saturated fat per 100 g</strong> (USDA FDC 167843).
 - Raw pork belly at the same weight: about <strong>372 kcal and 33.31 g fat</strong> — 1.6× the calories.

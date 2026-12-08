@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Minari Benefits, Calories & Blanching Time"
+title: "Minari Blanching: What a 30-Second Dip Does to the Stems"
 date: 2026-12-01 07:56:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Vitamins & Minerals, Cooking & Storage]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Minari benefits and calories: 18 kcal and 280 mg potassium per 100 g. Blanch 20-30 seconds; at one minute the aroma fades and vitamin C drops."
 permalink: /en/posts/minari-nutrition-benefits/
 image: "/assets/images/minari.jpg"
@@ -33,7 +33,7 @@ So this piece is not about "the benefits of minari." It is about <strong>one var
 
 ---
 
-## 1. What 100 g of minari actually holds
+## 1. What does 100 g of raw minari contribute before blanching?
 
 Minari (*Oenanthe javanica*) is known in English as water dropwort or water celery. It grows in shallow water, has hollow stems and a flavor somewhere between parsley, celery and a pine forest. In Korea it is a winter vegetable, in season from December to March.
 
@@ -72,7 +72,7 @@ Cooking changes the numbers sharply. The 2017 edition lists blanched minari at 2
 
 ---
 
-## 2. The thirty-second window
+## 2. What happens to minari's aroma and crunch in a brief blanch?
 
 Blanching minari is not a continuum. It has stages, and they are short.
 
@@ -98,7 +98,7 @@ A Korean study comparing ordinary blanching with low-moisture cooking (minimal w
 
 ---
 
-## 3. The order of operations
+## 3. In what order should you wash, trim and blanch minari?
 
 Temperature gets the attention; sequence does most of the work.
 
@@ -112,7 +112,7 @@ Temperature gets the attention; sequence does most of the work.
 
 ---
 
-## 4. Raw or cooked? The freshwater rule
+## 4. Why should the growing water affect whether you eat minari raw?
 
 Minari grows in paddies and wet fields, which makes it a freshwater vegetable, and freshwater vegetables carry a specific risk.
 
@@ -125,7 +125,7 @@ The aroma itself comes from <strong>terpenes such as pinene and myrcene</strong>
 
 ---
 
-## 5. Buying and storing
+## 5. How should you choose and keep fresh minari stems?
 
 Winter minari is usually grown in flooded greenhouses, so the stems are slender and tender and the aroma is milder than the spring field crop. If you want a stronger flavor, choose bunches with darker leaves and thicker stems.
 
@@ -138,7 +138,7 @@ Storage is short and simple. Do not wash it first; wrap in newspaper or paper to
 
 ---
 
-## 6. Who should be careful
+## 6. Who should be especially cautious about raw freshwater greens such as minari?
 
 - <strong>Reduced kidney function.</strong> 280 mg of potassium per 100 g is not trivial, and juiced minari concentrates it. If you are on a potassium restriction, skip the juice.
 - <strong>Sensitive stomachs.</strong> Minari is cooling in the traditional sense and mildly irritating raw. Cooked and warm is gentler than cold juice on an empty stomach.
@@ -148,7 +148,7 @@ Storage is short and simple. Do not wash it first; wrap in newspaper or paper to
 
 ---
 
-## 7. Frequently asked questions
+## 7. Can you use the stems of minari as well as the leaves?
 
 **Q1. How long should I blanch minari?**
 Twenty to thirty seconds in boiling water. With a pinch of salt, twenty is enough. Past one minute the aroma is roughly halved; at three minutes the vitamin C is nearly gone. For soups, skip blanching and add the stems in the last 30 seconds.
@@ -158,6 +158,15 @@ It is a freshwater vegetable, so cooking is the safer default. Liver flukes, sil
 
 **Q3. How long does minari keep?**
 Three to five days wrapped in newspaper in the refrigerator, unwashed. After a week the leaves yellow and the stems soften. Standing the roots in water extends it by about three days. Blanched minari keeps 2–3 days once squeezed dry, and freezes well if blanched first.
+
+## Where can you verify Korean minari records and freshwater-plant precautions?
+
+The Korean record describes raw water dropwort. The cooking experiment and CDC freshwater-plant warning answer separate questions about nutrient retention and safety. Do not eat wild or unverified freshwater greens raw.
+
+- [Korea RDA: raw wild water dropwort composition record](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/detail?customQnt=100&fdNm=%EB%AF%B8%EB%82%98%EB%A6%AC&fdNms=%EB%AF%B8%EB%82%98%EB%A6%AC%2C+%EB%8F%8C%EB%AF%B8%EB%82%98%EB%A6%AC%2C+%EC%83%9D%EA%B2%83&foodCodes=F0770020000a&onCuntNtkQntAt=&reformNo=-1)
+- [CDC: Fasciola exposure through raw aquatic plants](https://www.cdc.gov/liver-flukes/fasciola/)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
+- [Laboratory study: vitamin retention after cooking selected vegetables](https://pmc.ncbi.nlm.nih.gov/articles/PMC6049644/)
 
 <script type="application/ld+json">
 {
@@ -194,7 +203,7 @@ Three to five days wrapped in newspaper in the refrigerator, unwashed. After a w
 
 ---
 
-## 8. What to cook it with
+## 8. What can you serve with minari to keep its aroma noticeable?
 
 - <strong>[Pork belly](/en/posts/pork-belly-nutrition-benefits/):</strong> the classic pairing. The fat needs the acidity and aroma, and the potassium offsets the salt in the marinade. Grill the pork, then lay raw minari on top so the residual heat only wilts it.
 - <strong>[Manila clams](/en/posts/manila-clam-nutrition-benefits/):</strong> a clean, briny broth. Cook the clams first; add minari 30 seconds before turning off the heat.
@@ -211,7 +220,7 @@ If you want to see what a 200 g bunch costs you in calories and protein rather t
   </ul>
 </div>
 
-## 9. The short version
+## 9. When should you choose fully cooked minari over a raw garnish?
 
 - Raw minari: <strong>18 kcal, 1.69 g protein, 2.4 g fiber, 280 mg potassium and 11.5 mg vitamin C per 100 g</strong>.
 - Blanch <strong>20–30 seconds</strong>. At one minute the aroma halves; at three minutes the vitamin C is gone — blanched minari is listed at 2 mg per 100 g.

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Anchovy Benefits, Calories & Calcium in Broth"
+title: "Anchovies in Broth: Where the Calcium Goes"
 date: 2026-11-19 08:00:00 +0900
 lang: en
 category: "Seafood"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "0 g"
   sugarContent: "0 g"
   sodiumContent: "104 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/anchovy.jpg" alt="A bowl of small dried anchovies beside a dish of glazed stir-fried anchovies with sesame and chili" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Raw European anchovy carries 131 calories, 20.4 g protein and about 1.45 g of EPA plus DHA per 100 g. Dried anchovies concentrate the same nutrients roughly fivefold — and the sodium and purines with them.*
@@ -33,7 +34,7 @@ The questions readers ask most: **how much protein and omega-3 does an anchovy a
 
 ---
 
-## 1. How Many Calories Are in an Anchovy? (131 kcal per 100 g)
+## 1. How do fresh or dried anchovy figures translate to a serving?
 
 The values below describe **raw European anchovy, edible portion**, from USDA FoodData Central.
 
@@ -91,7 +92,7 @@ The 15-gram side dish is the interesting one: 45 calories, 8.9 g of protein — 
 
 ---
 
-## 2. Four Evidence-Based Benefits
+## 2. What nutrients do whole anchovies offer that stock alone may not?
 
 ### Is anchovy calcium actually absorbed?
 
@@ -133,7 +134,7 @@ If you have gout or elevated uric acid, the sensible rules are: keep anchovy as 
 
 ---
 
-## 3. How to Buy, Prepare and Store Anchovies
+## 3. How do you clean dried anchovies and store them for broth?
 
 - **For stock, choose the right size.** Large dried anchovies give a cleaner, deeper broth; small ones release more bitterness and soften faster. Remove heads and guts for a sweeter stock.
 - **Simmer 10–15 minutes, then keep the fish.** Longer boiling extracts more umami but no more calcium. Chop the strained anchovies back into the dish or reserve them for a braise.
@@ -144,7 +145,7 @@ If you have gout or elevated uric acid, the sensible rules are: keep anchovy as 
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When should you pay attention to sodium or purines in anchovies?
 
 - **Gout and hyperuricemia.** Dried anchovies are among the highest-purine foods measured at 1,109 mg per 100 g. Avoid eating them by the handful; a small amount of stock is a different matter.
 - **Sodium.** Canned anchovies carry 3,668 mg per 100 g and dried anchovies 2,180 mg — over the entire daily recommended limit in 100 g. Rinse, drain, and use them as seasoning rather than protein.
@@ -156,7 +157,7 @@ If you have gout or elevated uric acid, the sensible rules are: keep anchovy as 
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Does straining the anchovies out of stock leave their calcium behind?
 
 **Q1. How much anchovy should I eat per day?**  
 As a **seasoning or side dish, 10–15 g of dried anchovy** is a reasonable daily amount, giving 30–45 calories, 6–9 g protein, 210–313 mg calcium and 220–327 mg sodium. For fresh fish, a 100 g serving is a standard portion with 131 calories and 1.45 g of omega-3s.
@@ -169,7 +170,7 @@ As a **seasoning or side dish, 10–15 g of dried anchovy** is a reasonable dail
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which foods go well with the strong flavor of anchovy broth?
 
 - **[Radish](/en/posts/radish-nutrition-benefits/):** Radish and anchovy form the base of Korean soup stock. The radish's acids and enzymes temper the fishy note, and the anchovy supplies the calcium (2,088 mg per 100 g dried) that radish lacks entirely.
 - **[Mackerel](/en/posts/mackerel-nutrition-benefits/):** Both are small, oily, low-mercury fish. Mackerel offers a larger serving of omega-3s per portion; anchovy offers more calcium because it is eaten whole.
@@ -186,13 +187,21 @@ As a **seasoning or side dish, 10–15 g of dried anchovy** is a reasonable dail
 
 ---
 
-## 7. Bottom Line
+## 7. Which should you choose: eating anchovies or cooking with their stock?
 
 - Raw anchovy is **131 calories, 20.4 g protein, 1.45 g EPA+DHA and 147 mg calcium per 100 g** — exceptional nutrient density per calorie.
 - The form decides the numbers: **dried anchovy reaches 59 g protein and 2,088 mg calcium per 100 g**, canned brings 3,668 mg sodium, and fresh sits in between.
 - Anchovy stock carries **flavor, not calcium**. Keep the strained fish and eat it.
 - Dried anchovy is one of the highest measured purine foods at **1,109 mg per 100 g**, but 5 g of stock is only about 55 mg. Gout risk comes from bulk portions, not seasoning.
 - A practical daily portion is **10–15 g dried or 100 g fresh**; rinse canned anchovies and freeze dried ones to control sodium and rancidity.
+
+## Which references keep fresh anchovy and dried-anchovy broth separate?
+
+USDA's European anchovy is only a raw comparison. The Korean fisheries table covers locally eaten forms; sodium needs a separate product or recipe check.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Fish, anchovy, european, raw (FDC 174182)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
 
 <script type="application/ld+json">
 {

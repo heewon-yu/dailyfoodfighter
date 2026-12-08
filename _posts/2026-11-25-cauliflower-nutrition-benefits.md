@@ -2,10 +2,10 @@
 layout: post
 title: "콜리플라워는 삶는 시간에 따라 영양이 달라진다"
 date: 2026-11-25 07:45:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [항산화, 조리·보관]
+tags: [조리·보관, 항산화]
 description: "콜리플라워 생것 100g은 27kcal·식이섬유 4.6g·비타민C 33mg입니다. 20분 조리 조건에서 설포라판은 삶으면 76.2%, 찌면 66.1% 줄었다는 연구가 있어 조리 시간을 짧게 가져가는 편이 좋습니다."
 permalink: /posts/cauliflower-nutrition-benefits/
 image: "/assets/images/cauliflower.jpg"

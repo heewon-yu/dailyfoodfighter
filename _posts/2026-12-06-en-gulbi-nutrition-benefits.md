@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Gulbi (Dried Corvina) Benefits, Calories & Storage"
+title: "Gulbi (Dried Croaker): How to Portion and Freeze It on Arrival"
 date: 2026-12-06 06:15:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
 tags: [Cooking & Storage, Food Safety]
@@ -37,7 +37,7 @@ The questions people search are <strong>"how to store gulbi," "how long can you 
 
 ---
 
-## 1. The day it arrives: leave the vacuum pack sealed
+## 1. What should you check when a pack of gulbi first arrives?
 
 Gulbi usually arrives vacuum-packed. <strong>Open only what you will eat and freeze the rest in its packaging</strong> — that keeps longest, because with no oxygen, fat oxidation is slow.
 
@@ -48,7 +48,7 @@ Gulbi usually arrives vacuum-packed. <strong>Open only what you will eat and fre
 
 ---
 
-## 2. Portioning: two fish, no air, and a date
+## 2. How can you portion gulbi before freezing it?
 
 Freezing, thawing and refreezing costs you most of the flavour, so <strong>freeze only what you will eat at a time.</strong>
 
@@ -62,7 +62,7 @@ Freezing, thawing and refreezing costs you most of the flavour, so <strong>freez
 
 ---
 
-## 3. Defrosting: 4–6 hours in the fridge, 20 minutes in cold water
+## 3. How do refrigerator and cold-water thawing compare for gulbi?
 
 The best method is <strong>moving it to the fridge the day before.</strong> Two fish take 4–6 hours to thaw through.
 
@@ -73,7 +73,7 @@ The best method is <strong>moving it to the fridge the day before.</strong> Two 
 
 ---
 
-## 4. Before grilling: do not soak it
+## 4. When does gulbi need a quick rinse instead of a soak?
 
 Gulbi is already salted and dried, so <strong>soaking it before grilling is a bad idea.</strong> The flesh takes up water, the outside will not brown and the inside goes mushy; you end up grilling longer for a flatter taste.
 
@@ -84,7 +84,7 @@ Gulbi is already salted and dried, so <strong>soaking it before grilling is a ba
 
 ---
 
-## 5. Grilling: 6–8 minutes over low heat
+## 5. How do you grill gulbi without drying out the flesh?
 
 1. Put <strong>a thin film</strong> of oil in the pan. The fish has its own fat; more oil makes it greasy.
 2. Heat to <strong>between low and medium</strong> and lay it in skin side down.
@@ -96,7 +96,7 @@ An air fryer takes <strong>8–10 minutes at 180 °C</strong>, turned once. A gr
 
 ---
 
-## 6. Raw croaker and gulbi are different numbers
+## 6. Why are fresh yellow croaker figures not the same as salted gulbi figures?
 
 The figures below are <strong>100 g of edible portion from the National Institute of Fisheries Science standard seafood composition table, "croaker, yellow croaker, flesh, raw."</strong> Gulbi has salt and drying on top, so it does not belong in the same column.
 
@@ -137,7 +137,7 @@ The figures below are <strong>100 g of edible portion from the National Institut
 
 ---
 
-## 7. White powder: salt or mould
+## 7. How can you distinguish salt on gulbi from possible mould?
 
 When white powder appears on gulbi, most people assume the worst and throw it out. In fact <strong>much of it is salt.</strong> During drying, salt and amino acids migrate to the surface and crystallise.
 
@@ -148,7 +148,7 @@ When white powder appears on gulbi, most people assume the worst and throw it ou
 
 ---
 
-## 8. Who should be careful
+## 8. Who should watch gulbi portions because of salt or fish bones?
 
 - <strong>Sodium:</strong> gulbi is a salted food. Two fish at one meal pushes sodium up appreciably. On days you eat it, go easy on soup.
 - <strong>Managing blood pressure,</strong> the practical approach is to lighten the other side dishes on the same day.
@@ -158,7 +158,7 @@ When white powder appears on gulbi, most people assume the worst and throw it ou
 
 ---
 
-## 9. Frequently asked questions
+## 9. What signs mean gulbi should be discarded?
 
 **Q1. How long can gulbi stay in the freezer?**
 <strong>3–6 months.</strong> Portion two or three fish into an air-pressed zip bag and keep at −18 °C or below. Past six months the fat oxidises and grilling gives a fishy oil smell. Never refreeze thawed gulbi.
@@ -168,6 +168,16 @@ When white powder appears on gulbi, most people assume the worst and throw it ou
 
 **Q3. Should I soak gulbi before grilling?**
 <strong>No.</strong> It is already salted and dried, so soaking makes the flesh soggy and stops the surface browning. If the product is very salty, soak 10 minutes, dry it thoroughly and grill over low heat.
+
+## What do yellow croaker records and official thawing rules actually cover?
+
+The Korean fisheries book describes yellow croaker as a food and gives preparation context. Salt and water content in gulbi depend on how it was cured. **Thawing safety:** If reduced-oxygen-packaged fish is labeled to stay frozen until use, remove it from the vacuum pack before thawing it in the refrigerator. Follow the package instructions; two weeks is not a universal refrigerator limit.
+
+- [Korea NIFS: yellow croaker nutrition and cooking publication](https://www.nifs.go.kr/portal/pw/rschB/actionRsltPblcViewPopup.do?histSeq=9&rsltpubSeq=22314)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- [FDA Food Code supplement: thawing keep-frozen fish in reduced-oxygen packaging](https://www.fda.gov/media/183271/download?attachment=#page=24)
 
 <script type="application/ld+json">
 {
@@ -204,7 +214,7 @@ When white powder appears on gulbi, most people assume the worst and throw it ou
 
 ---
 
-## 10. What to eat alongside it
+## 10. Which low-salt sides work with salted gulbi?
 
 - <strong>[Hairtail](/en/posts/hairtail-nutrition-benefits/):</strong> how to keep a fish from sticking to the pan, which applies to gulbi exactly.
 - <strong>[Mackerel](/en/posts/mackerel-nutrition-benefits/):</strong> vitamin D in oily fish, for comparison with gulbi.
@@ -223,7 +233,7 @@ When you want grilled gulbi out rather than at home, <a href="/map/">the restaur
 
 ---
 
-## 11. The short version
+## 11. Which gulbi storage and cooking steps make the biggest difference?
 
 - Gulbi: <strong>portion and freeze the day it arrives</strong>. Open the vacuum pack only as far as you need.
 - <strong>Two or three fish, air pressed out, dated</strong>, at −18 °C or below, <strong>3–6 months</strong>.

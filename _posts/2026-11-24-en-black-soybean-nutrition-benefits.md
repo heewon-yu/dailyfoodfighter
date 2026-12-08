@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Black Soybean Benefits, Calories & Soaking"
+title: "Black Soybean Soaking: How to Cook the Beans and Keep Their Dark Skins"
 date: 2026-11-24 07:52:00 +0900
 lang: en
 category: "Protein"
-tags: [High Protein, Antioxidants]
+tags: [Cooking & Storage, High Protein]
 description: "Black soybean benefits and calories: 381 kcal, 36 g protein and 20.6 g fiber per 100 g dry, plus skin anthocyanins. Cooked weight matters."
 permalink: /en/posts/black-soybean-nutrition-benefits/
 image: "/assets/images/black-soybean.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "20.6 g"
   sugarContent: "7.0 g"
   sodiumContent: "1 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/black-soybean.jpg" alt="Glossy black soybeans in a dark ceramic bowl with a wooden scoop" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Dry black soybeans deliver 36 g of protein, 20.6 g of fiber and 1,800 mg of potassium per 100 g, with the green interior hidden under a black seed coat.*
@@ -35,7 +36,7 @@ Below is the composition of dry black soybeans, the conversion between dry and c
 
 ---
 
-## 1. How Many Calories Are in Black Soybeans? (381 kcal per 100 g)
+## 1. What does the dry black soybean table mean for a cooked portion?
 
 The values below describe **dry, mature black soybean seeds**, the form you buy and store. U.S. %DV follows FDA Daily Values for a 2,000-calorie diet; potassium and other minerals use the FDA's 4,700 mg potassium reference.
 
@@ -104,7 +105,7 @@ The practical takeaway: **30 g of dry beans in one meal delivers 10.8 g of prote
 
 ---
 
-## 2. Four Health Effects Backed by Evidence
+## 2. What is known about black soybean pigments, protein and fiber?
 
 ### Are black soybeans really better than yellow ones? (Cyanidin-3-glucoside)
 
@@ -149,7 +150,7 @@ One myth worth clearing: soy foods contain purines, but **epidemiological studie
 
 ---
 
-## 3. Preparation and Eating Guide for Better Digestion
+## 3. How should you soak and cook black soybeans for a tender center?
 
 - **Soak 8 hours in the refrigerator.** Three times the volume of water, overnight, cold — this leaches phytate and oligosaccharides, and prevents the sour fermentation that happens at room temperature in summer. **Discard the soaking water** and cook in fresh water.
 - **Boil 20–25 minutes after the boil starts, or 10 minutes in a pressure cooker.** Trypsin inhibitors are largely destroyed after 10 minutes at 100 °C. Skim the foam that rises; it carries saponins and a bitter edge.
@@ -162,7 +163,7 @@ One myth worth clearing: soy foods contain purines, but **epidemiological studie
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When can soy allergy or digestive discomfort affect black soybean portions?
 
 - **Always cook them.** Raw soybeans contain trypsin inhibitors and saponins that block protein digestion and can cause vomiting and abdominal pain. Black soybean milk must be boiled, not just blended.
 - **Soy allergy.** Soy is a major allergen. Hives, mouth itching or breathing difficulty means stop and seek care.
@@ -175,7 +176,7 @@ One myth worth clearing: soy foods contain purines, but **epidemiological studie
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Does the dark seed coat make black soybeans interchangeable with black beans?
 
 **Q1. How many black soybeans should I eat a day?**  
 **About 30 g dry — roughly 70 g cooked, or 100 beans.** That supplies 10.8 g of protein, 6.2 g of fiber and 2 mg of iron. Start at 15–20 g and build over two weeks. Going to 100 g dry in one day loads 381 kcal and 20.6 g of fiber at once, which most people cannot tolerate comfortably.
@@ -185,6 +186,14 @@ Protein, fiber and minerals are nearly identical. The difference is **anthocyani
 
 **Q3. Can you eat black soybeans raw or as unboiled milk?**  
 No. Trypsin inhibitors and saponins make raw beans indigestible and can cause cramping and vomiting. Black soybean milk must be **boiled after blending**. Boiling destroys the inhibitors, and blending whole beans keeps the anthocyanins and fiber that straining would discard.
+
+## How do the source databases distinguish black soybeans from generic soybeans?
+
+The U.S. entry covers mature soybeans generally, not a black-seeded cultivar. Use the Korean database to match a cultivar, and check soy allergy guidance separately.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Soybeans, mature seeds, raw (FDC 174270)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [FDA: what U.S. food allergy labels cover](https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know)
 
 <script type="application/ld+json">
 {
@@ -221,7 +230,7 @@ No. Trypsin inhibitors and saponins make raw beans indigestible and can cause cr
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which dishes make it easy to use cooked black soybeans?
 
 - **[Tofu](/en/posts/tofu-nutrition-benefits/):** the same bean, processed differently. Calcium salts used in setting raise tofu to 350 mg of calcium per 100 g, and phytate is reduced, so minerals are easier to absorb. Black soybean rice plus a tofu side covers protein and calcium in one meal.
 - **[Natto](/en/posts/natto-nutrition-benefits/):** fermentation breaks down the oligosaccharides that cause gas, making natto a gentler option for sensitive guts, with vitamin K2 and nattokinase added.
@@ -238,7 +247,7 @@ No. Trypsin inhibitors and saponins make raw beans indigestible and can cause cr
 
 ---
 
-## 7. Key Takeaways
+## 7. What matters most when cooking black soybeans from dry?
 
 - Dry black soybeans are **381 kcal, 36 g protein, 20.6 g fiber, 1,800 mg potassium and 6.8 mg iron** per 100 g.
 - The table describes **dry beans**. Cooked weight is two to two and a half times heavier, so 100 g cooked carries about 15 g of protein.

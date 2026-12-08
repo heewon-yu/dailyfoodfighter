@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "10 Low-GI Foods That Lower Blood Sugar"
+title: "Low-GI Foods: 10 Choices Ranked by Glycemic Load Too"
 date: 2026-11-16 08:06:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Blood Sugar, Cooking & Storage]
@@ -68,7 +68,7 @@ The ranking uses the international GI database (2008) and USDA nutrient data, ap
 
 ---
 
-## 1. Which foods raise blood sugar least? (GI and GL chart)
+## 1. Which foods in the chart have lower GI and glycemic load?
 
 | Food (per 100 g) | GI | GL per 100 g (approx.) |
 | :--- | :--- | :--- |
@@ -87,20 +87,20 @@ GL is calculated as GI × carbohydrate per 100 g ÷ 100, and each range multipli
 
 ¹ The international GI tables (Atkinson et al., 2021) list no measured value for these four vegetables: a GI test uses a 50 g carbohydrate load, which a food carrying 3–9 g per 100 g cannot supply. ² With no measurable GI, the table gives carbohydrate per 100 g instead of a GL.
 
-## 2. What is the difference between GI and GL?
+## 2. How does glycemic load account for portion size when GI does not?
 
 - **GI is speed; GL is total load.** Spinach carries only 3.6 g of carbohydrate per 100 g and has no measured GI, so its load stays under 1 whatever index is assumed. Sweet potato sits at GI 46–63 with 20 g of carbohydrate, pushing GL to 9–13.
 - **Keep single servings under GL 20.** A bowl of white rice (210 g, about 65 g carbohydrate) has a GL near 46. The same weight of cooked lentils lands around 13, roughly a quarter of the load.
 - **Low-GI foods still add up.** Avocado carries just 8.5 g of carbohydrate per 100 g with no measured GI, so even a whole 200 g fruit stays near a load of 2, but low-GI foods that are calorie dense, such as nuts, add energy quickly. The index never cancels the calorie count.
 
-## 3. Why does cooking change the GI?
+## 3. Why can the same starch show a different GI after cooking?
 
 - **Sweet potato is 45–55 boiled and 80–90 roasted.** Baking activates beta-amylase, which breaks starch into maltose, raising both sweetness and GI. Steam or boil it, and cool before eating to increase resistant starch.
 - **Legumes stay low even after boiling.** Chickpeas and lentils have a high amylose ratio and tough cell walls, so digestive enzymes have limited access. Canned chickpeas score similarly but carry sodium, so rinse them.
 - **Fruit rises as it ripens.** An under-ripe banana (GI ~42) sits well below a fully ripe one (GI 62). Berries and apples eaten with the skin keep fiber that slows sugar absorption, while juicing removes it.
 - **Vinegar and protein blunt the curve.** Taking a spoonful of vinegar or eating the protein portion first has been reported to lower the post-meal glucose curve, though the size of the effect varies by person.
 
-## 4. What meal order reduces blood sugar spikes?
+## 4. How might changing the order of foods in a meal affect glucose afterward?
 
 | Order | Eat first | Why it helps |
 | :--- | :--- | :--- |
@@ -110,14 +110,14 @@ GL is calculated as GI × carbohydrate per 100 g ÷ 100, and each range multipli
 
 This sequence follows small studies in which the same meal produced a lower post-meal rise when vegetables came first. People on diabetes medication should not replace treatment with meal order alone.
 
-## 5. What should you watch when choosing low-GI foods?
+## 5. Where can a low-GI label be misleading?
 
 - **Check potassium if you have kidney disease.** Spinach (558 mg) and avocado (485 mg) are high in potassium per 100 g, which matters if you are on a potassium-restricted diet.
 - **Keep vitamin K steady on warfarin.** Spinach, broccoli and kale are rich in vitamin K, and swinging intake destabilizes INR. Consistency in portion size is what counts.
 - **Low GI does not mean unlimited.** Nuts and avocado are calorie dense, and large legume portions cause bloating. One serving of legumes (100–150 g cooked) a day is a comfortable range.
 - **Test your own response.** A 2015 study in Cell showed individual glycemic responses to identical foods vary widely. The GI chart is a starting point; your two-hour post-meal reading is the final reference.
 
-## 6. Related ingredient guides
+## 6. Which ingredient guides explain how to cook the lower-GI foods in the chart?
 
 - **[Spinach](/en/posts/spinach-nutrition-benefits/)** — no measured GI (3.6 g carbohydrate), 23 kcal and 2.2 g fiber per 100 g.
 - **[Broccoli](/en/posts/broccoli-nutrition-benefits/)** — no measured GI (6.6 g carbohydrate), with 89.2 mg vitamin C and sulforaphane precursors.
@@ -133,7 +133,7 @@ This sequence follows small studies in which the same meal produced a lower post
 - **[Cherry](/en/posts/cherry-nutrition-benefits/):** a glycemic index of 22–46 puts cherries among the lowest-impact fruits on this list.
 - **[Persimmon](/en/posts/persimmon-nutrition-benefits/):** fresh fruit is far gentler than dried persimmon, which concentrates 30 g of sugar per 100 g.
 
-## 7. Frequently asked questions
+## 7. What can a GI chart tell you about mixed meals, and what can it not?
 
 **Q1. Which food lowers blood sugar fastest?**
 Food does not lower glucose; it slows the rise. Start with ingredients that carry only 3–9 g of carbohydrate per 100 g, such as spinach, broccoli and avocado, and move carbohydrates later in the meal.
@@ -143,6 +143,15 @@ Low-GI, low-GL fruit (strawberry 3.1, apple 5.0–6.1, kiwi 5.7–7.8) is rarely
 
 **Q3. If I eat rice, what should I pair it with?**
 Switch to mixed grains, eat vegetables and protein first, then the rice. The post-meal peak drops even with the same portion. Mixing lentils or chickpeas into rice at about 30 percent also lowers the GI.
+
+## Where are glycemic index measurements and carbohydrate guidance published?
+
+A food composition record has no GI reading. The cooking study and NIH meal-planning guidance explain why both preparation and amount matter.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt (FDC 173757)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Feeding study: cooking method and sweet potato glycemic index](https://pubmed.ncbi.nlm.nih.gov/22132322/)
+- [Systematic compilation of published glycemic index and glycemic load measurements](https://pubmed.ncbi.nlm.nih.gov/34258626/)
+- [NIH NIDDK: meal planning and carbohydrate for diabetes](https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes)
 
 <script type="application/ld+json">
 {

@@ -2,10 +2,10 @@
 layout: post
 title: "아스파라거스 조리 손실, 영양 지키는 순서"
 date: 2026-11-16 22:46:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [비타민·미네랄, 장건강]
+tags: [조리·보관, 비타민·미네랄]
 description: "아스파라거스 100g은 20kcal·엽산 52µg·식이섬유 2.1g입니다. 5~6줄기(100g)가 20kcal로, 프리바이오틱 이눌린과 글루타치온·아스파라긴산의 근거와 조리법을 정리했습니다."
 permalink: /posts/asparagus-nutrition-benefits/
 image: "/assets/images/asparagus.jpg"

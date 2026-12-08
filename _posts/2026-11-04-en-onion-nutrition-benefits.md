@@ -1,11 +1,11 @@
 ---
 layout: post
 lang: en
-title: "Onion Benefits, Calories & Raw vs Cooked"
+title: "Onion Raw vs. Cooked: What Happens to Quercetin?"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 category: "Vegetables"
-tags: [Antioxidants, Cooking & Storage]
+tags: [Cooking & Storage, Antioxidants]
 description: "Onion benefits and calories: 40 kcal, 1.7 g fiber and 7.4 mg vitamin C per 100 g. How cooking shifts quercetin, why soaking leaches it, and how to cut the bite."
 permalink: /en/posts/onion-nutrition-benefits/
 image: "/assets/images/onion.jpg"
@@ -31,7 +31,7 @@ Onions also deliver quercetin, a flavonoid studied for its absorption and metabo
 
 ---
 
-## 1. How Many Calories Are in Onions? (1.7 g fiber, 7.4 mg vitamin C per 100 g)
+## 1. What does 100 g of raw onion add to a recipe?
 
 The table refers to the edible portion of raw onion. A recipe with 200 g divided among four servings supplies about half the listed amounts of each nutrient per plate before cooking. Water loss and added fat can change the values per 100 g of the finished dish.
 
@@ -66,7 +66,7 @@ Onions vary enough in size that weight beats counting. These are USDA portion we
 
 ---
 
-## 2. What Are the Benefits of Onions? Four Evidence-Backed Effects
+## 2. Why do onion quercetin and fructans belong in different kinds of studies?
 
 ### ① Quercetin glycosides and absorption kinetics
 
@@ -86,7 +86,7 @@ Vitamin C supports the enzyme reactions involved in collagen production and impr
 
 ---
 
-## 3. Raw or Cooked Onion? How Quercetin Absorption Changes
+## 3. How do boiling, sautéing and oil affect onion quercetin?
 
 - **Raw for crunch and vitamin C.** Thinly sliced onion suits salads, sandwiches and toppings. Skipping prolonged heat helps retain heat-sensitive vitamin C. Slice just before serving if you want a crisp texture.
 - **Cooked for a milder flavour.** A short sauté over medium heat softens the onion without prolonged simmering. A five-cultivar study found that measured quercetin content differed after boiling, baking and sautéing. When boiling, you can serve the cooking liquid as part of a soup or stew to keep water-soluble compounds that enter it. [Lombard et al., comparison of home cooking methods](https://www.sciencedirect.com/science/article/pii/S0889157504000675)
@@ -94,14 +94,14 @@ Vitamin C supports the enzyme reactions involved in collagen production and impr
 
 ---
 
-## 4. Who Should Avoid Onions? Side Effects and Cautions
+## 4. Why does removing onion from broth not remove its fructans?
 
 - **IBS and FODMAPs.** Onion fructans can trigger bloating, gas or abdominal discomfort in people with irritable bowel syndrome. Fructans dissolve in water, so removing onion pieces from soup leaves fructans in the broth. During a low-FODMAP elimination phase, the green tops of spring onions can provide a similar aroma. Portion size during reintroduction depends on individual tolerance. [Monash University FODMAP cooking guide](https://www.monashfodmap.com/blog/cooking-with-onion-and-garlic-myths-and/)
 - **Concentrated products.** Keep taking prescribed blood pressure medication as directed. If you are considering an onion skin extract or a quercetin supplement, discuss the product and dose with a pharmacist or clinician who can review your medications.
 
 ---
 
-## 5. Storing and Portioning Onions
+## 5. Where should whole and cut onions be stored?
 
 - **Portion.** There is no recommended daily dose for onion. If you tolerate it, start with about 30–50 g in a meal and adjust for taste and comfort.
 - **Storage.** Keep whole dry onions in a cool, dry and ventilated place. Refrigerate cut onion in a sealed container within two hours of cutting. [USDA produce storage guidance](https://www.fna.usda.gov/fs/produce-safety/storage), [FDA guidance for cut vegetables](https://www.fda.gov/media/77279/download)
@@ -109,7 +109,7 @@ Vitamin C supports the enzyme reactions involved in collagen production and impr
 
 ---
 
-## 6. What Goes Well with Onions?
+## 6. How do onion pairings with beef, apple and salmon differ?
 
 - **[Beef Sirloin]({{ site.baseurl }}/en/posts/beef-sirloin-nutrition-benefits/)**: Onion and beef are studied as a pair because onion sulfur compounds and thiamine from beef can form allithiamine in the laboratory. Whether people absorb more thiamine from the combination has not been measured, so treat it as a flavour pairing rather than a nutrient trick.
 - **[Apple]({{ site.baseurl }}/en/posts/apple-nutrition-benefits/)**: Onion and apple are both relatively high in quercetin among everyday foods. A stronger antihistamine effect from eating them together has not been shown in human trials.
@@ -117,7 +117,7 @@ Vitamin C supports the enzyme reactions involved in collagen production and impr
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. What do cooking, onion skin tea and chilling before slicing change?
 
 ### Q1. Does cooking destroy the quercetin in onions?
 **A:** Not all of it. Boiled, baked and sautéed onions still contained quercetin in the studies that measured it, though the amount and the form change with time and temperature. Cooking also turns pungent sulfur compounds into milder ones and makes onions easier to eat in quantity. Retention differs by method, so no single percentage applies to every recipe.
@@ -135,6 +135,14 @@ Vitamin C supports the enzyme reactions involved in collagen production and impr
     <li><a href="/en/posts/heart-blood-pressure-cholesterol-foods/">Top 10 Foods for Blood Pressure, Cholesterol & Heart</a></li>
   </ul>
 </div>
+
+## Which experiment measured how cooking changes onion thiosulfinates?
+
+Onion chemistry changes with processing. The lab study addresses the chemistry, whereas the clinical guidance explains why fructans may matter to some readers.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Onions, raw (FDC 170000)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Laboratory study: onion cooking and thiosulfinate content](https://pubmed.ncbi.nlm.nih.gov/22881190/)
+- [NIH NIDDK: diet and irritable bowel syndrome](https://www.niddk.nih.gov/health-information/digestive-diseases/irritable-bowel-syndrome/eating-diet-nutrition)
 
 <script type="application/ld+json">
 {

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Carrot Benefits, Calories & Raw vs Cooked"
+title: "Carrot Beta-Carotene: Why Cooking With a Little Oil Helps"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Antioxidants, Cooking & Storage]
+tags: [Cooking & Storage, Antioxidants]
 description: "Carrot benefits and calories: 41 kcal, 835 mcg vitamin A (8,285 mcg beta-carotene) and 2.8 g fiber per 100 g. Why fat raises absorption."
 permalink: /en/posts/carrot-nutrition-benefits/
 image: "/assets/images/carrot.jpg"
@@ -35,7 +35,7 @@ Using USDA FoodData Central entry 170393, this guide covers the nutrient profile
 
 ---
 
-## 1. How Many Calories Are in Carrots? (2.8 g fiber, 320 mg potassium per 100 g)
+## 1. How much beta-carotene, fiber and potassium does a raw carrot provide?
 
 A standard 100-gram serving of raw mature carrots provides an exceptionally light caloric burden of 41 kcal, with an 88% aqueous volume that provides pronounced postprandial satiety.
 
@@ -79,7 +79,7 @@ Carrots vary a lot in size. These are the USDA portion weights, scaled to the pe
 
 ---
 
-## 2. What Are the Benefits of Carrots? Four Evidence-Backed Effects
+## 2. What can we infer from carrot carotenoids, and what requires human trials?
 
 ### 1) Enzymatic BCO1 Cleavage & Retinal Rhodopsin Resynthesis
 Carrots supply 8,285 mcg of beta-carotene per 100 g, close to a day's vitamin A reference intake in provitamin form. In the small intestine BCO1 can cleave beta-carotene into retinal. Vitamin A deficiency causes night blindness and corneal drying; correcting a deficiency restores vision, but supplementation in people who are already sufficient has not been shown to improve dark adaptation.
@@ -95,21 +95,21 @@ Carrots are one of the richer sources of **alpha-carotene** (3,477 mcg per 100 g
 
 ---
 
-## 3. Raw or Cooked in Oil? Beta-Carotene Absorption Compared
+## 3. Why can cooking and a little oil make carrot carotenoids easier to absorb?
 
 - **Raw carrots:** carotenoids sit in crystalline form inside dense cellulose and pectin cell walls, and human enzymes cannot break cellulose down, so only part of the carotenoid content is released by chewing. There is no agreed absorption percentage, so none is given.
 - **Cooked with fat:** gentle cooking (steaming or sautéing) breaks down cell-wall polymers and releases carotenoid crystals, and dietary fat supports micelle formation. Adding unsaturated fat such as olive oil, egg or [avocado]({{ site.baseurl }}/en/posts/avocado-nutrition-benefits/) raises absorption relative to fat-free raw carrots. The size of that increase varies widely between studies, so a specific multiple is not claimed.
 
 ---
 
-## 4. Who Should Avoid Carrots? Side Effects and Cautions
+## 4. When can carrots cause allergy symptoms or skin discoloration?
 
 - **Benign Carotenemia:** Prolonged, excessive daily consumption of carrots or concentrated carrot juice can saturate hepatic storage and enterocyte cleavage capacity. Excess circulating carotenes deposit within the lipid-rich stratum corneum, manifesting as a yellowish-orange pigmentation on the palms, soles, and nasolabial folds. This condition is physiologically benign and completely reversible upon dietary moderation, distinguishable from hepatic jaundice by the complete absence of scleral icterus.
 - **Ascorbinase Oxidation:** Mechanically crushing or grating raw carrots activates the endogenous enzyme **ascorbinase (ascorbate oxidase)**, which accelerates the oxidation of ascorbic acid (vitamin C) in mixed vegetable salads. Applying mild heat or adding acidic dressings (vinegar or lemon juice, pH < 4.0) denatures ascorbinase, preserving intrinsic vitamin C.
 
 ---
 
-## 5. What Foods Pair Best with Carrots?
+## 5. Which ingredients make useful companions to cooked carrots?
 
 - **[Avocado]({{ site.baseurl }}/en/posts/avocado-nutrition-benefits/)**: The monounsaturated oleic acid matrix in avocado pulp provides the ideal non-polar vehicle to incorporate hydrophobic beta-carotene into absorbable digestive micelles.
 - **[Egg]({{ site.baseurl }}/en/posts/egg-nutrition-benefits/)**: Dietary phospholipids (lecithin) in egg yolk synergize with carrot carotenoids to optimize enterocyte uptake and support systemic ocular health.
@@ -117,7 +117,7 @@ Carrots are one of the richer sources of **alpha-carotene** (3,477 mcg per 100 g
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. Is carrot juice equivalent to a whole carrot?
 
 ### Q1. Should I peel carrots before cooking or eat them with the skin intact?
 **A:** You can eat carrots unpeeled if you wash them well. Carotenoids and falcarinol are relatively concentrated in the outer periderm and phloem, so peeling removes some of them, though the difference is modest. A soft brush removes soil without taking off the outer layer. Eating the skin does not create a cancer-preventive effect.
@@ -134,6 +134,14 @@ Carrots are one of the richer sources of **alpha-carotene** (3,477 mcg per 100 g
     <li><a href="/en/posts/antioxidant-anti-aging-foods-guide/">Top 10 Antioxidant Foods for Anti-Aging: Polyphenol List</a></li>
   </ul>
 </div>
+
+## How can you trace carrot beta-carotene and vitamin A?
+
+The USDA entry is raw carrot. NIH explains how provitamin A is counted, and the extension guide gives a blanching reference.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Carrots, raw (FDC 170393)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin A and carotenoids](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
 
 <script type="application/ld+json">
 {
@@ -170,7 +178,7 @@ Carrots are one of the richer sources of **alpha-carotene** (3,477 mcg per 100 g
 
 ---
 
-## 7. Carrots per Day: How Much Do You Need?
+## 7. How much carrot is a realistic serving at one meal?
 
 - **Core Nutritional Density:** 41 kcal, 8,285mcg beta-carotene (93% DV Vitamin A), 3,477mcg alpha-carotene, and 2.8g fiber per 100g.
 - **Culinary Optimization:** Cook lightly and add a little fat — oil, avocado or egg. Cooking breaks down cell walls and fat helps the gut absorb beta-carotene, so absorption rises, though the exact increase depends on the meal.

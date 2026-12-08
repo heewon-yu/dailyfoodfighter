@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Asian Pear Benefits, Calories & Juice Limits"
+title: "Asian Pear Juice: How a Glass Compares With the Whole Pear"
 date: 2026-11-18 08:00:00 +0900
 lang: en
 category: "Fruits"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "3.6 g"
   sugarContent: "7.05 g"
   sodiumContent: "0 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/asian-pear.jpg" alt="Whole and halved Asian pears on a light oak board with thin slices of crisp white flesh" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ An Asian pear carries 42 calories, 3.6 g of fiber and 121 mg of potassium per 100 g. A single fruit weighs 350–500 g, so one pear delivers 150–210 calories and 25–35 g of sugar.*
@@ -31,7 +32,7 @@ Readers ask most often **how much sugar a pear really has**, **whether juice cou
 
 ---
 
-## 1. How Many Calories Are in an Asian Pear? (42 kcal per 100 g)
+## 1. What do raw Asian pear figures mean for one crisp fruit?
 
 The values below describe **raw Asian pear (nashi pear), edible portion**, as published in USDA FoodData Central. Korean and Japanese cultivars differ slightly in water content, but energy and sugar composition are close.
 
@@ -78,7 +79,7 @@ A whole pear eaten in one sitting carries as much sugar as a 12-ounce soft drink
 
 ---
 
-## 2. Four Evidence-Backed Benefits
+## 2. What do Asian pear studies actually test about juice and plant compounds?
 
 ### H3. Is 7 g of sugar per 100 g high or low?
 
@@ -110,7 +111,7 @@ Poached pear and warm pear drinks are traditional cold remedies across East Asia
 
 ---
 
-## 3. How to Prepare and Store Asian Pears
+## 3. How do you wash, cut and store an Asian pear?
 
 - **Eat the skin.** Most of the fiber and polyphenols sit in and just under the peel. Rinse under running water and rub the surface; trim only bruised spots.
 - **Slice just before serving.** Cutting exposes polyphenol oxidase to oxygen and the flesh browns within minutes. A one- to two-minute dip in acidulated water slows it.
@@ -120,7 +121,7 @@ Poached pear and warm pear drinks are traditional cold remedies across East Asia
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When can Asian pear juice or large portions cause problems?
 
 - **Too much sorbitol means loose stools.** Two or more cups of juice in a day, or juice on an empty stomach, commonly causes diarrhea and cramping.
 - **Irritable bowel syndrome.** Asian pear is low in FODMAPs overall but high in sorbitol and excess fructose. Start with a quarter pear rather than a glass of juice.
@@ -132,7 +133,7 @@ Poached pear and warm pear drinks are traditional cold remedies across East Asia
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Does Asian pear juice provide the same fiber as eating the pear?
 
 **Q1. How many Asian pears should I eat per day?**  
 **Half to one pear (200–400 g)** is reasonable, providing 84–168 calories and 14–28 g of sugar. People with diabetes should keep a single serving to half a pear, and anyone drinking pear juice should cap it at one cup (240 ml) a day.
@@ -145,7 +146,7 @@ Yes, within limits. **One cup daily** is the practical ceiling: juice concentrat
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What can you pair with Asian pear besides serving it as dessert?
 
 - **[Chicken Thigh](/en/posts/chicken-thigh-nutrition-benefits/):** Grated pear tenderizes thigh meat in 30–60 minutes, and the fruit's potassium and fiber balance a meat-heavy plate — the practical version of a classic Korean marinade.
 - **[Apple](/en/posts/apple-nutrition-benefits/):** Apples bring 2.4 g of fiber per 100 g, much of it pectin, with a different polyphenol profile. Alternating the two covers soluble and insoluble fiber.
@@ -162,13 +163,21 @@ Yes, within limits. **One cup daily** is the practical ceiling: juice concentrat
 
 ---
 
-## 7. Bottom Line
+## 7. What should you consider when scaling a recipe from pear slices to juice?
 
 - An Asian pear is **42 calories, 3.6 g fiber and 121 mg potassium per 100 g**, with 7.05 g of sugar.
 - A whole fruit weighs 350–500 g, so one pear delivers **150–210 calories and 25–35 g of sugar** — half a pear is the better serving.
 - **Sorbitol (2–3 g per 100 g)** explains both the constipation relief and the bloating, and why juice provokes symptoms whole fruit often does not.
 - **Cap juice at one cup a day.** It keeps the sugar and sorbitol and loses most of the fiber.
 - Pears support hydration and fiber intake; they are **not a treatment for cough or cold**, and persistent symptoms need medical attention.
+
+## What sources distinguish a whole Asian pear from a sweetened drink?
+
+Identify the Asian pear in the USDA entry, then use the label guidance for juice and syrup rather than assuming whole fruit and drinks are interchangeable.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Pears, asian, raw (FDC 168177)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: added sugars on the Nutrition Facts label](https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label)
+- [FoodSafety.gov: FoodKeeper storage database](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app)
 
 <script type="application/ld+json">
 {

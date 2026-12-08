@@ -2,10 +2,10 @@
 layout: post
 title: "모과 생으로 못 먹는 이유와 차로 우리는 법"
 date: 2026-11-26 07:45:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "과일"
-tags: [비타민·미네랄, 조리·보관]
+tags: [조리·보관, 식품안전]
 description: "모과 100g은 78kcal·비타민C 81mg·식이섬유 8.9g입니다. 단단하고 떫어 생으로 먹기 어려워 실제 섭취는 모과청 1큰술(20g·당류 10g) 형태라, 영양보다 청에 들어간 설탕이 더 큰 변수입니다."
 permalink: /posts/quince-nutrition-benefits/
 image: "/assets/images/quince.jpg"

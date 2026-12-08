@@ -2,10 +2,10 @@
 layout: post
 title: "고구마 삶기와 굽기, 저항전분 차이"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [혈당관리, 항산화]
+tags: [조리·보관, 혈당관리]
 description: "고구마 100g은 미국 USDA 자료 86kcal, 국내 국가표준식품성분표 147kcal입니다. 수분 함량 차이로 갈리는 이유와 찐것·구운것, 베타카로틴과 GI 변화, 혈당 관리용 섭취법을 정리했습니다."
 permalink: /posts/sweet-potato-nutrition-benefits/
 image: "/assets/images/sweet-potato.jpg"

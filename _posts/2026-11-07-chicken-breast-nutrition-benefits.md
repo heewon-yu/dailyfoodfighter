@@ -2,10 +2,10 @@
 layout: post
 title: "닭가슴살은 몇 도에서 삶아야 부드러울까"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류"
-tags: [고단백, 체중관리]
+tags: [조리·보관, 고단백]
 description: "닭가슴살 100g(생것·껍질 제거)은 120kcal·단백질 22.5g·지방 2.62g입니다. USDA FDC 171077 기준 수치와 국내 성분표 차이, 퍽퍽해지지 않게 삶는 온도, 단백질 배분을 정리했습니다."
 permalink: /posts/chicken-breast-nutrition-benefits/
 image: "/assets/images/chicken-breast.jpg"

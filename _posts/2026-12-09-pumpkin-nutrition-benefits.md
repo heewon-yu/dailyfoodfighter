@@ -2,10 +2,10 @@
 layout: post
 title: "애호박과 단호박, 무엇이 다르고 어떻게 보관할까"
 date: 2026-12-09 05:40:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [비타민·미네랄, 조리·보관]
+tags: [조리·보관, 비타민·미네랄]
 description: "애호박 100g은 22kcal, 단호박은 57kcal, 늙은호박은 38kcal입니다. 베타카로틴은 단호박이 애호박의 13배이고, 세 호박의 보관 온도도 서로 다릅니다. 고르는 법과 보관법을 정리했습니다."
 permalink: /posts/pumpkin-nutrition-benefits/
 image: "/assets/images/pumpkin.jpg"

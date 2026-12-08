@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Potato Calories, GI & Resistant Starch"
+title: "Potatoes Cooked and Cooled: What Happens to Resistant Starch?"
 date: 2026-11-27 08:10:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Blood Sugar, Cooking & Storage]
+tags: [Cooking & Storage, Blood Sugar]
 description: "Potato calories, GI and benefits: cooling boiled potatoes lifts resistant starch from 3.3% to 5.2% and drops GI to about 50. What 0.3 g really buys."
 permalink: /en/posts/potato-nutrition-benefits/
 image: "/assets/images/potato.jpg"
@@ -32,7 +32,7 @@ The questions people actually type are narrow: how many calories are in a boiled
 
 ---
 
-## 1. Potato Nutrition Facts (per 100 g)
+## 1. What does 100 g of potato provide before toppings or frying?
 
 Values below are USDA FoodData Central SR Legacy FDC 170026, "Potatoes, flesh and skin, raw," edible portion.
 
@@ -80,7 +80,7 @@ Values below are USDA FoodData Central SR Legacy FDC 170026, "Potatoes, flesh an
 
 ---
 
-## 2. What Cooling Actually Changes
+## 2. How does chilling a cooked potato change some of its starch?
 
 ### The glycemic index gap
 
@@ -111,7 +111,7 @@ Partly. A 2016 USDA study (PubMed 27132853) compared baked and boiled potatoes s
 
 ---
 
-## 3. In My Kitchen: Buying, Boiling, Chilling
+## 3. How should you pick, boil and refrigerate potatoes for later use?
 
 - **Pick by weight, not beauty.** Same-size potatoes that feel heavier and firmer are denser. Skip anything with sprouts, soft spots, or green skin.
 - **Green and sprouted potatoes are not salvageable by trimming.** Solanine concentrates in sprouts, eyes and greened skin, and home cooking does not destroy it. Bitterness and a tingling mouth are the warning signs. If more than a patch is green, throw it out — the potato is worth less than the stomach ache.
@@ -123,7 +123,7 @@ Partly. A 2016 USDA study (PubMed 27132853) compared baked and boiled potatoes s
 
 ---
 
-## 4. Cautions
+## 4. When should you avoid eating green or heavily sprouted potatoes?
 
 - **Chilled potato still carries 17.5 g carbohydrate per 100 g.** If you manage diabetes, cooling changes the slope, not the load. Keep the portion at 100–150 g and pair it with protein and vegetables.
 - **Cooling works best inside a mixed meal.** The trial differences were measured within a set meal; vinegar dressing, protein and fiber all blunt the response further. Chilled potato eaten alone is still mostly starch.
@@ -133,7 +133,7 @@ Partly. A 2016 USDA study (PubMed 27132853) compared baked and boiled potatoes s
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Does a cold potato have the same effect as a hot one?
 
 **Q1. Does cooling a potato reduce its calories?**  
 No. A chilled potato is still about 77 kcal per 100 g. The extra resistant starch is 0.3 g, roughly 1 kcal. Cooling changes how fast the starch is digested, not how much energy it contains.
@@ -143,6 +143,14 @@ Partly. In the 2016 USDA comparison, resistant starch ranked chilled > reheated 
 
 **Q3. Is potato skin worth eating?**  
 Yes, for fiber and potassium: 2.1 g fiber and 425 mg potassium per 100 g with skin, versus 1.8 g and 328 mg peeled and boiled. Scrub rather than peel, but discard any green skin for solanine reasons.
+
+## Where was resistant starch measured in cooked and cooled potatoes?
+
+The raw potato record supplies the baseline. A laboratory analysis reports different resistant starch by preparation; the diabetes advice covers meals, not a guaranteed effect.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Potatoes, flesh and skin, raw (FDC 170026)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Laboratory analysis: resistant starch by potato preparation and serving temperature](https://pubmed.ncbi.nlm.nih.gov/27132853/)
+- [NIH NIDDK: meal planning and carbohydrate for diabetes](https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes)
 
 <script type="application/ld+json">
 {
@@ -179,7 +187,7 @@ Yes, for fiber and potassium: 2.1 g fiber and 425 mg potassium per 100 g with sk
 
 ---
 
-## 6. Related reading
+## 6. Which other starches make useful comparisons when cooking potatoes?
 
 - **[Sweet Potato](/en/posts/sweet-potato-nutrition-benefits/)** — the same retrogradation logic applies to steamed sweet potato, with a very different fiber and beta-carotene profile.
 - **[Chicken Breast](/en/posts/chicken-breast-nutrition-benefits/)** — 150 g potato plus 100 g chicken is a balanced plate, and the protein itself flattens the glucose curve.
@@ -188,7 +196,7 @@ Yes, for fiber and potassium: 2.1 g fiber and 425 mg potassium per 100 g with sk
 
 ---
 
-## 7. Bottom line
+## 7. Which cooking and cooling choices matter most for an everyday potato meal?
 
 - Raw potato with skin: **77 kcal, 17.49 g carbohydrate, 2.1 g fiber, 425 mg potassium, 19.7 mg vitamin C** per 100 g.
 - Boiling concentrates it to 86 kcal per 100 g by water loss, and cuts vitamin C by 62%.

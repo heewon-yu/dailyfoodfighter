@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Duck Meat Calories, Protein & Skin or Not"
+title: "Duck Skin On or Off: How Much Fat Does Removing It Save?"
 date: 2026-11-22 07:55:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [High Protein, Heart Health]
+tags: [Cooking & Storage, High Protein]
 description: "Duck meat calories and protein: 135 kcal, 18.3 g protein and 2.4 mg iron per 100 g without skin; 404 kcal with it. Cooking and safety guide."
 permalink: /en/posts/duck-meat-nutrition-benefits/
 image: "/assets/images/duck-meat.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "0 g"
   sugarContent: "0 g"
   sodiumContent: "74 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/duck-meat.jpg" alt="Sliced roasted duck breast with crisp golden skin on a wooden board with rosemary, garlic and coarse salt" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Duck meat only, raw, carries 135 calories, 18.3 g of protein, 5.95 g of fat and 2.4 mg of iron per 100 g. Add the skin and the same 100 g reaches 404 calories.*
@@ -33,7 +34,7 @@ Below are the USDA figures, the skin-on versus skin-off difference, what the uns
 
 ---
 
-## 1. How Many Calories Are in Duck Meat? (135 kcal per 100 g)
+## 1. How different are the numbers for duck meat with and without skin?
 
 The values below describe **domesticated duck, meat only, raw, skin and subcutaneous fat removed**, from USDA FoodData Central (FDC 172410, SR Legacy). The U.S. %DV column follows FDA Daily Values for a 2,000-calorie diet.
 
@@ -97,7 +98,7 @@ A practical conversion: one duck leg, skin removed, yields about 100–120 g of 
 
 ---
 
-## 2. Four Health Benefits and What the Evidence Supports
+## 2. What can duck's protein, iron and other nutrients contribute?
 
 ### Is duck actually healthier than pork belly?
 
@@ -131,7 +132,7 @@ The minerals are equally practical: **selenium 13.9 µg (25% DV)** as a componen
 
 ---
 
-## 3. Cooking to Keep the Fat in the Pan
+## 3. How do you render duck fat instead of leaving it in the meat?
 
 - **Blanch first.** Put the duck in cold water, bring it to a boil and simmer for 5 minutes, then discard the water. This pulls surface fat and impurities out and removes most of the gamy smell before any searing.
 - **Score the skin and render it.** If you keep the skin, score it in a crosshatch and start it skin-side down in a cold dry pan over medium-low heat. The fat renders gradually and the skin crisps without added oil.
@@ -144,7 +145,7 @@ The minerals are equally practical: **selenium 13.9 µg (25% DV)** as a componen
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When do saturated fat, sodium or poultry safety matter for duck?
 
 - **Cholesterol is not trivial.** Skinless duck has 77 mg per 100 g; skin-on portions pass 100 mg. With diagnosed hyperlipidemia, 100 g twice a week is a sensible ceiling.
 - **Watch saturated fat against the day's total.** At 2.32 g per 100 g, duck uses 12% of a 2,000-calorie day's saturated fat allowance before any butter, cheese or pork enters the plate.
@@ -156,7 +157,7 @@ The minerals are equally practical: **selenium 13.9 µg (25% DV)** as a componen
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Can you cook duck with its skin on and remove it before eating?
 
 **Q1. How much duck can I eat per day?**  
 For skinless meat, **100–150 g a day, three to four times a week** is a reasonable pattern: 18–27 g of protein and 135–200 calories, with saturated fat held under 3.5 g. If you eat skin-on roast duck, keep the portion to 100 g.
@@ -169,7 +170,7 @@ Nutritionally, it supplies **protein, iron and B vitamins** in an easy-to-eat fo
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which sides bring acidity or fiber to a duck dish?
 
 - **[Cabbage](/en/posts/cabbage-nutrition-benefits/):** duck has no fiber at all. Cabbage adds 1.4 g of fiber and about 40 mg of vitamin C per 100 g, balancing a fatty plate and cutting richness.
 - **[Broccoli](/en/posts/broccoli-nutrition-benefits/):** broccoli's vitamin C boosts absorption of duck's heme iron, and its sulforaphane adds an antioxidant angle that meat lacks. Steam it briefly to preserve both.
@@ -186,7 +187,7 @@ Nutritionally, it supplies **protein, iron and B vitamins** in an easy-to-eat fo
 
 ---
 
-## 7. Key Takeaways
+## 7. How should you decide whether the skin belongs on your plate?
 
 - Duck meat without skin is **135 calories, 18.28 g protein, 5.95 g fat, 2.4 mg iron and 5.3 mg niacin** per 100 g raw.
 - **Skin changes everything**: 242 kcal (Korean table) to 404 kcal (USDA) per 100 g. Duck's health advantage begins at the skin.
@@ -195,6 +196,14 @@ Nutritionally, it supplies **protein, iron and B vitamins** in an easy-to-eat fo
 - **B vitamins are a real strength**: niacin, riboflavin, thiamin and pantothenic acid each cover roughly a third of the daily value per 100 g.
 - Cook it **blanched, scored, rendered and drained** to 74 °C; treat smoked duck as processed meat because of sodium.
 - Check the **77 mg of cholesterol, 2.32 g of saturated fat and moderate purine load** if you have gout or hyperlipidemia.
+
+## How can you compare raw duck with skin against meat only?
+
+The paired USDA records isolate skin in the raw comparison. The official cooking chart covers poultry, including duck.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Duck, domesticated, meat and skin, raw (FDC 172408); Duck, domesticated, meat only, raw (FDC 172410)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [FoodSafety.gov: refrigerator and freezer storage charts](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
 
 <script type="application/ld+json">
 {

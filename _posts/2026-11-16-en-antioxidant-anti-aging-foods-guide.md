@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "10 Best Antioxidant Foods and Their Benefits"
+title: "Antioxidant Foods: Which Compounds Are in the Top 10?"
 date: 2026-11-16 08:08:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
 tags: [Antioxidants, Cooking & Storage]
@@ -68,7 +68,7 @@ This ranking draws on USDA food composition data and published polyphenol conten
 
 ---
 
-## 1. Which foods are highest in antioxidants? (Compound chart)
+## 1. Which foods stand out for particular antioxidant compounds?
 
 | Food | Key antioxidants (per 100 g) | How to eat it |
 | :--- | :--- | :--- |
@@ -83,14 +83,14 @@ This ranking draws on USDA food composition data and published polyphenol conten
 | **9. Orange** | 28.5 mg hesperidin, 53.2 mg vitamin C | Hesperidin sits in the white pith, so eat the segments whole |
 | **10. Onion** | Roughly 13–20 mg quercetin | Best preserved raw; peel extracts are a separate product |
 
-## 2. Why water-soluble and fat-soluble need separate treatment
+## 2. Why does it matter whether an antioxidant dissolves in water or fat?
 
 - **Water soluble (polyphenols, vitamin C):** dissolve in water and degrade with heat. Blueberries, strawberries and pomegranate are best raw, since boiling leaches them into cooking water.
 - **Fat soluble (carotenoids):** need fat to be absorbed in the intestine. Cooking carrots, tomatoes and kale with a little oil measurably raises blood levels, as seen when tomato paste was compared with raw tomato in 1997.
 - **Together they work better.** Vitamin C helps regenerate other antioxidants, and fat carries carotenoids across the gut wall. Tomato with olive oil, carrot with sesame oil and kale with avocado are the classic pairings.
 - **Discarding the peel wastes half the benefit.** Apple peel polyphenols, orange pith hesperidin and grape skin resveratrol all concentrate in the outer layers and seeds.
 
-## 3. Which cooking methods increase absorption?
+## 3. When does cooking help release carotenoids or other compounds?
 
 | Method | Best for | Reason |
 | :--- | :--- | :--- |
@@ -101,7 +101,7 @@ This ranking draws on USDA food composition data and published polyphenol conten
 
 One teaspoon of oil (5 g, about 40 kcal) is enough. Pouring more oil to chase absorption cancels the benefit in calories.
 
-## 4. Should you take antioxidant supplements?
+## 4. What separates dietary antioxidants from high-dose supplements?
 
 Food first is the better answer.
 
@@ -110,14 +110,14 @@ Food first is the better answer.
 - **Food intake shows consistent associations.** Populations eating more vegetables and fruit have lower rates of cardiovascular disease and some cancers, although this is association rather than proof of cause.
 - **Ask a clinician if you take medication.** Several compounds interact with anticoagulants and chemotherapy agents.
 
-## 5. What should you watch when eating antioxidant-rich foods?
+## 5. When do medications or concentrated foods warrant extra care?
 
 - **Keep vitamin K steady on warfarin.** Kale (389.6 mcg) and spinach (482.9 mcg) are extremely high in vitamin K, and sudden increases drop INR.
 - **Check oxalates with a history of kidney stones.** Spinach, beetroot and kale contain oxalates. Blanching removes 30–50%, and eating them with calcium lowers stone risk.
 - **Watch potassium on a restricted diet.** Spinach (558 mg), avocado (485 mg) and beetroot (325 mg) are per 100 g.
 - **Keep fruit portions sensible.** Even antioxidant-rich fruit adds up to excess sugar past 500 g a day; 200–300 g daily is a comfortable range.
 
-## 6. Related ingredient guides
+## 6. Which ingredient guides put the antioxidant chart into practice?
 
 - **[Blueberry](/en/posts/blueberry-nutrition-benefits/)** — 57 kcal with anthocyanins and 9.7 mg vitamin C.
 - **[Pomegranate](/en/posts/pomegranate-nutrition-benefits/)** — 83 kcal, punicalagin and urolithin A.
@@ -131,7 +131,7 @@ Food first is the better answer.
 - **[Onion](/en/posts/onion-nutrition-benefits/)** — 40 kcal with quercetin and fructans.
 - **[Cherry](/en/posts/cherry-nutrition-benefits/):** 20-60 mg of anthocyanins per 100 g makes it one of the most pigment-dense fruits.
 
-## 7. Frequently asked questions
+## 7. How can you compare antioxidant foods without treating lab scores like clinical outcomes?
 
 **Q1. Which food has the most antioxidants?**
 By polyphenols, blueberries and pomegranate lead; by carotenoids, spinach (12,198 mcg lutein) and carrots (8,285 mcg beta-carotene). Mixing vegetables and fruit of different colors beats picking a single winner.
@@ -141,6 +141,14 @@ Yes. Fat-soluble compounds such as lycopene and beta-carotene are better absorbe
 
 **Q3. Are frozen blueberries as good as fresh?**
 Fast-frozen blueberries lose little anthocyanin and are practical year round. Check for added sugar or syrup, and use the thawed juice too, since water-soluble compounds collect there.
+
+## What can original food data tell you about antioxidant claims?
+
+The chosen foods, compounds and study endpoints are different kinds of evidence; a high antioxidant value does not establish an anti-aging effect.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Blueberries, raw (FDC 171711)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Feeding study: lycopene from tomato paste and fresh tomatoes](https://pubmed.ncbi.nlm.nih.gov/9209178/)
+- [NIH NCCIH: limits of evidence for antioxidant supplements](https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know)
 
 <script type="application/ld+json">
 {

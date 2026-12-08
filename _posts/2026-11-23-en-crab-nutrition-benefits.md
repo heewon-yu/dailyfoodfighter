@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Crab Benefits, Calories & Soy Crab Sodium"
+title: "Crab in Soy Marinade: Serving Size, Sodium and Raw Seafood Safety"
 date: 2026-11-23 07:50:00 +0900
 lang: en
 category: "Seafood"
-tags: [Korean Food, High Protein]
+tags: [Food Safety, Korean Food]
 description: "Crab benefits and calories: 83 kcal and 17.9 g protein per 100 g, with 139% of daily vitamin B12. What soy crab's sodium and purines mean."
 permalink: /en/posts/crab-nutrition-benefits/
 image: "/assets/images/crab.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "0 g"
   sugarContent: "0 g"
   sodiumContent: "395 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/crab.jpg" alt="Whole blue crabs on a dark slate board beside a bowl of soy-marinated raw crab" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Cooked blue crab meat carries 83 calories, 17.9 g of protein and just 0.7 g of fat per 100 g, plus 139% of the daily value for vitamin B12 in a single serving.*
@@ -33,7 +34,7 @@ Below are the composition figures, how the serving size actually works out on a 
 
 ---
 
-## 1. How Many Calories Are in Blue Crab? (83 kcal per 100 g)
+## 1. What do the plain blue crab figures include before seasoning?
 
 The values below describe **blue crab, cooked by moist heat, edible portion only** — shell and cartilage removed — from USDA FoodData Central (SR Legacy record 174205). The U.S. %DV column is calculated against FDA Daily Values for a 2,000-calorie diet.
 
@@ -92,7 +93,7 @@ The pattern is consistent: **the crab is lean and low in calories; the dish is h
 
 ---
 
-## 2. Four Health Effects Backed by Evidence
+## 2. What can you infer from the protein, minerals and taurine in crab meat?
 
 ### Does crab protein compare with beef?
 
@@ -122,7 +123,7 @@ One more figure worth correcting: **cholesterol at 97 mg per 100 g** sounds alar
 
 ---
 
-## 3. Cooking and Eating Guide That Preserves Taurine
+## 3. How does steaming crab differ from serving it in a soy marinade?
 
 - **Steam 12–15 minutes** from boiling, for a medium crab. Longer cooking toughens the meat and leaches water-soluble compounds into the steaming liquid.
 - **Do not throw away the cooking liquid.** Taurine is water-soluble; boiling or steaming moves it into the broth. Crab stew, where the broth is eaten, retains the most.
@@ -135,7 +136,7 @@ One more figure worth correcting: **cholesterol at 97 mg per 100 g** sounds alar
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. Why does soy marinade not make raw crab safe for everyone?
 
 - **Shellfish allergy.** Crab allergy cross-reacts with shrimp and lobster and can cause anaphylaxis. Cooking broth can trigger reactions in sensitive people, so avoid the steam and the stock as well as the meat.
 - **Raw marinated crab is not for everyone.** Raw crab carries *Vibrio* species and, in East Asia, the lung fluke *Paragonimus*. Pregnant women, older adults, people with liver disease and anyone immunocompromised should avoid it. Freezing at −20 °C for 24 hours reduces but does not eliminate the risk.
@@ -146,7 +147,7 @@ One more figure worth correcting: **cholesterol at 97 mg per 100 g** sounds alar
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. How much does the preparation matter when comparing crab sodium?
 
 **Q1. How much crab can I eat in a day?**  
 For healthy adults, **one to two crabs (100–200 g of meat)** is a reasonable daily portion, supplying 18–36 g of protein for 83–166 calories. If the crab is soy-marinated, keep it to one and leave the marinade behind — the sodium, not the crab, is the limiting factor.
@@ -159,7 +160,7 @@ Yes. Dilute soy sauce 1:1 with water and rebuild the flavor with kelp, onion, ga
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which sides fit with plain or deeply seasoned crab?
 
 - **[Radish](/en/posts/radish-nutrition-benefits/):** the backbone of Korean crab stew. Radish adds potassium and volume, which lets you season the broth more lightly for the same depth of flavor — the simplest way to cut sodium without losing taste.
 - **[Garlic](/en/posts/garlic-nutrition-benefits/):** essential in crab marinades. Allicin supplies aroma and savory depth so less soy is needed. It does not sterilize raw crab, though; freshness still decides safety.
@@ -176,7 +177,7 @@ Yes. Dilute soy sauce 1:1 with water and rebuild the flavor with kelp, onion, ga
 
 ---
 
-## 7. Key Takeaways
+## 7. When is cooked crab a better choice than soy-marinated crab?
 
 - Cooked blue crab is **83 calories, 17.88 g protein, 0.74 g fat and 0 g carbohydrate** per 100 g.
 - It delivers **139% DV vitamin B12, 35% DV zinc, 90% DV copper and 78% DV selenium** — an unusually dense micronutrient profile for the calories.
@@ -186,6 +187,15 @@ Yes. Dilute soy sauce 1:1 with water and rebuild the flavor with kelp, onion, ga
 - **Soy-marinated raw crab carries about 1,500 mg sodium per 100 g** and should be avoided by pregnant, older, immunocompromised and liver-disease patients.
 - **Late autumn favors female crabs for meat; spring favors them for roe.**
 - Iron is low (3% DV), so crab is not an anemia food — oysters and mussels are.
+
+## What applies specifically to edible blue crab flesh and shellfish safety?
+
+Use the blue-crab record for edible flesh. FDA shellfish guidance and label resources address preparation, allergies and sodium in marinades.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Crustaceans, crab, blue, raw (FDC 174204)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- [FDA: what U.S. food allergy labels cover](https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
 
 <script type="application/ld+json">
 {

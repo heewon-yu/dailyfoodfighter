@@ -2,10 +2,10 @@
 layout: post
 title: "케일 생식과 익힘, 옥살산은 얼마나 줄까"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [항산화, 비타민·미네랄]
+tags: [조리·보관, 비타민·미네랄]
 description: "생케일 100g은 35kcal·비타민K 389.6mcg·비타민C 93.4mg·칼슘 254mg입니다. 비타민K가 권장량의 4배를 넘어 와파린 복용 시 섭취량을 일정하게 유지해야 하고, 생주스와 데치기의 영양 차이를 정리했습니다."
 permalink: /posts/kale-nutrition-benefits/
 image: "/assets/images/kale.jpg"

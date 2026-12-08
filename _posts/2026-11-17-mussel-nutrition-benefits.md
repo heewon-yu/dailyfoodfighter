@@ -2,10 +2,10 @@
 layout: post
 title: "홍합 철분, 많이 먹으면 안 되는 사람"
 date: 2026-11-17 08:04:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "수산물"
-tags: [비타민·미네랄, 면역·피로]
+tags: [식품안전, 비타민·미네랄]
 description: "홍합 100g은 86kcal·단백질 11.9g·철분 3.9mg·비타민B12 12µg·셀레늄 44.8µg입니다. B12는 권장량의 5배를 한 번에 채우지만 나트륨이 286mg이라 홍합탕 국물은 1~2국자로 제한하는 편이 좋습니다."
 permalink: /posts/mussel-nutrition-benefits/
 image: "/assets/images/mussel.jpg"

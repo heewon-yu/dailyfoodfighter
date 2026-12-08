@@ -2,10 +2,10 @@
 layout: post
 title: "병아리콩 불리는 시간, 소화율 높이는 법"
 date: 2026-11-15 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류"
-tags: [고단백, 혈당관리]
+tags: [조리·보관, 장건강]
 description: "삶은 병아리콩 100g은 164kcal·식이섬유 7.6g·단백질 8.86g·엽산 172mcg입니다. 저항성 전분이 식후 혈당을 완만하게 만드는 원리, 불리는 시간과 소화 팁을 정리했습니다."
 permalink: /posts/chickpea-nutrition-benefits/
 image: "/assets/images/chickpea.jpg"

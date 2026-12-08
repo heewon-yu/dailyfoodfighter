@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Radish Benefits, Calories & Juice Safety"
+title: "Radish Juice for a Cough: What Does the Evidence Say?"
 date: 2026-11-19 07:55:00 +0900
 lang: en
 category: "Vegetables"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "1.6 g"
   sugarContent: "2.50 g"
   sodiumContent: "21 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/radish.jpg" alt="A whole white daikon radish with green tops beside thin crisp slices on a wooden board" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Daikon radish carries 18 calories, 22 mg of vitamin C and 227 mg of potassium per 100 g. A typical root weighs 500–1,000 g, so one radish supplies 90–180 calories and 100–220 mg of vitamin C.*
@@ -33,7 +34,7 @@ Below are the USDA figures for raw daikon, the Korean composition table for the 
 
 ---
 
-## 1. How Many Calories Are in a Radish? (18 kcal per 100 g)
+## 1. What does fresh radish provide per 100 g?
 
 The values below describe **raw oriental radish (daikon), edible portion**, from USDA FoodData Central.
 
@@ -89,7 +90,7 @@ A whole radish is a lot of vegetable for very few calories, which is why it work
 
 ---
 
-## 2. Four Evidence-Based Benefits
+## 2. What is behind the cough claim for warm radish drinks?
 
 ### Is 22 mg of vitamin C per 100 g actually a lot?
 
@@ -129,7 +130,7 @@ No controlled study supports a pharmacological effect of radish itself on cough 
 
 ---
 
-## 3. How to Prepare and Store Radish
+## 3. How can you prep and store crisp radish for different dishes?
 
 - **Peel thin, or don't peel at all.** Most of the vitamin C and much of the fiber sit in and just under the skin. Scrub well, then shave off only the blemished surface.
 - **Cut across the grain in even slices.** For salads and pickles, 3 mm slices across the fiber hold their crunch after dressing; thin shreds collapse and water out.
@@ -140,7 +141,7 @@ No controlled study supports a pharmacological effect of radish itself on cough 
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When is concentrated radish juice more likely to cause discomfort?
 
 - **Thyroid disease.** Radish glucosinolates can compete with iodine uptake. Normal dietary amounts are not a concern, but habitually juicing large volumes of raw radish daily — a liter or more — is not advisable if you have hypothyroidism or take thyroid medication.
 - **Potassium restriction.** One large daikon carries 1.1–2.3 g of potassium. People with chronic kidney disease or on dialysis should count radish and avoid radish juice, which concentrates the mineral.
@@ -152,7 +153,7 @@ No controlled study supports a pharmacological effect of radish itself on cough 
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. How does a glass of radish juice compare with eating a portion of radish?
 
 **Q1. How much radish should I eat per day?**  
 **150–200 g (about one cup sliced)** is a sensible daily amount, providing 27–36 calories and 33–44 mg of vitamin C. Radish juice should be capped at 100 ml a day, and anyone with kidney disease should avoid it in juice form because of the potassium concentration.
@@ -165,7 +166,7 @@ In small amounts, yes — **up to 100 ml daily**. Juice concentrates potassium a
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which other ingredients tame the bite of radish?
 
 - **[Anchovy](/en/posts/anchovy-nutrition-benefits/):** Radish and dried anchovy are the base of Korean soup stock. Radish's organic acids and enzymes soften the fishy edge, while anchovy supplies the calcium (2,088 mg per 100 g dried) that radish almost entirely lacks. Lift the anchovies out and eat them rather than discarding them.
 - **[Napa Cabbage](/en/posts/napa-cabbage-nutrition-benefits/):** The two kimchi staples. Napa cabbage brings 27 mg of vitamin C per 100 g and radish brings more potassium, so together they cover both.
@@ -182,7 +183,7 @@ In small amounts, yes — **up to 100 ml daily**. Juice concentrates potassium a
 
 ---
 
-## 7. Bottom Line
+## 7. How should you choose between grated radish, cooked radish and juice?
 
 - Raw daikon is **18 calories, 22 mg vitamin C, 1.6 g fiber and 227 mg potassium per 100 g**, at 94.6% water.
 - Vitamin C density is excellent — **24% of the daily value for under 20 calories** — and most of it sits in the skin and leaves you may be discarding.
@@ -190,6 +191,14 @@ In small amounts, yes — **up to 100 ml daily**. Juice concentrates potassium a
 - Isothiocyanate benefits are **laboratory findings**, not established human outcomes.
 - Practical limits: **150–200 g a day**, juice no more than 100 ml, and caution with thyroid medication or potassium restriction.
 - Warm radish drinks are comfort, not treatment — persistent cough needs medical assessment.
+
+## Which record describes the root sold as oriental radish?
+
+The USDA item is oriental radish, not common red salad radish; use the FDA guide for preparation and NIH to interpret vitamin C.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Radishes, oriental, raw (FDC 168451)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Pollock Benefits, Calories & Dried Pollock Soup"
+title: "Dried Pollock Soup: How to Soak Hwangtae and Keep the Broth Clear"
 date: 2026-12-01 07:58:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [High Protein, Korean Food]
+tags: [Cooking & Storage, Korean Food]
 description: "Pollock benefits and calories: 56 kcal and 12.2 g protein per 100 g; Korean dried pollock concentrates it to 79 g. Soak 20-30 minutes for clear soup."
 permalink: /en/posts/pollock-nutrition-benefits/
 image: "/assets/images/pollock.jpg"
@@ -33,7 +33,7 @@ It was two things: <strong>the temperature of the soak</strong> and <strong>how 
 
 ---
 
-## 1. One fish, seven names
+## 1. How can one kind of pollock have so many Korean market names?
 
 Korean markets label pollock by how it was handled, and the labels are not interchangeable.
 
@@ -55,7 +55,7 @@ Bugeo is dried in about ten days without the freeze-thaw cycle. It goes dark, ha
 
 ---
 
-## 2. What 100 g of raw pollock holds
+## 2. What do the raw pollock numbers measure before salting or drying?
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -112,7 +112,7 @@ And the number that actually matters at the table: <strong>one bowl of hangover 
 
 ---
 
-## 3. Why hwangtae is yellow, and why the usual explanation is wrong
+## 3. What gives freeze-dried pollock its golden hwangtae color?
 
 Freezing breaks the muscle. Water expands as it turns to ice, pushes cell walls apart, and when it leaves as vapor the tissue keeps the gaps. That is texture, not flavor.
 
@@ -124,7 +124,7 @@ Taurine is often cited too, and Korean press reports higher taurine in dried pol
 
 ---
 
-## 4. Cold water, 20 to 30 minutes
+## 4. How long should hwangtae soften in cold water?
 
 - <strong>Soak in cold water for 20–30 minutes.</strong> Twenty minutes is enough for soup; thirty if you need the flesh to hold its shape for grilling or braising.
 - <strong>Not hot water.</strong> Hot water cooks the outside of the flesh before it rehydrates the inside, which is how you get mushy edges, a firm core and a stronger fishy smell. This was my original mistake.
@@ -137,7 +137,7 @@ The temperature of the water changed my results far more than the length of the 
 
 ---
 
-## 5. Keeping the broth clear
+## 5. How can you keep dried pollock broth clear?
 
 | Step | Do this | Why |
 | :--- | :--- | :--- |
@@ -154,7 +154,7 @@ Cloudy broth has three causes: foam you did not skim, a rolling boil, and fish t
 
 ---
 
-## 6. Does it actually help a hangover?
+## 6. What evidence supports the idea that pollock soup helps a hangover?
 
 "Cures the hangover" is too strong. Alcohol is metabolized by the liver, and no soup changes that. What the soup actually does is more modest and still useful:
 
@@ -167,7 +167,7 @@ The catch is <strong>sodium</strong>. Dried pollock carries 438 mg per 100 g bef
 
 ---
 
-## 7. Who should be careful
+## 7. When should you watch salt or reactions to dried pollock?
 
 - <strong>High blood pressure and kidney disease.</strong> Sodium and potassium are both high. Halve the broth, season lightly.
 - <strong>Gout.</strong> Pollock is not in the highest-purine group (anchovy, sardine), but drying concentrates purines per 100 g. Large portions are the thing to avoid.
@@ -177,7 +177,7 @@ The catch is <strong>sodium</strong>. Dried pollock carries 438 mg per 100 g bef
 
 ---
 
-## 8. Frequently asked questions
+## 8. Can you substitute other kinds of dried or fresh pollock for hwangtae?
 
 **Q1. How long do you soak dried pollock?**
 Twenty to thirty minutes in cold water. Twenty is enough for soup; thirty if the flesh needs to hold its shape for grilling. Hot water makes the outside mushy before the inside rehydrates and increases the fishy smell. Discard the soaking water and start the broth fresh.
@@ -187,6 +187,15 @@ Dongtae is pollock frozen at sea, with white firm flesh, used for stews. Hwangta
 
 **Q3. Why does dried pollock soup turn cloudy?**
 Usually because the foam was not skimmed, the pot boiled hard, or the fish was added at the start and cooked too long. Skim as it comes to a boil, simmer gently for about ten minutes, and add the pollock in the last ten minutes. Add egg only after the heat is off.
+
+## Which data distinguish raw Alaska pollock from dried hwangtae?
+
+The USDA record is for raw Alaska pollock; the Korean database distinguishes dried forms. The FDA link is handling guidance, not evidence of a hangover benefit.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Fish, pollock, Alaska, raw (FDC 173725)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
 
 <script type="application/ld+json">
 {
@@ -223,7 +232,7 @@ Usually because the foam was not skimmed, the pot boiled hard, or the fish was a
 
 ---
 
-## 9. What to cook it with
+## 9. Which ingredients bring out the flavor of dried pollock soup?
 
 - <strong>[Radish](/en/posts/radish-nutrition-benefits/):</strong> the backbone of the soup. Cooked first, it sweetens the broth and adds about 300 mg potassium per 100 g, which is the balance to the fish's sodium.
 - <strong>[Egg](/en/posts/egg-nutrition-benefits/):</strong> the fastest way to add protein. Off the heat, so the broth stays clear.
@@ -240,7 +249,7 @@ To see what 30 g of dried pollock comes to against other proteins, or to compare
   </ul>
 </div>
 
-## 10. The short version
+## 10. How should you choose and prepare pollock for a clear soup?
 
 - Raw Alaska pollock: <strong>56 kcal, 12.2 g protein, 0.41 g fat, 333 mg sodium, 29% DV selenium and 67% DV B12 per 100 g</strong>.
 - Korean dried pollock concentrates it to <strong>349 kcal and 79 g protein per 100 g</strong>. A bowl of soup uses <strong>30 g — 105 calories, 24 g protein</strong>.

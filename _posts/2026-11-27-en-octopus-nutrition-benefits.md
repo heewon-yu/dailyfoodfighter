@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Octopus Benefits, Calories & Boiling Tips"
+title: "Octopus Boiling: Tenderness and Why Calories Rise per 100 g"
 date: 2026-11-27 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [High Protein, Cooking & Storage]
+tags: [Cooking & Storage, High Protein]
 description: "Octopus benefits and calories: 82 kcal and 20 mcg B12 per 100 g raw, 164 kcal cooked. The gap is water loss, plus boiling and sodium notes."
 permalink: /en/posts/octopus-nutrition-benefits/
 image: "/assets/images/octopus.jpg"
@@ -32,7 +32,7 @@ The questions that come up are practical: how many calories are in a plate of oc
 
 ---
 
-## 1. Octopus Nutrition Facts (per 100 g, raw)
+## 1. What do the nutrition figures for raw octopus include?
 
 Values are USDA FoodData Central SR Legacy FDC 174218, "Mollusks, octopus, common, raw," edible portion.
 
@@ -80,7 +80,7 @@ Values are USDA FoodData Central SR Legacy FDC 174218, "Mollusks, octopus, commo
 
 ---
 
-## 2. Why Cooking Doubles the Calories per 100 g
+## 2. Why can cooked octopus show more calories per 100 g without added oil?
 
 | Form | Portion | Calories | Protein | Sodium |
 | :--- | :--- | :--- | :--- | :--- |
@@ -99,7 +99,7 @@ Sodium deserves its own line. Korean-style boiled octopus is cooked in salted wa
 
 ---
 
-## 3. Taurine, B12 and Selenium: What the Numbers Support
+## 3. What do the taurine, B12 and selenium figures establish about octopus?
 
 Octopus is often sold on taurine. Korean tables list 435 mg per 100 g for common octopus; small octopus (*nakji*) comes in near 854 mg, roughly double. Taurine is a sulfur-containing amino acid involved in bile acid conjugation and osmoregulation, and it is conditionally essential rather than required from food.
 
@@ -109,7 +109,7 @@ B12 and selenium are the claims with firm numbers behind them. 20 µg B12 and 44
 
 ---
 
-## 4. Boiling Octopus Without Ruining It
+## 4. How should you boil a larger octopus for a tender bite?
 
 - **Salt-scrub first.** Octopus skin is covered in mucus. Coarse salt and a few minutes of rubbing, then a rinse, removes most of the fishiness. A dusting of flour works the same way.
 - **Dip the tentacles three times.** Hold the head and lower the tips into boiling water, lift, and repeat three times before submerging fully. The tips curl neatly and the surface sets before the interior overcooks. Skipping this is how tentacles end up splayed flat against the plate.
@@ -120,7 +120,7 @@ B12 and selenium are the claims with firm numbers behind them. 20 µg B12 and 44
 
 ---
 
-## 5. Cautions
+## 5. When are allergy, salt or raw seafood handling relevant to octopus?
 
 - **Gout and uric acid.** Cephalopods and shellfish are moderate-to-high purine foods. During a flare, skip them; between flares, keep portions near 100 g. The cooking liquid and any broth carry purines too, so drinking the water is the worst version.
 - **Cholesterol 48 mg raw, 96 mg cooked** per 100 g. A 200 g cooked plate is close to 200 mg, two-thirds of the 300 mg Daily Value.
@@ -131,7 +131,7 @@ B12 and selenium are the claims with firm numbers behind them. 20 µg B12 and 44
 
 ---
 
-## 6. Frequently Asked Questions
+## 6. How can you tell when boiled octopus is ready?
 
 **Q1. How many calories are in a plate of octopus?**  
 Boiled octopus is 164 kcal per 100 g, so a typical 200 g plate is about 328 kcal before sauce. Raw octopus is 82 kcal per 100 g, but that figure describes a weight you would not eat — cooking removes about 30% of the water, so 200 g cooked equals roughly 280 g raw.
@@ -141,6 +141,14 @@ Boiled octopus is 164 kcal per 100 g, so a typical 200 g plate is about 328 kcal
 
 **Q3. Is octopus high in cholesterol?**  
 It is moderate: 48 mg per 100 g raw and 96 mg cooked, against a 300 mg Daily Value. A 200 g cooked portion delivers about 190 mg, so portion size matters more than the per-100 g number.
+
+## Which USDA records compare common octopus raw and simmered?
+
+The USDA entries describe common octopus, not every cephalopod. Compare raw and cooked records by the food state on the plate.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Mollusks, octopus, common, raw (FDC 174218); Mollusks, octopus, common, cooked, moist heat (FDC 174249)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- [CDC: prevention of anisakiasis from raw fish and squid](https://www.cdc.gov/anisakiasis/about/)
 
 <script type="application/ld+json">
 {
@@ -177,7 +185,7 @@ It is moderate: 48 mg per 100 g raw and 96 mg cooked, against a 300 mg Daily Val
 
 ---
 
-## 7. Related reading
+## 7. What other seafood guides help with choosing or cooking octopus?
 
 - **[Squid](/en/posts/squid-nutrition-benefits/)** — the closest cephalopod comparison, with more fat and cholesterol and a different texture at the table.
 - **[Shrimp](/en/posts/shrimp-nutrition-benefits/)** — lean shellfish with a similar sodium profile; useful as a swap when octopus is expensive.
@@ -186,7 +194,7 @@ It is moderate: 48 mg per 100 g raw and 96 mg cooked, against a 300 mg Daily Val
 
 ---
 
-## 8. Bottom line
+## 8. When should you compare octopus by cooked serving rather than by raw weight?
 
 - Raw octopus: **82 kcal, 14.91 g protein, 230 mg sodium, 44.8 µg selenium, 20 µg B12** per 100 g.
 - Boiled octopus: **164 kcal and 460 mg sodium** per 100 g — water loss, not extra food.

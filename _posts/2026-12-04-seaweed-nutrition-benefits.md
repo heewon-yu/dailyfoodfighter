@@ -2,10 +2,10 @@
 layout: post
 title: "미역 불리는 시간, 5g이 50g 되는 원리"
 date: 2026-12-04 07:35:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "수산물"
-tags: [비타민·미네랄, 한식]
+tags: [조리·보관, 비타민·미네랄]
 description: "마른미역 100g은 150kcal·식이섬유 35.6g·칼슘 1,109mg·요오드 16mg입니다. 5g이면 국 한 냄비(요오드 약 800µg)가 되므로 30분 이상 불려 서너 번 헹구는 게 핵심이고, 무침 10분·국 30분 기준을 정리했습니다."
 permalink: /posts/seaweed-nutrition-benefits/
 image: "/assets/images/seaweed.jpg"

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Lamb Benefits, Calories & Why It Smells Strong"
+title: "Lamb’s Gamey Smell: What to Trim Before You Marinate"
 date: 2026-11-30 08:05:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat & Protein"
-tags: [High Protein, Cooking & Storage]
+tags: [Cooking & Storage, High Protein]
 description: "Lamb benefits and calories: 230 kcal, 17.9 g protein, 1.66 mg iron and 2.5 mcg B12 per 100 g. The smell comes from fat, plus cooking tips."
 permalink: /en/posts/lamb-nutrition-benefits/
 image: "/assets/images/lamb.jpg"
@@ -31,7 +31,7 @@ The first time I cooked lamb at home it went badly. I bought a rack, salted it, 
 
 What changed my mind was a skewer restaurant in Seoul, where the lamb was mild enough to eat without any sauce at all. Same animal, wildly different result. The difference was not quality. It was <strong>fat handling and heat</strong>. Since then lamb has become one of the more predictable things I cook, and the explanation turned out to be documented in the meat science literature rather than in recipes.
 
-## 1. What the numbers look like
+## 1. What do the lamb figures tell you about meat and fat?
 
 The USDA record used here, "Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4" fat, choice, raw," is a whole leg with a defined fat trim — the closest match to what a butcher sells as a leg roast or leg steak.
 
@@ -72,7 +72,7 @@ The USDA record used here, "Lamb, leg, whole (shank and sirloin), separable lean
 - <strong>Iron reads 9% DV here and 21% DV in the Korean table.</strong> The difference is cut and trim, not error. Heme iron from red meat is absorbed well either way.
 - <strong>Sodium 56 mg is the raw meat.</strong> Rubs, brine and sauces are a separate arithmetic.
 
-## 2. Where the smell actually lives
+## 2. Where do the compounds behind lamb's distinctive aroma collect?
 
 The aroma that people either love or cannot stand is not a defect. It is a family of <strong>branched-chain fatty acids</strong> that ruminants produce during fat synthesis, when propionate metabolism runs past the liver's capacity and methylmalonate gets used instead of malonate in the chain-lengthening steps.
 
@@ -91,7 +91,7 @@ Two more findings from that literature that change how I shop:
 
 In my kitchen the ranking, from mildest to strongest, is: skewers over charcoal (the fat drips away), then a quick pan-sear, then a high-heat oven roast. I tested this with the same leg, cut in half, on two consecutive nights. The roast filled the apartment; the pan-seared half did not.
 
-## 3. Lamb or mutton: it is an age question
+## 3. Why does the age of the animal matter when buying lamb or mutton?
 
 Supermarkets in Korea and most of Asia sell <strong>lamb</strong>, meaning animals under a year old — in practice usually under ten months. The meat is pale red, the fibers are fine, and the branched-chain fatty acid load is lower. <strong>Mutton</strong> comes from animals two years or older: darker, stronger, and better suited to curries and long braises than to a hot pan.
 
@@ -104,7 +104,7 @@ Cuts map roughly onto beef, so it helps to translate:
 - <strong>Leg</strong> — lean relative to shoulder, milder, good for roasting and steaks. This is the cut in the table above.
 - <strong>Neck and breast</strong> — the most collagen, the cheapest, and the best candidates for a long wet cook.
 
-## 4. Trimming and marinating, in order
+## 4. Which lamb fat should you trim before marinating?
 
 Most lamb advice starts with herbs. Start with the fat instead, because that is where the aroma is stored.
 
@@ -118,7 +118,7 @@ Most lamb advice starts with herbs. Start with the fat instead, because that is 
 
 <strong>Step five: spices that mask, and know that they mask.</strong> Rosemary, garlic and especially cumin blunt the perception of lamb aroma. Cumin is the reason the skewer restaurants work: the spice does not remove 4-methyloctanoic acid, it overpowers it. That is a legitimate strategy, but it is different from trimming, and it does nothing for the fat you left on.
 
-## 5. Heat, rest, and the air in the room
+## 5. How do heat, resting and ventilation change the smell of cooking lamb?
 
 - <strong>Preheat properly.</strong> A lukewarm pan lets lamb stew in its own moisture, which is the worst of both worlds: no crust, maximum aroma release.
 - <strong>Medium-high, not maximum.</strong> You want a brown crust within two to three minutes per side, not charred fat. Burnt fat tastes bitter and produces more of the volatiles you are trying to limit.
@@ -127,7 +127,7 @@ Most lamb advice starts with herbs. Start with the fat instead, because that is 
 - <strong>Ventilate before you start.</strong> The hood or the window goes on first. Turning it on halfway through leaves the aroma in the room.
 - <strong>Clear the air afterwards</strong> by simmering a cup of water with two tablespoons of vinegar for five minutes. The acid neutralises some of the airborne bases; a bowl of baking soda or coffee grounds handles the rest overnight.
 
-## 6. Who should be careful
+## 6. When do lamb portions or cooking safety need extra care?
 
 - <strong>Saturated fat is 7.43 g per 100 g</strong> — 37% of the daily value. A 200 g portion is most of a day's allowance. If you are managing cholesterol, hold the portion to 100–150 g and skip other fatty foods that day.
 - <strong>Gout.</strong> Red meat is a moderate-to-high purine food. During an acute flare, avoid it; otherwise reduce the portion rather than eliminating it.
@@ -136,7 +136,7 @@ Most lamb advice starts with herbs. Start with the fat instead, because that is 
 - <strong>Lamb does not treat anemia.</strong> The iron is real, but a diagnosed deficiency needs a cause found and treated.
 - <strong>Heavy seasoning is a trap.</strong> Because lamb is assertive, salt and spice creep up. Trimming and a short acid marinade let you keep the sodium down.
 
-## 7. Frequently asked questions
+## 7. Will marinating cover lamb's smell if you leave all the fat on?
 
 **Q1. Why does lamb smell so strong?**
 Branched-chain fatty acids in the fat, chiefly 4-methyloctanoic acid and 4-ethyloctanoic acid. They are byproducts of rumen fat synthesis, they concentrate in subcutaneous fat, and they become airborne when the fat is heated. Trimming surface fat and avoiding extreme heat reduce the smell substantially.
@@ -146,6 +146,14 @@ Lamb, by a wide margin. Lamb comes from animals under a year old, with finer mus
 
 **Q3. Which cut of lamb has the least smell?**
 Leg. Shoulder fat carries the highest concentration of the goaty compound 4-ethyloctanoic acid, and shoulder is consistently perceived as stronger than leg. If you are new to lamb, start with leg steaks or a frenched rack.
+
+## What does the raw lamb leg cut include, and what is the safety guidance?
+
+The reference cut includes lean and fat. Published handling guidance does not lock the aroma or the ideal recipe to that specific trim.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4" fat, choice, raw (FDC 174311)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [FoodSafety.gov: refrigerator and freezer storage for meat](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
 
 <script type="application/ld+json">
 {
@@ -180,7 +188,7 @@ Leg. Shoulder fat carries the highest concentration of the goaty compound 4-ethy
 }
 </script>
 
-## 8. What to cook it with
+## 8. Which ingredients work with lamb's distinctive flavor?
 
 - <strong>[Pineapple](/en/posts/pineapple-nutrition-benefits/):</strong> its bromelain loosens the surface of the meat, and the acidity blunts the aroma. Keep the marinade to thirty minutes; longer turns the surface to mush.
 - <strong>[Beef sirloin](/en/posts/beef-sirloin-nutrition-benefits/):</strong> the same searing and resting technique with almost none of the aroma compounds. Practicing on beef makes lamb much easier.
@@ -195,7 +203,7 @@ Leg. Shoulder fat carries the highest concentration of the goaty compound 4-ethy
   </ul>
 </div>
 
-## 9. The short version
+## 9. What is the first step if you want lamb with a milder smell?
 
 - Raw lamb leg: <strong>230 kcal, 17.91 g protein, 17.07 g fat, 1.66 mg iron, 3.32 mg zinc, 2.5 µg vitamin B12 per 100 g</strong> (USDA FDC 174311).
 - The smell is <strong>branched-chain fatty acids in the fat</strong>, highest in subcutaneous fat and in shoulder cuts.

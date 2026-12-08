@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Kiwi Benefits, Calories & Constipation"
+title: "Kiwifruit Skin: How to Wash It and What the Fiber Studies Found"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
-tags: [Vitamins & Minerals, Gut Health]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Kiwi benefits and calories: 61 kcal, 92.7 mg vitamin C and 3.0 g fiber per 100 g. The two-kiwi constipation trial, actinidin and eating the skin."
 permalink: /en/posts/kiwi-nutrition-benefits/
 image: "/assets/images/kiwi.jpg"
@@ -34,7 +34,7 @@ Using USDA FoodData Central analytical profiles and randomized clinical trials, 
 
 ---
 
-## 1. How Many Calories Are in Kiwi? (92.7 mg vitamin C, 3.0 g fiber per 100 g)
+## 1. How much vitamin C and fiber does a green kiwifruit offer?
 
 The values below reflect **raw green kiwifruit (edible flesh, *Actinidia deliciosa*)**. For comparison, **gold kiwifruit** provides 63 kcal, 161.3 mg vitamin C (179% DV), and 1.4 g dietary fiber per 100 g.
 
@@ -85,7 +85,7 @@ Kiwis are counted, not weighed. Weights below are USDA portion weights.
 
 ---
 
-## 2. What Are the Benefits of Kiwi? Four Evidence-Backed Effects
+## 2. What have studies of kiwifruit measured about bowel regularity?
 
 ### ① Chronic Constipation: Two Green Kiwis a Day Outperform Psyllium in Trials
 In an international multicenter randomized controlled trial of 184 adults with functional constipation or constipation-predominant IBS (*American Journal of Gastroenterology*, Gearry et al., 2023), eating **two peeled green kiwifruits daily for 4 weeks** increased complete spontaneous bowel movements by **1.53 to 1.73 per week**—matching or outperforming 7.5 g of psyllium husk while causing noticeably less bloating and abdominal discomfort. Kiwi cell-wall fiber swells to roughly 3–4 times its dry volume in water, softening stool naturally.
@@ -101,7 +101,7 @@ Kiwis naturally contain **serotonin precursors** and folate. A small 4-week inte
 
 ---
 
-## 3. Can You Eat Kiwi Skin? Actinidin and Washing
+## 3. How can you wash a kiwi if you want to eat the skin?
 
 - **Eating the Skin Boosts Fiber by Up to ~50%:** Gold kiwis have smooth, nearly hairless skin that can be rinsed and eaten whole. For green kiwis, **rub the fuzzy skin under cool running water with a soft produce brush or clean cloth** and slice thinly—retaining the skin adds substantial insoluble fiber and polyphenols.
 - **Ripening Tip:** Firm, unripe kiwis soften in **2–3 days at room temperature inside a paper bag with an apple or banana**, which releases natural ethylene gas. Refrigerate once they yield gently to thumb pressure.
@@ -109,7 +109,7 @@ Kiwis naturally contain **serotonin precursors** and folate. A small 4-week inte
 
 ---
 
-## 4. Who Should Avoid Kiwi? Side Effects and Cautions
+## 4. When does kiwifruit cause mouth symptoms or warrant extra caution?
 
 - **Oral Allergy Syndrome (OAS) & Latex Cross-Reactivity:** Tingling, itching, or burning of the lips and tongue can stem from actinidin, calcium oxalate raphides, or true IgE allergy (Act d 1). People allergic to **natural rubber latex, bananas, or avocados** carry a higher risk of cross-reactivity.
 - **Warfarin Consistency:** Green kiwi provides **40.3 mcg of vitamin K per 100 g**. Patients taking warfarin do not need to avoid kiwi altogether, but should keep daily intake steady rather than swinging sharply.
@@ -117,7 +117,7 @@ Kiwis naturally contain **serotonin precursors** and folate. A small 4-week inte
 
 ---
 
-## 5. Frequently Asked Questions (FAQ)
+## 5. Do green and gold kiwifruit behave the same in a meal?
 
 **Q1. Is green or gold kiwi better for constipation?**  
 Green kiwi is substantially better. It contains more than twice as much dietary fiber (3.0 g vs. 1.4 g per 100 g) and higher levels of the digestive enzyme actinidin, which is why clinical constipation trials specifically use two green kiwis daily.
@@ -130,7 +130,7 @@ Yes. Washed kiwi skin is completely edible and boosts fiber, folate, and antioxi
 
 ---
 
-## 6. What Foods Pair Best with Kiwi?
+## 6. What pairs with kiwifruit besides other fruit?
 
 - **[Spinach](/en/posts/spinach-nutrition-benefits/):** Pairing kiwi's abundant vitamin C with spinach's plant-based non-heme iron noticeably improves iron bioavailability in salads and smoothies.
 - **[Strawberries](/en/posts/strawberry-nutrition-benefits/):** Slicing kiwi with strawberries doubles the vitamin C on the plate while keeping the dessert low in calories.
@@ -140,7 +140,7 @@ Yes. Washed kiwi skin is completely edible and boosts fiber, folate, and antioxi
 
 ---
 
-## 7. Kiwi per Day: How Much Do You Need?
+## 7. How many kiwifruit did studies use, and what counts as a serving?
 
 - Pick **gold kiwi** when maximizing **vitamin C (161.3 mg/100 g)**; pick **green kiwi** for **bowel regularity (3.0 g fiber) and protein digestion (actinidin)**.
 - For constipation support, **two green kiwis a day** with adequate water for 2–4 weeks mirrors the protocol validated in clinical trials.
@@ -153,6 +153,14 @@ Yes. Washed kiwi skin is completely edible and boosts fiber, folate, and antioxi
     <li><a href="/en/posts/heart-blood-pressure-cholesterol-foods/">Top 10 Foods for Blood Pressure, Cholesterol & Heart</a></li>
   </ul>
 </div>
+
+## Which randomized trial tested two green kiwifruits a day?
+
+The database describes raw green fruit, not gold kiwi or kiwi extract. The randomized trial used whole green kiwifruit in a specific population.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Kiwifruit, green, raw (FDC 168153)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Multicenter randomized trial: green kiwifruit and constipation](https://pubmed.ncbi.nlm.nih.gov/36537785/)
+- [NIH NIDDK: dietary fiber and constipation](https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition)
 
 <script type="application/ld+json">
 {

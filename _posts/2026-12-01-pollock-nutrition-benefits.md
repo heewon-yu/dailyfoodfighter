@@ -2,10 +2,10 @@
 layout: post
 title: "황태 불리는 시간과 국물 맑게 내는 순서"
 date: 2026-12-01 07:52:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 category: "수산물"
 lang: ko
-tags: [고단백, 한식]
+tags: [조리·보관, 한식]
 description: "황태 100g(말린 것)은 349kcal에 단백질 79g입니다. 해장국 한 그릇은 황태 30g이라 105kcal·23.7g. 불리는 시간과 국물이 뿌옇게 되지 않는 순서, 동태·북어와의 차이를 정리했습니다."
 permalink: /posts/pollock-nutrition-benefits/
 image: "/assets/images/pollock.jpg"

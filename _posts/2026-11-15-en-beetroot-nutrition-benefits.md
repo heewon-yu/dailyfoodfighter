@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Beetroot Benefits, Calories & Blood Pressure"
+title: "Beetroot Nitrates and Blood Pressure: Where Oxalates Fit In"
 date: 2026-11-15 15:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Heart Health, Vitamins & Minerals]
@@ -36,7 +36,7 @@ Drawing on USDA FoodData Central profiles and published human trials, this monog
 
 ---
 
-## 1. How Many Calories Are in Beetroot? (109 mcg folate, 325 mg potassium per 100 g)
+## 1. How much folate and potassium does a raw beetroot contain?
 
 Beetroot is roughly 88% water. Its carbohydrate fraction is nearly all sugars and fiber, and fat content is negligible.
 
@@ -77,7 +77,7 @@ Cooking shifts the profile. Boiled beetroot remains about 44 kcal per 100 g, but
 
 ---
 
-## 2. What Are the Benefits of Beetroot? Four Evidence-Backed Effects
+## 2. What do nitrate trials say about beetroot and blood pressure?
 
 ### 1) Dietary Nitrate, Nitric Oxide, and Blood Pressure
 Oral bacteria reduce beetroot nitrate to nitrite, which the stomach and circulation convert to nitric oxide. NO relaxes vascular smooth muscle, widening vessels and lowering peripheral resistance—most efficiently in hypoxic conditions, which is precisely why the effect is pronounced during exercise.
@@ -101,7 +101,7 @@ At 43 kcal with 88% water, beetroot delivers high satiety per calorie. The 6.76 
 
 ---
 
-## 3. Raw or Boiled Beets? Cutting Oxalate by 25 Percent
+## 3. Why do boiling and draining change beetroot's oxalate content?
 
 - **Boiling or steaming removes roughly 25% of the oxalate:** Beetroot carries 50–120 mg of oxalate per 100 g—moderate to high among vegetables. Boiling leaches soluble oxalate into the water, reducing **total oxalate by about 25% and soluble oxalate by 30–50%**. Anyone with a stone history should prefer steamed or boiled beets and discard the cooking liquid.
 - **Cook whole and unpeeled:** Cutting or peeling before boiling drives betalains and folate straight into the water. Steam whole for 30–40 minutes, cool, then slip the skins off by hand—the lowest-loss method. Roasting at 200 °C for 40–60 minutes wrapped in foil limits moisture loss and concentrates sweetness.
@@ -111,7 +111,7 @@ At 43 kcal with 88% water, beetroot delivers high satiety per calorie. The 6.76 
 
 ---
 
-## 4. Who Should Avoid Beetroot? Side Effects and Cautions
+## 4. When should you watch beetroot portions or pay attention to urine color?
 
 - **Beeturia:** Unmetabolized betanin can tint urine pink to red in **roughly 10–14% of people**—more common with low stomach acid or rapid transit. It clears within one or two voids and is harmless. It can, however, be mistaken for hematuria and causes false-positive fecal occult blood tests; avoid beets for 48 hours before such testing, and seek care if discoloration persists or is accompanied by pain.
 - **Calcium oxalate stone formers:** At 50–120 mg per 100 g, oxalate can raise recurrence risk. Avoid raw beetroot and juice, limit even steamed beets to about 50 g per day, and **pair them with calcium-rich foods** so oxalate binds in the gut rather than the kidney. Adequate fluid intake remains the foundation of prevention.
@@ -122,7 +122,7 @@ At 43 kcal with 88% water, beetroot delivers high satiety per calorie. The 6.76 
 
 ---
 
-## 5. What Foods Pair Best with Beetroot?
+## 5. Which foods can balance the earthy taste of beetroot?
 
 - **[Carrots (Daucus carota)]({{ site.baseurl }}/en/posts/carrot-nutrition-benefits/)**: Beet betalains are water-soluble while carrot beta-carotene is fat-soluble, so the pair spans both antioxidant phases. A roasted beet-and-carrot salad dressed with olive oil captures the fat-soluble fraction too.
 - **[Spinach (Spinacia oleracea)]({{ site.baseurl }}/en/posts/spinach-nutrition-benefits/)**: Beet folate joins spinach folate and iron in supporting red cell production, and their combined nitrate load amplifies nitric oxide availability. Because both are oxalate sources, stone formers should blanch, discard the water, and moderate portions.
@@ -130,7 +130,7 @@ At 43 kcal with 88% water, beetroot delivers high satiety per calorie. The 6.76 
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. How do beets in a meal compare with concentrated beetroot juice?
 
 ### Q1. Is raw beetroot juice or boiled beet better for blood pressure?
 **A:** For blood pressure specifically, raw juice has the edge. Boiling and steaming leach 10–30% of nitrate and betalains into the cooking water, while juice concentrates nitrate most densely. Juice, however, has almost no fiber and retains all the oxalate. A practical target is 100–250 ml of beet juice or 100 g of steamed beet daily; the effect peaks 1–3 hours after ingestion and lasts 6–12 hours.
@@ -148,6 +148,14 @@ At 43 kcal with 88% water, beetroot delivers high satiety per calorie. The 6.76 
     <li><a href="/en/posts/heart-blood-pressure-cholesterol-foods/">Top 10 Foods for Blood Pressure, Cholesterol & Heart</a></li>
   </ul>
 </div>
+
+## What did the beetroot nitrate trial test?
+
+The trial used a measured juice intervention, whereas FoodData Central lists raw beetroot. Neither turns a serving of beets into a prescribed treatment.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Beets, raw (FDC 169145)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Randomized phase 2 trial: dietary nitrate and blood pressure](https://pubmed.ncbi.nlm.nih.gov/25421976/)
+- [NIH NHLBI: DASH eating plan](https://www.nhlbi.nih.gov/health/dash-eating-plan)
 
 <script type="application/ld+json">
 {

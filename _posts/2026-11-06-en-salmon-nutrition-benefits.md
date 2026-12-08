@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Salmon Calories, Omega-3 & Raw vs Smoked"
+title: "Salmon Fresh or Smoked: How Omega-3s and Sodium Compare"
 date: 2026-11-06 18:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
 tags: [Heart Health, Brain & Sleep]
@@ -35,7 +35,7 @@ Using **USDA FoodData Central entry 175167**, this guide covers salmon's nutrien
 
 ---
 
-## 1. How Many Calories Are in Salmon? (20.4 g protein, 2,150 mg EPA and DHA per 100 g)
+## 1. What does 100 g of raw salmon provide in protein and omega-3s?
 
 According to standardized laboratory data from the USDA FoodData Central (FDC ID: 175167), a 100 g edible portion of raw Atlantic salmon (Salmo salar, wild/farmed composite) provides the following macro- and micronutrients:
 
@@ -76,7 +76,7 @@ Salmon is eaten by the fillet or the 3 oz portion, not by the 100 g. Weights bel
 
 ---
 
-## 2. What Are the Benefits of Salmon? Four Evidence-Backed Effects
+## 2. Where does the evidence for salmon nutrients come from?
 
 ### ① Resolution of Systemic Inflammation and Cardiovascular Endothelial Integrity
 The long-chain omega-3 fatty acids EPA and DHA displace pro-inflammatory arachidonic acid from cellular membranes. 
@@ -104,7 +104,7 @@ Replacing saturated fat with fish fat can modestly improve insulin sensitivity i
 
 ---
 
-## 3. Raw or Cooked Salmon? Keeping Omega-3s Intact
+## 3. What happens to salmon fats when you steam, bake or grill it?
 
 Long-chain polyunsaturated fatty acids and marine carotenoids are inherently susceptible to thermal and oxidative breakdown. Adopting targeted culinary protocols is paramount to preserving structural bioactivity.
 
@@ -114,7 +114,7 @@ Long-chain polyunsaturated fatty acids and marine carotenoids are inherently sus
 
 ---
 
-## 4. Who Should Avoid Salmon? Side Effects and Cautions
+## 4. Who should avoid raw or cold-smoked salmon?
 
 - **Wild Alaskan vs. Responsibly Farmed Salmon:** While sustainably farmed salmon often provides slightly higher total lipid densities, verified wild catches (such as Sockeye or King salmon) feature superior natural astaxanthin concentrations and lower omega-6 to omega-3 ratios. Select certified organic or ASC/MSC-certified sources.
 - **Trace Metal Safety Profile (Mercury):** Due to its moderate trophic level, salmon exhibits exceptionally low mercury bioaccumulation (typically below 0.02 ppm), well beneath FDA action levels. It is designated as a "Best Choice" seafood for pregnant and lactating women.
@@ -122,7 +122,7 @@ Long-chain polyunsaturated fatty acids and marine carotenoids are inherently sus
 
 ---
 
-## 5. Salmon per Day: How Much Do You Need?
+## 5. How often can salmon fit into a seafood rotation?
 
 1. **Optimal Intake Frequency:** Consuming two servings (approximately 150 g to 200 g each) of fresh salmon per week fulfills international cardiovascular health guidelines, delivering over 4,000 mg of combined EPA and DHA weekly.
 2. **Quality Assessment:** Look for firm flesh with vibrant marbling, clear moisture without milky exudate, and a clean, fresh marine aroma.
@@ -130,7 +130,7 @@ Long-chain polyunsaturated fatty acids and marine carotenoids are inherently sus
 
 ---
 
-## 6. Storing and Portioning Salmon
+## 6. How do you chill, freeze or thaw salmon?
 
 - **[Broccoli]({{ site.baseurl }}/en/posts/broccoli-nutrition-benefits/)**: Cholecalciferol (vitamin D3) in salmon maximizes intestinal absorption of dietary calcium from broccoli, while ascorbic acid recycles astaxanthin radicals.
 - **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Allium sulfur compounds protect delicate double-bond polyunsaturated fatty acids from peroxidative breakdown during cooking and circulation.
@@ -138,7 +138,7 @@ Long-chain polyunsaturated fatty acids and marine carotenoids are inherently sus
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. How does smoked salmon differ from plain salmon at the table?
 
 ### Q1. What nutritional disparities distinguish fresh raw salmon from commercial smoked salmon?
 **A:** Fresh salmon keeps heat-sensitive omega-3 and vitamin B12 without added salt. Smoked and cured salmon are salted during processing and carry substantially more sodium than a raw fillet; if you have high blood pressure, keep portions small and choose grilled or raw salmon more often.
@@ -156,6 +156,14 @@ Long-chain polyunsaturated fatty acids and marine carotenoids are inherently sus
     <li><a href="/en/posts/heart-blood-pressure-cholesterol-foods/">Top 10 Foods for Blood Pressure, Cholesterol & Heart</a></li>
   </ul>
 </div>
+
+## Where are the wild and farmed salmon records and the smoked-fish advice?
+
+The USDA entries distinguish wild and farmed Atlantic salmon. The food safety advice covers smoked and raw products separately.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Fish, salmon, Atlantic, wild, raw (FDC 173686); Fish, salmon, Atlantic, farmed, raw (FDC 175167)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: omega-3 fatty acids](https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
 
 <script type="application/ld+json">
 {

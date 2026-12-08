@@ -2,10 +2,10 @@
 layout: post
 title: "상추를 씻어서 보관하면 안 되는 이유"
 date: 2026-12-07 13:15:00 +0900
-last_modified_at: 2026-12-09 07:00:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [조리·보관, 비타민·미네랄]
+tags: [조리·보관, 식품안전]
 description: "상추 100g은 15kcal·비타민K 126µg·엽산 38µg입니다. 씻은 채로 밀봉하면 물기 때문에 하루 만에 무르고, 자른 단면은 갈변합니다. 0℃ 냉장 보관법과 쌈 채소 5종 영양 비교, 쌈 한 접시 나트륨 계산을 정리했습니다."
 permalink: /posts/lettuce-washing-storage/
 image: "/assets/images/lettuce.jpg"

@@ -2,10 +2,10 @@
 layout: post
 title: "사태 삶는 시간, 30분이 질긴 고기를 만든다"
 date: 2026-12-02 00:05:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 category: "육류"
 lang: ko
-tags: [고단백, 한식]
+tags: [조리·보관, 고단백]
 description: "사태 100g은 157kcal에 단백질 23.06g입니다. 국거리는 끓는 물 35~40분, 수육은 약불 90분이 기준입니다. 센 불 30분이 왜 질긴 고기를 만드는지와 부위별 시간표를 정리했습니다."
 permalink: /posts/beef-shank-nutrition-benefits/
 image: "/assets/images/beef-shank.jpg"

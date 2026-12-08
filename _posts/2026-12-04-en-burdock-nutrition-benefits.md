@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Burdock Root Benefits, Calories & Browning"
+title: "Burdock Root Browning: Does Vinegar Water Work Better Than Plain Water?"
 date: 2026-12-04 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Gut Health, Cooking & Storage]
@@ -33,7 +33,7 @@ Since then I <strong>fill a bowl with vinegar water before I start, and drop eac
 
 ---
 
-## 1. Why it browns the moment it is cut
+## 1. What makes burdock darken as soon as it is cut?
 
 Burdock browns because of <strong>polyphenol oxidase</strong>. Polyphenols such as chlorogenic acid inside the root meet air at a cut surface, and the oxidase that was sitting inside the cells oxidises them into brown pigments. It is the same reaction as in apples and potatoes.
 
@@ -43,7 +43,7 @@ What matters is that <strong>this browning is not toxic</strong>. It is harmless
 
 ---
 
-## 2. How much skin to take off
+## 2. How much of the skin should you remove from burdock?
 
 <strong>Scraping with the back of a knife</strong> and <strong>cutting on the diagonal</strong> are what keep the aroma and the bite. For a thick root, take off <strong>one thin layer</strong> with a peeler. Go over it twice and the texture is gone.
 
@@ -53,7 +53,7 @@ Thick burdock sometimes has <strong>a hollow core</strong>. A big hole at the ce
 
 ---
 
-## 3. Vinegar water, salt water or plain water
+## 3. What do vinegar water, salt water and plain water do to sliced burdock?
 
 I wanted to know which liquid actually works, so I cut equal pieces and soaked them side by side.
 
@@ -74,7 +74,7 @@ Two or three drops of lemon juice do the same job. I use vinegar, and the taste 
 
 ---
 
-## 4. The direction of the cut decides the texture
+## 4. How does slicing burdock with or across the grain change the texture?
 
 With the colour under control, the next decision is the angle. Burdock has <strong>long fibres running lengthwise</strong>, so the cut changes how it chews completely.
 
@@ -85,7 +85,7 @@ For a braise I cut <strong>3 mm on the diagonal</strong>. Thinner and it goes so
 
 ---
 
-## 5. Blanch 3 minutes before braising
+## 5. When should you blanch burdock before braising?
 
 Burdock braises turn limp because it goes <strong>straight into the pan</strong>. Simmer raw burdock in soy liquid for long enough and the fibres break down and the texture disappears.
 
@@ -98,7 +98,7 @@ Burdock braises turn limp because it goes <strong>straight into the pan</strong>
 
 ---
 
-## 6. What is in 100 g of raw burdock
+## 6. What does raw burdock provide in fiber and carbohydrate?
 
 The figures below are <strong>100 g of edible portion from the Korean national food composition database (Rural Development Administration, DB 10.4), "burdock, raw."</strong>
 
@@ -135,7 +135,7 @@ The figures below are <strong>100 g of edible portion from the Korean national f
 
 ---
 
-## 7. Leftover burdock: newspaper and two weeks
+## 7. How should you wrap leftover burdock before putting it away?
 
 Burdock keeps longer bought with the soil still on. Wash it before storing and <strong>the moisture invites mould.</strong>
 
@@ -145,7 +145,7 @@ Burdock keeps longer bought with the soil still on. Wash it before storing and <
 
 ---
 
-## 8. When you eat a lot of it
+## 8. How can large portions of burdock affect digestion?
 
 Burdock has a healthy reputation, but <strong>a large serving at once leaves you bloated and gassy.</strong> It is heavy in insoluble fibre, so if your usual fibre intake is low, <strong>start with one plate.</strong> The storage polysaccharides in burdock, inulin among them, also ferment in the gut and produce gas.
 
@@ -153,7 +153,7 @@ If you are on a <strong>potassium restriction</strong> for kidney disease, 406 m
 
 ---
 
-## 9. Frequently asked questions
+## 9. Can you prepare burdock in advance without losing its color?
 
 **Q1. Why does burdock turn brown as soon as it is peeled?**
 <strong>Polyphenol oxidase.</strong> When a cut surface meets air, polyphenols oxidise into brown pigments. It is harmless but the colour costs you soy sauce later. <strong>Dropping it into vinegar water as you peel</strong> stops it almost completely.
@@ -163,6 +163,14 @@ If you are on a <strong>potassium restriction</strong> for kidney disease, 406 m
 
 **Q3. Do I have to peel burdock root completely?**
 <strong>No.</strong> The skin holds aroma and fibre, so a thin root only needs the rootlets and soil scraped off with the back of a knife. For a thick root, take <strong>one thin layer</strong> with a peeler. Two passes and the texture is gone.
+
+## Where can you compare raw and boiled burdock and check fiber guidance?
+
+The two USDA records distinguish raw from boiled burdock. Use the Korean table for local entries and NIH when interpreting fiber intake.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Burdock root, raw (FDC 169974); Burdock root, cooked, boiled, drained, without salt (FDC 170384)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [NIH NIDDK: dietary fiber and constipation](https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition)
 
 <script type="application/ld+json">
 {
@@ -199,7 +207,7 @@ If you are on a <strong>potassium restriction</strong> for kidney disease, 406 m
 
 ---
 
-## 10. What to eat alongside it
+## 10. Which foods suit burdock's earthy flavor and bite?
 
 - <strong>[Lotus root](/en/posts/lotus-root-nutrition-benefits/):</strong> the other root vegetable that browns fast, and the same vinegar trick applies.
 - <strong>[Sweet potato](/en/posts/sweet-potato-nutrition-benefits/):</strong> how much cooking method changes the calorie count of a starchy root.
@@ -218,7 +226,7 @@ If you are trimming the braising liquid and want to see where your weight sits, 
 
 ---
 
-## 11. The short version
+## 11. What is the simplest way to prep burdock for a braise?
 
 - Burdock browning is <strong>polyphenol oxidase</strong>, and <strong>vinegar water for 5 minutes right after peeling</strong> stops it.
 - Skin: <strong>scrape with the back of a knife or peel one thin layer.</strong> Strip it all and the aroma goes with it.

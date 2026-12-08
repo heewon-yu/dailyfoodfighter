@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Abalone Benefits, Calories & How to Clean"
+title: "Abalone Cleaning and Blanching: What Happens to Taurine?"
 date: 2026-11-15 08:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [Immunity & Energy, Liver Health]
+tags: [Cooking & Storage, High Protein]
 description: "Abalone benefits and calories: 105 kcal, 17.1 g protein and 3.19 mg iron per 100 g. Kelp-fed taurine, glycogen, liver research and how to clean it."
 permalink: /en/posts/abalone-nutrition-benefits/
 image: "/assets/images/abalone.jpg"
@@ -35,7 +35,7 @@ Drawing on USDA FoodData Central analytical profiles, this monograph examines th
 
 ---
 
-## 1. How Many Calories Are in Abalone? (17.1 g protein, 3.19 mg iron per 100 g)
+## 1. What are the protein and iron figures for raw abalone meat?
 
 Raw abalone delivers 105 kcal per 100 grams with negligible fat (0.76g), zero dietary sugar, and remarkable density in selenium, pantothenic acid, iron, and vitamin B12.
 
@@ -68,7 +68,7 @@ Raw abalone delivers 105 kcal per 100 grams with negligible fat (0.76g), zero di
 
 ---
 
-## 2. What Are the Benefits of Abalone? Four Evidence-Backed Effects
+## 2. What do abalone's taurine and minerals establish about the food itself?
 
 ### 1) Hepatic Detoxification and Bile Acid Conjugation
 Rich pools of free taurine, arginine, and methionine support hepatic glutathione synthesis and bile salt conjugation. By enhancing bile flow and reducing intrahepatic triglyceride accumulation, abalone serves as a restorative protein source for liver stress and fatigue recovery.
@@ -84,7 +84,7 @@ Combining **3.19 mg of bioavailable iron** with **0.73 mcg of vitamin B12**, aba
 
 ---
 
-## 3. How Do You Clean and Cook Abalone to Keep Taurine?
+## 3. What should you remove when cleaning abalone before cooking?
 
 - **Gentle Steaming or Congee Over Prolonged Boiling:** Because abalone muscle fibers tighten rapidly under high, prolonged heat, steam whole or scored abalone gently for 3 to 5 minutes, or simmer slowly in rice congee (*jeonbokjuk*) to tenderize collagen and maximize digestibility.
 - **Retain Cooking Liquids to Preserve Taurine:** Taurine and B vitamins are water-soluble. Dishes that incorporate the poaching broth—such as abalone porridge or light seafood soups—retain virtually 100% of these bioactive compounds.
@@ -92,7 +92,7 @@ Combining **3.19 mg of bioavailable iron** with **0.73 mcg of vitamin B12**, aba
 
 ---
 
-## 4. Who Should Avoid Abalone? Side Effects and Cautions
+## 4. When do shellfish allergy and handling rules matter for abalone?
 
 - **Seasonal Photosensitivity Risk from Spring Viscera:** Between March and May, abalone feeding on specific seaweeds can accumulate *pyropheophorbide a*—a chlorophyll breakdown metabolite—in their viscera. Consuming spring viscera followed by sunlight exposure can trigger phototoxic dermatitis; discard the viscera during spring months and eat only the muscular foot.
 - **Cholesterol and Purine Considerations:** While 100g of abalone contains 85 mg of cholesterol, its high taurine content promotes fecal bile excretion. Still, individuals managing gout or severe hyperlipidemia should keep portions moderate (around 100g per serving).
@@ -100,7 +100,7 @@ Combining **3.19 mg of bioavailable iron** with **0.73 mcg of vitamin B12**, aba
 
 ---
 
-## 5. What Foods Pair Best with Abalone?
+## 5. Which ingredients go well with abalone's delicate flavor?
 
 - **[Garlic (Allium sativum)]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Pan-searing abalone with garlic allows allicin to form allithiamine complexes with B vitamins, amplifying metabolic energy recovery and antimicrobial protection.
 - **[Egg (Whole Egg)]({{ site.baseurl }}/en/posts/egg-nutrition-benefits/)**: Folding beaten egg into warm abalone congee supplies complementary vitamin A, vitamin D, and choline to complete the micronutrient spectrum.
@@ -108,7 +108,7 @@ Combining **3.19 mg of bioavailable iron** with **0.73 mcg of vitamin B12**, aba
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. How does raw abalone sashimi compare with cooked abalone?
 
 ### Q1. Is raw abalone sashimi healthier than cooked abalone?
 **A:** For digestive ease and post-illness recovery, lightly steamed or simmered abalone is generally superior. Gentle heat softens dense collagen fibers in the muscular foot, making protein and glycogen much easier to absorb without irritating the stomach.
@@ -125,6 +125,14 @@ Combining **3.19 mg of bioavailable iron** with **0.73 mcg of vitamin B12**, aba
     <li><a href="/en/posts/liver-immunity-fatigue-recovery-foods/">Top 10 Foods for Fatigue Recovery, Liver & Immunity</a></li>
   </ul>
 </div>
+
+## Where are the abalone records and live-shellfish rules?
+
+The USDA record pools abalone species. Use the Korean fisheries table for local species and FDA for shellfish handling rules.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Mollusks, abalone, mixed species, raw (FDC 174212)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
 
 <script type="application/ld+json">
 {

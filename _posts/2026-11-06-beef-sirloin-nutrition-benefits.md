@@ -2,10 +2,10 @@
 layout: post
 title: "소고기 등심 굽기 정도와 헴철 흡수 차이"
 date: 2026-11-06 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류"
-tags: [고단백, 비타민·미네랄]
+tags: [조리·보관, 비타민·미네랄]
 description: "소고기 등심 100g은 201kcal·단백질 20.3g·헴철 1.48mg·아연 3.55mg입니다. 부위별 지방 차이와 헴철 흡수율, 다이어트 중 섭취량과 고기 굽는 온도 주의점을 정리했습니다."
 permalink: /posts/beef-sirloin-nutrition-benefits/
 image: "/assets/images/beef-sirloin.jpg"

@@ -1,11 +1,11 @@
 ---
 layout: post
 lang: en
-title: "Tomato Benefits, Calories & Lycopene When Cooked"
+title: "Tomatoes Raw or Cooked: Which Gives You More Absorbable Lycopene?"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 category: "Fruits"
-tags: [Antioxidants, Cooking & Storage]
+tags: [Cooking & Storage, Antioxidants]
 description: "Tomato benefits and calories: 18 kcal, 13.7 mg vitamin C and 237 mg potassium per 100 g. Why cooking with fat raises lycopene absorption, and reflux cautions."
 permalink: /en/posts/tomato-nutrition-benefits/
 image: "/assets/images/tomato.jpg"
@@ -31,7 +31,7 @@ Originating from western South America and popularized through Mediterranean die
 
 ---
 
-## 1. How Many Calories Are in Tomatoes? (13.7 mg vitamin C, 237 mg potassium per 100 g)
+## 1. What does a raw tomato provide before it goes into the pan?
 
 Data synthesized from the United States Department of Agriculture (USDA) FoodData Central reveals the macronutrient and micronutrient density per 100-gram serving:
 
@@ -55,7 +55,7 @@ Data synthesized from the United States Department of Agriculture (USDA) FoodDat
 
 ---
 
-## 2. What Are the Benefits of Tomatoes? Four Evidence-Backed Effects
+## 2. What do the tomato studies tell us about lycopene and cardiovascular markers?
 
 ### ① Superior Radical Scavenging & Endothelial Integrity
 Lycopene features an extended conjugated polyene system comprising 11 conjugated and 2 non-conjugated double bonds. This distinctive molecular configuration renders it one of the most potent singlet oxygen ($^1\text{O}_2$) quenchers in nature—exhibiting twice the quenching capacity of $\beta$-carotene and ten times that of $\alpha$-tocopherol (Vitamin E). By mitigating lipid peroxidation within low-density lipoprotein (LDL) fractions and preserving vascular endothelial function, regular tomato intake is strongly correlated with a reduced incidence of atherosclerosis and myocardial infarction.
@@ -71,7 +71,7 @@ Accumulation of dietary carotenoids within cutaneous tissues mitigates UV-induce
 
 ---
 
-## 3. Raw or Cooked Tomatoes? Lycopene Absorption Compared
+## 3. Why can cooked tomato with oil deliver more absorbable lycopene?
 
 A widespread assumption suggests that raw plant foods universally offer superior nutritional value. In the context of tomato carotenoids, however, **thermal processing and concurrent lipid consumption drastically amplify bioaccessibility**.
 
@@ -85,7 +85,7 @@ Because lycopene is intensely hydrophobic, efficient absorption necessitates mic
 
 ---
 
-## 4. Who Should Avoid Tomatoes? Side Effects and Cautions
+## 4. When can tomato acidity or potassium affect your choice?
 
 - **Gastroesophageal Reflux Disease (GERD):** Abundant malic and citric acids stimulate gastric secretion. Individuals with erosive esophagitis or peptic ulcer disease should minimize intake on an empty stomach.
 - **Glycoalkaloid Toxicity (Solanine):** Unripe green tomatoes contain toxic glycoalkaloids, primarily tomatine and solanine, which can cause gastrointestinal distress, cephalalgia, and nausea. Always select thoroughly ripened specimens.
@@ -93,13 +93,13 @@ Because lycopene is intensely hydrophobic, efficient absorption necessitates mic
 
 ---
 
-## 5. Storing and Portioning Tomatoes
+## 5. How does an everyday tomato serving compare with a concentrated product?
 
 For optimal therapeutic and nutritional yield, prepare tomatoes lightly stewed or sautéd in cold-pressed olive oil (e.g., tomato-based sauces, soups, or Mediterranean ratatouille) accompanied by quality protein. An average intake of one to two medium cooked tomatoes daily provides sufficient bioactive carotenoids to support systemic health.
 
 ---
 
-## 6. What Goes Well with Tomatoes?
+## 6. Should ripe or cut tomatoes go in the refrigerator?
 
 - **[Beef Sirloin]({{ site.baseurl }}/en/posts/beef-sirloin-nutrition-benefits/)**: Lycopene is fat-soluble, and studies that serve cooked tomato with added fat report higher lycopene absorption than tomato alone. The size of the increase varies with the meal, so a figure from one study is not a fixed rule. Tomato also seasons and tenderises meat in a braise.
 - **[Broccoli]({{ site.baseurl }}/en/posts/broccoli-nutrition-benefits/)**: Broccoli's sulforaphane and tomato's lycopene have mostly been studied separately, in cells and in animals. A combined anti-cancer effect in people has not been shown, so the value of the pair is a wider range of vegetables on the plate.
@@ -107,7 +107,7 @@ For optimal therapeutic and nutritional yield, prepare tomatoes lightly stewed o
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. Do cherry tomatoes have different nutrients from larger tomatoes?
 
 ### Q1. Is it better to consume tomatoes raw or cooked for optimal health benefits?
 **A:** Cooking tomatoes significantly enhances lycopene bioavailability. Thermal processing disrupts plant cell walls, transforming trans-lycopene into the more absorbable cis-isomer, which increases systemic absorption up to fourfold when consumed with healthy fats.
@@ -125,6 +125,14 @@ For optimal therapeutic and nutritional yield, prepare tomatoes lightly stewed o
     <li><a href="/en/posts/heart-blood-pressure-cholesterol-foods/">Top 10 Foods for Blood Pressure, Cholesterol & Heart</a></li>
   </ul>
 </div>
+
+## Did researchers test lycopene from fresh tomatoes against tomato paste?
+
+Use the raw database record for the starting composition and the feeding study for the separate question of lycopene absorption from paste.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Tomatoes, red, ripe, raw, year round average (FDC 170457)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Feeding study: lycopene from tomato paste and fresh tomatoes](https://pubmed.ncbi.nlm.nih.gov/9209178/)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {

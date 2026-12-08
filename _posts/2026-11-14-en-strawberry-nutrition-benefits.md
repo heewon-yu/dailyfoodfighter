@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Strawberry Benefits, Calories & How to Wash"
+title: "Strawberry Washing: A Quick Rinse Instead of a Long Soak"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
-tags: [Antioxidants, Vitamins & Minerals]
+tags: [Cooking & Storage, Food Safety]
 description: "Strawberry benefits and calories: 32 kcal, 58.8 mg vitamin C and 2.0 g fiber per 100 g. Ellagic acid research, glucose response and a residue-cutting wash."
 permalink: /en/posts/strawberry-nutrition-benefits/
 image: "/assets/images/strawberry.jpg"
@@ -35,7 +35,7 @@ Drawing on USDA FoodData Central analytical profiles and randomized human feedin
 
 ---
 
-## 1. How Many Calories Are in Strawberries? (58.8 mg vitamin C, 2.0 g fiber per 100 g)
+## 1. What do fresh strawberries supply in vitamin C and fiber?
 
 Strawberries are composed of nearly 91% water, offering exceptional micronutrient-to-calorie efficiency with negligible lipid content.
 
@@ -65,7 +65,7 @@ Strawberries are composed of nearly 91% water, offering exceptional micronutrien
 
 ---
 
-## 2. What Are the Benefits of Strawberries? Four Evidence-Backed Effects
+## 2. How should we interpret strawberry studies of polyphenols and metabolic markers?
 
 ### 1) Endothelial Nitric Oxide Support and LDL Oxidation Defense
 Controlled human crossover trials demonstrate that regular strawberry polyphenol intake reduces circulating malondialdehyde (MDA) and oxidized low-density lipoprotein (oxLDL) markers. Anthocyanins activate endothelial nitric oxide synthase (eNOS), promoting vasodilation and maintaining healthy microvascular blood flow.
@@ -81,7 +81,7 @@ Strawberries are a primary dietary source of ellagic acid and the flavonol fiset
 
 ---
 
-## 3. How Should You Wash Strawberries? Residue vs Vitamin C Loss
+## 3. Why rinse strawberries just before eating rather than soaking them?
 
 - **Rinse With Calyx Intact:** Because vitamin C and anthocyanins are water-soluble, soaking hulled strawberries leaches micronutrients into the wash water. Rinse whole berries briefly under cool running water for 20–30 seconds and remove the green stems immediately before eating.
 - **Pair With Unsweetened Dairy or Plant Fats:** Combining strawberries with Greek yogurt, kefir, or sliced avocado buffers mild organic acids and facilitates micellar uptake of fat-soluble carotenoids.
@@ -89,7 +89,7 @@ Strawberries are a primary dietary source of ellagic acid and the flavonol fiset
 
 ---
 
-## 4. Who Should Avoid Strawberries? Side Effects and Cautions
+## 4. When can strawberries cause a reaction or need portion adjustments?
 
 - **Moderate Oxalate Content:** Individuals with a history of recurrent calcium oxalate nephrolithiasis should moderate large servings and maintain adequate hydration.
 - **Natural Salicylates & Oral Allergy:** Strawberries contain trace natural salicylates and birch-pollen cross-reactive proteins; sensitive individuals may experience mild oral pruritus.
@@ -97,7 +97,7 @@ Strawberries are a primary dietary source of ellagic acid and the flavonol fiset
 
 ---
 
-## 5. Strawberries per Day: How Much Do You Need?
+## 5. What does a bowl of strawberries add up to?
 
 1. **High Nutrient-to-Sugar Ratio:** At 32 kcal and 4.89 g sugar per 100g, strawberries deliver sweet flavor without heavy glycemic impact.
 2. **Superior Vitamin C Source:** A single 150g bowl covers nearly 98% of the U.S. Daily Value for vitamin C.
@@ -105,7 +105,7 @@ Strawberries are a primary dietary source of ellagic acid and the flavonol fiset
 
 ---
 
-## 6. What Foods Pair Best with Strawberries?
+## 6. What can you serve with strawberries to vary the texture and nutrients?
 
 - **[Spinach]({{ site.baseurl }}/en/posts/spinach-nutrition-benefits/)**: Strawberry ascorbic and citric acids reduce plant-based ferric iron into its absorbable ferrous form, multiplying non-heme iron uptake from leafy greens.
 - **[Blueberry]({{ site.baseurl }}/en/posts/blueberry-nutrition-benefits/)**: Pairing strawberry pelargonidin with blueberry malvidin and delphinidin creates a broader polyphenol spectrum for neurovascular and retinal antioxidant defense.
@@ -114,7 +114,7 @@ Strawberries are a primary dietary source of ellagic acid and the flavonol fiset
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. Are frozen strawberries as nutritious as fresh ones?
 
 ### Q1. Should strawberries be soaked in vinegar or salt water before eating?
 **A:** Prolonged soaking is not recommended. Because strawberries have a porous, delicate skin and water-soluble vitamin C and anthocyanins, soaking them for several minutes draws out both flavor and micronutrients. A 20–30 second rinse under cool running water with the green caps still attached is ideal.
@@ -132,6 +132,14 @@ Strawberries are a primary dietary source of ellagic acid and the flavonol fiset
     <li><a href="/en/posts/low-gi-foods-blood-sugar-guide/">Top 10 Low-GI Foods to Lower Blood Sugar: GI and GL Chart</a></li>
   </ul>
 </div>
+
+## Where do FDA strawberry-washing and university freezing tips differ?
+
+The raw strawberry record gives a composition baseline. Compare FDA rinsing instructions with the university extension freezing method.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Strawberries, raw (FDC 167762)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: seven produce washing and preparation tips](https://www.fda.gov/consumers/consumer-updates/7-tips-cleaning-fruits-vegetables)
+- [University of Minnesota Extension: freezing fruit](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/freezing/freezing-fruit)
 
 <script type="application/ld+json">
 {

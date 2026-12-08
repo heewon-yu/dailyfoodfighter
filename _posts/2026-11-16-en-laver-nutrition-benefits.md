@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Laver (Nori) Benefits, Calories & Iodine"
+title: "Laver (Nori) and Iodine: When Does a Serving Add Up?"
 date: 2026-11-16 22:52:00 +0900
 lang: en
 category: "Seafood"
-tags: [Vitamins & Minerals, Food Safety]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Laver and nori benefits by weight: 202 kcal and 38.5 g protein per 100 g dried, yet one sheet is 4 kcal. Iodine limits and seasoned nori compared."
 permalink: /en/posts/laver-nutrition-benefits/
 image: "/assets/images/laver.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "45.6 g"
   sugarContent: "0 g"
   sodiumContent: "903 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/laver.jpg" alt="Toasted Laver Sheets Brushed with Sesame Oil and Salted, with Rice and Sesame Seeds" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Dried laver delivers 202 calories, 38.5 g protein, 45.6 g fiber and 2,655 mg potassium per 100 g. One full sheet weighs about 2 g and carries only 4 calories—but five sheets supply 3.9 g protein, comparable to one egg.*
@@ -31,7 +32,7 @@ The questions readers bring are consistent: **is laver really that low in calori
 
 ---
 
-## 1. Laver Nutrition: 202 Calories and 38.5 g Protein per 100 g
+## 1. How do the numbers for dried laver translate to a single sheet?
 
 Values below describe **dried laver (gim for gimbap), edible portion**. Because a sheet weighs about 2 g, per-100 g figures overstate any single serving. The portion table below converts them to what people actually eat.
 
@@ -78,7 +79,7 @@ Values below describe **dried laver (gim for gimbap), edible portion**. Because 
 
 ---
 
-## 2. Four Evidence-Based Benefits
+## 2. What does laver contribute beyond salt and iodine?
 
 ### H3. Do five sheets of laver really match an egg for protein?
 
@@ -106,7 +107,7 @@ Potassium is 2,655 mg per 100 g by weight but only 265 mg per five sheets—less
 
 ---
 
-## 3. Buying, Toasting and Storing
+## 3. How can you buy, toast and keep laver crisp?
 
 - **Buy plain sheets and toast them yourself.** Ten seconds per side in a dry pan over low heat, then brush with a quarter teaspoon of sesame oil: the aroma returns while fat and sodium stay a fifth of the seasoned product.
 - **Never toast longer than 15–20 seconds per side.** Laver scorches at around 200 °C and turns bitter within seconds; pull it as soon as the color deepens and it crisps.
@@ -115,7 +116,7 @@ Potassium is 2,655 mg per 100 g by weight but only 265 mg per five sheets—less
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. How do iodine and added salt affect a laver serving?
 
 - **Iodine excess:** with Hashimoto's, Graves' disease or thyroid nodules, keep to two or three sheets a day and discuss iodine intake with your clinician. Pregnancy raises iodine needs but not the upper limit.
 - **Sodium:** plain laver carries 903 mg per 100 g and seasoned laver 1,299 mg. For hypertension, choose plain sheets and stay within five a day.
@@ -124,7 +125,7 @@ Potassium is 2,655 mg per 100 g by weight but only 265 mg per five sheets—less
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Are roasted nori snacks nutritionally the same as plain laver?
 
 **Q1. How many sheets of laver can I eat a day?**  
 Two to five sheets (4–20 kcal) suits healthy adults, supplying 20–300 µg iodine and 2–4.5 g fiber. With thyroid disease, stay at two or three sheets, and limit seasoned snack packs to one a day because of sodium.
@@ -137,7 +138,7 @@ At usual intakes of two to five sheets a day, no causal link between iodine inta
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What goes well with laver without piling on sodium?
 
 - **[Egg](/en/posts/egg-nutrition-benefits/):** egg protein (6.3 g each) plus laver protein and iron makes a gimbap or omelet roll a 12 g protein dish, and egg yolk fat improves absorption of laver's fat-soluble vitamins.
 - **[Spinach](/en/posts/spinach-nutrition-benefits/):** spinach non-heme iron (2.71 mg per 100 g) plus laver iron, with laver's vitamin C assisting absorption, is the logic behind seasoning spinach salad with crushed laver.
@@ -155,12 +156,21 @@ At usual intakes of two to five sheets a day, no causal link between iodine inta
 
 ---
 
-## 7. Bottom Line
+## 7. How should you compare plain sheets with seasoned laver snacks?
 
 - **Protein density:** 38.5 g per 100 g, three times egg by weight, rich in lysine to complement rice.
 - **Iodine:** 1,000–3,000 µg per 100 g. Two to five sheets a day is safe; thyroid disease calls for two or three.
 - **Vitamin C:** the 148 mg per 100 g figure shrinks to about 15 mg in five sheets, and toasting removes more.
 - **Plain beats seasoned:** 17 times less fat and lower sodium, with better texture in rice dishes.
+
+## What covers raw laver composition, iodine limits and seasoned nori?
+
+The raw laver record is not a dried or salted product label. Check iodine at species level and sodium on the package.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Seaweed, laver, raw (FDC 168458)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: iodine intake and upper limits](https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
 
 <script type="application/ld+json">
 {

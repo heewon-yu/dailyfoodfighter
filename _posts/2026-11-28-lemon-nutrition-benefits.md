@@ -2,10 +2,10 @@
 layout: post
 title: "레몬 즙만 짜면 버리는 영양과 보관법"
 date: 2026-11-28 07:40:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "과일"
-tags: [비타민·미네랄, 조리·보관]
+tags: [조리·보관, 비타민·미네랄]
 description: "레몬 과육 100g은 36kcal·비타민C 52.07mg이고 껍질 100g은 129mg·식이섬유 10.6g입니다. 즙만 짜면 한 개에서 비타민C 12~15mg만 얻으므로 제스트·레몬청으로 껍질까지 쓰는 법을 정리했습니다."
 permalink: /posts/lemon-nutrition-benefits/
 image: "/assets/images/lemon.jpg"

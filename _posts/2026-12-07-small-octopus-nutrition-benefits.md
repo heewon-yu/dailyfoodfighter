@@ -2,10 +2,10 @@
 layout: post
 title: "낙지 다리 20초, 머리 10초 데치는 순서"
 date: 2026-12-07 05:48:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "수산물"
-tags: [고단백, 조리·보관]
+tags: [조리·보관, 고단백]
 description: "낙지 100g은 81kcal·단백질 16.3g·나트륨 479mg입니다. 끓는 물에 다리는 20~30초, 머리는 10초 먼저 넣어야 질기지 않습니다. 실패 없이 끓이는 연포탕 순서와 밀가루 세척법까지 정리했습니다."
 permalink: /posts/small-octopus-nutrition-benefits/
 image: "/assets/images/small-octopus.jpg"

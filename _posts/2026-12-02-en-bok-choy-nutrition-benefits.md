@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Bok Choy Benefits, Calories & Cooking Tips"
+title: "Bok Choy Stir-Fry: Stem-First Cooking and the Calcium in a Serving"
 date: 2026-12-02 07:25:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Vitamins & Minerals, Cooking & Storage]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Bok choy benefits and calories: 13 kcal and 1.5 g protein per 100 g. Stems take three times longer than leaves, so split, stir-fry stems and salt last."
 permalink: /en/posts/bok-choy-nutrition-benefits/
 image: "/assets/images/bok-choy.jpg"
@@ -24,7 +24,7 @@ nutrition:
 *▲ Bok choy, raw: 13 kcal, 105 mg calcium, 45 mg vitamin C and 45.5 µg vitamin K per 100 g. The stem and the leaf of the same head need very different cooking times.*
 
 <div class="answer-first">
-<span class="answer-label">Quick answer</span> <strong>Cook the stems and the leaves separately in the same pan.</strong> Bok choy is 13 kcal per 100 g with <strong>105 mg calcium, 45 mg vitamin C, 45.5 µg vitamin K and 66 µg folate</strong> (USDA FoodData Central SR Legacy, FDC 11116). The stems are about 1 cm thick and need <strong>a full minute</strong> over high heat; the leaves need <strong>30 seconds</strong>. Add salt only after the burner is off, because salt pulls water out of the leaf and turns stir-frying into steaming.
+<span class="answer-label">Quick answer</span> <strong>Cook the stems and the leaves separately in the same pan.</strong> Bok choy is 13 kcal per 100 g with <strong>105 mg calcium, 45 mg vitamin C, 45.5 µg vitamin K and 66 µg folate</strong> (USDA FoodData Central SR Legacy, FDC 170390). The stems are about 1 cm thick and need <strong>a full minute</strong> over high heat; the leaves need <strong>30 seconds</strong>. Add salt only after the burner is off, because salt pulls water out of the leaf and turns stir-frying into steaming.
 </div>
 
 The first time I stir-fried bok choy I put a whole head into the pan. Two minutes later the leaves were black and limp and the stems were still crunchy. I tried the opposite the next week — stems first, lifted out onto a plate, leaves cooked alone — and got two unrelated vegetables on one dish. The answer turned out to be neither: one pan, two stages, thirty seconds apart.
@@ -34,7 +34,7 @@ So this is not a list of benefits. It is about getting one plate right: why the 
 ---
 
 
-## 1. What is actually in 100 g of bok choy
+## 1. How much calcium and water is in fresh bok choy?
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -68,7 +68,7 @@ So this is not a list of benefits. It is about getting one plate right: why the 
 | **Lutein + zeaxanthin** | 40 µg | No DV¹ |
 | **Beta-carotene** | 2,681 µg | No DV¹ |
 
-¹ Water, total sugars, lutein + zeaxanthin and beta-carotene have no Daily Value. Values are from USDA FoodData Central, SR Legacy, FDC 11116 ("Cabbage, chinese (pak-choi), raw"), per 100 g of the edible portion. The %DV column uses FDA Daily Values for a 2,000-calorie diet.
+¹ Water, total sugars, lutein + zeaxanthin and beta-carotene have no Daily Value. Values are from USDA FoodData Central, SR Legacy, FDC 170390 ("Cabbage, chinese (pak-choi), raw"), per 100 g of the edible portion. The %DV column uses FDA Daily Values for a 2,000-calorie diet.
 
 ### How to read the table
 
@@ -81,7 +81,7 @@ So this is not a list of benefits. It is about getting one plate right: why the 
 ---
 
 
-## 2. Why the stems go first
+## 2. Why should bok choy stems meet the heat before the leaves?
 
 A head of bok choy is really two ingredients. The stem base is about a centimetre thick and packed with water-conducting tissue; the leaf blade is under a millimetre thick. The same heat hits both, and they cannot finish at the same time.
 
@@ -104,7 +104,7 @@ What I do, in order:
 ---
 
 
-## 3. Cleaning: do not cut the base off first
+## 3. How do you remove grit without cutting off the bok choy base first?
 
 Half of all bok choy failures happen before the pan. If you slice the base off, the head falls apart and the grit packed between the stem bases stays exactly where it was. That is the sand at the bottom of the plate.
 
@@ -119,7 +119,7 @@ Half of all bok choy failures happen before the pan. If you slice the base off, 
 ---
 
 
-## 4. Pan temperature comes before technique
+## 4. How hot should the pan be before bok choy goes in?
 
 You can follow the order exactly and still get a wet dish if the pan is not hot enough. Bok choy needs the evaporation rate to beat the rate at which the leaves release water, and that only happens on a properly preheated surface.
 
@@ -133,7 +133,7 @@ If you want oyster sauce or soy, add a teaspoon after the burner is off. Added e
 ---
 
 
-## 5. Blanching, and the calcium question
+## 5. Does blanching affect the calcium you get from bok choy?
 
 If you are blanching rather than stir-frying, the times are shorter still: <strong>stems 30 seconds, leaves 10 seconds</strong> in water at a rolling boil. A little salt in the water (about 5 g per litre) is often said to limit leaching of water-soluble nutrients; the effect is small, and honestly its more reliable job is keeping the colour bright.
 
@@ -150,7 +150,7 @@ So 105 mg of calcium in bok choy is not twice the calcium of 50 mg in spinach. I
 ---
 
 
-## 6. Who should be careful
+## 6. When should you consider portion size or vitamin K intake with bok choy?
 
 - <strong>On warfarin or another vitamin K antagonist:</strong> the principle is <em>consistency</em>, not avoidance. A sudden new habit of eating bok choy daily, or suddenly stopping, can move your INR. Pick a portion, keep it steady, and tell your clinician that it is part of your diet.
 - <strong>With hypothyroidism:</strong> brassicas contain glucosinolates, which is the usual reason people worry. Cooking deactivates the enzyme involved, and ordinary servings are not a practical concern. Daily raw juicing is a different habit and not one I would build.
@@ -161,7 +161,7 @@ So 105 mg of calcium in bok choy is not twice the calcium of 50 mg in spinach. I
 ---
 
 
-## 7. Frequently asked questions
+## 7. Can you stir-fry baby bok choy whole?
 
 **Q1. Can I just cook the stems and leaves together?**
 You can, but the leaves will be limp by the time the stems are tender. Give the stems a minute alone and the leaves thirty seconds at the end; when blanching, thirty seconds and ten. If you would rather not move anything, pile the leaves on the upper side of the pan and fold them in last.
@@ -171,6 +171,14 @@ Per 100 g it carries <strong>105 mg calcium, 45 mg vitamin C, 45.5 µg vitamin K
 
 **Q3. How do I get the dirt out of the base?**
 Keep the base attached, hold the head upside down and run water into the splayed stems. Cutting the base off first leaves the grit in place, and soaking in a bowl lets settled soil come back up onto the leaves. Finish under running water and stand the heads in a colander to drain.
+
+## Where are the raw and boiled bok choy records, and the mineral references?
+
+The two USDA records distinguish raw from boiled, unsalted bok choy. The NIH references cover the roles of calcium and vitamin K.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Cabbage, chinese (pak-choi), raw (FDC 170390); Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt (FDC 170391)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: calcium](https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/)
+- [NIH Office of Dietary Supplements: vitamin K and anticoagulants](https://ods.od.nih.gov/factsheets/vitaminK-HealthProfessional/)
 
 <script type="application/ld+json">
 {
@@ -208,7 +216,7 @@ Keep the base attached, hold the head upside down and run water into the splayed
 ---
 
 
-## 8. What to cook with it
+## 8. Which ingredients balance the mild crunch of bok choy?
 
 - <strong>[Spinach](/en/posts/spinach-nutrition-benefits/):</strong> similar calcium number, very different absorption because of oxalate. Worth reading side by side if calcium is your reason for eating greens.
 - <strong>[Napa cabbage](/en/posts/napa-cabbage-nutrition-benefits/):</strong> the winter soup cabbage. Bok choy is the pan vegetable; napa is wetter and wants a longer, slower cook.
@@ -226,7 +234,7 @@ To scale a bundle into portions rather than guessing, the <a href="/nutrition-ca
   </ul>
 </div>
 
-## 9. The short version
+## 9. What is the easiest way to cook crisp stems without overcooking bok choy leaves?
 
 - Raw bok choy: <strong>13 kcal, 105 mg calcium, 45 mg vitamin C, 45.5 µg vitamin K, 66 µg folate</strong> per 100 g.
 - <strong>Stems one minute, leaves thirty seconds</strong>, salt only after the heat is off.
@@ -236,4 +244,4 @@ To scale a bundle into portions rather than guessing, the <a href="/nutrition-ca
 - Low oxalate means about <strong>half the calcium is absorbed</strong>, against roughly 5% from spinach.
 - On warfarin, keep vitamin K intake <strong>steady</strong> rather than cutting the vegetable out.
 
-**Sources:** nutrient values from USDA FoodData Central, SR Legacy, FDC 11116 ("Cabbage, chinese (pak-choi), raw"), per 100 g edible portion; Daily Value percentages from FDA labeling rules for a 2,000-calorie diet. Calcium bioavailability comparisons follow the USDA-ARS and Purdue University research line on low-oxalate vegetables (bok choy, kale and broccoli near 50%; spinach near 5%). Vitamin K and anticoagulant guidance follows the NIH Office of Dietary Supplements vitamin K fact sheet.
+**Sources:** nutrient values from USDA FoodData Central, SR Legacy, FDC 170390 ("Cabbage, chinese (pak-choi), raw"), per 100 g edible portion; Daily Value percentages from FDA labeling rules for a 2,000-calorie diet. Calcium bioavailability comparisons follow the USDA-ARS and Purdue University research line on low-oxalate vegetables (bok choy, kale and broccoli near 50%; spinach near 5%). Vitamin K and anticoagulant guidance follows the NIH Office of Dietary Supplements vitamin K fact sheet.

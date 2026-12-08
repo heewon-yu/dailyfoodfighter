@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Tofu Calories, Protein & Nutrition Facts"
+title: "Tofu Protein: How Much Is in Half a Block?"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat"
 tags: [High Protein, Vitamins & Minerals]
@@ -25,7 +25,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Regular calcium-sulfate tofu has 76 kcal and 8.08 g protein per 100 g; 300 g gives an estimated 228 kcal and 24.2 g protein.</strong> This is one USDA reference food, not all firm tofu or brands.
 </div>
 
-## Tofu calories and protein by portion weight
+## What do a half block and a 100 g portion of tofu deliver?
 
 | Weight | Calories (approx.) | Protein |
 | --- | ---: | ---: |
@@ -47,7 +47,7 @@ The nutrition table uses USDA's regular calcium-sulfate tofu entry; other variet
 
 ---
 
-## 1. How Many Calories Are in Tofu? (8.08 g protein, 350 mg calcium per 100 g)
+## 1. Why do calcium and protein vary between tofu products?
 
 The following table describes regular calcium-sulfate tofu, not a universal firm-tofu value.
 
@@ -93,7 +93,7 @@ Tofu is sold in blocks of 250–400 g. These rows use a 300 g block and the USDA
 
 ---
 
-## 2. What Are the Benefits of Tofu? Four Evidence-Backed Effects
+## 2. What do human studies say about soy foods rather than tofu alone?
 
 ### ① Hepatic SREBP-2 Activation and Serum LDL-C Reduction
 Soy storage globulins, particularly the **7S (beta-conglycinin) and 11S (glycinin)** fractions, disrupt intestinal micellar cholesterol solubilization, enhancing fecal neutral sterol excretion. Concurrently, these biopeptides upregulate sterol regulatory element-binding protein 2 (**SREBP-2**) in hepatocytes, increasing cell-surface **LDL-receptor (LDL-R)** transcription. This accelerates systemic clearance of circulating atherogenic apolipoprotein B-100 particles.
@@ -109,7 +109,7 @@ Tofu contains **soyasaponins**, which reduce lipid peroxidation in laboratory ex
 
 ---
 
-## 3. Does Cooking Change Tofu Nutrition? Grilling vs Simmering
+## 3. What changes when you grill tofu instead of simmering it?
 
 ### Gentle Blanching and Hydrothermal Activation
 Firm tofu achieves maximal textural tenderness and protein digestibility when simmered for 90 to 120 seconds in lightly salted water. This osmotic pre-treatment expels residual bitter coagulant brine while gently hydrating internal soy globulin networks.
@@ -119,7 +119,7 @@ Although low in saturated fats, tofu possesses an ideal polyunsaturated lipid em
 
 ---
 
-## 4. Who Should Avoid Tofu? Side Effects and Cautions
+## 4. When can soy allergy or medication timing affect tofu choices?
 
 ### Dietary Oxalate Management in Calcium-Oxalate Nephrolithiasis
 Tofu contains moderate levels of soluble and insoluble plant oxalates derived from raw soybeans. Individuals with established idiopathic hyperoxaluria or recurrent calcium-oxalate kidney stone diatheses should consume tofu alongside ample hydration (minimum 2.5 L daily) and avoid combining it with concentrated spinach purees.
@@ -129,7 +129,7 @@ In vitro research suggests that supraphysiological concentrations of unfermented
 
 ---
 
-## 5. Storing and Portioning Tofu
+## 5. How long can opened tofu be kept cold?
 
 - **[Carrot]({{ site.baseurl }}/en/posts/carrot-nutrition-benefits/)**: The polyunsaturated lipid emulsion in tofu accelerates the intestinal micellization and mucosal absorption of carrot-derived beta-carotene and falcarinol.
 - **[Egg]({{ site.baseurl }}/en/posts/egg-nutrition-benefits/)**: Combining plant-based tofu with whole egg proteins creates a synergistic amino acid balance, bridging mutual limiting amino acids (methionine and lysine) to achieve a biological score of 100.
@@ -137,7 +137,7 @@ In vitro research suggests that supraphysiological concentrations of unfermented
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. Does the coagulant on a tofu label tell you how much calcium it contains?
 
 ### Q1. Does daily tofu consumption cause feminization or gynecomastia in men?
 **A:** No. Extensive clinical meta-analyses demonstrate that soy isoflavones do not alter bioavailable serum testosterone, free testosterone, or estrogen levels in men. Isoflavones possess weak, selective receptor affinities (1/1,000th of endogenous estradiol) and actually exhibit protective actions against benign prostatic hyperplasia.
@@ -156,6 +156,14 @@ In vitro research suggests that supraphysiological concentrations of unfermented
     <li><a href="/en/posts/natto-nutrition-benefits/">Natto Nutrition: 212 Calories, Vitamin K2 MK-7, Nattokinase</a></li>
   </ul>
 </div>
+
+## Which sources distinguish calcium-set tofu from other types?
+
+Read the USDA coagulant in the record name. NIH puts calcium in context and FDA explains how soy is declared on U.S. food labels.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Tofu, raw, regular, prepared with calcium sulfate (FDC 172476)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: calcium](https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/)
+- [FDA: what U.S. food allergy labels cover](https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know)
 
 <script type="application/ld+json">
 {

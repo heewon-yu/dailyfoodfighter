@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Sweet Potato Calories, Benefits & GI Explained"
+title: "Sweet Potatoes Boiled or Baked: What Changes for Resistant Starch?"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Blood Sugar, Antioxidants]
+tags: [Cooking & Storage, Blood Sugar]
 description: "Sweet potato calories and benefits: 86 kcal per 100 g in USDA data, 147 kcal in the Korean table. Why water splits them, plus GI and beta-carotene."
 permalink: /en/posts/sweet-potato-nutrition-benefits/
 image: "/assets/images/sweet-potato.jpg"
@@ -35,7 +35,7 @@ Using USDA FoodData Central analytical data and clinical nutrition evidence, thi
 
 ---
 
-## 1. How Many Calories Are in Sweet Potatoes? (3.0 g fiber, 337 mg potassium per 100 g)
+## 1. What does raw sweet potato provide before cooking changes its water content?
 
 Sweet potatoes are virtually fat-free (0.05 g) while delivering concentrated provitamin A, potassium, vitamin B6, and manganese.
 
@@ -94,7 +94,7 @@ That changes the usual comparison. Cooked white rice is about 130 kcal per 100 g
 
 ---
 
-## 2. What Are the Benefits of Sweet Potatoes? Four Evidence-Backed Effects
+## 2. What do sweet potato studies say about carotenoids and starch?
 
 ### 1) Safe Provitamin A Delivery for Vision and Mucosal Immunity
 Beta-carotene is cleaved into active retinol by intestinal BCMO1 enzymes only according to physiological demand, eliminating hypervitaminosis A risk. Adequate vitamin A sustains retinal rhodopsin regeneration and preserves epithelial tight junctions across the respiratory and gastrointestinal tracts.
@@ -110,7 +110,7 @@ The outer skin holds several-fold higher concentrations of chlorogenic acids and
 
 ---
 
-## 3. Boiled or Baked Sweet Potato? GI and Resistant Starch
+## 3. Why can boiled, baked and cooled sweet potatoes produce different glucose responses?
 
 - **Steam and Chill to Maximize Resistant Starch:** For blood-glucose control, choose steaming over dry baking, then refrigerate cooked sweet potatoes at 4°C for at least 4–6 hours to increase resistant starch formation. Gentle reheating preserves most RS3 gains.
 - **Pair With Dietary Lipid for Beta-Carotene Uptake:** Because beta-carotene is strictly lipophilic, consuming sweet potatoes alongside olive oil, avocado, or whole eggs increases carotenoid micellarization and absorption several-fold.
@@ -118,7 +118,7 @@ The outer skin holds several-fold higher concentrations of chlorogenic acids and
 
 ---
 
-## 4. Who Should Avoid Sweet Potatoes? Side Effects and Cautions
+## 4. When should you consider sweet potato portions or potassium?
 
 - **Chronic Kidney Disease (Potassium Restriction):** Due to high potassium density (337 mg/100g), patients with impaired renal potassium clearance should consult their clinician or leach cubed potatoes in water before cooking.
 - **Gastrointestinal Fermentation:** Raffinose-family oligosaccharides and fermentable fibers can cause mild gas or bloating if large portions (>250 g) are eaten rapidly.
@@ -126,7 +126,7 @@ The outer skin holds several-fold higher concentrations of chlorogenic acids and
 
 ---
 
-## 5. Sweet Potatoes per Day: How Much Do You Need?
+## 5. How much sweet potato fits into one meal?
 
 1. **Method Dictates Glycemic Response:** Steamed sweet potatoes maintain a moderate GI (~46–63), whereas slow-roasted ones climb sharply due to maltose conversion.
 2. **Cook, Cool, and Pair With Fat:** Chilling boosts resistant starch, while a drizzle of olive oil or pairing with eggs unlocks beta-carotene absorption.
@@ -134,7 +134,7 @@ The outer skin holds several-fold higher concentrations of chlorogenic acids and
 
 ---
 
-## 6. What Foods Pair Best with Sweet Potatoes?
+## 6. What goes with sweet potato besides another starch?
 
 - **[Egg]({{ site.baseurl }}/en/posts/egg-nutrition-benefits/)**: Whole eggs supply complete bioavailable protein missing in sweet potatoes while yolk lipids drive efficient beta-carotene absorption.
 - **[Chicken Breast]({{ site.baseurl }}/en/posts/chicken-breast-nutrition-benefits/)**: Combining lean poultry protein with steamed sweet potato carbohydrate supports post-exercise glycogen replenishment and muscle protein synthesis.
@@ -143,7 +143,7 @@ The outer skin holds several-fold higher concentrations of chlorogenic acids and
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. Should you treat a sprouted sweet potato like a sprouted white potato?
 
 ### Q1. Why does baked sweet potato raise blood sugar faster than steamed sweet potato?
 **A:** Slow oven baking holds the interior in the 60–75°C range long enough for beta-amylase enzymes to convert complex starch into free maltose sugar, driving the glycemic index into the 80–90 range. Steaming heats the tuber faster, limiting maltose formation and keeping the GI around 46–63.
@@ -161,6 +161,14 @@ The outer skin holds several-fold higher concentrations of chlorogenic acids and
     <li><a href="/en/posts/low-calorie-high-satiety-foods/">Top 10 Low-Calorie High-Satiety Foods: 100g Calories</a></li>
   </ul>
 </div>
+
+## Who measured sweet potato glycemic index by cooking method?
+
+The USDA record is uncooked. The Jamaican study compared cultivars and methods; its results are not a fixed GI for every sweet potato.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program) (FDC 168482)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Feeding study: cooking method and sweet potato glycemic index](https://pubmed.ncbi.nlm.nih.gov/22132322/)
+- [NIH NIDDK: meal planning and carbohydrate for diabetes](https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes)
 
 <script type="application/ld+json">
 {

@@ -2,10 +2,10 @@
 layout: post
 title: "브로콜리 데치는 시간이 설포라판을 가른다"
 date: 2026-11-05 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [항산화, 조리·보관]
+tags: [조리·보관, 항산화]
 description: "브로콜리 100g은 34kcal·비타민C 89.2mg·비타민K 101.6mcg·엽산 63mcg입니다. 설포라판을 살리는 데치는 시간과 미로시나아제 활성, 과다 섭취 시 갑상선 주의점을 정리했습니다."
 permalink: /posts/broccoli-nutrition-benefits/
 image: "/assets/images/broccoli.jpg"

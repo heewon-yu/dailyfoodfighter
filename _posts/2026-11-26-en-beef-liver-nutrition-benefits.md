@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Beef Liver Benefits, Calories & Vitamin A Risk"
+title: "Beef Liver and Vitamin A: Why Serving Size Matters"
 date: 2026-11-26 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat & Protein"
 tags: [Vitamins & Minerals, Food Safety]
@@ -32,7 +32,7 @@ The internet treats liver in extremes. One camp calls it nature's multivitamin; 
 
 ---
 
-## 1. Beef Liver Nutrition Facts (per 100 g)
+## 1. How much preformed vitamin A and iron is in raw beef liver?
 
 Values are from the USDA FoodData Central SR Legacy entry for raw beef liver (FDC 169451), edible portion. Percentages use U.S. Daily Values for a 2,000-calorie diet.
 
@@ -102,7 +102,7 @@ Cooking removes water, so 100 g of cooked liver represents roughly 130 g of raw 
 
 ---
 
-## 2. Four Evidence-Based Health Points
+## 2. Which liver nutrients explain why small servings can be enough?
 
 ### Vitamin A: essential, and the reason liver has a ceiling
 
@@ -138,7 +138,7 @@ Choline, at 333 mg per 100 g (61% DV), is the least discussed benefit. It is nee
 
 ---
 
-## 3. Prep and Cooking Guide
+## 3. How should you trim and cook beef liver for a less metallic taste?
 
 - <strong>Set the portion before you cook: 50 g per person, once a week.</strong> That keeps vitamin A near 2,500 µg RAE and copper near 5 mg, leaving room for the rest of the day.
 - <strong>Soak in milk or salted water for 20–30 minutes.</strong> This draws out residual blood and reduces the metallic bitterness. Pat dry before searing, or the surface will steam instead of browning.
@@ -152,7 +152,7 @@ Choline, at 333 mg per 100 g (61% DV), is the least discussed benefit. It is nee
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. Why is beef liver a particular concern during pregnancy?
 
 - <strong>Pregnancy and breastfeeding:</strong> avoid liver and liver products. Preformed vitamin A in high doses is linked to birth defects; the upper limit does not increase during pregnancy.
 - <strong>Vitamin A toxicity:</strong> 100 g exceeds the adult upper limit. Daily consumption can cause headaches, skin changes, liver enzyme elevation and bone loss.
@@ -165,7 +165,7 @@ Choline, at 333 mg per 100 g (61% DV), is the least discussed benefit. It is nee
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Does cooked liver carry the same vitamin A as the raw comparison used here?
 
 **Is it safe to eat beef liver every day?**  
 Daily 100 g portions are not advisable: one 100 g serving supplies 4,968 µg RAE of vitamin A, 1.66 times the 3,000 µg upper limit, and 9.76 mg copper against a 10 mg limit. A 50 g portion once a week is a more defensible pattern, and pregnancy is a reason to avoid liver entirely.
@@ -175,6 +175,14 @@ Almost all of liver's 4.9 mg iron per 100 g is heme iron, and the heme range usu
 
 **Does liver store toxins?**  
 The liver processes and detoxifies compounds rather than storing them, so the common claim is misleading. It can accumulate cadmium and other heavy metals over time, which is why marketed liver is tested against residue limits. Choose a traceable source and keep portions to 50 g.
+
+## Which references distinguish preformed vitamin A and iron in beef liver?
+
+The organ-meat entry is for raw beef liver. NIH distinguishes preformed vitamin A from carotenoids and provides the iron-intake context.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Beef, variety meats and by-products, liver, raw (FDC 169451)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin A and carotenoids](https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/)
+- [NIH Office of Dietary Supplements: iron](https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/)
 
 <script type="application/ld+json">
 {
@@ -211,7 +219,7 @@ The liver processes and detoxifies compounds rather than storing them, so the co
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which sides can balance the rich taste of beef liver?
 
 - **[Bell Pepper](/en/posts/bell-pepper-nutrition-benefits/):** peppers add 80–130 mg vitamin C per 100 g, which improves non-heme iron absorption from the rest of the plate and gives a liver stir-fry color and crunch without extra fat.
 - **[Spinach](/en/posts/spinach-nutrition-benefits/):** spinach contributes folate and fiber while its oxalates limit its own iron. Paired with liver, the heme iron does the heavy lifting and the spinach adds volume.
@@ -227,7 +235,7 @@ The liver processes and detoxifies compounds rather than storing them, so the co
 
 ---
 
-## 7. Key Takeaways
+## 7. What does a small beef liver serving mean in an ordinary meal?
 
 - Raw beef liver is **135 kcal, 20.4 g protein, 4.9 mg iron, 59.3 µg B12 and 4,968 µg RAE vitamin A** per 100 g.
 - **Vitamin A is the limiting nutrient**: 100 g is 1.66 times the 3,000 µg upper limit. **Copper at 9.76 mg** nearly reaches its 10 mg limit.

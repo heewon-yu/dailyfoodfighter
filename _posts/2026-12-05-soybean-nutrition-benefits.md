@@ -2,10 +2,10 @@
 layout: post
 title: "콩물 만드는 법, 생콩을 갈면 안 되는 이유"
 date: 2026-12-05 07:55:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류·단백질"
-tags: [고단백, 조리·보관]
+tags: [조리·보관, 식품안전]
 description: "콩물은 마른 콩 1컵(150g)을 8~12시간 불려 20분 삶은 뒤 물 500~600ml와 갈아야 합니다. 생콩을 그대로 갈면 렉틴 때문에 배탈이 나고, 콩 50g으로 만든 한 잔(200ml)은 220kcal·단백질 18g입니다."
 permalink: /posts/soybean-nutrition-benefits/
 image: "/assets/images/soybean.jpg"

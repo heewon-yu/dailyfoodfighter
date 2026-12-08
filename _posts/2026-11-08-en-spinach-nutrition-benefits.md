@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Spinach Benefits, Calories & Blanching Tips"
+title: "Spinach and Oxalates: Does Blanching Help More Than Sautéing?"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Vitamins & Minerals, Antioxidants]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Spinach benefits and calories: 23 kcal, 194 mcg folate, 2.71 mg iron and 483 mcg vitamin K per 100 g raw. Why its iron absorbs poorly, and oxalate."
 permalink: /en/posts/spinach-nutrition-benefits/
 image: "/assets/images/spinach.jpg"
@@ -31,7 +31,7 @@ Iron and calcium are the nutrients spinach is famous for, and the ones it delive
 
 ---
 
-## 1. How Many Calories Are in Spinach? (483 mcg vitamin K, 194 mcg folate per 100 g)
+## 1. How much vitamin K and folate are in raw spinach?
 
 Despite possessing an ultra-low caloric density (23 kcal/100g) with 91.4% water, spinach delivers peerless concentrations of fat-soluble vitamins and bioactive phytochemicals.
 
@@ -78,7 +78,7 @@ Nobody eats spinach by the 100 g. Here are the same values in the units people u
 
 ---
 
-## 2. What Are the Benefits of Spinach? Four Evidence-Backed Effects
+## 2. What do spinach's nitrate, folate and other nutrients contribute?
 
 ### 1) Endothelial Nitric Oxide Pathway & Systemic Vasodilation
 Dietary inorganic nitrate (NO3-) ingested from spinach is rapidly concentrated in salivary glands and reduced to nitrite (NO2-) by commensal facultative anaerobic bacteria on the posterior tongue. 
@@ -102,7 +102,7 @@ Crucially, it facilitates the enzymatic remethylation of cytotoxic **homocystein
 
 ---
 
-## 3. Boil or Saute Spinach? What Actually Removes Oxalates
+## 3. Why does draining boiled spinach matter for soluble oxalate?
 
 - **30-Second Blanching for Soluble Oxalate Clearance:**
   - Raw spinach contains significant concentrations of **oxalic acid (oxalates)**, which bind divalent cations (calcium and magnesium) to form insoluble calcium oxalate salts, impeding mineral absorption and posing nephrolithiasis (kidney stone) risks.
@@ -112,14 +112,14 @@ Crucially, it facilitates the enzymatic remethylation of cytotoxic **homocystein
 
 ---
 
-## 4. Spinach Cautions: Kidney Stones and Blood Thinners
+## 4. How do kidney stones and warfarin change spinach decisions?
 
 - **Warfarin & Vitamin K Antagonist Therapy:** Patients managed on warfarin or coumarin derivatives must maintain consistent vitamin K intakes. Acute fluctuations in spinach consumption directly counteract pharmacological prothrombin time (INR) targets, precipitating thromboembolic vulnerability.
 - **History of Calcium Oxalate Urolithiasis:** Individuals with verified recurrent calcium oxalate nephrolithiasis should strictly avoid raw spinach smoothies and consume only blanched, oxalate-reduced preparations paired with adequate fluid intake.
 
 ---
 
-## 5. What Foods Pair Best with Spinach?
+## 5. What can you pair with spinach to help use its nutrients?
 
 - **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Some studies report that garlic sulfur compounds improve non-heme iron absorption; vitamin C is the better-established enhancer.
 - **[Onion]({{ site.baseurl }}/en/posts/onion-nutrition-benefits/)**: The flavonoid quercetin in onions synergizes with spinach dietary nitrates, conferring enhanced endothelial cytoprotection.
@@ -128,7 +128,7 @@ Crucially, it facilitates the enzymatic remethylation of cytotoxic **homocystein
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. Is raw spinach nutritionally interchangeable with cooked spinach?
 
 ### Q1. Does daily spinach consumption cause kidney or urinary tract stones?
 **A:** Large amounts of raw spinach can raise urinary oxalate. Blanching for 30 to 60 seconds and discarding the water removes a substantial share of soluble oxalate, though the percentage depends on conditions. If you have had kidney stones, eat blanched spinach in moderate amounts, drink enough fluid, and ask your clinician. There is no amount that is risk-free for everyone.
@@ -146,6 +146,14 @@ Crucially, it facilitates the enzymatic remethylation of cytotoxic **homocystein
     <li><a href="/en/posts/low-calorie-high-satiety-foods/">Top 10 Low-Calorie High-Satiety Foods: 100g Calories</a></li>
   </ul>
 </div>
+
+## Which references explain spinach blanching and vitamin K?
+
+The raw spinach record and NIH vitamin K guidance answer different questions from the extension instructions for blanching greens.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Spinach, raw (FDC 168462)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin K and anticoagulants](https://ods.od.nih.gov/factsheets/vitaminK-HealthProfessional/)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
 
 <script type="application/ld+json">
 {
@@ -182,7 +190,7 @@ Crucially, it facilitates the enzymatic remethylation of cytotoxic **homocystein
 
 ---
 
-## 7. Spinach per Day: How Much Do You Need?
+## 7. What do handfuls of raw spinach look like once cooked?
 
 - **Clinical Benchmark:** 483 mcg Vitamin K1 (>400% DV for osteocalcin activation), 12,198 mcg Lutein/Zeaxanthin (retinal fovea protection), 250 mg Inorganic Nitrate (nitric oxide vasodilation).
 - **Culinary Rule:** Blanch for 30–60 seconds to purge oxalates; serve dressed in healthy lipids (olive oil) to optimize carotenoid and phylloquinone micellar absorption.

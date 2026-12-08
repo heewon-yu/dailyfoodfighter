@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Mussel Benefits, Calories & How to Clean"
+title: "Mussels and Iron: How Much Is in a Serving and Who Should Take Care?"
 date: 2026-11-17 08:06:00 +0900
 lang: en
 category: "Seafood"
-tags: [Vitamins & Minerals, Immunity & Energy]
+tags: [Cooking & Storage, Food Safety]
 description: "Mussel benefits and calories: 86 kcal, 11.9 g protein and 12 mcg vitamin B12 per 100 g. Sodium, gout and how many to eat per serving, plus cleaning."
 permalink: /en/posts/mussel-nutrition-benefits/
 image: "/assets/images/mussel.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "0.0 g"
   sugarContent: "0.0 g"
   sodiumContent: "286 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/mussel.jpg" alt="Fresh Raw Black Mussels in a Ceramic Bowl with Lemon and Parsley" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ One hundred grams of raw mussel meat carries 86 calories, 12 µg of vitamin B12 and 44.8 µg of selenium. A whole kilogram of mussels in the shell yields only 200–250 g of meat — roughly 200 calories.*
@@ -31,7 +32,7 @@ The three questions readers ask most are **whether shellfish are fattening**, **
 
 ---
 
-## 1. How Many Calories Are in Mussels? (86 kcal per 100 g)
+## 1. How much iron, B12 and protein does edible mussel meat contain?
 
 The values below describe **raw blue mussel meat**, as published in USDA FoodData Central. Cooking drives off water and roughly doubles the density: 100 g of cooked mussels is about 172 calories with 23.8 g protein.
 
@@ -81,7 +82,7 @@ A kilogram bag bought at a winter market feeds two people a full protein course 
 
 ---
 
-## 2. Four Evidence-Backed Health Benefits
+## 2. How should you compare the iron in mussels with iron from plants?
 
 ### H3. How significant is 12 µg of vitamin B12 in mussels?
 
@@ -117,7 +118,7 @@ Mussels are not iodine-rich the way kelp or laver is, so a normal 100 g serving 
 
 ---
 
-## 3. How to Clean and Cook Mussels for Maximum Benefit
+## 3. How do you clean mussels and remove their beards?
 
 - **De-beard and scrub under running water.** Pull the fibrous byssal threads away from the shell and rub the shells against each other under running water. Soaking in salted water adds sodium without cleaning anything.
 - **Check that they are alive.** A mussel that closes when touched, or closes after a tap when gaping, is alive. Discard cracked shells and any that stay open.
@@ -128,7 +129,7 @@ Mussels are not iodine-rich the way kelp or laver is, so a normal 100 g serving 
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When are wild-harvested or undercooked mussels unsafe?
 
 - **Sodium in broth is the real risk.** Mussels themselves are moderate at 286 mg per 100 g, but a bowl of mussel soup can reach 700–900 mg. People with hypertension or kidney disease should eat the meat and limit the liquid.
 - **Shellfish allergy.** Mussels contain tropomyosin, a major shellfish allergen that can cause urticaria, lip swelling or breathing difficulty. Start with a small amount if you have never eaten them.
@@ -139,7 +140,7 @@ Mussels are not iodine-rich the way kelp or laver is, so a normal 100 g serving 
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. What should you do if a mussel is open before cooking?
 
 **Q1. How many mussels should I eat in one serving?**  
 Plan on **10–20 mussels, about 60–120 g of meat**, which supplies 7–14 g of protein and a full day of vitamin B12 for 52–103 calories. Keep total intake under about 200 g a day, since sodium adds up quickly, and treat mussels as a two-to-three-times-a-week protein rather than a daily staple.
@@ -152,7 +153,7 @@ They sit in the middle. Shellfish purines are lower than those in mackerel or or
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which foods and broths work well with mussels?
 
 - **[Oysters](/en/posts/oyster-nutrition-benefits/):** Oysters carry 16.6 mg zinc per 100 g, ten times the mussel figure. A winter seafood stew with both covers zinc, iron and B12 in one bowl.
 - **[Laver / Nori](/en/posts/laver-nutrition-benefits/):** A sheet of laver adds iodine, iron and glutamate for four calories. Crumbled into mussel broth it deepens flavor and lets you cut the salt.
@@ -169,13 +170,21 @@ They sit in the middle. Shellfish purines are lower than those in mackerel or or
 
 ---
 
-## 7. Bottom Line
+## 7. What should you check between buying live mussels and serving them?
 
 - Mussels are **86 calories and 11.9 g protein per 100 g of raw meat**, with 12 µg vitamin B12, 44.8 µg selenium and 3.95 mg heme iron.
 - A serving of **10–20 mussels (60–120 g)** covers a day of B12 for 52–103 calories; keep daily intake near 200 g because of sodium.
 - **Sodium is the limiting factor**, and it comes mostly from the broth — season with garlic and scallion, and limit the liquid to a ladle or two.
 - **Discard any mussel that stays closed after cooking**, and never serve them raw.
 - With gout, avoid mussels during a flare and skip the broth; otherwise a 100 g portion two or three times a week fits well.
+
+## How can you verify mussel composition and safe bivalve handling?
+
+Shell weight is not nutrient-table weight. FDA and CDC address the separate food-safety questions about shellfish.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Mollusks, mussel, blue, raw (FDC 174216)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- [CDC: Vibrio and oysters](https://www.cdc.gov/vibrio/prevention/vibrio-and-oysters.html)
 
 <script type="application/ld+json">
 {

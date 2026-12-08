@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Prune Benefits, Calories & How Many a Day"
+title: "Prunes and Regularity: Portions, Sorbitol and Water"
 date: 2026-12-05 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
 tags: [Gut Health, Cooking & Storage]
@@ -35,7 +35,7 @@ Prunes are not medicine; they are dried fruit. Which means <strong>the amount an
 
 ---
 
-## 1. Why prunes sell in winter
+## 1. Why do dried prunes turn up in winter when fresh plums are scarce?
 
 In winter the prune bags multiply on the fruit shelf. They are summer plums dried, so the season should not matter, yet this is when people buy them.
 
@@ -45,7 +45,7 @@ They have also become a diet snack. Trials have compared a few prunes before lun
 
 ---
 
-## 2. Fiber is not the whole explanation
+## 2. What besides fiber helps explain the effect of prunes on bowel movements?
 
 Describing prunes as "a high-fiber fruit" leaves out half the picture. At least three things move the gut.
 
@@ -59,7 +59,7 @@ One more number from that study is worth keeping. Total daily fiber intake rose 
 
 ---
 
-## 3. How many prunes a day
+## 3. What quantity of prunes is a practical starting portion?
 
 My baseline is <strong>three to five for an adult, one or two for a young child.</strong> Prunes vary in size, so weight is the more accurate measure. A pitted prune is about <strong>9.5 g</strong>, so five is roughly 48 g.
 
@@ -77,7 +77,7 @@ My baseline is <strong>three to five for an adult, one or two for a young child.
 
 ---
 
-## 4. The glass of water is what decides it
+## 4. Why drink water alongside a portion of prunes?
 
 "Prunes did nothing for me" usually comes down to one of two things: not enough prunes, or not enough water.
 
@@ -89,7 +89,7 @@ Sorbitol and soluble fiber only work if there is <strong>water in the bowel to d
 
 ---
 
-## 5. When the stomach rumbles
+## 5. How can you respond if prunes make you feel gassy?
 
 Gas and stomach ache after prunes are usually <strong>the sorbitol.</strong> It is poorly absorbed and stays in the gut as food for bacteria, which ferment it and produce gas.
 
@@ -103,7 +103,7 @@ What has worked for me:
 
 ---
 
-## 6. Choosing and storing
+## 6. What should you look for when buying and storing prunes?
 
 Squeezing the bag is the most reliable test in a shop. Here are the ones that went wrong for me first.
 
@@ -116,7 +116,7 @@ Store in a <strong>sealed container in the fridge for one to two months.</strong
 
 ---
 
-## 7. What is in 100 g of prunes
+## 7. How should you read the numbers for 100 g of dried prunes?
 
 The figures below are <strong>100 g of edible portion from USDA FoodData Central, "Plums, dried (prunes), uncooked" (FDC 168162).</strong>
 
@@ -157,7 +157,7 @@ The figures below are <strong>100 g of edible portion from USDA FoodData Central
 
 ---
 
-## 8. What happens if you eat too many
+## 8. When does a large serving of prunes become counterproductive?
 
 Prunes are a sweet snack. Eat the bag because "they're good for you" and the next day hurts.
 
@@ -171,7 +171,7 @@ Prunes are not a problem food in pregnancy or for children. Just <strong>increas
 
 ---
 
-## 9. Frequently asked questions
+## 9. Can prune juice take the place of whole prunes?
 
 **Q1. How many prunes a day is right?**
 <strong>Three to five (30–50 g) for an adult.</strong> Start at two and increase every three days. Even on a bad day, do not go past five. One or two is enough for a child.
@@ -181,6 +181,14 @@ Prunes are not a problem food in pregnancy or for children. Just <strong>increas
 
 **Q3. Fresh plums or prunes for constipation?**
 <strong>Prunes</strong> if the goal is a bowel movement. At the same weight, the fiber and sorbitol are far more concentrated. But the calories are close to three times higher, so if you also want water and vitamin C, eat fresh plums as the snack and add two or three prunes alongside.
+
+## Which trial compared measured servings of prunes with kiwifruit and psyllium?
+
+The USDA item is for dried, uncooked plums. The comparative trial used measured servings in adults with chronic constipation, not fresh plums.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Plums, dried (prunes), uncooked (FDC 168162)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Comparative trial: prunes, kiwifruit and psyllium for constipation](https://pubmed.ncbi.nlm.nih.gov/34074830/)
+- [NIH NIDDK: dietary fiber and constipation](https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition)
 
 <script type="application/ld+json">
 {
@@ -217,7 +225,7 @@ Prunes are not a problem food in pregnancy or for children. Just <strong>increas
 
 ---
 
-## 10. What to eat alongside them
+## 10. Which foods balance a serving of sweet, chewy prunes?
 
 - <strong>[Burdock root](/en/posts/burdock-nutrition-benefits/):</strong> a root vegetable heavy in insoluble fiber, and how to handle it.
 - <strong>[Sweet potato](/en/posts/sweet-potato-nutrition-benefits/):</strong> how to read the calories of a high-fiber starchy food.
@@ -236,7 +244,7 @@ To check the calories in a handful of prunes, put the actual weight into the <a 
 
 ---
 
-## 11. The short version
+## 11. How can you adjust a prune portion rather than jumping straight to a large serving?
 
 - <strong>Three to five prunes (30–50 g)</strong> a day, with 200–300 ml of water.
 - What does the work is <strong>7.1 g of fiber</strong> and <strong>sorbitol</strong>, and both need water.

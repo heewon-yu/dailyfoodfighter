@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Bean Sprout Benefits, Calories & Soup Tips"
+title: "Soybean Sprout Soup: When to Add the Sprouts to Avoid a Raw Smell"
 date: 2026-12-06 06:05:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Cooking & Storage, Korean Food]
@@ -37,7 +37,7 @@ The questions people search are <strong>"how to get rid of the smell in bean spr
 
 ---
 
-## 1. Where the smell comes from
+## 1. Why can soybean sprouts smell strongly in soup?
 
 The raw note in soybean sprouts comes from an enzyme in the bean, <strong>lipoxygenase</strong>, which reacts when it meets air. Bean sprouts are germinated soybeans, so the enzyme is still there. Heat kills it early, but <strong>if condensation drips back off the lid</strong>, that water carries the aroma straight back into the broth.
 
@@ -47,7 +47,7 @@ The second cause is <strong>time</strong>. Past ten minutes the cells burst, the
 
 ---
 
-## 2. Ingredients for two
+## 2. What goes into two servings of Korean soybean sprout soup?
 
 - <strong>Soybean sprouts</strong> 200 g (a 300 g bag can go in whole)
 - <strong>Water</strong> 1.2 L
@@ -59,7 +59,7 @@ The second cause is <strong>time</strong>. Past ten minutes the cells burst, the
 
 ---
 
-## 3. Ten minutes of stock, and the kelp comes out first
+## 3. Why does kelp come out first when making the sprout soup stock?
 
 1. Put <strong>1.2 L of cold water</strong> and the kelp in the pot and turn on the heat.
 2. <strong>Take the kelp out as soon as it boils.</strong> Left in, it releases mucilage and the broth turns slippery with an off taste. The moment to lift it is just before a rolling boil, when bubbles first ring the edge.
@@ -70,7 +70,7 @@ Toasting the anchovies in a dry pan first deepens the stock. It also leaves the 
 
 ---
 
-## 4. Four minutes for the sprouts, one for the seasoning
+## 4. When should sprouts and seasonings go into the broth?
 
 1. Add the washed sprouts and bring to the boil <strong>with the lid off.</strong>
 2. Once it boils, cook <strong>4 minutes more</strong>. That is the window where the stems still hold and the cotyledons stay yellow.
@@ -83,7 +83,7 @@ Past five minutes the stems break and the broth goes cloudy. In a house where th
 
 ---
 
-## 5. What is in 100 g of soybean sprouts
+## 5. What do 100 g of soybean sprouts supply before simmering?
 
 The figures below are <strong>100 g of edible portion from the Korean national food composition database (Rural Development Administration, DB 10.4), "soybean sprouts, raw" (source item 1214).</strong> Note that this is the raw sprout, not the finished soup.
 
@@ -137,7 +137,7 @@ The figures below are <strong>100 g of edible portion from the Korean national f
 
 ---
 
-## 6. For rice in soup
+## 6. How can you turn soybean sprout soup into a meal with rice?
 
 The Jeonju version of bean sprout soup uses a stronger stock, pours it over rice and tops it with an egg. At home, make the stock from <strong>1.5 L of water with 12 anchovies</strong> and cook the sprouts 5 minutes. The rice absorbs broth, so slightly softer sprouts are fine.
 
@@ -147,7 +147,7 @@ The Jeonju version of bean sprout soup uses a stronger stock, pours it over rice
 
 ---
 
-## 7. Storing what is left
+## 7. How should you cool and store leftover soybean sprout soup?
 
 <strong>Do not leave bean sprouts sitting in water.</strong> Submerged, the stems soften and the raw smell comes up. Leave them in the bag and use within <strong>2–3 days refrigerated.</strong>
 
@@ -158,7 +158,7 @@ The Jeonju version of bean sprout soup uses a stronger stock, pours it over rice
 
 ---
 
-## 8. Who should be careful
+## 8. Why do raw soybean sprouts need special food-safety care?
 
 - <strong>Bean sprouts must be cooked.</strong> Raw sprouts retain saponins and some protein inhibitors from the bean, and eaten like a salad they can upset the stomach. One minute in boiling water is enough.
 - <strong>On a potassium restriction for kidney disease,</strong> go easy on the broth. The potassium ends up in the liquid more than in the sprouts.
@@ -168,7 +168,7 @@ The Jeonju version of bean sprout soup uses a stronger stock, pours it over rice
 
 ---
 
-## 9. Frequently asked questions
+## 9. Does lifting the lid change the smell of cooking soybean sprouts?
 
 **Q1. Why does my bean sprout soup taste fishy?**
 <strong>Because the pot was covered, or the sprouts were boiled too long.</strong> Water condensing on the lid drips back and carries the raw bean aroma into the broth. Cook with the lid off and add the sprouts to boiling liquid for just 4 minutes and the smell largely goes.
@@ -178,6 +178,14 @@ The Jeonju version of bean sprout soup uses a stronger stock, pours it over rice
 
 **Q3. How many calories in a bowl of bean sprout soup?**
 A 350 ml bowl including 70 g of sprouts is <strong>60–90 kcal.</strong> Poured over a bowl of rice it becomes about <strong>400 kcal</strong>, with the rice at roughly 310 kcal. A heavy hand with sesame oil adds to that.
+
+## Which sources distinguish soybean sprouts from mung bean sprouts?
+
+Compare raw and steamed soybean sprouts, not mung bean sprouts. FDA handling guidance explains why raw sprouts need particular care.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Soybeans, mature seeds, sprouted, raw (FDC 169284); Soybeans, mature seeds, sprouted, cooked, steamed (FDC 168460)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {
@@ -214,7 +222,7 @@ A 350 ml bowl including 70 g of sprouts is <strong>60–90 kcal.</strong> Poured
 
 ---
 
-## 10. What to eat alongside it
+## 10. Which foods work with a light bowl of soybean sprout soup?
 
 - <strong>[Anchovies](/en/posts/anchovy-nutrition-benefits/):</strong> the base of the stock — heading, gutting and how long to steep them.
 - <strong>[Soybeans](/en/posts/soybean-nutrition-benefits/):</strong> the same bean, and how different the nutrition looks once it has sprouted.
@@ -233,7 +241,7 @@ For the calories and protein of rice in soup, put the sprout weight and the rice
 
 ---
 
-## 11. The short version
+## 11. How can you judge when soybean sprout soup is ready without softening the sprouts?
 
 - The smell is <strong>the lid</strong> and <strong>the boiling time</strong>. Lid off, sprouts in for 4 minutes.
 - Stock order: <strong>kelp in cold water → lift the kelp just before the boil → headed anchovies 10 minutes</strong>.

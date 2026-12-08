@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Persimmon Benefits, Calories & Tannin Facts"
+title: "Persimmons and Constipation: Do Sweet and Astringent Types Differ?"
 date: 2026-11-16 22:36:00 +0900
 lang: en
 category: "Fruits"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "3.6 g"
   sugarContent: "12.53 g"
   sodiumContent: "1 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/persimmon.jpg" alt="Ripe Sweet Persimmons, One Halved, on a Slate Board with Autumn Leaves" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Raw Japanese persimmon delivers 70 calories, 3.6 g fiber and 81 µg vitamin A (RAE) per 100 g. Non-astringent Fuyu types carry under 0.1% soluble tannin, while astringent Hachiya fruit carries around 1% until fully ripened.*
@@ -31,7 +32,7 @@ The questions readers bring are consistent: **do persimmons cause constipation**
 
 ---
 
-## 1. Persimmon Calories and Nutrition (70 kcal per 100 g)
+## 1. What do a persimmon's carbohydrate and fiber figures mean per fruit?
 
 Values below are for **raw Japanese persimmon, edible portion**. Cultivar changes the numbers: Korean Fuyu-type sweet persimmons measure about 57 kcal and 28.8 mg vitamin C per 100 g, while the USDA composite value for the species is 70 kcal with 7.5 mg vitamin C. Both are correct—they describe different cultivars.
 
@@ -87,7 +88,7 @@ Drying removes water, so sugar and fiber concentrate in the remaining mass. **Dr
 
 ---
 
-## 2. Four Evidence-Based Benefits
+## 2. What is known about persimmon tannins and other plant compounds?
 
 ### H3. Do persimmons actually cause constipation?
 
@@ -119,7 +120,7 @@ Manganese is a cofactor for glycosyltransferases involved in cartilage and bone 
 
 ---
 
-## 3. Preparation and Absorption Tips
+## 3. How can you tell when an astringent persimmon is ready to eat?
 
 - **Peel astringent varieties.** Tannin concentrates in the skin and just beneath it. Peeling removes much of the astringency and most of the bezoar risk.
 - **Ripen astringent fruit before eating.** Store Hachiya in a sealed bag with an apple or banana for three to five days; ethylene converts soluble tannins into insoluble, non-astringent forms.
@@ -129,7 +130,7 @@ Manganese is a cofactor for glycosyltransferases involved in cartilage and bone 
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When can large portions of persimmon be a problem?
 
 - **Bezoar risk groups:** prior gastric surgery, gastroparesis, or a diet of astringent persimmons on an empty stomach. Persistent abdominal pain, vomiting or early fullness warrants medical evaluation.
 - **Diabetes and dried fruit:** fresh persimmon at 118 kcal per fruit is manageable, but three dried pieces deliver about 240 kcal and 36 g sugar. Keep to one or two pieces and pair with protein or fat.
@@ -138,7 +139,7 @@ Manganese is a cofactor for glycosyltransferases involved in cartilage and bone 
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Are firm sweet persimmons and soft astringent varieties interchangeable?
 
 **Q1. Do persimmons cause constipation?**  
 Non-astringent persimmons do not. They carry 3.6 g fiber per 100 g with under 0.1% soluble tannin, and no human study establishes a constipation link. Astringent varieties and dried persimmons eaten in quantity on an empty stomach, especially without adequate fluid, are where reports of hard stools and gastric discomfort originate.
@@ -151,7 +152,7 @@ It is a different food rather than a better or worse one. Drying concentrates fi
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What balances persimmon's sweetness in a snack or salad?
 
 - **[Spinach](/en/posts/spinach-nutrition-benefits/):** persimmon vitamin C assists non-heme iron absorption from spinach, though people with a history of calcium oxalate stones should avoid stacking oxalate-rich greens and tannin-rich fruit in one meal.
 - **[Tofu](/en/posts/tofu-nutrition-benefits/):** if bezoars are a concern, pairing persimmon with tofu or yogurt saturates tannin binding capacity with protein before it can clump, and adds calcium that tannins would otherwise chelate.
@@ -169,13 +170,21 @@ It is a different food rather than a better or worse one. Drying concentrates fi
 
 ---
 
-## 7. Bottom Line
+## 7. When should you leave a persimmon to soften before eating?
 
 - **Calories:** 70 kcal per 100 g, about 118 kcal per medium fruit. Dried persimmon is 201 kcal per 100 g.
 - **Constipation:** the reputation belongs to astringent tannins, not the fruit as a whole. Non-astringent varieties carry 3.6 g fiber and negligible soluble tannin.
 - **Empty stomach:** fine for Fuyu, avoid for Hachiya and dried persimmon, especially after gastric surgery.
 - **Nutrients:** strong for vitamin A, manganese and fiber; vitamin C depends heavily on cultivar and ripeness.
 - **Dried fruit is concentrated sugar:** treat one piece as half a fruit, not as a vegetable-like snack.
+
+## What does the Japanese persimmon entry include, and how should fruit be stored?
+
+Confirm the species and edible weight before comparing nutrition figures; ripe-fruit storage and washing are separate practical questions.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Persimmons, japanese, raw (FDC 169941)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
+- [FoodSafety.gov: FoodKeeper storage database](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app)
 
 <script type="application/ld+json">
 {

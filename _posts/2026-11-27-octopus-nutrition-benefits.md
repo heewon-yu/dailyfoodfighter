@@ -2,10 +2,10 @@
 layout: post
 title: "문어 삶는 시간, 데치면 열량이 두 배"
 date: 2026-11-27 08:05:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "수산물"
-tags: [고단백, 조리·보관]
+tags: [조리·보관, 고단백]
 description: "생문어 100g은 70kcal·단백질 15.5g·타우린 435mg이고, 데친 숙회는 수분이 빠져 101kcal·21.7g이 됩니다. 숙회 200g이 생문어 280g과 열량이 비슷하고, 초고추장이 나트륨을 두 배로 올립니다."
 permalink: /posts/octopus-nutrition-benefits/
 image: "/assets/images/octopus.jpg"

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Manila Clam Benefits, Calories & Purging"
+title: "Manila Clam Purging: How to Clear Grit Without a Long Soak"
 date: 2026-11-29 07:35:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood & Seaweed"
 tags: [Cooking & Storage, Food Safety]
@@ -31,9 +31,9 @@ The first time I cooked clams at home, I did what the internet said: salt water,
 
 What I was missing is that purging is not soaking. It is an animal filtering water, and it only does that under conditions that resemble the tidal flat it came from. Once I set those conditions instead of just adding salt, grit stopped being a problem, and the clams also tasted sweeter because they were still alive and working when they hit the pot.
 
-## 1. What the numbers actually describe
+## 1. Do the figures for Manila clams describe meat or whole shells?
 
-The standard USDA entry is "Mollusks, clam, mixed species, raw" (FDC 174209). It is a mixed-species composite, so it will not match a Korean manila clam exactly, but it is the reference most labels and databases are built on.
+The standard USDA entry is "Mollusks, clam, mixed species, raw" (FDC 174214). It is a mixed-species composite, so it will not match a Korean manila clam exactly, but it is the reference most labels and databases are built on.
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -66,7 +66,7 @@ The standard USDA entry is "Mollusks, clam, mixed species, raw" (FDC 174209). It
 - <strong>Cholesterol 34 mg is real but modest</strong> — about a tenth of the daily limit, in a food with almost no saturated fat.
 - <strong>Iron 1.62 mg</strong> is the mixed-species figure. Farmed manila clams analysed in Korea have come in as high as 13.3 mg per 100 g, so harvest site and season move this number more than cooking does.
 
-## 2. Purging is filtration, not soaking
+## 2. Why can't plain soaking substitute for filtration when purging Manila clams?
 
 A manila clam lives buried in mud and pumps water through its body to filter food. Sand, silt and the occasional grain of shell travel in with the water and lodge in the mantle cavity. Left alone, it stays there. Put the clam in seawater-strength brine in the dark, and it opens, pumps, and flushes the grit out.
 
@@ -103,7 +103,7 @@ This is the step almost every recipe skips. Clams sitting directly on the bottom
 
 I learned this the hard way: two hours in perfectly mixed brine, and the bottom of the bowl was still clean, which I wrongly read as "the clams are clean." They were not. With a rack, sand appears on the bottom within an hour, and that visible layer is the only reliable progress indicator. <strong>Watch the bowl, not the clock.</strong>
 
-## 3. The six-step version
+## 3. How do you set up a purge for live Manila clams?
 
 1. <strong>Sort first.</strong> Tap each shell. A live clam closes slowly. Discard any that stay wide open, feel unusually light, or are cracked.
 2. <strong>Rinse the outside.</strong> Scrub shells against each other under running water — this keeps the brine cleaner.
@@ -120,7 +120,7 @@ Adding a piece of iron to the water is a widely repeated trick with no published
 
 Korea's National Institute of Food and Drug Safety Evaluation surveyed domestic seafood between 2017 and 2019 and found that <strong>soaking clams in salt water for 30 minutes removed more than 90% of microplastic particles</strong> (468 down to 19–31 per sample). Since clams are eaten whole, digestive tract included, purging is not only about texture. Even a 30-minute soak is worth doing when time is short.
 
-## 4. Storage and telling live from dead
+## 4. What should you check when storing live Manila clams?
 
 - <strong>2 to 3 days in the fridge</strong> after purging, loosely covered with a damp towel.
 - <strong>Never seal them airtight.</strong> Live clams need oxygen; a sealed container kills them.
@@ -128,7 +128,7 @@ Korea's National Institute of Food and Drug Safety Evaluation surveyed domestic 
 - <strong>Discard any shell that stays shut after cooking.</strong> It was not alive, and bacteria may have multiplied inside.
 - <strong>Smell is the earliest warning.</strong> Fresh clams smell of clean seawater. Sour or musty means the animal is dead.
 
-## 5. Who should be careful
+## 5. Why are some people at higher risk from raw Manila clams?
 
 - <strong>Sodium.</strong> Manila clams carry 383 mg per 100 g in the Korean table. Broth made with clams needs little or no added salt; taste at the end.
 - <strong>Shellfish allergy.</strong> Reactions range from hives to anaphylaxis. Start with a small portion if it is your first time.
@@ -136,7 +136,7 @@ Korea's National Institute of Food and Drug Safety Evaluation surveyed domestic 
 - <strong>Cook them fully.</strong> Raw or barely steamed clams carry norovirus and Vibrio risk. Wait until the shells open and the meat turns opaque.
 - <strong>Pregnancy and weakened immunity</strong> should mean cooked only, with careful hand washing before and after prep.
 
-## 6. Frequently asked questions
+## 6. Do already-purged Manila clams need the same treatment at home?
 
 **Q1. How long should clams purge?**
 Two to three hours at roughly 20 °C. Commercially purged clams labelled as ready need only 1 to 2 hours; clams dug from a flat need more, and are better purged in two or three shorter rounds with fresh brine. Judge by the sand layer on the bottom of the bowl, not by the clock.
@@ -146,6 +146,15 @@ No. Filtration peaks at 20–25 °C and nearly stops at 5 °C. The refrigerator 
 
 **Q3. Does adding an iron nail or spoon speed up purging?**
 No study supports it. It is harmless, but salinity, darkness and a rack do the work. If the brine is wrong, the nail will not fix it.
+
+## Which database distinguishes Manila clams from mixed-species clams?
+
+The USDA clam entry pools species and is only a comparison; use the Korean sources to identify Manila clam. Purging sediment is not a substitute for safe cooking.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Mollusks, clam, mixed species, raw (FDC 174214)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
 
 <script type="application/ld+json">
 {
@@ -180,7 +189,7 @@ No study supports it. It is harmless, but salinity, darkness and a rack do the w
 }
 </script>
 
-## 7. What to cook them with
+## 7. What can you cook with the briny liquor from Manila clams?
 
 - <strong>[Radish](/en/posts/radish-nutrition-benefits/):</strong> the classic clear clam broth. Radish first, clams after, greens at the end. The radish sweetness lets you skip the salt.
 - <strong>[Green onion](/en/posts/green-onion-nutrition-benefits/):</strong> today's other ingredient. Whites in the oil, greens at the end — the sulfur compounds cover the fishy edge of the broth.
@@ -195,13 +204,13 @@ No study supports it. It is harmless, but salinity, darkness and a rack do the w
   </ul>
 </div>
 
-## 8. The short version
+## 8. What should you check before purging, storing or cooking Manila clams?
 
-- Clams, raw: <strong>74 kcal, 12.77 g protein, 1.62 mg iron, 98.9 µg vitamin B12</strong> per 100 g (USDA FDC 174209). Korean manila clam data: 74 kcal, 12.27 g protein, 2.68 mg iron, 383 mg sodium.
+- Clams, raw: <strong>74 kcal, 12.77 g protein, 1.62 mg iron, 98.9 µg vitamin B12</strong> per 100 g (USDA FDC 174214). Korean manila clam data: 74 kcal, 12.27 g protein, 2.68 mg iron, 383 mg sodium.
 - Purge in <strong>3% brine — 30 g salt per litre</strong> — just covering the shells.
 - Keep them <strong>dark at 20–25 °C for 2–3 hours</strong>. Cold water slows filtration to a crawl.
 - <strong>Rest them on a rack</strong> so expelled sand cannot be re-inhaled, and lift them out instead of pouring.
 - <strong>Rest 1 hour after purging</strong> so the brine inside the shell drains away.
 - <strong>Freeze only after purging.</strong> Discard shells that stay shut after cooking.
 
-**Sources:** nutrient values from USDA FoodData Central FDC 174209 (Mollusks, clam, mixed species, raw) and the Korean Rural Development Administration's national food composition table DB 10.4 ("바지락, 생것", 2016); farmed-clam iron range from Korea's seafood safety information service. Temperature dependence of filtration and sediment expulsion from Shin &amp; Lim, Korean Journal of Malacology 19(1), 2003 and Hong et al., Journal of the Korean Fisheries Society 30(1), 1997. Microplastic reduction from the National Institute of Food and Drug Safety Evaluation survey (2017–2019, published 2020). Daily Value percentages follow FDA labeling rules.
+**Sources:** nutrient values from USDA FoodData Central FDC 174214 (Mollusks, clam, mixed species, raw) and the Korean Rural Development Administration's national food composition table DB 10.4 ("바지락, 생것", 2016); farmed-clam iron range from Korea's seafood safety information service. Temperature dependence of filtration and sediment expulsion from Shin &amp; Lim, Korean Journal of Malacology 19(1), 2003 and Hong et al., Journal of the Korean Fisheries Society 30(1), 1997. Microplastic reduction from the National Institute of Food and Drug Safety Evaluation survey (2017–2019, published 2020). Daily Value percentages follow FDA labeling rules.

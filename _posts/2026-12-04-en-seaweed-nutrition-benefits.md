@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Dried Seaweed Benefits, Calories & Soaking"
+title: "Dried Seaweed Soaking: How Five Grams Turn Into Fifty"
 date: 2026-12-04 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [Vitamins & Minerals, Korean Food]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Dried seaweed benefits and calories: 150 kcal and 20.31 g protein per 100 g dry; 5 g becomes 50. Soak 10 minutes for salad, 30 for soup."
 permalink: /en/posts/seaweed-nutrition-benefits/
 image: "/assets/images/seaweed.jpg"
@@ -33,7 +33,7 @@ What I learned is that <strong>seaweed has to be soaked in cold water, and the t
 
 ---
 
-## 1. Five grams of dry seaweed becomes fifty
+## 1. How far does a small handful of dried seaweed expand after soaking?
 
 A bag labelled "soup for four" turns out to be <strong>a handful that barely covers your palm</strong>. Weighing it at home, <strong>5 g of dry seaweed reached 42 g after 10 minutes in cold water and 52 g after 30</strong>. Ten times the weight is a good working figure.
 
@@ -41,7 +41,7 @@ Ten grams makes soup for four; seven or eight grams fills a salad plate. Dried s
 
 ---
 
-## 2. Why cold water, not hot
+## 2. Why should dried seaweed go in cold water before cooking?
 
 When you are in a hurry, warm water is tempting. But <strong>in warm water the alginates leave the seaweed too fast.</strong> Alginate is the slippery component and a soluble fibre; once it has washed out, the seaweed turns mealy and the water turns slimy. Korean fisheries and rural-development guidance both recommend <strong>cold water.</strong>
 
@@ -49,7 +49,7 @@ I soaked the same seaweed two ways — 30 minutes cold, 5 minutes warm — and s
 
 ---
 
-## 3. Why soup needs 30 minutes: iodine
+## 3. How long does seaweed need to simmer for soup and what about iodine?
 
 The 30 minutes for soup is not about taste. It is about <strong>iodine</strong>. Korean food-safety guidance puts <strong>dried seaweed at 16 mg (16,000 µg) of iodine per 100 g</strong>, or <strong>1.1 mg (1,100 µg) per 7 g of dry matter</strong>. A pot made with 10 g of dried seaweed therefore carries <strong>about 1,600 µg.</strong>
 
@@ -59,7 +59,7 @@ That is why the same guidance advises <strong>soaking dried seaweed for 30 minut
 
 ---
 
-## 4. Soaking times and rinsing order by use
+## 4. When should you rinse seaweed, and how does the timing change by dish?
 
 - <strong>Salad and vinegared seaweed:</strong> cold water <strong>10 minutes</strong>. Longer and the dressing slides off and the seaweed holds too much water.
 - <strong>Seaweed soup and soybean-paste soup:</strong> cold water <strong>30 minutes</strong>, then <strong>rinse three times or more under running water.</strong>
@@ -70,7 +70,7 @@ When rinsing, do not just soak it again — <strong>rub it between your hands un
 
 ---
 
-## 5. Seasoning seaweed soup: soy sauce at the end
+## 5. Why add soy sauce near the end of cooking seaweed soup?
 
 Dried seaweed already carries <strong>7,535 mg of sodium per 100 g.</strong> Nobody eats 100 g, and 5 g is about 377 mg, but knowing that <strong>the seaweed is already salty</strong> is what keeps the pot consistent.
 
@@ -83,7 +83,7 @@ Dried seaweed already carries <strong>7,535 mg of sodium per 100 g.</strong> Nob
 
 ---
 
-## 6. Soaked seaweed: three days, then the freezer
+## 6. When should you refrigerate or freeze soaked seaweed?
 
 Soaked seaweed keeps <strong>2–3 days refrigerated</strong>. Squeeze it out, put it in a sealed container, and lay paper towel over the top. Once the surface turns slippery and it smells sour, <strong>washing will not save it.</strong>
 
@@ -91,7 +91,7 @@ If you soaked too much, <strong>portion it into one-soup bags (about 100 g soake
 
 ---
 
-## 7. What is in 100 g of dried seaweed
+## 7. Why do the dry-seaweed figures look high next to a rehydrated serving?
 
 The figures below are <strong>100 g of edible portion from the Korean national food composition database (Rural Development Administration, DB 10.4), "seaweed, dried."</strong>
 
@@ -135,7 +135,7 @@ What this table says is <strong>"a bowl of seaweed soup is about 800 µg of iodi
 
 ---
 
-## 8. Choosing dried seaweed
+## 8. What should you look for when choosing dried seaweed?
 
 <strong>Buy seaweed that is dark green-black, thick-leaved and smells of the sea rather than of fish.</strong> Drying method and storage change both the soaking time and the texture.
 
@@ -148,7 +148,7 @@ What this table says is <strong>"a bowl of seaweed soup is about 800 µg of iodi
 
 ---
 
-## 9. Storing dried, soaked, cooked and stems
+## 9. How does storage differ for dry, cooked or soaked seaweed and stems?
 
 <strong>Dried seaweed keeps 6 months to a year sealed in a cool place; soaked seaweed 2–3 days refrigerated, or a month frozen.</strong> Seaweed that takes up moisture fades and smells stronger, so reseal it every time.
 
@@ -165,7 +165,7 @@ The key with soaked seaweed is <strong>squeeze it out and cover it with paper to
 
 ---
 
-## 10. Three common mistakes and what to pair it with
+## 10. Which seaweed preparation mistakes are easiest to avoid?
 
 1. <strong>Salting the soup first.</strong> Five grams of dried seaweed already carries about 377 mg of sodium, so salt added at the start concentrates as the pot reduces. Season with soup soy sauce at the end and you get the same saltiness for less sodium.
 2. <strong>Using the soaking water as broth.</strong> Much of the iodine and salt ends up in that first water. Pour it away after 30 minutes and rinse three times or more under running water.
@@ -175,13 +175,13 @@ The key with soaked seaweed is <strong>squeeze it out and cover it with paper to
 
 ---
 
-## 11. Who should be careful with iodine
+## 11. When should you check the iodine level before eating more seaweed?
 
 Seaweed is <strong>not a food where more is better.</strong> With hypothyroidism or Hashimoto's thyroiditis, an iodine-heavy diet can disturb thyroid function further. In pregnancy or breastfeeding, or while taking thyroid hormone, <strong>avoid the habit of a large bowl of seaweed soup every day</strong> and discuss it with your doctor.
 
 ---
 
-## 12. Frequently asked questions
+## 12. Does soaking seaweed the same way work for every dish?
 
 **Q1. How long should I soak dried seaweed?**
 <strong>Cold water, 10 minutes for salad and 30 minutes for soup.</strong> For soup, rinse three times or more under running water afterwards. Warm water drives the alginate out and leaves the seaweed mealy.
@@ -197,6 +197,15 @@ A pot for four made with 10 g of dried seaweed carries about 1,600 µg, so one b
 
 **Q5. How long does dried seaweed keep?**
 Six months to a year in a sealed container in a cool, dry place. Once opened it fades and smells stronger as it takes up moisture, so freezing is also fine. Soaked seaweed should be squeezed, refrigerated for 2–3 days, or portioned and frozen for up to a month.
+
+## What references explain why raw wakame figures differ from dried seaweed?
+
+USDA's wakame entry is raw, not dried. Use Korean seafood records and package labels for the sold form; NIH provides the iodine intake context.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Seaweed, wakame, raw (FDC 170496)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [NIH Office of Dietary Supplements: iodine intake and upper limits](https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
 
 <script type="application/ld+json">
 {
@@ -249,7 +258,7 @@ Six months to a year in a sealed container in a cool, dry place. Once opened it 
 
 ---
 
-## 13. What to eat alongside it
+## 13. Which sides are a good match for seasoned seaweed soup?
 
 - <strong>[Kelp](/en/posts/kelp-nutrition-benefits/):</strong> far more iodine than seaweed, which is why stock made with kelp is a different calculation.
 - <strong>[Laver](/en/posts/laver-nutrition-benefits/):</strong> also iodine-heavy. How many sheets a day is reasonable.
@@ -268,7 +277,7 @@ When you want to eat soup out rather than cook it, <a href="/map/">the restauran
 
 ---
 
-## 14. The short version
+## 14. How can you choose the right soak time for your dried seaweed?
 
 - <strong>5 g of dried seaweed in cold water for 30 minutes</strong> becomes 50 g and a pot of soup.
 - <strong>No hot water.</strong> The alginate leaves and the seaweed turns mealy.

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Oriental Melon (Chamoe) Benefits, Calories & Eating the Peel"
+title: "Oriental Melon (Chamoe): Can You Eat the Peel and Seeds?"
 date: 2026-12-08 05:05:00 +0900
-last_modified_at: 2026-12-08 06:05:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
-tags: [Antioxidants, Cooking & Storage]
+tags: [Cooking & Storage, Antioxidants]
 description: "Oriental melon has 40 kcal and 27.9 mg vitamin C per 100 g. Peel and seed pulp carry more polyphenols than the flesh, and the seed warning is wrong."
 permalink: /en/posts/oriental-melon-nutrition-benefits/
 image: "/assets/images/oriental-melon.jpg"

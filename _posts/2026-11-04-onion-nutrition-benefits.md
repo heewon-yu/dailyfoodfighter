@@ -2,10 +2,10 @@
 layout: post
 title: "양파 생으로 먹을까 볶을까, 퀘르세틴 기준"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [항산화, 조리·보관]
+tags: [조리·보관, 항산화]
 description: "양파 100g은 40kcal·식이섬유 1.7g·비타민C 7.4mg입니다. 퀘르세틴은 생으로 먹을 때 더 많이 남는 이유와, 볶으면 달라지는 영양, 위장이 약한 사람의 섭취법을 정리했습니다."
 permalink: /posts/onion-nutrition-benefits/
 image: "/assets/images/onion.jpg"

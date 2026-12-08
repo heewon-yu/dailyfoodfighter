@@ -2,10 +2,10 @@
 layout: post
 title: "오리고기 껍질을 벗기면 지방이 얼마나 줄까"
 date: 2026-11-22 07:45:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류·단백질"
-tags: [고단백, 혈관건강]
+tags: [조리·보관, 고단백]
 description: "오리 살코기 100g은 135kcal·단백질 18.28g·철분 2.4mg입니다. 삼겹살(372kcal)의 3분의 1 수준이지만 껍질을 붙이면 같은 100g이 404kcal이 되므로, 껍질과 기름을 어떻게 처리하느냐가 핵심입니다."
 permalink: /posts/duck-meat-nutrition-benefits/
 image: "/assets/images/duck-meat.jpg"

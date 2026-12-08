@@ -1,11 +1,11 @@
 ---
 layout: post
 lang: en
-title: "Broccoli Benefits, Calories & Steaming Time"
+title: "Broccoli Blanching or Steaming: Why Timing Matters for Sulforaphane"
 date: 2026-11-05 08:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 category: "Vegetables"
-tags: [Antioxidants, Cooking & Storage]
+tags: [Cooking & Storage, Antioxidants]
 description: "Broccoli benefits and calories: 34 kcal, 89.2 mg vitamin C and 101.6 mcg vitamin K per 100 g. The steaming window that keeps sulforaphane."
 permalink: /en/posts/broccoli-nutrition-benefits/
 image: "/assets/images/broccoli.jpg"
@@ -33,7 +33,7 @@ This guide covers the nutrient profile, the effects reported in research with a 
 
 ---
 
-## 1. How Long Should You Steam Broccoli to Keep Sulforaphane?
+## 1. Why does a brief steam matter for broccoli's sulforaphane?
 
 Synthesized from empirical spectroscopic assays cataloged in the United States Department of Agriculture (USDA) FoodData Central, the comprehensive macronutrient and micronutrient density per 100-gram raw edible portion comprises:
 
@@ -72,7 +72,7 @@ Nobody eats broccoli by the 100 g. Weights below are USDA portion weights.
 
 ---
 
-## 2. What Are the Benefits of Broccoli? Four Evidence-Backed Effects
+## 2. What have studies of broccoli compounds measured beyond nutrition?
 
 ### 1. Nrf2 pathway activation: laboratory evidence
 In cell and animal models, sulforaphane reacts with cysteine residues on Keap1, releasing **Nrf2** to move into the nucleus, where it drives transcription of antioxidant enzymes. Whether this translates into lower disease risk in people has not been shown. Claims that broccoli "flushes toxins" are not supported by measurement.
@@ -90,7 +90,7 @@ Research from Lund University, published in *Science Translational Medicine*, id
 
 ---
 
-## 3. Storing and Portioning Broccoli
+## 3. How do you keep broccoli florets firm and stalks usable?
 
 The clinical efficacy and therapeutic bioassimilation of broccoli-derived phytochemicals depend profoundly upon culinary heating kinetics and food preparation matrices.
 
@@ -103,7 +103,7 @@ The clinical efficacy and therapeutic bioassimilation of broccoli-derived phytoc
 
 ---
 
-## 4. Who Should Avoid Broccoli? Side Effects and Cautions
+## 4. When do thyroid concerns or digestive discomfort matter for broccoli?
 
 Broccoli is safe for most people, but some groups should take care:
 
@@ -113,7 +113,7 @@ Broccoli is safe for most people, but some groups should take care:
 
 ---
 
-## 5. Broccoli per Day: How Much Do You Need?
+## 5. How much broccoli is a serving rather than a supplement dose?
 
 Broccoli is a convenient way to add vitamin C, vitamin K, folate and fibre to a meal. Its disease-prevention effects in humans are not established.
 
@@ -123,7 +123,7 @@ Broccoli is a convenient way to add vitamin C, vitamin K, folate and fibre to a 
 
 ---
 
-## 6. What Goes Well with Broccoli?
+## 6. What can you cook with broccoli to make a balanced plate?
 
 - **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Garlic supplies organosulfur compounds and selenium, nutrients involved in the same antioxidant pathways studied for sulforaphane. The pair has not been shown to prevent disease.
 - **[Tomato]({{ site.baseurl }}/en/posts/tomato-nutrition-benefits/)**: Tomato lycopene and broccoli isothiocyanates act through different antioxidant pathways, so the pair broadens nutrient coverage. A combined anti-cancer effect in humans has not been demonstrated.
@@ -131,7 +131,7 @@ Broccoli is a convenient way to add vitamin C, vitamin K, folate and fibre to a 
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. Can you cook broccoli stems alongside the florets?
 
 ### Q1. What is the optimal culinary preparation to preserve sulforaphane in broccoli?
 **A:** Steaming for 1 to 3 minutes keeps more of the heat-sensitive myrosinase active than boiling does. Adding myrosinase-rich condiments such as mustard seed powder or fresh wasabi after cooking increases sulforaphane formation, though the size of the increase varies with how much you add.
@@ -150,6 +150,14 @@ Broccoli is a convenient way to add vitamin C, vitamin K, folate and fibre to a 
     <li><a href="/en/posts/asparagus-nutrition-benefits/">Asparagus Nutrition: 20 Calories, Folate, Inulin, Glutathione</a></li>
   </ul>
 </div>
+
+## Where can you check broccoli steaming and sulforaphane measurements?
+
+The steaming experiment measured a specific chemical outcome. Blanching guidance addresses handling and preservation rather than sulforaphane yield.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Broccoli, raw (FDC 170379)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Laboratory study: broccoli steaming time and sulforaphane](https://pubmed.ncbi.nlm.nih.gov/27507513/)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
 
 <script type="application/ld+json">
 {

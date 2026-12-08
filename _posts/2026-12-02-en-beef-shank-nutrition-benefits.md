@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Beef Shank Calories, Protein & Boiling Time"
+title: "Beef Shank Simmering: How Long Until the Connective Tissue Softens?"
 date: 2026-12-02 00:15:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat"
-tags: [High Protein, Korean Food]
+tags: [Cooking & Storage, High Protein]
 description: "Beef shank calories and protein: 201 kcal and 33.7 g protein per 100 g cooked. Braise 35-40 minutes for soup, or 90 at 85-90°C for slicing."
 permalink: /en/posts/beef-shank-nutrition-benefits/
 image: "/assets/images/beef-shank.jpg"
@@ -33,7 +33,7 @@ So this is not a nutrient list. It is a timing piece: why soup meat and sliced m
 
 ---
 
-## 1. What is in 100 g of simmered shank
+## 1. What are the protein and fat figures for simmered beef shank?
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -68,7 +68,7 @@ So this is not a nutrient list. It is a timing piece: why soup meat and sliced m
 
 ---
 
-## 2. Shank, brisket, round: thirty minutes apart
+## 2. Why don't shank, brisket and round soften at the same speed?
 
 Every "stewing beef" label hides different amounts of connective tissue, and connective tissue sets the clock.
 
@@ -83,7 +83,7 @@ Every "stewing beef" label hides different amounts of connective tissue, and con
 
 ---
 
-## 3. The timing table
+## 3. How long does beef shank need to simmer in different recipes?
 
 ### For soup meat (500 g)
 
@@ -113,7 +113,7 @@ The goal for soup is "chewable," not "falling apart." If you take it all the way
 
 ---
 
-## 4. Why a hard boil makes it tougher
+## 4. Why can a hard boil make beef shank seem tougher?
 
 Shank is not tough because the muscle is bad. It is tough because a leg muscle carries the animal's weight, so it is wrapped in thick <strong>collagen</strong>. What happens to that collagen decides the texture.
 
@@ -127,7 +127,7 @@ That is why <strong>"hard boil, 30 minutes" is the worst combination available</
 
 ---
 
-## 5. The first ten minutes decide half the result
+## 5. What does skimming in the first ten minutes do for shank broth?
 
 - <strong>Soak in cold water, not hot.</strong> Hot water sets the surface protein and traps the blood inside.
 - <strong>Skim the first foam.</strong> Between minutes 8 and 10 a grey-brown foam rises. Leave it and the broth turns cloudy with a lingering smell.
@@ -139,7 +139,7 @@ That is why <strong>"hard boil, 30 minutes" is the worst combination available</
 
 ---
 
-## 6. Buying and keeping it
+## 6. What should you look for when buying and refrigerating beef shank?
 
 At the counter: <strong>deep purplish red</strong>, not bright pink; <strong>plenty of opaque white bands</strong> through the meat (those are the collagen that will turn to gelatin); clear juice in a vacuum pack, never cloudy or puffed; and flesh that springs back when pressed, without leaving a dent.
 
@@ -147,7 +147,7 @@ Raw shank keeps <strong>1–2 days</strong> refrigerated, so cook it the day you
 
 ---
 
-## 7. Who should be careful
+## 7. When should you watch the broth, portion or storage of beef shank?
 
 - <strong>Gout.</strong> Meat broth is high in <strong>purines</strong>, and the concentration is higher in the liquid than in the meat. If you have gout, eat the sliced beef and go easy on the broth, and do not reduce it down to a concentrate.
 - <strong>Sodium lives in the broth, not the meat.</strong> Shank itself carries 64 mg per 100 g. Season at the table rather than in the pot.
@@ -157,7 +157,7 @@ Raw shank keeps <strong>1–2 days</strong> refrigerated, so cook it the day you
 
 ---
 
-## 8. Frequently asked questions
+## 8. What should you do when beef shank is still firm after the suggested time?
 
 **Q1. How long should I boil beef shank?**
 Ninety minutes at 85–90 °C for slicing, or 35–40 minutes total if it goes back into soup and keeps cooking. Shank with a thick tendon core needs two hours. A chopstick pressed into the thickest tendon should sink without resistance.
@@ -167,6 +167,15 @@ Almost always because it was boiled hard and pulled early. Between 60 and 65 °C
 
 **Q3. Is the broth from boiled beef shank healthy?**
 It is nutritious and high in gelatin, but it concentrates purines, fat and any salt you added. Strain the foam, skim the fat once cold, and if you have gout or high blood pressure, treat the broth as a small part of the meal rather than the base of it.
+
+## Which USDA shank entry represents meat after simmering?
+
+The USDA entry names simmered, separable lean from a choice crosscut. Raw Hanwoo and mixed broth need separate references.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Beef, shank crosscuts, separable lean only, trimmed to 1/4" fat, choice, cooked, simmered (FDC 169442)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [FoodSafety.gov: refrigerator and freezer storage charts](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 
 <script type="application/ld+json">
 {
@@ -203,7 +212,7 @@ It is nutritious and high in gelatin, but it concentrates purines, fat and any s
 
 ---
 
-## 9. What to cook with it
+## 9. Which ingredients go well in a beef shank soup or braise?
 
 - <strong>[Radish](/en/posts/radish-nutrition-benefits/):</strong> the standard partner in Korean beef soup. Radish is tender at 20 minutes, so add it when the meat has 10 minutes left so both finish together.
 - <strong>[Green onion](/en/posts/green-onion-nutrition-benefits/):</strong> roots go in for the simmer, the white parts go in at the end. It sweetens with cooking, which is why the timing is split.
@@ -221,7 +230,7 @@ To check what a 200 g piece weighs after simmering, the <a href="/nutrition-calc
   </ul>
 </div>
 
-## 10. The short version
+## 10. What is the simplest way to check whether shank is tender enough?
 
 - Simmered shank: <strong>201 kcal, 33.7 g protein, 6.36 g fat, 3.28 mg iron, 8.9 mg zinc</strong> per 100 g — one of the highest-protein foods in the USDA database.
 - <strong>Soup: 35–40 minutes. Slicing: 90 minutes at 85–90 °C. Tendon core: 2 hours.</strong>

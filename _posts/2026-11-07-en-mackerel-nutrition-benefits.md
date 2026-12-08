@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Mackerel Calories, Omega-3 & Grilled vs Braised"
+title: "Mackerel Grilled or Braised: What Changes for Omega-3s?"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [Heart Health, Brain & Sleep]
+tags: [Cooking & Storage, Heart Health]
 description: "Mackerel calories and benefits: 205 kcal, 18.6 g protein and 2,299 mg EPA plus DHA per 100 g. Omega-3 per serving, and grilling vs braising losses."
 permalink: /en/posts/mackerel-nutrition-benefits/
 image: "/assets/images/mackerel.jpg"
@@ -35,7 +35,7 @@ Drawing upon USDA FoodData Central empirical standards and clinical cardiology l
 
 ---
 
-## 1. How Many Calories Are in Mackerel? (18.6 g protein, 2,299 mg EPA and DHA per 100 g)
+## 1. How much EPA and DHA does raw mackerel contain?
 
 Mackerel provides dense macronutrient energy supported by exceptional omega-3 profiles and fat-soluble vitamin complexes.
 
@@ -67,7 +67,7 @@ Mackerel provides dense macronutrient energy supported by exceptional omega-3 pr
 
 ---
 
-## 2. What Are the Benefits of Mackerel? Four Evidence-Backed Effects
+## 2. Which mackerel nutrients have the clearest evidence behind them?
 
 ### ① EPA-Driven Thromboxane Suppression and Arterial Vasodilation
 With nearly 900 mg of **EPA** per 100g, mackerel consumption downregulates cyclooxygenase-1 (COX-1) mediated thromboxane synthesis in human platelets. Concurrently, it upregulates anti-aggregatory prostacyclin (PGI3), dramatically lowering ischemic stroke vulnerability and arterial plaque formation.
@@ -105,7 +105,7 @@ Three practical points follow.
 
 ---
 
-## 3. Grilled or Braised Mackerel? Keeping Omega-3s
+## 3. How do grilling and braising affect mackerel's oil and texture?
 
 ### Baking, Gentle Poaching, or Indirect Convection Over Frying
 Deep-frying at extreme oil temperatures (>180°C) oxidizes long-chain unsaturated double bonds, generating lipid peroxides and destroying native EPA/DHA. Baking at moderate temperatures or poaching preserves up to 88% of native omega-3 fatty acids.
@@ -115,7 +115,7 @@ The signature fishy aroma in pelagic fish arises from alkaline trimethylamine. S
 
 ---
 
-## 4. Who Should Avoid Mackerel? Side Effects and Cautions
+## 4. Why do mercury and histamine advice depend on which mackerel you buy?
 
 ### Elevated Purine Density in Clinical Gout
 Mackerel contains significant cellular purine concentrations (>150 mg/100g). Patients suffering from hyperuricemia or acute gouty arthritis must limit intake to prevent monosodium urate crystal precipitation in peripheral joints.
@@ -125,7 +125,7 @@ Pelagic scombroid fish degrade rapidly at ambient temperatures, converting endog
 
 ---
 
-## 5. Storing and Portioning Mackerel
+## 5. How should you handle and chill oily mackerel?
 
 - **[Onion]({{ site.baseurl }}/en/posts/onion-nutrition-benefits/)**: Quercetin in onions retards lipid peroxidation of mackerel omega-3s during culinary heating while amplifying vascular anti-thrombotic defenses.
 - **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Organosulfur compounds eliminate amine volatiles while working in tandem with EPA to optimize vascular nitric oxide production.
@@ -133,7 +133,7 @@ Pelagic scombroid fish degrade rapidly at ambient temperatures, converting endog
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. Can salted mackerel be used like fresh mackerel?
 
 ### Q1. Should mackerel skin and dark red lateral flesh (chiai) be eaten?
 **A:** Yes, absolutely. The subcutaneous lipid layer under the skin houses concentrated marine collagen and omega-3s, while the dark red lateral muscle contains three times more heme iron, vitamin B12, and taurine than the white muscle tissue.
@@ -152,6 +152,14 @@ Pelagic scombroid fish degrade rapidly at ambient temperatures, converting endog
     <li><a href="/en/posts/laver-nutrition-benefits/">Laver (Nori) Nutrition: 202 Calories, Iodine, Iron, Vitamin C</a></li>
   </ul>
 </div>
+
+## Which official fish advice applies to Atlantic mackerel?
+
+Use the Atlantic species record, not king mackerel; FDA/EPA advice treats mackerel species differently.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Fish, mackerel, Atlantic, raw (FDC 175119)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: omega-3 fatty acids](https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/)
+- [FDA and EPA: fish choices and mercury](https://www.fda.gov/food/consumers/advice-about-eating-fish)
 
 <script type="application/ld+json">
 {

@@ -2,10 +2,10 @@
 layout: post
 title: "삼치 비린내 잡는 손질과 굽는 온도"
 date: 2026-11-21 07:50:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "수산물"
-tags: [혈관건강, 고단백]
+tags: [조리·보관, 혈관건강]
 description: "삼치 100g은 112kcal·단백질 20.08g·EPA+DHA 1,000mg입니다. 구우면 184kcal가 되는 이유, 11월 제철 삼치를 비린내 없이 굽는 법, 히스타민 주의까지 정리했습니다."
 permalink: /posts/spanish-mackerel-nutrition-benefits/
 image: "/assets/images/spanish-mackerel.jpg"

@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Egg Calories, Protein & Nutrition by Size"
+title: "Eggs Soft- or Hard-Boiled: How Cooking Affects Protein Digestion"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat"
-tags: [High Protein, Cooking & Storage]
+tags: [Cooking & Storage, High Protein]
 description: "Egg calories and protein: a large egg (50 g) has 72 kcal and 6.3 g protein, a medium 5.5 g. Protein by egg size, white vs yolk, and daily targets."
 permalink: /en/posts/egg-nutrition-benefits/
 image: "/assets/images/egg.jpg"
@@ -25,7 +25,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>A large whole egg (50 g edible weight) has about 6.3 g of protein and 72 kcal. A medium egg (44 g) has 5.5 g; two large eggs give 12.6 g protein and 143 kcal.</strong> A large boiled egg is about 77 kcal because it loses water during cooking, but its protein stays at 6.3 g. The white carries roughly 3.6 g of the protein and the yolk about 2.7 g.
 </div>
 
-## Calories and protein by egg size
+## How much protein does a small, large or jumbo egg provide?
 
 | Edible weight | Calories (approx.) | Protein |
 | --- | ---: | ---: |
@@ -43,7 +43,7 @@ The table above converts the USDA raw whole-egg entry ([FDC 171287](https://fdc.
 
 ---
 
-## 1. How Many Calories Are in Eggs? (12.56 g protein, 47 mcg folate per 100 g)
+## 1. What does the 100 g egg table tell you that per-egg figures do not?
 
 A 100-gram serving of whole raw eggs yields approximately 143 kcal (roughly 72 kcal per large 50g egg), providing an optimal equilibrium of bioavailable amino acids and unsaturated lipid fractions.
 
@@ -94,7 +94,7 @@ USDA portion weights, scaled to the 143 kcal per 100 g above.
 
 ---
 
-## 2. What Are the Benefits of Eggs? Four Evidence-Backed Effects
+## 2. What have egg studies measured about eye nutrients and meal protein?
 
 ### 1) Optimal Anabolic Myofibrillar Signaling via BV 100 Protein
 Egg protein exhibits complete gastrointestinal assimilation and amino acid balance. Concentrated **leucine** within ovalbumin and vitellin stimulates the **mTORC1 (Mechanistic Target of Rapamycin Complex 1)** kinase signaling cascade, accelerating muscle protein synthesis (MPS) and counteracting age-associated sarcopenic wasting.
@@ -110,7 +110,7 @@ The human body synthesizes approximately 80% of systemic cholesterol endogenousl
 
 ---
 
-## 3. Soft or Hard Boiled? Protein Digestibility by Boiling Time
+## 3. How does soft or hard boiling affect egg texture and digestibility?
 
 - **Soft-Boiled Kinetics (6 to 7 minutes in simmering water):** Albumin achieves thermocoagulation while yolk vitellin retains a liquid phase. Heat-sensitive phospholipids, lutein, and choline maintain 100% molecular integrity, ensuring maximum kinetic gastric emptying and enzymatic bioavailability.
 - **Hard-Boiled Thermodynamics (10 to 12 minutes):** Complete thermal denaturation neutralizes the anti-nutritional glycoprotein **avidin**, ensuring 100% bioaccessibility of biotin (vitamin B7). Extended gastric transit provides sustained satiety exceeding 4 hours.
@@ -118,14 +118,14 @@ The human body synthesizes approximately 80% of systemic cholesterol endogenousl
 
 ---
 
-## 4. Who Should Avoid Eggs? Side Effects and Cautions
+## 4. When do allergies or undercooked eggs need special care?
 
 - **Avidin Glycoprotein in Raw Whites:** Ingesting excessive unpasteurized raw egg whites permits avidin to bind endogenous biotin with extraordinary affinity, inducing functional biotin deficiency manifested as alopecia and dermatitis. Thorough cooking neutralizes avidin completely.
 - **Salmonella Enteritidis Risk:** Ensure adequate thermal processing (>70°C / 158°F) and adhere to cold-chain refrigeration to eliminate surface microbial contamination.
 
 ---
 
-## 5. What Foods Pair Best with Eggs?
+## 5. What works alongside an egg to add fiber or vegetables?
 
 - **[Tomato]({{ site.baseurl }}/en/posts/tomato-nutrition-benefits/)**: Egg yolk lipids support micelle formation and absorption of fat-soluble tomato lycopene, and tomato adds the vitamin C and fibre an egg lacks.
 - **[Spinach]({{ site.baseurl }}/en/posts/spinach-nutrition-benefits/)**: The bioavailable vitamin D and choline in eggs synergize with non-heme iron and folate in spinach to enhance erythropoiesis.
@@ -134,7 +134,7 @@ The human body synthesizes approximately 80% of systemic cholesterol endogenousl
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. What does the gray-green ring around a boiled egg yolk mean?
 
 ### Q1. Does eating egg yolks daily elevate circulating atherogenic cholesterol?
 **A:** In healthy adults, empirical evidence demonstrates that consuming 1 to 3 whole eggs daily does not adversely alter the total cholesterol to HDL ratio. Hepatic feedback mechanisms balance systemic production, maintaining stable cardiovascular risk biomarkers.
@@ -152,6 +152,14 @@ The human body synthesizes approximately 80% of systemic cholesterol endogenousl
     <li><a href="/en/posts/low-calorie-high-satiety-foods/">Top 10 Low-Calorie High-Satiety Foods: 100g Calories</a></li>
   </ul>
 </div>
+
+## What records cover egg composition, choline and refrigeration?
+
+Per-100-g composition is for whole raw egg. Use the NIH fact sheet to interpret choline and USDA for refrigeration and cooking.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Egg, whole, raw, fresh (FDC 171287)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: choline](https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/)
+- [FDA: egg safety, refrigeration and cooking](https://www.fda.gov/media/82227/download#page=2)
 
 <script type="application/ld+json">
 {
@@ -188,7 +196,7 @@ The human body synthesizes approximately 80% of systemic cholesterol endogenousl
 
 ---
 
-## 7. Eggs per Day: How Much Do You Need?
+## 7. How does an everyday egg serving fit into a varied diet?
 
 - **Biochemical Density:** Biological Value of 100, 12.56g protein per 100g, 294mg neuroprotective choline, and 503mcg eye-protective lutein/zeaxanthin.
 - **Culinary Preparation:** Opt for soft-boiled (7 mins) to protect delicate yolk lipids and choline, or hard-boiled (10 mins) to fully denature avidin for maximum biotin retention.

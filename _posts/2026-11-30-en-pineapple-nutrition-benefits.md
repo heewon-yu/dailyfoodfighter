@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Pineapple Benefits, Calories & Marinade Time"
+title: "Pineapple Marinade: What a Short Soak Does to Meat"
 date: 2026-11-30 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
 tags: [Cooking & Storage, Vitamins & Minerals]
@@ -31,7 +31,7 @@ Every food show says to marinate meat in pineapple. I followed that advice for y
 
 The variable was not the recipe. It was two things I had never separated: <strong>how long the meat sat in the fruit</strong>, and <strong>whether the pineapple had ever been heated</strong>. Once those were pulled apart, the fruit stopped being a mystery ingredient and became a predictable tool. What follows is the kitchen version of that, with the numbers behind it.
 
-## 1. What 100 g of pineapple actually holds
+## 1. What nutrients are in fresh pineapple before it becomes a marinade?
 
 The USDA entry "Pineapple, raw, all varieties" (FDC 169124) is the standard reference most nutrition panels copy, and it is what the table below uses.
 
@@ -71,7 +71,7 @@ The USDA entry "Pineapple, raw, all varieties" (FDC 169124) is the standard refe
 - <strong>Manganese at 40% DV</strong> is the quiet standout — one of the better fruit sources, and stable to cooking.
 - <strong>Fiber at 1.4 g is low</strong> for fruit. Apples carry about 2.4 g. Pineapple's selling point was never bulk.
 
-## 2. Why a pineapple will not let your jelly set
+## 2. Why does fresh pineapple stop gelatin from setting?
 
 Here is the test that explains the whole subject, and you can run it in an afternoon. Make two cups of gelatin dessert. Stir fresh pineapple into one and canned pineapple into the other. The canned one sets. The fresh one stays liquid for days.
 
@@ -86,7 +86,7 @@ The heat threshold is well documented:
 
 In a pan, that means the tenderizing happens <strong>before the meat gets hot</strong> — in the bowl, at room temperature, while you are doing something else. Once the surface passes 70°C, the enzyme is done working for the day.
 
-## 3. How long to marinate, and what happens at each stage
+## 3. How does meat change the longer it sits in pineapple marinade?
 
 Enzymes do not diffuse evenly through a piece of muscle. They work from the outside in. That is why the failure mode is a soft, grainy exterior with an untouched center, not a uniformly tender result.
 
@@ -105,7 +105,7 @@ My own working rules, after a lot of trial: <strong>thin slices 20–30 minutes,
 
 Diffusion is slow. A two-inch piece of meat can sit in pineapple overnight and still have an untouched middle, because the enzyme denatures at the surface and never reaches the core. For thick cuts, time and temperature do the work better than any fruit: a long, low cook, or dry-brining with salt for a few hours. Pineapple is a supporting tool, not the main one.
 
-## 4. Fresh, frozen, canned: three different ingredients
+## 4. Do frozen, fresh and canned pineapple tenderize the same way?
 
 This is where most recipes quietly go wrong.
 
@@ -115,7 +115,7 @@ This is where most recipes quietly go wrong.
 
 If a recipe tells you to use canned pineapple to soften meat, it is describing the flavor of the marinade, not chemistry. I keep both in the kitchen for exactly this reason: canned for a glaze I want sweet, fresh for a marinade I want functional.
 
-## 5. Buying, trimming, storing
+## 5. How do you choose, trim and store a pineapple before making a marinade?
 
 Pineapples keep ripening after harvest, so decide when you plan to eat before you shop.
 
@@ -128,7 +128,7 @@ To trim, <strong>cut the top and bottom flat, stand it up, and take the skin off
 
 Storage is simple. <strong>Whole: 2–3 days at room temperature</strong>, then it starts to soften from the base. <strong>Cut: 3–4 days refrigerated in a sealed container</strong> with a paper towel under it to catch the juice. <strong>Frozen: up to 6 months</strong>, but only for smoothies, because thawed pineapple turns to mush. The skin and core are worth keeping: simmer them in water for ten minutes and you get a fragrant, unsweetened tea.
 
-## 6. Who should be careful
+## 6. When can pineapple irritate the mouth or cause a reaction?
 
 - <strong>Reflux and sensitive stomachs.</strong> Bromelain plus organic acids irritate an empty stomach. If you get heartburn, eat pineapple after a meal, in small amounts.
 - <strong>A history of kidney stones.</strong> Pineapple contains calcium oxalate crystals. Habitual intake of half a fruit a day is the pattern to avoid, not a few slices.
@@ -137,7 +137,7 @@ Storage is simple. <strong>Whole: 2–3 days at room temperature</strong>, then 
 - <strong>Supplements are a different dose.</strong> Bromelain capsules are sometimes held before surgery. Eating fruit is not the same as taking a concentrated supplement; if you take medication, ask a pharmacist.
 - <strong>No single fruit fixes digestion.</strong> Most of the enzyme meets stomach acid before it does anything useful. The reliable effect is the one that happens in the bowl, before the pan.
 
-## 7. Frequently asked questions
+## 7. Can you use juice or canned pineapple instead of fresh pineapple for tenderizing?
 
 **Q1. Why does pineapple make meat tender?**
 Bromelain, a group of cysteine proteases in the flesh, cleaves peptide bonds in muscle fiber and connective tissue. It works from the surface inward, so thin cuts respond much better than thick ones. Twenty to thirty minutes is enough for sliced meat.
@@ -147,6 +147,14 @@ Not effectively. Canning heats the fruit enough to denature bromelain irreversib
 
 **Q3. Why does fresh pineapple stop jelly from setting?**
 Gelatin is protein, and bromelain cuts it before the network can set. Canned pineapple sets normally because the enzyme was destroyed during canning. The same reaction, at a much slower rate, is what softens meat.
+
+## Which study measured heat stability of bromelain from pineapple fruit?
+
+The fruit record does not measure tenderizing time. The protein study addresses bromelain behavior and FDA covers produce after cutting.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Pineapple, raw, all varieties (FDC 169124)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Laboratory study: the thermal stability of bromelain from pineapple fruit](https://li01.tci-thaijo.org/index.php/anres/article/view/245008)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {
@@ -181,7 +189,7 @@ Gelatin is protein, and bromelain cuts it before the network can set. Canned pin
 }
 </script>
 
-## 8. What to cook it with
+## 8. What can you pair with pineapple besides using it as a marinade?
 
 - <strong>[Pork shoulder](/en/posts/pork-shoulder-nutrition-benefits/):</strong> the fat content stands up to the acidity, and the cut holds its shape after a short marinade. Keep it under two hours or the surface goes chalky.
 - <strong>[Beef sirloin](/en/posts/beef-sirloin-nutrition-benefits/):</strong> save pineapple for thin slices. For a whole steak, salt and time give a better result than any enzyme.
@@ -196,7 +204,7 @@ Gelatin is protein, and bromelain cuts it before the network can set. Canned pin
   </ul>
 </div>
 
-## 9. The short version
+## 9. When is pineapple best used fresh, cooked or canned?
 
 - Raw pineapple: <strong>50 kcal, 0.54 g protein, 9.85 g sugars, 1.4 g fiber and 47.8 mg vitamin C per 100 g</strong> (USDA FDC 169124).
 - The tenderizing agent is <strong>bromelain</strong>, and it is <strong>inhibited at 70°C and nearly gone after 8 minutes at 80°C</strong>.

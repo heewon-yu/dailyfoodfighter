@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Apple Benefits, Calories & Why Eat the Skin"
+title: "Apples With the Peel On: What You Keep and How to Wash Them"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
-tags: [Antioxidants, Gut Health]
+tags: [Cooking & Storage, Antioxidants]
 description: "Apple benefits and calories: 52 kcal, 2.4 g fiber and 107 mg potassium per 100 g. What the peel adds, whether a morning apple matters, and blood sugar context."
 permalink: /en/posts/apple-nutrition-benefits/
 image: "/assets/images/apple.jpg"
@@ -36,7 +36,7 @@ Drawing upon rigorous standardized data from the **U.S. Department of Agricultur
 
 ---
 
-## 1. How Many Calories Are in Apples? (2.4 g fiber, 107 mg potassium per 100 g)
+## 1. What do you get in 100 g of whole apple?
 
 Composed of approximately 85.6% biological cellular water, the raw whole apple delivers a modest glycemic load balanced by low-density energetic substrates and structural dietary fibers.
 
@@ -79,7 +79,7 @@ USDA portion weights, scaled to the 52 kcal per 100 g above.
 
 ---
 
-## 2. What Are the Benefits of Apples? Four Evidence-Backed Effects
+## 2. What do apple studies say about pectin and polyphenols?
 
 ### ① Prebiotic Fermentation and Colonic Epithelial Barrier Integrity
 The preeminent functional component of the apple is **pectin**, a complex D-galacturonic acid polymer that completely resists upper gastrointestinal hydrolysis by human digestive enzymes. 
@@ -103,7 +103,7 @@ This pulmonary protective action is primarily mediated by quercetin’s ability 
 
 ---
 
-## 3. Should You Eat the Apple Peel? Pectin and Washing
+## 3. How do you wash apples if you plan to eat the peel?
 
 ### Mandatory Consumption of Unpeeled Whole Fruit
 Phytochemical quantification reveals that **over 50% of an apple’s total polyphenols, and virtually all of its quercetin and ursolic acid, reside within the peel and immediate sub-epidermal strata**. Peeling an apple discards the majority of its cardioprotective and metabolic value. 
@@ -117,7 +117,7 @@ Deprived of its protective fiber architecture, the isolated liquid carbohydrate 
 
 ---
 
-## 4. Who Should Avoid Apples? Side Effects and Cautions
+## 4. When can apples cause oral itching or digestive discomfort?
 
 ### Cyanogenic Glycosides in Apple Seeds (Amygdalin)
 Apple core seeds contain **amygdalin**, a cyanogenic glycoside that releases hydrogen cyanide (HCN) upon enzymatic contact with intestinal beta-glucosidases. 
@@ -129,7 +129,7 @@ Apples possess substantial concentrations of organic malic and citric acids (pH 
 
 ---
 
-## 5. Apples per Day: How Much Do You Need?
+## 5. How does an apple serving compare with juice?
 
 1. **Prebiotic SCFA Driver:** Soluble pectin acts as an indispensable substrate for colonic butyrate generation, reinforcing gut barrier integrity and suppressing systemic endotoxemia.
 2. **Endothelial & Vascular Shield:** Peel-bound quercetin upregulates nitric oxide bioavailability, attenuating arterial stiffness and lowering systemic blood pressure.
@@ -137,7 +137,7 @@ Apples possess substantial concentrations of organic malic and citric acids (pH 
 
 ---
 
-## 6. Storing and Portioning Apples
+## 6. How can you slow browning and store cut apples?
 
 - **[Salmon]({{ site.baseurl }}/en/posts/salmon-nutrition-benefits/)**: Soluble pectin and quercetin protect long-chain polyunsaturated fatty acids from oxidation and stimulate endothelial nitric oxide bioavailability.
 - **[Asian Pear]({{ site.baseurl }}/en/posts/asian-pear-nutrition-benefits/)**: At 42 kcal and 7 g sugar per 100 g, Asian pear is the lighter autumn fruit, and its sorbitol softens stool. Split half a pear and half an apple across the day rather than eating both at once.
@@ -146,7 +146,7 @@ Apples possess substantial concentrations of organic malic and citric acids (pH 
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. Does peeling an apple change the amount of fiber you eat?
 
 ### Q1. Is there scientific truth behind the proverb 'Gold in the morning, poison at night' regarding apples?
 **A:** It is a clinical myth. Apples are never toxic at night. However, organic malic acids stimulate gastric secretions, which might exacerbate acid reflux in sensitive recumbent individuals, making morning ingestion preferable.
@@ -163,6 +163,14 @@ Apples possess substantial concentrations of organic malic and citric acids (pH 
     <li><a href="/en/posts/low-gi-foods-blood-sugar-guide/">Top 10 Low-GI Foods to Lower Blood Sugar: GI and GL Chart</a></li>
   </ul>
 </div>
+
+## What sources describe skin-on apple nutrition and safe washing?
+
+The composition record includes the skin. Fiber advice explains the dietary context; the FDA guide covers washing intact fruit.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) (FDC 171688)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH NIDDK: dietary fiber and constipation](https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {

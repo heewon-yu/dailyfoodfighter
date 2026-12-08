@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Asparagus Benefits, Calories & Folate"
+title: "Asparagus Cooking: How to Limit Folate Loss and Keep It Crisp"
 date: 2026-11-16 22:48:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Vitamins & Minerals, Gut Health]
+tags: [Cooking & Storage, Vitamins & Minerals]
 description: "Asparagus benefits and calories: 20 kcal, 52 mcg folate and 2.1 g fiber per 100 g. Prebiotic fructans, glutathione, cooking losses and FODMAP cautions."
 permalink: /en/posts/asparagus-nutrition-benefits/
 image: "/assets/images/asparagus.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "2.1 g"
   sugarContent: "1.88 g"
   sodiumContent: "2 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/asparagus.jpg" alt="Bundle of Fresh Green Asparagus Spears on a Wooden Board with Lemon" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Raw asparagus supplies 20 calories, 2.2 g protein, 52 µg folate and 2.1 g fiber per 100 g. Five to six spears make a 20-calorie serving that carries 13% of the daily folate requirement and one of the highest glutathione contents of any vegetable.*
@@ -31,7 +32,7 @@ The questions people bring are consistent: **is the calorie count really that lo
 
 ---
 
-## 1. Asparagus Calories and Nutrition (20 kcal per 100 g)
+## 1. What do a few asparagus spears contribute to a meal?
 
 Values below describe **raw asparagus with the woody base trimmed**. Boiled asparagus measures 22 kcal per 100 g because it absorbs water, but the portion on your plate is smaller than the raw weight you started with.
 
@@ -80,7 +81,7 @@ Values below describe **raw asparagus with the woody base trimmed**. Boiled aspa
 
 ---
 
-## 2. Four Evidence-Based Benefits
+## 2. Which claims about asparagus are backed by more than its nutrient content?
 
 ### H3. Is the inulin in asparagus a real prebiotic?
 
@@ -112,7 +113,7 @@ Asparagine is a non-essential amino acid present at 200–400 mg per 100 g. In J
 
 ---
 
-## 3. Cooking to Preserve Nutrients
+## 3. How can you cook asparagus without losing its snap?
 
 - **Blanch for 90–120 seconds.** Beyond two minutes, vitamin C losses pass 50% and folate declines by a third.
 - **Steam rather than boil.** Steaming keeps water-soluble vitamins out of the cooking water and preserves 15–25% more folate and vitamin C than boiling.
@@ -120,7 +121,7 @@ Asparagine is a non-essential amino acid present at 200–400 mg per 100 g. In J
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When might asparagus cause digestive symptoms or affect a restricted diet?
 
 - **Urine odor:** asparagine breaks down into methanethiol and dimethyl sulfide. It is harmless and unrelated to kidney function. The ability to smell it depends on the OR2M7 receptor gene, so some people never notice. Drinking water dilutes it.
 - **Irritable bowel syndrome:** fructans are restricted on a low-FODMAP diet. If you bloat, start with 50 g and build up.
@@ -130,7 +131,7 @@ Asparagine is a non-essential amino acid present at 200–400 mg per 100 g. In J
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Can you eat the woody ends of asparagus?
 
 **Q1. How much asparagus can I eat a day?**  
 One hundred to two hundred grams (5–10 spears) is a sensible range, providing 20–40 kcal, 52–104 µg folate and 2.1–4.2 g fiber. For prebiotic benefit, 100 g or more is better; with IBS or a history of kidney stones, stay at or below 100 g.
@@ -143,7 +144,7 @@ Thin spears can, though the cell walls are tough and oxalate and saponins may ir
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which foods complement asparagus rather than duplicate it?
 
 - **[Spinach](/en/posts/spinach-nutrition-benefits/):** spinach folate (146 µg per 100 g) plus asparagus folate approaches 200 µg in one meal. Both are oxalate sources, so people with stone history should avoid stacking large portions.
 - **[Egg](/en/posts/egg-nutrition-benefits/):** egg provides complete protein and choline, which work with asparagus folate on homocysteine metabolism. An asparagus and egg scramble delivers 14 g of protein for under 250 calories.
@@ -161,12 +162,20 @@ Thin spears can, though the cell walls are tough and oxalate and saponins may ir
 
 ---
 
-## 7. Bottom Line
+## 7. How do you pick an asparagus cooking method for texture and folate?
 
 - **Folate and vitamin K:** 52 µg folate (13% DV) and 41.6 µg vitamin K per 100 g; pregnancy still requires a supplement.
 - **Prebiotics:** 2–3 g fructans feed bifidobacteria, but they are the reason IBS sufferers bloat.
 - **Glutathione:** 13–20 mg per 100 g, one of the highest vegetable sources, with 30–60% lost to cooking.
 - **Cooking:** two-minute blanch or steam, fat added after cooking, and lemon instead of butter to keep the plate under 25 calories.
+
+## What references put asparagus folate and blanching in context?
+
+The NIH fact sheet explains dietary folate equivalents, while the extension guide describes how to blanch asparagus for freezing.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Asparagus, raw (FDC 168389)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: folate](https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
 
 <script type="application/ld+json">
 {

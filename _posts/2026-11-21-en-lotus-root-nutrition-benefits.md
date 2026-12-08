@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Lotus Root Benefits, Calories & Boiling Loss"
+title: "Lotus Root Blanching: When to Stop and How to Store Leftovers"
 date: 2026-11-21 07:45:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Gut Health, Cooking & Storage]
+tags: [Cooking & Storage, Gut Health]
 description: "Lotus root benefits and calories: 74 kcal, 4.9 g fiber and 44 mg vitamin C per 100 g. How much vitamin C boiling destroys and why slices brown."
 permalink: /en/posts/lotus-root-nutrition-benefits/
 image: "/assets/images/lotus-root.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "4.9 g"
   sugarContent: "0.5 g"
   sodiumContent: "40 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/lotus-root.jpg" alt="Fresh white lotus root slices with their characteristic holes on a dark slate board with perilla leaves and whole roots" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Raw lotus root carries 74 calories, 17.2 g of carbohydrate and 4.9 g of fiber per 100 g. Boiling drops its vitamin C from 44 mg to about 27 mg in the same 100 g.*
@@ -33,7 +34,7 @@ Below are the USDA figures, the gap between raw and boiled root, what the "stoma
 
 ---
 
-## 1. How Many Calories Are in Lotus Root? (74 kcal per 100 g)
+## 1. What do 100 g of sliced lotus root offer in starch and vitamin C?
 
 The values below describe **raw lotus root, edible portion**, from USDA FoodData Central (SR Legacy). They are scaled from the reference portion of 81 g — about ten 2.5-inch slices.
 
@@ -116,7 +117,7 @@ The root itself is a low-calorie food. The dishes built around it are not: brais
 
 ---
 
-## 2. What Lotus Root Actually Does for Your Body
+## 2. What can lotus root fiber and vitamins contribute to a meal?
 
 ### Is lotus root good for your stomach?
 
@@ -154,7 +155,7 @@ On health effects, the honest position is cautious. Lotus root extracts have sho
 
 ---
 
-## 3. How to Cook Lotus Root Without Losing Its Vitamin C
+## 3. How does a short cook compare with a long boil for lotus root?
 
 - **Peel thin.** Polyphenols and fiber concentrate just under the skin. A vegetable peeler taking 1 mm is enough; heavy trimming removes the best part.
 - **Acidulate immediately.** One tablespoon of vinegar or the juice of half a lemon in a liter of water. Five minutes of soaking stops browning and keeps braised dishes looking clean.
@@ -167,7 +168,7 @@ On health effects, the honest position is cautious. Lotus root extracts have sho
 
 ---
 
-## 4. Who Should Be Careful With Lotus Root?
+## 4. When should you cook lotus root thoroughly or watch seasoned portions?
 
 - **Do not eat it raw.** Lotus root grows in mud, and freshwater aquatic plants can carry soil contamination and parasites such as liver fluke. Cook it thoroughly, and make juice from blanched root, not raw.
 - **Count it as a carbohydrate, not a vegetable.** At 17.2 g of carbohydrate per 100 g, one serving equals about a third of a bowl of rice. For diabetes management, keep portions to 50–100 g per meal and subtract from other starches.
@@ -178,7 +179,7 @@ On health effects, the honest position is cautious. Lotus root extracts have sho
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Why does peeled lotus root turn brown?
 
 **Q1. How much lotus root should I eat a day?**  
 For healthy adults, **100–200 g a day** is a reasonable range: 75–150 calories, 17–35 g of carbohydrate and 3.3–6.6 g of fiber. If you manage blood sugar, keep it to 50–100 g per meal and reduce rice accordingly.
@@ -191,7 +192,7 @@ No. Korean composition data shows a **39% loss** (28.35 mg to 17.32 mg per 100 g
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which dishes showcase lotus root's crunch?
 
 - **[Carrot](/en/posts/carrot-nutrition-benefits/):** carrot brings beta-carotene and a natural sweetness that lets you cut the syrup in a braise, while lotus root supplies potassium and fiber. Braise them together and the dish needs less sugar and less soy sauce.
 - **[Broccoli](/en/posts/broccoli-nutrition-benefits/):** broccoli delivers well over 80 mg of vitamin C per 100 g, so a plate combining both covers the vitamin C that lotus root loses to blanching. Steam the broccoli briefly to preserve its own ascorbate.
@@ -208,7 +209,7 @@ No. Korean composition data shows a **39% loss** (28.35 mg to 17.32 mg per 100 g
 
 ---
 
-## 7. Key Takeaways
+## 7. Which method makes sense for tender lotus root without cooking it to mush?
 
 - Raw lotus root is **74 calories, 17.2 g carbohydrate, 4.9 g fiber, 44 mg vitamin C and 556 mg potassium** per 100 g.
 - It is a **starchy root**, not a free vegetable: 50–100 g per meal replaces part of your rice.
@@ -217,6 +218,14 @@ No. Korean composition data shows a **39% loss** (28.35 mg to 17.32 mg per 100 g
 - Its mineral profile — 556 mg potassium against 40 mg sodium — supports blood pressure, but the soy-braised version usually cancels it.
 - **Cook it before eating.** Freshwater roots can carry soil and parasite contamination.
 - Battle browning with **acid, not heat**: a vinegar or lemon soak keeps slices white by slowing polyphenol oxidase.
+
+## What guidance covers washing and blanching lotus root?
+
+The raw-root record is the composition reference. Washing and blanching links explain handling steps; they do not determine nutrient loss in every recipe.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Lotus root, raw (FDC 169250)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [University of Minnesota Extension: blanching vegetables](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {

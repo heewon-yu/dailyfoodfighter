@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Hairtail Fish Benefits, Calories & Pan-Frying"
+title: "Hairtail Fresh vs. Salted: How Much Sodium Does Salting Add?"
 date: 2026-12-02 07:35:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Seafood"
-tags: [High Protein, Cooking & Storage]
+tags: [Cooking & Storage, Food Safety]
 description: "Hairtail benefits and calories: 149 kcal and 18.5 g protein per 100 g. Dry it 10 minutes and preheat the pan; salted cuts carry 2,056 mg sodium."
 permalink: /en/posts/hairtail-nutrition-benefits/
 image: "/assets/images/hairtail.jpg"
@@ -34,7 +34,7 @@ They had three things I did not: a dry surface, a properly hot pan, and no hurry
 ---
 
 
-## 1. What is actually in 100 g of hairtail
+## 1. What nutrients are in 100 g of raw hairtail?
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ They had three things I did not: a dry surface, a properly hot pan, and no hurry
 ---
 
 
-## 2. Fresh or salted: a twentyfold sodium difference
+## 2. Why is salted hairtail a different sodium choice from fresh hairtail?
 
 Hairtail is sold two ways, and the names matter more than the fish. In Korea, <strong>eun-galchi</strong> is the fresh, unsalted cut, usually landed around Jeju; <strong>meok-galchi</strong> is the same fish salted and partly dried. The nutrition tables treat them as different foods, and they are right.
 
@@ -85,7 +85,7 @@ Hairtail is sold two ways, and the names matter more than the fish. In Korea, <s
 ---
 
 
-## 3. Choosing one: eyes, sheen, smell
+## 3. How do the eyes, shine and smell help you select hairtail?
 
 The silver layer on hairtail is the best freshness indicator on the fish.
 
@@ -100,7 +100,7 @@ The silver layer on hairtail is the best freshness indicator on the fish.
 ---
 
 
-## 4. Prep: the silver layer and the water
+## 4. Should you scrape the silver coating off hairtail before frying?
 
 The hard part of hairtail prep is the silver skin. Wet, it is slippery; dry, it sticks to the pan and scorches before the flesh cooks.
 
@@ -113,7 +113,7 @@ The hard part of hairtail prep is the silver skin. Wet, it is slippery; dry, it 
 ---
 
 
-## 5. Pan-frying in order: hot pan, skin first, then a lid
+## 5. How do you go from a hot pan to a covered finish when frying hairtail?
 
 Home hairtail is usually soggy because the pan was not hot enough. The fish is 72.7% water; on a lukewarm surface the skin releases that water, it pools, and the segment ends up half-boiled before it browns.
 
@@ -137,7 +137,7 @@ This is the sequence I use.
 ---
 
 
-## 6. What those 7.5 g of fat are
+## 6. What types of fat make up the figure for hairtail?
 
 Hairtail is an oily fish, but a modest one — mackerel runs about 16 g of fat per 100 g, and hairtail less than half that. Composition matters more than the number.
 
@@ -152,7 +152,7 @@ The National Institute of Fisheries Science records hairtail fatty acids at <str
 ---
 
 
-## 7. Who should be careful
+## 7. When should you watch salt or fish bones when serving hairtail?
 
 - <strong>On a sodium restriction, skip the salted cut.</strong> 2,056 mg per 100 g is not a seasoning decision you can adjust later. Buy fresh and salt it yourself.
 - <strong>With gout, set the portion first.</strong> Hairtail is lower in purines than mackerel, but not close to zero. Two segments rather than a plate of them.
@@ -164,7 +164,7 @@ The National Institute of Fisheries Science records hairtail fatty acids at <str
 ---
 
 
-## 8. Frequently asked questions
+## 8. Why does hairtail stick to the pan and what helps prevent it?
 
 **Q1. Why does my hairtail stick to the pan?**
 Surface water and a cold pan. Dry the segments for 10 minutes in paper towels, preheat the pan 2–3 minutes over medium-high until a water drop skates, then add a thin film of oil. Put the skin side down and <strong>do not move it for 2–3 minutes</strong> — the skin releases itself once it has set. Flip when the edges turn golden.
@@ -174,6 +174,15 @@ Whether salt was applied. Fresh (eun-galchi) is unsalted; salted (meok-galchi) i
 
 **Q3. How do I get the silver skin off?**
 Dip the segment in water at about 70 °C for five seconds, then wipe along the skin with a paper towel; it comes away in strips. A knife takes flesh with it, and rubbing the dry fish just spreads the metallic powder over your hands.
+
+## Which Korean source identifies hairtail before you compare food values?
+
+Start with the Korean fisheries name before looking up composition. Separate salted-product sodium and fresh-fish handling from the raw nutrient record.
+
+- [Korea NIFS: Japanese hairtail species record](https://www.nifs.go.kr/portal/bt/frctA/actionSpeciesSearchView.do?taxonId=12037)
+- [Korea NIFS: searchable seafood composition records](https://nifs.go.kr/portal/fs/sfmsA/actionNutrientSearch.do)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
+- [FDA: selecting and serving fresh and frozen seafood safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
 
 <script type="application/ld+json">
 {
@@ -211,7 +220,7 @@ Dip the segment in water at about 70 °C for five seconds, then wipe along the s
 ---
 
 
-## 9. What to cook alongside it
+## 9. What can you cook alongside pan-fried hairtail?
 
 - <strong>[Mackerel](/en/posts/mackerel-nutrition-benefits/):</strong> more than twice the fat, and the reference point for DHA in a home kitchen. Hairtail is the milder, lighter option on the same shelf.
 - <strong>[Spanish mackerel](/en/posts/spanish-mackerel-nutrition-benefits/):</strong> the other winter fish, but its flesh is softer, so it needs an even hotter pan than hairtail.
@@ -229,7 +238,7 @@ To work out what two segments cost you rather than 100 g, the <a href="/nutritio
   </ul>
 </div>
 
-## 10. The short version
+## 10. How should preparation change for fresh versus salted hairtail?
 
 - Raw hairtail: <strong>149 kcal, 18.5 g protein, 7.5 g fat, 260 mg potassium, 100 mg sodium</strong> per 100 g. One segment (60–80 g) is <strong>90–120 kcal</strong>.
 - <strong>Salted cuts carry 2,056 mg sodium per 100 g</strong> — twenty times fresh. Read the label first.

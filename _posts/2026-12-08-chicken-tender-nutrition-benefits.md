@@ -2,10 +2,10 @@
 layout: post
 title: "닭안심이 닭가슴살보다 부드러운 까닭과 힘줄 빼기"
 date: 2026-12-08 05:10:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류"
-tags: [고단백, 조리·보관]
+tags: [조리·보관, 고단백]
 description: "닭안심 100g은 98kcal·단백질 23.9g으로 닭가슴살(106kcal·23.0g)과 거의 같습니다. 부드러운 이유는 근육 위치와 두께에 있고, 힘줄은 잡아당겨 빼면 됩니다. 74℃ 조리 기준까지 정리했습니다."
 permalink: /posts/chicken-tender-nutrition-benefits/
 image: "/assets/images/chicken-tender.jpg"

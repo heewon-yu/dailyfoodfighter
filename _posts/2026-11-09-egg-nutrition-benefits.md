@@ -2,10 +2,10 @@
 layout: post
 title: "계란 반숙과 완숙, 삶는 시간별 흡수율"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류"
-tags: [고단백, 조리·보관]
+tags: [조리·보관, 고단백]
 description: "생계란 1개(가식부 50g)는 72kcal·단백질 6.3g, 삶은 계란 1개는 수분이 빠져 약 77kcal입니다. 크기별 칼로리·단백질 표와 흰자·노른자 배분, 하루 단백질 목표에 넣는 법을 정리했습니다."
 permalink: /posts/egg-nutrition-benefits/
 image: "/assets/images/egg.jpg"

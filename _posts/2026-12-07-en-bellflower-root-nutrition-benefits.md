@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Bellflower Root (Doraji) Benefits, Calories & Cough Tea"
+title: "Bellflower Root (Doraji) for a Cough: What the Evidence Can Say"
 date: 2026-12-07 05:47:00 +0900
-last_modified_at: 2026-12-07 06:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Immunity & Energy, Cooking & Storage]
@@ -33,7 +33,7 @@ The root was not the problem. I had soaked it in water for thirty minutes to tam
 
 This piece skips the encyclopedia list of benefits. It answers two questions people actually search: **does doraji really help a cough**, and **how do you remove the bitterness without losing the flavor**. If you have been taking doraji syrup like medicine and the cough has not moved, start with section 3.
 
-## 1. Why 100 g of bellflower root is only 65 calories
+## 1. Why does fresh bellflower root supply fewer calories than a starchy root?
 
 A root vegetable sounds heavy, but 100 g of raw doraji is 65 kcal. Water makes up 82 g, and of the 15.15 g of carbohydrate, 4.2 g is fiber. For the same weight, that is about a fifth of a bowl of cooked rice.
 
@@ -41,7 +41,7 @@ What sets doraji apart from other roots is that **4.2 g of its 15.15 g of carboh
 
 It is not a protein or vitamin food, though. Per 100 g it has 2.01 g protein and 7.58 mg vitamin C. Doraji is **a root you eat for a cough and for texture**, not a staple that fills nutrient gaps. That distinction matters for the syrup section below.
 
-## 2. Where the cough claim comes from
+## 2. What do bellflower root studies actually tell us about cough?
 
 The bitterness of doraji is **saponins** — platycodin A and D, polygalacin and related compounds. These are why the root is used as an expectorant: they increase mucus secretion in the airway lining, which can thin phlegm and make it easier to clear.
 
@@ -58,7 +58,7 @@ See a doctor first in these cases:
 
 Waiting for doraji or syrup to work in any of these can delay finding the actual cause.
 
-## 3. Fresh root, syrup, or pear juice — what is the difference?
+## 3. How do fresh doraji, syrup and pear drinks differ in sugar?
 
 What most people buy is not fresh root but **doraji syrup** (doraji-cheong). That product is closer to sugar syrup than to a root drink. Home recipes usually weigh the root and sugar at 1:1, so 100 g of finished syrup carries roughly 50 g of sugar (an estimate from the recipe ratio).
 
@@ -76,7 +76,7 @@ Twenty grams of syrup in 200 ml of hot water is about 10 g of sugar, or two and 
 
 To cut sugar, **simmer dried root as tea**. I stopped buying syrup: 10 g of dried doraji in 1 L of water, simmered 20 minutes, then cooled. The aroma is softer than syrup but there is no sugar, so I can drink it several times a day.
 
-## 4. Removing the bitterness in about three minutes
+## 4. Which prep steps cut doraji's bitterness without a long soak?
 
 Most failed doraji dishes lose the flavor along with the bitterness. Saponins dissolve in water, so a long soak takes the aroma out with them.
 
@@ -92,7 +92,7 @@ For a salad where crunch matters, cut the blanch to 20 seconds. For soup or hot 
 
 For syrup, do the opposite and **skip the blanch**. Aroma is the point, so slice raw root straight into sugar after washing and drying.
 
-## 5. Peeled doraji browns within a day
+## 5. How can you store peeled bellflower root before it browns?
 
 Peeled root oxidizes quickly. It is not spoiled, but the color makes a dish look tired.
 
@@ -103,7 +103,7 @@ Peeled root oxidizes quickly. It is not spoiled, but the color makes a dish look
 
 When buying, choose roots that are **even in thickness and straight**, with few wrinkles and a firm feel. Wrinkled skin or dents usually mean a hollow center. I prefer a handful of thin roots to two thick ones: thick roots are more bitter and need a longer blanch, which costs aroma.
 
-## 6. Bellflower root nutrition per 100 g
+## 6. Which nutrients are measured in raw doraji and not in syrup?
 
 The table below is the **Korean Rural Development Administration National Standard Food Composition DB 10.4, "doraji, root, raw" (entry 831, analyzed 2019)**, edible portion per 100 g. These are raw roots, not syrup or tea.
 
@@ -136,7 +136,7 @@ The table below is the **Korean Rural Development Administration National Standa
 - **231 mg potassium** is moderate. If you are on a potassium-restricted diet for kidney disease, watch the portion.
 - **7.58 mg vitamin C** drops by half or more after blanching. Do not count on doraji for vitamin C.
 
-## 7. Before you eat it
+## 7. Who should be cautious about sweetened bellflower root products or a persistent cough?
 
 - **Do not eat a large amount on an empty stomach.** Saponins irritate the stomach lining. If a plate of doraji salad on an empty stomach gives you heartburn, eat it with a meal rather than giving up the root.
 - **Space it out from cough medicine.** If you take an expectorant, treat syrup as a drink an hour or two after the dose, not as an extra dose.
@@ -144,7 +144,7 @@ The table below is the **Korean Rural Development Administration National Standa
 - **Allergy is rare but real.** Doraji is in the bellflower family; stop if your mouth itches or swells.
 - **In pregnancy and breastfeeding,** keep to normal food amounts and ask a clinician before concentrated supplements.
 
-## 8. Frequently asked questions
+## 8. Which common questions about doraji tea and bitterness have practical answers?
 
 **Q1. Does bellflower root really help a cough?**  
 <strong>It can soothe the throat and help thin mucus, but it does not cure a cough.</strong> The mucus-secretion mechanism comes mostly from animal and cell studies, and human trial evidence is limited. A cough lasting more than two weeks, or one with fever or discolored phlegm, needs a doctor first.
@@ -154,6 +154,14 @@ Soak in salted water for <strong>10 minutes</strong>, blanch for <strong>30 seco
 
 **Q3. How much doraji syrup is safe in a day?**  
 Twenty grams of syrup in 200 ml of water carries about <strong>10 g of sugar</strong>. Two glasses is 20 g, or 40% of the WHO's suggested limit of 50 g of sugar a day. Keep it to <strong>two glasses a day</strong> and use unsweetened dried-root tea for anything beyond that.
+
+## What did the laboratory research on doraji and airway mucin measure?
+
+The Korean table lists the fresh root; the airway study used laboratory and animal models. It does not establish a cough remedy or a serving size for syrup.
+
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [Animal and laboratory study: doraji compounds and airway mucin](https://pubmed.ncbi.nlm.nih.gov/24290472/)
+- [FDA: added sugars on the Nutrition Facts label](https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label)
 
 <script type="application/ld+json">
 {
@@ -190,7 +198,7 @@ Twenty grams of syrup in 200 ml of water carries about <strong>10 g of sugar</st
 
 ---
 
-## 9. Related reading
+## 9. Which other ingredients work with doraji's bitter, earthy flavor?
 
 - <strong>[Asian pear benefits and calories](/en/posts/asian-pear-nutrition-benefits/):</strong> pear juice is half of most doraji-pear drinks, so check its sugar and water first.
 - <strong>[Radish benefits and calories](/en/posts/radish-nutrition-benefits/):</strong> the other root Korean kitchens reach for during a cough.
@@ -201,7 +209,7 @@ To work out the calories and sugar in a plate of doraji salad, use the <a href="
 
 ---
 
-## 10. The short version
+## 10. What should you decide first when buying doraji as a side dish or a drink?
 
 - Raw bellflower root is <strong>65 kcal, 2.01 g protein and 4.2 g fiber per 100 g</strong>.
 - The cough claim goes as far as <strong>saponins increasing airway mucus</strong>; human evidence is thin, and a cough over two weeks needs a doctor.

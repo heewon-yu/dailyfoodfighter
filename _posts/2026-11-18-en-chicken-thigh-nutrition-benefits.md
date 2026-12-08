@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Chicken Thigh Calories, Protein & Skin Facts"
+title: "Chicken Thigh Skin On or Off: How It Changes Fat and Cooking"
 date: 2026-11-18 07:55:00 +0900
 lang: en
 category: "Meat"
-tags: [High Protein, Food Safety]
+tags: [Cooking & Storage, High Protein]
 description: "Chicken thigh calories and protein: 119 kcal, 19.7 g protein, 1 mg iron and 1.7 mg zinc per 100 g skinless. How skin-on changes it and 165°F safety."
 permalink: /en/posts/chicken-thigh-nutrition-benefits/
 image: "/assets/images/chicken-thigh.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "0.0 g"
   sugarContent: "0.0 g"
   sodiumContent: "86 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/chicken-thigh.jpg" alt="Raw chicken thigh fillets on a dark slate board with rosemary, garlic and a seared thigh in a cast iron pan" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Skinless chicken thigh carries 119 calories and 19.7 g of protein per 100 g. The same weight with skin on reaches 211 calories — the skin accounts for 44% of the energy in the cut.*
@@ -31,7 +32,7 @@ The questions that come up most are **whether thigh meat is fattening**, **how i
 
 ---
 
-## 1. How Many Calories Are in Chicken Thigh? (119 kcal per 100 g)
+## 1. What exactly is being measured in 100 g of chicken thigh?
 
 The values below describe **raw chicken thigh, meat only, skin removed**, as published in USDA FoodData Central. Cooking drives off water, so a roasted thigh weighs about 70% of its raw weight and shows roughly 170 calories per 100 g of cooked meat — the same piece, concentrated.
 
@@ -78,7 +79,7 @@ The values below describe **raw chicken thigh, meat only, skin removed**, as pub
 Two thighs land inside the 25–35 g protein range that trials associate with strong satiety and near-maximal muscle protein synthesis in a single meal.
 ---
 
-## 2. Four Evidence-Backed Benefits
+## 2. Which nutrients come from the thigh meat rather than the skin?
 
 ### H3. How much do you save by removing the skin?
 
@@ -108,7 +109,7 @@ More than half the fat in chicken thigh is unsaturated, mostly oleic and linolei
 
 ---
 
-## 3. Cooking Chicken Thigh for Safety and Flavor
+## 3. How can you render thigh skin and cook the meat safely?
 
 - **Cook to 165°F (74°C) at the center for 15 seconds.** Poultry is the leading source of *Campylobacter* food poisoning, and a browned surface does not mean a safe interior. Pounding thighs to an even 2 cm lets the center reach temperature before the outside dries.
 - **Do not rinse raw chicken.** Running water splashes bacteria across the sink, sponge and nearby utensils. Pat dry with paper towel, then wash hands, board and knife with hot soapy water.
@@ -118,7 +119,7 @@ More than half the fat in chicken thigh is unsaturated, mostly oleic and linolei
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. Why do handling and heavily seasoned chicken thighs need extra attention?
 
 - **Undercooked poultry is the real risk, not the fat.** *Campylobacter* causes diarrhea, cramps and fever two to seven days after exposure. Children, older adults and immunocompromised people should avoid any pink meat near the bone.
 - **Gout and hyperuricemia.** Poultry purines run about 150 mg per 100 g — lower than oily fish and organ meat, but not negligible. Keep portions near 100 g during a flare.
@@ -129,7 +130,7 @@ More than half the fat in chicken thigh is unsaturated, mostly oleic and linolei
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. How do bone-in and boneless chicken thighs differ in use?
 
 **Q1. How much chicken thigh should I eat per day?**  
 A reasonable range is **100–200 g of skinless meat, or one to two thighs**, which supplies 20–40 g of protein for 119–238 calories. Rotate it three to four times a week in place of processed meat, and count it toward an overall target of 0.8–1.2 g of protein per kilogram of body weight.
@@ -142,7 +143,7 @@ Use an instant-read thermometer in the thickest part, away from bone: **165°F (
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which sides complement a roast chicken thigh?
 
 - **[Chicken Breast](/en/posts/chicken-breast-nutrition-benefits/):** At 22.5 g protein and 120 calories per 100 g, breast is the more protein-dense cut. Alternating the two keeps a weekly plan varied.
 - **[Asian Pear](/en/posts/asian-pear-nutrition-benefits/):** Grated Asian pear is a traditional Korean marinade; its acids tenderize thigh meat in 30–60 minutes, and its potassium and fiber balance a meat-heavy plate.
@@ -159,13 +160,21 @@ Use an instant-read thermometer in the thickest part, away from bone: **165°F (
 
 ---
 
-## 7. Bottom Line
+## 7. When is it worth keeping the skin on a chicken thigh?
 
 - **Skinless chicken thigh is 119 calories with 19.7 g protein and 3.9 g fat per 100 g** — the same calorie count as chicken breast.
 - The skin accounts for **44% of the calories**: 211 kcal with skin against 119 kcal without.
 - It beats breast on **iron (2.7×), zinc (2.4×) and vitamin B12 (2.5×)**, which matters for women of childbearing age and anyone eating little red meat.
 - A serving of **two skinless thighs (about 180 g)** supplies 35.5 g of protein, most of a day's requirement in one meal.
 - **Cook to 165°F (74°C) for 15 seconds and never rinse raw poultry.** The microbial risk of undercooked chicken far outweighs the fat in a trimmed thigh.
+
+## What raw chicken-thigh entry matches a meat-only portion?
+
+A raw meat-only thigh is not a skin-on or cooked thigh serving. USDA and FoodSafety.gov cover refrigeration and cooking temperatures.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Chicken, broilers or fryers, dark meat, thigh, meat only, raw (FDC 173627)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [CDC: handling uncooked chicken to prevent food poisoning](https://www.cdc.gov/food-safety/foods/chicken.html)
 
 <script type="application/ld+json">
 {

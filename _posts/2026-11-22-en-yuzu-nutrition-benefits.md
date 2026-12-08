@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Yuzu Benefits, Calories & Yuja Tea Sugar"
+title: "Yuzu Tea Sugar: What the Preserve Adds and How to Use Less"
 date: 2026-11-22 07:50:00 +0900
 lang: en
 category: "Fruits"
-tags: [Vitamins & Minerals, Cooking & Storage]
+tags: [Korean Food, Blood Sugar]
 description: "Yuzu benefits and calories: 49 kcal and 95 mg vitamin C per 100 g, mostly in the peel. What the evidence says about colds, and yuja tea sugar."
 permalink: /en/posts/yuzu-nutrition-benefits/
 image: "/assets/images/yuzu.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "3.7 g"
   sugarContent: "4.1 g"
   sodiumContent: "3 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/yuzu.jpg" alt="Whole yellow yuzu citrus fruits with a halved fruit and a glass of yuzu tea on a dark slate board" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ A whole yuzu carries 49 calories, 12.6 g of carbohydrate, 3.7 g of fiber and 95 mg of vitamin C per 100 g. Roughly 70% of that vitamin C sits in the peel, not the flesh.*
@@ -33,7 +34,7 @@ Below are the composition figures, the peel-versus-flesh split, what the clinica
 
 ---
 
-## 1. How Many Calories Are in Yuzu? (49 kcal per 100 g)
+## 1. What do raw yuzu figures leave out about a cup of yuja tea?
 
 The values below describe **whole raw yuzu, edible portion, peel included and seeds removed**, from the Korean National Standard Food Composition Table published by the Rural Development Administration (RDA). USDA FoodData Central has no yuzu entry; its nearest relative is citron (*Citrus medica*), a different species with a different acid and sugar profile, so the Korean table is the appropriate reference for *Citrus junos*. The U.S. %DV column is calculated against FDA Daily Values.
 
@@ -87,7 +88,7 @@ For scale, the same 100 g of yuzu carries **more vitamin C than lemon (52 mg), o
 
 ---
 
-## 2. Four Health Benefits and What the Evidence Supports
+## 2. What is known about vitamin C, citrus compounds and yuzu aroma?
 
 ### Does 95 mg of vitamin C actually prevent colds?
 
@@ -115,7 +116,7 @@ The acids still do practical work. They **stimulate saliva and gastric secretion
 
 ---
 
-## 3. How to Prepare Yuzu So the Vitamin C Survives
+## 3. How do water temperature and preparation affect a yuzu drink?
 
 - **Keep the peel.** Over 70% of the vitamin C and most of the flavanones are there. Slicing whole fruit into cheong, freezing whole fruit to grate later, or zesting over a dish all preserve that advantage.
 - **Wash the peel with baking soda.** Dissolve one tablespoon of baking soda in a liter of water, soak the fruit for 2–3 minutes, then rinse under running water. This removes surface wax and grit without scrubbing the oil glands open.
@@ -128,7 +129,7 @@ The acids still do practical work. They **stimulate saliva and gastric secretion
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When do added sugar and citrus acidity matter for yuja tea?
 
 - **Yuja-cheong is a sugar product.** Layered 1:1 with sugar, 20 g of cheong contributes roughly 12 g of sugar and 60–70 kcal. Two cups a day adds about 24 g of sugar, nearly half the WHO's 50 g ceiling for a 2,000 kcal diet. People with diabetes should treat yuzu tea as a sweetened drink, not a fruit serving.
 - **Avoid it on an empty stomach with reflux or gastritis.** The citric and malic acid load stimulates gastric secretion and can provoke burning or bloating. Take it after a meal, in small amounts.
@@ -140,7 +141,7 @@ The acids still do practical work. They **stimulate saliva and gastric secretion
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Are yuzu juice and sweetened yuja syrup interchangeable?
 
 **Q1. How much yuzu should I eat per day?**  
 For healthy adults, **100 g of whole fruit** — about one to one and a half small yuzu — supplies 95% of Korea's vitamin C recommendation at 49 calories. If you drink it as tea, keep cheong to 20 g or less and one or two cups a day. With diabetes or during weight loss, prefer fresh fruit, frozen zest or yuzu vinegar.
@@ -153,7 +154,7 @@ Fully removing sugar lowers the osmotic barrier that keeps the preserve safe. Us
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What can you pair with yuzu zest or juice besides sweet tea?
 
 - **[Spanish Mackerel](/en/posts/spanish-mackerel-nutrition-benefits/):** the two peak in the same November week in Korea. Mackerel brings protein and omega-3s; yuzu brings vitamin C and organic acids that cut fishiness, letting you use less salt on the grill.
 - **[Tangerine](/en/posts/tangerine-nutrition-benefits/):** tangerine is sweeter with 48 mg of vitamin C, yuzu is sharper with 95 mg. Keeping both on the counter lets you hit the vitamin C target without leaning on sweetness alone.
@@ -170,7 +171,7 @@ Fully removing sugar lowers the osmotic barrier that keeps the preserve safe. Us
 
 ---
 
-## 7. Key Takeaways
+## 7. How can you get yuzu flavor while using less of the sweetened preserve?
 
 - Whole raw yuzu is **49 calories, 12.6 g carbohydrate, 3.7 g fiber, 95 mg vitamin C and 187 mg potassium** per 100 g.
 - **The peel holds over 70% of the vitamin C** (104.74 mg versus 50.77 mg in flesh). Use the whole fruit.
@@ -180,6 +181,14 @@ Fully removing sugar lowers the osmotic barrier that keeps the preserve safe. Us
 - **Yuja-cheong is sugar**: 20 g carries about 12 g of sugar. Two cups a day approaches half the WHO added-sugar ceiling.
 - Brew at **50–60 °C in glass**, never boiling water in metal, and store fruit at 0–5 °C for about a week.
 - For a sugar-free way to keep yuzu all winter, **ferment it into vinegar or freeze it whole** and grate as needed.
+
+## Where are raw yuzu composition and added-sugar labeling documented?
+
+Find yuja in the Korean composition table by preparation. NIH describes vitamin C, while FDA shows where a prepared syrup discloses added sugars.
+
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [NIH Office of Dietary Supplements: vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/)
+- [FDA: added sugars on the Nutrition Facts label](https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label)
 
 <script type="application/ld+json">
 {

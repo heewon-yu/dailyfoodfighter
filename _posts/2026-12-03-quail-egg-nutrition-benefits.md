@@ -2,10 +2,10 @@
 layout: post
 title: "메추리알 삶는 시간, 3분과 4분 사이"
 date: 2026-12-03 07:20:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 category: "육류"
 lang: ko
-tags: [고단백, 비타민·미네랄]
+tags: [조리·보관, 고단백]
 description: "메추리알 100g은 158kcal·단백질 13.05g·콜레스테롤 844mg이고, 한 알(9g)은 14kcal·콜레스테롤 76mg입니다. 3분 반숙·4분 완숙, 껍질이 살에 붙는 이유와 까는 순서, 장조림 나트륨까지 정리했습니다."
 permalink: /posts/quail-egg-nutrition-benefits/
 image: "/assets/images/quail-egg.jpg"

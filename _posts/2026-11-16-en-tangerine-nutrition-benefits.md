@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Tangerine Benefits, Calories & How Many a Day"
+title: "Tangerine Portions: How Many Fit Into a Blood Sugar Plan?"
 date: 2026-11-16 22:32:00 +0900
 lang: en
 category: "Fruits"
-tags: [Vitamins & Minerals, Antioxidants]
+tags: [Vitamins & Minerals, Blood Sugar]
 description: "Tangerine benefits and calories: 53 kcal and 26.7 mg vitamin C per 100 g, GI 42-52. How many a day, blood sugar effects and hesperidin."
 permalink: /en/posts/tangerine-nutrition-benefits/
 image: "/assets/images/tangerine.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "1.8 g"
   sugarContent: "10.58 g"
   sodiumContent: "2 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/tangerine.jpg" alt="Fresh Tangerines with Leaves in a Basket and Peeled Segments" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ One hundred grams of raw tangerine delivers 53 calories and 26.7 mg of vitamin C (30% of the U.S. Daily Value). A medium fruit (about 84 g of edible flesh) lands near 44 calories, so two to three a day fits easily inside a weight-maintenance plan.*
@@ -31,7 +32,7 @@ The three questions readers ask most are **how many tangerines a day are safe**,
 
 ---
 
-## 1. How Many Calories Are in a Tangerine? (53 kcal per 100 g)
+## 1. What does a whole tangerine provide in calories and vitamin C?
 
 The values below reflect **raw tangerines (mandarin oranges), edible portion**. Cultivar matters: U.S. Dancy-type tangerines run about 53 kcal per 100 g, while Korean onju mandarins are closer to 39 kcal because they carry more water and slightly less sugar.
 
@@ -75,7 +76,7 @@ The values below reflect **raw tangerines (mandarin oranges), edible portion**. 
 
 ---
 
-## 2. Four Evidence-Backed Health Benefits
+## 2. What do tangerine nutrients and citrus compounds establish on their own?
 
 ### H3. Can one tangerine cover your daily vitamin C needs?
 
@@ -103,14 +104,14 @@ Realistically, the fruit earns its place through cumulative intake rather than a
 
 ---
 
-## 3. How to Peel, Store and Eat for Maximum Absorption
+## 3. How should you peel and store tangerines to keep the segments juicy?
 
 - **Leave the white pith on.** The albedo layer holds the highest hesperidin and fiber concentration per gram. Peeling the fruit down to bare segments discards much of its flavonoid value.
 - **Wash peel thoroughly if you plan to use it.** Soak in water with a tablespoon of baking soda for five minutes, then rinse, to remove surface wax and residues. Thinly sliced dried peel makes a caffeine-free evening tea.
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When do acidity or carbohydrate portions matter for tangerines?
 
 - **Carotenemia:** eating ten or more tangerines daily for weeks can turn the palms and soles yellow as carotenoids deposit in subcutaneous fat. Unlike jaundice, the whites of the eyes stay clear, and the color fades within two to six weeks of reducing intake.
 - **Acid reflux and gastritis:** citric acid can trigger heartburn in people with GERD. Keep to one fruit at a time and eat it with food rather than on an empty stomach.
@@ -118,7 +119,7 @@ Realistically, the fruit earns its place through cumulative intake rather than a
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Is it useful to eat the white pith on tangerine segments?
 
 **Q1. How many tangerines should I eat a day?**  
 Two to three medium fruits (90–133 kcal, 18–27 g of natural sugar) suit most healthy adults. People with diabetes, fatty liver or elevated triglycerides should keep to one or two fruits per sitting and pair them with protein or fat. Natural fruit sugar is not counted in the WHO free-sugar limit, but total carbohydrate still matters for glucose control.
@@ -131,7 +132,7 @@ No. The interaction risk from grapefruit comes from furanocoumarins blocking int
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What makes a good partner for tangerines in a snack or meal?
 
 - **[Orange](/en/posts/orange-nutrition-benefits/):** oranges carry 53.2 mg vitamin C per 100 g—double the tangerine—and were the fruit used in most hesperidin endothelial-function trials. Rotating tangerines in winter and oranges in summer keeps vitamin C intake stable year-round.
 - **[Strawberry](/en/posts/strawberry-nutrition-benefits/):** strawberry anthocyanins and citrus hesperidin act on different antioxidant pathways, so a mixed bowl covers a broader defense for the same calories.
@@ -149,11 +150,19 @@ No. The interaction risk from grapefruit comes from furanocoumarins blocking int
 
 ---
 
-## 7. Bottom Line
+## 7. How does a tangerine serving differ from citrus juice or concentrated peel?
 
 - **Calories and sugar:** one medium tangerine is 44 kcal with about 9 g of sugar, GI 42–52 and a glycemic load near 5—a low-impact fruit. Two to three a day is a sensible ceiling.
 - **Hesperidin lives in the pith:** keep the white albedo and steep washed peel for tea to multiply flavonoid intake.
 - **Clinical conditions:** diabetes calls for one or two fruits with meals; advanced kidney disease calls for potassium restriction.
+
+## Which reference describes fresh tangerines rather than syrup-packed fruit?
+
+The USDA result is for fresh mandarin-type tangerines. It is not a result for canned segments in syrup or another citrus species.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Tangerines, (mandarin oranges), raw (FDC 169105)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH Office of Dietary Supplements: vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/)
+- [FoodSafety.gov: FoodKeeper storage database](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app)
 
 <script type="application/ld+json">
 {

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Green Onion Benefits, Calories & White vs Green"
+title: "Green Onion White vs. Green: When to Add Each Part for Aroma"
 date: 2026-11-29 07:25:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
 tags: [Cooking & Storage, Vitamins & Minerals]
@@ -24,16 +24,16 @@ nutrition:
 *▲ Green onions (scallions), raw: 32 kcal, 1.83 g protein, 2.6 g fiber and 207 µg vitamin K per 100 g. Nearly 90% of the weight is water.*
 
 <div class="answer-first">
-<span class="answer-label">Quick answer</span> <strong>Raw scallions provide 32 calories, 1.83 g protein, 7.34 g carbohydrate, 2.6 g fiber and 207 µg vitamin K per 100 g (USDA FDC 169129).</strong> The stalk is really two ingredients: the <strong>white base holds the sulfur compounds that make the aroma</strong>, and the <strong>green tops hold most of the vitamin K, folate and carotenoids</strong>. Sweat the whites slowly in cool oil, add the greens in the last minute or two, and both halves do the job they are good at. Reverse the order and you get a burnt base and limp greens.
+<span class="answer-label">Quick answer</span> <strong>Raw scallions provide 32 calories, 1.83 g protein, 7.34 g carbohydrate, 2.6 g fiber and 207 µg vitamin K per 100 g (USDA FDC 170005).</strong> The stalk is really two ingredients: the <strong>white base holds the sulfur compounds that make the aroma</strong>, and the <strong>green tops hold most of the vitamin K, folate and carotenoids</strong>. Sweat the whites slowly in cool oil, add the greens in the last minute or two, and both halves do the job they are good at. Reverse the order and you get a burnt base and limp greens.
 </div>
 
 Most kitchens treat a bunch of green onions as one interchangeable thing. Chop the whole lot, throw it in, done. I did that for years, and the results were inconsistent in a way I could not explain: some pots tasted bright and sweet, others tasted of nothing but salt.
 
 The explanation turned out to be boringly physical. The aroma of an allium lives in compounds that are volatile and heat-sensitive, and the parts of the plant that store those compounds are not the parts that store the vitamins. Once I started separating the two and changing when each went in, the inconsistency stopped. What follows is the numbers behind that, plus the storage habit that decides whether the bunch is still worth using on day ten.
 
-## 1. What the nutrition label is measuring
+## 1. What parts of a green onion are represented in the nutrition table?
 
-The USDA entry for "Onions, spring or scallions (includes tops and bulb), raw," FDC 169129, is the whole plant: white base, green tops and all. That matters because it is the closest match to a scallion in a Western supermarket.
+The USDA entry for "Onions, spring or scallions (includes tops and bulb), raw," FDC 170005, is the whole plant: white base, green tops and all. That matters because it is the closest match to a scallion in a Western supermarket.
 
 | Nutrient | Per 100 g | U.S. %DV |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ The USDA entry for "Onions, spring or scallions (includes tops and bulb), raw," 
 - <strong>Fiber 2.6 g is real</strong> for something that is 90% water. It comes mostly from the tougher green tops.
 - <strong>Sodium 16 mg is the raw vegetable.</strong> Soy sauce, salt and stock in the same pan are a separate conversation.
 
-## 2. Two vegetables inside one stalk
+## 2. Why does the white base taste different from the green tops?
 
 A scallion is grown in two stages. The base is earthed up so no light reaches it; without light the plant cannot green up, and the tissue stays white and mild. The tops grow in full sun, build chlorophyll and the pigments and vitamins that come with it, and store less of the sharp stuff.
 
@@ -80,7 +80,7 @@ I noticed this first with scallion oil. Made with the whole bunch, it tasted gre
 
 At the market I choose by the base, not the tops. A bunch with long, firm white stems gives more slices per dollar; a bunch that is all floppy green leaf looks bigger and disappears in the trimming. In my kitchen that single habit changed how much I was actually buying per week — about two bunches instead of three.
 
-## 3. Why the aroma disappears
+## 3. When does heating cook off green onion's aroma?
 
 The smell of a scallion is chemistry that starts when the knife cuts it. Cells break, an enzyme meets sulfur-containing precursor compounds (S-alkyl cysteine sulfoxides), and volatile thiosulfinates form within seconds. Those compounds are what make your eyes water when you chop a lot of them, and they are also what makes the flavor.
 
@@ -95,7 +95,7 @@ My method is 2 tablespoons of neutral oil and the sliced whites of two bunches i
 
 For soup, the greens go in 1 to 2 minutes before the heat comes off. Any earlier and they lose color and turn soft and dull; the broth also goes cloudy. Greens used as the main ingredient, as in a scallion pancake, are the exception: there they need real cooking time.
 
-## 4. Buying and storing: where the aroma actually dies
+## 4. How can you keep green onion tops crisp and aromatic?
 
 Half of the "tasteless scallion" problem is not cooking at all. Scallions hold a slippery sap in the inner layers of the leaf, and any surface moisture breaks that tissue down quickly. Washing a bunch and putting it back in the fridge wet is the most common mistake I see, and I made it for years.
 
@@ -107,7 +107,7 @@ Half of the "tasteless scallion" problem is not cooking at all. Scallions hold a
 
 One habit that stuck: on shopping day I split the bunch — whites sliced long for oil, greens sliced fine for soup — and freeze them in two separate bags. Cooking gets faster and nothing gets thrown out.
 
-## 5. Who should be careful
+## 5. When might the white part of green onion cause digestive symptoms?
 
 - <strong>Warfarin and other vitamin K antagonists.</strong> Scallions are a real vitamin K source (207 µg per 100 g). A sudden jump or drop in intake can move INR. Keep the amount steady rather than eliminating it; the NIH Office of Dietary Supplements advises consistency, not avoidance.
 - <strong>Sensitive stomachs.</strong> Raw scallions in quantity bring on heartburn and bloating for some people, from the sulfur compounds and from fructans. Cooking them gently reduces both.
@@ -115,7 +115,7 @@ One habit that stuck: on shopping day I split the bunch — whites sliced long f
 - <strong>Sodium.</strong> Scallion aroma masks salt, but it does not replace it. If you are cutting back on soy sauce, add scallion oil and garlic instead of adding more salt.
 - <strong>No single food prevents disease.</strong> These are composition figures, and what matters is the whole plate.
 
-## 6. Frequently asked questions
+## 6. Can you freeze green onions and still use them as a garnish?
 
 **Q1. Are the white and green parts nutritionally different?**
 Yes. The green tops carry most of the vitamin K, folate and carotenoids; the white base carries more of the sulfur compounds responsible for aroma. Using both, in the right order, gets you the flavor and the micronutrients.
@@ -125,6 +125,14 @@ No. High heat chars the outside before the aroma compounds can move into the oil
 
 **Q3. Can I wash and refrigerate the whole bunch?**
 Better not. Moisture breaks down the inner leaf tissue. If you do wash them, dry them thoroughly, wrap in paper towels, stand them up, and use them within three days.
+
+## Which scallion record includes the green tops and white bulb?
+
+The USDA scallion record includes both tops and bulb. The Korean composition database can distinguish daepa, which is not necessarily the same market type.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Onions, spring or scallions (includes tops and bulb), raw (FDC 170005)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Korea RDA: searchable national food composition database](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563)
+- [NIH Office of Dietary Supplements: vitamin K and anticoagulants](https://ods.od.nih.gov/factsheets/vitaminK-HealthProfessional/)
 
 <script type="application/ld+json">
 {
@@ -159,7 +167,7 @@ Better not. Moisture breaks down the inner leaf tissue. If you do wash them, dry
 }
 </script>
 
-## 7. What to cook them with
+## 7. Which meals benefit from adding fresh green tops at the end?
 
 - <strong>[Onion](/en/posts/onion-nutrition-benefits/):</strong> sweated with scallion whites, it doubles the sweetness of a base. Onion brings more energy per gram, scallion brings the green aroma.
 - <strong>[Garlic](/en/posts/garlic-nutrition-benefits/):</strong> same sulfur family, different volatility. Add garlic after the scallion whites, never before, or the garlic burns first.
@@ -174,13 +182,13 @@ Better not. Moisture breaks down the inner leaf tissue. If you do wash them, dry
   </ul>
 </div>
 
-## 8. The short version
+## 8. When should you use the white base instead of green tops?
 
-- Raw scallions: <strong>32 kcal, 1.83 g protein, 2.6 g fiber, 276 mg potassium and 207 µg vitamin K per 100 g</strong> (USDA FDC 169129).
+- Raw scallions: <strong>32 kcal, 1.83 g protein, 2.6 g fiber, 276 mg potassium and 207 µg vitamin K per 100 g</strong> (USDA FDC 170005).
 - Korean daepa is a different, waterier cultivar: <strong>23 kcal and 87.5 µg vitamin K</strong> per 100 g (RDA DB 10.4).
 - The aroma sits in <strong>volatile sulfur compounds</strong> that heat destroys. Cool oil and gentle heat keep them.
 - <strong>Whites first in cool oil for 5 to 8 minutes; greens 1 to 2 minutes before serving.</strong>
 - Store <strong>unwashed, wrapped and upright for 1 to 2 weeks</strong>; sliced and bone-dry for 1 to 2 months frozen.
 - On warfarin, keep vitamin K intake steady. Never feed alliums to pets.
 
-**Sources:** nutrient values from USDA FoodData Central FDC 169129 (Onions, spring or scallions, includes tops and bulb, raw) and the Korean Rural Development Administration's national food composition table (DB 10.4, "파, 대파, 생것", 2016). Daily Value percentages follow FDA labeling rules for a 2,000-calorie diet. Vitamin K and anticoagulant guidance from the NIH Office of Dietary Supplements.
+**Sources:** nutrient values from USDA FoodData Central FDC 170005 (Onions, spring or scallions, includes tops and bulb, raw) and the Korean Rural Development Administration's national food composition table (DB 10.4, "파, 대파, 생것", 2016). Daily Value percentages follow FDA labeling rules for a 2,000-calorie diet. Vitamin K and anticoagulant guidance from the NIH Office of Dietary Supplements.

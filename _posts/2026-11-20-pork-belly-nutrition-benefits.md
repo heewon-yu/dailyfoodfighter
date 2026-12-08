@@ -2,10 +2,10 @@
 layout: post
 title: "삼겹살 기름 빼는 순서, 굽기 온도와 시간"
 date: 2026-11-20 06:10:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "육류·단백질"
-tags: [혈관건강, 조리·보관]
+tags: [조리·보관, 혈관건강]
 description: "생삼겹살 100g은 372kcal·지방 33.3g·단백질 13.9g으로 열량의 84%가 지방입니다. 팬구이 484kcal·수육 427kcal가 되는 이유와 티아민 0.48mg의 의미, 태우지 않고 굽는 법과 한 끼 150g 기준을 정리했습니다."
 permalink: /posts/pork-belly-nutrition-benefits/
 image: "/assets/images/pork-belly.jpg"

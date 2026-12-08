@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Garlic Benefits, Calories & Why Crush It First"
+title: "Garlic After Crushing: How Resting Affects Allicin"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-08 14:10:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Vegetables"
-tags: [Heart Health, Antioxidants]
+tags: [Cooking & Storage, Antioxidants]
 description: "Garlic benefits and calories: 149 kcal, 31.2 mg vitamin C and 6.4 g protein per 100 g. How crushing and resting 10 minutes raises allicin, and how much a day."
 permalink: /en/posts/garlic-nutrition-benefits/
 image: "/assets/images/garlic.jpg"
@@ -36,7 +36,7 @@ Nutrient figures come from **USDA FoodData Central entry 169230**. This article 
 
 ---
 
-## 1. How Many Calories Are in Garlic? (31.2 mg vitamin C, 401 mg potassium per 100 g)
+## 1. How much garlic do you actually get from a clove?
 
 Unlike typical vegetative tissues that consist of over 90% water, raw garlic maintains a high dry-matter density (approximately 41.4% solids), characterized by dense concentrations of pyridoxine (vitamin B6), bioavailable selenium, and prebiotic fructooligosaccharides.
 
@@ -80,7 +80,7 @@ Nobody eats garlic by the 100 g. These are USDA portion weights.
 
 ---
 
-## 2. What Are the Benefits of Garlic? Four Evidence-Backed Effects
+## 2. What do garlic trials measure, and do they use ordinary cloves?
 
 ### ① Blood pressure: a mixed evidence base
 Organosulfur compounds such as **DATS** and **DADS** can release hydrogen sulfide, which relaxes blood vessels in laboratory and animal models. In people, meta-analyses disagree: some report systolic reductions of a few mmHg with garlic supplements, while reviews that pool only higher-quality trials find little or no effect. The 8.3 mmHg figure quoted in some sources comes from selected trials and cannot be generalised; garlic is not comparable to an ACE inhibitor and must not replace blood-pressure medication.
@@ -96,7 +96,7 @@ Diallyl sulfides activate the **Nrf2** pathway and induce enzymes such as glutat
 
 ---
 
-## 3. Why Does Crushed Garlic Need 10 Minutes Before Cooking?
+## 3. What happens to garlic alliinase after crushing and heating?
 
 ### Mandatory Mechanical Disruption Followed by Ambient Incubation
 Intact, whole garlic cloves contain **zero active allicin**. The precursor alliin and the enzyme alliinase reside in completely separate subcellular compartments. To initiate synthesis, the cell walls must be physically crushed, minced, or finely chopped with a flat blade.
@@ -107,7 +107,7 @@ Alliinase needs a few minutes of contact with the crushed tissue to convert alli
 
 ---
 
-## 4. Who Should Avoid Garlic? Side Effects and Cautions
+## 4. When can garlic worsen reflux or interact with medication?
 
 ### Acute Gastric Mucosal Irritation on an Empty Stomach
 Due to its concentrated electrophilic volatility, high-dose ingestion of raw, unbuffered garlic on an empty stomach can induce direct chemical burns on the gastric mucosal epithelium, precipitating acute erosive gastritis and severe epigastric cramping. Individuals with pre-existing peptic ulcer disease should consume garlic exclusively within mixed meal matrices or in cooked form.
@@ -117,7 +117,7 @@ Garlic's clinically validated platelet anti-aggregatory and fibrinolytic actions
 
 ---
 
-## 5. Garlic per Day: How Much Do You Need?
+## 5. What counts as a culinary garlic serving?
 
 1. **Enzymatic Activation via Trauma:** Always mechanically crush or finely mince garlic to rupture mesophyll walls and initiate alliinase catalysis.
 2. **Observe the 10-Minute Incubation:** Allow minced garlic to rest at room temperature for 10 minutes before applying heat to prevent premature enzyme denaturation.
@@ -125,7 +125,7 @@ Garlic's clinically validated platelet anti-aggregatory and fibrinolytic actions
 
 ---
 
-## 6. Storing and Portioning Garlic
+## 6. How do you store whole, chopped or prepared garlic?
 
 - **[Beef Sirloin]({{ site.baseurl }}/en/posts/beef-sirloin-nutrition-benefits/)**: Garlic's allicin pairs with beef thiamine to generate allithiamine, an active cofactor maximizing glycogen resynthesis and mitochondrial bioenergetics.
 - **[Salmon]({{ site.baseurl }}/en/posts/salmon-nutrition-benefits/)**: Organosulfur compounds safeguard polyunsaturated double bonds in salmon oil, suppressing vascular thromboxane synthesis.
@@ -133,7 +133,7 @@ Garlic's clinically validated platelet anti-aggregatory and fibrinolytic actions
 
 ---
 
-## 7. Frequently Asked Questions (FAQ)
+## 7. How do black garlic, fresh garlic and cooked garlic differ?
 
 ### Q1. How is black garlic different from fresh garlic?
 **A:** Aging garlic at controlled heat and humidity converts pungent allicin into S-allyl-cysteine (SAC) and other stable, water-soluble sulfur compounds, and the cloves turn sweet and soft. Laboratory assays often find black garlic extract has stronger radical-scavenging activity than fresh garlic, but how much that matters in the body is not settled and human trials are small. It is also milder on the stomach than raw garlic.
@@ -151,6 +151,14 @@ Garlic's clinically validated platelet anti-aggregatory and fibrinolytic actions
     <li><a href="/en/posts/liver-immunity-fatigue-recovery-foods/">Top 10 Foods for Fatigue Recovery, Liver & Immunity</a></li>
   </ul>
 </div>
+
+## Who measured the effects of cooking on crushed garlic?
+
+The food-chemistry experiment tested cooking conditions. The NIH safety guidance distinguishes dietary garlic from supplements.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Garlic, raw (FDC 169230)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Laboratory study: garlic heat, thiosulfinates and platelet activity](https://pubmed.ncbi.nlm.nih.gov/17256959/)
+- [NIH NCCIH: garlic evidence and safety](https://www.nccih.nih.gov/health/garlic)
 
 <script type="application/ld+json">
 {

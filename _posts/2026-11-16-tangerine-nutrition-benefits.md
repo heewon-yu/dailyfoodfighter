@@ -2,10 +2,10 @@
 layout: post
 title: "귤 하루 몇 개, 당뇨 기준으로 계산"
 date: 2026-11-16 22:30:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "과일"
-tags: [비타민·미네랄, 항산화]
+tags: [혈당관리, 비타민·미네랄]
 description: "귤 100g은 39kcal·비타민C 30.69mg·식이섬유 1.0g에 GI 42~52입니다. 중간 크기 1개(80g)는 31kcal·당류 7g으로 하루 2~3개가 적당하고, 당뇨가 있으면 1~2개를 나눠 먹는 편이 안전합니다."
 permalink: /posts/tangerine-nutrition-benefits/
 image: "/assets/images/tangerine.jpg"

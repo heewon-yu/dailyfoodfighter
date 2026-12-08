@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Bone Broth Benefits, Calories & Collagen"
+title: "Beef Bone Broth Simmering: What the Extra Hours Extract"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat"
-tags: [Korean Food, Cooking & Storage]
+tags: [Cooking & Storage, Korean Food]
 description: "Bone broth benefits and calories: 17 kcal, 3.3 g protein and 10 mg calcium per 100 g unsalted. What 12 vs 24 hours changes, and sodium cautions."
 permalink: /en/posts/beef-bone-broth-nutrition-benefits/
 image: "/assets/images/beef-bone-broth.jpg"
@@ -36,7 +36,7 @@ Drawing on USDA FoodData Central records and published human trials on collagen 
 
 ---
 
-## 1. 12 or 24 Hours? What Long Simmering Really Extracts
+## 1. What actually changes between 12 and 24 hours of simmering beef bones?
 
 Values vary widely with the bone-to-water ratio, simmering duration, and fat removal. The table below uses the median of 100 g measurements across beef bone broth products registered in USDA FoodData Central.
 
@@ -82,7 +82,7 @@ The calcium figure deserves emphasis. Even after twelve hours of simmering, calc
 
 ---
 
-## 2. What Are the Benefits of Beef Bone Broth? Four Evidence-Backed Effects
+## 2. How directly do collagen studies apply to a bowl of bone broth?
 
 ### 1) Collagen-Derived Peptides and Joint or Skin Tissue
 Much of bone broth's protein is gelatinous collagen peptide. After digestion, prolyl-hydroxyproline and glycine-proline dipeptides reach the bloodstream and stimulate chondrocytes and dermal fibroblasts.
@@ -104,7 +104,7 @@ At 17 kcal and 3.3 g of protein per 100 g, broth adds protein without a meaningf
 
 ---
 
-## 3. Storing and Portioning Beef Bone Broth
+## 3. How should you cool and store beef broth after simmering?
 
 - **Hours 1–4 (first boil):** Blood residues, coagulated protein, and free amino acids surface first. This liquid is low in protein and harsh in flavor and should be discarded. Start bones in cold water, bring to a near boil, blanch, then rinse under running water.
 - **Hours 6–12 (primary extraction):** Collagen hydrolyzes into gelatin, and most protein and glycine release completes in this window. Hold the temperature at 90–95°C; a rolling 100°C boil emulsifies fat and protein into cloudy foam and increases loss.
@@ -114,7 +114,7 @@ At 17 kcal and 3.3 g of protein per 100 g, broth adds protein without a meaningf
 
 ---
 
-## 4. Who Should Avoid Beef Bone Broth? Side Effects and Cautions
+## 4. Why can the sodium and purine content of beef broth matter?
 
 - **Gout and hyperuricemia:** Long-simmered beef broth is purine-rich, and values vary too much by recipe for a standard figure. Anyone with a history of gout should avoid daily concentrated gomtang, abstain during flares, and otherwise limit it to once or twice weekly.
 - **Chronic kidney disease:** Broth supplies sodium, phosphorus, and potassium together, so patients on electrolyte restriction should set intake with their nephrologist. Commercial broths can contain 230–440 mg of sodium per cup.
@@ -124,7 +124,7 @@ At 17 kcal and 3.3 g of protein per 100 g, broth adds protein without a meaningf
 
 ---
 
-## 5. What Foods Pair Best with Beef Bone Broth?
+## 5. How can beef broth serve as the base for a fuller meal?
 
 - **[Tomato (Solanum lycopersicum)]({{ site.baseurl }}/en/posts/tomato-nutrition-benefits/)**: Vitamin C is an obligatory cofactor for collagen hydroxylation, so adding tomato to bone broth supports conversion of collagen peptides into stable connective tissue while contributing lycopene.
 - **[Garlic (Allium sativum)]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Allicin and organosulfur compounds deepen the broth's umami while supporting endothelial function and lipid metabolism, offsetting the heaviness of a fatty bone broth.
@@ -132,7 +132,7 @@ At 17 kcal and 3.3 g of protein per 100 g, broth adds protein without a meaningf
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. Does simmering bones longer make the broth a better source of collagen?
 
 ### Q1. Does simmering bone broth for 24 hours extract more collagen than 12 hours?
 **A:** Not meaningfully. Most collagen-to-gelatin hydrolysis occurs within the 6–12 hour window, and extending to 24 hours raises protein yield by only about 10–20% while water evaporates away. Purines and sodium concentrate along with it. A gentle 90–95°C simmer for 8–12 hours is the practical balance between yield and effort.
@@ -149,6 +149,14 @@ At 17 kcal and 3.3 g of protein per 100 g, broth adds protein without a meaningf
     <li><a href="/en/posts/liver-immunity-fatigue-recovery-foods/">Top 10 Foods for Fatigue Recovery, Liver & Immunity</a></li>
   </ul>
 </div>
+
+## Which composition record is a reasonable comparison for homemade beef broth?
+
+A published beef-stock entry gives a point of comparison, not the collagen or sodium concentration of homemade broth. USDA and FDA cover leftovers and sodium.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Soup, stock, beef, home-prepared (FDC 172883)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: chill cooked food and leftovers promptly](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
 
 <script type="application/ld+json">
 {

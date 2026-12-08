@@ -2,10 +2,10 @@
 layout: post
 title: "마늘 으깨서 10분, 알리신이 생기는 원리"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "채소"
-tags: [혈관건강, 항산화]
+tags: [조리·보관, 항산화]
 description: "생마늘 100g은 149kcal·비타민C 31.2mg·칼륨 401mg입니다. 으깬 뒤 10분 두면 알리신이 늘어나는 효소 반응, 하루 1~2쪽 권장량, 공복 섭취와 항응고제 주의점을 정리했습니다."
 permalink: /posts/garlic-nutrition-benefits/
 image: "/assets/images/garlic.jpg"

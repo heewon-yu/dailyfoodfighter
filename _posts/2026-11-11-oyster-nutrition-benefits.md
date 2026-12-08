@@ -2,10 +2,10 @@
 layout: post
 title: "굴 생으로 먹어도 될까, 노로바이러스 기준"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-09 06:49:59 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: ko
 category: "수산물"
-tags: [간건강, 비타민·미네랄]
+tags: [식품안전, 비타민·미네랄]
 description: "생굴 100g은 68kcal·단백질 7.13g·아연 16.6mg(권장량의 151%)입니다. 테스토스테론 합성과 면역 세포 분열에 관여하는 아연, 숙취 뒤 간 대사를 돕는 타우린·글리코겐과 노로바이러스 예방법을 정리했습니다."
 permalink: /posts/oyster-nutrition-benefits/
 image: "/assets/images/oyster.jpg"

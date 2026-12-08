@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Napa Cabbage Benefits, Calories & Kimchi"
+title: "Napa Cabbage Fresh or in Kimchi: How Salting Changes a Serving"
 date: 2026-11-17 08:02:00 +0900
 lang: en
 category: "Vegetables"
-tags: [Vitamins & Minerals, Korean Food]
+tags: [Korean Food, Cooking & Storage]
 description: "Napa cabbage benefits and calories: 16 kcal and 27 mg vitamin C per 100 g. Kimchi sodium, thyroid cautions and how many leaves count as a serving."
 permalink: /en/posts/napa-cabbage-nutrition-benefits/
 image: "/assets/images/napa-cabbage.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "1.2 g"
   sugarContent: "0.78 g"
   sodiumContent: "9 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/napa-cabbage.jpg" alt="Two Heads of Fresh Napa Cabbage with One Halved to Show the Tight Core" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ One hundred grams of raw napa cabbage delivers 16 calories and 27 mg of vitamin C (30% of the U.S. Daily Value). A whole 2 kg head is only about 320 calories, but kimchi made from it carries roughly 700 mg of sodium per 100 g.*
@@ -31,7 +32,7 @@ The three questions readers bring to this vegetable are **how a vegetable can ha
 
 ---
 
-## 1. How Many Calories Are in Napa Cabbage? (16 kcal per 100 g)
+## 1. What does fresh Napa cabbage contribute before salting?
 
 The values below describe **raw napa cabbage, edible portion**, as listed in USDA FoodData Central.
 
@@ -80,7 +81,7 @@ A cup of shredded napa cabbage covers 21% of daily vitamin C for 11 calories. No
 
 ---
 
-## 2. Four Evidence-Backed Health Benefits
+## 2. How do Napa cabbage's nutrients compare before and after fermentation?
 
 ### H3. Does napa cabbage deliver meaningful vitamin C?
 
@@ -116,7 +117,7 @@ Potassium works in the kidney to promote sodium excretion and relax vascular ton
 
 ---
 
-## 3. How to Prepare Napa Cabbage for Maximum Absorption
+## 3. How do you prepare Napa cabbage for kimchi or a hot dish?
 
 - **Remove two or three outer leaves.** Food safety authorities in Korea advise discarding the outer leaves of cabbage before washing, because soil and pesticide residue concentrate there. Wash the remaining head leaf by leaf under running water.
 - **Chop, then wait 10 minutes.** Myrosinase needs time to convert glucosinolates into isothiocyanates. Mixing a dressing and letting it sit before serving costs nothing and preserves more of the active compounds.
@@ -126,7 +127,7 @@ Potassium works in the kidney to promote sodium excretion and relax vascular ton
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When does the sodium in Napa cabbage kimchi matter?
 
 - **Sodium in kimchi is the main risk.** At 600–900 mg per 100 g, two generous servings exceed half the daily limit. People with hypertension or chronic kidney disease should keep kimchi to 50–70 g and rely on fresh cabbage for the vegetable portion.
 - **Thyroid medication and raw juice.** Glucosinolate breakdown products can compete with iodine uptake when iodine intake is low. Normal dietary amounts (200–300 g) have not been shown to impair thyroid function in iodine-sufficient populations, but daily juicing of several hundred milliliters of raw cabbage is not advisable for anyone with hypothyroidism.
@@ -135,7 +136,7 @@ Potassium works in the kidney to promote sodium excretion and relax vascular ton
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. Do the stalks and leaves of Napa cabbage need the same treatment?
 
 **Q1. How much napa cabbage should I eat per day?**  
 Most adults do well with **200–300 g, roughly five to eight leaves**, which supplies 32–48 calories and 54–81 mg of vitamin C. If you also eat kimchi, count it separately and keep total kimchi to about 100 g a day so sodium stays under 700 mg from that source.
@@ -148,7 +149,7 @@ Not at ordinary intakes. Concern applies to people with low iodine intake who co
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What can you pair with Napa cabbage without oversalting the meal?
 
 - **[Cabbage (green)](/en/posts/cabbage-nutrition-benefits/):** Green cabbage adds vitamin U (S-methylmethionine), studied for gastric mucosal protection. Using both cabbages in one soup delivers two distinct brassica profiles in a single bowl.
 - **[Oysters](/en/posts/oyster-nutrition-benefits/):** Oysters carry 16.6 mg of zinc per 100 g, more than double the daily requirement. Oyster and cabbage salad is a classic Korean winter pairing that combines zinc with vitamin C in one plate.
@@ -165,13 +166,21 @@ Not at ordinary intakes. Concern applies to people with low iodine intake who co
 
 ---
 
-## 7. Bottom Line
+## 7. Which preparation keeps Napa cabbage crunchy?
 
 - Raw napa cabbage is **16 calories per 100 g with 27 mg vitamin C, 45.5 µg vitamin K and 1.2 g fiber** — one of the highest-volume foods available per calorie.
 - A daily **200–300 g** supplies 32–48 calories and more than half the vitamin C requirement.
 - **Kimchi is a different food**: it adds probiotics but brings roughly 700 mg sodium per 100 g, so keep it to about 100 g and let fresh cabbage carry the vegetable serving.
 - Chop and wait 10 minutes for glucosinolates, blanch under a minute for vitamin C, and add cabbage late in soups.
 - People on warfarin, thyroid hormone or a potassium-restricted diet should keep portions steady and prefer cooked cabbage over daily raw juice.
+
+## Where can you separate raw napa-cabbage figures from kimchi sodium?
+
+The USDA entry is raw pe-tsai rather than prepared kimchi. Look at packaged sodium separately for fermented or salted cabbage.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Cabbage, chinese (pe-tsai), raw (FDC 169979)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FDA: sodium in food and on the label](https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {

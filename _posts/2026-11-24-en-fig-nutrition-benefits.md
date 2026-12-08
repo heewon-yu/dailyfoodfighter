@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Fig Benefits, Calories & Constipation Fiber"
+title: "Figs for Regularity: Fresh vs. Dried Portions and Storage"
 date: 2026-11-24 07:50:00 +0900
 lang: en
 category: "Fruits"
-tags: [Gut Health, Antioxidants]
+tags: [Cooking & Storage, Gut Health]
 description: "Fig benefits and calories: 47 to 74 kcal per 100 g fresh, with 1.3 to 2.9 g fiber and up to 232 mg potassium. Why fig fiber is oversold."
 permalink: /en/posts/fig-nutrition-benefits/
 image: "/assets/images/fig.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "2.9 g"
   sugarContent: "16.26 g"
   sodiumContent: "1 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/fig.jpg" alt="Purple figs on a slate plate, one cut open to show the red seedy interior" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Fresh figs run 47–74 kcal per 100 g across national databases, with 1.3–2.9 g of fiber and 176–232 mg of potassium.*
@@ -35,7 +36,7 @@ Below is the composition of raw figs across two national databases, what ficin, 
 
 ---
 
-## 1. How Many Calories Are in a Fig? (74 kcal per 100 g)
+## 1. What does 100 g of fresh fig provide before drying concentrates it?
 
 The table below describes **raw figs, edible portion**, from USDA FoodData Central (SR Legacy), with U.S. %DV from FDA Daily Values for a 2,000-calorie diet.
 
@@ -91,7 +92,7 @@ The practical rule: **fresh figs are a low-calorie fruit; dried figs are a sugar
 
 ---
 
-## 2. Four Health Effects Backed by Evidence
+## 2. What has research measured about figs and bowel regularity?
 
 ### Are figs really good for constipation?
 
@@ -140,7 +141,7 @@ If you monitor glucose: eat fresh figs, keep to two at a time, take them as a po
 
 ---
 
-## 3. Cooking and Eating Guide That Preserves the Nutrition
+## 3. How should fresh figs be handled before their soft skins split?
 
 - **Eat the skin, rinse 30 seconds under running water.** The white bloom on a fig is natural sugar or wax, not residue. Soaking leaches sugar and water-soluble nutrients; a short rinse does not.
 - **Wash just before eating and finish within two or three days.** The open stem end makes figs perishable. Store them unwashed in the crisper drawer at 7–10 °C; below 5 °C the flesh goes mealy and the aroma dies.
@@ -152,7 +153,7 @@ If you monitor glucose: eat fresh figs, keep to two at a time, take them as a po
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When can figs cause mouth irritation or digestive symptoms?
 
 - **Latex and pollen allergy.** Ficin cross-reacts with natural rubber latex. People allergic to rubber gloves or balloons may react to figs, kiwi and papaya, and birch or mugwort pollen allergy is linked to oral allergy syndrome after eating figs.
 - **Irritable bowel syndrome.** Fermentable sugars can trigger gas and bloating. Start with one fig and watch the response.
@@ -163,7 +164,7 @@ If you monitor glucose: eat fresh figs, keep to two at a time, take them as a po
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. How many dried figs equal a serving of fresh figs?
 
 **Q1. How many figs should I eat a day?**  
 For healthy adults, **two to three fresh figs (100–150 g)** fit comfortably: 74–110 kcal and 16–24 g of sugar, within a normal snack budget. For dried figs, keep to **three or four (25–30 g)** because sugar is four to five times denser by weight.
@@ -173,6 +174,14 @@ Yes — the skin carries much of the anthocyanin and pectin. Rinse for 30 second
 
 **Q3. Are dried figs or fresh figs healthier?**  
 It depends on the goal. For calories and blood sugar, **fresh**: 47–74 kcal and 16 g sugar per 100 g. For concentrated fiber and minerals, **dried** — but at five to seven times the calories and over 45 g of sugar per 100 g, so weigh out 25–30 g rather than eating from the bag.
+
+## What references cover raw fig nutrition and the role of dietary fiber?
+
+The raw fruit record does not describe dried figs. The fiber and storage references help interpret practical portions and handling.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Figs, raw (FDC 173021)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [NIH NIDDK: dietary fiber and constipation](https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition)
+- [FoodSafety.gov: FoodKeeper storage database](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app)
 
 <script type="application/ld+json">
 {
@@ -209,7 +218,7 @@ It depends on the goal. For calories and blood sugar, **fresh**: 47–74 kcal an
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. What foods work with figs without making the snack overly sweet?
 
 - **[Apple](/en/posts/apple-nutrition-benefits/):** apple brings 2.4 g of fiber per 100 g and a firmer, more insoluble texture. Half an apple and two figs raise total fiber while lowering the sweetness of the plate.
 - **[Asian Pear](/en/posts/asian-pear-nutrition-benefits/):** 88% water and luteolin make pear a good partner for figs in dry, cold months, when both are also at their best.
@@ -226,7 +235,7 @@ It depends on the goal. For calories and blood sugar, **fresh**: 47–74 kcal an
 
 ---
 
-## 7. Key Takeaways
+## 7. How should you choose between fresh figs and dried figs?
 
 - Raw figs are **74 kcal, 19.18 g carbohydrate, 2.9 g fiber and 232 mg potassium** per 100 g (USDA); the Korean table for a domestic cultivar gives **47 kcal and 1.3 g fiber**. Different cultivar, different assay.
 - **100 g is about two medium figs.** One fig is half the table.

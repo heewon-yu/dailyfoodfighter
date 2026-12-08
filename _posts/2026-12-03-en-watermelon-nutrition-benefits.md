@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Watermelon Benefits, Calories & How to Pick"
+title: "Watermelon Picking: Check the Stem and Field Spot Before Tapping"
 date: 2026-12-03 07:25:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Fruits"
 tags: [Antioxidants, Cooking & Storage]
@@ -35,7 +35,7 @@ This piece is not a list of benefits. It is <strong>the order of checks that act
 
 ---
 
-## 1. What is in 100 g of watermelon (30 kcal)
+## 1. What does 100 g of watermelon contain besides water and sugar?
 
 The figures below are <strong>100 g of flesh from USDA FoodData Central SR Legacy item 09326, "Watermelon, raw."</strong>
 
@@ -77,7 +77,7 @@ The figures below are <strong>100 g of flesh from USDA FoodData Central SR Legac
 
 ---
 
-## 2. "Pick it by the sound" — how far that holds
+## 2. When does comparing the sound of two watermelons tell you anything?
 
 The most repeated advice is the <strong>hollow ring when you knock</strong>. It is not wrong, but it comes with a condition.
 
@@ -89,7 +89,7 @@ One more thing worth knowing: <strong>shaking</strong> a watermelon helps. A mel
 
 ---
 
-## 3. Thirty seconds in the shop: four checks
+## 3. What four clues are more useful than a tap when buying a watermelon?
 
 1. <strong>The stem scar.</strong> A green, fresh stem means <strong>picked early, or very recently</strong>. A dry, brown, shrivelled stem — or just a clean cut scar — means ripe. Most melons sold today arrive with the stem trimmed short, so look at whether the <strong>scar is dry and smooth.</strong>
 2. <strong>The field spot on the underside.</strong> Where the melon rested on the ground it caught no sun, leaving a <strong>creamy or yellow patch</strong>. <strong>The wider and more yellow it is, the longer it ripened in the field.</strong> No spot, or a pale one, suggests an early harvest.
@@ -109,7 +109,7 @@ More often I buy a half or a quarter, and then <strong>the cut face is everythin
 
 ---
 
-## 4. Cut watermelon: three days, and how to get them
+## 4. How can you keep cut watermelon fresh and cold?
 
 Once it is cut, <strong>three days</strong> is the standard. Beyond that it is not only a matter of taste: a sour smell rises from the cut face.
 
@@ -137,7 +137,7 @@ The order I use:
 
 ---
 
-## 5. 4,532 µg of lycopene, more than tomato
+## 5. How does watermelon lycopene compare with raw tomato by weight?
 
 Watermelon is red because of lycopene: <strong>4,532 µg per 100 g</strong>, 1.7 times raw tomato at 2,573 µg. Lycopene is a carotenoid pigment, and one of the few carotenoids that <strong>the body does not convert to vitamin A.</strong>
 
@@ -153,7 +153,7 @@ In plain numbers, a 300 g plate of watermelon delivers roughly the lycopene of t
 
 ---
 
-## 6. Citrulline: less than the marketing suggests
+## 6. How much citrulline does a watermelon serving actually provide?
 
 Watermelon contains <strong>citrulline</strong>, an amino acid that feeds into the body's <strong>nitric oxide pathway</strong>, which is why it gets linked to blood vessel dilation and exercise performance.
 
@@ -165,7 +165,7 @@ So I do not <strong>use citrulline as the reason to eat watermelon.</strong> The
 
 ---
 
-## 7. Glycemic index 76 — if you have diabetes
+## 7. Why don't watermelon GI and glycemic load tell the same story?
 
 Watermelon has a <strong>glycemic index around 76</strong>. Anything above 70 counts as high, so "watermelon is mostly water, it can't affect blood sugar" is not accurate.
 
@@ -180,7 +180,7 @@ In practice:
 
 ---
 
-## 8. Frequently asked questions
+## 8. Can a picked watermelon ripen further on the counter?
 
 **Q1. Should I pick a watermelon by knocking on it?**
 Only when you can compare <strong>melons of similar size side by side</strong>. A clear ring suggests full flesh; a dull, short thud often means overripe. In a shop with one melon per slot, check <strong>a dry stem scar, a wide yellow field spot, and heavier weight for the same size</strong> first.
@@ -190,6 +190,14 @@ Only when you can compare <strong>melons of similar size side by side</strong>. 
 
 **Q3. Watermelon has more lycopene than tomato — is it better?**
 Per 100 g, yes: <strong>4,532 µg against 2,573 µg</strong>. But <strong>tomato absorption rises when it is cooked with oil</strong>, and watermelon is eaten raw, so it loses that advantage. Rather than ranking them, eat <strong>a plate of watermelon and cooked tomato</strong> on different days.
+
+## Who measured citrulline in watermelon flesh and rind?
+
+USDA provides the flesh record; the watermelon composition study measured citrulline across tissues and varieties. FDA covers safe handling.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Watermelon, raw (FDC 167765)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [Laboratory study: citrulline in watermelon flesh and rind](https://pubmed.ncbi.nlm.nih.gov/16007998/)
+- [FDA: selecting, washing and serving produce safely](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely)
 
 <script type="application/ld+json">
 {
@@ -226,7 +234,7 @@ Per 100 g, yes: <strong>4,532 µg against 2,573 µg</strong>. But <strong>tomato
 
 ---
 
-## 9. What to eat alongside it
+## 9. What can you pair with watermelon for a salty or savory contrast?
 
 - <strong>[Tomato](/en/posts/tomato-nutrition-benefits/):</strong> the cooked route to lycopene. 2,573 µg raw, with better absorption once heat and oil are involved.
 - <strong>[Foods that lower blood sugar](/en/posts/low-gi-foods-blood-sugar-guide/):</strong> how to read GI and GL together, including foods like watermelon that are high on one and low on the other.
@@ -245,7 +253,7 @@ If you are managing weight alongside blood sugar, start with the <a href="/cal/b
 
 ---
 
-## 10. The short version
+## 10. Which clue should you check first when only one watermelon is within reach?
 
 - Watermelon flesh per 100 g: <strong>30 kcal, 91.45 g water, 4,532 µg lycopene, 112 mg potassium</strong>.
 - Pick in this order: <strong>dry stem scar → wide yellow field spot → heavier for the same size</strong>.

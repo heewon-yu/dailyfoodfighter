@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Chicken Breast Calories, Protein & Boiling Time"
+title: "Chicken Breast Poaching: What Temperature Keeps It Juicy?"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat"
-tags: [High Protein, Weight Management]
+tags: [Cooking & Storage, High Protein]
 description: "Chicken breast calories and protein: 22.5 g protein, 120 kcal and 2.62 g fat per 100 g (USDA). Poaching that keeps it moist, and protein across the day."
 permalink: /en/posts/chicken-breast-nutrition-benefits/
 image: "/assets/images/chicken-breast.jpg"
@@ -35,7 +35,7 @@ Using USDA FoodData Central entry 171077, this guide sets out the nutrient profi
 
 ---
 
-## 1. How Many Calories Are in Chicken Breast? (22.5 g protein, 334 mg potassium per 100 g)
+## 1. How much protein is in a raw portion of chicken breast?
 
 Chicken breast delivers ultra-dense amino acid matrices alongside vital B-complex micronutrients with near-zero carbohydrate presence.
 
@@ -95,7 +95,7 @@ Raw and cooked chicken breast weigh different amounts. Raw rows use FDC 171077; 
 
 ---
 
-## 2. What Are the Benefits of Chicken Breast? Four Evidence-Backed Effects
+## 2. What does chicken breast contribute besides lean protein?
 
 ### ① Leucine and the muscle protein synthesis signal
 Each 100 g of chicken breast supplies about 1.86 g of **leucine** (FDC 171077). When leucine rises past a threshold, the Sestrin2 sensor feeds into **mTORC1** signaling and protein synthesis increases; this has been shown repeatedly in muscle physiology studies. The size of the response depends on total protein intake, resistance exercise and the individual, and chicken breast alone cannot be said to prevent sarcopenia.
@@ -111,7 +111,7 @@ Selenium is a cofactor for glutathione peroxidase and iodothyronine deiodinases,
 
 ---
 
-## 3. How Do You Cook Chicken Breast Without Drying It Out?
+## 3. How can you poach chicken breast without drying it out?
 
 ### Precision Sous-Vide or Low-Temperature Poaching
 Myofibrillar proteins begin contracting and expelling bound water above about 65°C (149°F). Cooking vacuum-sealed chicken between 60°C and 64°C limits that shrinkage and keeps more moisture in the meat. Cooking losses differ by method, but there is no settled figure for a given percentage of amino acids retained, so none is claimed.
@@ -121,7 +121,7 @@ Acidic marinades (lemon juice, citric acid) and proteolytic enzymes (bromelain f
 
 ---
 
-## 4. Who Should Avoid Chicken Breast? Side Effects and Cautions
+## 4. What should you check on pre-seasoned or processed chicken breast?
 
 ### Excessive Nitrogenous Load in Pre-Existing Renal Impairment
 People with reduced kidney function may need to limit protein; this should be set with their clinician rather than from a general figure. For healthy adults, drinking to thirst is adequate for clearing urea nitrogen.
@@ -131,7 +131,7 @@ Pure poultry muscle contains zero dietary fiber. Unbalanced intake devoid of lea
 
 ---
 
-## 5. Storing and Portioning Chicken Breast
+## 5. How should you portion and store raw or cooked chicken breast?
 
 - **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Allicin derivatives conjugate with chicken breast's pyridoxine cofactors, maximizing intracellular amino acid transamination and glycogen replenishment.
 - **[Chicken Thigh]({{ site.baseurl }}/en/posts/chicken-thigh-nutrition-benefits/)**: Skinless thigh matches breast at 119 kcal and 19.7 g protein per 100 g while carrying 2.5 times the iron and 2.4 times the zinc — use both cuts across a week.
@@ -140,7 +140,7 @@ Pure poultry muscle contains zero dietary fiber. Unbalanced intake devoid of lea
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. Is there really a limit of 30 g of protein per meal from chicken breast and other foods?
 
 ### Q1. Does daily chicken breast consumption strain renal function or promote gout?
 **A:** Many people with healthy kidneys eat 200 to 300 g a day, but that is not an established safe upper limit for everyone. Chicken breast is lower in purines than organ meat, which does not mean gout is impossible; anyone with kidney disease should set intake with their clinician. Drinking to thirst is enough for most people.
@@ -158,6 +158,14 @@ Pure poultry muscle contains zero dietary fiber. Unbalanced intake devoid of lea
     <li><a href="/en/posts/low-calorie-high-satiety-foods/">Top 10 Low-Calorie High-Satiety Foods: 100g Calories</a></li>
   </ul>
 </div>
+
+## Where are the chicken breast composition and cooking temperature references?
+
+The USDA entry is skinless, boneless raw breast; the safety references cover the change from a raw package to a cooked portion.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw (FDC 171077)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [CDC: handling uncooked chicken to prevent food poisoning](https://www.cdc.gov/food-safety/foods/chicken.html)
 
 <script type="application/ld+json">
 {

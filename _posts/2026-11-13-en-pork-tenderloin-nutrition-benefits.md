@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Pork Tenderloin Calories, Protein & Cooking Tips"
+title: "Pork Tenderloin vs. Chicken Breast: Protein, Fat and Thiamine"
 date: 2026-11-13 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 07:10:15 +0900
 lang: en
 category: "Meat"
 tags: [High Protein, Immunity & Energy]
@@ -35,7 +35,7 @@ Drawing upon USDA FoodData Central chemical profiling and peer-reviewed human cl
 
 ---
 
-## 1. How Many Calories Are in Pork Tenderloin? (21.8 g protein, 420 mg potassium per 100 g)
+## 1. What does raw pork tenderloin provide in protein and potassium?
 
 Pork tenderloin provides exceptional nitrogen density, minimal saturated lipids, and elevated concentrations of mitochondrial cofactors.
 
@@ -72,7 +72,7 @@ Pork tenderloin provides exceptional nitrogen density, minimal saturated lipids,
 
 ---
 
-## 2. What Are the Benefits of Pork Tenderloin? Four Evidence-Backed Effects
+## 2. Why is tenderloin a source of thiamine as well as protein?
 
 ### ① Thiamine-Mediated Aerobic Substrate Oxidation and Lactic Acid Clearance
 As the direct biological precursor to thiamine pyrophosphate (**TPP**), the thiamine loaded within pork tenderloin acts as an obligate coenzyme for the **pyruvate dehydrogenase complex (PDC)**. By efficiently shunting glycolytic end-products into the citric acid cycle rather than allowing anaerobic reduction into lactic acid, tenderloin intake prevents muscular acidosis and optimizes intracellular energetic yield (36-38 ATP per glucose molecule).
@@ -88,7 +88,7 @@ The balanced vitamin B complex (B6, B12, and niacin) found within pork tenderloi
 
 ---
 
-## 3. How Do You Cook Pork Tenderloin So It Stays Tender?
+## 3. How do searing and resting keep pork tenderloin tender?
 
 ### Allithiamine Synthesis via Allium Phytonutrient Conjugation
 Free thiamine exhibits limited passive mucosal absorption and is rapidly degraded by gastrointestinal alkaline environments. Combining tenderloin with crushed garlic, shallots, or onions introduces **allicin**, an organosulfur electrophile that reacts with thiamine to synthesize **allithiamine**. This lipid-soluble derivative traverses intestinal epithelia via unassisted diffusion, yielding circulating half-lives substantially longer than free thiamine.
@@ -98,7 +98,7 @@ Thiamine possesses marked thermal sensitivity, with degradation accelerating pas
 
 ---
 
-## 4. Who Should Avoid Pork Tenderloin? Side Effects and Cautions
+## 4. Which seasonings and handling choices warrant caution with tenderloin?
 
 ### Dietary Phosphorus and Renal Solute Load
 Patients with established end-stage Chronic Kidney Disease (CKD stage 4-5) must account for the high organic phosphorus content (240 mg/100g) and potassium density (420 mg/100g) of lean muscle meat, adhering strictly to nephrological protein allotment guidelines.
@@ -108,7 +108,7 @@ Modern controlled agricultural biosecurity has largely eliminated *Trichinella s
 
 ---
 
-## 5. Storing and Portioning Pork Tenderloin
+## 5. How should you chill pork tenderloin before or after cooking?
 
 - **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Cooking garlic with pork can form allithiamine from allicin and thiamine. Claims of tenfold absorption or lasting energy gains have not been shown in people.
 - **[Onion]({{ site.baseurl }}/en/posts/onion-nutrition-benefits/)**: Quercetin and allyl sulfides in onions mitigate lipid peroxidation during thermal digestion and support cardiovascular vascular tone.
@@ -116,7 +116,7 @@ Modern controlled agricultural biosecurity has largely eliminated *Trichinella s
 
 ---
 
-## 6. Frequently Asked Questions (FAQ)
+## 6. How can you tell when the center of a pork tenderloin is safely cooked?
 
 ### Q1. How does pork tenderloin compare to skinless chicken breast for weight loss?
 **A:** Pork tenderloin contains approximately 2.8g of fat and 120 calories per 100g, statistically indistinguishable from skinless chicken breast (~2.6g fat, 120 kcal). However, tenderloin supplies over five times the thiamine concentration, offering superior metabolic fatigue protection during caloric restriction.
@@ -133,6 +133,14 @@ Modern controlled agricultural biosecurity has largely eliminated *Trichinella s
     <li><a href="/en/posts/high-protein-foods-ranking/">Top 10 High-Protein Foods: Grams per 100g and 100 kcal</a></li>
   </ul>
 </div>
+
+## Where are the tenderloin cut, storage and temperature standards?
+
+Match the USDA loin cut and trim to the meat you bought, then use the handling and temperature guidance separately.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Pork, fresh, loin, tenderloin, separable lean and fat, raw (FDC 168312)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [FoodSafety.gov: meat refrigeration and freezing times](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
 
 <script type="application/ld+json">
 {

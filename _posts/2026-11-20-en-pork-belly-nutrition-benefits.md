@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Pork Belly Calories, Fat & Grilling Tips"
+title: "Pork Belly Grilling: When to Render the Fat and How Hot to Cook"
 date: 2026-11-20 06:15:00 +0900
 lang: en
 category: "Meat & Protein"
-tags: [Heart Health, Cooking & Storage]
+tags: [Cooking & Storage, Heart Health]
 description: "Pork belly calories and fat: 518 kcal and 53 g fat per 100 g raw, with 9.3 g protein. Why cooked slices read higher and how to grill safely."
 permalink: /en/posts/pork-belly-nutrition-benefits/
 image: "/assets/images/pork-belly.jpg"
@@ -17,6 +17,7 @@ nutrition:
   fiberContent: "0 g"
   sugarContent: "0 g"
   sodiumContent: "32 mg"
+last_modified_at: 2026-12-09 07:10:15 +0900
 ---
 <img src="/assets/images/pork-belly.jpg" alt="Thick slices of raw pork belly with layers of fat and lean meat on a dark wooden board with garlic, coarse salt and rosemary" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 *▲ Raw pork belly carries 518 calories and 53 g of fat per 100 g, with only 9.3 g of protein. The same 100 g pan-cooked reads higher because water leaves and the slice shrinks.*
@@ -33,7 +34,7 @@ Below are the USDA figures for raw pork belly, the reasons cooked slices show hi
 
 ---
 
-## 1. How Many Calories Are in Pork Belly? (518 kcal per 100 g)
+## 1. Why is pork belly so energy-dense before cooking?
 
 The values below describe **fresh raw pork belly, edible portion**, from USDA FoodData Central (SR Legacy record 167812).
 
@@ -106,7 +107,7 @@ A 200 g restaurant portion can supply half an adult's daily calorie needs and mo
 
 ---
 
-## 2. Three Evidence-Based Findings
+## 2. What does the evidence say beyond the fat and protein in pork belly?
 
 ### Is pork belly a protein food or a fat food?
 
@@ -157,7 +158,7 @@ Risk-reduction measures that preserve the dish:
 
 ---
 
-## 3. How to Cook Pork Belly with Less Fat and Less Char
+## 3. How can you render pork belly fat and control charring?
 
 - **Braise or boil for tenderness, grill for crust.** Simmering at 90–95°C for 60–90 minutes renders fat and keeps the meat moist; a final pass on high heat gives texture. The braise liquid can be skimmed and discarded rather than eaten.
 - **Score the skin and start it fat-side down in a cold pan.** Gradual rendering releases 10–20% of the fat before the surface browns, and the meat cooks more evenly.
@@ -168,7 +169,7 @@ Risk-reduction measures that preserve the dish:
 
 ---
 
-## 4. Cautions and Side Effects
+## 4. When do portion size and frequent pork belly meals matter?
 
 - **Saturated fat is the binding constraint.** At 19.3 g per 100 g (USDA) or 13.3 g (Korean cut), one serving covers most of the 20 g daily limit recommended for a 2,000-calorie diet. If you have elevated LDL cholesterol or a history of cardiovascular disease, keep portions to 80–100 g and frequency low.
 - **Colorectal cancer risk is dose-dependent.** Red meat is a Group 2A carcinogen and processed pork products (bacon, cured belly) are Group 1. Limit processed forms more strictly than fresh belly.
@@ -180,7 +181,7 @@ Risk-reduction measures that preserve the dish:
 
 ---
 
-## 5. Frequently Asked Questions
+## 5. How much does grilling change the fat left on a pork belly slice?
 
 **Q1. How much pork belly can I eat in a day?**  
 **A 100–150 g portion, once or twice a week**, is a reasonable pattern for most healthy adults. That is 370–780 calories and 13–29 g of saturated fat depending on the cut, so the rest of the day should lean on vegetables and lean protein. Anyone with high LDL cholesterol should stay at the lower end.
@@ -193,7 +194,7 @@ Risk-reduction measures that preserve the dish:
 
 ---
 
-## 6. Synergistic Food Pairings
+## 6. Which vegetables help balance a rich pork belly meal?
 
 - **[Garlic](/en/posts/garlic-nutrition-benefits/):** The classic pairing with grilled pork belly. Allicin and other organosulfur compounds have shown inhibitory effects on heterocyclic amine formation and activation in laboratory studies, and garlic adds flavor without sodium.
 - **[Napa Cabbage](/en/posts/napa-cabbage-nutrition-benefits/):** Pork belly has no fiber at all. Cabbage — kimchi or fresh leaves used as wraps — supplies fiber, vitamin C and volume, letting you eat less meat for the same fullness.
@@ -210,7 +211,7 @@ Risk-reduction measures that preserve the dish:
 
 ---
 
-## 7. Bottom Line
+## 7. When does a different pork cut make more sense than belly?
 
 - Raw pork belly is **518 calories, 53 g fat and 9.3 g protein per 100 g**, with 19.3 g saturated fat.
 - The leaner Korean cut reads **372 calories and 13.9 g protein**; the cut specification, not the database, explains the gap.
@@ -218,6 +219,14 @@ Risk-reduction measures that preserve the dish:
 - Its real strengths are **thiamin (0.4 mg, 33% DV), B12 (0.84 µg, 35% DV), selenium and zinc**.
 - Grilling adds HCAs and PAHs; **moderate heat, frequent turning, no char** and garlic-heavy sides reduce the load.
 - Keep it to **100–150 g, once or twice a week**, and let vegetables and lean protein carry the rest of the week.
+
+## Which record and cooking chart apply to fresh pork belly?
+
+Fat and water loss can change what 100 g means after grilling. Use cooked weight when appropriate and judge doneness by temperature.
+
+- [USDA FoodData Central SR Legacy data (CSV ZIP): Pork, fresh, belly, raw (FDC 167812)](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+- [FoodSafety.gov: minimum internal cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [FoodSafety.gov: refrigerator and freezer storage charts](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
 
 <script type="application/ld+json">
 {
