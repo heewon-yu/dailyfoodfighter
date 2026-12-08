@@ -1,6 +1,16 @@
 // Original review IDs and locations checked against the property or a tourism authority.
 window.hanbamCatalogue = {
   channels: {
+    "Hahn's Tour 한스투어": 9520,
+    "Sweet한남": 178,
+    "디프다 Diphda": 3710,
+    "먹드림-mukdream": 1220,
+    "아이윌 I WILL": 1260,
+    "윤슬 여행": 3740,
+    "정원의 정원 JW": 2029,
+    "직트트래블 JIKT": 641,
+    "핑수밍": 266,
+    "하얀지니 - 5분 내 호텔, 신용카드 리뷰": 807,
     '또 떠나는 남자': 783000,
     '여락이들_': 534000,
     '꾸준 kkujun': 945000,
@@ -173,6 +183,7 @@ window.hanbamCatalogue = {
       review:'제주도 신상호텔ㅣ한겨울 수영가능한 인피니티 온수풀(머큐어앰배서더 제주)리뷰+귀염뽀짝 브이로그', channel:'지훈앤수정', id:'ubKeGiAtzY0', start:null,
       official:'https://all.accor.com/korea/index.ko.shtml',
       reviews: [
+        {review:"머큐어 앰배서더 제주 조식뷔페", channel:"먹드림-mukdream", id:"WTGbxG_Akz4", start:null},
         {review:"제주도 숙소 추천 머큐어 앰배서더 제주 호텔 인피티니풀 수영장", channel:"고미리레 여행&호텔 리뷰 전문 채널", id:"dKDFWQSWqbQ", start:null},
         {review:"제주도에서도 아코르플래티넘 | 머큐어제주 룸업그레이드 & 조식메뉴 & 야외수영장", channel:"냉바", id:"X76FcUeaDNQ", start:null},
       ]
@@ -329,7 +340,10 @@ window.hanbamCatalogue = {
     {
       name:"대구 메리어트 호텔", region:"대구", area:"대구 동구 동부로26길 6", kind:"호텔",
       review:"동대구 호텔 투숙과 맛집", channel:"돈캣 PL․EX", id:"oxSVTyaVJdE", start:null,
-      official:"https://www.marriott.com/ko/hotels/taemc-daegu-marriott-hotel/"
+      official:"https://www.marriott.com/ko/hotels/taemc-daegu-marriott-hotel/",
+      reviews: [
+        {review:"가성비는 최고였지만 조금씩 아쉬운 곳. 대구 유일한 메리어트 그룹 호텔. 대구 메리어트 호텔 후기", channel:"디프다 Diphda", id:"OvtnI6698Mw", start:null},
+      ]
     },
     {
       name:"엔포드호텔 청주", region:"충북", area:"충북 청주시 청원구 충청대로 114", kind:"호텔",
@@ -422,6 +436,7 @@ window.hanbamCatalogue = {
       review:"한강 전망 객실 리뷰", channel:"또 떠나는 남자", id:"J-80XPTT0zY", start:null,
       official:"https://www.hotelnaruseoul.com/en/contact-us/",
       reviews: [
+        {review:"마포역 호텔 나루 서울 엠갤러리 라운지 앤 데크 20층 한강뷰 생일 뷰런치", channel:"Sweet한남", id:"CYAlQiUzlac", start:null},
         {review:"수영장과 조식 후기", channel:"돈캣 PL․EX", id:"fk5D2_1ghx8", start:null},
         {review:"한강 전망 호텔 투숙기", channel:"우아블(우아한 테이블)", id:"pNpVHCv846w", start:64}
       ]
@@ -451,6 +466,7 @@ window.hanbamCatalogue = {
       review:"드림타워 호텔 투숙 리뷰", channel:"돈캣 PL․EX", id:"NQbEkRkaBHg", start:null,
       official:"https://www.hyatt.com/grand-hyatt/ko-KR/cjugh-grand-hyatt-jeju/hotel-info",
       reviews: [
+        {review:"호캉스의 정석 그랜드하얏트 제주｜제대로 즐길 수 있는 일곱가지 방법", channel:"윤슬 여행", id:"e35jowpzZyg", start:null},
         {review:"드림타워 호텔 방문 리뷰", channel:"호텔사장 기먼성", id:"YJXoU_mNSIQ", start:null}
       , {review:"[제주도 호텔 추천] 그랜드하얏트 제주 3박 4일 자세한 후기 (킹룸 오션뷰 19층 / 수영장 / 룸서비스 조식 / 포차 / 피트니스 / 오락실)", channel:"리뷰남 창수 Review Man", id:"BfslldqKSd8", start:null}]
     },
@@ -469,6 +485,7 @@ window.hanbamCatalogue = {
       official:"https://www.shillahotels.com/ko/theshilla/seoul/index.do"
     ,
       reviews: [
+        {review:"서울 신라 호텔 라운지｜애프터눈 티부터 해피아워, 조식까지 완벽한 하루", channel:"Hahn's Tour 한스투어", id:"kZT86FO2Jjw", start:null},
         {review:"객실 예약하면 밥을 네 번 준다고 해서 갔더니... 서울 신라호텔 솔직 후기", channel:"또 떠나는 남자", id:"afjqm87ySL8", start:null}
       ]
     },
@@ -477,6 +494,7 @@ window.hanbamCatalogue = {
       review:"롯데월드타워 호텔 리뷰", channel:"호텔사장 기먼성", id:"SkTnKEU1zUg", start:null,
       official:"https://app.lottehotel.com/seoul-signiel/ko/about/location",
       reviews: [
+        {review:"시그니엘 서울 더 라운지｜퍼프룸X치즈룸 월드타워점", channel:"아이윌 I WILL", id:"UsDR7FvDCL4", start:null},
         {review:"99층 한강 전망 프리미어 더블룸 후기", channel:"손놈 : 셀카없는 항공 호텔리뷰", id:"wIx6SYb6bFs", start:null}
       ]
     },
@@ -493,6 +511,7 @@ window.hanbamCatalogue = {
       review:"레스트리 호텔동 S25 객실과 온천", channel:"돈캣 PL․EX", id:"zbfUACBdVMc", start:134,
       official:"https://resom.co.kr/restree/room/room_detail.asp?page=4&rmid=s25",
       reviews: [
+        {review:"가을 순삭 제천 레스트리 리솜 스파 힐링, 주변 맛집", channel:"정원의 정원 JW", id:"yUZcRHV5y4U", start:null},
         {review:"제천 레스트리 객실 투어", channel:"탤스테이 호텔&여행", id:"GI7EWhG0xsY", start:54}
       ]
     },
@@ -616,6 +635,7 @@ window.hanbamCatalogue = {
       official:"https://www.p-city.com/front/contents/pcity/location"
     ,
       reviews: [
+        {review:"영종도 당일치기 브이로그｜파라다이스시티 vs 인스파이어호텔 크리스마스 명소", channel:"핑수밍", id:"m32HHTYFOKM", start:null},
         {review:"인천 일등 호텔 | 파라다이스시티 인천 리뷰", channel:"호텔사장 기먼성", id:"nJ5wm8GPg3Y", start:null}
       ]
     },
@@ -631,7 +651,10 @@ window.hanbamCatalogue = {
     {
       name:"세인트 더 스위트 양양", region:"강원", area:"강원 양양군 강현면 일출로 31-20", kind:"호텔",
       review:"양양 호텔 객실 리뷰 · 운영자 제작", channel:"호텔사장 기먼성", id:"64ADSXMcyrQ", start:null,
-      official:"https://www.stthesuiteyy.co.kr/"
+      official:"https://www.stthesuiteyy.co.kr/",
+      reviews: [
+        {review:"쉬운일이 어디있어 될때까지 존버하는거야 | 세인트더스위트 양양", channel:"호텔사장 기먼성", id:"ncJiAZeqpnA", start:null},
+      ]
     },
     {
       name:"켄싱턴리조트 경주", region:"경북", area:"경북 경주시 보문로 182-29", kind:"리조트",
@@ -679,6 +702,7 @@ window.hanbamCatalogue = {
       review:"이태원 호텔 리뉴얼 후 투숙기", channel:"또 떠나는 남자", id:"UydR-v_hCGc", start:null,
       official:"https://mondrianhotels.com/seoul-itaewon/",
       reviews: [
+        {review:"몬드리안 서울 이태원 - 총평", channel:"하얀지니 - 5분 내 호텔, 신용카드 리뷰", id:"GEBKSAwlunI", start:null},
         {review:"몬드리안 이태원 방문 리뷰", channel:"호텔사장 기먼성", id:"8gMULOZB3QU", start:null}
       , {review:"이런 호텔 만들어줘서 진짜 감사합니다 엉엉...😭/ 몬드리안 서울 이태원 솔직 리뷰!", channel:"프레스티지고릴라", id:"1z2xqtt7RFw", start:null}]
     },
@@ -1368,6 +1392,7 @@ window.hanbamCatalogue = {
       official:"https://josunhotel.com/hotel/westinBusan.do"
     ,
       reviews: [
+        {review:"웨스틴 조선 부산, 바다를 품은 클래식한 휴식｜객실부터 수영장, 조식까지", channel:"Hahn's Tour 한스투어", id:"84-1sG4S368", start:null},
         {review:"뷰 하나로 끝났다 | 웨스틴조선 부산 솔직 후기", channel:"시영웨이 | 솔직한 가족 브이로그", id:"keV7HSW0CgU", start:null}
       ]
     },
@@ -1445,6 +1470,7 @@ window.hanbamCatalogue = {
       official:"https://www.shillahotels.com/ko/theshilla/jeju/index.do"
     ,
       reviews: [
+        {review:"제주신라호텔 코너 스위트, 나가기 싫은 이유", channel:"직트트래블 JIKT", id:"BLDRCR22_RU", start:null},
         {review:"제주도 1등 호텔이었는데... 요즘 말 많은 제주 신라호텔 후기", channel:"제주에디 Jeju Eddy", id:"GhxrjQ-RT_8", start:null}
       ]
     },
@@ -1456,7 +1482,10 @@ window.hanbamCatalogue = {
     {
       name:"파르나스 호텔 제주", region:"제주", area:"제주 서귀포시 중문관광로72번길 100", kind:"호텔",
       review:"일반 객실과 스위트 투숙 후기", channel:"또 떠나는 남자", id:"qcHAmQ4fQA4", start:251,
-      official:"https://www.parnashoteljeju.com/"
+      official:"https://www.parnashoteljeju.com/",
+      reviews: [
+        {review:"파르나스 호텔 제주 콘페티 런치뷔페", channel:"먹드림-mukdream", id:"8iOGg-mRLoc", start:null},
+      ]
     },
     {
       name:"제주썬호텔", region:"제주", area:"제주 제주시 삼무로 67", kind:"호텔",
@@ -1577,6 +1606,16 @@ window.hanbamCatalogue = {
       name:"명암산채건강마을", region:"충북", area:"충북 제천시 봉양읍 명암로 574", kind:"펜션",
       review:"농촌휴양마을 4인실부터 20인실까지", channel:"파파트래블", id:"thFbBHzFluA", start:82,
       official:"https://tour.jecheon.go.kr/tour/base/tour/contents/view?clturCntntsNo=265&menuLevel=3&menuNo=60"
+    },
+    {
+      name:"신라스테이 역삼", region:"서울", area:"서울 강남구 언주로 517", kind:"호텔",
+      review:"20만원 초반에 숙박에 조식과 곰인형까지! 3만원대 석식 뷔페｜신라스테이 역삼", channel:"Hahn's Tour 한스투어", id:"si8vZcGQP-0", start:null,
+      official:"https://www.shillastay.com/"
+    },
+    {
+      name:"이비스 앰배서더 서울 명동", region:"서울", area:"서울 중구 남대문로 78", kind:"호텔",
+      review:"이비스 앰배서더 서울 명동 - 부대시설", channel:"하얀지니 - 5분 내 호텔, 신용카드 리뷰", id:"_W7-oJseAXA", start:null,
+      official:"https://all.accor.com/korea/index.ko.shtml"
     }
   ]
 };

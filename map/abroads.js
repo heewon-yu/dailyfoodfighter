@@ -593,6 +593,7 @@ window.abroadCatalogue = {
       review:"도쿄에서 가장 비싼 호텔 리뷰", channel:"또 떠나는 남자", id:"f1i8Yu0ima8", start:null,
       official:"https://www.aman.com/",
       reviews: [
+        {review:"1박 300만원 제니 픽 아만 도쿄, 4만원에 즐기는 법", channel:"느스너 NSNER", id:"S6R1A7RmCtM", start:null},
         {review:"도쿄에서 제일 좋다는 호텔, 아만 도쿄를 가봤습니다 Aman Tokyo - 부부탐정…", channel:"부부탐정 Heart to heart", id:"TKgGtLGCeW8", start:null},
         {review:"도쿄에서 가장 비싼 호텔 아만도쿄 솔직 리뷰", channel:"에리카바운스 erikabounce", id:"8Q7g6Wekki8", start:null},
         {review:"1박 800만원 아만도쿄 그랜드스위트 나의 7번째 아만", channel:"혜제니 hyejenny", id:"fl8tMWTwWq4", start:null},
@@ -651,7 +652,9 @@ window.abroadCatalogue = {
       name:"호시노야 오키나와", category:"hotel", region:"일본", area:"일본 오키나와", kind:"하이엔드·독립",
       review:"오키나와 리조트 리뷰", channel:"또 떠나는 남자", id:"fqBt6aViGcs", start:null,
       official:"https://hoshinoresorts.com/",
-      reviews: []
+      reviews: [
+        {review:"부모님 모시고 가면 200% 좋아하는 곳｜호시노야 오키나와 24시간 온수풀 객실 소개", channel:"유럽엄빠", id:"5hPdFKup4QQ", start:null},
+      ]
     },
     {
       name:"포시즌스 교토", category:"hotel", region:"일본", area:"일본 교토", kind:"하이엔드·독립",
@@ -776,6 +779,7 @@ window.abroadCatalogue = {
       review:"대만 최고급 호텔 리뷰", channel:"또 떠나는 남자", id:"b2Mi-R_Chhg", start:null,
       official:"https://www.mandarinoriental.com/",
       reviews: [
+        {review:"생일 선물로 예약한 대만 최고의 호텔, 하루 만에 환불했습니다｜만다린 오리엔탈 타이베이", channel:"위즈니", id:"4roW-6ACp5w", start:null},
         {review:"taipei hotel 만다린 오리엔탈 타이베이 호텔 대만에서 가장 좋은 호텔 근처…", channel:"원속보", id:"5lf5pvbTU7w", start:null},
         {review:"Mandarin Oriental Taipei 타이베이 최고 럭셔리 호텔 브이로그 |…", channel:"여행영상 주혁TV", id:"nkBabMVRnps", start:null},
       ]
@@ -1188,7 +1192,6 @@ window.abroadCatalogue = {
         {review:"이게 20만 원대 후쿠오카 그랜드 하얏트 하카타 호텔 조식부터 라운지까지 털어보자", channel:"마키짱", id:"fp5ZRZwgRVs", start:null},
         {review:"그랜드 하얏트 후쿠오카 호텔 소개 ㅣ9개월 아기랑 후쿠오카 여행 숙소 추천", channel:"가든리", id:"43z0tV5f0DE", start:null},
         {review:"조식부터 스시 주는 대박 미친 호텔 그랜드 하얏트 후쿠오카 | 술 취해서 일본인 술…", channel:"프로출장러 앤하우스티비 AnHouseTV", id:"BAPZptNawJI", start:null},
-        {review:"딸이랑 후쿠오카 1박 2일 일본 그랜드 하얏트 호텔", channel:"치치원", id:"Tzrsg_7X8JI", start:null},
       ]
     },
     {
@@ -1479,6 +1482,7 @@ window.abroadCatalogue = {
       review:"The Ritz-Carlton Kyoto, Japan | 리츠칼튼 교토, 일본 호텔…", channel:"프로출장러 앤하우스티비 AnHouseTV", id:"1__KvQ4es1E", start:null,
       official:"https://www.ritzcarlton.com/",
       reviews: [
+        {review:"리츠칼튼 교토의 가을 단풍은 과연 어떨까?", channel:"화송", id:"U040ueSQahg", start:null},
         {review:"리츠칼튼 교토 피에르에르메 는 무엇이 특별한가", channel:"병철이형", id:"FeXoNLQ0NHA", start:null},
       ]
     },
@@ -2326,6 +2330,7 @@ window.abroadCatalogue = {
       review:"그냥 호캉스인 줄 알았는데 자누 도쿄에서 눈물핑", channel:"김습습Double Soup", id:"mw3NW81uhGk", start:null,
       official:"https://www.aman.com/janu/",
       reviews: [
+        {review:"1박 350만원 자누 도쿄 방문기", channel:"혜제니 hyejenny", id:"lVKRUQWyqcs", start:null},
         {review:"찐친이랑 1박에 600만원 도쿄 호캉스", channel:"야노시호 YanoShiho", id:"l9WjDlaQSaI", start:null},
         {review:"도쿄 타워를 감상하기 가장 좋은 호텔, 자누 도쿄 Janu Tokyo - 부부탐정 …", channel:"부부탐정 Heart to heart", id:"iew-B4QVkKk", start:null},
         {review:"1박에 무려 450만원대 근데 퀄리티가...故 이건희 회장의 단골 스키야키 집은 어…", channel:"로로트립", id:"15jYRgPkMtM", start:null},
@@ -2437,6 +2442,7 @@ window.abroadCatalogue = {
       review:"콘래드 방콕 - 방콕 도심속의 휴양지, 수영장에 진심인 호텔", channel:"여행과 음악 Travel and Music", id:"GWBqSRex7Z8", start:null,
       official:"https://www.hilton.com/conrad/",
       reviews: [
+        {review:"방콕에서 호텔에 머무는 시간까지 즐기고 싶다면｜콘래드 방콕", channel:"보딩패스 : 여행의 설렘", id:"YmOIaYwWC3E", start:null},
         {review:"콘래드 방콕 호텔이 인기 있는 이유", channel:"한나가", id:"53sz2ip8E8M", start:null},
         {review:"Conrad Bangkok 호텔 리뷰 | 객실 · 조식 · 수영장 · 키즈 놀이터 …", channel:"고고월드", id:"9pu_Zpy85ZU", start:null},
         {review:"콘래드 방콕 20240531", channel:"바둑이와 뽀삐", id:"tk-FBVxc-80", start:null},
