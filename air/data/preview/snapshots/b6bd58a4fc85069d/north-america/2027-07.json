@@ -12246,13 +12246,13 @@
       "destination": "SEA",
       "departure_date": "2027-07-04",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T08:49:31.929Z"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T08:18:43.375Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -19946,13 +19946,13 @@
       "destination": "ICN",
       "departure_date": "2027-07-31",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T08:49:39.140Z"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T08:15:10.475Z"
     },
     {
       "program": "KE_SKYPASS",
