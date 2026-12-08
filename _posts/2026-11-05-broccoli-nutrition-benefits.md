@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "브로콜리 효능과 칼로리, 데치는 시간이 영양을 가른다"
+title: "브로콜리 데치는 시간이 설포라판을 가른다"
 date: 2026-11-05 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [항산화, 조리·보관]

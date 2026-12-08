@@ -1,7 +1,7 @@
 ---
 layout: post
 lang: en
-title: "{English Food Name} Benefits, Calories & {Key Point}"  # 2026-12-06 rule: lead with the real search keywords (Benefits / Calories / Nutrition), then one short specific hook. No character cap; drop filler. e.g. `Onion Benefits, Calories & Raw vs Cooked`, `Quail Egg Benefits, Calories & Boiling Time`. For listicle guides use the topic query itself (`10 Low-GI Foods That Lower Blood Sugar`).
+title: "{Food Name} {own search point}"  # 2026-12-09 rule: lead with the ingredient, then the point people actually search (storage, prep, cut/variety, cooking difference, key nutrient, caution) — different for every ingredient. No repeated `Benefits, Calories` / `Calories, Benefits` bundles. Keep it short and specific. e.g. `Chicken Breast: What Temperature Keeps It Juicy`, `Salted vs Fresh Hairtail: A 20x Sodium Gap`, `Quail Eggs: 3 vs 4 Minutes`. For listicle guides use the topic query itself (`10 Low-GI Foods That Lower Blood Sugar`).
 date: YYYY-MM-DD 00:00:00 +0900
 last_modified_at: YYYY-MM-DD HH:MM:SS +0900   # update on revision (dateModified, last reviewed)
 category: "{Fruits | Vegetables | Meat | Seafood}"

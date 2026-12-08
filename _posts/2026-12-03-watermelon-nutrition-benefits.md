@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "수박 칼로리와 효능, 고르는 법"
+title: "수박 고르는 법, 소리보다 꼭지와 반점"
 date: 2026-12-03 07:20:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "과일"
 lang: ko
 tags: [항산화, 조리·보관]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "서리태 효능과 칼로리, 불리는 법과 단백질"
+title: "서리태 불리는 법과 검은콩 안토시아닌"
 date: 2026-11-24 07:42:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류·단백질"
 tags: [고단백, 항산화]

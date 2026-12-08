@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "갈치 칼로리와 효능, 바삭하게 굽는 법"
+title: "은갈치와 먹갈치, 나트륨 20배 차이"
 date: 2026-12-02 07:30:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "수산물"
 lang: ko
 tags: [고단백, 조리·보관]

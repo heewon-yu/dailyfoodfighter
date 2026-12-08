@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "전복 효능과 칼로리, 손질과 삶는 시간"
+title: "전복 손질이 절반, 타우린 지키는 데치기"
 date: 2026-11-15 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [면역·피로, 간건강]

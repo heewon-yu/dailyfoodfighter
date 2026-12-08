@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "광어 칼로리와 효능, 회와 구이 중 어느 쪽이 나을까"
+title: "광어 회와 구이, 어느 쪽이 나을까"
 date: 2026-12-09 05:45:00 +0900
-last_modified_at: 2026-12-09 06:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [고단백, 식품안전]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "멸치 칼로리와 효능, 육수 내는 법과 칼슘"
+title: "멸치 육수 내는 법, 칼슘은 국물로 안 나온다"
 date: 2026-11-19 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [비타민·미네랄, 조리·보관]

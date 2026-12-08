@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "망고 칼로리와 효능, 익히는 법과 당도"
+title: "망고는 색이 아니라 손으로 익었는지 본다"
 date: 2026-12-02 00:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "과일"
 lang: ko
 tags: [조리·보관, 혈당관리]

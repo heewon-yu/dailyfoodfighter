@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "파인애플 칼로리와 효능, 연육 효과의 이유"
+title: "파인애플 연육, 20분이면 충분한 까닭"
 date: 2026-11-30 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "과일"
 lang: ko
 tags: [조리·보관, 비타민·미네랄]

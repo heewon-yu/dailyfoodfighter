@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "체리 효능과 칼로리, 수면에 도움이 되는 이유"
+title: "체리 수면 효과, 근거는 어디까지일까"
 date: 2026-11-16 22:42:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [뇌·수면, 항산화]

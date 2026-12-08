@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "목살 칼로리와 단백질, 삼겹살 대신 쓰는 이유"
+title: "목살과 삼겹살 같은 150g, 열량 차이"
 date: 2026-11-28 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "육류·단백질"
 lang: ko
 tags: [고단백, 조리·보관]

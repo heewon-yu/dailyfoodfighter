@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "청경채 칼로리와 효능, 볶는 순서와 영양"
+title: "청경채 볶는 순서와 칼슘 105mg"
 date: 2026-12-02 07:20:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "채소"
 lang: ko
 tags: [비타민·미네랄, 조리·보관]

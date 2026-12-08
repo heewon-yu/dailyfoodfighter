@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "유자차 칼로리와 효능, 당 줄이는 법"
+title: "유자차 한 잔 당 함량, 줄여 마시는 법"
 date: 2026-11-22 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [비타민·미네랄, 조리·보관]

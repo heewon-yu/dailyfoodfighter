@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "오리고기 칼로리와 효능, 껍질 벗기면 달라진다"
+title: "오리고기 껍질을 벗기면 지방이 얼마나 줄까"
 date: 2026-11-22 07:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류·단백질"
 tags: [고단백, 혈관건강]

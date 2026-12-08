@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "꽃게 칼로리와 효능, 게장 짜지 않게 먹는 법"
+title: "꽃게 게장, 짜지 않게 먹는 양과 주의"
 date: 2026-11-23 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [한식, 고단백]

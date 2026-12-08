@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "사골 칼로리와 효능, 맑게 우리는 법과 단백질"
+title: "사골 12시간과 24시간, 국물이 달라지는 지점"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [한식, 조리·보관]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "다시마 칼로리와 효능, 육수 내는 법과 요오드"
+title: "다시마 육수 우리는 시간과 요오드 상한"
 date: 2026-11-25 07:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [비타민·미네랄, 조리·보관]

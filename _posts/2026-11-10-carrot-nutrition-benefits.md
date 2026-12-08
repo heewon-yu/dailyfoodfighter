@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "당근 칼로리와 효능, 익혀 먹으면 흡수되는 베타카로틴"
+title: "당근 베타카로틴, 기름에 볶아야 하는 까닭"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [항산화, 조리·보관]

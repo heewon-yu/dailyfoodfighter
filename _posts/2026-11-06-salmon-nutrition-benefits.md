@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "연어 칼로리와 오메가3, 훈제와 생연어 영양 차이"
+title: "연어 훈제·생연어·통조림, 오메가3 비교"
 date: 2026-11-06 18:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [혈관건강, 뇌·수면]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "배추 칼로리와 효능, 하루에 몇 장이 적당할까"
+title: "배추 하루 몇 장, 김치 나트륨까지 계산"
 date: 2026-11-17 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [비타민·미네랄, 한식]

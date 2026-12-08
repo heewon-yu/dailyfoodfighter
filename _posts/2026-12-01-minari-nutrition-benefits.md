@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "미나리 효능과 칼로리, 데치는 법"
+title: "미나리 데치는 30초, 그 이상은 왜 안 될까"
 date: 2026-12-01 07:38:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "채소"
 lang: ko
 tags: [비타민·미네랄, 조리·보관]

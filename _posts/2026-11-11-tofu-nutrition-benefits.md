@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "두부 칼로리와 단백질, 반 모·한 모 기준 정리"
+title: "두부 반 모와 한 모, 단백질 얼마나 될까"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 비타민·미네랄]

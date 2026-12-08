@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "비트 효능과 칼로리, 혈압에 좋은 이유와 먹는 법"
+title: "비트 질산염이 혈압에 미치는 영향과 옥살산"
 date: 2026-11-15 15:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [혈관건강, 비타민·미네랄]

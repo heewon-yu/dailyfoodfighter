@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "렌틸콩 칼로리와 단백질, 삶는 시간과 식이섬유"
+title: "렌틸콩 불려야 할까, 삶는 시간과 팽만감"
 date: 2026-11-15 15:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 혈당관리]

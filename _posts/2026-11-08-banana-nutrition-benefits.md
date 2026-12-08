@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "바나나 칼로리와 효능, 숙성도에 따라 달라지는 당"
+title: "바나나 초록색과 노란색, 언제 먹어야 GI가 낮을까"
 date: 2026-11-08 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [혈당관리, 장건강]

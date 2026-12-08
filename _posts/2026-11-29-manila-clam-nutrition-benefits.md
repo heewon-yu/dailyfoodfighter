@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "바지락 칼로리와 효능, 해감하는 법"
+title: "바지락 해감이 안 되는 이유와 6단계"
 date: 2026-11-29 07:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "수산물·해조류"
 lang: ko
 tags: [조리·보관, 식품안전]

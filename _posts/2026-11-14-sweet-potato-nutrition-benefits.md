@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "고구마 칼로리와 효능, 생것과 군것의 차이"
+title: "고구마 삶기와 굽기, 저항전분 차이"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [혈당관리, 항산화]

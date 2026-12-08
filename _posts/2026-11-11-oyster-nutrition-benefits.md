@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "굴 효능과 칼로리, 아연 하루 권장량과 주의점"
+title: "굴 생으로 먹어도 될까, 노로바이러스 기준"
 date: 2026-11-11 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [간건강, 비타민·미네랄]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "양배추 효능과 칼로리, 위 건강에 좋은 이유"
+title: "양배추 비타민U, 위 건강에 좋다는 근거"
 date: 2026-11-12 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [항산화, 비타민·미네랄]

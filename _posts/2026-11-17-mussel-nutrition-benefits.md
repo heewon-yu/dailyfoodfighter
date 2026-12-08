@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "홍합 효능과 칼로리, 철분 함량과 주의점"
+title: "홍합 철분, 많이 먹으면 안 되는 사람"
 date: 2026-11-17 08:04:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [비타민·미네랄, 면역·피로]

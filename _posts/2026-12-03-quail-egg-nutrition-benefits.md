@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "메추리알 칼로리와 단백질, 삶는 시간"
+title: "메추리알 삶는 시간, 3분과 4분 사이"
 date: 2026-12-03 07:20:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "육류"
 lang: ko
 tags: [고단백, 비타민·미네랄]

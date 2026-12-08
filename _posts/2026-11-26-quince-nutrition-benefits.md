@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "모과 효능과 칼로리, 생으로 못 먹는 이유"
+title: "모과 생으로 못 먹는 이유와 차로 우리는 법"
 date: 2026-11-26 07:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [비타민·미네랄, 조리·보관]

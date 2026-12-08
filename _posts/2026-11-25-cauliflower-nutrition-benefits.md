@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "콜리플라워 칼로리와 효능, 삶는 법과 영양"
+title: "콜리플라워는 삶는 시간에 따라 영양이 달라진다"
 date: 2026-11-25 07:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [항산화, 조리·보관]

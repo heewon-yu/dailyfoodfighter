@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "석류 효능과 칼로리, 석류즙과 생과일 영양 차이"
+title: "석류 즙과 알갱이, 어느 쪽이 흡수가 좋을까"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [항산화, 장건강]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "계란 칼로리와 단백질, 1개·2개·3개 기준 정리"
+title: "계란 반숙과 완숙, 삶는 시간별 흡수율"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 조리·보관]

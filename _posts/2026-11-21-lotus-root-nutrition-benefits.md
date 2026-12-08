@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "연근 효능과 칼로리, 데치는 법"
+title: "연근 데치는 시간, 남은 연근은 어떻게 보관할까"
 date: 2026-11-21 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [장건강, 조리·보관]

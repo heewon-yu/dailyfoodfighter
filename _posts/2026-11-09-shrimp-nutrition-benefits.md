@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "새우 칼로리와 효능, 콜레스테롤 걱정과 아연"
+title: "새우 머리와 껍질, 콜레스테롤 걱정은 어디까지"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [고단백, 비타민·미네랄]

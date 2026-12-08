@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "콩물 만드는 법과 칼로리, 생콩을 갈면 안 되는 이유"
+title: "콩물 만드는 법, 생콩을 갈면 안 되는 이유"
 date: 2026-12-05 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류·단백질"
 tags: [고단백, 조리·보관]

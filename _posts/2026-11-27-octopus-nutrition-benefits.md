@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "문어 칼로리와 효능, 삶는 법과 단백질"
+title: "문어 삶는 시간, 데치면 열량이 두 배"
 date: 2026-11-27 08:05:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [고단백, 조리·보관]

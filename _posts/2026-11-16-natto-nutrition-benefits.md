@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "낫토 효능과 칼로리, 제대로 먹는 법"
+title: "낫토 먹는 양과 조합, 와파린 복용자는 주의"
 date: 2026-11-16 22:38:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [비타민·미네랄, 장건강]

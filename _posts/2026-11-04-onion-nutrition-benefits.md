@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "양파 효능과 칼로리, 생으로 먹을까 볶아 먹을까"
+title: "양파 생으로 먹을까 볶을까, 퀘르세틴 기준"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [항산화, 조리·보관]

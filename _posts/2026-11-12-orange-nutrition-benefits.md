@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "오렌지 칼로리와 효능, 생과일과 주스 영양 차이"
+title: "오렌지 생과와 주스, 식이섬유와 당 차이"
 date: 2026-11-12 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [혈관건강, 비타민·미네랄]

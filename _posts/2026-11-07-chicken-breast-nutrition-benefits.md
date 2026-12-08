@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "닭가슴살 칼로리와 단백질, 삶는 법과 영양 손실"
+title: "닭가슴살은 몇 도에서 삶아야 부드러울까"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 체중관리]

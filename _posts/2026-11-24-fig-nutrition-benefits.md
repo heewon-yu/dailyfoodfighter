@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "무화과 효능과 칼로리, 변비에 좋은 이유"
+title: "무화과 변비에 좋은 이유와 보관 기간"
 date: 2026-11-24 07:40:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [장건강, 항산화]

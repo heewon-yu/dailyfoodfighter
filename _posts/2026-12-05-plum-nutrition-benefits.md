@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "건자두 효능과 칼로리, 변비에 좋은 이유"
+title: "건자두 하루 몇 알, 변비에 듣는 까닭"
 date: 2026-12-05 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [장건강, 조리·보관]

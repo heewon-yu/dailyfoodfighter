@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "포도 칼로리와 효능, 하루 적당량"
+title: "포도 씻어서 보관하면 안 되는 이유와 적당량"
 date: 2026-11-20 06:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [항산화, 혈당관리]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "아스파라거스 효능과 칼로리, 영양성분과 먹는 법"
+title: "아스파라거스 조리 손실, 영양 지키는 순서"
 date: 2026-11-16 22:46:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [비타민·미네랄, 장건강]

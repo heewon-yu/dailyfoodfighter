@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "참외 칼로리와 효능, 씨와 껍질을 버리지 말아야 하는 이유"
+title: "참외 껍질과 씨, 버려야 할까 남겨야 할까"
 date: 2026-12-08 05:00:00 +0900
-last_modified_at: 2026-12-08 06:05:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [항산화, 조리·보관]

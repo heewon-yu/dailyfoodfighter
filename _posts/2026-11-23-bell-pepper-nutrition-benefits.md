@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "파프리카 칼로리와 효능, 고르는 법과 비타민C"
+title: "파프리카 색깔별 비타민C, 고르는 기준"
 date: 2026-11-23 07:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [비타민·미네랄, 항산화]

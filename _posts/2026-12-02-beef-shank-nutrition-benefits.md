@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "사태 칼로리와 단백질, 삶는 시간"
+title: "사태 삶는 시간, 30분이 질긴 고기를 만든다"
 date: 2026-12-02 00:05:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "육류"
 lang: ko
 tags: [고단백, 한식]

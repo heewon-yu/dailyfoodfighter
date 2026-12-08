@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "배 칼로리와 효능, 배즙 하루 섭취량"
+title: "배즙 하루 섭취량, 많이 마시면 생기는 일"
 date: 2026-11-18 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [장건강, 조리·보관]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "우엉 효능과 칼로리, 갈변 막는 법"
+title: "우엉 갈변, 물과 식초물 중 무엇이 나을까"
 date: 2026-12-04 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [장건강, 조리·보관]

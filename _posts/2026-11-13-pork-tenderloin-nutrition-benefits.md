@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "돼지고기 안심 칼로리와 단백질, 굽는 법과 티아민"
+title: "돼지고기 안심, 닭가슴살과 다른 점 4가지"
 date: 2026-11-13 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 면역·피로]

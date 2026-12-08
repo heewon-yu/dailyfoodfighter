@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "병아리콩 효능과 칼로리, 불리는 법과 단백질"
+title: "병아리콩 불리는 시간, 소화율 높이는 법"
 date: 2026-11-15 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 혈당관리]

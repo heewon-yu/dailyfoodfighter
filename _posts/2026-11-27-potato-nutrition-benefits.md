@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "감자 칼로리와 효능, 식히면 달라지는 전분"
+title: "감자를 식히면 저항전분이 늘어나는 이유"
 date: 2026-11-27 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [혈당관리, 조리·보관]

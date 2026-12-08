@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "삼겹살 칼로리와 단백질, 굽는 법과 기름 제거"
+title: "삼겹살 기름 빼는 순서, 굽기 온도와 시간"
 date: 2026-11-20 06:10:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류·단백질"
 tags: [혈관건강, 조리·보관]

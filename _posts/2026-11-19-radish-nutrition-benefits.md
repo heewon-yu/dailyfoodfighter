@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "무 효능과 칼로리, 무즙이 기침에 좋은 이유"
+title: "무즙 기침 효과의 근거와 하루 먹는 분량"
 date: 2026-11-19 07:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [비타민·미네랄, 조리·보관]

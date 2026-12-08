@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "소고기 등심 칼로리와 단백질, 헴철 흡수까지"
+title: "소고기 등심 굽기 정도와 헴철 흡수 차이"
 date: 2026-11-06 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 비타민·미네랄]

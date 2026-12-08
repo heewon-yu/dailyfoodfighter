@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "키위 효능과 칼로리, 변비에 좋은 이유"
+title: "키위 껍질째 먹기, 세척법과 변비 주의"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [비타민·미네랄, 장건강]

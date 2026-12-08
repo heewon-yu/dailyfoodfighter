@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "양고기 칼로리와 효능, 냄새 잡는 법"
+title: "양고기 냄새 잡는 순서, 재우기보다 먼저"
 date: 2026-11-30 07:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "육류·단백질"
 lang: ko
 tags: [고단백, 조리·보관]

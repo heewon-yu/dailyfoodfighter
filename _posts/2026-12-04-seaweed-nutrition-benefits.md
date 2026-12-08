@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "미역 효능과 칼로리, 불리면 무게가 10배가 된다"
+title: "미역 불리는 시간, 5g이 50g 되는 원리"
 date: 2026-12-04 07:35:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [비타민·미네랄, 한식]

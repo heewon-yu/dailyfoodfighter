@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "닭다리살 칼로리와 단백질, 껍질에 따라 달라진다"
+title: "닭다리살 껍질, 벗기면 지방 얼마나 줄까"
 date: 2026-11-18 07:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "육류"
 tags: [고단백, 식품안전]

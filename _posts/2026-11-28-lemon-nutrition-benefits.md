@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "레몬 효능과 칼로리, 즙만 짜면 손해인 이유"
+title: "레몬 즙만 짜면 버리는 영양과 보관법"
 date: 2026-11-28 07:40:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [비타민·미네랄, 조리·보관]

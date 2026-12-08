@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "마늘 효능과 칼로리, 으깨서 두면 달라지는 성분"
+title: "마늘 으깨서 10분, 알리신이 생기는 원리"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [혈관건강, 항산화]

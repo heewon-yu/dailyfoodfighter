@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "케일 효능과 칼로리, 데치는 법과 비타민K"
+title: "케일 생식과 익힘, 옥살산은 얼마나 줄까"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "채소"
 tags: [항산화, 비타민·미네랄]

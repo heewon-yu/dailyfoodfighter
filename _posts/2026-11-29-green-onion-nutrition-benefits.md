@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "대파 칼로리와 효능, 향 살리는 법과 비타민K"
+title: "대파 향 살리는 법, 흰 줄기와 잎 쓰임"
 date: 2026-11-29 07:20:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "채소·야채"
 lang: ko
 tags: [조리·보관, 비타민·미네랄]

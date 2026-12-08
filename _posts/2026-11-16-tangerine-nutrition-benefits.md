@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "귤 칼로리와 효능, 하루에 몇 개가 적당할까"
+title: "귤 하루 몇 개, 당뇨 기준으로 계산"
 date: 2026-11-16 22:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [비타민·미네랄, 항산화]

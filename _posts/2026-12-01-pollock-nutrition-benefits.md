@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "황태 효능과 칼로리, 해장국 끓이는 법"
+title: "황태 불리는 시간과 국물 맑게 내는 순서"
 date: 2026-12-01 07:52:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 category: "수산물"
 lang: ko
 tags: [고단백, 한식]

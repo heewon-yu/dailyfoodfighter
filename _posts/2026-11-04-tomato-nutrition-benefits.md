@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "토마토 칼로리와 효능, 익혀 먹으면 달라지는 영양"
+title: "토마토 생으로 먹기와 익혀 먹기, 라이코펜 차이"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [항산화, 조리·보관]

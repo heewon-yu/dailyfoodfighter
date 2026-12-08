@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "아보카도 칼로리와 효능, 후숙과 먹는 양"
+title: "아보카도 후숙 판별, 언제 먹으면 좋을까"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [혈관건강, 조리·보관]

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "김 칼로리와 효능, 요오드 과다 섭취 주의"
+title: "김 요오드 과다 섭취, 피해야 하는 사람"
 date: 2026-11-16 22:50:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [비타민·미네랄, 식품안전]

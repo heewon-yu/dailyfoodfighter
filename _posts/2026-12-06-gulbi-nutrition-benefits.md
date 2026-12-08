@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "굴비 보관법과 칼로리, 받은 날 할 일"
+title: "굴비 보관, 받은 날 소분하고 냉동하는 순서"
 date: 2026-12-06 06:05:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "수산물"
 tags: [조리·보관, 식품안전]

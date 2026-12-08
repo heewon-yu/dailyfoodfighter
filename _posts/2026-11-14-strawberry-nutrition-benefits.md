@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "딸기 칼로리와 효능, 씻는 법이 영양을 지킨다"
+title: "딸기 씻는 법, 비타민C 손실 줄이는 순서"
 date: 2026-11-14 08:00:00 +0900
-last_modified_at: 2026-12-06 12:40:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [항산화, 비타민·미네랄]

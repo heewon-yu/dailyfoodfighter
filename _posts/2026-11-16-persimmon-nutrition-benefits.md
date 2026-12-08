@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "감 칼로리와 효능, 변비 논란 정리"
+title: "감 먹으면 변비? 떫은감과 단감의 차이"
 date: 2026-11-16 22:34:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-09 06:49:59 +0900
 lang: ko
 category: "과일"
 tags: [장건강, 항산화]
