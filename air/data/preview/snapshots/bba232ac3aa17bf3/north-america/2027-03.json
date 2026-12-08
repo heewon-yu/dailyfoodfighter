@@ -13926,13 +13926,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-02",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14010,13 +14010,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-05",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14038,13 +14038,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-06",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14206,13 +14206,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-12",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14234,13 +14234,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-13",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14262,13 +14262,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-14",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14458,13 +14458,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-21",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14514,13 +14514,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-23",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14570,13 +14570,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-25",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -14682,13 +14682,13 @@
       "destination": "YVR",
       "departure_date": "2027-03-29",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T13:34:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T06:02:45.552Z"
     },
     {
       "program": "KE_SKYPASS",
