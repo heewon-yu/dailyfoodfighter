@@ -1746,13 +1746,13 @@
       "destination": "ICN",
       "departure_date": "2027-08-01",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T10:35:19.359Z"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T07:09:37.476Z"
     },
     {
       "program": "KE_SKYPASS",
