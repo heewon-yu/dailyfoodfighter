@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7fc">
+<title>대한항공 마일리지 좌석은 언제 열리나요? | 마일지도</title>
+<meta name="description" content="대한항공 보너스 항공권 예약은 출발 360일 전 한국 시간 오전 9시에 열립니다. 출발일로 예약 오픈일을 계산하고, 오전 1시 30분 기준 마일지도 조회 정보와의 차이를 확인하세요.">
+<link rel="canonical" href="https://dailyfoodfighter.com/air/award-seat-opening/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="대한항공 마일리지 좌석은 언제 열리나요?">
+<meta property="og:description" content="출발 360일 전 오전 9시 예약 오픈. 출발일로 내 예약 오픈일을 계산해 보세요.">
+<meta property="og:url" content="https://dailyfoodfighter.com/air/award-seat-opening/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:#182b46;font:1rem/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{width:min(100% - 2rem,44rem);margin:2rem auto 3rem}a{color:#1748a2;text-underline-offset:.18em}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #365dea;outline-offset:3px}article{margin-top:1rem;background:#fff;border:1px solid #d6e1ee;border-radius:1rem;padding:clamp(1rem,4vw,2rem)}h1{font-size:clamp(1.6rem,5.6vw,2.25rem);line-height:1.25;margin:.3rem 0 .85rem}h2{font-size:1.22rem;line-height:1.35;margin:1.45rem 0 .45rem}p{margin:.45rem 0 .8rem}.intro{font-size:1.12rem}.meta{color:#465974;font-size:.9rem}form{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.8rem 0}form[hidden]{display:none}form div{flex:1 1 12rem;min-width:0}label{display:block;font-weight:650}input,button,.cta{font:inherit;min-height:44px;padding:.5rem .85rem;border-radius:.55rem}input{width:100%;min-width:0;border:1px solid #8598b3;color:inherit;background:white}button,.cta{border:1px solid #18489b;background:#18489b;color:white;cursor:pointer;font-weight:650}.cta{display:inline-flex;align-items:center;text-decoration:none}output{display:block;font-weight:700}output:empty{display:none}footer{border-top:1px solid #d6e1ee;margin-top:1.5rem;padding-top:.9rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="현재 위치"><a href="/">쓸모있는 모음.zip</a> / <a href="/air/">마일지도</a></nav>
+  <article>
+    <header>
+      <h1>대한항공 마일리지 좌석은 언제 열리나요?</h1>
+      <p class="intro">대한항공 보너스 항공권은 <strong>출발 360일 전 오전 9시(한국 시간)</strong>부터 예약할 수 있어요. 예약 창이 열린다고 해서 모든 항공편에 보너스 좌석이 생기는 건 아니에요.</p>
+    </header>
+    <section aria-labelledby="calculate">
+      <h2 id="calculate">내 출발일로 예약 오픈일 계산</h2>
+      <p>예를 들어 출발일이 2027년 12월 1일이면, 예약 가능 날짜는 2026년 12월 6일 오전 9시예요.</p>
+      <form id="opening-form" hidden>
+        <div><label for="departure">출발일</label><input id="departure" type="date" required min="2020-01-01" max="2099-12-31"></div>
+        <button type="submit">오픈일 계산</button>
+      </form>
+      <output id="opening-result" for="departure" aria-live="polite"></output>
+    </section>
+    <section aria-labelledby="snapshot">
+      <h2 id="snapshot">오전 9시와 오전 1시 30분은 뭐가 다른가요?</h2>
+      <p><strong>오전 9시</strong>는 대한항공 예약이 열리는 시각이에요. <strong>오전 1시 30분</strong>은 마일지도가 참고하는 대한항공 공개 좌석 정보의 기준 시각이에요. 마일지도는 실시간 예약 현황이 아니며, 실제 조회 결과나 예약 가능 여부는 달라질 수 있어요.</p>
+      <p>먼저 마일지도에서 국제선 직항 노선의 프레스티지·일등석을 날짜별로 살펴보고, 예약할 때는 대한항공 공식 사이트에서 확인하세요.</p>
+      <p><a class="cta" href="/air/calendar/">마일지도 좌석 달력 열기</a></p>
+      <p><a href="https://www.koreanair.com/booking/search?bookingType=A&amp;gnb=true">대한항공 공식 마일리지 예매</a></p>
+    </section>
+    <footer class="meta">기준 확인: <time datetime="2026-12-08">2026년 12월 8일</time> · <a href="https://www.koreanair.com/contents/footer/customer-support/notice/2025/2503-reserv-open">대한항공 예약 오픈일 공식 공지</a> · <a href="/air/guide/">마일지도 이용안내</a></footer>
+  </article>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('opening-form');
+  const departure = document.getElementById('departure');
+  const result = document.getElementById('opening-result');
+  function openingDate(value) {
+    const date = new Date(value + 'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate() - 360);
+    return date;
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!departure.validity.valid || !departure.value) return;
+    const date = openingDate(departure.value);
+    result.textContent = date.getUTCFullYear() + '년 ' + (date.getUTCMonth() + 1) + '월 ' + date.getUTCDate() + '일 오전 9시 (한국 시간)';
+  });
+  departure.addEventListener('input', () => { result.textContent = ''; });
+  form.hidden = false;
+})();
+</script>
+</body>
+</html>
