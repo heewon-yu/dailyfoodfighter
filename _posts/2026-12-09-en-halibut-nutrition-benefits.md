@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "Halibut (Gwang-eo) Benefits, Calories & Sashimi vs Grilled"
-date: 2026-12-09 06:05:00 +0900
-last_modified_at: 2026-12-09 06:40:00 +0900
+date: 2026-12-09 05:55:00 +0900
+last_modified_at: 2026-12-09 06:20:00 +0900
 lang: en
 category: "Seafood"
 tags: [High Protein, Food Safety]
