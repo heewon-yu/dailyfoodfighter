@@ -2,7 +2,7 @@
 layout: post
 title: "Kale Benefits, Calories & Steam vs Juice"
 date: 2026-11-16 07:55:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Vegetables"
 tags: [Antioxidants, Vitamins & Minerals]
@@ -93,7 +93,7 @@ Kale ranks near the very top of common vegetables for **lutein and zeaxanthin**.
 At **389.6 mcg per 100 g** (325% U.S. DV), kale is an extraordinary source of vitamin K1 (phylloquinone). Beyond hepatic clotting factors, vitamin K activates **osteocalcin**, the bone-building protein that binds calcium into mineralized bone matrix.
 
 ### ③ Cruciferous Glucosinolates & Sulforaphane Defense
-Chopping or chewing raw kale brings glucosinolates into contact with the enzyme myrosinase, yielding **isothiocyanates such as sulforaphane and indole-3-carbinol**, which upregulate Phase II cellular detoxification and antioxidant defense pathways.
+Chopping or chewing raw kale brings glucosinolates into contact with the enzyme myrosinase, yielding **isothiocyanates such as sulforaphane**. These are studied for their part in the body's antioxidant and phase II enzyme responses; much of the evidence comes from cells and animals, and human trials on disease outcomes are limited.
 
 ### ④ Bile-Acid Binding & Lipid Support
 Experimental digestion assays show that kale fiber and protein fractions bind bile acids in the intestinal lumen—and **light steaming actually increases bile-acid binding capacity** compared with raw leaves (Kahlon et al., 2008), supporting healthy cholesterol turnover.

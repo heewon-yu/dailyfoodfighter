@@ -3,7 +3,7 @@ layout: post
 lang: en
 title: "Beef Sirloin Calories, Protein & Grilling Guide"
 date: 2026-11-06 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 category: "Meat"
 tags: [High Protein, Vitamins & Minerals]
 description: "Beef sirloin calories and benefits: 201 kcal, 20.3 g protein, 1.48 mg heme iron and 3.55 mg zinc per 100 g. How heme iron absorbs and grilling safety."
@@ -135,11 +135,11 @@ Zinc functions as an indispensable structural cofactor for over 300 metalloenzym
 
 ---
 
-## 6. Storing and Portioning Beef Sirloin
+## 6. What Goes Well with Beef Sirloin?
 
-- **[Onion]({{ site.baseurl }}/en/posts/onion-nutrition-benefits/)**: Onion allyl sulfides bind thiamine from beef into lipophilic allithiamine, while quercetin scavenges oxidized lipid radicals during gastric digestion.
-- **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Allicin and diallyl trisulfide suppress heterocyclic amine (HCA) formation during meat searing while supporting postprandial lipid metabolism.
-- **[Tomato]({{ site.baseurl }}/en/posts/tomato-nutrition-benefits/)**: Ascorbic and malic acids in tomatoes convert ferric iron into highly absorbable ferrous heme iron, tripling systemic iron bioavailability.
+- **[Onion]({{ site.baseurl }}/en/posts/onion-nutrition-benefits/)**: Onion and beef are a common pairing. Sulfur compounds in onion and thiamine in beef can form allithiamine under laboratory conditions, but how much forms in a pan and what it does in the body are not established.
+- **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Garlic is a flavour base for beef. Laboratory work shows garlic compounds can lower heterocyclic amine formation in seared meat, and how much you get depends on temperature, time and marinade rather than on garlic alone.
+- **[Tomato]({{ site.baseurl }}/en/posts/tomato-nutrition-benefits/)**: Tomato is often served with beef for flavour. Its vitamin C does help absorb iron, but mainly the non-heme iron in plant foods; most of the iron in beef is heme iron, which is absorbed well on its own.
 
 ---
 
@@ -152,7 +152,7 @@ Zinc functions as an indispensable structural cofactor for over 300 metalloenzym
 **A:** Not entirely. Approximately 50% of the fatty acids in quality beef sirloin consist of oleic acid, a monounsaturated fatty acid known to optimize HDL-to-LDL cholesterol ratios when eaten in moderation.
 
 ### Q3. Does cooking beef to rare or medium-rare preserve micronutrient integrity better than well-done?
-**A:** Yes. Cooking meat to core temperatures of 55°C to 60°C minimizes amino acid cross-linking and prevents thermal denaturation of thiamine, cobalamin, and bioactive heme iron complexes.
+**A:** Partly. Water-soluble B vitamins such as thiamine are lost faster as cooking time and temperature rise, so a medium-rare steak keeps somewhat more of them than a well-done one, while most of the heme iron is retained either way. Rare meat also carries a food-safety risk that thorough cooking removes.
 
 <div class="related-hub-box">
   <p class="related-hub-label">📌 Related ranking guide</p>
@@ -188,7 +188,7 @@ Zinc functions as an indispensable structural cofactor for over 300 metalloenzym
       "name": "Does cooking beef to rare or medium-rare preserve micronutrient integrity better than well-done?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Cooking meat to core temperatures of 55°C to 60°C minimizes amino acid cross-linking and prevents thermal denaturation of thiamine, cobalamin, and bioactive heme iron complexes."
+        "text": "Partly. Water-soluble B vitamins such as thiamine are lost faster as cooking time and temperature rise, so a medium-rare steak keeps somewhat more of them than a well-done one, while most of the heme iron is retained either way. Rare meat also carries a food-safety risk that thorough cooking removes."
       }
     }
   ]

@@ -2,7 +2,7 @@
 layout: post
 title: "Mackerel Calories, Omega-3 & Grilled vs Braised"
 date: 2026-11-07 14:30:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Seafood"
 tags: [Heart Health, Brain & Sleep]
@@ -19,7 +19,7 @@ nutrition:
   sugarContent: "0.00 g"
 ---
 <img src="/assets/images/mackerel.jpg" alt="Fresh and Grilled Mackerel Fillet with Lemon" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
-*▲ Characterized by dark undulating bands and silver ventral scales, mackerel stands as a premier pelagic superfood, supplying dense reserves of cardioprotective EPA, neuroprotective DHA, and bioavailable cholecalciferol (vitamin D3).*
+*▲ Mackerel has dark wavy bands along the back and a silver belly. Per 100 g it supplies 205 kcal, 18.6 g protein and about 2.3 g EPA plus DHA, along with vitamin D.*
 
 <div class="answer-first">
 <span class="answer-label">Quick answer</span> <strong>Mackerel has 205 calories, 18.6 g protein and 2,299 mg EPA plus DHA per 100 g.</strong> Omega-3s leach into pan juices and oil, so braising and eating the broth loses less than high-heat grilling.

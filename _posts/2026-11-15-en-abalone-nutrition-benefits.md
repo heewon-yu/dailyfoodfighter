@@ -2,7 +2,7 @@
 layout: post
 title: "Abalone Benefits, Calories & How to Clean"
 date: 2026-11-15 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Seafood"
 tags: [Immunity & Energy, Liver Health]
@@ -19,7 +19,7 @@ nutrition:
   sugarContent: "0.00 g"
 ---
 <img src="/assets/images/abalone.jpg" alt="Fresh Whole Raw Abalone in Shells on Crushed Ice with Lemon and Sea Salt" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
-*▲ Supplying 17.10 grams of bioavailable marine protein and under 1 gram of total fat per 100 grams, abalone (*Haliotis spp.*) concentrates free taurine, glycogen, vitamin E, and selenium to support hepatic detoxification and cellular energy recovery.*
+*▲ With 17.1 g of protein and under 1 g of fat per 100 g, abalone (*Haliotis spp.*) is a lean shellfish that supplies taurine, glycogen, vitamin E and selenium. Its taurine and glycogen content is the basis for its reputation as a recovery food, though clinical evidence for that role is limited.*
 
 <div class="answer-first">
 <span class="answer-label">Quick answer</span> <strong>Raw abalone provides 105 calories, 17.1 g protein and 3.19 mg iron per 100 g.</strong> Feeding on kelp concentrates taurine, while its glycogen supplies a readily used liver fuel, the basis for its recovery-food reputation.

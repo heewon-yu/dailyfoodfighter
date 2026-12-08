@@ -1,0 +1,29 @@
+# 사이트맵에서 빼는 URL — 색인 가치가 낮은 유틸리티·법적 페이지 (2026-12-08)
+#
+# 근거: 2026-12-08 GSC 점검에서 '발견됨 - 색인 생성 안 됨' 123건이 전부 한 번도 크롤되지 않은 상태였고,
+# 크롤 요청의 99%가 기존 페이지 재방문이었다. 이 페이지들은 sitemap에서 자리만 차지하고
+# 블로그 글의 크롤 순번을 늦춘다.
+#
+# 이 목록은 sitemap.xml 템플릿과 scripts/check_sitemap_coverage.py, scripts/sitemap_lastmod.py 가 함께 읽는다.
+# 여기 한 곳만 고치면 세 곳에 모두 반영된다.
+#
+# 페이지 자체는 그대로 200으로 열리고 푸터·내부 링크도 유지한다(색인 차단 noindex도 걸지 않는다).
+# 사이트맵 제출 목록에서만 뺀다.
+- url: /contact/
+  reason: "문의·오류 제보 접수 안내"
+- url: /editorial-policy/
+  reason: "콘텐츠 작성 원칙(신뢰 페이지)"
+- url: /tags/
+  reason: "태그 목록 허브"
+- url: /en/tags/
+  reason: "태그 목록 허브(영문)"
+- url: /en/contact/
+  reason: "문의 안내(영문)"
+- url: /games/300-seconds/privacy
+  reason: "스토어 심사용 개인정보처리방침(정적 HTML, 확장자 없는 주소)"
+- url: /games/scalping-king/privacy/
+  reason: "스토어 심사용 개인정보처리방침"
+- url: /games/scalping-king/delete-account/
+  reason: "스토어 심사용 계정 삭제 안내"
+- url: /benefits/privacy/
+  reason: "스토어 심사용 개인정보처리방침"

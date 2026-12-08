@@ -2,7 +2,7 @@
 layout: post
 title: "Pomegranate Benefits, Calories & Juice vs Fruit"
 date: 2026-11-15 15:45:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Fruits"
 tags: [Antioxidants, Gut Health]
@@ -112,7 +112,7 @@ Nutritionally, 100 g of arils supplies 23% of the Korean adequate intake for vit
 
 ## 3. Juice or Arils? Which Pomegranate Form Absorbs Better
 
-- **Keep the inner membranes, discard only the outer rind:** Punicalagin concentrates in the mesocarp and the white membranes surrounding the arils—often tenfold higher than in the juicy pulp itself. Home juicing that leaves some white membrane intact preserves far more ellagitannins. Remove the tough outer skin, which concentrates bitter tannins and surface residues.
+- **Keep the inner membranes, discard only the outer rind:** Punicalagin sits mainly in the mesocarp and the white membranes around the arils, and analyses find much higher ellagitannin levels there than in the juicy pulp, though the ratio varies by fruit. Home juicing that leaves some white membrane in keeps more of them. Remove the tough outer skin, which holds bitter tannins and surface residues.
 - **Chew or crush the seeds:** Pomegranate seeds carry punicic acid, a conjugated linoleic acid isomer, plus insoluble fiber. Swallowed whole, they pass through undigested; crushing them releases both.
 - **Pair with a little fat and protein:** Yogurt, nuts, or cheese improve absorption of lipophilic polyphenols and support enzymatic conversion in the gut. Drinking concentrated juice on an empty stomach invites acid reflux.
 - **Timing and storage:** Morning meals or 1–2 hours before exercise work well. Refrigerated, separated arils keep about five days; frozen, up to six months.

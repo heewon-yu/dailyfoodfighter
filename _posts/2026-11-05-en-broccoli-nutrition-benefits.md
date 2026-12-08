@@ -3,7 +3,7 @@ layout: post
 lang: en
 title: "Broccoli Benefits, Calories & Steaming Time"
 date: 2026-11-05 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 category: "Vegetables"
 tags: [Antioxidants, Cooking & Storage]
 description: "Broccoli benefits and calories: 34 kcal, 89.2 mg vitamin C and 101.6 mcg vitamin K per 100 g. The steaming window that keeps sulforaphane."
@@ -123,7 +123,7 @@ Broccoli is a convenient way to add vitamin C, vitamin K, folate and fibre to a 
 
 ---
 
-## 6. Storing and Portioning Broccoli
+## 6. What Goes Well with Broccoli?
 
 - **[Garlic]({{ site.baseurl }}/en/posts/garlic-nutrition-benefits/)**: Garlic supplies organosulfur compounds and selenium, nutrients involved in the same antioxidant pathways studied for sulforaphane. The pair has not been shown to prevent disease.
 - **[Tomato]({{ site.baseurl }}/en/posts/tomato-nutrition-benefits/)**: Tomato lycopene and broccoli isothiocyanates act through different antioxidant pathways, so the pair broadens nutrient coverage. A combined anti-cancer effect in humans has not been demonstrated.

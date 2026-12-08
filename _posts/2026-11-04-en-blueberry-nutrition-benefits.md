@@ -3,7 +3,7 @@ layout: post
 lang: en
 title: "Blueberry Benefits, Calories & Frozen vs Fresh"
 date: 2026-11-04 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 category: "Fruits"
 tags: [Antioxidants, Cooking & Storage]
 description: "Blueberry benefits and calories: 57 kcal, 2.4 g fiber and 9.7 mg vitamin C per 100 g. Fresh vs frozen anthocyanins, daily limits, kidney or warfarin cautions."
@@ -119,11 +119,11 @@ Incorporating whole blueberries into a daily evidence-based functional dietary p
 
 ---
 
-## 6. Storing and Portioning Blueberries
+## 6. What Goes Well with Blueberries?
 
-- **[Salmon]({{ site.baseurl }}/en/posts/salmon-nutrition-benefits/)**: The combination of anthocyanins and omega-3 fatty acids crosses the blood-brain barrier synergistically, attenuating neuroinflammatory cascades and preserving microvascular cerebral perfusion.
-- **[Apple]({{ site.baseurl }}/en/posts/apple-nutrition-benefits/)**: Soluble pectin from apples and anthocyanin flavonoids from blueberries optimize the colonic microenvironment, stimulating beneficial butyrate and acetate production.
-- **[Broccoli]({{ site.baseurl }}/en/posts/broccoli-nutrition-benefits/)**: Vitamin C from broccoli recycles oxidized anthocyanins, reinforcing cellular glutathione reductase networks and systemic cellular antioxidant defenses.
+- **[Salmon]({{ site.baseurl }}/en/posts/salmon-nutrition-benefits/)**: A handful of blueberries alongside salmon adds anthocyanins to a meal that already supplies omega-3 fats. Both have been studied for effects on blood vessels and inflammation, but an ordinary serving of two foods is not a treatment.
+- **[Apple]({{ site.baseurl }}/en/posts/apple-nutrition-benefits/)**: Apple pectin and blueberry fibre are both fermented by gut bacteria, and a higher intake of fruit fibre is linked to a healthier gut environment. Together they are a simple way to add fibre to a snack.
+- **[Broccoli]({{ site.baseurl }}/en/posts/broccoli-nutrition-benefits/)**: Broccoli brings vitamin C and folate to the same plate as blueberry anthocyanins. Both are antioxidant-rich foods, but the practical gain is a more varied plate rather than a measured boost inside the body.
 
 ---
 

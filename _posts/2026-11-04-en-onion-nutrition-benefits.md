@@ -3,7 +3,7 @@ layout: post
 lang: en
 title: "Onion Benefits, Calories & Raw vs Cooked"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 category: "Vegetables"
 tags: [Antioxidants, Cooking & Storage]
 description: "Onion benefits and calories: 40 kcal, 1.7 g fiber and 7.4 mg vitamin C per 100 g. How cooking shifts quercetin, why soaking leaches it, and how to cut the bite."
@@ -109,21 +109,21 @@ Vitamin C supports the enzyme reactions involved in collagen production and impr
 
 ---
 
-## 6. Storing and Portioning Onions
+## 6. What Goes Well with Onions?
 
-- **[Beef Sirloin]({{ site.baseurl }}/en/posts/beef-sirloin-nutrition-benefits/)**: Allyl sulfides in onions conjugate with thiamine (vitamin B1) from beef to synthesize allithiamine, an active lipid-soluble molecule accelerating ATP cellular energy generation.
-- **[Apple]({{ site.baseurl }}/en/posts/apple-nutrition-benefits/)**: Pairing onions and apples consolidates premier dietary quercetin reserves, delivering potent mast cell stabilization and bronchial anti-inflammatory relief.
-- **[Salmon]({{ site.baseurl }}/en/posts/salmon-nutrition-benefits/)**: Organosulfur compounds in onions synergize with eicosapentaenoic acid (EPA) in salmon to inhibit platelet aggregation and reduce vascular thrombus susceptibility.
+- **[Beef Sirloin]({{ site.baseurl }}/en/posts/beef-sirloin-nutrition-benefits/)**: Onion and beef are studied as a pair because onion sulfur compounds and thiamine from beef can form allithiamine in the laboratory. Whether people absorb more thiamine from the combination has not been measured, so treat it as a flavour pairing rather than a nutrient trick.
+- **[Apple]({{ site.baseurl }}/en/posts/apple-nutrition-benefits/)**: Onion and apple are both relatively high in quercetin among everyday foods. A stronger antihistamine effect from eating them together has not been shown in human trials.
+- **[Salmon]({{ site.baseurl }}/en/posts/salmon-nutrition-benefits/)**: Onion and salmon meet in dishes such as grilled salmon with onion. Blood clotting and triglycerides respond to the whole diet and to medication; no single pairing has been shown to change them.
 
 ---
 
 ## 7. Frequently Asked Questions (FAQ)
 
-### Q1. Does cooking onions destroy their fundamental cardioprotective nutrients?
-**A:** No. Quercetin exhibits remarkable thermal stability, retaining over 85% of its molecular integrity through sautéing and boiling. Heat converts volatile lachrymatory alliinase products into sweet-tasting, stomach-friendly propyl mercaptans.
+### Q1. Does cooking destroy the quercetin in onions?
+**A:** Not all of it. Boiled, baked and sautéed onions still contained quercetin in the studies that measured it, though the amount and the form change with time and temperature. Cooking also turns pungent sulfur compounds into milder ones and makes onions easier to eat in quantity. Retention differs by method, so no single percentage applies to every recipe.
 
-### Q2. Is brewing onion skins into tea scientifically backed for health benefits?
-**A:** Yes. The outer pigmented tunic of onions contains 30 to 50 times higher concentrations of quercetin aglycones compared to the inner edible fleshy scales, serving as an exceptional cardioprotective elixir.
+### Q2. Is onion skin tea a proven health remedy?
+**A:** Onion skin holds more quercetin than the fleshy layers in compositional analyses, which is why skin tea circulates online. Human trials on the drink itself are scarce, and it is not established for lowering blood pressure or protecting the heart. As a low-calorie warm drink it is harmless for most people, but it does not replace prescribed medication.
 
 ### Q3. What biochemical technique effectively minimizes crying when slicing onions?
 **A:** Chilling onions for 15 to 30 minutes before cutting depresses lachrymatory factor synthase enzyme kinetics. Utilizing a razor-sharp, moist blade minimizes mechanical cell rupture and subsequent airborne aerosolization.
@@ -143,18 +143,18 @@ Vitamin C supports the enzyme reactions involved in collagen production and impr
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does cooking onions destroy their fundamental cardioprotective nutrients?",
+      "name": "Does cooking destroy the quercetin in onions?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Quercetin exhibits remarkable thermal stability, retaining over 85% of its molecular integrity through sautéing and boiling. Heat converts volatile lachrymatory alliinase products into sweet-tasting, stomach-friendly propyl mercaptans."
+        "text": "Not all of it. Boiled, baked and sautéed onions still contained quercetin in the studies that measured it, though the amount and the form change with time and temperature. Cooking also turns pungent sulfur compounds into milder ones and makes onions easier to eat in quantity. Retention differs by method, so no single percentage applies to every recipe."
       }
     },
     {
       "@type": "Question",
-      "name": "Is brewing onion skins into tea scientifically backed for health benefits?",
+      "name": "Is onion skin tea a proven health remedy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The outer pigmented tunic of onions contains 30 to 50 times higher concentrations of quercetin aglycones compared to the inner edible fleshy scales, serving as an exceptional cardioprotective elixir."
+        "text": "Onion skin holds more quercetin than the fleshy layers in compositional analyses, which is why skin tea circulates online. Human trials on the drink itself are scarce, and it is not established for lowering blood pressure or protecting the heart. As a low-calorie warm drink it is harmless for most people, but it does not replace prescribed medication."
       }
     },
     {

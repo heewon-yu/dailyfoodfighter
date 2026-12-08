@@ -3,7 +3,7 @@ layout: post
 lang: en
 title: "Tomato Benefits, Calories & Lycopene When Cooked"
 date: 2026-11-04 00:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 category: "Fruits"
 tags: [Antioxidants, Cooking & Storage]
 description: "Tomato benefits and calories: 18 kcal, 13.7 mg vitamin C and 237 mg potassium per 100 g. Why cooking with fat raises lycopene absorption, and reflux cautions."
@@ -99,11 +99,11 @@ For optimal therapeutic and nutritional yield, prepare tomatoes lightly stewed o
 
 ---
 
-## 6. Storing and Portioning Tomatoes
+## 6. What Goes Well with Tomatoes?
 
-- **[Beef Sirloin]({{ site.baseurl }}/en/posts/beef-sirloin-nutrition-benefits/)**: Fat-soluble lycopene requires dietary lipids for optimal bioavailability; pairing cooked tomatoes with high-quality beef fat enhances carotenoid absorption by up to fourfold while digestive acids in tomatoes aid meat proteolysis.
-- **[Broccoli]({{ site.baseurl }}/en/posts/broccoli-nutrition-benefits/)**: Clinical research demonstrates that combining broccoli's sulforaphane with tomato's lycopene produces a synergistic anti-proliferative effect against oncogenic cellular pathways significantly exceeding individual consumption.
-- **[Onion]({{ site.baseurl }}/en/posts/onion-nutrition-benefits/)**: The combination of quercetin in onions and naringenin in tomatoes fortifies microvascular endothelial integrity and attenuates systemic arterial stiffness.
+- **[Beef Sirloin]({{ site.baseurl }}/en/posts/beef-sirloin-nutrition-benefits/)**: Lycopene is fat-soluble, and studies that serve cooked tomato with added fat report higher lycopene absorption than tomato alone. The size of the increase varies with the meal, so a figure from one study is not a fixed rule. Tomato also seasons and tenderises meat in a braise.
+- **[Broccoli]({{ site.baseurl }}/en/posts/broccoli-nutrition-benefits/)**: Broccoli's sulforaphane and tomato's lycopene have mostly been studied separately, in cells and in animals. A combined anti-cancer effect in people has not been shown, so the value of the pair is a wider range of vegetables on the plate.
+- **[Onion]({{ site.baseurl }}/en/posts/onion-nutrition-benefits/)**: Quercetin from onion and naringenin from tomato are flavonoids that turn up in the same Mediterranean-style dishes. There is no evidence that the pair keeps arteries flexible beyond what a vegetable-rich diet does as a whole.
 
 ---
 

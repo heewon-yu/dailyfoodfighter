@@ -10,15 +10,24 @@ layout: null
       2) site.static_files → front matter 없이 그대로 복사되는 정적 HTML(/air/*, /games/* 등 서브앱·게임)
       3) site.posts        → 한·영 블로그 글 전체
     새 글·새 게임 페이지·새 계산기 페이지는 파일만 추가하면 다음 빌드에 자동으로 들어간다.
+
+    2026-12-08 색인 예산 정리 (GSC '발견됨-색인 안 됨' 123건 대응):
+      - lastmod 를 더 이상 전 URL에 같은 날짜로 찍지 않는다. 예전에는 static_lastmod 상수 하나를
+        정적 페이지 184개에 모두 넣어, 상수를 올릴 때마다 184개 URL의 lastmod 가 같은 날짜로 바뀌었다.
+        이제 정적 페이지는 _data/sitemap_lastmod.yml (그 파일을 마지막으로 고친 커밋 시각)을 쓰고,
+        값이 없으면 lastmod 를 넣지 않는다. 글은 front matter 의 last_modified_at 을 그대로 쓴다.
+        갱신: python3 scripts/sitemap_lastmod.py
+      - 색인 가치가 낮은 유틸리티·법적 페이지는 _data/sitemap_exclude.yml 목록으로 뺀다(페이지 자체는 유지).
     제외 기준: noindex가 걸린 페이지, 내부 문서·검증 파일, HTML이 아닌 출력(.xml/.txt/.json/.md), /404.
-    정적 페이지의 lastmod는 내용이 바뀔 때 아래 static_lastmod를 함께 갱신한다.
   {%- endcomment -%}
-  {%- assign static_lastmod = '2026-12-05T09:30:00+09:00' -%}
-  <url><loc>{{ '/' | absolute_url }}</loc><lastmod>{{ static_lastmod }}</lastmod></url>
+  {%- assign home_lm = site.data.sitemap_lastmod['/'] -%}
+  <url><loc>{{ '/' | absolute_url }}</loc>{% if home_lm %}<lastmod>{{ home_lm }}</lastmod>{% endif %}</url>
   {%- for p in site.pages -%}
     {%- assign page_url = p.url -%}
-    {%- unless p.noindex or page_url == '/' or page_url contains '.xml' or page_url contains '.txt' or page_url contains '.json' or page_url contains '.md' or page_url contains '/assets/' or page_url contains '/404' -%}
-  <url><loc>{{ page_url | absolute_url | uri_escape | xml_escape }}</loc><lastmod>{{ static_lastmod }}</lastmod></url>
+    {%- assign page_skip = site.data.sitemap_exclude | where: 'url', page_url -%}
+    {%- unless p.noindex or page_url == '/' or page_skip.size > 0 or page_url contains '.xml' or page_url contains '.txt' or page_url contains '.json' or page_url contains '.md' or page_url contains '/assets/' or page_url contains '/404' -%}
+      {%- assign page_lm = site.data.sitemap_lastmod[page_url] -%}
+  <url><loc>{{ page_url | absolute_url | uri_escape | xml_escape }}</loc>{% if page_lm %}<lastmod>{{ page_lm }}</lastmod>{% endif %}</url>
     {%- endunless -%}
   {%- endfor -%}
   {%- for file in site.static_files -%}
@@ -34,11 +43,13 @@ layout: null
         자동 순회 방식으로 바꾸면서 다시 들어왔던 것을 되돌린다.
       {%- endcomment -%}
       {%- assign stub_path = file_path | remove: 'index.html' | remove: '.html' -%}
-      {%- unless file_path contains '/assets/' or stub_path == '/air/journey/' or stub_path == '/air/map/' or stub_path == '/air/status/' -%}
+      {%- assign file_skip = site.data.sitemap_exclude | where: 'url', stub_path -%}
+      {%- unless file_path contains '/assets/' or file_skip.size > 0 or stub_path == '/air/journey/' or stub_path == '/air/map/' or stub_path == '/air/status/' -%}
+        {%- assign file_lm = site.data.sitemap_lastmod[stub_path] -%}
         {%- if file_path contains '/index.html' -%}
-  <url><loc>{{ file_path | remove: 'index.html' | absolute_url | uri_escape | xml_escape }}</loc><lastmod>{{ static_lastmod }}</lastmod></url>
+  <url><loc>{{ file_path | remove: 'index.html' | absolute_url | uri_escape | xml_escape }}</loc>{% if file_lm %}<lastmod>{{ file_lm }}</lastmod>{% endif %}</url>
         {%- else -%}
-  <url><loc>{{ file_path | remove: '.html' | absolute_url | uri_escape | xml_escape }}</loc><lastmod>{{ static_lastmod }}</lastmod></url>
+  <url><loc>{{ file_path | remove: '.html' | absolute_url | uri_escape | xml_escape }}</loc>{% if file_lm %}<lastmod>{{ file_lm }}</lastmod>{% endif %}</url>
         {%- endif -%}
       {%- endunless -%}
     {%- endif -%}

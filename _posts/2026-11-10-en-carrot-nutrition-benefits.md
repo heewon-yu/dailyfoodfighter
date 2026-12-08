@@ -2,7 +2,7 @@
 layout: post
 title: "Carrot Benefits, Calories & Raw vs Cooked"
 date: 2026-11-10 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Vegetables"
 tags: [Antioxidants, Cooking & Storage]
@@ -173,5 +173,5 @@ Carrots are one of the richer sources of **alpha-carotene** (3,477 mcg per 100 g
 ## 7. Carrots per Day: How Much Do You Need?
 
 - **Core Nutritional Density:** 41 kcal, 8,285mcg beta-carotene (93% DV Vitamin A), 3,477mcg alpha-carotene, and 2.8g fiber per 100g.
-- **Culinary Optimization:** Cook lightly and pair with plant lipids to elevate provitamin A bioavailability by tenfold.
-- **Bioavailability Synergy:** Combine with [Avocado]({{ site.baseurl }}/en/posts/avocado-nutrition-benefits/) or [Egg]({{ site.baseurl }}/en/posts/egg-nutrition-benefits/) for optimal micellar lipid solubilization.
+- **Culinary Optimization:** Cook lightly and add a little fat — oil, avocado or egg. Cooking breaks down cell walls and fat helps the gut absorb beta-carotene, so absorption rises, though the exact increase depends on the meal.
+- **Practical pairing:** A carrot salad with [Avocado]({{ site.baseurl }}/en/posts/avocado-nutrition-benefits/) or a dish of carrot and [Egg]({{ site.baseurl }}/en/posts/egg-nutrition-benefits/) puts beta-carotene and fat on the same plate.

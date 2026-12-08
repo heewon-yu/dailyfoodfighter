@@ -2,7 +2,7 @@
 layout: post
 title: "Shrimp Calories, Protein & Cholesterol Myth"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Seafood"
 tags: [High Protein, Vitamins & Minerals]
@@ -67,7 +67,7 @@ Shrimp features near-zero carbohydrate presence with lipid concentrations suppre
 
 *※ Source: USDA FoodData Central Standard Reference.*  
 *¹ Water constitutes the biological fluid matrix maintaining myofibrillar hydration.*  
-*² While shrimp houses dietary cholesterol, its virtual absence of saturated fatty acids prevents hepatic low-density lipoprotein (LDL) upregulation.*
+*² Shrimp contains dietary cholesterol but very little saturated fat. In most people saturated fat raises blood LDL cholesterol more than dietary cholesterol does, which is why dietary guidelines do not treat shrimp as a major LDL driver.*
 
 *※ Source: [USDA FoodData Central FDC 175179](https://fdc.nal.usda.gov/food-details/175179/nutrients) — Crustaceans, shrimp, raw (SR Legacy). The 85 kcal and 20.1 g protein per 100 g in the table above are this entry’s values; a different cooking state changes them.*
 

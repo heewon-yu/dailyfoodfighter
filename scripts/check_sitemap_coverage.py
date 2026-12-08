@@ -14,6 +14,10 @@
 새 페이지를 추가했는데 sitemap.xml에서 빠지면 이 검사가 CI에서 멈춘다.
 sitemap.xml은 site.pages / site.static_files / site.posts를 자동 순회하므로
 보통은 파일만 추가하면 통과하고, 아래 SKIP 규칙에 걸리는 페이지만 예외로 손봐야 한다.
+
+2026-12-08: _data/sitemap_exclude.yml 에 적힌 URL(색인 가치가 낮은 문의·태그·법적 페이지)은
+사이트맵에서 의도적으로 뺐으므로 '빠진 페이지'로 보지 않는다. 두 곳을 따로 고치지 않도록
+제외 목록은 그 파일 하나만 본다.
 """
 
 from __future__ import annotations
@@ -36,6 +40,14 @@ SKIP_PREFIXES = (
 )
 SKIP_FILES = {"404.html"}
 VERIFICATION_FILE = re.compile(r"^(google|naver)[0-9a-f]{8,}\.html$")
+EXCLUDE_FILE = Path(__file__).resolve().parent.parent / "_data" / "sitemap_exclude.yml"
+
+
+def excluded_urls() -> set[str]:
+    """_data/sitemap_exclude.yml 의 url 값 — 사이트맵에서 의도적으로 뺈 URL."""
+    if not EXCLUDE_FILE.exists():
+        return set()
+    return set(re.findall(r"^-\s*url:\s*(\S+)\s*$", EXCLUDE_FILE.read_text(encoding="utf-8"), re.M))
 
 
 class RobotsParser(HTMLParser):
@@ -53,6 +65,9 @@ class RobotsParser(HTMLParser):
 def page_url(rel: str) -> str:
     if rel.endswith("index.html"):
         rel = rel[: -len("index.html")]
+    elif rel.endswith(".html"):
+        # Cloudflare Pages는 /x.html → /x 로 308 리다이렉트하므로 사이트맵은 확장자 없는 주소를 쓴다.
+        rel = rel[: -len(".html")]
     return "/" + rel
 
 
@@ -70,6 +85,7 @@ def is_indexable(path: Path) -> bool:
 
 
 def collect_public_pages(site_dir: Path) -> dict[str, str]:
+    excluded = excluded_urls()
     pages: dict[str, str] = {}
     for path in sorted(site_dir.rglob("*.html")):
         rel = path.relative_to(site_dir).as_posix()
@@ -77,8 +93,11 @@ def collect_public_pages(site_dir: Path) -> dict[str, str]:
             continue
         if rel.startswith(SKIP_PREFIXES):
             continue
+        url = page_url(rel)
+        if url in excluded:
+            continue
         if is_indexable(path):
-            pages[page_url(rel)] = rel
+            pages[url] = rel
     return pages
 
 

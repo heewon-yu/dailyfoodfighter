@@ -2,7 +2,7 @@
 layout: post
 title: "Egg Calories, Protein & Nutrition by Size"
 date: 2026-11-09 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Meat"
 tags: [High Protein, Cooking & Storage]
@@ -100,7 +100,7 @@ USDA portion weights, scaled to the 143 kcal per 100 g above.
 Egg protein exhibits complete gastrointestinal assimilation and amino acid balance. Concentrated **leucine** within ovalbumin and vitellin stimulates the **mTORC1 (Mechanistic Target of Rapamycin Complex 1)** kinase signaling cascade, accelerating muscle protein synthesis (MPS) and counteracting age-associated sarcopenic wasting.
 
 ### 2) Choline-Driven Neurotransmission & Hepatic Lipid Clearance
-Supplying over 50% of the daily choline requirement per 100g, eggs fuel the biosynthesis of **acetylcholine**, the fundamental neurotransmitter governing hippocampal synaptic plasticity and memory encoding. Simultaneously, choline serves as a methyl donor for betaine synthesis, facilitating hepatic very-low-density lipoprotein (VLDL) secretion to prevent non-alcoholic fatty liver infiltration.
+At roughly 250 mg per 100 g, two eggs supply about half of the adequate intake for choline. Choline is used to build **acetylcholine**, a neurotransmitter involved in memory and muscle control, and it is a methyl donor the body converts to betaine. It also supports VLDL assembly, one of the routes by which the liver exports fat. Whether eating more eggs prevents fatty liver disease has not been tested in trials, and choline deficiency is uncommon on a mixed diet.
 
 ### 3) Superior Retinal Carotenoid Bioaccessibility
 Plant lutein is bound in fibrous matrices and absorbed less efficiently. Egg yolk **lutein and zeaxanthin** are dissolved in lipid, which improves absorption. Small crossover studies found egg yolk raised blood lutein more than an equivalent amount from spinach or supplements, but the size of the difference varies between studies, so a 300-400% figure is not stated as fact.

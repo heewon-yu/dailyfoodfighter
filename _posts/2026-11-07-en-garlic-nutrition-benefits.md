@@ -2,7 +2,7 @@
 layout: post
 title: "Garlic Benefits, Calories & Why Crush It First"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Vegetables"
 tags: [Heart Health, Antioxidants]
@@ -135,8 +135,8 @@ Garlic's clinically validated platelet anti-aggregatory and fibrinolytic actions
 
 ## 7. Frequently Asked Questions (FAQ)
 
-### Q1. What metabolic distinctions separate aged black garlic from fresh raw garlic cloves?
-**A:** Controlled aging eliminates pungent allicin while yielding high concentrations of S-allyl-cysteine (SAC), a stable water-soluble organosulfur compound with tenfold greater free radical scavenging activity and zero gastric irritation.
+### Q1. How is black garlic different from fresh garlic?
+**A:** Aging garlic at controlled heat and humidity converts pungent allicin into S-allyl-cysteine (SAC) and other stable, water-soluble sulfur compounds, and the cloves turn sweet and soft. Laboratory assays often find black garlic extract has stronger radical-scavenging activity than fresh garlic, but how much that matters in the body is not settled and human trials are small. It is also milder on the stomach than raw garlic.
 
 ### Q2. Does thermal cooking completely deactivate allicin's functional bioactivity in garlic?
 **A:** Heat denatures the alliinase enzyme, yet gives rise to ajoene and allyl polysulfides that retain cardiovascular efficacy. Slicing or crushing garlic and resting it for 10 minutes prior to heating ensures optimal allicin enzyme conversion.
@@ -159,10 +159,10 @@ Garlic's clinically validated platelet anti-aggregatory and fibrinolytic actions
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What metabolic distinctions separate aged black garlic from fresh raw garlic cloves?",
+      "name": "How is black garlic different from fresh garlic?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Controlled aging eliminates pungent allicin while yielding high concentrations of S-allyl-cysteine (SAC), a stable water-soluble organosulfur compound with tenfold greater free radical scavenging activity and zero gastric irritation."
+        "text": "Aging garlic at controlled heat and humidity converts pungent allicin into S-allyl-cysteine (SAC) and other stable, water-soluble sulfur compounds, and the cloves turn sweet and soft. Laboratory assays often find black garlic extract has stronger radical-scavenging activity than fresh garlic, but how much that matters in the body is not settled and human trials are small. It is also milder on the stomach than raw garlic."
       }
     },
     {

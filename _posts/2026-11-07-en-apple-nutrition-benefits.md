@@ -2,7 +2,7 @@
 layout: post
 title: "Apple Benefits, Calories & Why Eat the Skin"
 date: 2026-11-07 08:00:00 +0900
-last_modified_at: 2026-12-06 12:20:00 +0900
+last_modified_at: 2026-12-08 14:10:00 +0900
 lang: en
 category: "Fruits"
 tags: [Antioxidants, Gut Health]
@@ -122,7 +122,7 @@ Deprived of its protective fiber architecture, the isolated liquid carbohydrate 
 ### Cyanogenic Glycosides in Apple Seeds (Amygdalin)
 Apple core seeds contain **amygdalin**, a cyanogenic glycoside that releases hydrogen cyanide (HCN) upon enzymatic contact with intestinal beta-glucosidases. 
 
-While accidental ingestion of a few intact seeds poses zero clinical threat due to the indigestible outer seed coat, deliberate mastication or pulverized blending of entire apple cores in high volume must be strictly avoided to prevent subclinical cyanide toxicosis.
+Swallowing a few intact seeds is not a concern, because the hard coat passes through undigested. Chewing or blending large numbers of seeds releases hydrogen cyanide, so do not grind whole apple cores into smoothies; a seed swallowed by accident is harmless.
 
 ### Nocturnal Gastroesophageal Reflux (GERD) Vulnerability
 Apples possess substantial concentrations of organic malic and citric acids (pH ~3.3–4.0), which stimulate gastric acid secretion. Individuals with pre-existing gastroesophageal reflux disease or erosive gastritis should avoid consuming raw apples on an empty stomach immediately before retiring to bed, as horizontal recumbency can exacerbate nocturnal reflux and epigastric burning.
