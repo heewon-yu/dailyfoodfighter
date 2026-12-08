@@ -8858,13 +8858,13 @@
       "destination": "JFK",
       "departure_date": "2027-09-17",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-28T01:30:00+09:00",
-      "collected_at": "2026-11-28T13:55:55.898Z"
+      "source_updated_at": "2026-12-08T01:30:00+09:00",
+      "collected_at": "2026-12-08T07:22:26.791Z"
     },
     {
       "program": "KE_SKYPASS",
