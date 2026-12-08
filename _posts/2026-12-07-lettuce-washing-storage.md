@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "상추 칼로리와 씻어서 보관하면 안 되는 이유"
+title: "상추를 씻어서 보관하면 안 되는 이유"
 date: 2026-12-07 13:15:00 +0900
-last_modified_at: 2026-12-07 13:15:00 +0900
+last_modified_at: 2026-12-09 07:00:00 +0900
 lang: ko
 category: "채소"
 tags: [조리·보관, 비타민·미네랄]

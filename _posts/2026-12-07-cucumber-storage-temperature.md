@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "오이 칼로리와 보관 온도, 냉장고에서 물러지는 이유"
+title: "오이 냉장보관 온도, 물러지는 이유"
 date: 2026-12-07 13:00:00 +0900
-last_modified_at: 2026-12-07 13:00:00 +0900
+last_modified_at: 2026-12-09 07:00:00 +0900
 lang: ko
 category: "채소"
 tags: [조리·보관, 비타민·미네랄]
