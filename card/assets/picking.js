@@ -11,7 +11,8 @@
   }
   function won(x) { return Math.round(x).toLocaleString("ko-KR") + "원"; }
   function fmtInput(el) {
-    var raw = String(el.value || "").replace(/[^0-9]/g, "");
+    var value = String(el.value || "").trim();
+    var raw = /^[-−]/.test(value) ? "" : value.replace(/[^0-9]/g, "");
     if (raw.length > 1) raw = raw.replace(/^0+/, "");
     el.value = raw ? Number(raw).toLocaleString("ko-KR") : "";
   }
@@ -33,22 +34,39 @@
     cfg.categories.forEach(function (c) {
       var spend = spends[c.key] || 0, r = card.cats[c.key];
       if (!r || spend <= 0) return;
-      var cap = (r.cap === null || r.cap === undefined) ? r.assumedCap : r.cap;
-      var gain = Math.min(spend * r.rate / 100, cap);
-      rows.push({ label: c.label, spend: spend, rate: r.rate, cap: cap, assumed: (r.cap === null || r.cap === undefined), gain: gain, basis: r.basis });
+      var unknownCap = (r.cap === null || r.cap === undefined) && !r.unlimited;
+      var cap = unknownCap ? r.assumedCap : (r.cap == null ? null : r.cap);
+      var raw = spend * r.rate / 100;
+      var gain = cap == null ? raw : Math.min(raw, cap);
+      var row = { key: c.key, label: c.label, spend: spend, rate: r.rate, cap: cap, assumed: unknownCap, gain: gain, basis: r.basis };
+      rows.push(row);
       if (r.group) {
-        var g = groups[r.group] || (groups[r.group] = { gain: 0, cap: cap });
-        g.gain += gain; g.cap = Math.min(g.cap, cap);
+        var groupCap = r.groupCap == null ? cap : r.groupCap;
+        var g = groups[r.group] || (groups[r.group] = { gain: 0, cap: groupCap, rows: [] });
+        g.gain += gain; g.rows.push(row);
+        if (groupCap != null) g.cap = g.cap == null ? groupCap : Math.min(g.cap, groupCap);
       } else {
         monthly += gain;
       }
     });
-    Object.keys(groups).forEach(function (k) { monthly += Math.min(groups[k].gain, groups[k].cap); });
-    (card.perfExcluded || []).forEach(function (k) { excluded += spends[k] || 0; });
-    var counted = total - excluded, disc = 0;
-    if (card.discountCounts === false) { disc = monthly; counted -= monthly; }
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k], limited = g.cap == null ? g.gain : Math.min(g.gain, g.cap);
+      monthly += limited;
+      g.rows.forEach(function (row) {
+        row.groupCap = g.cap;
+        if (g.gain > limited) row.gain *= limited / g.gain;
+      });
+    });
+    var excludedKeys = new Set(card.perfExcluded || []);
+    excludedKeys.forEach(function (k) { excluded += spends[k] || 0; });
+    var disc = 0;
+    if (card.discountCounts === false) {
+      rows.forEach(function (row) { if (row.gain > 0 && !excludedKeys.has(row.key)) disc += row.spend; });
+    }
+    var counted = Math.max(0, total - excluded - disc);
     var met = counted >= card.preMonth;
     var monthlyMet = met ? monthly : 0;
+    if (!met) rows.forEach(function (row) { row.gain = 0; });
     var v = voucherOf(card, ov);
     var cash = cashOf(card, cb);
     var annualNet = monthlyMet * 12 + v - card.annualFee;
@@ -61,6 +79,7 @@
       voucherVariable: !!card.voucherVariable,
       cashback: cash, cashbackNote: card.cashbackNote || "",
       benefits: card.benefits || [], perfOut: card.perfOut || [], perfIn: card.perfIn || [],
+      officialUrl: card.verifiedOn ? card.detailUrl : "", officialNote: card.officialNote || "",
       perfDiscount: card.perfDiscount || "", perfExcluded: card.perfExcluded || [], discountCounts: card.discountCounts,
       annualNet: annualNet, firstNet: firstNet, monthlyNet: annualNet / 12,
       monthlyRate: total ? monthlyMet / total * 100 : 0,
@@ -98,13 +117,14 @@
       var outs = (r.perfOut || [])[0] || "카드사 상품설명서 확인 필요";
       var disc = r.preMonth === 0 ? "실적 조건이 없는 카드입니다."
         : (r.discountCounts === false ? "실적 제외 — 할인받은 이용금액 전체가 전월실적에서 빠집니다."
-          : "실적 포함 — 할인받은 결제도 승인금액 기준으로 실적에 잡힙니다.");
+          : r.discountCounts === true ? "실적 포함 — 승인금액 기준입니다." : "실적 인정 방식 미확인 · 카드사 조건 확인 필요");
       var countedNote = [];
       if ((r.perfExcluded || []).length) countedNote.push('제외 ' + r.perfExcluded.length + '개 항목');
-      if (r.disc) countedNote.push('할인 결제건 ' + won(r.disc) + ' 차감');
+      if (r.disc) countedNote.push('할인 대상 항목 ' + won(r.disc) + ' 보수적 차감');
       var gainRows = (r.rows || []).filter(function (x) { return x.gain > 0; }).map(function (x) {
         return '<li>' + esc(x.label) + ' ' + won(x.spend) + ' × ' + x.rate + '% = ' + won(x.gain)
-          + ' <span class="pick-note">(월 한도 ' + won(x.cap) + (x.assumed ? ' 가정' : ' 확인') + ')</span>'
+          + (x.groupCap != null ? ' <span class="pick-note">(통합 월 한도 ' + won(x.groupCap) + ' 배분)</span>'
+            : x.cap == null ? '' : ' <span class="pick-note">(월 한도 ' + won(x.cap) + (x.assumed ? ' 가정' : '') + ')</span>')
           + ' <span class="pick-note">— ' + esc(x.basis) + '</span></li>';
       }).join("") || '<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>';
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
@@ -125,7 +145,8 @@
         + '<div class="pick-sheet__cons"><h4>유의사항</h4><ul>'
         + '<li><b>전월실적 제외</b> — ' + esc(outs) + '</li>'
         + '<li><b>할인·적립 결제건</b> — ' + esc(disc) + '</li>'
-        + '<li><b>1년차 캐시백</b> — ' + esc(r.cashbackNote || "진행 중인 신규 발급 캐시백 없음") + '</li>'
+        + '<li><b>1년차 캐시백</b> — ' + esc(r.cashbackNote || "별도 캐시백 미반영") + '</li>'
+        + (r.officialUrl ? '<li><a href="' + esc(r.officialUrl) + '">카드사 공식 조건</a></li>' : '')
         + '</ul></div></div>'
         + '<details class="pick-sheet__ev"><summary>항목별 산출 근거 보기</summary><ul class="pick-evidence">' + gainRows + '</ul></details>'
         + '</article>';
@@ -140,11 +161,12 @@
     cfg.categories.forEach(function (c) { total += spends[c.key] || 0; });
     var totalEl = q("pick-total");
     if (totalEl) totalEl.textContent = "월 총사용액 " + won(total);
-    var res = cfg.cards.map(function (c) { return calc(c, spends, ov, cb); });
+    var res = cfg.cards.filter(function (c) { return !c.reviewOnly; }).map(function (c) { return calc(c, spends, ov, cb); });
     res.sort(function (a, b) { return b.monthlyRate - a.monthlyRate || b.monthly - a.monthly; });
     var out = q("pick-live");
     if (out) {
-      out.innerHTML = sheetHtml(res.slice(0, 5));
+      var eligible = res.filter(function (r) { return r.monthly > 0; });
+      out.innerHTML = eligible.length ? sheetHtml(eligible.slice(0, 5)) : '<p class="pick-note">' + (total ? '현재 입력에서 확인된 월 혜택이 없습니다.' : '월 소비금액을 입력하거나 예시 소비를 채워주세요.') + '</p>';
       out.hidden = false;
       var st = q("pick-static");
       if (st) st.hidden = true;

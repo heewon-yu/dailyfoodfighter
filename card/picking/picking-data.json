@@ -193,7 +193,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 49,
+   "discoveryRank": 3
   },
   {
    "name": "신한카드 Air One",
@@ -250,7 +252,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 181000,
-   "cashbackNote": "12월 삼성월렛 27만원 이상 이용 기준 실수령(주요 23만 − 연회비 4.9만)"
+   "cashbackNote": "12월 삼성월렛 27만원 이상 이용 기준 실수령(주요 23만 − 연회비 4.9만)",
+   "discoveryId": 466,
+   "discoveryRank": 36
   },
   {
    "name": "하나 스카이패스 아멕스 플래티늄 카드",
@@ -298,7 +302,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2237,
+   "discoveryRank": 80
   },
   {
    "name": "트래블로그 SKYPASS 신용카드",
@@ -383,7 +389,9 @@
    "voucherNote": "기프트 옵션 15만원 상당(택1)",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 1909,
+   "discoveryRank": 15
   },
   {
    "name": "ALL 우리카드 Premium",
@@ -478,7 +486,9 @@
     }
    ],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 716,
+   "discoveryRank": 72
   },
   {
    "name": "메리어트 본보이 더 프레스티지™ 삼성카드",
@@ -619,7 +629,9 @@
    "voucherNote": "1차년도 50만원 이용 시 프리미엄 바우처 5종 택1(10만원 상당)",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2657,
+   "discoveryRank": 12
   },
   {
    "name": "삼성 iD GLOBAL 카드",
@@ -667,7 +679,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2676,
+   "discoveryRank": 19
   },
   {
    "name": "IBK포인트3.8 (신용)",
@@ -724,7 +738,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2778,
+   "discoveryRank": 76
   },
   {
    "name": "알파벳카드T",
@@ -769,7 +785,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2882,
+   "discoveryRank": 84
   },
   {
    "name": "트래블로그 신용카드",
@@ -868,7 +886,7 @@
    "name": "신한카드 Deep Oil",
    "issuer": "신한카드",
    "type": "fuel",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/39",
+   "detailUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188274_2207.html",
    "annualFee": 10000,
    "feeText": "국내 10,000원 / 해외 13,000원",
    "preMonth": 300000,
@@ -928,7 +946,11 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 39,
+   "discoveryRank": 24,
+   "reviewOnly": true,
+   "officialNote": "선택 주유소·유종, 지정 편의점·카페·택시와 실적 구간에 따라 달라져 자동 순위에서는 제외했습니다."
   },
   {
    "name": "굿데이카드",
@@ -985,7 +1007,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 106,
+   "discoveryRank": 6
   },
   {
    "name": "K-패스 (신용)",
@@ -1041,7 +1065,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2559,
+   "discoveryRank": 30
   },
   {
    "name": "에너지플러스 현대카드",
@@ -1082,7 +1108,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2942,
+   "discoveryRank": 94
   },
   {
    "name": "Hyundai Mobility(모빌리티) Platinum",
@@ -1211,7 +1239,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2881,
+   "discoveryRank": 9
   },
   {
    "name": "신세계 BC 바로 SEVEN FLEX",
@@ -1431,80 +1461,331 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2609,
+   "discoveryRank": 26
   },
   {
    "name": "카드의정석2 SUPER",
    "issuer": "우리카드",
    "type": "simple",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/2980",
+   "detailUrl": "https://m.wooricard.com/ai-data/cardDetail_standard2Super.html",
    "annualFee": 30000,
-   "feeText": "국내 30,000원 / 해외 30,000원",
+   "feeText": "30,000원",
    "preMonth": 0,
    "preMonthText": "없음",
    "cats": {
-    "general": {
-     "rate": 2.0,
+    "telecom": {
+     "rate": 2,
      "cap": null,
-     "assumedCap": 10000,
-     "basis": "국내외 가맹점 2% 할인(실적·한도 조건 없음)",
-     "capAssumed": true,
-     "group": null
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "transit": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "general": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": "issuer-global",
+     "groupCap": 100000,
+     "basis": "카드사 공식 기본 혜택"
     }
    },
    "benefits": [
-    "국내외 가맹점 2% 할인(실적·한도 조건 없이 설계된 무실적형)",
-    "해외 이용 수수료 면제, 2~3개월 무이자 할부"
+    "국내 2% · 해외 2% 기본 혜택",
+    "관리비·공과금·세금·4대보험 및 상품권·충전, 무이자할부 등은 제외됩니다. 교통 입력에는 할인 대상 결제만 포함하세요."
    ],
    "perfOut": [],
    "perfIn": [],
    "perfDiscount": "",
    "perfExcluded": [],
-   "discountCounts": null,
+   "discountCounts": true,
    "voucherFixed": 0,
    "voucherVariable": false,
    "voucherConservative": 0,
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2980,
+   "discoveryRank": 10,
+   "verifiedOn": "2026-12-08",
+   "officialNote": "관리비·공과금·세금·4대보험 및 상품권·충전, 무이자할부 등은 제외됩니다. 교통 입력에는 할인 대상 결제만 포함하세요."
   },
   {
    "name": "카드의정석2 SOLID",
    "issuer": "우리카드",
    "type": "simple",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/3088",
+   "detailUrl": "https://m.wooricard.com/ai-data/cardDetail_standard2.html",
    "annualFee": 15000,
-   "feeText": "국내 15,000원 / 해외 15,000원",
+   "feeText": "15,000원",
    "preMonth": 0,
    "preMonthText": "없음",
    "cats": {
+    "telecom": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "transit": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "overseas": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
     "general": {
      "rate": 1.2,
      "cap": null,
-     "assumedCap": 10000,
-     "basis": "국내외 가맹점 1.2% 청구할인(실적 조건 없음)",
-     "capAssumed": true,
-     "group": null
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
     }
    },
    "benefits": [
-    "국내외 가맹점 1.2% 청구할인(월 한도 없음·실적 조건 없음)",
-    "국내 가맹점 2~3개월 무이자할부",
-    "실적을 채우지 못해 혜택을 놓치는 일이 없는 구조 — 카드의정석2 SUPER(2%)보다 적립률은 낮지만 연회비가 절반"
+    "국내 1.2% · 해외 1.2% 기본 혜택",
+    "관리비·공과금·세금·4대보험 및 상품권·충전, 무이자할부 등은 제외됩니다. 교통 입력에는 할인 대상 결제만 포함하세요. 신용 결제 기준입니다."
    ],
    "perfOut": [],
    "perfIn": [],
    "perfDiscount": "",
    "perfExcluded": [],
-   "discountCounts": null,
+   "discountCounts": true,
    "voucherFixed": 0,
    "voucherVariable": false,
    "voucherConservative": 0,
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "verifiedOn": "2026-12-08",
+   "officialNote": "관리비·공과금·세금·4대보험 및 상품권·충전, 무이자할부 등은 제외됩니다. 교통 입력에는 할인 대상 결제만 포함하세요. 신용 결제 기준입니다."
   },
   {
    "name": "카카오페이 신용카드",
@@ -1598,45 +1879,153 @@
    "name": "LOCA LIKIT 1.5",
    "issuer": "롯데카드",
    "type": "simple",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/2975",
+   "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830",
    "annualFee": 10000,
-   "feeText": "국내 10,000원 / 해외 10,000원",
+   "feeText": "10,000원",
    "preMonth": 0,
    "preMonthText": "없음",
    "cats": {
+    "telecom": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
     "overseas": {
      "rate": 1.5,
      "cap": null,
-     "assumedCap": 30000,
-     "basis": "해외 가맹점 1.5% 할인",
-     "capAssumed": true,
-     "group": null
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
     },
     "general": {
      "rate": 0.8,
      "cap": null,
-     "assumedCap": 10000,
-     "basis": "국내 가맹점 0.8% 할인",
-     "capAssumed": true,
-     "group": null
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
     }
    },
    "benefits": [
-    "국내 가맹점 0.8% 할인, 해외 가맹점 1.5% 할인",
-    "12월 5개 플랫폼 모두 실수령 22만원 구간(삼성월렛은 23만원 · 27만원 이용)"
+    "국내 0.8% · 해외 1.5% 기본 혜택",
+    "국내외 겸용 기준. 관리비·공과금·세금·4대보험, 버스·지하철·택시, 상품권·충전, 무이자할부 등은 제외됩니다."
    ],
    "perfOut": [],
    "perfIn": [],
    "perfDiscount": "",
    "perfExcluded": [],
-   "discountCounts": null,
+   "discountCounts": true,
    "voucherFixed": 0,
    "voucherVariable": false,
    "voucherConservative": 0,
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 230000,
-   "cashbackNote": "12월 삼성월렛·5대 플랫폼 실수령 22~23만원(27만원 이상 이용)"
+   "cashbackNote": "12월 삼성월렛·5대 플랫폼 실수령 22~23만원(27만원 이상 이용)",
+   "discoveryId": 2975,
+   "discoveryRank": 5,
+   "verifiedOn": "2026-12-08",
+   "officialNote": "국내외 겸용 기준. 관리비·공과금·세금·4대보험, 버스·지하철·택시, 상품권·충전, 무이자할부 등은 제외됩니다."
   },
   {
    "name": "삼성카드 taptap O",
@@ -1685,7 +2074,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 51,
+   "discoveryRank": 21
   },
   {
    "name": "MOVING카드 ALLDAY모드",
@@ -1737,7 +2128,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 200000,
-   "cashbackNote": "12월 카카오페이·아정당·카드고릴라 35만원 이상 이용 기준 실수령"
+   "cashbackNote": "12월 카카오페이·아정당·카드고릴라 35만원 이상 이용 기준 실수령",
+   "discoveryId": 2995,
+   "discoveryRank": 7
   },
   {
    "name": "K-패스 삼성카드",
@@ -1833,7 +2226,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 115000,
-   "cashbackNote": "12월 삼성월렛 12만원 이상 + 마케팅 동의 기준(5만+6만+0.5만)"
+   "cashbackNote": "12월 삼성월렛 12만원 이상 + 마케팅 동의 기준(5만+6만+0.5만)",
+   "discoveryId": 666,
+   "discoveryRank": 13
   },
   {
    "name": "신한카드 처음(ANNIVERSE)",
@@ -1889,7 +2284,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2759,
+   "discoveryRank": 17
   },
   {
    "name": "American Express The Platinum Card® Edition2",
@@ -1935,7 +2332,9 @@
     }
    ],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2664,
+   "discoveryRank": 58
   },
   {
    "name": "JADE First",
@@ -2169,7 +2568,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 13,
+   "discoveryRank": 1
   },
   {
    "name": "LOCA 365 카드",
@@ -2241,7 +2642,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2330,
+   "discoveryRank": 18
   },
   {
    "name": "알파벳카드R",
@@ -2321,7 +2724,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2969,
+   "discoveryRank": 34
   },
   {
    "name": "국민행복 삼성카드 V2",
@@ -2405,7 +2810,9 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 718,
+   "discoveryRank": 98
   },
   {
    "name": "별다줄카드",
@@ -2477,8 +2884,949 @@
    "voucherNote": "",
    "voucherItems": [],
    "cashback": 0,
-   "cashbackNote": ""
+   "cashbackNote": "",
+   "discoveryId": 2305,
+   "discoveryRank": 37
+  },
+  {
+   "name": "현대카드ZERO Edition3(할인형)",
+   "type": "simple",
+   "perfIn": [],
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "",
+   "discoveryId": 2646,
+   "discoveryRank": 38,
+   "issuer": "현대카드",
+   "detailUrl": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3",
+   "annualFee": 15000,
+   "feeText": "15,000원",
+   "preMonth": 0,
+   "preMonthText": "없음",
+   "perfOut": [],
+   "perfDiscount": "",
+   "perfExcluded": [],
+   "discountCounts": true,
+   "verifiedOn": "2026-12-08",
+   "officialNote": "관리비·공과금·세금·4대보험, 고속버스·도로 통행료, 상품권·충전, 무이자할부 등은 제외됩니다.",
+   "benefits": [
+    "국내 0.8% · 해외 0.8% 기본 혜택",
+    "관리비·공과금·세금·4대보험, 고속버스·도로 통행료, 상품권·충전, 무이자할부 등은 제외됩니다."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "transit": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "overseas": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "general": {
+     "rate": 0.8,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    }
+   }
+  },
+  {
+   "name": "zgm.the pay",
+   "type": "simple",
+   "perfIn": [],
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "",
+   "discoveryId": 2427,
+   "discoveryRank": 97,
+   "issuer": "NH농협카드",
+   "detailUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085",
+   "annualFee": 12000,
+   "feeText": "12,000원",
+   "preMonth": 0,
+   "preMonthText": "없음",
+   "perfOut": [],
+   "perfDiscount": "",
+   "perfExcluded": [],
+   "discountCounts": true,
+   "verifiedOn": "2026-12-08",
+   "officialNote": "실물카드·기본 할인 기준. 선택 간편결제의 추가 할인은 결제수단을 확인할 수 없어 미반영합니다.",
+   "benefits": [
+    "국내 1% · 해외 1% 기본 혜택",
+    "실물카드·기본 할인 기준. 선택 간편결제의 추가 할인은 결제수단을 확인할 수 없어 미반영합니다."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "transit": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "overseas": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "general": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    }
+   }
+  },
+  {
+   "name": "디지로카 London",
+   "type": "simple",
+   "perfIn": [],
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "",
+   "discoveryId": 2632,
+   "discoveryRank": 31,
+   "issuer": "롯데카드",
+   "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718",
+   "annualFee": 20000,
+   "feeText": "20,000원",
+   "preMonth": 0,
+   "preMonthText": "없음",
+   "perfOut": [],
+   "perfDiscount": "",
+   "perfExcluded": [],
+   "discountCounts": true,
+   "verifiedOn": "2026-12-08",
+   "officialNote": "기본 캐시백 기준. 즉시결제·위클리 자동결제 조건부 추가 캐시백은 미반영합니다.",
+   "benefits": [
+    "국내 0.7% · 해외 0.7% 기본 혜택",
+    "기본 캐시백 기준. 즉시결제·위클리 자동결제 조건부 추가 캐시백은 미반영합니다."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "overseas": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "general": {
+     "rate": 0.7,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    }
+   }
+  },
+  {
+   "name": "LOCA LIKIT 2.0",
+   "type": "simple",
+   "perfIn": [],
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "",
+   "discoveryId": 2987,
+   "discoveryRank": 11,
+   "issuer": "롯데카드",
+   "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835",
+   "annualFee": 20000,
+   "feeText": "20,000원",
+   "preMonth": 0,
+   "preMonthText": "없음",
+   "perfOut": [],
+   "perfDiscount": "",
+   "perfExcluded": [],
+   "discountCounts": true,
+   "verifiedOn": "2026-12-08",
+   "officialNote": "국내외 겸용 기준. 관리비·공과금·세금·4대보험, 버스·지하철·택시, 상품권·충전, 무이자할부 등은 제외됩니다.",
+   "benefits": [
+    "국내 1.2% · 해외 2% 기본 혜택",
+    "국내외 겸용 기준. 관리비·공과금·세금·4대보험, 버스·지하철·택시, 상품권·충전, 무이자할부 등은 제외됩니다."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "general": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    }
+   }
+  },
+  {
+   "name": "신한카드 Simple Plan+",
+   "type": "simple",
+   "perfIn": [],
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "",
+   "discoveryId": 2950,
+   "discoveryRank": 29,
+   "issuer": "신한카드",
+   "detailUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html?empSeq=544",
+   "annualFee": 50000,
+   "feeText": "50,000원",
+   "preMonth": 0,
+   "preMonthText": "없음",
+   "perfOut": [],
+   "perfDiscount": "",
+   "perfExcluded": [],
+   "discountCounts": true,
+   "verifiedOn": "2026-12-08",
+   "officialNote": "Mastercard 기준. 관리비·세금·공과금, 신차·일부 약국 등 상품설명서 제외 대상 및 조건부 캐시백은 미반영합니다.",
+   "benefits": [
+    "국내 1.5% · 해외 2% 기본 혜택",
+    "Mastercard 기준. 관리비·세금·공과금, 신차·일부 약국 등 상품설명서 제외 대상 및 조건부 캐시백은 미반영합니다."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "transit": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cafe": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "cvs": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "subscription": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dining": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "delivery": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "online": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "mart": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "dept": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "fuel": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    },
+    "general": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "capAssumed": false,
+     "unlimited": true,
+     "group": null,
+     "groupCap": null,
+     "basis": "카드사 공식 기본 혜택"
+    }
+   }
   }
  ],
- "note": "카드별 할인율·한도는 card/index.html 혜택 문구에서 옮긴 값이며, 한도 미확인 항목은 항목별 가정 한도를 씁니다."
+ "discoverySources": [
+  {
+   "name": "카드고릴라 TOP100",
+   "url": "https://www.card-gorilla.com/chart/top100"
+  },
+  {
+   "name": "뱅크샐러드 인기 카드 TOP10",
+   "url": "https://www.banksalad.com/chart/cards"
+  },
+  {
+   "name": "아정당 소비 유형별 추천",
+   "url": "https://www.ajd.co.kr/contents/basic-tip/detail/2026년_신용카드_추천_TOP_총정리_광고x_배달·쇼핑·주유_할인카드_비교-86287"
+  }
+ ],
+ "discovery": {
+  "gorilla": {
+   "month": "2026-11",
+   "url": "https://www.card-gorilla.com/chart/top100?date=2026-11-01&term=monthly",
+   "productIdsByRank": [
+    13,
+    2885,
+    49,
+    3025,
+    2975,
+    106,
+    2995,
+    2441,
+    2881,
+    2980,
+    2987,
+    2657,
+    666,
+    3015,
+    1909,
+    2711,
+    2759,
+    2330,
+    2676,
+    2663,
+    51,
+    2835,
+    2964,
+    39,
+    3090,
+    2609,
+    2886,
+    2986,
+    2950,
+    2559,
+    2632,
+    2706,
+    2930,
+    2969,
+    3027,
+    466,
+    2305,
+    2646,
+    2666,
+    2996,
+    3042,
+    2707,
+    2970,
+    2712,
+    2998,
+    2709,
+    2690,
+    2999,
+    2710,
+    2687,
+    2880,
+    2997,
+    2961,
+    2993,
+    2553,
+    2560,
+    2846,
+    2664,
+    2879,
+    2451,
+    2593,
+    2779,
+    2967,
+    2544,
+    3079,
+    2428,
+    2915,
+    2898,
+    2662,
+    458,
+    2262,
+    716,
+    2376,
+    2692,
+    2633,
+    2778,
+    2591,
+    2263,
+    3037,
+    2237,
+    2786,
+    131,
+    8,
+    2882,
+    2844,
+    2446,
+    2482,
+    2674,
+    2386,
+    2685,
+    2460,
+    2557,
+    2703,
+    2942,
+    2669,
+    2555,
+    2427,
+    718,
+    2902,
+    2851
+   ]
+  },
+  "banksaladBenefitsTop10": [
+   "NH농협 zgm 할인카드",
+   "신한 B.Big(삑)",
+   "KB WE:SH Travel",
+   "우리 카드의정석2 원더라이프",
+   "우리 카드의정석2 ROUTINE",
+   "신한 Deep Oil",
+   "신한 Edu Plan+",
+   "IBK K-패스(신용)",
+   "IBK hi 카드",
+   "롯데 LOCA 365"
+  ],
+  "banksaladNoMinimumEditorial": [
+   "LOCA LIKIT 1.5",
+   "zgm.the pay",
+   "디지로카 London"
+  ],
+  "ajeongdangEditorial": [
+   "KB Easy shopping 티타늄",
+   "신한카드 #PAY",
+   "BC 바로 클리어 플러스",
+   "배민 신한카드 밥 친구",
+   "KB Easy ON",
+   "신한카드 Deep Oil",
+   "신한카드 RPM+ Platinum#",
+   "KB 금융포인트리카드"
+  ]
+ },
+ "note": "카드사 확인 항목과 기존 비교 모델을 구분합니다. 미확인 한도는 가정이며, 실적 제외는 항목별 보수 추정입니다."
 }

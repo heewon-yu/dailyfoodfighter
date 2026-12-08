@@ -20,6 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import card_data  # noqa: E402
 from card_picking_data import CATEGORIES, FUEL_PRICE, MILE_VALUE, PRESET, RULES  # noqa: E402
 
+from card_picking_verified import (
+    AJEONGDANG_EDITORIAL, BANKSALAD_BENEFITS_TOP10, BANKSALAD_NO_MINIMUM, CHECKED_ON, GORILLA_PRODUCT_IDS,
+    GORILLA_SNAPSHOT, REVIEW_ONLY, SOURCES, VERIFIED,
+)
+
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
@@ -90,7 +95,39 @@ def build_cards(data: dict) -> list[dict]:
             "cashback": rule.get("cashback", 0),
             "cashbackNote": rule.get("cashbackNote", ""),
         })
-    return out
+    source_ranks = {product_id: rank for rank, product_id in enumerate(GORILLA_PRODUCT_IDS, 1)}
+    confirmed_aliases = {("IBK기업은행", "IBK포인트3.8 (신용)"): 2778, ("현대카드", "알파벳카드T"): 2882}
+    for entry in out:
+        alias = confirmed_aliases.get((entry["issuer"], entry["name"]))
+        if alias in source_ranks:
+            entry.update(discoveryId=alias, discoveryRank=source_ranks[alias])
+        match = re.match(r"https://(?:www\.)?card-gorilla\.com/card/detail/(\d+)", entry.get("detailUrl") or "")
+        if match and int(match[1]) in source_ranks:
+            entry.update(discoveryId=int(match[1]), discoveryRank=source_ranks[int(match[1])])
+    by_name = {c["name"]: c for c in out}
+    for name, v in VERIFIED.items():
+        if name not in by_name:
+            if not v.get("new"):
+                raise ValueError(f"Verified card missing from source: {name}")
+            by_name[name] = {"name": name, "type": "simple", "perfIn": [], "voucherFixed": 0,
+                             "voucherVariable": False, "voucherConservative": 0, "voucherNote": "",
+                             "voucherItems": [], "cashback": 0, "cashbackNote": ""}
+        e = by_name[name]
+        if v.get("discoveryId"):
+            e.update(discoveryId=v["discoveryId"], discoveryRank=source_ranks[v["discoveryId"]])
+        e.update(issuer=v["issuer"], detailUrl=v["official"], annualFee=v["fee"], feeText=f'{v["fee"]:,}원',
+                 preMonth=0, preMonthText="없음", perfOut=[], perfDiscount="", perfExcluded=[],
+                 discountCounts=True, verifiedOn=CHECKED_ON, officialNote=v["note"],
+                 benefits=[f'국내 {v["domestic"]:g}% · 해외 {v["overseas"]:g}% 기본 혜택', v["note"]],
+                 cats={cat["key"]: {"rate": v["overseas"] if cat["key"] == "overseas" else v["domestic"],
+                      "cap": None, "assumedCap": None, "capAssumed": False, "unlimited": True,
+                      "group": "issuer-global" if v["cap"] is not None else None, "groupCap": v["cap"],
+                      "basis": "카드사 공식 기본 혜택"}
+                      for cat in CATEGORIES if cat["key"] not in v["excluded"]})
+    for name, (url, reason) in REVIEW_ONLY.items():
+        if name in by_name:
+            by_name[name].update(reviewOnly=True, detailUrl=url, officialNote=reason)
+    return list(by_name.values())
 
 
 HIGH_SPEND = 1500000   # 월 총사용액 기준(숙박권 기본값 적용 하한)
@@ -126,30 +163,39 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
         r = card["cats"].get(k)
         if not r or spend <= 0:
             continue
-        cap = r["cap"] if r["cap"] is not None else r["assumedCap"]
-        gain = min(spend * r["rate"] / 100, cap)
+        cap = r["cap"] if r["cap"] is not None else (None if r.get("unlimited") else r["assumedCap"])
+        raw = spend * r["rate"] / 100
+        gain = raw if cap is None else min(raw, cap)
         row = {"key": k, "label": cat["label"], "spend": spend, "rate": r["rate"], "cap": cap,
-               "capAssumed": r["cap"] is None, "gain": gain, "basis": r["basis"], "group": r.get("group")}
+               "capAssumed": r["cap"] is None and not r.get("unlimited"), "gain": gain, "basis": r["basis"], "group": r.get("group")}
         rows.append(row)
         if r.get("group"):
-            g = groups.setdefault(r["group"], {"gain": 0.0, "cap": cap, "keys": []})
+            group_cap = r.get("groupCap")
+            if group_cap is None:
+                group_cap = cap
+            g = groups.setdefault(r["group"], {"gain": 0.0, "cap": group_cap, "rows": []})
             g["gain"] += gain
-            g["cap"] = min(g["cap"], cap)
-            g["keys"].append(k)
+            if group_cap is not None:
+                g["cap"] = group_cap if g["cap"] is None else min(g["cap"], group_cap)
+            g["rows"].append(row)
         else:
             monthly += gain
     for g in groups.values():
-        monthly += min(g["gain"], g["cap"])
-        for row in rows:
-            if row["key"] in g["keys"]:
-                row["groupCapped"] = g["gain"] > g["cap"]
-    total_spend = sum(spends.values())
-    excluded_sum = sum(spends.get(k, 0) for k in card["perfExcluded"])
-    counted = total_spend - excluded_sum
+        limited = g["gain"] if g["cap"] is None else min(g["gain"], g["cap"])
+        monthly += limited
+        for row in g["rows"]:
+            row["groupCap"] = g["cap"]
+            if g["gain"] > limited:
+                row["gain"] *= limited / g["gain"]
+    known_keys = {c["key"] for c in CATEGORIES}
+    total_spend = sum(spends.get(k, 0) for k in known_keys)
+    excluded_keys = set(card["perfExcluded"])
+    excluded_sum = sum(spends.get(k, 0) for k in excluded_keys)
     discount_deduction = 0.0
     if card["discountCounts"] is False:
-        discount_deduction = monthly
-        counted -= monthly
+        # Category totals cannot identify discounted transactions; conservative estimate.
+        discount_deduction = sum(row["spend"] for row in rows if row["gain"] > 0 and row["key"] not in excluded_keys)
+    counted = max(0.0, total_spend - excluded_sum - discount_deduction)
     met = counted >= card["preMonth"]
     monthly_met = monthly if met else 0.0
     if not met:
@@ -229,11 +275,19 @@ def short_won(n: float) -> str:
 
 def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | None = None) -> str:
     ranked = sorted(cards, key=lambda c: (-results[c["name"]]["maintainRate"], -results[c["name"]]["monthly"]))
+    ranked.sort(key=lambda c: bool(c.get("reviewOnly")))
     if limit:
         ranked = ranked[:limit]
     rows = []
     for i, c in enumerate(ranked, 1):
         r = results[c["name"]]
+        if c.get("reviewOnly"):
+            rows.append(
+                f'<tr data-card="{esc(c["name"])}"><td data-label="순위">—</td>'
+                f'<td data-label="카드"><strong>{esc(c["name"])}</strong></td>'
+                f'<td colspan="10" data-label="공식 조건"><a href="{esc(c["detailUrl"])}">카드사 공식 조건</a> · {esc(c["officialNote"])}</td></tr>'
+            )
+            continue
         badge = "" if r["met"] else '<span class="pick-badge pick-badge--warn">실적 미달</span>'
         if r["voucher"]:
             vtxt = ("변동 " if r["voucherVariable"] else "") + won(r["voucher"])
@@ -288,7 +342,7 @@ def voucher_block(c: dict, r: dict) -> str:
 
 def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
     """카드 1장당 1개 통합 장표 — 피킹률·연회비·월/연 혜택·전월실적 인정액·바우처·장단점·유의사항."""
-    ranked = sorted(cards, key=lambda c: (-results[c["name"]]["monthlyRate"], -results[c["name"]]["monthly"]))[:top]
+    ranked = sorted((c for c in cards if not c.get("reviewOnly") and results[c["name"]]["monthly"] > 0), key=lambda c: (-results[c["name"]]["monthlyRate"], -results[c["name"]]["monthly"]))[:top]
     label = {c["key"]: c["label"] for c in CATEGORIES}
     blocks = []
     for i, c in enumerate(ranked, 1):
@@ -298,14 +352,18 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
         disc = {"in": "실적 포함 — 할인받은 결제도 승인금액 기준으로 실적에 잡힙니다.",
                 "out": "실적 제외 — 할인받은 이용금액 전체가 전월실적에서 빠집니다.",
                 "none": "실적 조건이 없는 카드입니다."}.get(
-                    "none" if c["preMonth"] == 0 else ("out" if r["discountDeduction"] else "in"), "확인 필요")
-        caps = ", ".join(
-            f"{label[k]} {won(v['cap'] if v['cap'] is not None else v['assumedCap'])}" + ("(가정)" if v["cap"] is None else "")
-            for k, v in c["cats"].items()) or "확인된 월 한도 없음"
-        cash = c["cashbackNote"] or f"진행 중인 신규 발급 캐시백 없음({card_data.CONFIRM} 확인)"
+                    "none" if c["preMonth"] == 0 else ("out" if c["discountCounts"] is False else "in" if c["discountCounts"] is True else "unknown"), "확인 필요")
+        caps = (f"통합 월 {won(next(v['groupCap'] for v in c['cats'].values() if v.get('groupCap')))}"
+                if any(v.get("groupCap") for v in c["cats"].values()) else
+                "월 한도 없음(공식 확인)" if c.get("verifiedOn") else
+                ", ".join(f"{label[k]} {won(v['cap'] if v['cap'] is not None else v['assumedCap'])}"
+                          + ("(가정)" if v["cap"] is None else "") for k, v in c["cats"].items())
+                or "확인된 월 한도 없음")
+        cash = c["cashbackNote"] or "별도 캐시백 미반영"
         gain_rows = "".join(
             f'<li>{esc(x["label"])} {won(x["spend"])} × {x["rate"]:g}% = {won(x["gain"])}'
-            + (f' <span class="pick-note">(월 한도 {won(x["cap"])} 가정)</span>' if x["capAssumed"] else f' <span class="pick-note">(월 한도 {won(x["cap"])} 확인)</span>')
+            + (f' <span class="pick-note">(통합 월 한도 {won(x["groupCap"])} 배분)</span>' if x.get("groupCap") is not None else
+               f' <span class="pick-note">(월 한도 {won(x["cap"])}{" 가정" if x["capAssumed"] else ""})</span>' if x["cap"] is not None else "")
             + f' <span class="pick-note">— {esc(x["basis"])}</span></li>'
             for x in r["rows"] if x["gain"] > 0
         ) or "<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>"
@@ -313,7 +371,7 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
         if c["perfExcluded"]:
             counted_note.append("제외 " + ", ".join(esc(label.get(k, k)) for k in c["perfExcluded"]))
         if r["discountDeduction"]:
-            counted_note.append(f"할인 결제건 {won(r['discountDeduction'])} 차감")
+            counted_note.append(f"할인 대상 항목 {won(r['discountDeduction'])} 보수적 차감")
         counted_note_html = f'<span class="pick-note">({esc(" · ".join(counted_note))})</span>' if counted_note else ""
         cash_line = f'<br><span class="pick-note">1년차에 신규 캐시백 {won(r["cashback"])} 포함</span>' if r["cashback"] else ""
         blocks.append(
@@ -340,7 +398,8 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             f'<li><b>할인·적립 결제건</b> — {esc(disc)}</li>'
             f'<li><b>월 할인·적립 한도</b> — {esc(caps)}</li>'
             f'<li><b>1년차 캐시백</b> — {esc(cash)}</li>'
-            "</ul></div></div>"
+            + (f'<li><a href="{esc(c["detailUrl"])}">카드사 공식 조건</a></li>' if c.get("verifiedOn") else "")
+            +             "</ul></div></div>"
             f'<details class="pick-sheet__ev"><summary>항목별 산출 근거 보기</summary><ul class="pick-evidence">{gain_rows}</ul></details>'
             "</article>"
         )
@@ -378,7 +437,7 @@ def faq() -> list[tuple[str, str]]:
         ("전월실적을 못 채우면 어떻게 되나요?",
          "그 달에는 할인·적립이 0원이 됩니다. 계산기는 입력한 지출 중 그 카드의 실적 제외 항목을 빼서 실적 인정액을 계산하고, 기준에 못 미치면 ‘실적 미달’로 표시하며 혜택을 0원으로 계산합니다."),
         ("할인받은 결제가 실적에서 빠지는 카드는 어떻게 반영하나요?",
-         "카드별로 할인받은 결제가 실적에 포함되는지 구분해 두었습니다. 실적에서 빠지는 카드는 계산된 할인액만큼 실적 인정액을 줄이고, 그 결과로 실적 충족 여부를 다시 판정합니다. 카드사 약관에 따라 다르므로 카드 상세의 ‘할인·적립 결제건’ 표기를 함께 확인하세요."),
+         "카드별로 할인받은 결제가 실적에 포함되는지 구분해 두었습니다. 할인받은 결제 전체가 실적에서 빠지는 카드는 할인액이 아닌 할인 대상 항목의 결제액을 보수적으로 뺍니다. 입력값이 항목별 합계라 실제 결제건별 인정액과 다를 수 있습니다. 카드사 약관에 따라 다르므로 카드 상세의 ‘할인·적립 결제건’ 표기를 함께 확인하세요."),
         ("월 한도가 확인되지 않은 카드는 어떻게 계산하나요?",
          "확인된 할인율만 적용하고, 월 한도는 항목별 가정 한도(관리비·공과금·통신 각 5천원, 대중교통·카페·편의점·구독·외식·배달 각 5천원, 온라인쇼핑·마트·백화점 각 1만원, 주유 1만원, 해외결제 3만원, 기타 1만원)를 적용합니다. 산출 근거에 ‘한도 가정’으로 표시되며, 카드사 통합 한도가 있는 항목은 묶어서 계산합니다."),
         ("숙박권처럼 가치가 달라지는 바우처는 어떻게 계산하나요?",
@@ -414,6 +473,7 @@ def render(data: dict) -> str:
 })();
 </script>
 """
+    discovery_links = " · ".join(f'<a href="{esc(url)}">{esc(name)}</a>' for name, url in SOURCES)
     example_total = sum(EXAMPLE.values())
     manual_html = """
 <div class="pick-modebar">
@@ -551,7 +611,7 @@ def render(data: dict) -> str:
 
 {manual_html}
 <div id="mpanel-top5" role="tabpanel" aria-labelledby="mtab-top5" hidden>
-<section class="topic-guide"><h2>계산 기준</h2><p>전월실적 포함·제외와 할인 결제건 인정을 반영한 <strong>월 순수 결제 피킹률</strong>(월 할인·적립 ÷ 월 사용액)로 추천합니다. 연회비·바우처·캐시백을 제외한 단순 피킹률 기준 추천입니다. 구체적인 피킹률은 <b>내 카드 직접 계산</b>에서 계산해 보세요.</p></section>
+<section class="topic-guide"><h2>계산 기준</h2><p>전월실적 포함·제외와 할인 결제건 인정을 반영한 <strong>월 순수 결제 피킹률</strong>(월 할인·적립 ÷ 월 사용액)로 추천합니다. 연회비·바우처·캐시백을 제외한 단순 피킹률 기준 추천입니다. 전월실적과 할인액은 월 소비 합계로 추정합니다. 시간대·지정 가맹점 등 세부 조건을 확인할 수 없는 혜택은 일부 카드의 자동 추천에서 제외될 수 있습니다. 상품권·충전·무이자할부 등은 일반결제에 섞지 마세요.</p></section>
 
 <section class="topic-guide"><h2>공식</h2><p>월 순수 결제 피킹률 = 월 할인·적립 ÷ 월 총사용액 × 100 · 유지 피킹률 = (연 혜택 + 연 바우처 − 연회비) ÷ 연 사용액 × 100 · 1년차 = 유지 + 신규 캐시백.</p></section>
 
@@ -571,9 +631,10 @@ def render(data: dict) -> str:
 <section class="topic-guide" id="pick-static"><h2>기본 시나리오 결과 — 카드별 통합 장표 TOP 5</h2>
 <p>아래는 예시 소비(월 {won(total)}, 바우처 포함)로 계산한 <strong>카드 1장당 1장의 통합 장표</strong>입니다. 피킹률·연회비·월 혜택·연 혜택·전월실적/인정액·바우처·숙박권·포인트 안내·장단점·유의사항을 한 블록에 모았습니다. 자바스크립트 없이도 같은 결과를 볼 수 있습니다.</p>
 {sheets(cards, results, 5)}
-<details class="pick-more"><summary>전체 45장 계산 결과·순위 보기</summary>
-<h3>전체 45장 계산 결과</h3>
+<details class="pick-more"><summary>전체 {len(cards)}장 예시 계산 결과 보기</summary>
+<h3>전체 {len(cards)}장 · 유지 피킹률 순</h3>
 {table(cards, results, True, None)}
+<p class="pick-note">후보 기준: {discovery_links}. 카드고릴라 월간 TOP100을 우선 검토하고, 카드사 공식 조건을 대조합니다. 이 예시에서 자동 계산 가능한 카드는 {sum(not c.get("reviewOnly") for c in cards)}장입니다. 기존 카드 중 일부는 가정 한도로 계산하므로, 공식 조건과 결과가 다를 수 있습니다.</p>
 <p class="pick-note">‘한도 가정 포함’은 카드 문구에 월 한도가 없어 카테고리 기본 한도를 적용한 카드입니다. 정확한 한도는 카드사 상품설명서를 확인하세요.</p>
 </details></section>
 
@@ -597,7 +658,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 계산 가정(마일 1마일=15원, 주유 1,700원/L, 한도 미확인 시 카테고리 기본 한도, 숙박권 보수적 기준)은 화면에 표시했으며, 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=2" defer></script>
+<script src="/card/assets/picking.js?v=3" defer></script>
 </body></html>
 """
     return page
@@ -615,7 +676,16 @@ def main() -> int:
         "defaults": DEFAULT_SCENARIO,
         "preset": PRESET,
         "cards": build_cards(data),
-        "note": "카드별 할인율·한도는 card/index.html 혜택 문구에서 옮긴 값이며, 한도 미확인 항목은 항목별 가정 한도를 씁니다.",
+        "discoverySources": [{"name": name, "url": url} for name, url in SOURCES],
+        "discovery": {
+            "gorilla": {"month": GORILLA_SNAPSHOT,
+                        "url": "https://www.card-gorilla.com/chart/top100?date=2026-11-01&term=monthly",
+                        "productIdsByRank": GORILLA_PRODUCT_IDS},
+            "banksaladBenefitsTop10": BANKSALAD_BENEFITS_TOP10,
+            "banksaladNoMinimumEditorial": BANKSALAD_NO_MINIMUM,
+            "ajeongdangEditorial": AJEONGDANG_EDITORIAL,
+        },
+        "note": "카드사 확인 항목과 기존 비교 모델을 구분합니다. 미확인 한도는 가정이며, 실적 제외는 항목별 보수 추정입니다.",
     }
     (ROOT / "card" / "picking" / "picking-data.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

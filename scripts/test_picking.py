@@ -8,7 +8,7 @@
 4. 월 한도 상한 적용
 5. 연간 유지·1년차 계산(연회비·바우처·캐시백)과 피킹률 분모
 6. 바우처 토글·변동 가치 사용자 조정
-7. 45장 전수 계산 오류 0건
+7. 전체 후보 전수 계산 오류 0건
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import card_data  # noqa: E402
+from card_picking_verified import GORILLA_PRODUCT_IDS
 from build_picking import DEFAULT_SCENARIO, EXAMPLE, build_cards, evaluate, manual  # noqa: E402
 
 FAILED = []
@@ -38,6 +39,18 @@ def main() -> int:
     data = card_data.load()
     cards = build_cards(data)
     print(f"cards={len(cards)}")
+    check("발굴 순위 100개 중복 없음", len(GORILLA_PRODUCT_IDS) == len(set(GORILLA_PRODUCT_IDS)) == 100)
+    super_card = card(cards, "카드의정석2 SUPER")
+    super_ex = evaluate(super_card, EXAMPLE, True)
+    check("SUPER 예시 할인 24,600원", super_ex["monthly"] == 24600)
+    grouped = evaluate(super_card, {"online": 4_000_000, "general": 1_000_000, "overseas": 1_000_000, "rent": 200_000}, True)
+    check("SUPER 국내외 합산 월 10만원", grouped["monthly"] == 100000 and abs(sum(x["gain"] for x in grouped["rows"]) - 100000) < 0.01)
+    check("SUPER 공과금·관리비·세금 제외", evaluate(super_card, {"rent": 100000, "utility": 200000, "tax": 300000}, True)["monthly"] == 0)
+    check("SOLID 국내외 한도 없음", evaluate(card(cards, "카드의정석2 SOLID"), {"dining": 3000000, "overseas": 3000000}, True)["monthly"] == 72000)
+    check("LOCA LIKIT 1.5 국내 0.8%, 해외 1.5%, 교통 제외", evaluate(card(cards, "LOCA LIKIT 1.5"), {"online": 200000, "overseas": 200000, "transit": 100000}, True)["monthly"] == 4600)
+    check("공식 검증 신규항목 포함", {"현대카드ZERO Edition3(할인형)", "zgm.the pay", "디지로카 London"} <= {c["name"] for c in cards})
+    check("후보 이름 중복 없음", len({c["name"] for c in cards}) == len(cards))
+
 
     print("\n[1] 입력 방어")
     zero = {k: 0 for k in DEFAULT_SCENARIO}
@@ -62,21 +75,23 @@ def main() -> int:
     spends["rent"] = 250000   # 아파트관리비 → 전월실적 제외
     spends["general"] = 200000   # 일반 결제
     r = evaluate(v2, spends, True)
-    check("실적 인정액에서 관리비 제외(+할인건 차감)", abs(r["counted"] - (200000 - r["monthlyRaw"])) < 1,
+    check("실적 인정액에서 관리비 제외(+할인건 차감)", r["counted"] == 200000,
           f"counted={r['counted']}")
     check("제외 후 30만원 미달 → 혜택 0", r["met"] is False and r["monthly"] == 0)
     spends["general"] = 400000
     r2 = evaluate(v2, spends, True)
     check("일반 결제로 실적 충족", r2["met"] is True, f"counted={r2['counted']}")
-    # 할인 결제건 실적 제외 카드: 혜택만큼 인정액이 줄어든다
-    check("할인 결제건 제외 반영", abs(r2["counted"] - (400000 - r2["monthlyRaw"])) < 1,
+    # 일반 결제는 혜택이 없고, 관리비는 이미 제외되어 중복 차감하지 않는다.
+    check("할인 결제건 제외 반영", r2["counted"] == 400000,
           f"counted={r2['counted']} monthly={r2['monthlyRaw']}")
     s2 = {k: 0 for k in DEFAULT_SCENARIO}
     s2["general"] = 290000
     s2["online"] = 10000
-    r3 = evaluate(v2, s2, True)  # 쇼핑 7% = 700원, 인정 30만-700 = 299,300 → 미달
+    r3 = evaluate(v2, s2, True)  # 쇼핑 7% = 700원, 인정 30만-1만 = 290,000 → 미달
     check("할인 결제건 때문에 실적 미달로 뒤집힘", r3["met"] is False,
           f"counted={r3['counted']} monthly={r3['monthlyRaw']}")
+    check("할인액이 아닌 거래금액 기준", r3["discountDeduction"] == 10000 and r3["counted"] == 290000)
+    check("실적 미달이면 양수 할인 근거가 표시되지 않음", all(x["gain"] == 0 for x in r3["rows"]))
 
     print("\n[4] 월 한도 상한")
     mr = card(cards, "신한카드 Mr.Life")
@@ -170,9 +185,9 @@ def main() -> int:
     check("프리미엄 카드 바우처 기본값 반영", rp["voucher"] >= 600000, str(rp["voucher"]))
     check("호텔 카드 1년차 순혜택 계산", rh["firstYearNet"] == rh["annualNet"] + hotel["cashback"])
     check("프리미엄 카드 유지 피킹률이 유한값", -100 < rp["maintainRate"] < 100, str(rp["maintainRate"]))
-    check("45장 모두 유형 리더 후보에 존재", all(any(c["type"] == t for c in cards) for t in ["mileage","hotel","premium","travel"]))
+    check("모든 주요 유형의 카드 후보 존재", all(any(c["type"] == t for c in cards) for t in ["mileage","hotel","premium","travel"]))
 
-    print("\n[7] 45장 전수")
+    print("\n[7] 전체 후보 전수")
     bad = []
     for c in cards:
         for spends2 in (dict(EXAMPLE), {k: 0 for k in DEFAULT_SCENARIO}, {k: 50000 for k in DEFAULT_SCENARIO}):
@@ -188,7 +203,7 @@ def main() -> int:
             for v in (r["annualNet"], r["firstYearNet"], r["maintainRate"], r["firstYearRate"]):
                 if v != v:  # NaN
                     bad.append((c["name"], "nan"))
-    check("45장 × 3시나리오 오류 0건", not bad, str(bad[:3]))
+    check("전체 후보 × 3시나리오 오류 0건", not bad, str(bad[:3]))
 
     print()
     if FAILED:
