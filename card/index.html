@@ -96,6 +96,8 @@ body{
 .rate-table td.best{background:#fff4dd;font-weight:900;color:var(--gold-700);border-radius:6px}
 .rate-table th.num,.rate-table td.num{text-align:center}
 .rate-legend{font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.6}
+#representative .air-table thead th:not(:last-child),#representative .air-table tbody th,#representative .air-table tbody td:not(:last-child){white-space:normal;overflow-wrap:anywhere}
+#representative .air-table th:last-child,#representative .air-table td:last-child{min-width:6em;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .card-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm);margin-bottom:12px}
 .card-item__head{display:flex;align-items:flex-start;gap:12px}
 .card-item__rank{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(150deg,#fff4dd,#ffe6bd);border:1px solid var(--gold-line);color:var(--gold-700);font-weight:900;font-size:14px}
@@ -307,7 +309,7 @@ body{
     <p class="air-hero__meta">
       <span>비공식 참고용 비교 도구</span>
       <span>최종 확인 2026년 12월 2일</span>
-      <span>카드 발급·결제 대행 없음</span><span>신용카드만 · 체크카드 제외</span><a href="/editorial-policy/">비교 기준·출처</a>
+      <span>카드 발급·결제 대행 없음</span><span>신용카드만 · 체크카드 제외</span>
     </p>
   </section>
 
@@ -1236,7 +1238,7 @@ body{
   <script src="/assets/dff-share.js" defer></script>
 
   <footer class="card-foot">
-    <p><strong>이달의 카드지도</strong>는 카드사·플랫폼 공지와 카드 비교 정보를 정리한 무료 참고 도구입니다. 카드 발급을 대행하거나 수수료를 받지 않으며, 특정 카드사를 우대하지 않습니다.</p>
+    <p><strong>이달의 카드지도</strong>는 카드사·플랫폼 공지와 카드 비교 정보를 정리한 무료 참고 도구입니다. 카드 발급을 대행하거나 수수료를 받지 않으며, 특정 카드사를 우대하지 않습니다. <a href="/editorial-policy/">비교 기준·출처</a></p>
     <p>연회비·전월실적·혜택은 2026년 12월 2일 확인 기준이며, 카드사 사정으로 예고 없이 바뀔 수 있습니다. 전월실적 포함·제외는 카드사 상품설명서 원문과 카드고릴라·뱅크샐러드 공시를 대조해 카드별로 표기했으며, 표기 기준일은 2026년 12월 2일입니다. 카드사가 약관을 바꾸면 달라질 수 있으니 신청 전 카드사 공식 홈페이지의 상품 설명서·이용약관을 확인하세요. 카드 발급 심사와 혜택 지급 여부는 카드사의 결정입니다.</p>
     <p>각 카드의 ‘카드 상세·이용조건’ 링크는 카드사 공시를 정리한 카드고릴라 상품 페이지이며, 해당 페이지의 ‘카드사 바로가기’를 통해 카드사 공식 발급 페이지로 이동할 수 있습니다. 이 페이지는 카드 신청서를 받지 않습니다.</p>
     <p>관련 서비스: <a href="/air/">✈ 마일지도</a> · <a href="/hotel/">🏨 힐튼포숙지도</a> · <a href="/cal/">🧮 한번에 계산기</a> · <a href="/macro/">📊 경제지표지도</a></p>
