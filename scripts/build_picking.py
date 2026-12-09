@@ -235,6 +235,9 @@ def _auto_conditional(card: dict) -> dict:
         for minimum, tier in g.get("rateTiers", []):
             if prior >= minimum:
                 rate = tier
+        if g.get("mileUnit"):
+            # 마일 적립군은 적립 마일 수 × 비교 단가(1마일=MILE_WON원)로 환산한 적용률을 쓴다.
+            rate = g.get("mileFactor", 1) * MILE_WON * 100 / g["mileUnit"]
         if not rate:
             continue
         key = g["category"]
@@ -919,7 +922,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=11" defer></script>
+<script src="/card/assets/picking.js?v=12" defer></script>
 </body></html>
 """
     return page
@@ -983,6 +986,7 @@ def main() -> int:
     out.write_text(page, encoding="utf-8")
     payload = {
         "confirmDate": PICKING_CONFIRM,
+        "mileWon": MILE_WON,
         "categories": CATEGORIES,
         "pointValuations": {k: {"label": label, "won": price, "basis": use} for k, (label, price, use) in VALUES.items()},
         "defaults": DEFAULT_SCENARIO,

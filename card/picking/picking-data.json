@@ -1,5 +1,6 @@
 {
  "confirmDate": "2026-12-10",
+ "mileWon": 10,
  "categories": [
   {
    "key": "rent",
@@ -12801,7 +12802,7 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12810,7 +12811,7 @@
      "group": null
     },
     "transit": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12819,7 +12820,7 @@
      "group": null
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12828,7 +12829,7 @@
      "group": null
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12837,7 +12838,7 @@
      "group": null
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12846,7 +12847,7 @@
      "group": null
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12855,7 +12856,7 @@
      "group": null
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12864,7 +12865,7 @@
      "group": null
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12873,7 +12874,7 @@
      "group": null
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12882,7 +12883,7 @@
      "group": null
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12891,7 +12892,7 @@
      "group": null
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12900,7 +12901,7 @@
      "group": null
     },
     "overseas": {
-     "rate": 3,
+     "rate": 2.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12909,7 +12910,7 @@
      "group": null
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -12931,23 +12932,23 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
-    "conditionalMaxMonthly": 18450,
-    "conservativeMonthly": 13725,
+    "conditionalMaxMonthly": 12300,
+    "conservativeMonthly": 11880,
     "confirmedRate": 0.77,
-    "conditionalRate": 1.22,
-    "conservativeRate": -0.19,
+    "conditionalRate": 0.81,
+    "conservativeRate": -0.32,
     "confirmedNetRate": -0.33,
-    "conditionalNetRate": 0.12,
+    "conditionalNetRate": -0.29,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 6750
+    "conditionGap": 600
    },
    "confirmedMonthly": 11700,
-   "conditionalMaxMonthly": 18450,
-   "conservativeMonthly": 13725,
+   "conditionalMaxMonthly": 12300,
+   "conservativeMonthly": 11880,
    "confirmedRate": 0.77,
-   "conditionalRate": 1.22,
-   "conservativeRate": -0.19,
-   "conditionGap": 6750
+   "conditionalRate": 0.81,
+   "conservativeRate": -0.32,
+   "conditionGap": 600
   },
   {
    "discoveryRank": 61,
@@ -15840,120 +15841,120 @@
    "preMonthText": "50만원",
    "cats": {
     "rent": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "telecom": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 0.7999999999999999,
+     "rate": 0.8,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 300000.0,
+     "groupCap": 300000,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     }
    },
@@ -15976,7 +15977,7 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "rent": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -15985,7 +15986,7 @@
      "group": null
     },
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -15994,7 +15995,7 @@
      "group": null
     },
     "transit": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16003,7 +16004,7 @@
      "group": null
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16012,7 +16013,7 @@
      "group": null
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16021,7 +16022,7 @@
      "group": null
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16030,7 +16031,7 @@
      "group": null
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16039,7 +16040,7 @@
      "group": null
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16048,7 +16049,7 @@
      "group": null
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16057,7 +16058,7 @@
      "group": null
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16066,7 +16067,7 @@
      "group": null
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16075,7 +16076,7 @@
      "group": null
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16084,7 +16085,7 @@
      "group": null
     },
     "overseas": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16093,7 +16094,7 @@
      "group": null
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
      "capAssumed": false,
@@ -16115,23 +16116,23 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 10960,
-    "conditionalMaxMonthly": 21450,
-    "conservativeMonthly": 14107,
+    "conditionalMaxMonthly": 14300,
+    "conservativeMonthly": 11962,
     "confirmedRate": 0.73,
-    "conditionalRate": 1.42,
-    "conservativeRate": -0.72,
+    "conditionalRate": 0.95,
+    "conservativeRate": -0.86,
     "confirmedNetRate": -0.93,
-    "conditionalNetRate": -0.24,
+    "conditionalNetRate": -0.71,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 10490
+    "conditionGap": 3340
    },
    "confirmedMonthly": 10960,
-   "conditionalMaxMonthly": 21450,
-   "conservativeMonthly": 14107,
+   "conditionalMaxMonthly": 14300,
+   "conservativeMonthly": 11962,
    "confirmedRate": 0.73,
-   "conditionalRate": 1.42,
-   "conservativeRate": -0.72,
-   "conditionGap": 10490
+   "conditionalRate": 0.95,
+   "conservativeRate": -0.86,
+   "conditionGap": 3340
   },
   {
    "discoveryRank": 83,
@@ -16772,14 +16773,14 @@
    "type": "unclassified",
    "reviewOnly": false,
    "detailUrl": "https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail",
-   "officialNote": "대한항공 해외겸용 Mastercard 신용형. 전월 실적 50만원(등록월·다음 달 유예). 세금·4대보험·공과금·공공기관·학교 납입금·관리비·후불교통·상품권·선불 충전·무이자할부·취소·대출·수수료 제외. 마일리지 계산에서는 할인받은 결제 전액도 제외합니다(전월 실적 제외와 별개). 국내 면세점과 해외는 기본 및 추가에 각각 들어가며 추가 최대 2천 마일. 명세서 기준 기본·추가 월 합계를 각각 천원 단위 반올림한 뒤 1마일을 15원으로 환산합니다. 이 달 첫 할인 대상 스타벅스 1건(1만원 이상, 국내 직접·사이렌오더, 입점·상품권 제외)은 아래 할인 칸에만 입력하세요. 별도 연 12회 중 사용 가능할 때만 입력합니다. 라운지와 발레파킹은 월 피킹률과 별도입니다.",
+   "officialNote": "대한항공 해외겸용 Mastercard 신용형. 전월 실적 50만원(등록월·다음 달 유예). 세금·4대보험·공과금·공공기관·학교 납입금·관리비·후불교통·상품권·선불 충전·무이자할부·취소·대출·수수료 제외. 마일리지 계산에서는 할인받은 결제 전액도 제외합니다(전월 실적 제외와 별개). 국내 면세점과 해외는 기본 및 추가에 각각 들어가며 추가 최대 2천 마일. 명세서 기준 기본·추가 월 합계를 각각 천원 단위 반올림한 뒤 1마일을 10원으로 환산합니다. 이 달 첫 할인 대상 스타벅스 1건(1만원 이상, 국내 직접·사이렌오더, 입점·상품권 제외)은 아래 할인 칸에만 입력하세요. 별도 연 12회 중 사용 가능할 때만 입력합니다. 라운지와 발레파킹은 월 피킹률과 별도입니다.",
    "annualFee": 42000,
    "feeText": "42,000원",
    "preMonth": 500000,
    "preMonthText": "50만원",
    "cats": {},
    "benefits": [
-    "대한항공 해외겸용 Mastercard 신용형. 전월 실적 50만원(등록월·다음 달 유예). 세금·4대보험·공과금·공공기관·학교 납입금·관리비·후불교통·상품권·선불 충전·무이자할부·취소·대출·수수료 제외. 마일리지 계산에서는 할인받은 결제 전액도 제외합니다(전월 실적 제외와 별개). 국내 면세점과 해외는 기본 및 추가에 각각 들어가며 추가 최대 2천 마일. 명세서 기준 기본·추가 월 합계를 각각 천원 단위 반올림한 뒤 1마일을 15원으로 환산합니다. 이 달 첫 할인 대상 스타벅스 1건(1만원 이상, 국내 직접·사이렌오더, 입점·상품권 제외)은 아래 할인 칸에만 입력하세요. 별도 연 12회 중 사용 가능할 때만 입력합니다. 라운지와 발레파킹은 월 피킹률과 별도입니다."
+    "대한항공 해외겸용 Mastercard 신용형. 전월 실적 50만원(등록월·다음 달 유예). 세금·4대보험·공과금·공공기관·학교 납입금·관리비·후불교통·상품권·선불 충전·무이자할부·취소·대출·수수료 제외. 마일리지 계산에서는 할인받은 결제 전액도 제외합니다(전월 실적 제외와 별개). 국내 면세점과 해외는 기본 및 추가에 각각 들어가며 추가 최대 2천 마일. 명세서 기준 기본·추가 월 합계를 각각 천원 단위 반올림한 뒤 1마일을 10원으로 환산합니다. 이 달 첫 할인 대상 스타벅스 1건(1만원 이상, 국내 직접·사이렌오더, 입점·상품권 제외)은 아래 할인 칸에만 입력하세요. 별도 연 12회 중 사용 가능할 때만 입력합니다. 라운지와 발레파킹은 월 피킹률과 별도입니다."
    ],
    "perfOut": [],
    "perfIn": [],

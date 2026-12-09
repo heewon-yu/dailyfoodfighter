@@ -222,7 +222,7 @@
         if (g.rateAt != null && amount >= g.rateAt) rate = g.higherRate;
         (g.amountRateTiers || []).forEach(function(pair){if (amount >= pair[0]) rate=pair[1];});
         var base = g.fixed == null ? eligible * rate / 100 : g.fixed, pref = g.preferential;
-        if (g.mileUnit) base = 15 * Math.floor((2*eligible+g.mileUnit)/(2*g.mileUnit)) * (g.mileFactor || 1);
+        if (g.mileUnit) base = (cfg.mileWon || 10) * Math.floor((2*eligible+g.mileUnit)/(2*g.mileUnit)) * (g.mileFactor || 1);
         if (pref && prior >= pref.prior && amount >= (pref.min || 1) && (pref.count == null || seenPref < pref.count)) {
           var alt = pref.fixed == null ? amount * pref.rate / 100 : pref.fixed;
           if (pref.cap != null) alt = Math.min(alt,Math.max(0,pref.cap-gainPref));
@@ -240,7 +240,7 @@
         }
       });
       if (used && g.addRate) gain += Math.min(g.addCap,used*g.addRate/100);
-      if (used) rows.push({key:g.key,label:g.label,spend:used,rate:g.pointValueKey ? groupRate*extra[g.pointValueKey]/100 : g.pointBasis ? groupRate*g.pointValue[0]/g.pointValue[1] : groupRate,cap:cap,assumed:!!g.pointValueKey,
+      if (used) rows.push({key:g.key,label:g.label,spend:used,rate:g.mileUnit ? (g.mileFactor || 1)*(cfg.mileWon || 10)*100/g.mileUnit : g.pointValueKey ? groupRate*extra[g.pointValueKey]/100 : g.pointBasis ? groupRate*g.pointValue[0]/g.pointValue[1] : groupRate,cap:cap,assumed:!!g.pointValueKey,
         gain:cap == null ? gain : Math.min(gain,cap),pool:g.pool,basis:g.pointMode === "unit_carry" ? "완성 적립 단위 · 입력한 포인트 가치" : g.pointValueKey ? "건별 포인트 반올림 · 입력한 포인트 가치" : g.mileUnit ? "납부한 이용건별 마일리지 반올림" : g.pointBasis ? "매입 건별 포인트 반올림 후 가치 환산" : g.addRate ? "기본 + 추가 적립(별도 한도)" : "직접 입력한 대상 거래에 건별·횟수 조건 적용"});
     });
     if (pointCarry) {
@@ -623,7 +623,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=11", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=12", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

@@ -7,6 +7,7 @@ import re
 from math import floor
 
 from card_picking_data import CATEGORIES
+from picking_point_values import MILE_WON
 
 DET_NEED = "needs_detail"
 DET_INVALID = "invalid_detail"
@@ -242,7 +243,7 @@ def jade_base(id,fee,url,domestic_only):
 KB_HERITAGE_SMART = "HERITAGE Smart [대한항공 마일리지형]"
 KB_HERITAGE_GROUPS = [
     group("ordinary_"+c["key"],c["key"],"납부한 적립 대상 "+c["label"],
-          3 if c["key"] == "overseas" else 1.5,
+          MILE_WON/5 if c["key"] == "overseas" else MILE_WON/10,   # 1마일/1,000원(해외 500원) → %
           mileUnit=500 if c["key"] == "overseas" else 1000)
     for c in CATEGORIES if c["key"] not in {"tax","rent","utility"}
 ]
@@ -268,11 +269,11 @@ HYUN_PURPLE = "현대카드 the Purple"
 
 purple_m = hyundai_point_base("hyundai-purple-tpe4",1000000,
     "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TPE4",500000,150,True,
-    "Visa Infinite. 적립 유형은 택1: M포인트는 2/3원, 대한항공 1마일은 비교용 15원으로만 환산합니다. "
+    "Visa Infinite. 적립 유형은 택1: M포인트는 2/3원, 대한항공 1마일은 비교용 10원으로만 환산합니다. "
     "스카이패스는 1천원당 1마일을 결제 건별 반올림합니다. 연간 바우처는 조건이 달라 자동 합산하지 않습니다.")
 purple_sky = [
     dict(g, key=g["key"].replace("ordinary_", "skypass_"), label="대한항공형: "+g["label"],
-         rate=0.1,pointBasis=10,pointValue=[15,1])
+         rate=0.1,pointBasis=10,pointValue=[MILE_WON,1])
     for g in purple_m["groups"]
 ]
 purple_point = [dict(g,label="M포인트형: "+g["label"]) for g in purple_m["groups"]]
@@ -361,9 +362,9 @@ TX_CARDS = {
                       mileUnit=1500,mileFactor=rate,pool="base")
                 for prefix,label,rate in (("weekday_","월~목",1.2),("weekend_","금~일",1.5))
                 for g in eligible_group_set(("tax","utility"))],
-        pools={"base":{"gainTiers":[[500000,450000]]}},
+        pools={"base":{"gainTiers":[[500000,300000]]}},
         notes="Mastercard 30만원(K-World UPI 29만5천원). 전월 인정액 50만원, 최초 등록월~익월 유예. 납부 완료한 적격 건의 금액을 1,500원 단위로 반올림하고 기본 비교 단가 월~목 1.2 / 금~일 1.5마일 적용, 월 합산 3만 마일 한도. "
-              "1마일=15원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산."),
+              "1마일=10원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산."),
     HYUN_MOBILITY_PLATINUM:dict(id="hyundai-mobility-platinum-hmhcp",issuer="현대카드",fee=70000,minPrior=500000,thresholdIsCurrent=True,
         priorText="당월 인정액 50만/200만원",
         url="https://www.hyundaicard.com/docfiles/cms/bnft/bnftInfo/hyundaikia/MOBEN029200_02.html",
@@ -422,9 +423,9 @@ TX_CARDS = {
         benefitStatus="verified_base",noLegacyVoucher=True,
         groups=[group(g["key"],g["category"],g["label"] if g["category"]!="overseas" else "Mastercard로 정상 납부한 해외 적격 신용 결제 최종 원화 청구액 (외화 하나머니 제외)",0)
                 for g in eligible_group_set(("tax","rent","utility"))],
-        aggregateBenefit=dict(unit=1500,value=15,rounding="complete_units",label="스카이패스 기본 적립 비교 · 정상 납부 합계"),
+        aggregateBenefit=dict(unit=1500,value=MILE_WON,rounding="complete_units",label="스카이패스 기본 적립 비교 · 정상 납부 합계"),
         notes="Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. "
-              "공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=15원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. "
+              "공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=10원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. "
               "세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산."),
     SHIN_ANNIVERSE:dict(id="shinhan-anniverse-1229296",issuer="신한카드",fee=18000,minPrior=300000,gracePrior=300000,graceActualPrior=True,
         url="https://www.shinhancard.com/pconts/html/card/apply/credit/1229296_2207.html?EntryLoc=3485&btnApp=DP1W&empSeq=524",
@@ -443,9 +444,9 @@ TX_CARDS = {
         benefitStatus="verified_base",
         groups=[dict(g,**({"minPrior":500000,"requiresPrior":True} if g["category"]=="overseas" else {}))
                 for g in eligible_group_set(("tax","rent","utility"))],
-        aggregateBenefit=dict(unit=1500,value=15,label="스카이패스 기본 적립 · 결제월 합산"),
+        aggregateBenefit=dict(unit=1500,value=MILE_WON,label="스카이패스 기본 적립 · 결제월 합산"),
         notes="Mastercard 신용형 7만5천원. 적격 국내 기본 1,500원당 1마일(무실적), 해외 기본은 전월 인정 50만원 또는 사용개시 다음 달까지 유예. "
-             "기본 결제월 총액을 1,500원으로 나눈 뒤 반올림, 1마일=15원은 비교 기준. 정부지원금·세금·공과금·관리비·임대료·학비·상품권/충전·고속버스·수수료·무이자할부 등 공식 제외건은 넣지 마세요. "
+             "기본 결제월 총액을 1,500원으로 나눈 뒤 반올림, 1마일=10원은 비교 기준. 정부지원금·세금·공과금·관리비·임대료·학비·상품권/충전·고속버스·수수료·무이자할부 등 공식 제외건은 넣지 마세요. "
              "해외 추가 월 2,000마일과 마일 연동 추가 포인트, 라운지는 후속 보강에 남겨둡니다."),
 
     AMEX_GREEN:hyundai_mr_base("hyundai-amex-green-ed2",150000,"https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3","Green Card"),
@@ -454,8 +455,8 @@ TX_CARDS = {
     SAMSUNG_TAP_NAVER:samsung_basic("samsung-naver-taptap-aap1544","AAP1544",15000,
         "해외겸용. 양 패키지 공통 적격 국내외 0.5% 네이버페이포인트, 1P=1원. 다른 네이버페이 적립 적용 건에 중복 적립하지 않으며 지급은 매입월 다음 달 20일입니다. 패키지 추가 혜택 별도.",domestic=.5,foreign=.5),
     SAMSUNG_THE_ONE:dict(samsung_basic("samsung-the-one-skypass-aap1450","AAP1450",250000,
-        "SC제일은행 제휴형 AAP1499가 아닌 일반 해외겸용. 대상 국내외 건별 접수액 1,000원당 1마일 반올림, 비교용 1마일=15원. 해외/국내 선택 추가와 연간 기프트는 별도.",domestic=.1,foreign=.1),
-        groups=[dict(g,pointBasis=10,pointValue=[15,1]) for g in samsung_basic("a","AAP1450",250000,"",domestic=.1,foreign=.1)["groups"]],noLegacyVoucher=True),
+        "SC제일은행 제휴형 AAP1499가 아닌 일반 해외겸용. 대상 국내외 건별 접수액 1,000원당 1마일 반올림, 비교용 1마일=10원. 해외/국내 선택 추가와 연간 기프트는 별도.",domestic=.1,foreign=.1),
+        groups=[dict(g,pointBasis=10,pointValue=[MILE_WON,1]) for g in samsung_basic("a","AAP1450",250000,"",domestic=.1,foreign=.1)["groups"]],noLegacyVoucher=True),
     SAMSUNG_KPASS:dict(id="samsung-kpass-aap1830",issuer="삼성카드",fee=10000,minPrior=400000,gracePrior=400000,graceActualPrior=True,
         url="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1830",
         notes="해외겸용 기본 카드 1만원. 전월 적격 40만/80만원일 때 시내버스·지하철 10%, 교통 통합 월 5천/1만원. 지정 카페·구독/멤버십 20%, 지정 온라인몰 3%는 영역별 4천/8천원. 발급월~익월 최저 구간 유예, 인정 실적 80만원이면 상위 구간. "
@@ -481,8 +482,8 @@ TX_CARDS = {
         url="https://www.shinhancard.com/pconts/html/card/apply/premium/1188283_2205.html",
         benefitStatus="verified_base", noLegacyVoucher=True,
         groups=eligible_group_set(("tax",)),
-        aggregateBenefit=dict(unit=1500,value=15,label="스카이패스 기본 적립 · 월 청구 합산"),
-        notes="VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=15원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영."),
+        aggregateBenefit=dict(unit=1500,value=MILE_WON,label="스카이패스 기본 적립 · 월 청구 합산"),
+        notes="VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영."),
     SHIN_DISCOUNT_PLUS:dict(id="shinhan-discount-plan-plus",issuer="신한카드",fee=50000,minPrior=0,noPriorInput=True,priorText="당월 적격 150/180만원",
         url="https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html",
         benefitStatus="verified_base",noLegacyVoucher=True,
@@ -545,7 +546,7 @@ TX_CARDS = {
     KB_HERITAGE_SMART: dict(id="kb-heritage-smart-skypass",issuer="KB국민카드",fee=200000,minPrior=0,
         noPriorInput=True,benefitStatus="verified_base",groups=KB_HERITAGE_GROUPS,
         url="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126",
-        notes="Mastercard. 기본 적립 1천원당 국내 1마일·해외 2마일, 전월실적 및 적립한도 없음. 납부 완료한 이용건별로 반올림하며 한국 원화 최종 결제액을 넣으세요(마일당 15원 가정). 무이자할부·상품권/충전·수수료·취소 제외, 국내는 공과금·관리비·학교납입금·신차 환급 할인 등 약관 추가 제외. KB Pay 추가 적립과 쿠폰은 이번에 합산하지 않습니다."),
+        notes="Mastercard. 기본 적립 1천원당 국내 1마일·해외 2마일, 전월실적 및 적립한도 없음. 납부 완료한 이용건별로 반올림하며 한국 원화 최종 결제액을 넣으세요(마일당 10원 가정). 무이자할부·상품권/충전·수수료·취소 제외, 국내는 공과금·관리비·학교납입금·신차 환급 할인 등 약관 추가 제외. KB Pay 추가 적립과 쿠폰은 이번에 합산하지 않습니다."),
     JADE_CLASSIC: jade_base("hana-jade-classic",120000,"https://m.hanacard.co.kr/leaflet/14/14955_UNION_20260825.pdf#page=2",False),
     JADE_PRIME: jade_base("hana-jade-prime",300000,"https://drt.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17766",True),
     JADE_FIRST: jade_base("hana-jade-first",600000,"https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17850",True),
@@ -699,8 +700,8 @@ TX_CARDS = {
                 group("gas","fuel","대상 유류·LPG",1.5,spendTiers=[[500000,1000000]])]),
     IBK_IMILE: dict(id="ibk-i-mileage-skypass", fee=42000, issuer="IBK기업은행", minPrior=500000,
         gracePrior=500000, priorText="50만원", url="https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail",
-        notes="대한항공 해외겸용 Mastercard 신용형. 전월 실적 50만원(등록월·다음 달 유예). 세금·4대보험·공과금·공공기관·학교 납입금·관리비·후불교통·상품권·선불 충전·무이자할부·취소·대출·수수료 제외. 마일리지 계산에서는 할인받은 결제 전액도 제외합니다(전월 실적 제외와 별개). 국내 면세점과 해외는 기본 및 추가에 각각 들어가며 추가 최대 2천 마일. 명세서 기준 기본·추가 월 합계를 각각 천원 단위 반올림한 뒤 1마일을 15원으로 환산합니다. 이 달 첫 할인 대상 스타벅스 1건(1만원 이상, 국내 직접·사이렌오더, 입점·상품권 제외)은 아래 할인 칸에만 입력하세요. 별도 연 12회 중 사용 가능할 때만 입력합니다. 라운지와 발레파킹은 월 피킹률과 별도입니다.",
-        mileagePools={"unit":1000,"mileWon":15,"bonusMaxMiles":2000,"basePool":"mileage","bonusPool":"dual-mileage"},
+        notes="대한항공 해외겸용 Mastercard 신용형. 전월 실적 50만원(등록월·다음 달 유예). 세금·4대보험·공과금·공공기관·학교 납입금·관리비·후불교통·상품권·선불 충전·무이자할부·취소·대출·수수료 제외. 마일리지 계산에서는 할인받은 결제 전액도 제외합니다(전월 실적 제외와 별개). 국내 면세점과 해외는 기본 및 추가에 각각 들어가며 추가 최대 2천 마일. 명세서 기준 기본·추가 월 합계를 각각 천원 단위 반올림한 뒤 1마일을 10원으로 환산합니다. 이 달 첫 할인 대상 스타벅스 1건(1만원 이상, 국내 직접·사이렌오더, 입점·상품권 제외)은 아래 할인 칸에만 입력하세요. 별도 연 12회 중 사용 가능할 때만 입력합니다. 라운지와 발레파킹은 월 피킹률과 별도입니다.",
+        mileagePools={"unit":1000,"mileWon":MILE_WON,"bonusMaxMiles":2000,"basePool":"mileage","bonusPool":"dual-mileage"},
         pools={"mileage":{}, "dual-mileage":{}},
         groups=[group("earn_"+c["key"],c["key"],"할인받지 않은 국내 적립 대상 · "+c["label"]+(" (후불교통 제외)" if c["key"]=="transit" else ""),0,pool="mileage")
                 for c in CATEGORIES if c["key"] not in {"rent","utility","tax","overseas"}]
@@ -1117,7 +1118,7 @@ def evaluate_transactions(rule, spends, detail):
             base = g.get("fixed", amount_for_rate * rate / 100)
             if g.get("mileUnit"):
                 unit = g["mileUnit"]
-                base = 15 * ((2*amount_for_rate + unit)//(2*unit)) * g.get("mileFactor", 1)
+                base = MILE_WON * ((2*amount_for_rate + unit)//(2*unit)) * g.get("mileFactor", 1)
             pref = g.get("preferential")
             if pref and prior >= pref["prior"] and amount >= pref.get("min",1) and pref_count < pref.get("count",float("inf")):
                 alternative = pref.get("fixed", amount * pref.get("rate",0) / 100)
@@ -1144,7 +1145,10 @@ def evaluate_transactions(rule, spends, detail):
         if eligible_spend and g.get("addRate"):
             gain += min(g["addCap"], eligible_spend*g["addRate"]/100)
         if eligible_spend:
-            shown_rate = group_rate * extra[g["pointValueKey"]]/100 if g.get("pointValueKey") else group_rate * g["pointValue"][0] / g["pointValue"][1] if g.get("pointBasis") else group_rate
+            if g.get("mileUnit"):
+                shown_rate = g.get("mileFactor", 1) * MILE_WON * 100 / g["mileUnit"]
+            else:
+                shown_rate = group_rate * extra[g["pointValueKey"]]/100 if g.get("pointValueKey") else group_rate * g["pointValue"][0] / g["pointValue"][1] if g.get("pointBasis") else group_rate
             rows.append(dict(key=g["key"],label=g["label"],spend=eligible_spend,rate=shown_rate,
                 cap=cap,capAssumed=False,assumed=bool(g.get("pointValueKey")),gain=gain if cap is None else min(gain,cap),
                 pool=g.get("pool"), basis="완성 적립 단위 · 입력한 포인트 가치" if g.get("pointMode")=="unit_carry" else "건별 포인트 반올림 · 입력한 포인트 가치" if g.get("pointValueKey") else "납부한 이용건별 마일리지 반올림" if g.get("mileUnit") else "매입 건별 포인트 반올림 후 가치 환산" if g.get("pointBasis") else "기본 + 추가 적립(별도 한도)" if g.get("addRate") else "직접 입력한 대상 거래에 건별·횟수 조건 적용"))

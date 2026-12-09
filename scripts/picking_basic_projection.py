@@ -64,15 +64,8 @@ def project(card):
     card["components"] = [p for p in component_rules if not p.get("subset") and "추가 마일리지" not in p["label"]
                           and "해외 우대분" not in p["label"]]
     for p in card["components"]:
-        if "마일" in p["label"] and p["value"] == 15:
+        if "마일" in p["label"]:
             p["value"] = MILE_WON
-    for k in ("officialNote", "conditionSummary", "benefits"):
-        def update_text(t):
-            return t.replace("1마일=15원","1마일=10원").replace("1마일 15원","1마일 10원").replace("마일당 15원","마일당 10원").replace("1마일은 비교용 15원","1마일은 비교용 10원")
-        if isinstance(card.get(k), str):
-            card[k] = update_text(card[k])
-        elif isinstance(card.get(k), list):
-            card[k] = [update_text(x) for x in card[k]]
     if rule:
         card["benefits"] = [card["officialNote"]]
     if rule and not card["components"]:
@@ -88,7 +81,7 @@ def project(card):
                 value = ALL_WON
             elif model.get("valuationDivisor") and rule["id"] in HOTEL_RULES:
                 value = HOTEL_POINT_WON[HOTEL_RULES[rule["id"]]]
-            elif (model.get("value") == 15 or mile) and value:
+            elif (model.get("value") == MILE_WON or mile) and value:
                 value = MILE_WON
             if value:
                 card["components"] = [{"label":"공식 기본 적립 · 월 합계 기준","keys":keys,
@@ -111,12 +104,11 @@ def project(card):
                     if not chain:
                         continue
                     rate *= HOTEL_POINT_WON[chain]
-                elif g.get("mileUnit") or rule["id"] == "samsung-the-one-skypass-aap1450":
-                    rate *= MILE_WON / 15
+                elif g.get("mileUnit"):
+                    # 마일 적립군은 적립 마일 수 × 비교 단가로 환산한다.
+                    rate = g.get("mileFactor", 1) * MILE_WON * 100 / g["mileUnit"]
                 pool = (rule.get("pools") or {}).get(g.get("pool"), {})
                 pool_cap = tier(pool.get("gainTiers"), minimum)
-                if g.get("mileUnit") and pool_cap is not None:
-                    pool_cap *= MILE_WON / 15
                 cap = tier(g.get("capTiers"), minimum)
                 if key in card["cats"]:
                     raise ValueError(f"Overlapping basic transactions: {card['name']} / {key}")

@@ -1,7 +1,7 @@
 """피킹률 계산기용 카드별 혜택 규칙 (세부 소비 항목 기준).
 
 `card/index.html`에 공개한 카드 혜택 문구에서 확인된 할인율·적립률만 옮겨 적었다.
-- rate: 결제금액 대비 % (마일리지는 1마일=15원, 리터당 할인은 1,700원/L 가정으로 환산)
+- rate: 결제금액 대비 % (마일리지는 1마일=10원, 리터당 할인은 1,700원/L 가정으로 환산)
 - cap: 그 항목의 월 할인·적립 한도(원). None이면 항목 기본 가정 한도를 쓴다.
 - group: 같은 이름끼리 한도를 함께 쓰는 항목(카드사 통합 한도).
 - perfExcluded: 그 카드의 전월실적에서 빠지는 세부 항목.
@@ -37,25 +37,25 @@ PRESET = {
 
 RULES = {
     "삼성카드 & MILEAGE PLATINUM (스카이패스)": {
-        "general": {"rate": 1.5, "cap": None, "basis": "1,000원당 1마일(1마일=15원 가정)"},
-        "overseas": {"rate": 3.0, "cap": None, "basis": "해외형 선택 시 1,000원당 2마일"},
+        "general": {"rate": 1.0, "cap": None, "basis": "1,000원당 1마일(1마일=10원 가정)"},
+        "overseas": {"rate": 2.0, "cap": None, "basis": "해외형 선택 시 1,000원당 2마일"},
     },
     "신한카드 Air One": {
-        "general": {"rate": 1.5, "cap": None, "basis": "1,000원당 1마일"},
-        "overseas": {"rate": 3.0, "cap": None, "basis": "해외 이용 2배 적립"},
-        "dept": {"rate": 3.0, "cap": None, "basis": "항공·면세점 2배 적립"},
+        "general": {"rate": 1.0, "cap": None, "basis": "1,000원당 1마일"},
+        "overseas": {"rate": 2.0, "cap": None, "basis": "해외 이용 2배 적립"},
+        "dept": {"rate": 2.0, "cap": None, "basis": "항공·면세점 2배 적립"},
         "cashback": 181000, "cashbackNote": "12월 삼성월렛 27만원 이상 이용 기준 실수령(주요 23만 − 연회비 4.9만)",
     },
     "하나 스카이패스 아멕스 플래티늄 카드": {
-        "general": {"rate": 1.5, "cap": None, "basis": "1,000원당 1마일"},
-        "overseas": {"rate": 3.0, "cap": None, "basis": "해외 1,000원당 2마일"},
+        "general": {"rate": 1.0, "cap": None, "basis": "1,000원당 1마일"},
+        "overseas": {"rate": 2.0, "cap": None, "basis": "해외 1,000원당 2마일"},
     },
     "트래블로그 SKYPASS 신용카드": {
-        "general": {"rate": 1.0, "cap": None, "basis": "기본 적립"},
-        "overseas": {"rate": 1.0, "cap": None, "basis": "해외 결제 적립 + 수수료 면제"},
+        "general": {"rate": 0.67, "cap": None, "basis": "1,500원당 1마일"},
+        "overseas": {"rate": 0.67, "cap": None, "basis": "1,500원당 1마일 + 해외 수수료 면제"},
     },
     "THE 1 (스카이패스)": {
-        "general": {"rate": 1.5, "cap": None, "basis": "1,000원당 1마일"},
+        "general": {"rate": 1.0, "cap": None, "basis": "1,000원당 1마일"},
         "voucher": 150000, "voucherNote": "기프트 옵션 15만원 상당(택1)",
     },
     "ALL 우리카드 Premium": {
@@ -271,5 +271,5 @@ RULES = {
     },
 }
 
-MILE_VALUE = 15
+MILE_VALUE = 10   # 대한항공 1마일 비교 환산 단가(원). picking_point_values.MILE_WON과 같은 값.
 FUEL_PRICE = 1700

@@ -1,6 +1,8 @@
 """Issuer-backed, stackable rule components (independent of popularity ordinal)."""
 from math import ceil, floor, isfinite
 
+from picking_point_values import MILE_WON
+
 EXCLUDED_PUBLIC = ("rent", "utility", "tax")
 AIR_ONE = "신한카드 Air One"
 SAMSUNG_MILEAGE = "삼성카드 & MILEAGE PLATINUM (스카이패스)"
@@ -15,7 +17,7 @@ KA060 = "대한항공카드 060"
 KA120 = "대한항공카드 120"
 KA300 = "대한항공카드 300"
 KAFIRST = "대한항공카드 the First Edition2"
-KA_PARTS_BASE = [{"unit":1000, "value":15, "label":"기본 마일리지 추정", "previous":500000, "rounding":"estimate"}]
+KA_PARTS_BASE = [{"unit":1000, "value":MILE_WON, "label":"기본 마일리지 추정", "previous":500000, "rounding":"estimate"}]
 KA_BASE_NOTE = "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다."
 SAMSUNG_GLOBAL = "삼성 iD GLOBAL 카드"
 SHIN_SOL_TRAVEL = "신한카드 SOL트래블"
@@ -128,8 +130,8 @@ ISSUER_COMPONENT_RULES = {
         issuer="하나카드", url="https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912",
         fee=45000, previous=0, excluded=EXCLUDED_PUBLIC, state="verified_base",
         note="실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 특별 적립은 이번 기본 비교에서 제외. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요.",
-        parts=[{"unit":1000,"value":15,"label":"국내 일반 결제 기본 마일","domesticOnly":True,"rounding":"ceil"},
-               {"unit":1000,"value":15,"label":"해외 일반 결제 기본 마일","keys":["overseas"],"rounding":"ceil"}]),
+        parts=[{"unit":1000,"value":MILE_WON,"label":"국내 일반 결제 기본 마일","domesticOnly":True,"rounding":"ceil"},
+               {"unit":1000,"value":MILE_WON,"label":"해외 일반 결제 기본 마일","keys":["overseas"],"rounding":"ceil"}]),
     HANA_WONDER: dict(
         issuer="하나카드", url="https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780",
         fee=12000, previous=0, excluded=EXCLUDED_PUBLIC, state="verified_base",
@@ -201,22 +203,22 @@ ISSUER_COMPONENT_RULES = {
         issuer="삼성카드", url="https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452",
         fee=49000, previous=0, excluded=EXCLUDED_PUBLIC, knownTransit=False, state="verified_base",
         note="해외겸용 AMEX 기준. 국내외 적립 대상 결제의 기본 마일리지만 계산합니다. 별도 선택 추가 적립은 미반영합니다.",
-        parts=[{"unit": 1000, "value": 15, "label": "국내외 기본 마일리지", "rounding": "estimate"}]),
+        parts=[{"unit": 1000, "value": MILE_WON, "label": "국내외 기본 마일리지", "rounding": "estimate"}]),
     AIR_ONE: dict(
         issuer="신한카드", url="https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html",
         fee=None, previous=500000, excluded=EXCLUDED_PUBLIC + ("transit",), state="verified_base",
         note="적립 대상 국내 결제와 해외 일시불 기준. 해외 추가 적립은 월 2천 마일까지만 계산합니다. 항공·면세 특별 적립, 기간 한정 포인트와 미확인 신규 캐시백은 미반영합니다. 전월 실적에 아파트 관리비 등이 잡혀도 마일리지는 적립되지 않습니다.",
         parts=[
-            {"unit":1000, "value":15, "label":"국내외 기본 마일리지", "rounding":"half_up", "previous":500000},
-            {"unit":1000, "value":15, "label":"해외 추가 마일리지", "rounding":"half_up", "previous":500000, "keys":["overseas"], "capUnits":2000},
+            {"unit":1000, "value":MILE_WON, "label":"국내외 기본 마일리지", "rounding":"half_up", "previous":500000},
+            {"unit":1000, "value":MILE_WON, "label":"해외 추가 마일리지", "rounding":"half_up", "previous":500000, "keys":["overseas"], "capUnits":2000},
         ]),
     EVERY_MILE: dict(
         issuer="우리카드", url="https://m.wooricard.com/ai-data/cardDetail_standardEveryMileSkypass.html",
         fee=39000, previous=0, excluded=EXCLUDED_PUBLIC, knownTransit=False, state="verified_base",
         note="해외겸용 Mastercard 기준. 월 기본 적립과 해외 추가 적립을 각각 계산합니다. 추가 적립은 가족카드 포함 월 1천 마일 한도, 수수료 면제와 라운지는 피킹률에 미포함입니다.",
         parts=[
-            {"unit":1000, "value":15, "label":"국내외 기본 마일리지", "rounding":"half_up"},
-            {"unit":1000, "value":15, "label":"해외 추가 마일리지", "rounding":"half_up", "keys":["overseas"], "capUnits":1000},
+            {"unit":1000, "value":MILE_WON, "label":"국내외 기본 마일리지", "rounding":"half_up"},
+            {"unit":1000, "value":MILE_WON, "label":"해외 추가 마일리지", "rounding":"half_up", "keys":["overseas"], "capUnits":1000},
         ]),
     NOL: dict(
         issuer="현대카드", url="https://www.hyundaicard.com/upload/card/T_AZG-20260323-1455-28_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_NOL_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4",
