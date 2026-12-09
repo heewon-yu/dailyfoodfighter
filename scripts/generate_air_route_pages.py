@@ -72,6 +72,21 @@ def preview_index() -> dict:
     return load_json(DATA / "preview" / "index.json")
 
 
+def data_modified_date() -> str:
+    """JSON-LD dateModified — 스냅숏 수집 시각(KST)의 날짜. 없으면 오늘(KST)."""
+    try:
+        payload = load_index()
+        ts = payload.get("last_success_at") or payload.get("generated_at") or ""
+        if ts:
+            dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(timezone(timedelta(hours=9))).date().isoformat()
+    except Exception:
+        pass
+    return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+
+
 def esc(value) -> str:
     return html.escape(str(value), quote=True)
 
@@ -829,7 +844,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         "description": description,
         "inLanguage": "ko",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-06",
+        "dateModified": data_modified_date(),
         "isPartOf": {
             "@type": "WebApplication",
             "name": "마일지도",
