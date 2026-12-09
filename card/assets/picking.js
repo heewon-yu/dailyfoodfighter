@@ -387,7 +387,7 @@
 
   /* 카드 1장당 1개 통합 장표 — 정적 페이지(scripts/build_picking.py)와 같은 구성 */
   function sheetHtml(rows) {
-    var html = '<h3>계산 결과 — 카드별 통합 장표 TOP 5</h3>';
+    var html = '<h3>계산 결과 — ' + (sortMode === 'max' ? '최대 혜택' : '확정 혜택') + ' TOP 5</h3>';
     rows.forEach(function (r, i) {
       var pros = (r.benefits || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") || '<li>확인된 핵심 혜택 문구가 없습니다.</li>';
       var outs = (r.perfOut || [])[0] || "카드사 상품설명서 확인 필요";
@@ -403,19 +403,18 @@
             : x.cap == null ? '' : ' <span class="pick-note">(월 한도 ' + won(x.cap) + (x.assumed ? ' 가정' : '') + ')</span>')
           + ' <span class="pick-note">— ' + esc(x.basis) + '</span></li>';
       }).join("") || '<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>';
-      var shown = sortMode === "max" ? r.layers.max : r.layers.conservative;
-      var shownRate = sortMode === "max" ? r.layers.maxRate : r.layers.conservativeRate;
-      var shownMonthRate = r.total ? shown / r.total * 100 : 0;
+      var shown = sortMode === "max" ? r.layers.max : r.layers.confirmed;
+      var shownRate = sortMode === "max" ? r.layers.maxRate : r.layers.confirmedNetRate;
       var shownAnnual = shown * 12 - r.fee;
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
         + '<span class="pick-sheet__rank">' + (i + 1) + '</span>'
         + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + ' · ' + (({legacy_estimate:"기존 추정",verified_base:"기본 혜택 기준",verified_conditional:"공식 조건 기반",verified_no_base:"공통 기본 없음 · 조건부만"})[r.benefitStatus] || "검증 중") + '</p></div>'
-        + '<div class="pick-sheet__rate"><b>' + shownRate.toFixed(2) + '%</b><small>' + (sortMode === "max" ? "최대 혜택 피킹률" : "보수적 유지 피킹률") + '</small></div>'
+        + '<div class="pick-sheet__rate"><b>' + shownRate.toFixed(2) + '%</b><small>' + (sortMode === "max" ? "최대 혜택 피킹률" : "확정 혜택 피킹률") + '</small></div>'
         + '</header><dl class="pick-sheet__grid">'
-        + '<div><dt>피킹률</dt><dd>월 <b>' + shownMonthRate.toFixed(2) + '%</b> · 유지 <b>' + shownRate.toFixed(2) + '%</b></dd></div>'
+        + '<div><dt>피킹률(연회비 차감)</dt><dd>확정 <b>' + r.layers.confirmedNetRate.toFixed(2) + '%</b> · 최대 <b>' + r.layers.maxRate.toFixed(2) + '%</b></dd></div>'
         + '<div><dt>연회비</dt><dd>' + (r.fee ? won(r.fee) : "없음") + '</dd></div>'
         + (r.pointConversion ? '<div class="wide"><dt>포인트 환산</dt><dd>' + esc(r.pointConversion) + '</dd></div>' : '')
-        + '<div><dt>확정 / 조건부 최대</dt><dd><b>' + won(r.layers.confirmed) + '</b> / ' + won(r.layers.max) + ' <span class="pick-note">· 보수적 기대값 ' + won(r.layers.conservative) + '</span></dd></div>'
+        + '<div><dt>확정 / 조건부 최대</dt><dd><b>' + won(r.layers.confirmed) + '</b> / ' + won(r.layers.max) + '</dd></div>'
         + '<div class="wide"><dt>조건 요약</dt><dd>' + esc(r.layers.summary) + '</dd></div>'
         + '<div><dt>월 혜택</dt><dd><b>' + won(shown) + '</b> <span class="pick-note">· 연 ' + won(shown * 12) + ' · 연회비 차감 전</span></dd></div>'
         + '<div><dt>연 혜택</dt><dd>연 순혜택 <b>' + won(shownAnnual) + '</b> <span class="pick-note">· 월 체감 ' + won(shownAnnual / 12) + '</span><br><span class="pick-note">1년차 순혜택 ' + won(shownAnnual + r.cashback) + '</span>'
@@ -437,7 +436,7 @@
   }
 
 
-  /* 확정 / 조건부 최대 / 보수적 기대값 — scripts/build_picking.py layer_eval 과 같은 규칙 */
+  /* 확정 / 조건부 최대 — scripts/build_picking.py layer_eval 과 같은 규칙 */
   function layerCalc(card, spends) {
     var excluded = new Set(card.condExcluded || []);
     var confCats = {};
@@ -465,18 +464,15 @@
       }
     }
     maximum = Math.max(confirmed, maximum);
-    var weight = card.condWeight == null ? 0.3 : card.condWeight;
-    var conservative = confirmed + (maximum - confirmed) * weight;
     var total = 0;
     cfg.categories.forEach(function (c) { total += n(spends[c.key]); });
     var netRate = function (monthly) { return total ? (monthly * 12 - (card.annualFee || 0)) / (total * 12) * 100 : 0; };
-    return { confirmed: confirmed, max: maximum, conservative: conservative,
-             gap: maximum - confirmed, weight: weight,
-             conservativeRate: netRate(conservative), maxRate: netRate(maximum),
+    return { confirmed: confirmed, max: maximum,
+             gap: maximum - confirmed, confirmedNetRate: netRate(confirmed), maxRate: netRate(maximum),
              summary: card.conditionSummary || (maximum > confirmed ? "조건부 추가 혜택" : "조건 없음") };
   }
 
-  var sortMode = "cons";
+  var sortMode = "confirmed";
 
   function render() {
     var spends = {}, ov = {}, cb = {};
@@ -485,21 +481,21 @@
     cfg.categories.forEach(function (c) { total += n(spends[c.key]); });
     var totalEl = q("pick-total");
     if (totalEl) totalEl.textContent = "월 총사용액 " + won(total);
-    var res = cfg.cards.filter(function (c) { return !c.reviewOnly; }).map(function (c) {
+    var res = cfg.cards.map(function (c) {
       var r = calc(c, spends, ov, cb);
       r.layers = layerCalc(c, spends);
       return r;
     });
     res.sort(function (a, b) {
-      var av = sortMode === "max" ? a.layers.maxRate : a.layers.conservativeRate;
-      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.conservativeRate;
-      return bv - av || b.maintainRate - a.maintainRate || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      var av = sortMode === "max" ? a.layers.maxRate : a.layers.confirmedNetRate;
+      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.confirmedNetRate;
+      return bv - av || (sortMode === "max" ? b.layers.max - a.layers.max : b.layers.confirmed - a.layers.confirmed) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     });
     var out = q("pick-live");
     if (out) {
       var pickedFamilies = new Set();
       var eligible = res.filter(function (r) {
-        var score = sortMode === "max" ? r.layers.max : r.layers.conservative;
+        var score = sortMode === "max" ? r.layers.max : r.layers.confirmed;
         if (score <= 0 || (r.rankFamily && pickedFamilies.has(r.rankFamily))) return false;
         if (r.rankFamily) pickedFamilies.add(r.rankFamily);
         return true;
@@ -538,17 +534,23 @@
     var table = q("pick-table");
     if (!table || !table.tBodies || !table.tBodies[0]) return;
     var body = table.tBodies[0];
-    var rows = Array.prototype.slice.call(body.rows).filter(function (row) { return row.getAttribute("data-cons") !== null || row.getAttribute("data-max") !== null; });
-    rows.forEach(function (row) {
-      var v = Number(row.getAttribute(mode === "max" ? "data-max" : "data-cons") || 0);
-      row.setAttribute("data-sort", String(v));
+    var rows = Array.prototype.slice.call(body.rows).filter(function (row) { return row.hasAttribute("data-confirmed"); });
+    var field = mode === "max" ? "data-max" : "data-confirmed";
+    var amount = function (r) { return Number(r.getAttribute(field) || 0); };
+    var rate = function (r) { return Number(r.getAttribute(field + "-rate") || 0); };
+    rows.sort(function (a, b) {
+      var an = a.getAttribute("data-card"), bn = b.getAttribute("data-card");
+      return Number(amount(b) > 0) - Number(amount(a) > 0) || rate(b) - rate(a) || amount(b) - amount(a) || (an < bn ? -1 : an > bn ? 1 : 0);
     });
-    rows.sort(function (a, b) { return Number(b.getAttribute("data-sort")) - Number(a.getAttribute("data-sort")); });
-    rows.forEach(function (row) { body.appendChild(row); });
     rows.forEach(function (row, i) {
+      body.appendChild(row);
       var cell = row.querySelector(".cmp-rank");
-      if (cell) cell.textContent = Number(row.getAttribute("data-sort")) > 0 ? String(i + 1) : "—";
+      if (cell) cell.textContent = amount(row) > 0 ? String(i + 1) : "—";
     });
+    var label = mode === "max" ? "최대 혜택순" : "확정 혜택순";
+    var caption = q("pick-table-mode"), heading = q("pick-catalog-title");
+    if (caption) caption.textContent = label;
+    if (heading) heading.textContent = "전체 " + rows.length + "장 · " + label;
   }
 
   /* 계산 버튼을 누르지 않았을 때도 예시 소비 기준 TOP 5를 선택한 정렬로 다시 그린다. */
@@ -556,21 +558,21 @@
     var box = q("pick-sheets");
     if (!box) return;
     var spends = cfg.preset;
-    var res = cfg.cards.filter(function (c) { return !c.reviewOnly; }).map(function (c) {
+    var res = cfg.cards.map(function (c) {
       var r = calc(c, spends, {}, {});
       r.layers = layerCalc(c, spends);
       return r;
     });
     res.sort(function (a, b) {
-      var av = sortMode === "max" ? a.layers.maxRate : a.layers.conservativeRate;
-      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.conservativeRate;
-      return bv - av || b.maintainRate - a.maintainRate || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      var av = sortMode === "max" ? a.layers.maxRate : a.layers.confirmedNetRate;
+      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.confirmedNetRate;
+      return bv - av || (sortMode === "max" ? b.layers.max - a.layers.max : b.layers.confirmed - a.layers.confirmed) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     });
     var title = document.querySelector ? document.querySelector("#pick-static h2") : null;
-    if (title) title.textContent = sortMode === "max" ? "기본 시나리오 결과 — 최대 혜택 TOP 5" : "기본 시나리오 결과 — 보수적 기대값 TOP 5";
+    if (title) title.textContent = sortMode === "max" ? "기본 시나리오 결과 — 최대 혜택 TOP 5" : "기본 시나리오 결과 — 확정 혜택 TOP 5";
     var families = {};
     var picked = res.filter(function (r) {
-      var score = sortMode === "max" ? r.layers.max : r.layers.conservative;
+      var score = sortMode === "max" ? r.layers.max : r.layers.confirmed;
       if (score <= 0 || (r.rankFamily && families[r.rankFamily])) return false;
       if (r.rankFamily) families[r.rankFamily] = true;
       return true;
@@ -612,7 +614,7 @@
     document.querySelectorAll(".pick-sort").forEach(function (btn) {
       btn.addEventListener("click", function () { setSort(btn.getAttribute("data-sort")); });
     });
-    setSort("cons");
+    setSort("confirmed");
     var presetBtn = q("pick-preset");
     if (presetBtn) presetBtn.addEventListener("click", function () {
       document.querySelectorAll("input[data-cat]").forEach(function (i) {
@@ -623,7 +625,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=12", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=13", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

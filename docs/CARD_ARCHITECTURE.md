@@ -119,8 +119,8 @@ AVENUEL은 SAPPHIRE·PURPLE·ORANGE 개별 신청만 확인했다. BLACK·EMERAL
 
 - 화면은 `card/picking/index.html`(정적 계산 결과 포함)과 `card/picking/picking-data.json`(브라우저 재계산용), 계산 JS `card/assets/picking.js`로 이뤄진다.
 - 입력은 16개 월 소비 항목만 쓰고 **전월실적 충족을 가정**한다. 혜택은 **확정(조건 없는 기본)**과 **조건부 최대(상세 조건 충족 시)**로 나눠 표시하며, `conditionSummary` 1줄로 걸림돌을 보여 준다.
-- 기본 정렬은 **보수적 기대값순**(확정 + 조건부 추가분 × 난이도 가중치, 연회비 차감 순 피킹률), 버튼으로 **최대 혜택순**으로 전환한다.
-- 카드 규칙 원천: `scripts/picking_benefit_layers.py`(조건부 규칙·가중치), `scripts/picking_corrections_2026_12_10.py`(상품명·연회비·전월실적 정정), `scripts/picking_issuer_components.py`·`scripts/picking_transaction_rules.py`(기본 적립·거래별 규칙).
+- 기본 정렬은 **확정 혜택순**(확정 혜택으로 연회비를 차감한 순 피킹률), 버튼으로 조건을 모두 충족한 **최대 혜택순**으로 전환한다. 둘 다 연회비 차감 후 피킹률이며, 전환은 예시와 사용자 입력 결과 모두 적용된다.
+- 카드 규칙 원천: `scripts/picking_benefit_layers.py`(조건부 규칙), `scripts/picking_corrections_2026_12_10.py`(상품명·연회비·전월실적 정정), `scripts/picking_issuer_components.py`·`scripts/picking_transaction_rules.py`(기본 적립·거래별 규칙).
 - 생성·검증: `python3 scripts/build_picking.py` → `test_picking.py` → `picking_union_qa.py` → `test_picking_parity.js`(node). 상세 정책·정정 내역·갱신 절차는 `docs/CARD_PICKING_STAGE2_REPORT.md`.
 - 상태값: `verified_base`(기본 확인)·`verified_conditional`(조건부 확인)·`verified_no_base`(공통 기본 없음, 조건부만). 118장 모두 순위에 포함한다.
 

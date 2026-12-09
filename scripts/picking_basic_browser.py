@@ -16,12 +16,27 @@ with sync_playwright() as runner:
         assert page.locator("#pick-form input").count()==16
         assert page.locator("#pick-catalog tbody tr").count()==118
         assert "전월실적 충족 가정" in page.locator("#mpanel-top5").inner_text()
+        confirmed=page.locator('button[data-sort="confirmed"]')
+        maximum=page.locator('button[data-sort="max"]')
+        assert confirmed.get_attribute("aria-pressed")=="true"
         static=page.locator("#pick-static .pick-sheet h3").all_text_contents()
         rates=page.locator("#pick-static .pick-sheet__rate b").all_text_contents()
         page.locator("#pick-preset").click()
         assert page.locator("#pick-live h3").count()==6
         assert page.locator("#pick-live .pick-sheet h3").all_text_contents()==static
         assert page.locator("#pick-live .pick-sheet__rate b").all_text_contents()==rates
+        maximum.click()
+        assert maximum.get_attribute("aria-pressed")=="true"
+        assert "최대 혜택" in page.locator("#pick-live > h3").inner_text()
+        max_titles=page.locator("#pick-live .pick-sheet h3").all_text_contents()
+        assert max_titles!=static
+        assert page.locator("#pick-live .pick-sheet__rate b").all_text_contents()!=rates
+        ordered=page.locator("#pick-catalog tbody tr").evaluate_all("(rows)=>rows.filter(r=>+r.dataset.max>0).map(r=>+r.dataset.maxRate)")
+        assert ordered==sorted(ordered,reverse=True)
+        confirmed.click()
+        assert page.locator("#pick-live .pick-sheet h3").all_text_contents()==static
+        assert page.locator("#pick-live .pick-sheet__rate b").all_text_contents()==rates
+        assert "보수적 기대값" not in page.locator("#mpanel-top5").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         page.locator("input[data-cat]").evaluate_all("(els) => els.forEach(el => el.value='')")
         page.locator("#pick-calc").click()

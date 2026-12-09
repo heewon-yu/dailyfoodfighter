@@ -26,7 +26,7 @@ assert len(projected) == len(stored)
 for expected, actual in zip(projected, stored):
     for key in ("name", "issuer", "annualFee", "preMonth", "cats", "components", "benefitStatus", "reviewOnly"):
         assert expected.get(key) == actual.get(key), (expected["name"], key)
-    for key in ("confirmedMonthly", "conditionalMaxMonthly", "conservativeMonthly"):
+    for key in ("confirmedMonthly", "conditionalMaxMonthly", "confirmedNetRate", "conditionalNetRate"):
         assert key in actual, (expected["name"], key)
 assert len({c["name"] for c in candidates}) == 118 == len(candidates)
 assert len({c["discoveryId"] for c in candidates if "discoveryId" in c}) == 100

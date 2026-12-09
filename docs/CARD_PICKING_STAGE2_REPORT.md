@@ -12,9 +12,9 @@
    - `조건부 최대 월 혜택(conditionalMaxMonthly)` — 상세 조건을 **모두 충족**했을 때의 월 최대 혜택.
    - `conditionSummary` — 핵심 걸림돌 1줄 요약(예: `건당 2만↑ · 7영역 분산 · 영역별 4천`).
 2. **정렬 전환**
-   - 기본: **보수적 기대값순**. `보수적 월 기대값 = 확정 + (조건부 최대 − 확정) × 조건 난이도 가중치(0.1~0.5)`.
+   - 기본: **확정 혜택순**. 확정 혜택을 기준으로 연회비 차감 피킹률을 계산한다.
    - 전환: **[최대 혜택순]** — 조건부 최대 월 혜택 기준.
-   - 두 정렬 모두 **연회비를 뺀 순 피킹률**(`conservativeRate`, `conditionalNetRate`)로 줄을 세워, 연회비가 큰 프리미엄 카드가 월 혜택만으로 1위가 되지 않게 했다.
+   - 두 정렬 모두 **연회비를 뺀 순 피킹률**(`confirmedNetRate`, `conditionalNetRate`)로 줄을 세워, 연회비가 큰 프리미엄 카드가 월 혜택만으로 1위가 되지 않게 했다.
 3. **입력은 기존 16개 월 소비 항목 그대로** — 거래 건별 입력 없이 업종 합계만으로 계산한다. 모든 비교는 **전월실적 충족 가정**이며 화면 상단·계산 기준·표 캡션에 명시한다.
 4. **신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리** — 1년차 피킹률에만 반영한다(기존 정책 유지).
 
@@ -23,12 +23,10 @@
 ```
 확정 월 혜택      = Σ(업종 사용액 × 무조건 기본율, 업종·통합 한도 적용)
 조건부 최대       = 확정 + Σ(조건 충족 시 추가분, 카드별 한도·영역 통합 한도 적용)
-보수적 월 기대값   = 확정 + (조건부 최대 − 확정) × weight
 유지 피킹률        = (월 혜택 × 12 + 연 바우처 − 연회비) ÷ 연간 사용액 × 100
 1년차 피킹률       = (월 혜택 × 12 + 연 바우처 + 신규 캐시백 − 연회비) ÷ 연간 사용액 × 100
 ```
 
-`weight`는 조건 난이도다. 0.5=업종 그대로 지정 가맹점만 바뀌는 수준, 0.35=결제수단·영역 한도, 0.2=건당금액·횟수·영역 분산, 0.1=앱·전용 결제 전용. 값은 `scripts/picking_benefit_layers.py`의 카드별 `weight`에 있다.
 
 ## 3. 데이터 구조 (`card/picking/picking-data.json`)
 
@@ -38,12 +36,11 @@
 | --- | --- |
 | `confirmedMonthly` / `confirmedRate` | 예시 소비 기준 확정 월 혜택·비율 |
 | `conditionalMaxMonthly` / `conditionalRate` | 조건부 최대 월 혜택·비율 |
-| `conservativeMonthly` / `conservativeRate` | 보수적 기대값(월·연회비 반영 순 피킹률) |
 | `confirmedNetRate` / `conditionalNetRate` | 연회비 차감 순 피킹률 |
 | `conditionSummary` / `conditionGap` | 1줄 조건 요약 / 조건부 추가분 |
 | `condCats` | 조건부 업종 규칙(브라우저가 같은 계산을 재현) |
+| `conditionTags` | 조건 태그 |
 | `condExcluded` | 확정층에서 빼고 조건부로 옮긴 업종 |
-| `condWeight` / `conditionTags` | 조건 난이도 가중치 / 태그 |
 | `layers` | 위 값의 묶음(정적 HTML·JS 공용) |
 
 카드 상태는 `benefitStatus`(`verified_base`·`verified_conditional`·`verified_no_base`)로 유지하고, 이제 **118장 전부가 순위 계산에 들어간다**(기존 `reviewOnly` 41장 → 0장). 조건부 혜택만 있는 카드는 확정 0으로 표시된다.
@@ -69,7 +66,7 @@
 
 ## 6. 갱신 가이드 (다음 카드 업데이트 때)
 
-1. 카드사 공식 상품설명서·약관으로 바뀐 카드만 확인하고, `scripts/picking_benefit_layers.py`의 해당 카드 `conditional`·`removeConfirmed`·`weight`·`tags`·`summary`를 고친다.
+1. 카드사 공식 상품설명서·약관으로 바뀐 카드만 확인하고, `scripts/picking_benefit_layers.py`의 해당 카드 `conditional`·`removeConfirmed`·`tags`·`summary`를 고친다.
 2. 상품명·연회비·전월실적 정정은 `scripts/picking_corrections_2026_12_10.py`(다음 회차에는 새 접미사 파일)에 추가한다.
 3. 거래별 상세 규칙이 있는 카드는 `scripts/picking_transaction_rules.py`, 기본 적립 구성은 `scripts/picking_issuer_components.py`를 고친다.
 4. 아래 명령으로 재생성·검증한다(저장소 루트 기준).

@@ -47,14 +47,16 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
       for (const [w, p] of keys) almost(web[w], py[p], card.name + " " + w);
       assert.equal(web.met, py.met);
       almost(web.rows.reduce((sum, r) => sum + r.gain, 0), web.monthly, "award evidence total");
-      // 확정 / 조건부 최대 / 보수적 기대값도 파이썬 layer_eval 과 일치해야 한다.
+      // 확정 / 조건부 최대 혜택과 순 피킹률도 파이썬 layer_eval 과 일치해야 한다.
       if (i !== 0) continue;
       const shown = published.cards[j];
       const layer = layerCalc(shown, s);
       const near = (a, b, label) => assert(Math.abs(a - b) <= 1, label + ": " + a + " vs " + b);
       near(layer.confirmed, shown.layers.confirmedMonthly, card.name + " confirmed(monthly)");
       near(layer.max, shown.layers.conditionalMaxMonthly, card.name + " conditional max");
-      near(layer.conservative, shown.layers.conservativeMonthly, card.name + " conservative");
+      almost(layer.confirmedNetRate, shown.layers.confirmedNetRate, card.name + " confirmed rate");
+      almost(layer.maxRate, shown.layers.conditionalNetRate, card.name + " maximum rate");
+      assert(!("condWeight" in shown) && !("conservativeMonthly" in shown.layers));
     }
   }
   els["mtab-top5"].events.click();
@@ -66,9 +68,9 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
   assert(els["pick-live"].innerHTML.includes("확정 / 조건부 최대"));
   els["pick-sort"] = els["pick-sort"] || make();
   const html = fs.readFileSync("card/picking/index.html", "utf8");
-  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=12'));
+  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=13'));
   assert.equal((html.match(/>검증 기준<\/a>/g) || []).length, 1);
-  assert(html.includes("보수적 기대값순") && html.includes("최대 혜택순"));
+  assert(html.includes("확정 혜택순") && !html.includes("보수적 기대값") && html.includes("최대 혜택순"));
   assert.equal((html.match(/<tr data-card="/g) || []).length, cfg.cards.length);
   console.log(cfg.cards.length + " cards × " + scenarios.length + " scenarios: browser/Python parity; layer parity; TOP 5/empty/HTML checks passed");
 })().catch(e => { console.error(e); process.exitCode = 1; });
