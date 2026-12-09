@@ -8,6 +8,8 @@
 
   const $ = id => document.getElementById(id);
 
+  const STALE_AFTER_HOURS = 12;
+
   const KOREA = new Set(["ICN", "GMP"]);
 
   const DIRECTION_LABEL = {
@@ -424,8 +426,11 @@
   /* ---------------------------------------------------------------- 카드 */
 
   function card(row) {
-    const checked = stamp(lastChecked(row));
-    const stale = state.meta ? Air.isStaleRow(row, state.meta.generatedAt) : false;
+    const lastCheckedAt = lastChecked(row);
+    const checked = stamp(lastCheckedAt);
+    const ageHours = Air.hoursSince(lastCheckedAt);
+    // Compare the displayed row timestamp against now, not the snapshot timestamp.
+    const stale = ageHours !== null && ageHours >= STALE_AFTER_HOURS;
 
     return Air.el("article", {
       class: "flight-card",
@@ -443,7 +448,7 @@
               })
             : null,
           stale
-            ? Air.el("span", { class: "badge badge--stale", text: "오래된 데이터" })
+            ? Air.el("span", { class: "badge badge--stale", title: "이 좌석의 마지막 조회로부터 12시간 이상 지났어요.", text: "오래된 데이터" })
             : null
         ])
       ]),

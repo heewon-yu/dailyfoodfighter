@@ -6,7 +6,7 @@
   air/data/airports.json             공항 사전(한글·영문 이름)
   air/data/peak-season.json          2026~2027 성수기 기간
   air/data/preview/index.json        최신 스냅샷 포인터·수집 시각·13개월 목록
-  air/data/preview/snapshots/*/...   공개 달력 실측 좌석(프레스티지 P·일등석 F)
+  index.json의 files 목록            공개 달력 실측 좌석(프레스티지 P·일등석 F)
 
 하는 일
   1) 운영 제외 공항(CNX·MEL)을 뺀 노선 각각에 air/route/{o}-{d}/index.html 생성
@@ -21,7 +21,7 @@ from __future__ import annotations
 import html
 import json
 import re
-import subprocess
+import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -52,39 +52,23 @@ def load_json(path: Path):
 
 
 def preview_index() -> dict:
-    """배포 기준(main HEAD)의 스냅샷 포인터를 우선 쓴다.
-
-    작업 폴더의 index.json이 수집기 재시도 때문에 더 오래된 스냅샷을 가리키는 경우가 있어,
-    실제 서버가 제공하는 포인터와 페이지의 데이터 기준일을 맞춘다. HEAD 포인터가 가리키는
-    스냅샷 폴더가 없으면 작업 중 파일로 돌아간다.
-    """
-    try:
-        raw = subprocess.run(
-            ["git", "-C", str(ROOT), "show", "HEAD:air/data/preview/index.json"],
-            capture_output=True, text=True, check=True, timeout=30,
-        ).stdout
-        payload = json.loads(raw)
-        snapshot = payload.get("snapshot", "")
-        if snapshot and (DATA / "preview" / "snapshots" / snapshot).is_dir():
-            return payload
-    except Exception:
-        pass
+    """Build with the candidate manifest in this isolated worktree, never HEAD."""
     return load_json(DATA / "preview" / "index.json")
 
 
-def data_modified_date() -> str:
-    """JSON-LD dateModified — 스냅숏 수집 시각(KST)의 날짜. 없으면 오늘(KST)."""
-    try:
-        payload = load_index()
-        ts = payload.get("last_success_at") or payload.get("generated_at") or ""
-        if ts:
-            dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            return dt.astimezone(timezone(timedelta(hours=9))).date().isoformat()
-    except Exception:
-        pass
-    return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+def parse_instant(value: str) -> datetime:
+    instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if instant.tzinfo is None:
+        raise ValueError("snapshot timestamps must include an offset")
+    return instant
+
+
+def collected_instant(index: dict) -> datetime:
+    return parse_instant(index["_latest_collected_at"]).astimezone(KST)
+
+
+def data_modified_date(index: dict) -> str:
+    return collected_instant(index).date().isoformat()
 
 
 def esc(value) -> str:
@@ -119,66 +103,73 @@ def slug_of(origin: str, destination: str) -> str:
 
 # --------------------------------------------------------------------- 스냅샷
 
-def snapshot_dirs() -> list[Path]:
-    base = DATA / "preview" / "snapshots"
-    dirs = [p for p in base.iterdir() if p.is_dir()]
-    # 최근 것부터. mtime이 같은 날이라도 index.json이 가리키는 스냅샷을 먼저 본다.
-    index = preview_index()
-    current = index.get("snapshot")
-    dirs.sort(key=lambda p: (p.name != current, -p.stat().st_mtime))
-    return dirs
+def collect_availability(index: dict, active_legs: set[tuple[str, str]]):
+    """Count only files declared by this manifest. Missing evidence stays unknown.
 
-
-def collect_availability(months: list[str]):
-    """leg·월 단위로 가장 최근 스냅샷 기록을 채운다.
-
-    반환: data[(o,d)][month][cabin][status] = 일수, origin_snapshot[(o,d)][month] = 스냅샷 id
+    A deliberately referenced older snapshot is valid; an unreferenced directory
+    must never supply fallback data. Validate all inputs before rendering.
     """
+    base = (DATA / "preview").resolve()
+    months = index["collection"]["months"]
+    if (not months or len(set(months)) != len(months) or
+            any(not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", month) for month in months)):
+        raise ValueError("invalid collection months")
+    primary = index["snapshot"]
+    if not re.fullmatch(r"[0-9a-f]{16}", primary):
+        raise ValueError("invalid snapshot id")
+    files = index["files"]
+    if not isinstance(files, list) or not files:
+        raise ValueError("snapshot has no files")
     data: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
     used: dict = defaultdict(dict)
-    for snap in snapshot_dirs():
-        for path in sorted(snap.glob("*/*.json")):
-            try:
-                payload = load_json(path)
-            except Exception:
-                continue
-            month = payload.get("month")
-            if month not in months:
-                continue
-            for item in payload.get("items", []):
-                leg = (item.get("origin"), item.get("destination"))
-                cabin = item.get("cabin")
-                if cabin not in CABIN_LABEL:
-                    continue
-                if month in used[leg]:
-                    continue  # 더 최근 스냅샷 기록을 이미 썼다
-                data[leg][month][cabin][item.get("status")] += 1
-            for item in payload.get("items", []):
-                leg = (item.get("origin"), item.get("destination"))
-                if month not in used[leg]:
-                    used[leg][month] = snap.name
-    return data, used
-
-
-def snapshot_collected_dates() -> dict[str, str]:
-    """스냅샷 id → 수집 날짜(YYYY-MM-DD). 월별 collected_at 최댓값을 쓴다."""
-    out: dict[str, str] = {}
-    for snap in snapshot_dirs():
-        best = None
-        for path in list(snap.glob("*/*.json"))[:4]:
-            try:
-                payload = load_json(path)
-            except Exception:
-                continue
-            for item in payload.get("items", [])[:20]:
-                collected_at = item.get("collected_at")
-                if collected_at and (best is None or collected_at > best):
-                    best = collected_at
-        if best:
-            out[snap.name] = best[:10]
-        else:
-            out[snap.name] = datetime.fromtimestamp(snap.stat().st_mtime, KST).strftime("%Y-%m-%d")
-    return out
+    newest: dict[str, datetime] = {}
+    keys, file_pairs, file_snapshots = set(), set(), set()
+    row_count = 0
+    observed_legs = set()
+    for entry in files:
+        region, month = entry["region"], entry["month"]
+        match = re.fullmatch(r"snapshots/([0-9a-f]{16})/([a-z-]+)/([0-9]{4}-[0-9]{2})[.]json", entry["path"])
+        if not match or match.groups()[1:] != (region, month) or month not in months:
+            raise ValueError(f"invalid manifest file declaration: {entry!r}")
+        if (region, month) in file_pairs:
+            raise ValueError(f"duplicate manifest file for {region}/{month}")
+        file_pairs.add((region, month))
+        snapshot = match[1]
+        file_snapshots.add(snapshot)
+        path = base / entry["path"]
+        if not path.resolve().is_relative_to(base):
+            raise ValueError(f"manifest file escapes its base: {entry['path']}")
+        payload = load_json(path)
+        items = payload["items"]
+        if (payload["region"], payload["month"], payload["total"], len(items)) != (
+                region, month, entry["total"], entry["total"]):
+            raise ValueError(f"manifest metadata mismatch: {path}")
+        row_count += len(items)
+        for item in items:
+            leg = (item["origin"], item["destination"])
+            cabin, status = item["cabin"], item["status"]
+            date = datetime.fromisoformat(item["departure_date"]).date().isoformat()
+            if (leg not in active_legs or cabin not in CABIN_LABEL or
+                    status not in STATUS_LABEL or date != item["departure_date"] or date[:7] != month):
+                raise ValueError(f"invalid route/cabin/status/date in {path}: {leg} {cabin} {status} {date}")
+            key = (*leg, date, cabin)
+            if key in keys:
+                raise ValueError(f"duplicate route/date/cabin: {key}")
+            keys.add(key)
+            observed_legs.add(leg)
+            acquired = parse_instant(item["collected_at"])
+            if snapshot not in newest or acquired > newest[snapshot]:
+                newest[snapshot] = acquired
+            used[leg][month] = snapshot
+            data[leg][month][cabin][status] += 1
+    regions = {r for r, _ in file_pairs}
+    if file_pairs != {(r, m) for r in regions for m in months}:
+        raise ValueError("a region/month file is not declared")
+    if (primary not in file_snapshots or observed_legs != active_legs or
+            row_count != index["total"] or not newest):
+        raise ValueError("manifest snapshot/route/record coverage mismatch")
+    index["_latest_collected_at"] = max(newest.values()).isoformat()
+    return data, used, {snap: dt.astimezone(KST).date().isoformat() for snap, dt in newest.items()}
 
 
 def days_in_month(month: str) -> int:
@@ -306,11 +297,16 @@ def jsonld(payload) -> str:
     )
 
 
-def route_head(*, title, description, url, jsonld_payload) -> str:
+def snapshot_meta(index: dict) -> str:
+    return f'<meta name="milemap-snapshot" content="{esc(index["snapshot"])}">'
+
+
+def route_head(*, title, description, url, jsonld_payload, index) -> str:
     blocks = jsonld_payload if isinstance(jsonld_payload, list) else [jsonld_payload]
     jsonld_html = "\n".join(jsonld(block) for block in blocks)
     return f"""<head>
 <meta charset="UTF-8">
+{snapshot_meta(index)}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>{esc(title)}</title>
@@ -480,7 +476,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     months = rec["months"]
     index = rec["index"]
 
-    collected = datetime.fromisoformat(index["last_success_at"]).astimezone(KST)
+    collected = collected_instant(index)
     collected_text = f"{collected.year}년 {collected.month}월 {collected.day}일 {collected:%H:%M} KST"
     first_month, last_month = months[0], months[-1]
     window_text = f"{month_label(first_month)}~{month_label(last_month)}"
@@ -844,7 +840,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         "description": description,
         "inLanguage": "ko",
         "datePublished": "2026-12-01",
-        "dateModified": data_modified_date(),
+        "dateModified": data_modified_date(index),
         "isPartOf": {
             "@type": "WebApplication",
             "name": "마일지도",
@@ -960,7 +956,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
 <script>if('serviceWorker' in navigator){{window.addEventListener('load',function(){{navigator.serviceWorker.register('/sw.js').catch(function(){{}});}});}}</script>
 </body>"""
 
-    head = route_head(title=title, description=description, url=url, jsonld_payload=ld)
+    head = route_head(title=title, description=description, url=url, jsonld_payload=ld, index=index)
     return f"<!DOCTYPE html>\n<html lang=\"ko\">\n{head}\n{body}\n</html>\n"
 
 
@@ -1022,7 +1018,7 @@ def render_index_block(records: list[dict], airports: dict) -> str:
 {ROUTE_INDEX_END}"""
 
 
-def update_index_page(block: str) -> None:
+def render_index_page(block: str, index: dict) -> tuple[Path, str]:
     path = AIR / "route" / "index.html"
     text = path.read_text(encoding="utf-8")
     if ROUTE_INDEX_START in text and ROUTE_INDEX_END in text:
@@ -1039,10 +1035,18 @@ def update_index_page(block: str) -> None:
             insert = '</div>\n\n' + block + '\n\n<section aria-labelledby="air-route-guide"'
             anchor = anchor
         text = text.replace(anchor, insert, 1)
-    path.write_text(text, encoding="utf-8")
+    pattern = re.compile(r'(?m)^\s*<meta name="milemap-snapshot" content="[^"]*">\n')
+    text = pattern.sub("", text)
+    text = text.replace("<head>\n", f"<head>\n  {snapshot_meta(index)}\n", 1)
+    if text.count(snapshot_meta(index)) != 1 or ROUTE_INDEX_START not in text:
+        raise ValueError("missing expected route index anchors")
+    return path, text
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="verify all route HTML matches the manifest without writing")
+    args = parser.parse_args()
     airports = {a["code"]: a for a in load_json(DATA / "airports.json")["airports"]}
     chart = load_json(DATA / "award-chart.json")
     regions = {r["key"]: r for r in chart["regions"]}
@@ -1050,13 +1054,20 @@ def main() -> None:
     index = preview_index()
     months = index["collection"]["months"]
 
-    data, used = collect_availability(months)
-    snap_dates = snapshot_collected_dates()
-
+    active = [
+        route for route in chart["routes"]
+        if route["o"] not in EXCLUDED_AIRPORTS and route["d"] not in EXCLUDED_AIRPORTS
+    ]
+    expected = {(r["o"], r["d"]) for r in active}
+    legs = expected | {(d, o) for o, d in expected}
+    manifest_legs = index["collection"]["routes"]
+    if (len(active) != 54 or len(expected) != 54 or len(legs) != 108 or
+            len(manifest_legs) != 108 or set(manifest_legs) != {f"{o}-{d}" for o, d in legs}):
+        raise ValueError("expected 54 active routes and 108 directional manifest routes")
+    data, used, snap_dates = collect_availability(index, legs)
     records = [
         build_route_record(route, airports, regions, data, used, peak, months, index, snap_dates)
-        for route in chart["routes"]
-        if route["o"] not in EXCLUDED_AIRPORTS and route["d"] not in EXCLUDED_AIRPORTS
+        for route in active
     ]
 
     # 같은 권역 이웃 노선 4개 (자기 자신 제외)
@@ -1073,7 +1084,7 @@ def main() -> None:
             rec["region_closest"] = ordered[0]
             rec["region_farthest"] = ordered[-1]
 
-    written = 0
+    outputs = {}
     for rec in records:
         siblings = []
         pool = sorted(by_region[rec["region_key"]], key=lambda r: (r["o"], r["d"]))
@@ -1090,12 +1101,20 @@ def main() -> None:
                 break
         page = render_page(rec, airports, peak, siblings)
         out = AIR / "route" / slug_of(rec["o"], rec["d"]) / "index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page, encoding="utf-8")
-        written += 1
+        outputs[out] = page
 
-    update_index_page(render_index_block(records, airports))
-    print(f"ROUTE PAGES: {written}개 생성 (스냅샷 {index.get('snapshot')}, {index.get('last_success_at')})")
+    path, content = render_index_page(render_index_block(records, airports), index)
+    outputs[path] = content
+    changed = [path for path, body in outputs.items()
+               if not path.is_file() or path.read_text(encoding="utf-8") != body]
+    if args.check and changed:
+        print(f"ROUTE PAGES: {len(changed)}/{len(outputs)} stale for snapshot {index['snapshot']}", file=sys.stderr)
+        raise SystemExit(1)
+    for path in changed:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(outputs[path], encoding="utf-8")
+    print(f"ROUTE PAGES: {len(records)} routes, {len(changed)} files changed "
+          f"(snapshot {index['snapshot']}, latest collection {index['_latest_collected_at']})")
     no_seat = [slug_of(r['o'], r['d']) for r in records if r['p_out_obs'] == 0]
     print(f"좌석 기록 없는 노선: {', '.join(no_seat) if no_seat else '없음'}")
 
