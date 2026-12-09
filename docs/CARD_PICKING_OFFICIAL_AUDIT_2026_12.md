@@ -1,0 +1,131 @@
+# 카드사 공식 혜택: 118장 전수조사
+
+기준 2026-12-10 KST. 기존 URL은 대조 출발점이며 공식 자료 확인 완료로 간주하지 않는다. 공식 기준·산식·회귀를 완료한 카드만 완료로 표시한다. 산식 변경은 12월 16일 정기 업데이트와 반영한다.
+
+| 카드사 | 카드 | 기존 공식 자료 후보 | 약관 및 산식 대조 |
+|---|---|---|---|
+| BC 바로카드 | 모두의카드 | [대조 출발점](https://www.bccard.com/down/individual/customer/103112.pdf#page=2) | 미착수 |
+| BC 바로카드 | 신세계 BC 바로 SEVEN FLEX | [대조 출발점](https://www.bccard.com/down/individual/customer/101883.pdf#page=2) | 미착수 |
+| BC카드 | BC 바로 On&Off 카드 | [대조 출발점](https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=1020400000) | 미착수 |
+| BC카드 | BC 바로 케이뱅크 히든카드 | [대조 출발점](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000) | 미착수 |
+| IBK기업은행 | I-ALL | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000) | 미착수 |
+| IBK기업은행 | I-Mileage (대한항공) | [대조 출발점](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail) | 미착수 |
+| IBK기업은행 | IBK포인트(신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY) | 미착수 |
+| IBK기업은행 | IBK포인트3.8 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=cashback) | 미착수 |
+| IBK기업은행 | K-패스 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258&WHBN_VCD=%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A&pageId=CA01020000) | 미착수 |
+| KB국민카드 | BeV V카드(스카이패스형) | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306) | 미착수 |
+| KB국민카드 | HERITAGE Smart [대한항공 마일리지형] | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126) | 미착수 |
+| KB국민카드 | K-패스카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09321) | 미착수 |
+| KB국민카드 | KB NEED Pay 카드 | [대조 출발점](https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=09800) | 미착수 |
+| KB국민카드 | KB YOU Prime 카드 | [대조 출발점](https://card.kbcard.com/cards/products/credit-cards/kb-you-prime-card) | 미착수 |
+| KB국민카드 | KB YOU Wish 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09780) | 미착수 |
+| KB국민카드 | KB국민 My WE:SH 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09923) | 미착수 |
+| KB국민카드 | WE:SH Travel | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561) | 미착수 |
+| KB국민카드 | 굿데이카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061) | 미착수 |
+| KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 미착수 |
+| NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 미착수 |
+| NH농협카드 | zgm Easy | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635) | 미착수 |
+| NH농협카드 | zgm 할인카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) | 미착수 |
+| NH농협카드 | zgm.play카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467) | 미착수 |
+| NH농협카드 | zgm.streaming카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179) | 미착수 |
+| NH농협카드 | zgm.the pay | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085) | 미착수 |
+| NH농협카드 | zgm.일본여행중 카드 | [대조 출발점](https://card.nonghyup.com/file/ebank/product/info/F10730.pdf#page=2) | 미착수 |
+| NH농협카드 | 별다줄카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010137) | 미착수 |
+| NH농협카드 | 올바른 FLEX 카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043) | 미착수 |
+| NH농협카드 | 클래시 트래블카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544&IMG_UYN=1&WRS_TUP_C=F10794&menu_id=IPCC010101) | 미착수 |
+| 롯데카드 | LOCA 365 카드 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?bId=69957&vtCdKndC=P14028-A14028) | 미착수 |
+| 롯데카드 | LOCA LIKIT 1.5 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830) | 미착수 |
+| 롯데카드 | LOCA LIKIT 2.0 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835) | 미착수 |
+| 롯데카드 | LOCA LIKIT Eat | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13943-A13943) | 미착수 |
+| 롯데카드 | LOCA LIKIT Play | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13949-A13949) | 미착수 |
+| 롯데카드 | 디지로카 Las Vegas | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584) | 미착수 |
+| 롯데카드 | 디지로카 London | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718) | 미착수 |
+| 롯데카드 | 디지로카 Paris | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14728-A14728) | 미착수 |
+| 롯데카드 | 힐튼 아너스 아멕스 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14733-A14733) | 미착수 |
+| 롯데카드 | 힐튼 아너스 아멕스 프리미엄 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735) | 미착수 |
+| 삼성카드 | THE 1 (스카이패스) | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1450) | 미착수 |
+| 삼성카드 | THE iD. 1st | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1886) | 미착수 |
+| 삼성카드 | THE iD. PLATINUM(포인트) | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1874) | 미착수 |
+| 삼성카드 | 국민행복 삼성카드 V2 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1688) | 미착수 |
+| 삼성카드 | 네이버페이 taptap | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544) | 미착수 |
+| 삼성카드 | 메리어트 본보이 더 프레스티지™ 삼성카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1908) | 공식 자료 일부 확인 · 산식 미반영 |
+| 삼성카드 | 모니모페이카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1918) | 미착수 |
+| 삼성카드 | 모두의카드 삼성카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1830) | 미착수 |
+| 삼성카드 | 삼성 iD GLOBAL 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1824) | 미착수 |
+| 삼성카드 | 삼성 iD SELECT ALL 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1875) | 미착수 |
+| 삼성카드 | 삼성 iD SELECT ON 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1877) | 미착수 |
+| 삼성카드 | 삼성 iD SELECT UP 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1913) | 미착수 |
+| 삼성카드 | 삼성 iD SIMPLE 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1767) | 미착수 |
+| 삼성카드 | 삼성카드 & MILEAGE PLATINUM (스카이패스) | [대조 출발점](https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452) | 미착수 |
+| 삼성카드 | 삼성카드 taptap O | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483) | 미착수 |
+| 삼성카드 | 카카오페이 신용카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1712) | 미착수 |
+| 신한카드 | 네이버페이 라인프렌즈 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) | 미착수 |
+| 신한카드 | 메리어트 본보이™ 더 베스트 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1200288_2205.html) | 공식 자료 일부 확인 · 산식 미반영 |
+| 신한카드 | 신한 모두의카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Air One | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Deep Oil | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188274_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Deep Store | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188279_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Discount Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Hi-Point Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html) | 공식 자료 일부 확인 · 산식 미반영 |
+| 신한카드 | 신한카드 Mr.Life | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Point Plan | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html) | 공식 자료 일부 확인 · 산식 미반영 |
+| 신한카드 | 신한카드 SOL트래블 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Simple Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html?empSeq=544) | 미착수 |
+| 신한카드 | 신한카드 The ACE BLUE LABEL | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1188283_2205.html) | 미착수 |
+| 신한카드 | 신한카드 The CLASSIC-Y | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1187940_2205.html?empSeq=12) | 미착수 |
+| 신한카드 | 신한카드 처음(ANNIVERSE) | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1229296_2207.html?EntryLoc=3485&btnApp=DP1W&empSeq=524) | 미착수 |
+| 신한카드 | 티머니 Pay & GO 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1216792_2207.html) | 미착수 |
+| 우리카드 | ALL 우리카드 Premium | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=ALL%20Premium) | 미착수 |
+| 우리카드 | THE SHOPPER | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=SHOPPER) | 미착수 |
+| 우리카드 | the OPUS silver | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html) | 미착수 |
+| 우리카드 | 카드의정석 EVERY MILE SKYPASS | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardEveryMileSkypass.html) | 미착수 |
+| 우리카드 | 카드의정석2 7CORE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard7Core.html) | 미착수 |
+| 우리카드 | 카드의정석2 MILE&POINT | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=MILE%26POINT) | 미착수 |
+| 우리카드 | 카드의정석2 ROUTINE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard25Routine.html) | 미착수 |
+| 우리카드 | 카드의정석2 SHOPPING+ | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html) | 미착수 |
+| 우리카드 | 카드의정석2 SOLID | [대조 출발점](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371) | 미착수 |
+| 우리카드 | 카드의정석2 SUPER | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html) | 미착수 |
+| 하나카드 | JADE Classic | [대조 출발점](https://m.hanacard.co.kr/leaflet/14/14955_UNION_20260825.pdf#page=2) | 미착수 |
+| 하나카드 | JADE First | [대조 출발점](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17850) | 미착수 |
+| 하나카드 | JADE First Centum | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768) | 미착수 |
+| 하나카드 | JADE Prime | [대조 출발점](https://drt.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17766) | 미착수 |
+| 하나카드 | MOVING카드 ALLDAY모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=4) | 미착수 |
+| 하나카드 | MOVING카드 GLOBAL모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=8) | 미착수 |
+| 하나카드 | MOVING카드 LIFE모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=7) | 미착수 |
+| 하나카드 | MOVING카드 ONLINE모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=5) | 미착수 |
+| 하나카드 | MOVING카드 PLAY모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=6) | 미착수 |
+| 하나카드 | 원더카드 2.0 FREE | [대조 출발점](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780) | 미착수 |
+| 하나카드 | 트래블로그 SKYPASS 신용카드 | [대조 출발점](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17945) | 미착수 |
+| 하나카드 | 트래블로그 신용카드 | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16640) | 미착수 |
+| 하나카드 | 트래블로그+(플러스) 신용카드 | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18908) | 미착수 |
+| 하나카드 | 하나 스카이패스 아멕스 플래티늄 카드 | [대조 출발점](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912) | 미착수 |
+| 현대카드 | American Express The Platinum Card® Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/Amex_The%20Platinum%20Ed2_2409.pdf#page=8) | 미착수 |
+| 현대카드 | American Express® Gold Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX_Ed2_Gold_2603.pdf#page=5) | 미착수 |
+| 현대카드 | American Express® Green Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3) | 미착수 |
+| 현대카드 | Hyundai Mobility(모빌리티) Platinum | [대조 출발점](https://www.hyundaicard.com/docfiles/cms/bnft/bnftInfo/hyundaikia/MOBEN029200_02.html) | 미착수 |
+| 현대카드 | NOL 카드 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZG-20260323-1455-28_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_NOL_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4) | 미착수 |
+| 현대카드 | the Green Edition4 | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=BRSCQ) | 미착수 |
+| 현대카드 | 네이버 현대카드 Edition3 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZA-20260617-1710-05_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%84%A4%EC%9D%B4%EB%B2%84%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20Ed3_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4) | 미착수 |
+| 현대카드 | 대한항공카드 060 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_060_V1.pdf#page=3) | 미착수 |
+| 현대카드 | 대한항공카드 120 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_120_V1.pdf#page=2) | 미착수 |
+| 현대카드 | 대한항공카드 300 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20240930-1342-70_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%EC%B9%B4%EB%93%9C_300_V2.pdf#page=3) | 미착수 |
+| 현대카드 | 대한항공카드 the First Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_the%20First_V1.pdf#page=3) | 미착수 |
+| 현대카드 | 알파벳카드B | [대조 출발점](https://card.hyundaicard.com/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9C.hdc) | 미착수 |
+| 현대카드 | 알파벳카드H | [대조 출발점](https://card.hyundaicard.com/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9C.hdc) | 미착수 |
+| 현대카드 | 알파벳카드O | [대조 출발점](https://card.hyundaicard.com/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9C.hdc) | 미착수 |
+| 현대카드 | 알파벳카드R | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ALR) | 미착수 |
+| 현대카드 | 알파벳카드S | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HCS) | 미착수 |
+| 현대카드 | 알파벳카드T | [대조 출발점](https://www.hyundaicard.com/upload/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9CT%20%EC%83%81%ED%92%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_0701.pdf#page=3) | 미착수 |
+| 현대카드 | 에너지플러스 현대카드 | [대조 출발점](https://www.hyundaicard.com/upload/card/%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EC%97%90%EB%84%88%EC%A7%80%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C.pdf) | 미착수 |
+| 현대카드 | 현대카드 Summit | [대조 출발점](https://www.hyundaicard.com/upload/card/260513_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_Summit.pdf#page=4) | 미착수 |
+| 현대카드 | 현대카드 ZERO Up(할인형) | [대조 출발점](https://www.hyundaicard.com/upload/card/%28%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81%29%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20ZERO%20Up%28%ED%95%A0%EC%9D%B8%ED%98%95%29_260616.pdf) | 미착수 |
+| 현대카드 | 현대카드 the Purple | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TPE4) | 미착수 |
+| 현대카드 | 현대카드M | [대조 출발점](https://www.hyundaicard.com/upload/card/M%20%EC%83%81%ED%92%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf#page=6) | 미착수 |
+| 현대카드 | 현대카드ZERO Edition3(할인형) | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3) | 미착수 |
+
+## 먼저 발견한 차이
+
+- [삼성 더 프레스티지](https://www.marriott.com/ko/credit-cards/marriott-bonvoy-the-prestige-samsung-card.mi): 운영 데이터는 ₩1,500당 기본 2P된 금액뿐. 공식은 전월 100만원 충족 시 참여 호텔/해외 6P, 골프/면세점/항공/백화점 4P, 월 누적 1만P 뒤 기본으로 복귀. 실제 카드사 상품설명서로 누적 범위와 결제건별 반올림을 재확인한다. 국내 참여 호텔 6만원 이상 3만원 할인(월 1회/연 6회)은 별도이고 ‘호텔 소비’ 입력이 없으므로 자동 합산하지 않는다.
+- [신한 더 베스트](https://www.shinhancard.com/pconts/html/card/apply/premium/1200288_2205.html): 운영 데이터는 확정과 최대 동일. 공식은 국내 전월실적 30만원 이상 시 ₩1,000당 참여 호텔 5P, 해외 일시불·지정 항공·택시·카페 3P. 일반 국내 1P와 중복 아님. 각 적립군 월 청구액별 포인트 반올림. 구분 가능한 해외·카페를 우선 계산하고, 호텔/항공/택시처럼 별도 입력 없이 식별 불가한 경우 따로 기록한다.
+- [신한 Hi-Point Plan+](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html): 특별 업종 최대 6%, 기본과 비중복 및 월 7만P 합산 한도. 실적 4개 구간 및 대상 업종 확인.
+- [신한 Point Plan](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html): 국내 건당 0.5~3.0%와 지정 SOL페이 0.1% 추가, 일상 월 한도 및 5·12월 추가 한도 확인. 별도 주말 외식·정기결제 조건은 따로 대조.
