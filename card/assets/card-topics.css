@@ -391,3 +391,25 @@ body{
   .pick-sheet__grid{grid-template-columns:1fr}
   .pick-sheet__cols{grid-template-columns:1fr}
 }
+
+/* 카드 접기 — /card/ 메인 '주제별로 골라 보기'와 동일 규격 (2026-12-09, 국제브랜드 등급 페이지) */
+.card-topics{margin:16px 0 0;border:1px solid var(--gold-line);border-radius:14px;background:var(--gold-soft);overflow:hidden}
+.card-topics > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;cursor:pointer;list-style:none;min-height:48px}
+.card-topics > summary::-webkit-details-marker{display:none}
+.card-topics > summary::marker{content:""}
+.card-topics > summary h2,.card-topics > summary h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:15px;line-height:1.35;color:var(--gold-700);word-break:keep-all}
+.card-topics > summary h2 small,.card-topics > summary h3 small{font-size:11.5px;font-weight:800;color:var(--ink-3);background:#fff;border:1px solid var(--gold-line);border-radius:999px;padding:2px 8px}
+.card-topics > summary::after{content:"\25BE";font-size:13px;line-height:1;color:var(--gold-700);transition:transform .2s ease;flex:none}
+.card-topics[open] > summary::after{transform:rotate(180deg)}
+.card-topics[open] > summary{border-bottom:1px solid var(--gold-line-2)}
+.card-topics > summary:focus-visible{outline:3px solid var(--gold-600);outline-offset:-3px;border-radius:14px}
+.card-topics__body{padding:12px 16px 15px;animation:cardFoldIn .22s ease}
+.card-topics__body .cmp-wrap{margin:0}
+.card-topics__body .rate-legend{margin-bottom:0}
+@keyframes cardFoldIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card-topics__body{animation:none}.card-topics > summary::after{transition:none}}
+@media(max-width:600px){
+  .card-topics > summary{padding:11px 13px}
+  .card-topics > summary h2,.card-topics > summary h3{font-size:14px;gap:6px}
+  .card-topics__body{padding:10px 12px 13px}
+}
