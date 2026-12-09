@@ -7,23 +7,23 @@
 - [x] 배 (Asian Pear) - 2026-11-18 한/영 발행완료
 - [x] 바나나 (Banana) - 2026-11-08 한/영 발행완료
 - [x] 오렌지 (Orange) - 2026-11-12 한/영 발행완료
-- [ ] 귤 (Tangerine)
+- [x] 귤 (Tangerine) - 2026-11-16 한/영 발행완료
 - [x] 포도 (Grape) - 2026-11-20 한/영 발행완료
 - [x] 블루베리 (Blueberry) - 2026-11-04 한/영 발행완료
 - [x] 딸기 (Strawberry) - 2026-11-14 한/영 발행완료
-- [ ] 수박 (Watermelon)
-- [ ] 참외 (Oriental Melon)
+- [x] 수박 (Watermelon) - 2026-12-03 국문 발행완료
+- [x] 참외 (Oriental Melon) - 2026-12-08 한/영 발행완료
 - [ ] 복숭아 (Peach)
-- [ ] 자두 (Plum)
-- [ ] 감 (Persimmon)
+- [x] 자두 (Plum) - 2026-12-05 국문 발행완료
+- [x] 감 (Persimmon) - 2026-11-16 한/영 발행완료
 - [x] 키위 (Kiwi) - 2026-11-16 한/영 발행완료
-- [ ] 레몬 (Lemon)
+- [x] 레몬 (Lemon) - 2026-11-28 한/영 발행완료
 - [x] 아보카도 (Avocado) - 2026-11-10 한/영 발행완료
-- [ ] 파인애플 (Pineapple)
+- [x] 파인애플 (Pineapple) - 2026-11-30 한/영 발행완료
 - [x] 망고 (Mango) - 2026-12-02 한/영 발행완료
-- [ ] 석류 (Pomegranate)
-- [ ] 무화과 (Fig)
-- [ ] 체리 (Cherry)
+- [x] 석류 (Pomegranate) - 2026-11-15 한/영 발행완료
+- [x] 무화과 (Fig) - 2026-11-24 한/영 발행완료
+- [x] 체리 (Cherry) - 2026-11-16 한/영 발행완료
 - [ ] 매실 (Green Plum)
 - [x] 모과 (Chinese Quince) - 2026-11-26 한/영 발행완료
 - [x] 유자 (Yuzu) - 2026-11-22 한/영 발행완료
@@ -39,72 +39,72 @@
 - [x] 배추 (Napa Cabbage) - 2026-11-17 한/영 발행완료
 - [x] 무 (Radish) - 2026-11-19 한/영 발행완료
 - [x] 파프리카 (Bell Pepper) - 2026-11-23 한/영 발행완료
-- [ ] 대파 (Green Onion)
+- [x] 대파 (Green Onion) - 2026-11-29 한/영 발행완료
 - [ ] 부추 (Garlic Chives)
-- [x] 오이 (Cucumber) - 2026-12-07 국문 · 2026-12-09 한/영 발행완료
-- [x] 가지 (Eggplant) - 2026-12-07 국문 · 2026-12-09 한/영 발행완료
-- [ ] 호박 (Pumpkin / Zucchini)
+- [x] 오이 (Cucumber) - 2026-12-09 한/영 발행완료
+- [x] 가지 (Eggplant) - 2026-12-09 한/영 발행완료
+- [x] 호박 (Pumpkin / Zucchini) - 2026-12-09 한/영 발행완료
 - [x] 감자 (Potato) - 2026-11-27 한/영 발행완료
 - [x] 고구마 (Sweet Potato) - 2026-11-14 한/영 발행완료
-- [ ] 아스파라거스 (Asparagus)
-- [x] 샐러리 (Celery) - 2026-12-07 국문 · 2026-12-09 한/영 발행완료
+- [x] 아스파라거스 (Asparagus) - 2026-11-16 한/영 발행완료
+- [x] 샐러리 (Celery) - 2026-12-09 한/영 발행완료
 - [x] 케일 (Kale) - 2026-11-16 한/영 발행완료
-- [x] 상추 (Lettuce) - 2026-12-07 국문 · 2026-12-09 한/영 발행완료
+- [x] 상추 (Lettuce) - 2026-12-09 한/영 발행완료
 - [ ] 깻잎 (Perilla Leaf)
-- [ ] 콩나물 (Soybean Sprout)
-- [x] 숙주나물 (Mung Bean Sprout) - 2026-12-07 국문 · 2026-12-09 한/영 발행완료
+- [x] 콩나물 (Soybean Sprout) - 2026-12-06 국문 발행완료
+- [x] 숙주나물 (Mung Bean Sprout) - 2026-12-09 한/영 발행완료
 - [x] 미나리 (Water Dropwort) - 2026-12-01 한/영 발행완료
 - [x] 비트 (Beetroot) - 2026-11-15 한/영 발행완료
 - [x] 연근 (Lotus Root) - 2026-11-21 한/영 발행완료
-- [ ] 우엉 (Burdock Root)
-- [ ] 청경채 (Bok Choy)
+- [x] 우엉 (Burdock Root) - 2026-12-04 국문 발행완료
+- [x] 청경채 (Bok Choy) - 2026-12-02 한/영 발행완료
 - [ ] 피망 (Pimento)
 - [ ] 양상추 (Iceberg Lettuce)
 - [x] 콜리플라워 (Cauliflower) - 2026-11-25 한/영 발행완료
 - [ ] 죽순 (Bamboo Shoot)
 - [ ] 고사리 (Bracken)
-- [ ] 도라지 (Bellflower Root)
+- [x] 도라지 (Bellflower Root) - 2026-12-07 한/영 발행완료
 
 ## 🥩 육류·달걀·단백질 (Meat & Protein) - 20종
 - [x] 소고기 등심 (Beef Sirloin) - 2026-11-06 한/영 발행완료
 - [x] 소고기 우둔·사태 (Beef Round) - 2026-12-02 한/영 발행완료
 - [x] 돼지고기 삼겹살 (Pork Belly) - 2026-11-20 한/영 발행완료
-- [ ] 돼지고기 목살 (Pork Shoulder)
+- [x] 돼지고기 목살 (Pork Shoulder) - 2026-11-28 한/영 발행완료
 - [x] 돼지고기 안심 (Pork Tenderloin) - 2026-11-13 한/영 발행완료
 - [x] 닭가슴살 (Chicken Breast) - 2026-11-07 한/영 발행완료
 - [x] 닭다리살 (Chicken Thigh) - 2026-11-18 한/영 발행완료
 - [x] 오리고기 (Duck Meat) - 2026-11-22 한/영 발행완료
 - [x] 달걀 (Egg) - 2026-11-09 한/영 발행완료
-- [ ] 메추리알 (Quail Egg)
-- [ ] 양고기 (Lamb)
+- [x] 메추리알 (Quail Egg) - 2026-12-03 국문 발행완료
+- [x] 양고기 (Lamb) - 2026-11-30 한/영 발행완료
 - [x] 두부 (Tofu) - 2026-11-11 한/영 발행완료
-- [ ] 콩/대두 (Soybean)
-- [ ] 병아리콩 (Chickpea)
+- [x] 콩/대두 (Soybean) - 2026-12-05 국문 발행완료
+- [x] 병아리콩 (Chickpea) - 2026-11-15 한/영 발행완료
 - [x] 렌틸콩 (Lentil) - 2026-11-15 한/영 발행완료
-- [ ] 검은콩/서리태 (Black Soybean)
+- [x] 검은콩/서리태 (Black Soybean) - 2026-11-24 한/영 발행완료
 - [x] 쇠간 (Beef Liver) - 2026-11-26 한/영 발행완료
-- [ ] 도가니/사골 (Beef Bone Broth)
-- [ ] 닭안심 (Chicken Tender)
-- [ ] 낫토 (Natto)
+- [x] 도가니/사골 (Beef Bone Broth) - 2026-11-15 한/영 발행완료
+- [x] 닭안심 (Chicken Tender) - 2026-12-08 한/영 발행완료
+- [x] 낫토 (Natto) - 2026-11-16 한/영 발행완료
 
 ## 🐟 수산물·해조류 (Seafood & Seaweed) - 20종
 - [x] 연어 (Salmon) - 2026-11-06 한/영 발행완료
 - [x] 고등어 (Mackerel) - 2026-11-07 한/영 발행완료
-- [ ] 넙치/광어 (Halibut)
-- [ ] 조기/굴비 (Yellow Croaker)
+- [x] 넙치/광어 (Halibut) - 2026-12-09 한/영 발행완료
+- [x] 조기/굴비 (Yellow Croaker) - 2026-12-06 국문 발행완료
 - [x] 삼치 (Spanish Mackerel) - 2026-11-21 한/영 발행완료
-- [ ] 갈치 (Hairtail)
+- [x] 갈치 (Hairtail) - 2026-12-02 한/영 발행완료
 - [x] 명태/북어/황태 (Pollock) - 2026-12-01 한/영 발행완료
 - [x] 오징어 (Squid) - 2026-11-13 한/영 발행완료
 - [x] 문어 (Octopus) - 2026-11-27 한/영 발행완료
-- [ ] 낙지 (Small Octopus)
+- [x] 낙지 (Small Octopus) - 2026-12-07 한/영 발행완료
 - [x] 새우 (Shrimp) - 2026-11-09 한/영 발행완료
 - [x] 꽃게 (Blue Crab) - 2026-11-23 한/영 발행완료
-- [ ] 전복 (Abalone)
+- [x] 전복 (Abalone) - 2026-11-15 한/영 발행완료
 - [x] 굴 (Oyster) - 2026-11-11 한/영 발행완료
-- [ ] 바지락 (Manila Clam)
+- [x] 바지락 (Manila Clam) - 2026-11-29 한/영 발행완료
 - [x] 홍합 (Mussel) - 2026-11-17 한/영 발행완료
-- [ ] 미역 (Seaweed / Wakame)
+- [x] 미역 (Seaweed / Wakame) - 2026-12-04 국문 발행완료
 - [x] 다시마 (Kelp) - 2026-11-25 한/영 발행완료
-- [ ] 김 (Laver / Nori)
+- [x] 김 (Laver / Nori) - 2026-11-16 한/영 발행완료
 - [x] 멸치 (Anchovy) - 2026-11-19 한/영 발행완료
