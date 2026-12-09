@@ -356,6 +356,7 @@
       benefitStatus: card.benefitStatus || "legacy_estimate", officialUrl: card.verifiedOn ? card.detailUrl : "", officialNote: card.officialNote || "",
       perfDiscount: card.perfDiscount || "", perfExcluded: card.perfExcluded || [], discountCounts: card.discountCounts,
       annualNet: annualNet, firstNet: firstNet, monthlyNet: annualNet / 12,
+      total: total,
       monthlyRate: total ? monthlyMet / total * 100 : 0,
       maintainRate: yearSpend ? annualNet / yearSpend * 100 : 0,
       firstRate: yearSpend ? firstNet / yearSpend * 100 : 0
@@ -401,17 +402,21 @@
             : x.cap == null ? '' : ' <span class="pick-note">(월 한도 ' + won(x.cap) + (x.assumed ? ' 가정' : '') + ')</span>')
           + ' <span class="pick-note">— ' + esc(x.basis) + '</span></li>';
       }).join("") || '<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>';
+      var shown = sortMode === "max" ? r.layers.max : r.layers.conservative;
+      var shownRate = sortMode === "max" ? r.layers.maxRate : r.layers.conservativeRate;
+      var shownMonthRate = r.total ? shown / r.total * 100 : 0;
+      var shownAnnual = shown * 12 - r.fee;
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
         + '<span class="pick-sheet__rank">' + (i + 1) + '</span>'
         + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + ' · ' + (({legacy_estimate:"기존 추정",verified_base:"기본 혜택 기준",verified_conditional:"공식 조건 기반"})[r.benefitStatus] || "검증 중") + '</p></div>'
-        + '<div class="pick-sheet__rate"><b>' + r.maintainRate.toFixed(2) + '%</b><small>유지 피킹률</small></div>'
+        + '<div class="pick-sheet__rate"><b>' + shownRate.toFixed(2) + '%</b><small>' + (sortMode === "max" ? "최대 혜택 피킹률" : "보수적 유지 피킹률") + '</small></div>'
         + '</header><dl class="pick-sheet__grid">'
-        + '<div><dt>피킹률</dt><dd>월 순수 <b>' + r.monthlyRate.toFixed(2) + '%</b> · 유지 <b>' + r.maintainRate.toFixed(2) + '%</b> · 1년차 <b>' + r.firstRate.toFixed(2) + '%</b></dd></div>'
+        + '<div><dt>피킹률</dt><dd>월 <b>' + shownMonthRate.toFixed(2) + '%</b> · 유지 <b>' + shownRate.toFixed(2) + '%</b></dd></div>'
         + '<div><dt>연회비</dt><dd>' + (r.fee ? won(r.fee) : "없음") + '</dd></div>'
         + '<div><dt>확정 / 조건부 최대</dt><dd><b>' + won(r.layers.confirmed) + '</b> / ' + won(r.layers.max) + ' <span class="pick-note">· 보수적 기대값 ' + won(r.layers.conservative) + '</span></dd></div>'
         + '<div class="wide"><dt>조건 요약</dt><dd>' + esc(r.layers.summary) + '</dd></div>'
-        + '<div><dt>월 혜택</dt><dd><b>' + won(r.monthly) + '</b> <span class="pick-note">· 연 ' + won(r.monthly * 12) + '</span></dd></div>'
-        + '<div><dt>연 혜택</dt><dd>연 순혜택 <b>' + won(r.annualNet) + '</b> <span class="pick-note">· 월 체감 ' + won(r.monthlyNet) + '</span><br><span class="pick-note">1년차 순혜택 ' + won(r.firstNet) + '</span>'
+        + '<div><dt>월 혜택</dt><dd><b>' + won(shown) + '</b> <span class="pick-note">· 연 ' + won(shown * 12) + ' · 연회비 차감 전</span></dd></div>'
+        + '<div><dt>연 혜택</dt><dd>연 순혜택 <b>' + won(shownAnnual) + '</b> <span class="pick-note">· 월 체감 ' + won(shownAnnual / 12) + '</span><br><span class="pick-note">1년차 순혜택 ' + won(shownAnnual + r.cashback) + '</span>'
         + (r.cashback ? '<br><span class="pick-note">1년차에 신규 캐시백 ' + won(r.cashback) + ' 포함</span>' : '') + '</dd></div>'
         + '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
         + voucherBlock(r)
@@ -614,7 +619,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=7", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=8", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

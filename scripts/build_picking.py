@@ -626,14 +626,14 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             '<header class="pick-sheet__head">'
             f'<span class="pick-sheet__rank">{i}</span>'
             f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])} · {esc(benefit_label(c))}</p></div>'
-            f'<div class="pick-sheet__rate"><b>{r["maintainRate"]:.2f}%</b><small>유지 피킹률</small></div>'
+            f'<div class="pick-sheet__rate"><b>{lay["conservativeRate"]:.2f}%</b><small>보수적 유지 피킹률</small></div>'
             "</header>"
             '<dl class="pick-sheet__grid">'
-            f'<div><dt>피킹률</dt><dd>월 순수 <b>{r["monthlyRate"]:.2f}%</b> · 유지 <b>{r["maintainRate"]:.2f}%</b> · 1년차 <b>{r["firstYearRate"]:.2f}%</b></dd></div>'
+            f'<div><dt>피킹률</dt><dd>월 <b>{lay["conservativeMonthly"] / sum(EXAMPLE.values()) * 100:.2f}%</b> · 유지 <b>{lay["conservativeRate"]:.2f}%</b></dd></div>'
             f'<div><dt>연회비</dt><dd>{won(r["fee"]) if r["fee"] else "없음"}</dd></div>'
-            f'<div><dt>월 혜택</dt><dd><b>{won(r["monthly"])}</b> <span class="pick-note">· 연 {won(r["monthly"] * 12)}</span></dd></div>'
-            f'<div><dt>연 혜택</dt><dd>연 순혜택 <b>{won(r["annualNet"])}</b> <span class="pick-note">· 월 체감 {won(r["monthlyNet"])}</span>'
-            f'<br><span class="pick-note">1년차 순혜택 {won(r["firstYearNet"])}</span>{cash_line}</dd></div>'
+            f'<div><dt>월 혜택</dt><dd><b>{won(lay["conservativeMonthly"])}</b> <span class="pick-note">· 연 {won(lay["conservativeMonthly"] * 12)} · 연회비 차감 전</span></dd></div>'
+            f'<div><dt>연 혜택</dt><dd>연 순혜택 <b>{won(lay["conservativeMonthly"] * 12 - r["fee"])}</b> <span class="pick-note">· 월 체감 {won((lay["conservativeMonthly"] * 12 - r["fee"]) / 12)}</span>'
+            f'<br><span class="pick-note">1년차 순혜택 {won(lay["conservativeMonthly"] * 12 - r["fee"] + r["cashback"])}</span>{cash_line}</dd></div>'
             f'<div><dt>확정 / 조건부 최대</dt><dd><b>{won(lay["confirmedMonthly"])}</b> / {won(lay["conditionalMaxMonthly"])} <span class="pick-note">· 보수적 기대값 {won(lay["conservativeMonthly"])}</span></dd></div>'
             f'<div class="wide"><dt>조건 요약</dt><dd>{esc(lay["conditionSummary"])}</dd></div>'
             '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
@@ -915,7 +915,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원. 실제 현금가가 아닙니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=7" defer></script>
+<script src="/card/assets/picking.js?v=8" defer></script>
 </body></html>
 """
     return page
