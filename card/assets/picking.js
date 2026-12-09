@@ -408,7 +408,7 @@
       var shownAnnual = shown * 12 - r.fee;
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
         + '<span class="pick-sheet__rank">' + (i + 1) + '</span>'
-        + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + ' · ' + (({legacy_estimate:"기존 추정",verified_base:"기본 혜택 기준",verified_conditional:"공식 조건 기반"})[r.benefitStatus] || "검증 중") + '</p></div>'
+        + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + ' · ' + (({legacy_estimate:"기존 추정",verified_base:"기본 혜택 기준",verified_conditional:"공식 조건 기반",verified_no_base:"공통 기본 없음 · 조건부만"})[r.benefitStatus] || "검증 중") + '</p></div>'
         + '<div class="pick-sheet__rate"><b>' + shownRate.toFixed(2) + '%</b><small>' + (sortMode === "max" ? "최대 혜택 피킹률" : "보수적 유지 피킹률") + '</small></div>'
         + '</header><dl class="pick-sheet__grid">'
         + '<div><dt>피킹률</dt><dd>월 <b>' + shownMonthRate.toFixed(2) + '%</b> · 유지 <b>' + shownRate.toFixed(2) + '%</b></dd></div>'
@@ -619,7 +619,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=8", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=9", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {
