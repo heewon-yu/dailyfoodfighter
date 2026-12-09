@@ -185,9 +185,9 @@ nutrition:
 
 ## 8. 상추와 함께 볼 재료
 
-- <strong>[오이 칼로리와 보관 온도](/posts/cucumber-storage-temperature/):</strong> 오이는 상추와 반대로 10℃ 아래에서 냉해를 입습니다. 같은 냉장고라도 채소마다 맞는 칸이 다릅니다.
-- <strong>[삼겹살 칼로리와 효능](/posts/pork-belly-nutrition-benefits/):</strong> 상추 쌈의 열량과 나트륨을 함께 계산할 때 참고하세요.
-- <strong>[양배추 칼로리와 효능](/posts/cabbage-nutrition-benefits/):</strong> 쌈·샐러드로 함께 쓰는 잎채소의 식이섬유와 비타민K를 비교할 수 있습니다.
+- <strong>[오이 냉장보관 온도, 물러지는 이유](/posts/cucumber-storage-temperature/):</strong> 오이는 상추와 반대로 10℃ 아래에서 냉해를 입습니다. 같은 냉장고라도 채소마다 맞는 칸이 다릅니다.
+- <strong>[삼겹살 기름 빼는 순서, 굽기 온도와 시간](/posts/pork-belly-nutrition-benefits/):</strong> 상추 쌈의 열량과 나트륨을 함께 계산할 때 참고하세요.
+- <strong>[양배추 비타민U, 위 건강에 좋다는 근거](/posts/cabbage-nutrition-benefits/):</strong> 쌈·샐러드로 함께 쓰는 잎채소의 식이섬유와 비타민K를 비교할 수 있습니다.
 - <strong>[셀러리 나트륨 80mg, 짜다는 말이 맞을까](/posts/celery-sodium-storage/):</strong> 채소별 나트륨을 같은 기준으로 비교한 표와 주스 섭취 계산이 있습니다.
 
 쌈에 곁들일 재료의 열량이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)를 이용해 보세요. 쌈을 먹으러 나간다면 <a href="/map/">한입지도</a>(dailyfoodfighter.com/map/)에서 가까운 식당을 찾을 수 있습니다.

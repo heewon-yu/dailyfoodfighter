@@ -235,7 +235,7 @@ nutrition:
 ## 10. 건자두와 이어지는 재료
 
 - <strong>[우엉 갈변 막는 법](/posts/burdock-nutrition-benefits/):</strong> 불용성 섬유질이 많은 뿌리채소를 다루는 요령입니다.
-- <strong>[고구마 칼로리 차이](/posts/sweet-potato-nutrition-benefits/):</strong> 식이섬유가 많은 식재료의 열량을 읽는 법이 이어집니다.
+- <strong>[고구마 삶기와 굽기, 저항전분 차이](/posts/sweet-potato-nutrition-benefits/):</strong> 식이섬유가 많은 식재료의 열량을 읽는 법이 이어집니다.
 - <strong>[무화과 먹는 법](/posts/fig-nutrition-benefits/):</strong> 말린 과일과 생과일의 차이를 비교해 볼 수 있습니다.
 - <strong>[비트 고르는 법](/posts/beetroot-nutrition-benefits/):</strong> 색이 진한 식재료의 폴리페놀 이야기입니다.
 

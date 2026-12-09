@@ -177,9 +177,9 @@ nutrition:
 
 ## 7. 오이와 함께 볼 재료
 
-- <strong>[상추 칼로리와 씻어서 보관하면 안 되는 이유](/posts/lettuce-washing-storage/):</strong> 같은 쌈 채소지만 상추는 오이와 반대로 0℃ 냉장이 맞습니다. 보관 온도가 왜 다른지 비교해 보세요.
+- <strong>[상추를 씻어서 보관하면 안 되는 이유](/posts/lettuce-washing-storage/):</strong> 같은 쌈 채소지만 상추는 오이와 반대로 0℃ 냉장이 맞습니다. 보관 온도가 왜 다른지 비교해 보세요.
 - <strong>[가지 기름 흡수, 튀기기 전에 물기를 빼야 하는 이유](/posts/eggplant-oil-absorption/):</strong> 오이와 가지 모두 수분이 90%가 넘습니다. 조리할 때 물기를 어떻게 다루는지가 열량을 바꿉니다.
-- <strong>[토마토 칼로리와 효능](/posts/tomato-nutrition-benefits/):</strong> 오이와 함께 냉장고에 넣기 쉬운 채소입니다. 토마토의 에틸렌이 오이를 노랗게 만드는 이유를 확인하세요.
+- <strong>[토마토 생으로 먹기와 익혀 먹기, 라이코펜 차이](/posts/tomato-nutrition-benefits/):</strong> 오이와 함께 냉장고에 넣기 쉬운 채소입니다. 토마토의 에틸렌이 오이를 노랗게 만드는 이유를 확인하세요.
 - <strong>[셀러리 나트륨 80mg, 짜다는 말이 맞을까](/posts/celery-sodium-storage/):</strong> 채소별 나트륨을 같은 기준으로 비교한 표가 있습니다.
 
 오이 무게별 열량과 단백질이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 가식부 무게를 넣어 계산해 보세요. 오이무침을 먹으러 나간다면 <a href="/map/">한입지도</a>(dailyfoodfighter.com/map/)에서 지역 식당을 먼저 확인할 수 있습니다.

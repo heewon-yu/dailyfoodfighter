@@ -165,10 +165,10 @@ UC Davis <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/eggplant"
 
 ## 8. 가지와 이어지는 재료
 
-- <strong>[토마토 칼로리와 효능](/posts/tomato-nutrition-benefits/):</strong> 가지와 함께 가지과 채소입니다. 생토마토의 수분과 열량을 같은 기준으로 비교해 보세요.
-- <strong>[파프리카 칼로리와 효능](/posts/bell-pepper-nutrition-benefits/):</strong> 팬에 볶을 때 기름 양에 따라 열량이 어떻게 달라지는지 비교할 수 있습니다.
-- <strong>[감자 칼로리와 효능](/posts/potato-nutrition-benefits/):</strong> 튀김 조리에서 기름 흡수가 열량을 얼마나 바꾸는지 확인해 보세요.
-- <strong>[양파 칼로리와 효능](/posts/onion-nutrition-benefits/):</strong> 가지 요리에 함께 들어가는 양파의 열량과 조리법을 볼 수 있습니다.
+- <strong>[토마토 생으로 먹기와 익혀 먹기, 라이코펜 차이](/posts/tomato-nutrition-benefits/):</strong> 가지와 함께 가지과 채소입니다. 생토마토의 수분과 열량을 같은 기준으로 비교해 보세요.
+- <strong>[파프리카 색깔별 비타민C, 고르는 기준](/posts/bell-pepper-nutrition-benefits/):</strong> 팬에 볶을 때 기름 양에 따라 열량이 어떻게 달라지는지 비교할 수 있습니다.
+- <strong>[감자를 식히면 저항전분이 늘어나는 이유](/posts/potato-nutrition-benefits/):</strong> 튀김 조리에서 기름 흡수가 열량을 얼마나 바꾸는지 확인해 보세요.
+- <strong>[양파 생으로 먹을까 볶을까, 퀘르세틴 기준](/posts/onion-nutrition-benefits/):</strong> 가지 요리에 함께 들어가는 양파의 열량과 조리법을 볼 수 있습니다.
 
 가지 무게별 열량이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 가식부 무게를 넣어 보세요. 가지 요리를 먹으러 나간다면 <a href="/map/">한입지도</a>(dailyfoodfighter.com/map/)에서 지역 식당을 확인할 수 있습니다.
 

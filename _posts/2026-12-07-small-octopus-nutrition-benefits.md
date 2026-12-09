@@ -184,10 +184,10 @@ nutrition:
 
 ## 9. 낙지 다음에 볼 재료
 
-- <strong>[문어 칼로리와 효능](/posts/octopus-nutrition-benefits/):</strong> 낙지와 같은 두족류지만 삶는 시간과 식감이 다릅니다. 문어는 오래 삶고 낙지는 짧게 데칩니다.
+- <strong>[문어 삶는 시간, 데치면 열량이 두 배](/posts/octopus-nutrition-benefits/):</strong> 낙지와 같은 두족류지만 삶는 시간과 식감이 다릅니다. 문어는 오래 삶고 낙지는 짧게 데칩니다.
 - <strong>[오징어 데치는 법](/posts/squid-nutrition-benefits/):</strong> 두족류를 데칠 때 시간이 왜 중요한지 같은 원리로 비교해 볼 수 있습니다.
-- <strong>[바지락 칼로리와 효능](/posts/manila-clam-nutrition-benefits/):</strong> 국물 요리에 함께 넣는 조개류의 나트륨과 단백질을 확인하세요.
-- <strong>[새우 칼로리와 효능](/posts/shrimp-nutrition-benefits/):</strong> 해산물 고단백 재료를 나트륨 기준으로 비교해 볼 수 있습니다.
+- <strong>[바지락 해감이 안 되는 이유와 6단계](/posts/manila-clam-nutrition-benefits/):</strong> 국물 요리에 함께 넣는 조개류의 나트륨과 단백질을 확인하세요.
+- <strong>[새우 머리와 껍질, 콜레스테롤 걱정은 어디까지](/posts/shrimp-nutrition-benefits/):</strong> 해산물 고단백 재료를 나트륨 기준으로 비교해 볼 수 있습니다.
 
 낙지 한 마리의 열량과 단백질이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 무게를 넣어 계산해 보세요. 연포탕을 먹으러 나간다면 <a href="/map/">한입지도</a>(dailyfoodfighter.com/map/)에서 지역 맛집을 먼저 확인하는 것도 방법입니다.
 

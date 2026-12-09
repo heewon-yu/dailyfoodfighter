@@ -196,10 +196,10 @@ nutrition:
 
 ## 9. 도라지와 함께 볼 재료
 
-- <strong>[배 칼로리와 효능](/posts/asian-pear-nutrition-benefits/):</strong> 기침에 배즙을 찾는다면 배의 수분과 당을 먼저 확인하세요. 도라지 배즙에는 배와 꿀이 함께 들어갑니다.
-- <strong>[무 칼로리와 효능](/posts/radish-nutrition-benefits/):</strong> 기침·가래에 무를 쓰는 집안 요리와 도라지를 비교해 볼 수 있습니다.
-- <strong>[우엉 칼로리와 효능](/posts/burdock-nutrition-benefits/):</strong> 같은 뿌리채소인 우엉의 식이섬유(이눌린)와 손질법을 함께 보세요.
-- <strong>[양파 칼로리와 효능](/posts/onion-nutrition-benefits/):</strong> 이눌린이 많은 대표 채소로, 도라지와 혈당 이야기를 이어서 볼 수 있습니다.
+- <strong>[배즙 하루 섭취량, 많이 마시면 생기는 일](/posts/asian-pear-nutrition-benefits/):</strong> 기침에 배즙을 찾는다면 배의 수분과 당을 먼저 확인하세요. 도라지 배즙에는 배와 꿀이 함께 들어갑니다.
+- <strong>[무즙 기침 효과의 근거와 하루 먹는 분량](/posts/radish-nutrition-benefits/):</strong> 기침·가래에 무를 쓰는 집안 요리와 도라지를 비교해 볼 수 있습니다.
+- <strong>[우엉 갈변, 물과 식초물 중 무엇이 나을까](/posts/burdock-nutrition-benefits/):</strong> 같은 뿌리채소인 우엉의 식이섬유(이눌린)와 손질법을 함께 보세요.
+- <strong>[양파 생으로 먹을까 볶을까, 퀘르세틴 기준](/posts/onion-nutrition-benefits/):</strong> 이눌린이 많은 대표 채소로, 도라지와 혈당 이야기를 이어서 볼 수 있습니다.
 
 도라지무침 한 접시의 열량과 당이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 도라지 무게와 양념을 넣어 계산해 보세요. 도라지청을 줄이고 체중 구간부터 확인하고 싶다면 <a href="/cal/bmi/">BMI 계산기</a>(dailyfoodfighter.com/cal/bmi/)를 쓰면 됩니다.
 

@@ -214,7 +214,7 @@ nutrition:
 ## 10. 우엉 옆에 두고 볼 글
 
 - <strong>[연근 데치는 팁](/posts/lotus-root-nutrition-benefits/):</strong> 뿌리채소 중에서도 갈변이 빠른 쪽입니다.
-- <strong>[고구마 칼로리 차이](/posts/sweet-potato-nutrition-benefits/):</strong> 조리법에 따라 열량이 크게 달라지는 예입니다.
+- <strong>[고구마 삶기와 굽기, 저항전분 차이](/posts/sweet-potato-nutrition-benefits/):</strong> 조리법에 따라 열량이 크게 달라지는 예입니다.
 - <strong>[양파 볶아 먹기](/posts/onion-nutrition-benefits/):</strong> 우엉조림에 양파를 넣으면 물엿을 줄일 수 있습니다.
 - <strong>[시금치 데치는 팁](/posts/spinach-nutrition-benefits/):</strong> 데치는 시간이 영양소를 좌우하는 대표 사례입니다.
 

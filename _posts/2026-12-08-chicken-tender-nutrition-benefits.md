@@ -187,9 +187,9 @@ nutrition:
 
 ## 9. 닭안심과 함께 볼 재료
 
-- <strong>[닭가슴살 칼로리와 삶는 법](/posts/chicken-breast-nutrition-benefits/):</strong> 같은 흰살 부위입니다. 두께와 수분 손실을 비교해 보세요.
-- <strong>[닭다리살 칼로리와 껍질](/posts/chicken-thigh-nutrition-benefits/):</strong> 지방이 있는 부위와 없는 부위의 차이를 나란히 볼 수 있습니다.
-- <strong>[달걀 칼로리와 단백질](/posts/egg-nutrition-benefits/):</strong> 고단백 식단에서 닭안심과 번갈아 쓰는 재료입니다.
+- <strong>[닭가슴살은 몇 도에서 삶아야 부드러울까](/posts/chicken-breast-nutrition-benefits/):</strong> 같은 흰살 부위입니다. 두께와 수분 손실을 비교해 보세요.
+- <strong>[닭다리살 껍질, 벗기면 지방 얼마나 줄까](/posts/chicken-thigh-nutrition-benefits/):</strong> 지방이 있는 부위와 없는 부위의 차이를 나란히 볼 수 있습니다.
+- <strong>[계란 반숙과 완숙, 삶는 시간별 흡수율](/posts/egg-nutrition-benefits/):</strong> 고단백 식단에서 닭안심과 번갈아 쓰는 재료입니다.
 
 닭안심 두 조각의 단백질과 열량이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 무게를 넣어 보세요. 단백질 목표량을 정하려면 <a href="/cal/bmi/">BMI 계산기</a>(dailyfoodfighter.com/cal/bmi/)로 체중 구간부터 확인하면 됩니다.
 

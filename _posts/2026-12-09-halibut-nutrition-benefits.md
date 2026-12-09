@@ -207,9 +207,9 @@ DHA는 열에 완전히 없어지지 않지만 일부 손실된다. 굽는 온�
 
 ## 12. 회 한 접시 옆에 놓이는 글
 
-- <strong>[고등어 칼로리와 굽기](/posts/mackerel-nutrition-benefits/):</strong> DHA 함량을 광어와 비교해 보기 좋은 등푸른생선입니다.
-- <strong>[연어 칼로리와 훈제 비교](/posts/salmon-nutrition-benefits/):</strong> 지방이 많은 생선을 회로 먹을 때의 차이를 정리했습니다.
-- <strong>[낙지 칼로리와 데치는 시간](/posts/small-octopus-nutrition-benefits/):</strong> 같은 해산물 안주인데 열량과 식감이 정반대입니다.
+- <strong>[고등어는 굽기와 조림 중 오메가3가 남는 쪽](/posts/mackerel-nutrition-benefits/):</strong> DHA 함량을 광어와 비교해 보기 좋은 등푸른생선입니다.
+- <strong>[연어 훈제·생연어·통조림, 오메가3 비교](/posts/salmon-nutrition-benefits/):</strong> 지방이 많은 생선을 회로 먹을 때의 차이를 정리했습니다.
+- <strong>[낙지 다리 20초, 머리 10초 데치는 순서](/posts/small-octopus-nutrition-benefits/):</strong> 같은 해산물 안주인데 열량과 식감이 정반대입니다.
 
 광어회를 먹으러 갈 곳을 정하고 있다면 <a href="/map/">한입지도</a>(dailyfoodfighter.com/map/)에서 지역별 맛집 목록을 볼 수 있습니다. 집에서 회를 손질해 먹을 때 필요한 하루 열량은 <a href="/cal/">한번에 계산기</a>(dailyfoodfighter.com/cal/)에서 확인할 수 있습니다.
 

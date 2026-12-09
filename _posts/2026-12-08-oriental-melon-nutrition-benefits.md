@@ -179,9 +179,9 @@ nutrition:
 
 ## 9. 참외와 함께 볼 재료
 
-- <strong>[수박 칼로리와 효능](/posts/watermelon-nutrition-benefits/):</strong> 같은 박과 과일입니다. 수분과 당류를 100g 기준으로 나란히 비교해 보세요.
-- <strong>[오이 칼로리와 보관 온도](/posts/cucumber-storage-temperature/):</strong> 참외와 이웃한 박과 채소로, 10℃ 아래에서 상하는 원리가 같습니다.
-- <strong>[도라지 칼로리와 효능](/posts/bellflower-root-nutrition-benefits/):</strong> 씹는 질감과 쓴맛 이야기를 좋아한다면 함께 보기 좋은 뿌리채소입니다.
+- <strong>[수박 고르는 법, 소리보다 꼭지와 반점](/posts/watermelon-nutrition-benefits/):</strong> 같은 박과 과일입니다. 수분과 당류를 100g 기준으로 나란히 비교해 보세요.
+- <strong>[오이 냉장보관 온도, 물러지는 이유](/posts/cucumber-storage-temperature/):</strong> 참외와 이웃한 박과 채소로, 10℃ 아래에서 상하는 원리가 같습니다.
+- <strong>[도라지 기침 효과, 어디까지 입증됐을까](/posts/bellflower-root-nutrition-benefits/):</strong> 씹는 질감과 쓴맛 이야기를 좋아한다면 함께 보기 좋은 뿌리채소입니다.
 
 참외 한 개를 먹었을 때의 당류와 열량이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 무게를 넣어 계산해 보세요. 당류를 줄이는 식단을 짜고 있다면 <a href="/cal/">한번에 계산기</a>(dailyfoodfighter.com/cal/)의 BMI·칼로리 계산기로 하루 기준부터 확인할 수 있습니다.
 

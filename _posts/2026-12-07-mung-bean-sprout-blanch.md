@@ -183,10 +183,10 @@ nutrition:
 
 ## 8. 숙주나물과 이어지는 재료
 
-- <strong>[콩나물 칼로리와 효능](/posts/soybean-sprout-nutrition-benefits/):</strong> 콩나물국 끓이는 시간과 보관법, 국내 성분표 기준 영양값을 볼 수 있습니다.
-- <strong>[두부 칼로리와 효능](/posts/tofu-nutrition-benefits/):</strong> 숙주나물무침에 곁들이는 단백질 반찬의 열량을 비교해 보세요.
-- <strong>[미나리 칼로리와 효능](/posts/minari-nutrition-benefits/):</strong> 겨울철 나물 반찬으로 함께 쓰는 채소입니다.
-- <strong>[오이 칼로리와 보관 온도](/posts/cucumber-storage-temperature/):</strong> 무침에 함께 넣는 오이의 보관 온도와 나트륨 계산이 있습니다.
+- <strong>[콩나물국 끓이는 법, 비린내 잡는 순서](/posts/soybean-sprout-nutrition-benefits/):</strong> 콩나물국 끓이는 시간과 보관법, 국내 성분표 기준 영양값을 볼 수 있습니다.
+- <strong>[두부 반 모와 한 모, 단백질 얼마나 될까](/posts/tofu-nutrition-benefits/):</strong> 숙주나물무침에 곁들이는 단백질 반찬의 열량을 비교해 보세요.
+- <strong>[미나리 데치는 30초, 그 이상은 왜 안 될까](/posts/minari-nutrition-benefits/):</strong> 겨울철 나물 반찬으로 함께 쓰는 채소입니다.
+- <strong>[오이 냉장보관 온도, 물러지는 이유](/posts/cucumber-storage-temperature/):</strong> 무침에 함께 넣는 오이의 보관 온도와 나트륨 계산이 있습니다.
 
 숙주나물 무게별 열량이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 데친 뒤 무게를 넣어 보세요. 나물 반찬을 먹으러 나간다면 <a href="/map/">한입지도</a>(dailyfoodfighter.com/map/)에서 지역 식당을 확인할 수 있습니다.
 

@@ -188,9 +188,9 @@ nutrition:
 
 ## 11. 같은 바구니에 담기는 재료들
 
-- <strong>[당근 칼로리와 익혀 먹기](/posts/carrot-nutrition-benefits/):</strong> 베타카로틴을 기름과 함께 먹는 원리가 같은 채소입니다. 생것과 볶은 것의 차이를 비교해 두었습니다.
-- <strong>[오이 칼로리와 보관 온도](/posts/cucumber-storage-temperature/):</strong> 애호박과 같은 박과 채소로, 10℃ 아래에서 상하는 원리가 비슷합니다.
-- <strong>[고구마 칼로리와 보관법](/posts/sweet-potato-nutrition-benefits/):</strong> 겨울에 같이 사 두는 저장성 채소입니다. 13~15℃에서 두는 이유가 늙은호박과 겹칩니다.
+- <strong>[당근 베타카로틴, 기름에 볶아야 하는 까닭](/posts/carrot-nutrition-benefits/):</strong> 베타카로틴을 기름과 함께 먹는 원리가 같은 채소입니다. 생것과 볶은 것의 차이를 비교해 두었습니다.
+- <strong>[오이 냉장보관 온도, 물러지는 이유](/posts/cucumber-storage-temperature/):</strong> 애호박과 같은 박과 채소로, 10℃ 아래에서 상하는 원리가 비슷합니다.
+- <strong>[고구마 삶기와 굽기, 저항전분 차이](/posts/sweet-potato-nutrition-benefits/):</strong> 겨울에 같이 사 두는 저장성 채소입니다. 13~15℃에서 두는 이유가 늙은호박과 겹칩니다.
 
 애호박 한 개를 다 먹었을 때의 열량이 궁금하면 <a href="/cal/">한번에 계산기</a>(dailyfoodfighter.com/cal/)의 칼로리 계산기에 무게를 넣어 확인할 수 있습니다.
 

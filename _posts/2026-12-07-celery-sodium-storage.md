@@ -176,10 +176,10 @@ nutrition:
 
 ## 8. 셀러리와 이어지는 재료
 
-- <strong>[오이 칼로리와 보관 온도](/posts/cucumber-storage-temperature/):</strong> 셀러리와 함께 샐러드에 넣는 오이의 보관 온도와 소금 절임 계산이 있습니다.
-- <strong>[상추 칼로리와 씻어서 보관하면 안 되는 이유](/posts/lettuce-washing-storage/):</strong> 쌈·샐러드 채소 5종을 같은 기준으로 비교한 표가 있습니다.
-- <strong>[토마토 칼로리와 효능](/posts/tomato-nutrition-benefits/):</strong> 셀러리와 함께 냉장고에 넣기 쉬운 채소입니다. 에틸렌과 보관 온도를 확인하세요.
-- <strong>[당근 칼로리와 효능](/posts/carrot-nutrition-benefits/):</strong> 샐러드·스틱으로 함께 먹는 뿌리채소의 열량과 식이섬유를 비교할 수 있습니다.
+- <strong>[오이 냉장보관 온도, 물러지는 이유](/posts/cucumber-storage-temperature/):</strong> 셀러리와 함께 샐러드에 넣는 오이의 보관 온도와 소금 절임 계산이 있습니다.
+- <strong>[상추를 씻어서 보관하면 안 되는 이유](/posts/lettuce-washing-storage/):</strong> 쌈·샐러드 채소 5종을 같은 기준으로 비교한 표가 있습니다.
+- <strong>[토마토 생으로 먹기와 익혀 먹기, 라이코펜 차이](/posts/tomato-nutrition-benefits/):</strong> 셀러리와 함께 냉장고에 넣기 쉬운 채소입니다. 에틸렌과 보관 온도를 확인하세요.
+- <strong>[당근 베타카로틴, 기름에 볶아야 하는 까닭](/posts/carrot-nutrition-benefits/):</strong> 샐러드·스틱으로 함께 먹는 뿌리채소의 열량과 식이섬유를 비교할 수 있습니다.
 
 셀러리 무게별 열량과 나트륨이 궁금하면 <a href="/nutrition-calculator/">식재료 칼로리·단백질 계산기</a>(dailyfoodfighter.com/nutrition-calculator/)에 가식부 무게를 넣어 보세요. 샐러드를 먹으러 나간다면 <a href="/map/">한입지도</a>(dailyfoodfighter.com/map/)에서 지역 식당을 확인할 수 있습니다.
 
