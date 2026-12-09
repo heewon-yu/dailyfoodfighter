@@ -28,7 +28,7 @@ from card_picking_verified import (
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
-CSS_VERSION = "6"
+CSS_VERSION = "8"
 
 DEFAULT_SCENARIO = {c["key"]: 0 for c in CATEGORIES}
 EXAMPLE = dict(PRESET)
@@ -297,7 +297,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
             vtxt = "0원"
         rows.append(
             f'<tr data-card="{esc(c["name"])}">'
-            f'<td data-label="순위" class="cmp-rank">{i}</td>'
+            f'<td data-label="순위" class="cmp-rank-col"><span class="cmp-rank">{i}</span></td>'
             f'<td data-label="카드"><strong>{esc(c["name"])}</strong><span class="cmp-issuer">{esc(c["issuer"])}</span>{badge}</td>'
             f'<td data-label="월 혜택">{won(r["monthly"])}</td>'
             f'<td data-label="월 순수 피킹률">{r["monthlyRate"]:.2f}%</td>'
@@ -314,7 +314,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
     return (
         '<div class="cmp-wrap"><table class="cmp-table" id="pick-table"><caption class="cmp-caption">'
         f'예시 소비 월 {won(sum(EXAMPLE.values()))} · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM} 기준</caption>'
-        '<thead><tr><th scope="col">순위</th><th scope="col">카드</th><th scope="col">월 혜택</th>'
+        '<thead><tr><th scope="col" class="cmp-rank-col">순위</th><th scope="col">카드</th><th scope="col">월 혜택</th>'
         '<th scope="col">월 순수 피킹률</th><th scope="col">유지 피킹률</th><th scope="col">월 체감 순혜택</th>'
         '<th scope="col">연 순혜택</th><th scope="col">1년차 피킹률</th><th scope="col">1년차 순혜택</th>'
         '<th scope="col">연회비</th><th scope="col">바우처</th><th scope="col">신규 캐시백</th></tr></thead>'

@@ -47,7 +47,7 @@ vm.runInNewContext(instrumented, { expose(fn) { calc = fn; },
   assert.equal((els["pick-live"].innerHTML.match(/<article class="pick-sheet">/g) || []).length, 5);
   assert(els["pick-live"].innerHTML.includes("카드의정석2 SUPER"));
   const html = fs.readFileSync("card/picking/index.html", "utf8");
-  assert(html.includes('card-topics.css?v=6') && html.includes('picking.js?v=3'));
+  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=3'));
   assert.equal((html.match(/>검증 기준<\/a>/g) || []).length, 1);
   assert.equal((html.match(/<tbody><tr data-card=|<\/tr><tr data-card=/g) || []).length, cfg.cards.length);
   console.log(cfg.cards.length + " cards × " + scenarios.length + " scenarios: browser/Python parity; TOP 5/empty/HTML checks passed");

@@ -156,7 +156,10 @@ body{
 .cmp-issuer{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
 .cmp-links{display:block;margin-top:4px;font-size:11.5px}
 .cmp-links a{color:var(--gold-700);font-weight:700;text-decoration:none}
-.cmp-rank{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:linear-gradient(150deg,#fff4dd,#ffe6bd);border:1px solid var(--gold-line);color:var(--gold-700);font-weight:900;font-size:12.5px}
+/* Keep the rank in the table grid; the badge is a separate inline element. */
+.cmp-table .cmp-rank-col{width:52px;text-align:center}
+.cmp-table td.cmp-rank-col{padding-inline:6px}
+.cmp-rank{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 4px;vertical-align:middle;line-height:1;font-variant-numeric:tabular-nums;border-radius:8px;background:linear-gradient(150deg,#fff4dd,#ffe6bd);border:1px solid var(--gold-line);color:var(--gold-700);font-weight:900;font-size:12.5px}
 .cmp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow-sm)}
 .cmp-card h3{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;color:var(--navy);line-height:1.4}
 .cmp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line-2)}
@@ -193,7 +196,7 @@ body{
   .cmp-table tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fff}
   .cmp-table td{border:0;padding:4px 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start}
   .cmp-table td::before{content:attr(data-label);font-size:11px;font-weight:800;color:var(--gold-700);padding-top:2px}
-  .cmp-table td.cmp-rank{display:none}
+  .cmp-table td.cmp-rank-col{display:none}
   .cmp-facts{grid-template-columns:1fr 1fr}
   .pros-cons{grid-template-columns:1fr}
   .topic-guide{padding:14px}

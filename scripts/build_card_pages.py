@@ -25,7 +25,7 @@ from card_topics import TOPICS  # noqa: E402
 
 ROOT = card_data.ROOT
 SITE = card_data.SITE
-CSS_VERSION = "1"
+CSS_VERSION = "8"
 
 
 
@@ -90,7 +90,7 @@ def card_row(card: dict, cols: str = "full") -> str:
         )
     return (
         f"<tr {data_attrs}>"
-        f'<td data-label="순위" class="cmp-rank">{card["rank"]}</td>'
+        f'<td data-label="순위" class="cmp-rank-col"><span class="cmp-rank">{card["rank"]}</span></td>'
         f'<td data-label="카드"><strong>{esc(card["name"])}</strong>'
         f'<span class="cmp-issuer">{esc(card["issuer"])}</span>'
         f'<span class="cmp-links">{detail}</span></td>'
@@ -110,7 +110,7 @@ def table(cards: list[dict], caption: str, cols: str = "full", table_id: str = "
         klass = "cmp-table cmp-table--compact"
     else:
         head = (
-            '<tr><th scope="col">순위</th><th scope="col">카드 / 카드사</th><th scope="col">연회비</th>'
+            '<tr><th scope="col" class="cmp-rank-col">순위</th><th scope="col">카드 / 카드사</th><th scope="col">연회비</th>'
             '<th scope="col">전월실적</th><th scope="col">실적 포함·제외·할인건</th>'
             '<th scope="col">주요 혜택</th><th scope="col">확인일</th></tr>'
         )
