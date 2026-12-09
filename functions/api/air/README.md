@@ -54,6 +54,9 @@ Authorization: Bearer $AIR_INGEST_TOKEN
 웹에서 **최근 12시간 안에 확인하지 않은** 노선-월을 조회하면 그 노선-월만 집 PC 수집기가 다시 조회하도록 요청을 쌓는 큐입니다.
 테이블·인덱스는 `schema.sql`(부분 유니크 인덱스 `idx_air_refresh_queue_active`)에 있습니다.
 
+> **운영 정본**: 인출 순서·일등석 노선 산출 근거·12시간 신선도와 스킵 3중·검증 결과·되돌리기는
+> [`docs/MILEMAP_QUEUE_POLICY.md`](../../../docs/MILEMAP_QUEUE_POLICY.md) 에 정리돼 있습니다.
+
 ### 요청 (공개 — `/air/` 프론트가 호출)
 
 ```
@@ -91,6 +94,7 @@ POST /api/air/refresh-queue            # { "id":12, "status":"done"|"failed", "e
 - **인출 순서(2026-12-09, claim·peek 동일)** — ① 30분 이상 기다린 요청 먼저(기아 방지)
   ② 그다음 일등석을 운영하는 노선(LAX·ORD·LHR·CDG·BOS, 양방향) ③ 같은 그룹 안에서는 오래된 요청 순(FIFO).
   순서는 전적으로 서버가 정한다 — **워커(집 아이맥) 코드는 바꿀 필요가 없다.**
+  규칙 전문·일등석 5곳의 근거·검증·되돌리기: [`docs/MILEMAP_QUEUE_POLICY.md`](../../../docs/MILEMAP_QUEUE_POLICY.md).
   같은 노선-월 중복은 부분 유니크 인덱스로 pending/processing 1건만 유지되고(`deduped`),
   처리 후 12시간 안의 재요청은 `fresh_enough` 로 큐에 들어가지 않습니다.
 - 30분 넘게 `processing` 인 행은 다음 `GET` 에서 자동으로 `pending` 으로 돌아옵니다(`stale_recovered`).
