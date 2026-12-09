@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import math
+import shutil
 import subprocess
 
 import card_data
@@ -495,7 +496,8 @@ with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="ut
     json.dump({"categories": [c for c in __import__("card_picking_data").CATEGORIES],
                "qualifiedFields": {k: list(v[1]) for k, v in _QF.items()}, "cards": candidates}, qa_file, ensure_ascii=False)
     qa_cards_path = qa_file.name
-cross = subprocess.run(["node", str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path], input=json.dumps(vectors, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
+NODE = shutil.which("node") or "/workspace/.tools/node/bin/node"
+cross = subprocess.run([NODE, str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path], input=json.dumps(vectors, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
 browser_results = json.loads(cross.stdout)
 for (name, spend, prev, transit, special, txdetail), br in zip(vectors, browser_results, strict=True):
     py = evaluate(cards[name], spend, True, prior_eligible=prev, eligible_transit=transit, qualified=special, transaction_detail=txdetail)
@@ -503,7 +505,7 @@ for (name, spend, prev, transit, special, txdetail), br in zip(vectors, browser_
     for k in ("monthly", "counted", "monthlyRate", "maintainRate", "annualNet"):
         assert math.isclose(py[k], br[k], abs_tol=1e-7), (name,spend,k,py[k],br[k])
 
-comp = subprocess.run(["node", str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path, "--compare"], input=json.dumps(scenarios, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
+comp = subprocess.run([NODE, str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path, "--compare"], input=json.dumps(scenarios, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
 (ROOT/"scripts/picking_evidence/scenario-comparison.json").write_text(json.dumps(json.loads(comp.stdout), ensure_ascii=False, indent=2)+"\n")
 print(f"PASS: {len(candidates)} candidates, {len(cases) + len(qualified_cases) + len(transaction_cases)} independent issuer assertions, {len(vectors)} Python/browser JS comparisons")
 print({s:sum(c.get("benefitStatus")==s for c in candidates) for s in sorted({c["benefitStatus"] for c in candidates})})
