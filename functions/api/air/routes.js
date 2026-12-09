@@ -1,5 +1,5 @@
 /**
- * 마일지도 (MILEMAP · /air/) — D1 보너스 좌석 달력 API (Cloudflare Pages Function)
+ * 마일지도 (/air/) — D1 보너스 좌석 달력 API (Cloudflare Pages Function)
  *
  * GET  /api/air/routes?origin=ICN&destination=ORD&month=2026-12&cabin=business
  *      선택 필터: origin, destination, month(YYYY-MM), cabin(business|first),

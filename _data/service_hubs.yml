@@ -17,10 +17,10 @@
   en_description: "Compare calories and protein by edible weight for 55 ingredients such as eggs, tofu, chicken breast, pork belly and salmon, with raw and cooked basis plus USDA FDC IDs and Korean RDA food codes."
 
 - url: /air/
-  updated: 2026-11-28
+  updated: 2026-12-09
   ko_title: 마일지도 — 대한항공 직항 보너스 좌석 잔여 조회
   ko_description: "로그인 없이 대한항공 직항 국제선의 프레스티지·일등석 보너스 좌석 잔여를 월 단위로 조회합니다. 노선·달력·마일 계산을 함께 제공합니다."
-  en_title: Milemap — Korean Air nonstop award seat availability
+  en_title: Mileage seat map — Korean Air nonstop award seat availability
   en_description: "Check remaining Korean Air nonstop award seats in Prestige and First class by month without signing in, with route, calendar and mileage tools."
 
 - url: /hotel/

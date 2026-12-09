@@ -1,5 +1,5 @@
 /* ==========================================================================
-   마일지도(MILEMAP) AIR — 공통 모듈
+   마일지도 AIR — 공통 모듈
    - 데이터: Cloudflare D1 API(/api/air/manifest + /api/air/routes) 우선,
              실패하면 정적 매니페스트(/air/data/preview/index.json + snapshots) 폴백
    - 화면: 공통 헤더/푸터, 필터 상태(URL), 공항 자동완성, 공제 마일 표시 규칙
@@ -1674,10 +1674,10 @@
   }
   function refreshChecked(scope, value) {
     const at = Date.parse(value || "");
-    if (Number.isFinite(at) && at <= Date.now() + 60000) refreshStore("milemap-checked:" + refreshKey(scope), at);
+    if (Number.isFinite(at) && at <= Date.now() + 60000) refreshStore("air-checked:" + refreshKey(scope), at);
   }
   function refreshQuotaUntil() {
-    const at = refreshStored("milemap-refresh-quota-until");
+    const at = refreshStored("air-refresh-quota-until");
     return at > Date.now() ? at : 0;
   }
   function refreshFreshness(rows, origin, destination, month) {
@@ -1688,7 +1688,7 @@
       const at = Date.parse(row.collectedAt || "");
       if (Number.isFinite(at) && (latest === null || at > latest)) latest = at;
     }
-    const checked = refreshStored("milemap-checked:" + refreshKey({origin, destination, month}));
+    const checked = refreshStored("air-checked:" + refreshKey({origin, destination, month}));
     if (checked > 0 && checked <= Date.now() + 60000 && (latest === null || checked > latest)) latest = checked;
     const hours = latest === null ? null : (Date.now() - latest) / 36e5;
     const today = kstDateValue(Date.now());
@@ -1702,7 +1702,7 @@
       if (/daily row (read|write) limit/.test(String(payload.detail || payload.message || ""))) {
         error.code = "DAILY_QUOTA";
         const reset = new Date(); reset.setUTCDate(reset.getUTCDate() + 1); reset.setUTCHours(0, 0, 0, 0);
-        refreshStore("milemap-refresh-quota-until", reset.getTime());
+        refreshStore("air-refresh-quota-until", reset.getTime());
       }
       throw error;
     }
@@ -1746,7 +1746,7 @@
       refreshMemory.set(key, {status: payload.status, item: payload.item || null, fresh: payload.fresh || null});
       if (payload.fresh && payload.fresh.fresh) refreshChecked(scope, payload.fresh.collected_at);
       if (payload.status === "done" && payload.item) refreshChecked(scope, payload.item.finished_at);
-      if (["queued", "deduped", "pending", "processing"].includes(payload.status)) refreshStore("milemap-requested:" + key, Date.now());
+      if (["queued", "deduped", "pending", "processing"].includes(payload.status)) refreshStore("air-requested:" + key, Date.now());
       paint();
       return payload;
     }
@@ -1784,7 +1784,7 @@
       if (saved && ["error", "quota"].includes(saved.status)) { refreshMemory.delete(key); saved = null; }
       if (saved && ["queued", "deduped", "pending", "processing"].includes(saved.status)) poll();
       else if (!saved && options.auto !== false) {
-        if (Date.now() - refreshStored("milemap-requested:" + key) > REFRESH.sessionTtlMs) ask();
+        if (Date.now() - refreshStored("air-requested:" + key) > REFRESH.sessionTtlMs) ask();
         else refreshGet(scope).then(remember).then(payload => {
           if (["pending", "processing"].includes(payload.status)) poll();
           else if (payload.status === "none") ask();

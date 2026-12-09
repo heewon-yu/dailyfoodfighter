@@ -344,7 +344,7 @@ def route_head(*, title, description, url, jsonld_payload) -> str:
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{ORIGIN}/air/og-air-illustrated.jpg">
-<link rel="stylesheet" href="/air/assets/milemap-app.css?v=23">
+<link rel="stylesheet" href="/air/assets/air-app.css?v=23">
 {ROUTE_CSS}
 {jsonld_html}
 {ANALYTICS}

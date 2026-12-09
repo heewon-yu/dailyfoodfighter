@@ -1,5 +1,5 @@
 /**
- * 마일지도 (MILEMAP · /air/) — D1 경량 매니페스트 (Cloudflare Pages Function)
+ * 마일지도 (/air/) — D1 경량 매니페스트 (Cloudflare Pages Function)
  *
  * GET /api/air/manifest
  *   /air/ 프론트가 index.json 대신 읽는 D1 매니페스트.

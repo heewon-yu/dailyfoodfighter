@@ -5,7 +5,7 @@ import { isoToMs, sinceIso } from '../../_shared/time.js';
 import { iata, isoMonth } from '../../_shared/validation.js';
 
 /**
- * 마일지도 (MILEMAP · /air/) — 웹 재조회 요청 큐 (요청 등록 / 상태 조회)
+ * 마일지도 (/air/) — 웹 재조회 요청 큐 (요청 등록 / 상태 조회)
  *
  * POST /api/air/refresh-request        (공개 — 로그인 없이 호출)
  *   body: { origin:"ICN", destination:"ORD", month:"2026-12" }
@@ -46,7 +46,7 @@ const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
 
 /** 요청자 구분값 — 원본 IP 는 저장하지 않고 해시 앞 12자만 쓴다. */
 async function requesterId(request) {
-  return anonymizedRequester(request, 'milemap-air-refresh');
+  return anonymizedRequester(request, 'air-refresh');
 }
 
 function itemOf(row) {

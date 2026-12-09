@@ -4,7 +4,7 @@ import { json } from '../../_shared/http.js';
 import { isoToMs, sinceIso } from '../../_shared/time.js';
 
 /**
- * 마일지도 (MILEMAP · /air/) — 재조회 큐 워커용 엔드포인트 (집 PC 전용)
+ * 마일지도 (/air/) — 재조회 큐 워커용 엔드포인트 (집 PC 전용)
  *
  * GET /api/air/refresh-queue            (Authorization: Bearer $AIR_INGEST_TOKEN)
  *   pending 중 가장 오래된 1건을 원자적으로 가져간다(status → processing, attempts +1).

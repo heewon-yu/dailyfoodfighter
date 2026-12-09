@@ -598,7 +598,7 @@ def render(data: dict) -> str:
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="https://dailyfoodfighter.com/card/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/air/assets/milemap-app.css?v=22">
+<link rel="stylesheet" href="/air/assets/air-app.css?v=22">
 <link rel="stylesheet" href="/card/assets/card-topics.css?v={CSS_VERSION}">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))}</script>
 </head>

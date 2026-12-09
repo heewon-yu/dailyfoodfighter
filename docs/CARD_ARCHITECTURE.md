@@ -4,7 +4,7 @@
 카드 발급·결제를 대행하지 않으며, 발급 실적 수수료를 받지 않는다.
 
 - 파일: `card/index.html` (Jekyll 미가공 정적 HTML, `_config.yml`의 include 없이 그대로 복사됨), `card/og-card.jpg`
-- 공용 스타일: `/air/assets/milemap-app.css`를 불러오고, `card/index.html`의 인라인 `<style>`에서 **딥 앰버/골드 팔레트**(`--gold:#b45309`, `--gold-600:#d97706`, `--gold-700:#92400e`)로 CSS 변수만 덮어쓴다. `/air/`(블루)·`/hotel/`(퍼플)·`/macro/`(에메랄드)·`/cal/`(코랄/인디고)와 겹치지 않게 하기 위한 규칙이다.
+- 공용 스타일: `/air/assets/air-app.css`를 불러오고, `card/index.html`의 인라인 `<style>`에서 **딥 앰버/골드 팔레트**(`--gold:#b45309`, `--gold-600:#d97706`, `--gold-700:#92400e`)로 CSS 변수만 덮어쓴다. `/air/`(블루)·`/hotel/`(퍼플)·`/macro/`(에메랄드)·`/cal/`(코랄/인디고)와 겹치지 않게 하기 위한 규칙이다.
 - 인덱싱: `<meta name="robots" content="index, follow">`, canonical `https://dailyfoodfighter.com/card/`, `sitemap.xml` 등록, IndexNow 제출(`scripts/ping-indexnow.sh`).
 
 ## 화면 구조

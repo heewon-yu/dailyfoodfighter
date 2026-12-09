@@ -1,5 +1,5 @@
 /**
- * 마일지도(MILEMAP · /air/) — 정적 스냅숏 이후의 D1 변경분 목록 (Cloudflare Pages Function)
+ * 마일지도 (/air/) — 정적 스냅숏 이후의 D1 변경분 목록 (Cloudflare Pages Function)
  *
  * GET /api/air/changes?since=2026-11-28T02:24:40+00:00&limit=60
  *      선택: month=YYYY-MM, origin=ICN, destination=ORD, span=최근 스캔 행 상한(기본 2000)

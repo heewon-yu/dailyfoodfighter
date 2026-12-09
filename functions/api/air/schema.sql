@@ -1,4 +1,4 @@
--- 마일지도 (MILEMAP · /air/) — Cloudflare D1 스키마 (D1 바인딩 이름: AIR_DB)
+-- 마일지도 (/air/) — Cloudflare D1 스키마 (D1 바인딩 이름: AIR_DB)
 -- 적용: wrangler d1 execute air-db --file=functions/api/air/schema.sql --remote
 --       (또는 Dash > D1 > air-db > Console 에 붙여넣기)
 --

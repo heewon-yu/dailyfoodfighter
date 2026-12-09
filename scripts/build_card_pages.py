@@ -445,7 +445,7 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="https://dailyfoodfighter.com/card/og-card.jpg">
-<link rel="stylesheet" href="/air/assets/milemap-app.css?v=22">
+<link rel="stylesheet" href="/air/assets/air-app.css?v=22">
 <link rel="stylesheet" href="/card/assets/card-topics.css?v={CSS_VERSION}">
 {schema_block(graph)}
 </head>
