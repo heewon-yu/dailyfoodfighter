@@ -1062,7 +1062,22 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월 국내 30만원 · 적격 해외 일시불·지정 카페 1천원당 3P",
+   "maximumPointGroups": {
+    "pointUnit": "marriott",
+    "unit": 1000,
+    "replaceBase": true,
+    "groups": [
+     {
+      "keys": [
+       "overseas",
+       "cafe"
+      ],
+      "points": 3,
+      "label": "해외 일시불·지정 카페 특별 적립"
+     }
+    ]
+   },
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [
@@ -1092,17 +1107,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11115.0,
-    "conditionalMaxMonthly": 11115.0,
+    "conditionalMaxMonthly": 11875.0,
     "confirmedRate": 0.7360927152317881,
-    "conditionalRate": 0.7360927152317881,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 0.7864238410596027,
+    "conditionSummary": "전월 국내 30만원 · 적격 해외 일시불·지정 카페 1천원당 3P",
+    "conditionGap": 760.0
    },
    "confirmedMonthly": 11115.0,
-   "conditionalMaxMonthly": 11115.0,
+   "conditionalMaxMonthly": 11875.0,
    "confirmedRate": 0.7360927152317881,
-   "conditionalRate": 0.7360927152317881,
-   "conditionGap": 0.0
+   "conditionalRate": 0.7864238410596027,
+   "conditionGap": 760.0
   },
   {
    "name": "메리어트 본보이 더 프레스티지™ 삼성카드",
@@ -1242,120 +1257,33 @@
    "reviewOnly": false,
    "benefitStatus": "verified_base",
    "officialNote": "Visa Infinite·국내전용 연회비 100만원. 적격 국내외 거래마다 1,500원당 2 본보이P 반올림, 실적·한도 없음. 현금가가 고정되지 않아 입력한 100포인트 가치만 비교에 사용. 무이자할부·삼성 다른 행사·세금·공과금·4대보험·임대료·학비·후불교통/택시/고속버스/통행료·상품권/충전·수수료·일부 의약품/유류 전용 대금 등 공식 제외건은 입력하지 마세요. 특별 추가 적립과 연간 숙박권은 기본 점수에 미합산. 기프트 숙박권은 첫해 연 1,200만원·이후 연 2,400만원 조건이 있습니다.",
-   "condCats": {
-    "telecom": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 통신·인터넷",
-     "group": null
-    },
-    "cafe": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 본보이 기본적립 적격 카드사 인정 대상 기타 일반결제",
-     "group": null
-    }
-   },
+   "condCats": {},
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 0.133% · 카페 0.133% · 편의점 0.133% 외 9개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 100만원 · 적격 해외 1,500원당 6P · 지정 백화점 4P",
+   "maximumPointGroups": {
+    "pointUnit": "marriott",
+    "unit": 1500,
+    "basicPoints": 2,
+    "tierPointsBudget": 10000,
+    "groups": [
+     {
+      "keys": [
+       "overseas"
+      ],
+      "points": 6,
+      "label": "해외 추가 적립"
+     },
+     {
+      "keys": [
+       "dept"
+      ],
+      "points": 4,
+      "label": "지정 백화점 추가 적립"
+     }
+    ]
+   },
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -1367,7 +1295,7 @@
     "conditionalMaxMonthly": 14820.0,
     "confirmedRate": 0.9814569536423842,
     "conditionalRate": 0.9814569536423842,
-    "conditionSummary": "통신·인터넷 0.133% · 카페 0.133% · 편의점 0.133% 외 9개 업종 (조건 충족 시)",
+    "conditionSummary": "전월 100만원 · 적격 해외 1,500원당 6P · 지정 백화점 4P",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 14820.0,
@@ -9879,11 +9807,50 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "mart": {
+     "rate": 6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "전월 150만원 이상 · 지정 가맹점·자동납부",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "전월 150만원 이상 · 지정 가맹점·자동납부",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "전월 150만원 이상 · 지정 가맹점·자동납부",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "telecom": {
+     "rate": 6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "전월 150만원 이상 · 지정 가맹점·자동납부",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "최대: 전월 150만원 이상 · 기본 2%·지정 생활 6% · 통합 7만P",
+   "maximumCap": 70000,
+   "maximumPrior": 1500000,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "myshinhan",
@@ -9891,17 +9858,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850.0,
-    "conditionalMaxMonthly": 5850.0,
+    "conditionalMaxMonthly": 40200.0,
     "confirmedRate": 0.38741721854304634,
-    "conditionalRate": 0.38741721854304634,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 2.662251655629139,
+    "conditionSummary": "최대: 전월 150만원 이상 · 기본 2%·지정 생활 6% · 통합 7만P",
+    "conditionGap": 34350.0
    },
    "confirmedMonthly": 5850.0,
-   "conditionalMaxMonthly": 5850.0,
+   "conditionalMaxMonthly": 40200.0,
    "confirmedRate": 0.38741721854304634,
-   "conditionalRate": 0.38741721854304634,
-   "conditionGap": 0.0
+   "conditionalRate": 2.662251655629139,
+   "conditionGap": 34350.0
   },
   {
    "discoveryRank": 39,
@@ -9978,11 +9945,324 @@
     ]
    ],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "cafe": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "cvs": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "subscription": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "dining": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "delivery": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "online": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "mart": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "dept": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "fuel": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    },
+    "general": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 결제 한 건 · 지정 SOL페이",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       30000,
+       0.8
+      ],
+      [
+       100000,
+       1.1
+      ],
+      [
+       300000,
+       2.1
+      ],
+      [
+       1000000,
+       3.1
+      ]
+     ]
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "최대: 전월 120만원 · 국내 건당 0.5~3% + 지정 SOL페이 0.1% · 일반월 5만P",
+   "maximumCap": 50000,
+   "maximumPrior": 1200000,
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
    "pointUnit": "myshinhan",
@@ -9990,17 +10270,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5450.0,
-    "conditionalMaxMonthly": 5450.0,
+    "conditionalMaxMonthly": 14530.0,
     "confirmedRate": 0.3609271523178808,
-    "conditionalRate": 0.3609271523178808,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 0.9622516556291391,
+    "conditionSummary": "최대: 전월 120만원 · 국내 건당 0.5~3% + 지정 SOL페이 0.1% · 일반월 5만P",
+    "conditionGap": 9080.0
    },
    "confirmedMonthly": 5450.0,
-   "conditionalMaxMonthly": 5450.0,
+   "conditionalMaxMonthly": 14530.0,
    "confirmedRate": 0.3609271523178808,
-   "conditionalRate": 0.3609271523178808,
-   "conditionGap": 0.0
+   "conditionalRate": 0.9622516556291391,
+   "conditionGap": 9080.0
   },
   {
    "discoveryRank": 40,
@@ -18124,11 +18404,38 @@
    "knownTransit": false,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "dept": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 백화점 오프라인 결제",
+     "capAssumed": false,
+     "group": "opus-1",
+     "groupCap": 50000
+    },
+    "online": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 쇼핑몰 공식 온라인 결제",
+     "capAssumed": false,
+     "group": "opus-1",
+     "groupCap": 50000
+    },
+    "overseas": {
+     "rate": 3,
+     "cap": 50000,
+     "assumedCap": null,
+     "basis": "적격 해외 일시불(한도 초과 적립 없음)",
+     "capAssumed": false,
+     "group": null
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월 50만원 · 지정 백화점·온라인 2% / 적격 해외 3% · 각 통합 5만P",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "woori",
@@ -18136,17 +18443,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
+    "conditionalMaxMonthly": 13200.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 0.8741721854304637,
+    "conditionSummary": "전월 50만원 · 지정 백화점·온라인 2% / 적격 해외 3% · 각 통합 5만P",
+    "conditionGap": 1500.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
+   "conditionalMaxMonthly": 13200.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
-   "conditionGap": 0.0
+   "conditionalRate": 0.8741721854304637,
+   "conditionGap": 1500.0
   },
   {
    "discoveryRank": 100,

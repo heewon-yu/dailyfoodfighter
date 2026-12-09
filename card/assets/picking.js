@@ -438,9 +438,12 @@
       });
       cond[k] = Object.assign({}, rule, {rate: rate});
     });
-    var maximum = confirmed;
+    var maxBase = card.maximumPrior == null ? base : Object.assign({}, base, {basicAssumedPrior: card.maximumPrior});
+    var maxBaseResult = maxBase === base ? baseResult : calc(maxBase, spends, {}, {});
+    var maximum = Math.max(confirmed, maxBaseResult.monthly);
+    if (maxBaseResult.monthly > confirmed) maxRows = maxBaseResult.rows;
     if (Object.keys(cond).length) {
-      var selected = Object.assign({}, base, {components: [], cats: cond});
+      var selected = Object.assign({}, maxBase, {components: [], cats: cond});
       var chosen = calc(selected, spends, {}, {}).rows;
       var remaining = Object.assign({}, spends);
       chosen.forEach(function(row) {
@@ -449,12 +452,36 @@
           remaining[row.key] = Math.max(0, Math.round((n(remaining[row.key]) - used) * 1e8) / 1e8);
         }
       });
-      var alternativeBase = Object.assign({}, base, {basicCurrentMin: 0});
+      var alternativeBase = Object.assign({}, maxBase, {basicCurrentMin: 0});
       var residual = !card.basicCurrentMin || confirmed > 0 ? calc(alternativeBase, remaining, {}, {}) : {monthly: 0, rows: []};
       var alternative = residual.monthly + chosen.reduce(function(sum, row) {return sum + row.gain;}, 0);
-      if (alternative > confirmed) {
+      if (alternative > maximum) {
         maximum = alternative;
         maxRows = residual.rows.concat(chosen);
+      }
+    }
+    if (card.maximumPointGroups) {
+      var pt = card.maximumPointGroups, pointRows = [], pointRemaining = Object.assign({}, spends);
+      var budget = pt.tierPointsBudget == null ? Infinity : pt.tierPointsBudget;
+      pt.groups.forEach(function(g) {
+        var subtotal = g.keys.reduce(function(total, k) { return total + n(spends[k]); }, 0);
+        var pts;
+        if (pt.replaceBase) {
+          pts = Math.floor(subtotal * g.points / pt.unit + .5);
+          g.keys.forEach(function(k) { pointRemaining[k] = 0; });
+        } else {
+          var used = Math.min(budget, subtotal * g.points / pt.unit);
+          budget -= used;
+          pts = used * (g.points - pt.basicPoints) / g.points;
+        }
+        pointRows.push({label:g.label, spend:subtotal, cap:null, gain:pts * cfg.pointValuations[pt.pointUnit].won,
+          basis:pt.replaceBase ? "월 청구액 합산 후 포인트 반올림" : "월 소비 합계 추정 · 우대 한도 후 기본 적립"});
+      });
+      var pointResidual = calc(base, pointRemaining, {}, {});
+      var pointMaximum = pointResidual.monthly + pointRows.reduce(function(total, row) { return total + row.gain; }, 0);
+      if (pointMaximum > maximum) {
+        maximum = pointMaximum;
+        maxRows = pointResidual.rows.concat(pointRows);
       }
     }
     if (card.maximumMileage) {
@@ -633,7 +660,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=16", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=17", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

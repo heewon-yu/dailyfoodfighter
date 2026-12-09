@@ -861,6 +861,63 @@ LAYERS.update({
 })
 
 
+# 월 소비 입력에서 구분 가능한 업종만 반영. 호텔/직판 항공/골프에는 독립 입력이 없다.
+LAYERS.update({
+    "메리어트 본보이™ 더 베스트 신한카드": {
+        "summary": "전월 국내 30만원 · 적격 해외 일시불·지정 카페 1천원당 3P",
+        "maximumPointGroups": {
+            "pointUnit": "marriott",
+            "unit": 1000,
+            "replaceBase": True,
+            "groups": [{"keys": ["overseas", "cafe"], "points": 3,
+                        "label": "해외 일시불·지정 카페 특별 적립"}],
+        },
+    },
+    "메리어트 본보이 더 프레스티지™ 삼성카드": {
+        "summary": "전월 100만원 · 적격 해외 1,500원당 6P · 지정 백화점 4P",
+        "maximumPointGroups": {
+            "pointUnit": "marriott",
+            "unit": 1500,
+            "basicPoints": 2,
+            "tierPointsBudget": 10_000,
+            "groups": [
+                {"keys": ["overseas"], "points": 6, "label": "해외 추가 적립"},
+                {"keys": ["dept"], "points": 4, "label": "지정 백화점 추가 적립"},
+            ],
+        },
+    },
+})
+
+
+LAYERS.update({
+    "the OPUS silver": {
+        "summary": "전월 50만원 · 지정 백화점·온라인 2% / 적격 해외 3% · 각 통합 5만P",
+        "conditional": {
+            "dept": cat(2, group="opus-1", group_cap=50_000, basis="지정 백화점 오프라인 결제"),
+            "online": cat(2, group="opus-1", group_cap=50_000, basis="지정 쇼핑몰 공식 온라인 결제"),
+            "overseas": cat(3, cap=50_000, basis="적격 해외 일시불(한도 초과 적립 없음)"),
+        },
+    },
+    "신한카드 Hi-Point Plan+": {
+        "summary": "최대: 전월 150만원 이상 · 기본 2%·지정 생활 6% · 통합 7만P",
+        "maximumPrior": 1_500_000,
+        "maximumCap": 70_000,
+        "conditional": {key: cat(6, unlimited=True, basis="전월 150만원 이상 · 지정 가맹점·자동납부")
+                        for key in ("mart", "fuel", "cafe", "telecom")},
+    },
+    "신한카드 Point Plan": {
+        "summary": "최대: 전월 120만원 · 국내 건당 0.5~3% + 지정 SOL페이 0.1% · 일반월 5만P",
+        "maximumPrior": 1_200_000,
+        "maximumCap": 50_000,
+        "conditional": {
+            key: {**cat(.6, unlimited=True, basis="국내 적격 결제 한 건 · 지정 SOL페이"),
+                  "spendTiers": [[0,.6],[30_000,.8],[100_000,1.1],[300_000,2.1],[1_000_000,3.1]]}
+            for key in STANDARD_KEYS if key not in ("overseas", "telecom")
+        },
+    },
+})
+
+
 # 이름 변경: 2026-12-10 공식 페이지 기준 상품명
 RENAMES = {
     "K-패스 삼성카드": ("모두의카드 삼성카드", "AAP1830"),

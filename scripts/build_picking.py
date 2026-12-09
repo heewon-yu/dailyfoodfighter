@@ -302,7 +302,7 @@ def _finalize(cards: list[dict]) -> list[dict]:
             card["condCats"] = _auto_conditional(card)
         card["conditionTags"] = condition_tags(name)
         card["conditionSummary"] = condition_summary(name, card["condCats"], {c["key"]: c["label"] for c in CATEGORIES})
-        for key in ("maximumCap", "maximumMileage"):
+        for key in ("maximumCap", "maximumMileage", "maximumPointGroups", "maximumPrior"):
             if key in spec:
                 card[key] = spec[key]
         if card["condCats"]:
@@ -444,9 +444,12 @@ def layer_eval(card: dict, spends: dict) -> dict:
         if spec.get("spendTiers"):
             rate = max(rate for minimum, rate in spec["spendTiers"] if spends.get(key, 0) >= minimum)
             conditional[key] = {**spec, "rate": rate}
-    maximum = confirmed
+    max_base = deepcopy(base)
+    if "maximumPrior" in card:
+        max_base["basicAssumedPrior"] = card["maximumPrior"]
+    maximum = max(confirmed, evaluate(max_base, spends, False)["monthly"]) if "maximumPrior" in card else confirmed
     if conditional:
-        selected = deepcopy(base)
+        selected = deepcopy(max_base)
         selected["components"] = []
         selected["cats"] = conditional
         selected_rows = evaluate(selected, spends, False)["rows"]
@@ -458,12 +461,32 @@ def layer_eval(card: dict, spends: dict) -> dict:
                 # the standard rate; spending past its cap can still earn base.
                 used = min(row["spend"], row["gain"] * 100 / row["rate"])
                 remaining[row["key"]] = max(0.0, round(remaining.get(row["key"], 0) - used, 8))
-        alternative_base = deepcopy(base)
+        alternative_base = deepcopy(max_base)
         if card.get("basicCurrentMin"):
             alternative_base["basicCurrentMin"] = 0
         residual = (evaluate(alternative_base, remaining, False)["monthly"]
                     if not card.get("basicCurrentMin") or confirmed > 0 else 0.0)
-        maximum = max(confirmed, residual + sum(row["gain"] for row in selected_rows))
+        maximum = max(maximum, residual + sum(row["gain"] for row in selected_rows))
+    if point_rule := card.get("maximumPointGroups"):
+        value = VALUES[point_rule["pointUnit"]][1]
+        remaining = dict(spends)
+        budget = point_rule.get("tierPointsBudget", float("inf"))
+        points = 0.0
+        for group in point_rule["groups"]:
+            subtotal = sum(spends.get(key, 0) for key in group["keys"])
+            tier = group["points"]
+            if point_rule.get("replaceBase"):
+                points += int(subtotal * tier / point_rule["unit"] + 0.5)
+                for key in group["keys"]:
+                    remaining[key] = 0
+            else:
+                # 우대 거래를 먼저 배치한 월 합계 추정. 누적 우대 적립이 한도에
+                # 이르면 해당 소비의 초과분에는 기본 적립만 남는다.
+                used = min(budget, subtotal * tier / point_rule["unit"])
+                budget -= used
+                points += used * (tier - point_rule["basicPoints"]) / tier
+        residual = evaluate(base, remaining, False)["monthly"]
+        maximum = max(maximum, residual + points * value)
     if mileage := card.get("maximumMileage"):
         eligible = sum(spends.get(key, 0) for key in mileage["keys"])
         maximum += min(mileage["capMiles"], int(eligible / 1000 + 0.5)) * MILE_WON
@@ -906,7 +929,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=16" defer></script>
+<script src="/card/assets/picking.js?v=17" defer></script>
 </body></html>
 """
     return page

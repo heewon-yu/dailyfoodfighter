@@ -14,7 +14,9 @@ assert len({c["discoveryId"] for c in cards if "discoveryId" in c}) == 100
 for c in cards:
     assert c["verifiedOn"] and c["detailUrl"].startswith("https://")
     assert not c.get("txRule")
-scenarios = [{}, b.EXAMPLE, {"general":100_000,"overseas":1_000_000}]
+scenarios = [{}, b.EXAMPLE, {"general":100_000,"overseas":1_000_000},
+             {"overseas":150_000,"dept":150_000}, {"overseas":150_000,"cafe":150_000},
+             {"overseas":3_000_000}, {"cafe":166,"overseas":167}]
 scenarios += [{c["key"]:amount} for c in b.CATEGORIES for amount in (1, 99_999, 100_000, 10_000_000)]
 scenarios += [{c["key"]:v for c in b.CATEGORIES} for v in (150_000, 1_000_000)]
 scenarios += [{"general": a} for a in (299_999, 300_000, 499_999, 500_000, 699_999, 700_000, 999_999, 1_000_000)]
@@ -59,6 +61,19 @@ check("삼성카드 & MILEAGE PLATINUM (스카이패스)", {"fuel":100_000,"cafe
 check("대한항공카드 060", {"overseas":3_000_000}, 30000, 50000)
 check("대한항공카드 120", {"overseas":100_000}, 1000, 2000)
 check("대한항공카드 the First Edition2", {"overseas":100_000,"dept":100_000}, 2000, 6000)
+# Official source examples: test currency conversion, qualifying categories and no double award.
+check("메리어트 본보이™ 더 베스트 신한카드", {"overseas":150_000,"cafe":150_000}, 1425, 8550)
+check("메리어트 본보이™ 더 베스트 신한카드", {"overseas":150_000,"dept":150_000}, 1425, 5700)
+check("메리어트 본보이™ 더 베스트 신한카드", {"cafe":166,"overseas":167}, 0, 9.5)
+check("메리어트 본보이 더 프레스티지™ 삼성카드", {"overseas":150_000,"dept":150_000}, 3800, 9500)
+check("메리어트 본보이 더 프레스티지™ 삼성카드", {"overseas":3_000_000}, 38000, 38000+95000*2/3)
+
+check("the OPUS silver", {"online":150_000,"overseas":150_000}, 1500, 7500)
+check("the OPUS silver", {"online":3_000_000,"overseas":3_000_000}, 30000, 105000)
+check("신한카드 Hi-Point Plan+", {"mart":100_000,"general":100_000}, 1000, 8000)
+check("신한카드 Hi-Point Plan+", {"mart":2_000_000,"general":2_000_000}, 20000, 70000)
+check("신한카드 Point Plan", {"general":300_000}, 1500, 6300)
+check("신한카드 Point Plan", {"general":1_000_000}, 5000, 31000)
 
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');

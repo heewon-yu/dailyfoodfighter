@@ -1,6 +1,6 @@
 # 카드사 공식 혜택: 118장 전수조사
 
-기준 2026-12-10 KST. 기존 URL은 대조 출발점이며 공식 자료 확인 완료로 간주하지 않는다. 공식 기준·산식·회귀를 완료한 카드만 완료로 표시한다. 산식 변경은 12월 16일 정기 업데이트와 반영한다.
+기준 2026-12-10 KST. 기존 URL은 대조 출발점이며 공식 자료 확인 완료로 간주하지 않는다. 공식 기준·산식·회귀를 완료한 카드만 완료로 표시한다. 이번 전수 작업에서 산식까지 반영한다. 이후 정기 업데이트는 변동 카드만 다룬다.
 
 | 카드사 | 카드 | 기존 공식 자료 후보 | 약관 및 산식 대조 |
 |---|---|---|---|
@@ -48,7 +48,7 @@
 | 삼성카드 | THE iD. PLATINUM(포인트) | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1874) | 미착수 |
 | 삼성카드 | 국민행복 삼성카드 V2 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1688) | 미착수 |
 | 삼성카드 | 네이버페이 taptap | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544) | 미착수 |
-| 삼성카드 | 메리어트 본보이 더 프레스티지™ 삼성카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1908) | 공식 자료 일부 확인 · 산식 미반영 |
+| 삼성카드 | 메리어트 본보이 더 프레스티지™ 삼성카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1908) | 공식 파트너 적립 확인 · 해외/백화점 추정 검산 · 카드사 한도 세부 확인 중 |
 | 삼성카드 | 모니모페이카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1918) | 미착수 |
 | 삼성카드 | 모두의카드 삼성카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1830) | 미착수 |
 | 삼성카드 | 삼성 iD GLOBAL 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1824) | 미착수 |
@@ -60,13 +60,13 @@
 | 삼성카드 | 삼성카드 taptap O | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483) | 미착수 |
 | 삼성카드 | 카카오페이 신용카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1712) | 미착수 |
 | 신한카드 | 네이버페이 라인프렌즈 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) | 미착수 |
-| 신한카드 | 메리어트 본보이™ 더 베스트 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1200288_2205.html) | 공식 자료 일부 확인 · 산식 미반영 |
+| 신한카드 | 메리어트 본보이™ 더 베스트 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1200288_2205.html) | 공식 월 적립 대조 · 해외/카페 산식 검산 · 그 외 미식별 |
 | 신한카드 | 신한 모두의카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Air One | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Deep Oil | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188274_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Deep Store | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188279_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Discount Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html) | 미착수 |
-| 신한카드 | 신한카드 Hi-Point Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html) | 공식 자료 일부 확인 · 산식 미반영 |
+| 신한카드 | 신한카드 Hi-Point Plan+ | [공식 상품](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html) | 월 적립 산식 부분 보강 · 리필 조건 미식별 |
 | 신한카드 | 신한카드 Mr.Life | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Point Plan | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html) | 공식 자료 일부 확인 · 산식 미반영 |
 | 신한카드 | 신한카드 SOL트래블 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html) | 미착수 |
@@ -77,7 +77,7 @@
 | 신한카드 | 티머니 Pay & GO 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1216792_2207.html) | 미착수 |
 | 우리카드 | ALL 우리카드 Premium | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=ALL%20Premium) | 미착수 |
 | 우리카드 | THE SHOPPER | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=SHOPPER) | 미착수 |
-| 우리카드 | the OPUS silver | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html) | 미착수 |
+| 우리카드 | the OPUS silver | [공식 상품](https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html) | 지정 쇼핑·해외 적립 산식 보강 · 기타 지정 업종 미식별 |
 | 우리카드 | 카드의정석 EVERY MILE SKYPASS | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardEveryMileSkypass.html) | 미착수 |
 | 우리카드 | 카드의정석2 7CORE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard7Core.html) | 미착수 |
 | 우리카드 | 카드의정석2 MILE&POINT | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=MILE%26POINT) | 미착수 |
@@ -129,3 +129,13 @@
 - [신한 더 베스트](https://www.shinhancard.com/pconts/html/card/apply/premium/1200288_2205.html): 운영 데이터는 확정과 최대 동일. 공식은 국내 전월실적 30만원 이상 시 ₩1,000당 참여 호텔 5P, 해외 일시불·지정 항공·택시·카페 3P. 일반 국내 1P와 중복 아님. 각 적립군 월 청구액별 포인트 반올림. 구분 가능한 해외·카페를 우선 계산하고, 호텔/항공/택시처럼 별도 입력 없이 식별 불가한 경우 따로 기록한다.
 - [신한 Hi-Point Plan+](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html): 특별 업종 최대 6%, 기본과 비중복 및 월 7만P 합산 한도. 실적 4개 구간 및 대상 업종 확인.
 - [신한 Point Plan](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html): 국내 건당 0.5~3.0%와 지정 SOL페이 0.1% 추가, 일상 월 한도 및 5·12월 추가 한도 확인. 별도 주말 외식·정기결제 조건은 따로 대조.
+
+## 07:45 KST 검증 브랜치 1차 반영
+
+- 신한(카드사 공식 상품 안내 본문 기준): 해외 일시불과 지정 카페는 하나의 특별 적립군(3P/1천원)으로 월 합산 후 반올림한다. 지정 카페 특별 적립분은 기본 계산에서 차감하여 이중 적립 금지. 15만원씩 해외/카페는 확정 1,425원, 조건부 최대 8,550원. 호텔·택시·국내 지정 항공사 구분은 별도 미반영(광범위한 일반 결제를 해당 가맹점으로 간주하지 않음).
+- 삼성(공식 제휴사 안내 심의필 2026-C1h-17778): 해외 6P · 지정 백화점 4P의 기본 2P 초과분을 해당 거래에만 반영한다. 예: 해외·백화점 각각 15만원, 확정 3,800원 → 조건부 최대 9,500원. 우대를 먼저 받는 월 합계 추정에서 우대 거래의 누적 포인트 1만P까지, 나머지 기본율 유지. 실거래 반올림·매입순서·카드사 상세 한도 범위는 미확인으로 남김. 호텔 적립·청구 할인, 항공·골프·면세는 별도 소비로 식별할 수 없어 미반영.
+- 본 단계 운영 배포 없음. 전수 목록 118 중 이번 분기에서 5장 적립 산식을 부분 보강, 기타 전수 검토는 미완료. 보너스·숙박권·연회비는 순위에 미반영.
+
+- [우리 the OPUS silver](https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html): 전월 50만원, 특별Ⅰ 지정 백화점/공식 온라인몰 2% 통합 5만P, 특별Ⅱ 적격 해외 3% 통합 5만P. 기본과 중복 없음. 해외 한도 초과 적립 없음. 국내는 이후 거래 기준 기본 1%로 복귀. 월 집계 모형은 적격 국내 소비가 분할될 수 있다고 가정한다. 국내 항공권·호텔·골프·면세점은 별도 미식별.
+- [신한 Hi-Point Plan+](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html): 최대층만 전월 150만원 가정(기본 2%, 지정 생활 6%), 전월 무실적 기준 확정층 유지. 통합 7만P, 특별 거래에 기본 중복 금지. 지정 마트·주유·카페·통신 자동납부를 반영했고, 다이소·올리브영은 집계 소비에서 식별하지 않는다. 포인트를 1만P 사용하면 3천P 리필(월 1회), 신규 1회 별도: 일반 소비 피킹률에 미반영.
+- [신한 Point Plan](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html): 일반월 최대층만 전월 120만원·통합 5만P, 건당 구간과 지정 SOL페이를 반영. 5·12월 한도 +1만P 및 주말 정액/정기결제는 별도 검토 필요.
