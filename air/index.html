@@ -117,33 +117,7 @@
 }
 </script>
 <!-- ANALYTICS-START: 네이버 애널리틱스 + GA4 (실서버 도메인에서만 로드·전송) -->
-<script>
-(function () {
-  var host = location.hostname;
-  if (host !== 'dailyfoodfighter.com' && host !== 'www.dailyfoodfighter.com') return;
-
-  /* 네이버 애널리틱스 (wcslog) */
-  if (!window.wcs_add) window.wcs_add = {};
-  window.wcs_add["wa"] = "1fdda5e32ec26f0";
-  var naverScript = document.createElement('script');
-  naverScript.type = 'text/javascript';
-  naverScript.src = '//wcs.pstatic.net/wcslog.js';
-  naverScript.onload = function () {
-    if (window.wcs && typeof window.wcs_do === 'function') { window.wcs_do(); }
-  };
-  (document.head || document.documentElement).appendChild(naverScript);
-
-  /* Google Analytics 4 (GA4) */
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  var gaScript = document.createElement('script');
-  gaScript.async = true;
-  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-KBV8HQ5J6Z';
-  (document.head || document.documentElement).appendChild(gaScript);
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-KBV8HQ5J6Z');
-})();
-</script>
+<script src="/assets/analytics.js?v=1"></script>
 <!-- ANALYTICS-END -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://dailyfoodfighter.com/air/#faq","mainEntity":[{"@type":"Question","name":"어떤 보너스 좌석을 조회할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"대한항공 인천·김포 출발 국제선 직항의 프레스티지(P)·일등석(F) 보너스 좌석을 약 360일 뒤까지 조회합니다. 국내선·환승·다른 출발 공항은 제공하지 않습니다."}},{"@type":"Question","name":"좌석은 어떻게 찾나요?","acceptedAnswer":{"@type":"Answer","text":"출발·도착 공항, 편도·왕복, 조회 월을 선택하세요. 회원가입이나 대한항공 로그인 없이 무료로 조회할 수 있습니다. 일등석만 보려면 일등석 전용 페이지를 이용하세요."}},{"@type":"Question","name":"조회 결과는 실시간인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 대한항공 공개 정보의 한국시간 01:30 기준 자료를 사용하며, 같은 노선·월의 최근 12시간 내 조회는 저장 결과를 보여줍니다."}},{"@type":"Question","name":"P·F·NEW는 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"P는 프레스티지, F는 일등석입니다. NEW는 이전에 좌석 없음이 확인됐다가 좌석이 생긴 경우에만 표시합니다. 첫 수집과 미조회 기록에는 붙지 않습니다."}},{"@type":"Question","name":"공제 마일과 성수기·핫픽은 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"공제표에서 평수기·성수기 공제 마일과 보너스 핫픽 대상·기간을 확인할 수 있습니다. 핫픽은 지정 노선과 날짜의 공제 마일을 할인합니다."}},{"@type":"Question","name":"보너스 항공권은 어떻게 예약하나요?","acceptedAnswer":{"@type":"Answer","text":"마일지도는 조회만 제공합니다. 대한항공 공식 사이트나 앱에 SKYPASS 계정으로 로그인해 실제 잔여 좌석을 확인하고 발권하세요."}},{"@type":"Question","name":"아시아나 마일리지 통합 조건도 확인할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"마일지도는 대한항공 SKYPASS 보너스 좌석만 다룹니다. 통합 시점과 전환·사용 조건은 항공사 공식 공지를 확인하세요."}}]}</script>
   <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->

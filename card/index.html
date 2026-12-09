@@ -259,33 +259,7 @@ body{
 }
 </script>
 <!-- ANALYTICS-START: 네이버 애널리틱스 + GA4 (실서버 도메인에서만 로드·전송) -->
-<script>
-(function () {
-  var host = location.hostname;
-  if (host !== 'dailyfoodfighter.com' && host !== 'www.dailyfoodfighter.com') return;
-
-  /* 네이버 애널리틱스 (wcslog) */
-  if (!window.wcs_add) window.wcs_add = {};
-  window.wcs_add["wa"] = "1fdda5e32ec26f0";
-  var naverScript = document.createElement('script');
-  naverScript.type = 'text/javascript';
-  naverScript.src = '//wcs.pstatic.net/wcslog.js';
-  naverScript.onload = function () {
-    if (window.wcs && typeof window.wcs_do === 'function') { window.wcs_do(); }
-  };
-  (document.head || document.documentElement).appendChild(naverScript);
-
-  /* Google Analytics 4 (GA4) */
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  var gaScript = document.createElement('script');
-  gaScript.async = true;
-  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-KBV8HQ5J6Z';
-  (document.head || document.documentElement).appendChild(gaScript);
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-KBV8HQ5J6Z');
-})();
-</script>
+<script src="/assets/analytics.js?v=1"></script>
 <!-- ANALYTICS-END -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://dailyfoodfighter.com/card/#faq","mainEntity":[{"@type":"Question","name":"카드 발급 이벤트는 어떻게 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"플랫폼·카드사별 기본 캐시백에서 연회비를 빼서 비교합니다. 조건부 혜택은 따로 표시하며, 현금·포인트·상품권은 같은 가치로 보지 않습니다. 신청 전 응모·이용금액·지급일·환수 조건을 원문에서 확인하세요."}},{"@type":"Question","name":"전월실적은 어떻게 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"실적 포함, 실적 제외, 할인받은 결제의 실적 인정 여부를 나눠 표시합니다. 관리비·세금·상품권·공과금의 인정 여부는 카드마다 다릅니다."}},{"@type":"Question","name":"추천 카드 TOP 5는 어떻게 고르나요?","acceptedAnswer":{"@type":"Answer","text":"9개 유형별로 연회비 차감 혜택, 실적 충족 난이도, 할인 한도와 적용 범위를 100점 기준으로 비교합니다. 대상은 신용카드입니다."}},{"@type":"Question","name":"카드를 여기서 발급하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 신청과 심사는 카드사 공식 채널에서 진행합니다. 카드사와 플랫폼을 확인한 날짜는 페이지 상단에 표시합니다."}}]}</script>
   <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->

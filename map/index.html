@@ -87,33 +87,7 @@ dialog{max-height:90dvh}#place-dialog{overscroll-behavior:contain}.dialog-head{m
 }
 </script>
 <!-- ANALYTICS-START: 네이버 애널리틱스 + GA4 (실서버 도메인에서만 로드·전송) -->
-<script>
-(function () {
-  var host = location.hostname;
-  if (host !== 'dailyfoodfighter.com' && host !== 'www.dailyfoodfighter.com') return;
-
-  /* 네이버 애널리틱스 (wcslog) */
-  if (!window.wcs_add) window.wcs_add = {};
-  window.wcs_add["wa"] = "1fdda5e32ec26f0";
-  var naverScript = document.createElement('script');
-  naverScript.type = 'text/javascript';
-  naverScript.src = '//wcs.pstatic.net/wcslog.js';
-  naverScript.onload = function () {
-    if (window.wcs && typeof window.wcs_do === 'function') { window.wcs_do(); }
-  };
-  (document.head || document.documentElement).appendChild(naverScript);
-
-  /* Google Analytics 4 (GA4) */
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  var gaScript = document.createElement('script');
-  gaScript.async = true;
-  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-KBV8HQ5J6Z';
-  (document.head || document.documentElement).appendChild(gaScript);
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-KBV8HQ5J6Z');
-})();
-</script>
+<script src="/assets/analytics.js?v=1"></script>
 <!-- ANALYTICS-END -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://dailyfoodfighter.com/map/#faq","mainEntity":[{"@type":"Question","name":"한입지도에는 어떤 식당이 나오나요?","acceptedAnswer":{"@type":"Answer","text":"구독자 10만 명 이상 채널의 국내 맛집과 미슐랭 등재 식당을 수록합니다. 같은 가게의 영상은 구독자가 가장 많은 채널의 영상 하나를 보여줍니다."}},{"@type":"Question","name":"한밤지도에는 어떤 숙소가 나오나요?","acceptedAnswer":{"@type":"Answer","text":"영상에 소개된 국내 호텔·리조트·펜션을 지역과 가격대로 찾을 수 있습니다."}},{"@type":"Question","name":"해외지도에는 무엇이 나오나요?","acceptedAnswer":{"@type":"Answer","text":"해외 체인 호텔과 미슐랭 레스토랑을 보여줍니다."}},{"@type":"Question","name":"영업시간과 예약은 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"영업시간·지점·예약 정보는 연결된 구글 지도에서 확인하세요."}},{"@type":"Question","name":"수록된 장소는 몇 곳인가요?","acceptedAnswer":{"@type":"Answer","text":"각 지도 탭 상단에 현재 수록 수와 지역 분포를 표시합니다."}},{"@type":"Question","name":"별표로 저장한 장소는 어디에 남나요?","acceptedAnswer":{"@type":"Answer","text":"현재 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 사라지며 다른 기기로 공유되지 않습니다."}}]}</script>
 <script type="application/ld+json">
