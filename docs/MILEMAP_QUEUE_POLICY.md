@@ -170,7 +170,7 @@ git commit -am "revert(air): 큐 인출 순서 원복" && git push origin main
 ## 7. 마일지도 게시물 검증과 장애 분리
 
 - 운영 범위는 **54개 노선 / 양방향 108개**다. CNX(치앙마이)와 MEL(멜버른)은 운영에서 영구 제외한다. 수집, 누락 판정, 자동 복구, 공개 노선 목록 모두 이 범위를 사용한다.
-- 수집기 완료 시각, 스냅숏 생성 시각, Git push, Cloudflare 운영 배포 시각은 다르다. 공개 포인터 `air/data/preview/index.json`의 `snapshotId`와 파일 참조를 기준으로 노선 HTML을 대조한다. 스냅숏·화면 일치는 대한항공의 현재 예약 가능 여부를 뜻하지 않는다.
+- 수집기 완료 시각, 스냅숏 생성 시각, Git push, Cloudflare 운영 배포 시각은 다르다. 공개 포인터 `air/data/preview/index.json`의 `snapshot`와 파일 참조를 기준으로 노선 HTML을 대조한다. 스냅숏·화면 일치는 대한항공의 현재 예약 가능 여부를 뜻하지 않는다.
 - 기존 수집 주기, 항공 웹큐 속도와 403 쿨타임은 바꾸지 않는다. 기존 공개본을 보존한 채 임시 worktree에서 후보 스냅숏과 노선 목록·상세를 묶어 생성·검증한다. 포인터, 데이터 파일, 노선 페이지 중 하나라도 불일치하면 기존 정상 배포를 유지한다.
 - 같은 데이터로 커밋을 반복하지 않는다. 배포 실패에는 동결한 후보의 배포만 복구하고 수집을 다시 시키지 않는다. 발행과 다른 원격 변경이 충돌하면 최신 포인터 및 생성 파일을 다시 읽고, 오래된 파일로 강제 푸시하지 않는다.
 - 아이맥 기존 스냅숏 보존 로직은 최신 정상본 세 개와 현재/후보 포인터가 참조하는 파일을 보호한다. 추가 롤백·진행 중 참조가 있으면 보존 대상으로 고정한 뒤 정리한다. 실제 정리 전후에 파일 수·용량과 참조 누락을 기록한다. [Cloudflare Pages 한도](https://developers.cloudflare.com/pages/platform/limits/)의 무료 기준 20,000개 아래로 여유를 둔다. 파일 참조를 확인할 수 없으면 자동 삭제하지 않는다.
@@ -184,6 +184,6 @@ git commit -am "revert(air): 큐 인출 순서 원복" && git push origin main
 3. 실패 유형을 데이터 검증, Git 원격 충돌, Pages 배포, 공개 포인터/HTML, 캐시로 구분한다. 배포용 후보는 새로 수집하지 않고 기존 로컬 outbox를 사용한다. 최신 정상 배포로 롤백할 필요가 있으면 Pages의 Production 배포 ID와 스냅숏을 먼저 대조한다. 원격 main을 강제 되돌리거나 현재 참조 파일을 지우지 않는다.
 4. 로컬 관측: `launchctl print gui/$(id -u)/com.milemap.daily-incremental`, `launchctl print gui/$(id -u)/com.milemap.queue-worker`. 로그는 `~/milemap-automation/scripts/live_dom_collector/.runtime/{daily,queue}/`의 `stdout.log`, `stderr.log`, 작업별 상태 JSON을 본다. 사이트 수정 없이 확인하는 운영 집계는 `~/service-health-monitor/latest.json`에 남는다.
 
-Cloudflare Pages 빌드의 MileMap 훅은 로컬/일반 GitHub Pages 빌드와 분리되어 있다. 후보 매니페스트에서 목록·상세를 생성한 뒤 구조화 데이터와 스냅숏 ID를 오프라인에서 검증한다. 후보가 실패하면 Pages 빌드를 중단한다. 재현하려면 임시 worktree에서 `MILEMAP_PAGES_PREFLIGHT=1 jekyll build`를 실행한다. 배포 후 `python3 scripts/check_milemap_publication.py --public --all-routes --all-files`로 포인터·해시·노선 HTML 표시를 검사한다. 명령이 반환하는 1은 불일치, 2는 통신·파일 읽기 등 검증 불가다. 이 체크는 브라우저 렌더링/예약 가능 여부를 대신하지 않는다.
+게시 후보는 임시 worktree에서 목록·상세를 재생성한 후 `python3 scripts/check_milemap_publication.py --local-routes`로 검사한다. 자동 Jekyll 훅은 Pages 첫 빌드가 실패하여 기본 게시 경로에서 제거했다. Cloudflare 빌드 런타임과 iMac 게시 단계에 통합하기 전까지 자동 생성이 활성화되었다고 간주하지 않는다. 배포 후 `python3 scripts/check_milemap_publication.py --public --all-routes --all-files`로 포인터·해시·노선 HTML 표시를 검사한다. 명령이 반환하는 1은 불일치, 2는 통신·파일 읽기 등 검증 불가다. 이 체크는 브라우저 렌더링/예약 가능 여부를 대신하지 않는다.
 
 일등석 모아보기의 카드 배지는 개별 행 마지막 수집 시각부터 12시간 이상 지난 경우에만 표시한다. 마지막 수집 시각이 없는 경우 원본 갱신 시각을 쓰고, 두 값 모두 없으면 배지를 붙이지 않는다. 웹큐 조회 접수, 403 쿨타임과 다른 화면의 기준은 변경하지 않는다.
