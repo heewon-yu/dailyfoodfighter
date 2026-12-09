@@ -5162,13 +5162,13 @@
       "destination": "NRT",
       "departure_date": "2026-12-09",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-03T01:30:00+09:00",
-      "collected_at": "2026-12-03T07:33:41.667Z"
+      "source_updated_at": "2026-12-09T01:30:00+09:00",
+      "collected_at": "2026-12-09T06:24:44.120Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5218,13 +5218,13 @@
       "destination": "NRT",
       "departure_date": "2026-12-11",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-07T01:30:00+09:00",
-      "collected_at": "2026-12-06T23:46:07.649Z"
+      "source_updated_at": "2026-12-09T01:30:00+09:00",
+      "collected_at": "2026-12-09T06:24:44.120Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5386,13 +5386,13 @@
       "destination": "NRT",
       "departure_date": "2026-12-17",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-07T01:30:00+09:00",
-      "collected_at": "2026-12-06T23:46:07.649Z"
+      "source_updated_at": "2026-12-09T01:30:00+09:00",
+      "collected_at": "2026-12-09T06:24:44.120Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5470,13 +5470,13 @@
       "destination": "NRT",
       "departure_date": "2026-12-20",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-07T01:30:00+09:00",
-      "collected_at": "2026-12-06T23:46:07.649Z"
+      "source_updated_at": "2026-12-09T01:30:00+09:00",
+      "collected_at": "2026-12-09T06:24:44.120Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5554,13 +5554,13 @@
       "destination": "NRT",
       "departure_date": "2026-12-23",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-07T01:30:00+09:00",
-      "collected_at": "2026-12-06T23:46:07.649Z"
+      "source_updated_at": "2026-12-09T01:30:00+09:00",
+      "collected_at": "2026-12-09T06:24:44.120Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5610,13 +5610,13 @@
       "destination": "NRT",
       "departure_date": "2026-12-25",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-26T09:30:00+09:00",
-      "source_updated_at": "2026-11-26T01:30:00+09:00"
+      "source_updated_at": "2026-12-09T01:30:00+09:00",
+      "collected_at": "2026-12-09T06:24:44.120Z"
     },
     {
       "program": "KE_SKYPASS",
