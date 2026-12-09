@@ -187,6 +187,8 @@ body{
 .filterbar__note{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
 @media(max-width:760px){
   .cmp-table,.cmp-table thead,.cmp-table tbody,.cmp-table tr,.cmp-table td{display:block;width:100%}
+  /* caption이 table-caption으로 남아 폭 12px짜리 세로 줄로 렌더링되던 결함 수정(2026-12-09) */
+  .cmp-table caption{display:block;width:100%;white-space:normal;text-align:left}
   .cmp-table thead{display:none}
   .cmp-table tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fff}
   .cmp-table td{border:0;padding:4px 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start}
