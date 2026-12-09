@@ -114,8 +114,19 @@ AVENUEL은 SAPPHIRE·PURPLE·ORANGE 개별 신청만 확인했다. BLACK·EMERAL
 
 수록 행 합계: 12 / 13 / 25 (50행). 카드명 링크는 페이지 본문에 둔다.
 
+
+## 피킹률 계산기(`/card/picking/`) — 확정·조건부 2층 구조 (2026-12-10)
+
+- 화면은 `card/picking/index.html`(정적 계산 결과 포함)과 `card/picking/picking-data.json`(브라우저 재계산용), 계산 JS `card/assets/picking.js`로 이뤄진다.
+- 입력은 16개 월 소비 항목만 쓰고 **전월실적 충족을 가정**한다. 혜택은 **확정(조건 없는 기본)**과 **조건부 최대(상세 조건 충족 시)**로 나눠 표시하며, `conditionSummary` 1줄로 걸림돌을 보여 준다.
+- 기본 정렬은 **보수적 기대값순**(확정 + 조건부 추가분 × 난이도 가중치, 연회비 차감 순 피킹률), 버튼으로 **최대 혜택순**으로 전환한다.
+- 카드 규칙 원천: `scripts/picking_benefit_layers.py`(조건부 규칙·가중치), `scripts/picking_corrections_2026_12_10.py`(상품명·연회비·전월실적 정정), `scripts/picking_issuer_components.py`·`scripts/picking_transaction_rules.py`(기본 적립·거래별 규칙).
+- 생성·검증: `python3 scripts/build_picking.py` → `test_picking.py` → `picking_union_qa.py` → `test_picking_parity.js`(node). 상세 정책·정정 내역·갱신 절차는 `docs/CARD_PICKING_STAGE2_REPORT.md`.
+- 상태값: `verified_base`(기본 확인)·`verified_conditional`(조건부 확인)·`verified_no_base`(공통 기본 없음, 조건부만). 118장 모두 순위에 포함한다.
+
 ## 관련 문서
 
 - `docs/CARD_ARCHITECTURE.md` (이 문서)
+- `docs/CARD_PICKING_STAGE2_REPORT.md` (피킹률 계산기 2차 상세 혜택 보고서)
 - `docs/WRITING_MANUAL.md`, `docs/GPT_CODEX_MASTER_SPEC.md`
 - 콘텐츠 원칙: `/editorial-policy/`

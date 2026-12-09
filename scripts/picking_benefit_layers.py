@@ -1,0 +1,903 @@
+"""118장 확정 혜택 / 조건부 최대 혜택 2층 구조 (2026-12-10 2차 상세 조사 반영).
+
+각 카드의 혜택을 두 층으로 나눈다.
+- 확정(confirmed): 전월실적을 충족하고, 가맹점·결제수단·건당금액·횟수 같은 상세 조건 없이
+  업종 합계만으로 적용되는 기본 할인·적립.
+- 조건부(conditional): 지정 가맹점·간편결제·건당 최소금액·횟수·영역 분산 등 상세 조건을
+  모두 충족해야 받을 수 있는 추가 혜택. `conditional` 규칙은 그 업종에서 받을 수 있는
+  최대 적용률(기본율 포함)을 적는다. 조건을 충족하지 못하면 확정층만 남는다.
+
+`removeConfirmed`에 적은 업종은 기존 기본 규칙이 실제로는 지정 가맹점 전용이라
+확정층에서 빼고 조건부층으로 옮긴다.
+
+`weight`는 보수적 기대값 = 확정 + (조건부 − 확정) × weight 에 쓰는 조건 난이도 가중치다.
+0.5(쉬움: 업종 그대로 지정 가맹점) / 0.35(보통: 결제수단·영역 한도) / 0.2(어려움: 건당금액·횟수·
+영역 분산) / 0.1(매우 어려움: 앱·전용 결제만).
+
+근거는 `/workspace/stage2-99/ALL_118_CARDS_REPORT.json`(2026-12-10, 카드사 공식 상품설명서·약관)이며,
+카드별 공식 링크와 확인일은 각 카드의 detailUrl·verifiedOn을 따른다.
+"""
+
+from math import inf
+
+
+def cat(rate, cap=None, group=None, group_cap=None, basis="", unlimited=None):
+    """업종 규칙 한 줄. cap=None + unlimited=True면 한도 없음, 둘 다 없으면 미확인(가정)이다."""
+    rule = {
+        "rate": rate,
+        "cap": cap,
+        "assumedCap": None,
+        "basis": basis,
+        "capAssumed": False,
+        "group": group,
+    }
+    if unlimited:
+        rule["unlimited"] = True
+    if group_cap is not None:
+        rule["groupCap"] = group_cap
+    return rule
+
+
+NOTE_NO_COND = "전월실적 충족 가정 · 업종 합계에 그대로 적용되는 기본 혜택(지정 가맹점·건당 조건 없음)"
+
+LAYERS = {
+    # ── 현대카드 ────────────────────────────────────────────────────────────
+    "알파벳카드S": {
+        "weight": 0.35,
+        "tags": ["전월 40만↑", "지정 가맹점만", "기본 통합 1만/추가 5천"],
+        "summary": "지정 온라인몰·마트·백화점 10% · 기본 통합 1만원",
+        "conditional": {
+            "online": cat(10, group="alpha-s-base", group_cap=10000, basis="지정 온라인몰 공식 홈·앱만(연결 사이트 제외)"),
+            "mart": cat(10, group="alpha-s-base", group_cap=10000, basis="이마트·하나로마트·롯데마트 오프라인"),
+            "dept": cat(10, group="alpha-s-base", group_cap=10000, basis="현대·롯데·신세계·갤러리아·프리미엄아울렛"),
+            "cafe": cat(5, group="alpha-s-plus", group_cap=5000, basis="지정 커피전문점 직접 결제"),
+            "cvs": cat(5, group="alpha-s-plus", group_cap=5000, basis="지정 편의점 현장 결제"),
+            "transit": cat(5, group="alpha-s-plus", group_cap=5000, basis="시내버스·지하철·택시"),
+        },
+    },
+    "알파벳카드R": {
+        "weight": 0.35,
+        "tags": ["전월 40만↑", "정기결제만", "기본 통합 1만"],
+        "summary": "생활요금·통신·구독 정기결제 10% · 통합 1만원",
+        "conditional": {
+            "rent": cat(10, group="alpha-r-base", group_cap=10000, basis="현대카드 정기결제 가능 단지 관리비"),
+            "utility": cat(10, group="alpha-r-base", group_cap=10000, basis="도시가스·전기 정기결제"),
+            "telecom": cat(10, group="alpha-r-base", group_cap=10000, basis="SKT·KT·LG U+ 정기결제(알뜰폰·결합 제외)"),
+            "subscription": cat(10, group="alpha-r-base", group_cap=10000, basis="디지털 콘텐츠·멤버십 공식 정기결제"),
+            "cafe": cat(5, group="alpha-r-plus", group_cap=5000, basis="지정 커피전문점"),
+            "cvs": cat(5, group="alpha-r-plus", group_cap=5000, basis="지정 편의점 현장 결제"),
+            "transit": cat(5, group="alpha-r-plus", group_cap=5000, basis="시내버스·지하철·택시"),
+        },
+    },
+    "알파벳카드H": {
+        "weight": 0.3,
+        "tags": ["전월 40만↑", "교육·병원 10%", "기본 통합 1만"],
+        "summary": "학원·유치원·병원·약국 10% · 통합 1만원",
+        "conditional": {
+            "general": cat(10, group="alpha-h-base", group_cap=10000, basis="교육·병원·약국 업종(동물병원 제외)"),
+            "telecom": cat(5, group="alpha-h-plus", group_cap=5000, basis="이동통신 정기결제"),
+            "rent": cat(5, group="alpha-h-plus", group_cap=5000, basis="아파트관리비 정기결제"),
+            "utility": cat(5, group="alpha-h-plus", group_cap=5000, basis="도시가스 정기결제"),
+        },
+    },
+    "알파벳카드O": {
+        "weight": 0.35,
+        "tags": ["전월 40만↑", "주유·정비 10%", "기본 통합 1만"],
+        "summary": "주유·충전·정비·세차 10% · 통합 1만원",
+        "conditional": {
+            "fuel": cat(10, group="alpha-o-base", group_cap=10000, basis="주유소·LPG/전기/수소 충전소·정비·세차 업종"),
+            "telecom": cat(5, group="alpha-o-plus", group_cap=5000, basis="이동통신 정기결제"),
+            "rent": cat(5, group="alpha-o-plus", group_cap=5000, basis="아파트관리비 정기결제"),
+            "utility": cat(5, group="alpha-o-plus", group_cap=5000, basis="도시가스 정기결제"),
+        },
+    },
+    "알파벳카드B": {
+        "weight": 0.3,
+        "tags": ["전월 40만↑", "뷰티·헬스·패션 10%", "기본 통합 1만"],
+        "summary": "뷰티·헬스·패션 10% · 통합 1만원",
+        "conditional": {
+            "general": cat(10, group="alpha-b-base", group_cap=10000, basis="올리브영·미용실·헬스·요가·무신사 등 지정점"),
+            "cafe": cat(5, group="alpha-b-plus", group_cap=5000, basis="지정 커피전문점(입점 제외)"),
+            "cvs": cat(5, group="alpha-b-plus", group_cap=5000, basis="지정 편의점 현장 결제"),
+            "transit": cat(5, group="alpha-b-plus", group_cap=5000, basis="시내버스·지하철·택시"),
+        },
+    },
+    "현대카드M": {
+        "weight": 0.3,
+        "tags": ["전월 100만↑", "온라인·음식점·해외 5%", "월 1만 M"],
+        "summary": "기본 1.5% + 온라인·음식점·해외 5%(월 1만 M)",
+        "conditional": {
+            "online": cat(5, group="hyun-m", group_cap=20000, basis="네이버쇼핑·쿠팡·G마켓 등 5%(전월 100만↑) — M 2/3원 환산"),
+            "dining": cat(5, group="hyun-m", group_cap=20000, basis="일반음식점 5%"),
+            "overseas": cat(5, group="hyun-m", group_cap=20000, basis="해외 온·오프라인 5%"),
+        },
+    },
+    "현대카드 Summit": {
+        "weight": 0.3,
+        "tags": ["전월 100만↑", "교육·병원·여행·골프 5%", "월 2만 M"],
+        "summary": "기본 1.5% + 교육·병원·여행·골프 5%(월 2만 M)",
+        "conditional": {
+            "general": cat(5, group="hyun-summit", group_cap=30000, basis="교육·병원·골프 5%(전월 100만↑)"),
+            "dept": cat(5, group="hyun-summit", group_cap=30000, basis="특급호텔·여행사 5%"),
+        },
+    },
+    "the Green Edition4": {
+        "weight": 0.3,
+        "tags": ["전월 100만↑", "여행·해외·다이닝 5%", "영역별 5만/4만/1만"],
+        "summary": "기본 1.5% + 여행 5%·해외 5%·다이닝 5%",
+        "conditional": {
+            "general": cat(5, group="green-travel", group_cap=75000, basis="국내 항공·여행사·특급호텔·면세 5%(월 5만 M)"),
+            "dept": cat(5, group="green-travel", group_cap=75000, basis="면세점 업종 5%"),
+            "overseas": cat(5, cap=60000, basis="해외 온·오프라인 5%(월 4만 M)"),
+            "dining": cat(5, cap=15000, basis="국내 일반음식점 5%(월 1만 M)"),
+        },
+    },
+    "현대카드 the Purple": {
+        "weight": 0.3,
+        "tags": ["전월 100만↑", "여행·해외·다이닝 5%", "월 2만 M"],
+        "summary": "기본 1.5% + 여행·해외·다이닝 5%",
+        "conditional": {
+            "general": cat(5, group="purple-extra", group_cap=30000, basis="여행·호텔·항공 5%(전월 100만↑)"),
+            "overseas": cat(5, group="purple-extra", group_cap=30000, basis="해외 5%"),
+            "dining": cat(5, group="purple-extra", group_cap=30000, basis="다이닝 5%"),
+        },
+    },
+    "NOL 카드": {        "weight": 0.3,
+        "tags": ["전월 40만↑", "4영역 분산", "월 2.5만/3.6만"],
+        "summary": "4영역 각 10% · 최대 2.5만(80만↑ 3.6만)",
+        "conditional": {
+            "online": cat(10, group="nol-a", group_cap=10000, basis="NOL·인터파크투어·트리플, 쇼핑 지정점"),
+            "dept": cat(10, group="nol-b", group_cap=15000, basis="현대·롯데·신세계 프리미엄아울렛·스타필드"),
+            "cafe": cat(10, group="nol-b", group_cap=15000, basis="지정 커피전문점(입점·기프트카드 제외)"),
+            "cvs": cat(10, group="nol-b", group_cap=15000, basis="GS25·CU·이마트24·세븐일레븐 현장만"),
+            "subscription": cat(10, group="nol-b", group_cap=15000, basis="넷플릭스 등 공식 홈·앱 정기결제"),
+            "transit": cat(10, group="nol-b", group_cap=15000, basis="시내버스·지하철"),
+            "general": cat(10, group="nol-b", group_cap=15000, basis="CGV·롯데시네마·메가박스, 골프장·연습장"),
+        },
+    },
+    "에너지플러스 현대카드": {
+        "weight": 0.25,
+        "tags": ["GS칼텍스 전월실적 제외", "앱 바로주유 5%", "전월 40만↑"],
+        "summary": "GS칼텍스 최저가 보장 + 앱 바로주유 5% · 주유는 실적 제외",
+        "conditional": {
+            "fuel": cat(5, group="energy", group_cap=15000, basis="GS칼텍스 대상 유종, 앱 바로주유 5% 추가(월 1.5만/3만)"),
+            "general": cat(5, group="energy-plus", group_cap=5000, basis="주차·세차·정비 업종 5%"),
+        },
+    },
+    "대한항공카드 300": {
+        "weight": 0.3,
+        "tags": ["해외 3마일", "직판 연 3만 마일", "월 6천 한도"],
+        "summary": "해외·직판·호텔 3마일(1마일 15원) · 월 6천 한도",
+        "conditional": {
+            "overseas": cat(4.5, group="ka300", group_cap=90000, basis="해외 외화 결제 1천원당 3마일(1마일 15원, 월 6천 마일)"),
+            "general": cat(4.5, group="ka300", group_cap=90000, basis="대한항공 직판·국내 특급호텔·백화점·골프 3마일"),
+        },
+    },
+    "Hyundai Mobility(모빌리티) Platinum": {
+        "weight": 0.3,
+        "tags": ["당월 50만/200만", "차량유지 4.5%"],
+        "summary": "차량유지·모빌리티 최대 4.5% · 당월 인정액 구간",
+        "conditional": {
+            "fuel": cat(4.5, group="mobility", group_cap=20000, basis="차량유지관리 업종 최대 4.5%"),
+            "transit": cat(3, group="mobility", group_cap=20000, basis="대중교통·쏘카·타다 최대 3%"),
+        },
+    },
+    "현대카드 ZERO Up(할인형)": {
+        "weight": 0.3,
+        "tags": ["건당 10만↑ 1.6%", "지정 5개 영역"],
+        "summary": "지정 5개 영역 건당 10만원↑ 1.6% · 그 외 0.8%",
+        "conditional": {
+            "online": cat(1.6, basis="네이버플러스·쿠팡·SSG·G마켓 공식 결제 건당 10만↑"),
+            "mart": cat(1.6, basis="이마트·하나로·롯데마트 현장 건당 10만↑"),
+            "fuel": cat(1.6, basis="등록 주유 업종 건당 10만↑"),
+            "telecom": cat(1.6, basis="SKT·KT·LG U+ 정기결제"),
+            "general": cat(1.6, basis="등록 학원·유치원 건당 10만↑"),
+        },
+    },
+    # ── 삼성카드 ────────────────────────────────────────────────────────────
+    "모두의카드 삼성카드": {
+        "weight": 0.2,
+        "tags": ["전월 40만↑", "영역별 4천/8천", "지정 가맹점만"],
+        "summary": "교통 10%·카페/구독/온라인 20%/3% · 영역별 4~8천",
+        "conditional": {
+            "transit": cat(10, cap=5000, basis="시내버스·지하철 10%(전월 40만 5천/80만 1만)"),
+            "cafe": cat(20, cap=4000, basis="지정 커피 20%(월 4천/8천)"),
+            "subscription": cat(20, cap=4000, basis="지정 OTT·멤버십 20%"),
+            "online": cat(3, cap=4000, basis="쿠팡·SSG·G마켓 등 지정 온라인몰 3%"),
+        },
+    },
+    "삼성 iD SIMPLE 카드": {
+        "removeConfirmed": ["rent", "utility"],
+        "weight": 0.35,
+        "tags": ["건당 10만↑ 1%", "멤버십 50%", "관리비·공과금 제외"],
+        "summary": "건당 10만↑ 1% · 멤버십 50% · 관리비·공과금 0%",
+        "conditional": {
+            "general": cat(1, basis="건당 10만원 이상 결제 1%(미만 0.7%)"),
+            "subscription": cat(50, cap=5000, basis="쿠팡와우·컬리멤버스·네이버플러스 정기결제 50%"),
+        },
+    },
+    "THE iD. 1st": {
+        "weight": 0.3,
+        "tags": ["일상·쇼핑·여가 1.5%", "전월 50만↑"],
+        "summary": "일상·쇼핑·여가 1.5% · 해외 3%",
+        "conditional": {
+            "general": cat(1.5, basis="일상(음식·편의점·커피·병원)·쇼핑·여가 업종 1.5%"),
+        },
+    },
+    "카카오페이 신용카드": {
+        "weight": 0.3,
+        "tags": ["카카오페이 2%", "통신·스트리밍", "전월 30만↑"],
+        "summary": "카카오페이 2%·선물하기 3% · 통신 3천·스트리밍 10%",
+        "conditional": {
+            "online": cat(2, basis="카카오페이 간편결제 2%(선물하기 3%)"),
+            "subscription": cat(10, cap=2000, basis="넷플릭스·웨이브·티빙·왓챠 10%(월 2천)"),
+            "telecom": cat(0, cap=3000, basis="통신요금 건별 5만↑ 정기결제 3,000P(월 1회)"),
+        },
+    },
+    "모니모페이카드": {
+        "weight": 0.25,
+        "tags": ["모니모 앱 로그인 100%", "전월 30/60/100만", "모니모페이 전용"],
+        "summary": "모니모페이 15% · 디지털 50% · 전월 구간 한도",
+        "conditional": {
+            "general": cat(15, group="monimo", group_cap=10000, basis="모니모페이 국내 온·오프라인 15%(로그인 100% 달성)"),
+            "online": cat(15, group="monimo", group_cap=10000, basis="모니모페이 온라인 15%"),
+            "subscription": cat(50, cap=5000, basis="지정 OTT·멤버십 직접 정기결제 50%"),
+        },
+    },
+    "국민행복 삼성카드 V2": {
+        "weight": 0.3,
+        "tags": ["전월 30/60/100만", "지정 쇼핑·보육·생활요금", "통합 1만/2만/4만"],
+        "summary": "지정 쇼핑·보육·생활요금 7% · 통합 1만",
+        "conditional": {
+            "rent": cat(7, group="welfare", group_cap=10000, basis="아파트관리비 자동납부"),
+            "utility": cat(7, group="welfare", group_cap=10000, basis="도시가스·전기 자동납부"),
+            "telecom": cat(7, group="welfare", group_cap=10000, basis="통신 자동납부"),
+            "dept": cat(7, group="welfare", group_cap=10000, basis="지정 백화점·프리미엄아울렛"),
+            "mart": cat(7, group="welfare", group_cap=10000, basis="이마트·트레이더스·롯데마트·홈플러스"),
+            "online": cat(7, group="welfare", group_cap=10000, basis="카드사 지정 온라인몰·컬리·오아시스"),
+            "general": cat(7, group="welfare", group_cap=10000, basis="다이소·병의원·학원·어린이집"),
+        },
+    },
+    # ── 신한카드 ────────────────────────────────────────────────────────────
+    "신한카드 Air One": {
+        "weight": 0.3,
+        "tags": ["항공·면세 2마일", "해외 2마일", "월 2천 마일 한도"],
+        "summary": "항공·면세·해외 2마일(1마일 15원) · 월 2천 한도",
+        "conditional": {
+            "dept": cat(3, cap=30000, basis="국내 항공·면세 업종 2마일(월 2천 마일 한도)"),
+            "overseas": cat(3, cap=30000, basis="해외 일시불 2마일(월 2천 마일 한도)"),
+        },
+    },
+    "신한카드 SOL트래블": {
+        "weight": 0.3,
+        "tags": ["국내 40만↑", "항공·호텔·면세·KTX", "국내 통합 5만"],
+        "summary": "항공·호텔·면세·배달 2%(1.5% 추가) · 국내 5만 한도",
+        "conditional": {
+            "general": cat(2, group="sol-domestic", group_cap=50000, basis="항공·호텔·KTX·카카오T·면세·아울렛 국내 2%"),
+            "online": cat(2, group="sol-domestic", group_cap=50000, basis="항공·호텔 공식 홈 원화 결제 2%"),
+            "delivery": cat(2, group="sol-domestic", group_cap=50000, basis="평일 배달앱 앱 내 카드결제 2%"),
+            "dining": cat(2, group="sol-domestic", group_cap=50000, basis="주말 음식점 업종 2%"),
+        },
+    },
+    "신한카드 Deep Store": {
+        "weight": 0.2,
+        "tags": ["건당 5만↑", "주말·월 8회", "통합 1.5만"],
+        "summary": "생활쇼핑 15%·주말 지정점 10% · 통합 1.5만",
+        "conditional": {
+            "mart": cat(15, group="store", group_cap=15000, basis="대상 오프라인 생활쇼핑(건당 5만↑ 15%, 월 4회)"),
+            "cafe": cat(10, group="store", group_cap=15000, basis="커피·제과점 10%(건당 1만↑, 일 1회·월 3회)"),
+            "dept": cat(10, group="store", group_cap=15000, basis="주말 복합쇼핑몰 10%"),
+            "general": cat(10, group="store", group_cap=15000, basis="주말 할인점·롯데시네마 현장"),
+        },
+    },
+    "신한카드 Deep Oil": {
+        "weight": 0.3,
+        "tags": ["선택 정유사 1곳", "주유 실적 제외", "월 15만 이용한도"],
+        "summary": "선택 정유사 주유 10% · 주유는 전월실적 제외",
+        "conditional": {
+            "fuel": cat(10, cap=15000, basis="등록 정유사 1곳 휘발유·경유·등유 10%(이용액 15만 한도)"),
+            "general": cat(10, cap=15000, basis="스피드메이트·주차장 업종 10%"),
+            "cvs": cat(5, cap=15000, group="oil-life", group_cap=15000, basis="GS25·CU 5%"),
+            "cafe": cat(5, cap=15000, group="oil-life", group_cap=15000, basis="스타벅스·이디야 5%"),
+            "transit": cat(5, cap=15000, group="oil-life", group_cap=15000, basis="택시 현장 5%"),
+        },
+    },
+    "신한카드 처음(ANNIVERSE)": {
+        "weight": 0.25,
+        "tags": ["1회 1만/5만", "일 최대 1천P", "영역별 5천/1만/2만"],
+        "summary": "음식·카페·편의점·온라인 5% · 영역별 5천~2만",
+        "conditional": {
+            "dining": cat(5, group="anni-today", group_cap=5000, basis="음식점 5%(1회 1만까지, 일 1천P)"),
+            "cafe": cat(5, group="anni-today", group_cap=5000, basis="카페 5%(스마트오더 포함)"),
+            "cvs": cat(5, group="anni-today", group_cap=5000, basis="편의점 오프라인 5%"),
+            "online": cat(5, group="anni-today", group_cap=5000, basis="쿠팡·컬리 5%"),
+            "general": cat(5, group="anni-life", group_cap=5000, basis="생활·여행·패션 5%(1회 5만까지)"),
+            "telecom": cat(10, cap=3000, basis="통신 자동납부 10%(월 3만까지)"),
+            "subscription": cat(20, group="anni-sub", group_cap=5000, basis="OTT 15%·멤버십 20%"),
+        },
+    },
+    "신한카드 Discount Plan+": {
+        "weight": 0.25,
+        "tags": ["전월 40만↑", "시간대·영역별", "일 1회·월 5회"],
+        "summary": "시간대·쇼핑·공과금 10% · 영역별 5천~3만",
+        "conditional": {
+            "rent": cat(10, group="disc-monthly", group_cap=5000, basis="아파트관리비 자동납부 10%"),
+            "utility": cat(10, group="disc-monthly", group_cap=5000, basis="도시가스·전기 자동납부 10%"),
+            "telecom": cat(10, group="disc-monthly", group_cap=5000, basis="통신 자동납부 10%(월 1회)"),
+            "cafe": cat(10, group="disc-time", group_cap=15000, basis="DAY 시간대 카페 10%(1회 1만)"),
+            "dining": cat(10, group="disc-time", group_cap=15000, basis="DAY 시간대 음식점 10%"),
+            "cvs": cat(10, group="disc-time", group_cap=15000, basis="NIGHT 편의점 10%"),
+            "delivery": cat(10, group="disc-time", group_cap=15000, basis="NIGHT 배달앱 10%"),
+            "online": cat(10, group="disc-daily", group_cap=15000, basis="쇼핑 영역 10%(1회 5만·월 5회)"),
+            "mart": cat(10, group="disc-daily", group_cap=15000, basis="마트·아울렛 10%"),
+            "dept": cat(10, group="disc-daily", group_cap=15000, basis="프리미엄아울렛 10%"),
+            "fuel": cat(5, group="disc-daily", group_cap=15000, basis="주유·쏘카·주차·택시 5%"),
+            "general": cat(5, group="disc-daily", group_cap=15000, basis="병원·약국·미용실·서점 5%"),
+            "subscription": cat(20, group="disc-sub", group_cap=5000, basis="디지털구독·멤버십 20%(1회 1만)"),
+        },
+    },
+    "신한카드 Mr.Life": {
+        "weight": 0.2,
+        "tags": ["월납·시간대·주말", "아파트관리비 제외", "영역별 3천~3만"],
+        "summary": "전기·가스·통신 10%, 시간대·주말 지정 10% · 영역별 한도",
+        "conditional": {
+            "utility": cat(10, group="life-bills", group_cap=3000, basis="전기·도시가스 자동납부 10%(1회 5만까지)"),
+            "telecom": cat(10, group="life-bills", group_cap=3000, basis="SKT·KT·LG U+ 통신요금 10%"),
+            "cvs": cat(10, group="life-time", group_cap=10000, basis="편의점 10%(일 1회·월 5회)"),
+            "general": cat(10, group="life-time", group_cap=10000, basis="병원·약국·세탁소 10%"),
+            "online": cat(10, group="life-night", group_cap=10000, basis="21~09시 온라인쇼핑 10%(월 10회)"),
+            "dining": cat(10, group="life-night", group_cap=10000, basis="21~09시 식음료 10%"),
+            "transit": cat(10, group="life-night", group_cap=10000, basis="21~09시 택시 10%"),
+            "mart": cat(10, group="life-weekend", group_cap=3000, basis="주말 할인마트 10%(1회 5만까지)"),
+            "fuel": cat(3.5, group="life-weekend", group_cap=3000, basis="주말 주유 리터당 60원(1,700원/L 가정)"),
+        },
+    },
+    "신한카드 The CLASSIC-Y": {
+        "weight": 0.3,
+        "tags": ["전월 30만↑", "생활 5%", "월 2만 한도"],
+        "summary": "생활 5%·특별 적립 5% · 월 2만/5만",
+        "conditional": {
+            "dining": cat(5, group="classic-life", group_cap=20000, basis="택시·커피·제과·화장품·영화 5%"),
+            "cafe": cat(5, group="classic-life", group_cap=20000, basis="스타벅스·커피빈 5%"),
+            "transit": cat(5, group="classic-life", group_cap=20000, basis="택시 업종 5%"),
+            "general": cat(5, group="classic-life", group_cap=20000, basis="올리브영·영화관 5%"),
+            "dept": cat(5, group="classic-special", group_cap=50000, basis="명품아울렛·면세점 총 5%(특별적립 월 5만P)"),
+        },
+    },
+    "신한 모두의카드": {
+        "weight": 0.2,
+        "tags": ["건당 2만↑", "통합 7천/1.5만", "30만 미만 0원"],
+        "summary": "교통 10%·간편결제·생활 5% · 통합 7천",
+        "conditional": {
+            "transit": cat(10, group="modu", group_cap=7000, basis="후불교통 버스·지하철 10%(건당 2만↑)"),
+            "online": cat(5, group="modu", group_cap=7000, basis="간편결제 국내 5%"),
+            "dining": cat(5, group="modu", group_cap=7000, basis="배달앱 5%"),
+            "cvs": cat(5, group="modu", group_cap=7000, basis="GS25·CU 오프라인 5%"),
+            "cafe": cat(5, group="modu", group_cap=7000, basis="지정 커피 5%"),
+            "general": cat(5, group="modu", group_cap=7000, basis="올리브영·병원·약국 5%"),
+            "subscription": cat(5, group="modu", group_cap=7000, basis="OTT 정기결제 5%"),
+            "telecom": cat(5, group="modu", group_cap=7000, basis="통신 자동납부 5%"),
+        },
+    },
+    "티머니 Pay & GO 신한카드": {
+        "weight": 0.2,
+        "tags": ["모바일티머니 등록", "일·월 횟수 제한", "교통 7천 한도"],
+        "summary": "모바일티머니 교통 30%·티머니GO 20% · 교통 7천",
+        "conditional": {
+            "transit": cat(30, group="tmoney-traffic", group_cap=7000, basis="모바일티머니 후불 버스·지하철 30%"),
+            "general": cat(20, group="tmoney-traffic", group_cap=7000, basis="티머니GO 고속·시외·따릉이·택시 20%"),
+            "dept": cat(5, group="tmoney-life", group_cap=5000, basis="4대 백화점 5%(월 2회)"),
+            "cvs": cat(5, group="tmoney-life", group_cap=5000, basis="5대 편의점 5%(월 5회)"),
+            "telecom": cat(5, group="tmoney-life", group_cap=5000, basis="통신 자동이체 5%(월 2회)"),
+            "cafe": cat(5, group="tmoney-life", group_cap=5000, basis="커피전문점 5%(월 8회)"),
+        },
+    },
+    "네이버페이 라인프렌즈 신한카드": {
+        "weight": 0.3,
+        "tags": ["네이버 결제만 2%", "그 외 0.5%"],
+        "summary": "네이버 쇼핑·콘텐츠 2% · 그 외 0.5%",
+        "conditional": {
+            "online": cat(2, basis="네이버 쇼핑·점내 결제 2%(외부 가맹점 네이버페이 0.5%)"),
+            "subscription": cat(2, basis="네이버 디지털콘텐츠 2%"),
+        },
+    },
+    # ── 하나카드 ────────────────────────────────────────────────────────────
+    "하나 스카이패스 아멕스 플래티늄 카드": {
+        "weight": 0.3,
+        "tags": ["해외 2마일", "월 2천 마일"],
+        "summary": "해외 2마일(1마일 15원) · 기본 1마일",
+        "conditional": {
+            "overseas": cat(3, cap=30000, basis="해외 결제 1천원당 2마일(월 2천 마일, 1마일 15원)"),
+        },
+    },
+    "원더카드 2.0 FREE": {
+        "weight": 0.3,
+        "tags": ["간편결제·지정점 우대", "교통 우대"],
+        "summary": "간편결제·지정 가맹점·교통 우대(기본 0.7%)",
+        "conditional": {
+            "online": cat(2, cap=5000, basis="간편결제·지정 온라인 우대"),
+            "transit": cat(5, cap=5000, basis="버스·지하철 우대"),
+        },
+    },
+    "MOVING카드 ALLDAY모드": {
+        "weight": 0.2,
+        "tags": ["3일 연속 2배", "영역 통합 5만", "모드 고정"],
+        "summary": "쇼핑·마트·배달 2%·교통 3% · 통합 5만",
+        "conditional": {
+            "online": cat(2, group="moving-allday", group_cap=50000, basis="지정 온라인쇼핑 2%(2배 적용일 4%)"),
+            "mart": cat(2, group="moving-allday", group_cap=50000, basis="지정 오프라인쇼핑 2%"),
+            "dept": cat(2, group="moving-allday", group_cap=50000, basis="신세계·현대·롯데백화점 2%"),
+            "delivery": cat(2, group="moving-allday", group_cap=50000, basis="배달앱 2%"),
+            "transit": cat(3, group="moving-allday", group_cap=50000, basis="버스·지하철·택시 3%"),
+        },
+    },
+    "MOVING카드 ONLINE모드": {
+        "weight": 0.2,
+        "tags": ["지정 구독 50%", "일반 1.5%", "영역별 한도"],
+        "summary": "AI·디지털 구독 50% · 일반·간편결제 1.5%",
+        "conditional": {
+            "subscription": cat(50, group="moving-online", group_cap=10000, basis="ChatGPT·Claude·스트리밍 공식 구독 50%"),
+            "transit": cat(50, group="moving-online", group_cap=5000, basis="카카오T·택시 50%"),
+            "cafe": cat(50, group="moving-online", group_cap=5000, basis="스타벅스 지정 결제 50%"),
+            "dining": cat(50, group="moving-online", group_cap=5000, basis="지정 패스트푸드 50%"),
+        },
+    },
+    "MOVING카드 LIFE모드": {
+        "weight": 0.2,
+        "tags": ["3일 연속 2배", "영역별 1만", "모드 고정"],
+        "summary": "쇼핑 10~20%·의료·학원·생활요금·주유 10% · 영역별 1만",
+        "conditional": {
+            "online": cat(10, cap=10000, basis="지정 온라인쇼핑 10%(2배일 20%)"),
+            "mart": cat(10, cap=10000, basis="지정 오프라인쇼핑 10%(2배일 20%)"),
+            "general": cat(10, cap=10000, basis="병의원·약국·학원 10%"),
+            "rent": cat(10, cap=10000, basis="아파트관리비 10%"),
+            "utility": cat(10, cap=10000, basis="전기·도시가스 10%"),
+            "telecom": cat(10, cap=10000, basis="통신 자동납부 10%"),
+            "fuel": cat(10, cap=10000, basis="주유 10%·EV충전 30%"),
+            "subscription": cat(30, cap=10000, basis="디지털구독 30%"),
+        },
+    },
+    "MOVING카드 PLAY모드": {
+        "weight": 0.2,
+        "tags": ["3일 연속 2배", "영역별 1만", "모드 고정"],
+        "summary": "커피 30%·편의점 10%·쇼핑·배달 10% · 영역별 1만",
+        "conditional": {
+            "cafe": cat(30, cap=10000, basis="지정 커피 30%(2배일 60%)"),
+            "cvs": cat(10, cap=10000, basis="지정 편의점 10%(2배일 20%)"),
+            "online": cat(10, cap=10000, basis="지정 온라인쇼핑·패션 10%"),
+            "delivery": cat(10, cap=10000, basis="딜리버리 10%"),
+            "subscription": cat(30, cap=10000, basis="디지털구독 30%"),
+        },
+    },
+    "MOVING카드 GLOBAL모드": {
+        "weight": 0.2,
+        "tags": ["국내 8영역 2배", "해외 2%", "실적 없음"],
+        "summary": "국내 8영역 2% · 해외 2% · 실적 없음",
+        "conditional": {
+            "online": cat(2, group="moving-global", group_cap=30000, basis="온라인쇼핑·간편결제 2%(2배일 4%)"),
+            "mart": cat(2, group="moving-global", group_cap=30000, basis="마트·슈퍼·편의점 2%"),
+            "cvs": cat(2, group="moving-global", group_cap=30000, basis="편의점 2%"),
+            "fuel": cat(2, group="moving-global", group_cap=30000, basis="주유 2%"),
+            "general": cat(2, group="moving-global", group_cap=30000, basis="항공·여행 2%"),
+            "dept": cat(2, group="moving-global", group_cap=30000, basis="면세 2%"),
+            "overseas": cat(2, cap=300000, basis="해외 가맹점 2%(월 30만)"),
+        },
+    },
+    # ── 우리카드 ────────────────────────────────────────────────────────────
+    "ALL 우리카드 Premium": {
+        "weight": 0.3,
+        "tags": ["전월 50만↑ 특별적립", "1P=€0.02", "월 2,000P"],
+        "summary": "기본 1P/3천원 · 아코르·해외·커피 2~3P(월 2,000P)",
+        "conditional": {
+            "online": cat(1.1, basis="기본 1P/3,000원(1P≈33원 가정)"),
+            "general": cat(3.3, group="all-premium", group_cap=66000, basis="아코르 호텔 3P·해외/커피/뷰티 2P(월 2,000P)"),
+            "dept": cat(2.2, group="all-premium", group_cap=66000, basis="백화점·애슬레저 2P(오프라인)"),
+        },
+    },
+    "카드의정석2 SHOPPING+": {
+        "weight": 0.2,
+        "tags": ["건당 5만↑", "3구간 한도", "4대 PAY 추가"],
+        "summary": "온라인·오프라인 쇼핀 10%(PAY 15%) · 4천/6천",
+        "conditional": {
+            "online": cat(10, cap=4000, basis="온라인 쇼핑 10%(건당 5만까지·4대 PAY 15%)"),
+            "mart": cat(10, cap=6000, basis="오프라인 쇼핑 10%(백화점·할인점·슈퍼·편의점)"),
+            "dept": cat(10, cap=6000, basis="백화점·프리미엄아울렛 10%"),
+            "cafe": cat(10, cap=5000, basis="스타벅스·폴바셋 10%(건당 1천까지)"),
+            "fuel": cat(3.5, cap=5000, basis="주말 주유 리터당 60원(1,700원/L 가정)"),
+        },
+    },
+    "카드의정석2 ROUTINE": {
+        "weight": 0.35,
+        "tags": ["전월 50만↑", "정기결제만", "영역별 5천"],
+        "summary": "관리비·통신·교육·구독 정기결제 15~30% · 영역별 5천",
+        "conditional": {
+            "rent": cat(15, cap=5000, basis="아파트관리비 자동납부 15%"),
+            "utility": cat(15, cap=5000, basis="전기·도시가스 자동납부 15%"),
+            "telecom": cat(15, cap=5000, basis="휴대전화 자동납부 15%(월 1회)"),
+            "subscription": cat(30, cap=5000, basis="디지털구독·멤버십 30%"),
+            "general": cat(15, cap=5000, basis="학원·학습지·렌탈 15%"),
+            "online": cat(0, cap=3000, group="routine-pay", group_cap=3000, basis="간편결제 건당 5만↑ 1,000원(월 3회)"),
+            "overseas": cat(1.5, cap=60000, basis="해외 1.5%(반기 6만 한도)"),
+        },
+    },
+    "카드의정석2 7CORE": {
+        "weight": 0.2,
+        "tags": ["건당 2만↑", "7영역 분산", "영역별 4천"],
+        "summary": "7대 영역 10% · 영역별 4천(최대 2.8만)",
+        "conditional": {
+            "online": cat(10, cap=4000, basis="지정 온라인몰 10%(건당 2만↑)"),
+            "mart": cat(10, cap=4000, basis="지정 대형마트 10%(건당 2만↑)"),
+            "delivery": cat(10, cap=4000, basis="배달앱 10%(건당 2만↑)"),
+            "cafe": cat(10, cap=4000, basis="지정 커피 10%"),
+            "general": cat(10, cap=4000, basis="학원·서점·병원 10%"),
+            "fuel": cat(10, cap=4000, basis="지정 주유 10%"),
+        },
+    },
+    # ── KB국민카드 ─────────────────────────────────────────────────────────
+    "굿데이카드": {
+        "weight": 0.25,
+        "tags": ["전월 30/60/120만", "영역별 이용액 한도", "주유 리터당 60원"],
+        "summary": "주유 3.5%·통신·교통 10%·음식·커피 10% · 영역 한도",
+        "conditional": {
+            "fuel": cat(3.5, cap=7000, basis="주유 리터당 60원(1,700원/L, 월 이용액 20만/40만)"),
+            "telecom": cat(10, cap=3000, basis="통신 10%(월 이용액 3만)"),
+            "transit": cat(10, cap=5000, basis="버스·지하철·택시 10%(월 이용액 5만)"),
+            "dining": cat(10, cap=5000, basis="음식점·커피·편의점·약국 10%(2구간↑)"),
+            "cafe": cat(10, cap=5000, basis="커피전문점 10%"),
+            "cvs": cat(10, cap=5000, basis="편의점 10%"),
+            "general": cat(10, cap=5000, basis="학원·스포츠센터 10%(2구간 기준, 5천)"),
+        },
+    },
+    "KB국민 My WE:SH 카드": {
+        "weight": 0.2,
+        "tags": ["전월 40만↑", "KB Pay 결제만", "영역별 5천"],
+        "summary": "KB Pay·음식점·편의점 10%·통신/OTT 30% · 영역별 5천",
+        "conditional": {
+            "general": cat(10, group="wesh-pay", group_cap=5000, basis="KB Pay 국내 가맹점 10%(건당 2,500)"),
+            "dining": cat(10, group="wesh-food", group_cap=5000, basis="음식점 10%(건당 2,500)"),
+            "cvs": cat(10, group="wesh-food", group_cap=5000, basis="GS25·CU 오프라인 10%"),
+            "telecom": cat(10, group="wesh-tel", group_cap=5000, basis="통신 자동납부 10%+OTT 30% 통합"),
+            "subscription": cat(30, group="wesh-tel", group_cap=5000, basis="OTT 공식 정기결제 30%"),
+            "delivery": cat(5, group="wesh-pick", group_cap=5000, basis="선택팩: 배달·커피 5%"),
+        },
+    },
+    "KB NEED Pay 카드": {
+        "weight": 0.2,
+        "tags": ["간편결제 택1", "건당 한도", "전월 40/80만"],
+        "summary": "KB Pay 15%·타 페이 10%·구독 30%·해외 2%",
+        "conditional": {
+            "general": cat(10, group="needpay", group_cap=10000, basis="선택 간편결제 10~15%(건당 2~3천)"),
+            "online": cat(10, group="needpay", group_cap=10000, basis="간편결제 온라인 10~15%"),
+            "subscription": cat(30, cap=5000, basis="디지털콘텐츠·멤버십 30%(건당 3천)"),
+            "dept": cat(5, cap=5000, basis="온라인 패션몰 5%"),
+            "overseas": cat(10, cap=3000, basis="AI구독·인앱·해외 10%(월 3천)"),
+        },
+    },
+    "KB YOU Prime 카드": {
+        "weight": 0.2,
+        "tags": ["일상팩/가족팩 택1", "KB Pay 결제", "3구간 5~10천"],
+        "summary": "팩별 6영역 5~10% · 영역별 5천",
+        "conditional": {
+            "fuel": cat(10, cap=5000, basis="일상팩: 주유·충전 10%"),
+            "delivery": cat(10, cap=5000, basis="일상팩: 배달 10%(KB Pay)"),
+            "telecom": cat(10, cap=5000, basis="일상팩: 통신·보험·앱스토어 10%"),
+            "online": cat(5, cap=5000, basis="온라인쇼핑 5%(KB Pay)"),
+            "cvs": cat(5, cap=5000, basis="편의점 5%"),
+            "general": cat(5, cap=5000, basis="취미·자기관리·학원 5%"),
+            "rent": cat(10, cap=5000, basis="가족팩: 관리비·가스·보험 10%"),
+            "mart": cat(5, cap=5000, basis="가족팩: 대형마트 5%(건당 5만↑)"),
+            "cafe": cat(5, cap=5000, basis="가족팩: 카페 5%"),
+        },
+    },
+    "KB YOU Wish 카드": {
+        "weight": 0.2,
+        "tags": ["전월 40만↑", "KB Pay 결제", "영역별 5천"],
+        "summary": "KB Pay·음식점 10%·통신/OTT 30% · 영역별 5천",
+        "conditional": {
+            "general": cat(10, group="wish-pay", group_cap=5000, basis="KB Pay 국내 10%(건당 2,500)"),
+            "dining": cat(10, group="wish-food", group_cap=5000, basis="음식점 10%"),
+            "cvs": cat(10, group="wish-food", group_cap=5000, basis="GS25·CU 오프라인 10%"),
+            "telecom": cat(10, group="wish-tel", group_cap=5000, basis="통신 10%+OTT 30% 통합"),
+            "subscription": cat(30, group="wish-tel", group_cap=5000, basis="OTT 정기결제 30%"),
+            "delivery": cat(5, group="wish-pick", group_cap=5000, basis="위시 픽: 배달·커피 5%"),
+        },
+    },
+    "K-패스카드": {
+        "weight": 0.25,
+        "tags": ["모두의카드 표기", "교통 10%", "월 1.5만"],
+        "summary": "교통 10%·생활서비스 5%+KB Pay 5% · 월 1.5만",
+        "conditional": {
+            "transit": cat(10, cap=5000, basis="버스·지하철 10%(월 5천)"),
+            "telecom": cat(5, cap=5000, basis="생활서비스 5%(건당 1만↑)"),
+            "cafe": cat(5, cap=5000, basis="커피 업종 5%"),
+            "cvs": cat(5, cap=5000, basis="편의점 업종 5%"),
+            "general": cat(5, cap=5000, basis="약국·영화·패스트푸드 5%"),
+        },
+    },
+    "WE:SH Travel": {
+        "weight": 0.2,
+        "tags": ["KB Pay 결제만", "건당 1만 한도", "3구간 1~3만"],
+        "summary": "일상 5영역 10%·여행 5~10% · 월 1~3만",
+        "conditional": {
+            "online": cat(10, group="wesh-travel", group_cap=10000, basis="온라인쇼핑·패션 10%(KB Pay, 건당 1만)"),
+            "cafe": cat(10, group="wesh-travel", group_cap=10000, basis="커피전문점 오프라인 10%"),
+            "cvs": cat(10, group="wesh-travel", group_cap=10000, basis="편의점 오프라인 10%"),
+            "general": cat(10, group="wesh-travel-etc", group_cap=10000, basis="영화관·철도·고속버스 10%"),
+            "dept": cat(5, group="wesh-travel-etc", group_cap=10000, basis="온라인면세점 5%(KB Pay)"),
+        },
+    },
+    "쿠팡 와우카드": {
+        "weight": 0.3,
+        "tags": ["쿠팡 대상액 입력", "월 2만/2천"],
+        "summary": "쿠팡 2%(월 2만)·그 외 0.2%",
+        "conditional": {
+            "online": cat(2, cap=20000, basis="쿠팡·쿠팡이츠·쿠팡플레이 대상 결제 2%"),
+        },
+    },
+    # ── NH농협카드 ─────────────────────────────────────────────────────────
+    "별다줄카드": {
+        "removeConfirmed": ["online"],
+        "weight": 0.3,
+        "tags": ["지정 온라인몰만", "월 7천 한도"],
+        "summary": "지정 온라인몰 7% · 월 7천 한도",
+        "conditional": {
+            "online": cat(7, cap=7000, basis="쿠팡·SSG·컬리 등 지정 온라인몰 7%"),
+        },
+    },
+    "zgm 할인카드": {
+        "weight": 0.25,
+        "tags": ["전월 40만↑", "7개 생활영역", "영역 5천·통합 2만"],
+        "summary": "국내 1% 기본 + 생활 7영역 10~30% · 통합 2만",
+        "confirmed": {
+            "general": cat(1, cap=40000, basis="국내 전 가맹점 1%(일 1만·월 4만)"),
+        },
+        "conditional": {
+            "rent": cat(10, cap=5000, group="nh-life-all", group_cap=20000, basis="아파트관리비 자동납부 10%"),
+            "utility": cat(10, cap=5000, group="nh-life-all", group_cap=20000, basis="전기·도시가스 자동납부 10%"),
+            "telecom": cat(10, cap=5000, group="nh-life-all", group_cap=20000, basis="통신 자동납부 10%"),
+            "online": cat(10, cap=5000, group="nh-life-all", group_cap=20000, basis="새벽배송·오픈마켓 10%"),
+            "mart": cat(10, cap=5000, group="nh-life-all", group_cap=20000, basis="대형마트 오프라인 10%"),
+            "general": cat(10, cap=5000, group="nh-life-all", group_cap=20000, basis="보험·반려동물 10%"),
+            "subscription": cat(30, cap=5000, basis="디지털구독 30%"),
+            "overseas": cat(2, cap=40000, basis="해외 전 가맹점 2%"),
+        },
+    },
+    "zgm.play카드": {
+        "weight": 0.2,
+        "tags": ["선택형(온라인/오프라인)", "일 1회·월 2회", "월 3만"],
+        "summary": "선택 영역 10%·커피 30%·외식 20% · 월 3만",
+        "conditional": {
+            "general": cat(10, group="play-select", group_cap=5000, basis="선택형: 인앱결제·PC게임·피트니스·교통 10%"),
+            "cafe": cat(30, cap=5000, basis="커피 30%(건당 5천↑, 월 2회)"),
+            "dining": cat(20, cap=5000, basis="외식 20%(건당 5천↑, 월 2회)"),
+            "cvs": cat(5, cap=5000, basis="CU·GS25 5%"),
+            "online": cat(5, cap=5000, basis="쿠팡·티몬·서점 5%"),
+        },
+    },
+    "zgm.streaming카드": {
+        "weight": 0.2,
+        "tags": ["구독 정기결제", "가맹점별 월 1회", "월 2만"],
+        "summary": "스트리밍 50%·멤버십 7천·스타벅스 50% · 월 2만",
+        "conditional": {
+            "subscription": cat(50, cap=5000, basis="넷플릭스·웨이브·티빙 등 50%(건당 1만↑, 가맹점별 월 1회)"),
+            "general": cat(0, cap=7000, basis="네이버플러스·쿠팡와우 등 멤버십 7,000원"),
+            "cafe": cat(50, cap=5000, basis="스타벅스 사이렌오더 50%(월 2회)"),
+            "online": cat(5, cap=3000, basis="온라인 간편결제 5%(건당 2만↑, 일 1회)"),
+        },
+    },
+    "올바른 FLEX 카드": {
+        "weight": 0.2,
+        "tags": ["전월 30만↑", "일·월 횟수 제한", "영역별 5천"],
+        "summary": "커피 50%·스트리밍 20%·배달·영화·교통 5~30% · 영역 5천",
+        "conditional": {
+            "cafe": cat(50, cap=10000, basis="스타벅스 50%(일 1회·월 2회, 일 5천/월 1만)"),
+            "subscription": cat(20, cap=5000, basis="유튜브·넷플릭스·멜론 정기결제 20%"),
+            "delivery": cat(10, cap=5000, basis="배달앱 10%(건당 1.5만↑)"),
+            "general": cat(30, cap=5000, basis="영화 30%(건당 1만↑, 월 2회)"),
+            "transit": cat(7, cap=5000, basis="지하철·버스 7%"),
+            "telecom": cat(7, cap=5000, basis="통신 자동납부 7%"),
+            "online": cat(5, cap=5000, basis="쿠팡·G마켓 등 5%"),
+            "cvs": cat(5, cap=5000, basis="CU·GS25 5%"),
+        },
+    },
+    "K-패스카드(신용)": {
+        "weight": 0.2,
+        "tags": ["NH 모두의카드(신용)", "모빌리티 10%", "월 최대 3.3만"],
+        "summary": "모빌리티 10%·라이프① 5%·라이프② 10% · 월 3.3만",
+        "conditional": {
+            "transit": cat(10, group="nh-modu-mob", group_cap=10000, basis="버스·지하철·택시·철도 10%"),
+            "general": cat(10, group="nh-modu-mob", group_cap=10000, basis="렌터카·전기차충전 10%"),
+            "online": cat(5, group="nh-modu-life", group_cap=5000, basis="오픈마켓·배달앱 5%"),
+            "telecom": cat(5, group="nh-modu-life", group_cap=5000, basis="통신 자동납부 5%(월 1회)"),
+            "cafe": cat(10, cap=2000, basis="커피 10%(건당 1만↑, 월 2회·2천)"),
+            "cvs": cat(10, cap=1000, basis="편의점 10%(월 1천)"),
+        },
+    },
+    "NH 모두의카드(신용)": {
+        "weight": 0.2,
+        "tags": ["NH 모두의카드(신용)", "모빌리티 10%", "월 최대 3.3만"],
+        "summary": "모빌리티 10%·라이프① 5%·라이프② 10% · 월 3.3만",
+        "conditional": {
+            "transit": cat(10, group="nh-modu2-mob", group_cap=10000, basis="버스·지하철·택시·철도 10%"),
+            "general": cat(10, group="nh-modu2-mob", group_cap=10000, basis="렌터카·전기차충전 10%"),
+            "online": cat(5, group="nh-modu2-life", group_cap=5000, basis="오픈마켓·배달앱 5%"),
+            "telecom": cat(5, group="nh-modu2-life", group_cap=5000, basis="통신 자동납부 5%(월 1회)"),
+            "cafe": cat(10, cap=2000, basis="커피 10%(건당 1만↑, 월 2회·2천)"),
+            "cvs": cat(10, cap=1000, basis="편의점 10%(월 1천)"),
+        },
+    },
+    "zgm.일본여행중 카드": {
+        "weight": 0.25,
+        "tags": ["일본 오프라인 10%", "전월 30만↑", "연 10만P"],
+        "summary": "일본 오프라인 10%·해외 1.5%·국내 지정 1%",
+        "conditional": {
+            "overseas": cat(10, cap=100000, basis="일본 오프라인 10%(연 10만P)·그 외 해외 1.5%"),
+            "general": cat(1, cap=30000, basis="국내 지정 항공·면세·백화점·마트 1%"),
+            "online": cat(1, cap=30000, basis="국내 지정 온라인쇼핑 1%"),
+            "dept": cat(1, cap=30000, basis="국내 지정 백화점·면세 1%"),
+            "mart": cat(1, cap=30000, basis="국내 지정 마트 1%"),
+        },
+    },
+    "zgm Easy": {
+        "weight": 0.3,
+        "tags": ["무실적", "온라인 2%·오프라인 1%"],
+        "summary": "온라인 2%·오프라인 1%·해외 1% · 무실적",
+        "confirmed": {
+            "online": cat(2, unlimited=True, basis="국내 온라인 결제 2%(무실적·월 10만P 통합)"),
+        },
+        "conditional": {},
+    },
+    # ── BC·IBK·롯데 ─────────────────────────────────────────────────────────
+    "신세계 BC 바로 SEVEN FLEX": {
+        "weight": 0.2,
+        "tags": ["5영역 분산", "전월 30/60/90/120만", "영역별 1만"],
+        "summary": "5개 영역 7% · 통합 1만~5만",
+        "conditional": {
+            "dept": cat(7, group="seven-flex", group_cap=10000, basis="신세계백화점·아울렛·면세점 7%"),
+            "online": cat(7, group="seven-pay", group_cap=10000, basis="지정 온라인·간편결제 7%"),
+            "general": cat(7, group="seven-health", group_cap=10000, basis="헬스·병의원·약국 7%"),
+            "cafe": cat(7, group="seven-yummy", group_cap=10000, basis="지정 커피·편의점·제과 7%"),
+            "cvs": cat(7, group="seven-yummy", group_cap=10000, basis="CU·GS25 등 7%"),
+            "telecom": cat(7, group="seven-daily", group_cap=10000, basis="통신 자동납부 7%(월 1회)"),
+            "transit": cat(7, group="seven-daily", group_cap=10000, basis="버스·지하철·카카오T 7%"),
+            "subscription": cat(7, group="seven-daily", group_cap=10000, basis="넷플릭스·유튜브 정기결제 7%"),
+        },
+    },
+    "BC 바로 On&Off 카드": {
+        "weight": 0.2,
+        "tags": ["국내 온라인·지정 페이", "건당 1천 한도", "영역 통합 1~3.5만"],
+        "summary": "온라인·페이·식당·교통 10% · 통합 1~3.5만",
+        "conditional": {
+            "online": cat(10, group="onoff-pay", group_cap=10000, basis="국내 온라인·지정 페이 10%(건당 1천)"),
+            "dining": cat(10, group="onoff-food", group_cap=10000, basis="식당 직접 결제 10%(건당 1천)"),
+            "cafe": cat(10, group="onoff-food", group_cap=10000, basis="커피전문점 10%"),
+            "transit": cat(10, group="onoff-transit", group_cap=7000, basis="버스·지하철·카카오T 10%"),
+        },
+    },
+    "모두의카드": {
+        "weight": 0.2,
+        "tags": ["전월 30/60/100만", "통합 1~3만", "교통 7천"],
+        "summary": "교통 15%·OTT 10%·카페/편의점/통신 5% · 통합 1만",
+        "conditional": {
+            "transit": cat(15, group="bc-modu", group_cap=7000, basis="대중교통 후불 15%(통합 한도 내 7천)"),
+            "subscription": cat(10, group="bc-modu", group_cap=10000, basis="OTT 8종 10%"),
+            "cafe": cat(5, group="bc-modu", group_cap=10000, basis="카페 6종 5%(건당 3천↑)"),
+            "cvs": cat(5, group="bc-modu", group_cap=10000, basis="편의점 4종 5%(건당 5천↑)"),
+            "telecom": cat(5, group="bc-modu", group_cap=10000, basis="통신 3사 5%"),
+            "overseas": cat(3, cap=10000, basis="해외 3%(건당 USD 10↑)"),
+        },
+    },
+    "BC 바로 케이뱅크 히든카드": {
+        "weight": 0.3,
+        "tags": ["케이뱅크 계좌 필요", "건당 1만↑", "월 1만~4만"],
+        "summary": "간편결제 6%·해외 2% · 월 1만~4만",
+        "conditional": {
+            "online": cat(6, cap=10000, basis="네이버·카카오·쿠팡페이 온라인 6%(건당 1만↑, 최대 3천)"),
+            "overseas": cat(2, unlimited=True, basis="해외 Mastercard 2%(실적 무관·한도 없음)"),
+        },
+    },
+    "IBK포인트3.8 (신용)": {
+        "weight": 0.4,
+        "tags": ["해외 5%", "월 1.5만 한도"],
+        "summary": "국내외 1.5% + 해외 5%·온라인 2%(월 한도)",
+        "conditional": {
+            "overseas": cat(5, cap=15000, basis="해외 5% 적립(월 1.5만 한도)"),
+            "online": cat(2, cap=10000, basis="쿠팡·G마켓 등 0.5% 추가 적립"),
+        },
+    },
+    "IBK포인트(신용)": {
+        "weight": 0.3,
+        "tags": ["건당 구간 0.7~1%", "월 5만 한도"],
+        "summary": "건당 금액 구간 0.7~1% 적립 · 월 5만",
+        "conditional": {},
+    },
+    "I-ALL": {
+        "weight": 0.3,
+        "tags": ["전월 50만↑", "특화 영역 5~30%"],
+        "summary": "기본 0.5% + 특화 5~30% · 전월 50만",
+        "conditional": {
+            "online": cat(5, cap=30000, basis="온라인쇼핑 5%(전월 50만↑)"),
+            "fuel": cat(5, cap=30000, basis="주유 5%"),
+            "subscription": cat(30, cap=30000, basis="멤버십·구독 30%"),
+        },
+    },
+    "K-패스 (신용)": {
+        "weight": 0.2,
+        "tags": ["건당 100/200원", "일·월 횟수", "교통 1만"],
+        "summary": "교통 건당 100~200원·일반교통 5%·통신 3%",
+        "conditional": {
+            "transit": cat(10, cap=10000, basis="대중교통 평일 100원·주말 200원(월 1만)"),
+            "general": cat(5, cap=5000, basis="일반교통(철도·고속·택시) 5%(월 5천)"),
+            "telecom": cat(3, cap=1200, basis="통신 3%(월 1,200원)"),
+        },
+    },
+    "LOCA 365 카드": {
+        "weight": 0.2,
+        "tags": ["건당 2만↑", "7대 업종", "영역별 5천"],
+        "summary": "7대 생활업종 10%·스트리밍 1,500원 · 영역별 5천",
+        "conditional": {
+            "rent": cat(10, cap=5000, basis="아파트관리비 10%"),
+            "utility": cat(10, cap=5000, basis="공과금 10%"),
+            "telecom": cat(10, cap=5000, basis="통신 10%(월 1회)"),
+            "transit": cat(10, cap=5000, basis="대중교통 10%"),
+            "general": cat(10, cap=5000, basis="보험료·학습지 10%"),
+            "delivery": cat(10, cap=5000, basis="배달앱 10%"),
+            "subscription": cat(0, cap=1500, basis="스트리밍 1,500원 정액"),
+        },
+    },
+    "LOCA LIKIT Eat": {
+        "weight": 0.3,
+        "tags": ["전월 40만↑", "4영역 통합 1.3만"],
+        "summary": "음식점·배달·커피·멤버십 60% · 통합 1.3만",
+        "conditional": {
+            "dining": cat(60, group="loca-eat", group_cap=13000, basis="등록 음식점 60%"),
+            "delivery": cat(60, group="loca-eat", group_cap=13000, basis="배달앱 60%"),
+            "cafe": cat(60, group="loca-eat", group_cap=13000, basis="지정 커피 60%"),
+            "subscription": cat(60, group="loca-eat", group_cap=13000, basis="멤버십 60%"),
+        },
+    },
+    "LOCA LIKIT Play": {
+        "weight": 0.3,
+        "tags": ["전월 40만↑", "4영역 통합 1.3만"],
+        "summary": "주유·영화·스트리밍·멤버십 60% · 통합 1.3만",
+        "conditional": {
+            "fuel": cat(60, group="loca-play", group_cap=13000, basis="주유 60%(LPG 제외)"),
+            "general": cat(60, group="loca-play", group_cap=13000, basis="영화 60%"),
+            "subscription": cat(60, group="loca-play", group_cap=13000, basis="스트리밍·멤버십 60%"),
+        },
+    },
+    "디지로카 London": {
+        "weight": 0.4,
+        "tags": ["즉시결제·Weekly 조건", "추가 1%"],
+        "summary": "기본 0.7% + 즉시결제/Weekly 1% 추가",
+        "conditional": {
+            "general": cat(1.7, unlimited=True, basis="즉시결제 또는 Weekly 자동결제 전액 출금 시 총 1.7%"),
+        },
+    },
+}
+
+# 이름 변경: 2026-12-10 공식 페이지 기준 상품명
+RENAMES = {
+    "K-패스 삼성카드": ("모두의카드 삼성카드", "AAP1830"),
+}
+
+
+def layer_for(name):
+    return LAYERS.get(name)
+
+
+def condition_tags(name):
+    spec = LAYERS.get(name) or {}
+    return spec.get("tags") or []
+
+
+def condition_summary(name, has_conditional):
+    spec = LAYERS.get(name) or {}
+    if spec.get("summary"):
+        return spec["summary"]
+    return "조건부 추가 혜택 있음" if has_conditional else "조건 없음"
+
+
+def weight_for(name):
+    spec = LAYERS.get(name) or {}
+    return spec.get("weight", 0.3)

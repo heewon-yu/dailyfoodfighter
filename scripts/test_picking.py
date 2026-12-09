@@ -209,6 +209,39 @@ def main() -> int:
                     bad.append((c["name"], "nan"))
     check("전체 후보 × 3시나리오 오류 0건", not bad, str(bad[:3]))
 
+    print("\n[8] 확정/조건부 2층 구조·정렬 기준")
+    from build_picking import layer_eval
+    from picking_basic_projection import project
+    projected = [project(c) for c in cards]
+    layers = {c["name"]: layer_eval(c, EXAMPLE) for c in projected}
+    check("118장 모두 확정·조건부 최대·보수적 기대값 산출", len(layers) == 118)
+    bad_layer = []
+    for c in projected:
+        lay = layers[c["name"]]
+        total = sum(EXAMPLE.values())
+        if not (0 <= lay["confirmedMonthly"] <= lay["conditionalMaxMonthly"] <= total):
+            bad_layer.append((c["name"], lay))
+        if not (lay["confirmedMonthly"] <= lay["conservativeMonthly"] <= lay["conditionalMaxMonthly"]):
+            bad_layer.append((c["name"], "conservative range", lay))
+    check("확정 ≤ 보수적 기대값 ≤ 조건부 최대 ≤ 총사용액", not bad_layer, str(bad_layer[:2]))
+    check("모든 카드에 1줄 조건 요약", all(c.get("conditionSummary") for c in projected))
+    super_lay = layers["카드의정석2 SUPER"]
+    check("SUPER는 조건 없는 확정 혜택(확정=최대)", super_lay["confirmedMonthly"] == super_lay["conditionalMaxMonthly"] == 24600,
+          str(super_lay))
+    if "알파벳카드S" in layers:
+        s_lay = layers["알파벳카드S"]
+        check("알파벳카드S는 지정 가맹점 조건부(확정 0)", s_lay["confirmedMonthly"] == 0 and s_lay["conditionalMaxMonthly"] > 0, str(s_lay))
+    simple = card(projected, "삼성 iD SIMPLE 카드")
+    check("iD SIMPLE 관리비·공과금 업종 제거", "rent" not in simple["cats"] and "utility" not in simple["cats"])
+    check("Air One 연회비 해외겸용 51,000원", card(projected, "신한카드 Air One")["annualFee"] == 51000)
+    check("WE:SH Travel 연회비 실물 25,000원", card(projected, "WE:SH Travel")["annualFee"] == 25000)
+    check("K-패스 삼성카드 → 모두의카드 삼성카드 개명", {"모두의카드 삼성카드"} <= {c["name"] for c in projected})
+    check("NH 모두의카드(신용) 표기", {"NH 모두의카드(신용)"} <= {c["name"] for c in projected})
+    check("전월실적 충족 가정 기본 카드가 TOP에 노출", max(layers.values(), key=lambda x: x["conservativeMonthly"])["conservativeMonthly"] > 0)
+    by_cons = sorted(projected, key=lambda c: -layers[c["name"]]["conservativeMonthly"])
+    by_max = sorted(projected, key=lambda c: -layers[c["name"]]["conditionalMaxMonthly"])
+    check("보수적 기대값순과 최대 혜택순 정렬이 구분됨", [c["name"] for c in by_cons][:5] != [c["name"] for c in by_max][:5])
+
     print()
     if FAILED:
         print(f"FAILED {len(FAILED)}: {FAILED}")

@@ -1,7 +1,7 @@
 """Public aggregate-only projection of the issuer-audited card catalog."""
 from copy import deepcopy
 
-MILE_WON = 10
+MILE_WON = 15
 HOTEL_POINT_WON = {"Hyatt": 24, "Marriott": 9.5, "Hilton": 5.4, "IHG": 8.1}
 HOTEL_RULES = {
     "samsung-bonvoy-prestige-aap1908": "Marriott",
@@ -64,11 +64,8 @@ def project(card):
     component_rules = card.get("components", [])
     card["components"] = [p for p in component_rules if not p.get("subset") and "추가 마일리지" not in p["label"]
                           and "해외 우대분" not in p["label"]]
-    for p in card["components"]:
-        if "마일" in p["label"] and p["value"] == 15:
-            p["value"] = MILE_WON
     if rule:
-        card["officialNote"] = card["officialNote"].replace("1마일=15원", "1마일=10원").replace("1마일은 비교용 15원", "1마일은 비교용 10원")
+        card["officialNote"] = card["officialNote"]
         card["benefits"] = [card["officialNote"]]
     if rule and not card["components"]:
         selectors = BASE_GROUPS.get(rule["id"], "").split()
@@ -121,7 +118,7 @@ def project(card):
     if rule and rule["id"] in HOTEL_RULES:
         chain = HOTEL_RULES[rule["id"]]
         card["benefits"] = [f"호텔 포인트 1P={HOTEL_POINT_WON[chain]:g}원 비교 추정 · 고정 현금가 아님"]
-    card["reviewOnly"] = not bool(card["cats"] or card["components"])
+    card["reviewOnly"] = not bool(card["cats"] or card["components"] or card.get("condCats"))
     card["basicStatus"] = "no_base" if card["benefitStatus"] == "verified_no_base" else (
         "unavailable" if card["reviewOnly"] else "modeled")
     return card

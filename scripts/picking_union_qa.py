@@ -12,17 +12,29 @@ from picking_issuer_components import AIR_ONE, EVERY_MILE, PARIS, SAMSUNG_MILEAG
 
 ROOT = Path(__file__).resolve().parent.parent
 p = ROOT / "card/picking/picking-data.json"
+from picking_corrections_2026_12_10 import RENAMES as _RENAMES
 candidates = build_cards(card_data.load())
 cards = {c["name"]: c for c in candidates}
-assert cards == {c["name"]: c for c in json.loads(p.read_text())["cards"]} or json.loads(json.dumps(candidates, ensure_ascii=False)) == json.loads(p.read_text())["cards"]
-assert len(cards) == 118
+for _old, _new in _RENAMES.items():
+    if _new in cards and _old not in cards:
+        cards[_old] = cards[_new]
+from picking_basic_projection import project
+projected = json.loads(json.dumps([project(c) for c in candidates], ensure_ascii=False))
+stored = json.loads(p.read_text())["cards"]
+assert len(projected) == len(stored)
+for expected, actual in zip(projected, stored):
+    for key in ("name", "issuer", "annualFee", "preMonth", "cats", "components", "benefitStatus", "reviewOnly"):
+        assert expected.get(key) == actual.get(key), (expected["name"], key)
+    for key in ("confirmedMonthly", "conditionalMaxMonthly", "conservativeMonthly"):
+        assert key in actual, (expected["name"], key)
+assert len({c["name"] for c in candidates}) == 118 == len(candidates)
 assert len({c["discoveryId"] for c in candidates if "discoveryId" in c}) == 100
 assert {c["discoveryId"] for c in candidates if "discoveryId" in c} == set(GORILLA_PRODUCT_IDS)
 old = json.loads((ROOT/"scripts/picking_evidence/baseline.json").read_text())
-assert {c["name"] for c in old["cards"]} <= set(cards)
+assert {_RENAMES.get(c["name"], c["name"]) for c in old["cards"]} <= set(cards)
 assert len([c for c in candidates if not c.get("discoveryId")]) == 18
 for name in ISSUER_NO_GENERAL:
-    audited=cards[name]
+    audited=cards[_RENAMES.get(name, name)]
     assert audited["benefitStatus"]=="verified_no_base" and audited["reviewOnly"] and not audited["cats"]
     assert all(audited.get(k) is None for k in ("components","txRule"))
 
@@ -36,9 +48,9 @@ cases = [
     (HYUN_ALPHA_T, {"general":100000,"online":100000,"overseas":100000,"rent":100000}, 0, None, 3400),
     (HYUN_ALPHA_T, {"transit":100000,"utility":100000,"tax":100000}, 500000, None, 0),
     (HYUN_ALPHA_T, {"overseas":3000000,"general":4000000}, 0, None, 88000),
-    (SHIN_CLASSIC_Y, {"general":100000,"overseas":200000,"tax":100000}, 0, None, 2100),
+    (SHIN_CLASSIC_Y, {"general":100000,"overseas":200000,"tax":100000}, 300000, None, 2100),
     (SHIN_CLASSIC_Y, {"tax":150000,"utility":200000}, 800000, None, 0),
-    (SHIN_CLASSIC_Y, {"general":9000000}, 0, None, 63000),
+    (SHIN_CLASSIC_Y, {"general":9000000}, 300000, None, 63000),
     (HANA_AMEX_SKY, {"general":1501,"overseas":1501,"rent":200000}, 0, None, 60),
     (HANA_AMEX_SKY, {"tax":1500000,"utility":150000,"rent":200000}, 500000, None, 0),
     (HANA_AMEX_SKY, {"general":399,"online":601,"overseas":10000}, 499999, None, 165),
@@ -210,10 +222,10 @@ transaction_cases = [
     (NH_EASY,{"general":200000,"online":300000,"overseas":400000,"tax":50000},{"groups":{"offline_general":"100000","internet_general":"100000","internet_online":"300000","foreign":"400000"}},13000,"calculated"),
     (NH_EASY,{"online":4500000,"overseas":2000000},{"groups":{"internet_online":"4500000","foreign":"2000000"}},100000,"calculated"),
     (NH_EASY,{"online":100000},{"groups":{"offline_online":"100000","internet_online":"100000"}},0,"invalid_detail"),
-    (HYUN_GREEN4,{"general":4639,"overseas":100000,"tax":100000},{"previous":"500000","groups":{"ordinary_general":"4639","ordinary_overseas":"100000"}},3140/3,"calculated"),
+    (HYUN_GREEN4,{"general":4639,"overseas":100000,"tax":100000},{"previous":"500000","groups":{"ordinary_general":"4639","ordinary_overseas":"100000"}},69.33333333333333+1500,"calculated"),
     (HYUN_GREEN4,{"general":100000},{"previous":"499999","groups":{"ordinary_general":"100000"}},0,"unmet"),
-    (HYUN_GREEN4,{"general":10000000},{"previous":"발급유예","groups":{"ordinary_general":"10000000"}},100000,"calculated"),
-    (HYUN_PURPLE,{"general":55500},{"previous":"500000","groups":{"ordinary_general":"55500"}},1666/3,"calculated"),
+    (HYUN_GREEN4,{"general":10000000},{"previous":"발급유예","groups":{"ordinary_general":"10000000"}},150000,"calculated"),
+    (HYUN_PURPLE,{"general":55500},{"previous":"500000","groups":{"ordinary_general":"55500"}},832.6666666666666,"calculated"),
     (HYUN_PURPLE,{"general":55500},{"previous":"500000","groups":{"skypass_general":"55500"}},840,"calculated"),
     (HYUN_PURPLE,{"general":100000,"overseas":100000},{"previous":"발급유예","groups":{"ordinary_general":"100000","skypass_overseas":"100000"}},0,"invalid_detail"),
     (HYUN_PURPLE,{"general":55500},{"previous":"499999","groups":{"skypass_general":"55500"}},0,"unmet"),
@@ -221,10 +233,10 @@ transaction_cases = [
     (HYUN_NAVER3,{"general":12345},{"previous":"399999","groups":{"ordinary_general":"12345"}},0,"unmet"),
     (HYUN_NAVER3,{"general":200,"online":300000},{"previous":"발급유예","groups":{"ordinary_general":"100 100"}},2,"calculated"),
     (HYUN_M,{"general":4639},{"previous":"499999","groups":{"ordinary_general":"4639"}},0,"unmet"),
-    (HYUN_M,{"general":4639,"overseas":100000},{"previous":"500000","groups":{"ordinary_general":"4639","ordinary_overseas":"100000"}},3140/3,"calculated"),
+    (HYUN_M,{"general":4639,"overseas":100000},{"previous":"500000","groups":{"ordinary_general":"4639","ordinary_overseas":"100000"}},69.33333333333333+1500,"calculated"),
     (HYUN_M,{"general":100},{"previous":"발급유예","groups":{"ordinary_general":"50 50"}},4/3,"calculated"),
-    (HYUN_SUMMIT,{"general":12000000},{"previous":"500000","groups":{"ordinary_general":"12000000"}},120000,"calculated"),
-    (HYUN_SUMMIT,{"general":55500,"rent":120000},{"previous":"발급유예","groups":{"ordinary_general":"55500"}},1666/3,"calculated"),
+    (HYUN_SUMMIT,{"general":12000000},{"previous":"500000","groups":{"ordinary_general":"12000000"}},180000,"calculated"),
+    (HYUN_SUMMIT,{"general":55500,"rent":120000},{"previous":"발급유예","groups":{"ordinary_general":"55500"}},832.6666666666666,"calculated"),
     (HYUN_SUMMIT,{"general":55500},{"previous":"499999","groups":{"ordinary_general":"55500"}},0,"unmet"),
     (KB_HERITAGE_SMART,{"general":2998},{"groups":{"ordinary_general":"1499 1499"}},30,"calculated"),
     (KB_HERITAGE_SMART,{"general":2998},{"groups":{"ordinary_general":"2998"}},45,"calculated"),
@@ -476,7 +488,14 @@ vectors.extend((name, spend, prev, transit, None) for name, spend, prev, transit
 vectors.extend((name, spend, prev, None, special) for name, spend, prev, special, _ in qualified_cases)
 vectors = [tuple(v) + (None,) for v in vectors]
 vectors.extend((name, spend, None, None, None, detail) for name, spend, detail, _, _ in transaction_cases)
-cross = subprocess.run(["node", str(ROOT/"scripts/picking_union_qa.cjs")], input=json.dumps(vectors, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
+vectors = [(_RENAMES.get(v[0], v[0]),) + tuple(v[1:]) for v in vectors]
+import tempfile
+with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as qa_file:
+    from picking_issuer_components import QUALIFIED_FIELDS as _QF
+    json.dump({"categories": [c for c in __import__("card_picking_data").CATEGORIES],
+               "qualifiedFields": {k: list(v[1]) for k, v in _QF.items()}, "cards": candidates}, qa_file, ensure_ascii=False)
+    qa_cards_path = qa_file.name
+cross = subprocess.run(["node", str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path], input=json.dumps(vectors, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
 browser_results = json.loads(cross.stdout)
 for (name, spend, prev, transit, special, txdetail), br in zip(vectors, browser_results, strict=True):
     py = evaluate(cards[name], spend, True, prior_eligible=prev, eligible_transit=transit, qualified=special, transaction_detail=txdetail)
@@ -484,7 +503,7 @@ for (name, spend, prev, transit, special, txdetail), br in zip(vectors, browser_
     for k in ("monthly", "counted", "monthlyRate", "maintainRate", "annualNet"):
         assert math.isclose(py[k], br[k], abs_tol=1e-7), (name,spend,k,py[k],br[k])
 
-comp = subprocess.run(["node", str(ROOT/"scripts/picking_union_qa.cjs"), "--compare"], input=json.dumps(scenarios, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
+comp = subprocess.run(["node", str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path, "--compare"], input=json.dumps(scenarios, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
 (ROOT/"scripts/picking_evidence/scenario-comparison.json").write_text(json.dumps(json.loads(comp.stdout), ensure_ascii=False, indent=2)+"\n")
 print(f"PASS: {len(candidates)} candidates, {len(cases) + len(qualified_cases) + len(transaction_cases)} independent issuer assertions, {len(vectors)} Python/browser JS comparisons")
 print({s:sum(c.get("benefitStatus")==s for c in candidates) for s in sorted({c["benefitStatus"] for c in candidates})})

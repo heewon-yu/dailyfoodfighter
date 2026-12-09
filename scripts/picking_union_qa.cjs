@@ -3,14 +3,15 @@ const vm = require('vm');
 const assert = require('node:assert/strict');
 const vectors = JSON.parse(fs.readFileSync(0, "utf8"));
 function calculator(jsPath, jsonPath) {
-  const source = fs.readFileSync(jsPath, "utf8").split('  fetch("/card/picking/picking-data.json"')[0];
+  const source = fs.readFileSync(jsPath, "utf8").split("  fetch(")[0];
   assert(source.includes("function calc("));
   const ctx = {cfgFixture: JSON.parse(fs.readFileSync(jsonPath, "utf8"))};
   vm.createContext(ctx);
   vm.runInContext(source + "\n cfg=cfgFixture; globalThis.calculate=calc;\n})();",ctx);
   return ctx;
 }
-const stage = calculator("card/assets/picking.js", "card/picking/picking-data.json");
+const stagePath = process.argv[2] && process.argv[2][0] !== "-" ? process.argv[2] : "card/picking/picking-data.json";
+const stage = calculator("card/assets/picking.js", stagePath);
 if (process.argv.includes("--compare")) {
   const old = calculator("scripts/picking_evidence/baseline.js", "scripts/picking_evidence/baseline.json");
   const release = calculator("scripts/picking_evidence/first-release.js", "scripts/picking_evidence/first-release.json");
