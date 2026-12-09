@@ -370,26 +370,11 @@
     });
   }
 
-  function voucherBlock(r) {
-    if (!(r.voucher || r.voucherNote || (r.voucherItems || []).length)) return '<div class="wide"><dt>바우처·숙박권·포인트</dt><dd><span class="pick-note">해당 없음 — 할인·적립 중심 카드</span></dd></div>';
-    var head = r.voucher
-      ? '<b>' + won(r.voucher) + '</b> <span class="pick-note">· ' + (r.voucherVariable ? "변동 가치(숙박권·포인트)" : "정액 바우처") + ' · 연 1회 기준</span>'
-      : '<b>금액 미확인</b> <span class="pick-note">· 카드사 공지 확인</span>';
-    var note = r.voucherNote ? '<span class="pick-sheet__vnote">' + esc(r.voucherNote) + '</span>' : "";
-    var items = "";
-    if ((r.voucherItems || []).length) {
-      items = '<ul class="pick-sheet__vitems">' + r.voucherItems.map(function (x) {
-        return '<li>' + esc(x.item) + ' — ' + won(x.value) + ' <span class="pick-note">(' + esc(x.basis) + ')</span></li>';
-      }).join("") + '</ul>';
-    }
-    return '<div class="wide"><dt>바우처·숙박권·포인트</dt><dd>' + head + note + items + '</dd></div>';
-  }
-
   /* 카드 1장당 1개 통합 장표 — 정적 페이지(scripts/build_picking.py)와 같은 구성 */
   function sheetHtml(rows) {
     var html = '<h3>계산 결과 — ' + (sortMode === 'max' ? '최대 혜택' : '확정 혜택') + ' TOP 5</h3>';
     rows.forEach(function (r, i) {
-      var pros = (r.benefits || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") || '<li>확인된 핵심 혜택 문구가 없습니다.</li>';
+      var pros = (r.benefits || []).filter(function(b) { return !/바우처|숙박권|기프트|상품권 제공/.test(b); }).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") || '<li>확인된 핵심 혜택 문구가 없습니다.</li>';
       var outs = (r.perfOut || [])[0] || "카드사 상품설명서 확인 필요";
       var disc = r.preMonth === 0 ? "실적 조건이 없는 카드입니다."
         : (r.discountCounts === false ? "실적 제외 — 할인받은 이용금액 전체가 전월실적에서 빠집니다."
@@ -397,7 +382,8 @@
       var countedNote = [];
       if ((r.perfExcluded || []).length) countedNote.push('제외 ' + r.perfExcluded.length + '개 항목');
       if (r.disc) countedNote.push('할인 대상 항목 ' + won(r.disc) + ' 보수적 차감');
-      var gainRows = (r.rows || []).filter(function (x) { return x.gain > 0; }).map(function (x) {
+      var evidence = sortMode === "max" ? r.layers.maxRows : r.layers.confirmedRows;
+      var gainRows = evidence.filter(function (x) { return x.gain > 0; }).map(function (x) {
         return '<li>' + esc(x.label) + ' · 대상액 ' + won(x.spend) + ' → ' + won(x.gain)
           + (x.groupCap != null ? ' <span class="pick-note">(통합 월 한도 ' + won(x.groupCap) + ' 배분)</span>'
             : x.cap == null ? '' : ' <span class="pick-note">(월 한도 ' + won(x.cap) + (x.assumed ? ' 가정' : '') + ')</span>')
@@ -418,7 +404,6 @@
         + '<div><dt>월 혜택</dt><dd><b>' + won(shown) + '</b> <span class="pick-note">· 연 ' + won(shown * 12) + '</span></dd></div>'
         + '<div><dt>연 환산 혜택</dt><dd>' + won(shown * 12) + '</dd></div>'
         + '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
-        + voucherBlock(r)
         + '</dl><div class="pick-sheet__cols">'
         + '<div class="pick-sheet__pros"><h4>장점</h4><ul>' + pros + '</ul></div>'
         + '<div class="pick-sheet__cons"><h4>유의사항</h4><ul>'
@@ -444,11 +429,18 @@
     Object.keys(card).forEach(function (k) { base[k] = card[k]; });
     base.cats = confCats;
     delete base.txRule;
-    var confirmed = calc(base, spends, {}, {}, null, null, null, null).monthly;
+    var baseResult = calc(base, spends, {}, {}, null, null, null, null);
+    var confirmed = baseResult.monthly;
+    var maxRows = baseResult.rows;
     var cond = {};
     Object.keys(card.condCats || {}).forEach(function(k) {
       var rule = card.condCats[k];
-      if (n(spends[k]) >= (rule.minimumSpend || 0)) cond[k] = rule;
+      if (n(spends[k]) < (rule.minimumSpend || 0)) return;
+      var rate = rule.rate;
+      if (rule.spendTiers) rule.spendTiers.forEach(function(tier) {
+        if (n(spends[k]) >= tier[0]) rate = tier[1];
+      });
+      cond[k] = Object.assign({}, rule, {rate: rate});
     });
     var maximum = confirmed;
     if (Object.keys(cond).length) {
@@ -462,14 +454,34 @@
         }
       });
       var alternativeBase = Object.assign({}, base, {basicCurrentMin: 0});
-      var residual = !card.basicCurrentMin || confirmed > 0 ? calc(alternativeBase, remaining, {}, {}).monthly : 0;
-      maximum = Math.max(confirmed, residual + chosen.reduce(function(sum, row) {return sum + row.gain;}, 0));
+      var residual = !card.basicCurrentMin || confirmed > 0 ? calc(alternativeBase, remaining, {}, {}) : {monthly: 0, rows: []};
+      var alternative = residual.monthly + chosen.reduce(function(sum, row) {return sum + row.gain;}, 0);
+      if (alternative > confirmed) {
+        maximum = alternative;
+        maxRows = residual.rows.concat(chosen);
+      }
+    }
+    if (card.maximumMileage) {
+      var miles = card.maximumMileage;
+      var mileSpend = miles.keys.reduce(function(sum, k) { return sum + n(spends[k]); }, 0);
+      var mileGain = Math.min(miles.capMiles, Math.floor(mileSpend / 1000 + .5)) * cfg.mileWon;
+      maximum += mileGain;
+      maxRows = maxRows.concat([{label: "해외·국내 면세점 추가 마일", spend: mileSpend, gain: mileGain,
+        cap: miles.capMiles * cfg.mileWon, basis: "월 합계 천원 단위 반올림"}]);
+    }
+    if (card.maximumCap != null && maximum > card.maximumCap) {
+      var scale = card.maximumCap / maximum;
+      maxRows = maxRows.map(function(row) {
+        return Object.assign({}, row, {gain: row.gain * scale, groupCap: card.maximumCap});
+      });
+      maximum = card.maximumCap;
     }
     var total = cfg.categories.reduce(function(sum, c) {return sum + n(spends[c.key]);}, 0);
     var rate = function (monthly) { return total ? monthly / total * 100 : 0; };
     return { confirmed: confirmed, max: maximum,
              gap: maximum - confirmed, confirmedRate: rate(confirmed), maxRate: rate(maximum),
-             summary: card.conditionSummary || (maximum > confirmed ? "조건부 추가 혜택" : "조건 없음") };
+             confirmedRows: baseResult.rows, maxRows: maxRows,
+             summary: card.conditionSummary || "현재 반영된 추가 산식 없음" };
   }
 
   var sortMode = "confirmed";
@@ -625,7 +637,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=14", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=15", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

@@ -61,7 +61,7 @@
 
 - 카드별 `unconfirmedFields`(예: 신규 발급 중단·변경 예정, 발급 채널 프로모션)은 `stage2-99/ALL_118_CARDS_REPORT.json`에 남아 있으며 화면 순위에는 영향을 주지 않는다.
 - 연 바우처·숙박권처럼 실제 사용 가치가 사람마다 다른 항목은 자동 합산하지 않고 '내 카드 직접 계산'에서 입력받는다(기존 정책).
-- IBK포인트(신용)의 건당 구간(0.7~1%)처럼 거래 건별 금액이 필요한 혜택은 월 합계 모델에서 확정 기본율만 반영한다.
+- 거래 단위 구간 할인은 확정층의 기본율과 최대층을 분리한다. 최대층은 같은 업종의 적격 소비를 한 건에 결제할 수 있다고 가정하되, 서로 다른 업종 합계를 한 건으로 합산하지 않는다.
 
 ## 6. 갱신 가이드 (다음 카드 업데이트 때)
 
@@ -94,3 +94,10 @@ PATH=/workspace/.tools/node/bin:$PATH node scripts/test_picking_parity.js
 - 확정 혜택순이 기본이다. 최대 혜택순에서는 조건 충족을 가정한 추정치로 카드 순위·월 금액·피킹률을 동시에 갱신한다. 월 합계만으로는 실제 결제건별 자격·횟수·승인순서를 알 수 없으므로 카드사 실제 청구액을 보장하지 않는다.
 - **중복 및 한도:** 쿠팡 와우카드의 쿠팡 내 2%와 쿠팡 외 0.2%는 같은 거래에 합산하지 않고, 조건 적용 한도를 넘는 잔여액의 기본 적립을 구분한다. 신한 Air One과 IBK포인트3.8은 공식적으로 추가 적립이므로 기본과 별도 한도를 함께 적용한다. iD SIMPLE의 1%는 월 합계가 최소 건당 기준에도 못 미치면 적용하지 않는다.
 - **전수 검산:** 118장 × 69개 입력 = 8,142건에서 확정·최대 금액, 비율 분모, 연회비 변경 불변성 및 Python/JS 일치를 확인했다. 별도 카드사 예상금액 383건과 1,209개 교차 검사, Jekyll 및 375px·1440px 필터 전환도 통과했다. 공식 조건을 다시 확인한 수정은 [쿠팡 와우](https://news.coupang.com/archives/64440/), [신한 Air One](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html), [IBK포인트3.8](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347) 및 [삼성 iD SIMPLE](https://www.samsungcard.com/personal/card/showroom/UHPPCA0212M0.jsp) 등에서 확인했다.
+
+## 9. 조건부 최대 금액 및 결과 화면 후속 검수
+
+- 화면의 ‘혜택 있음’과 구판의 기본 혜택 기준 집계를 없앴다. 최대 순위는 카드별 월 혜택 금액을 총사용액으로 나눈 값으로 결정하며, 펼침 목록은 선택한 순위의 금액 산출 근거를 표시한다. 카드 비교 결과의 바우처·숙박권 안내는 모든 카드에서 제거했다. 직접 계산기는 별도 기능으로 유지한다.
+- 새로 확인해 최대 산식에 반영한 8장: [디지로카 Las Vegas](https://m.lottecard.co.kr/app/LPCDXAA_V020.lc)(건당 구간, 월 10만원), [IBK포인트(신용)](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347)(건당 구간, 월 5만P), [zgm Easy](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635)(국내 온라인 2%, 월 10만P), [I-Mileage](https://www.bccard.com/app/card/view/common/CreditCardMain.do?gdsno=103401&mbkNo=003)(월 별도 합계 반올림 및 추가 2천 마일), [삼성 & MILEAGE PLATINUM](https://www.americanexpress.com/ko-kr/network/credit-cards/samsung/and-mileage-platinum-card.html)(지정 업종 특별 적립), [현대 대한항공카드](https://www.hyundaicard.com/koreanair/pc/html/hub_kal1.html) 060·120·the First Edition2(해외 및 확인 가능한 지정 업종).
+- 118장 중 추가 최대 산식 98장, 현재 추가 산식 없는 비교 카드 20장. 예시 소비에서는 79장 최대 혜택이 확정 혜택보다 높았다. 이는 전체 118장의 모든 공식 부가혜택을 재확인했다는 뜻이 아니다. 기본층과 같아진 카드를 ‘추가 혜택 없음’으로 단정하지 않는다. 16개 입력으로 별도 구분되지 않는 대한항공 원화 직판 항공권, 일부 특급호텔·골프, 미확인 실적별·가맹점별 조건은 검토 대상으로 남겨 둔다.
+- 전수 회귀는 118장 × 77개 입력(9,086건)에서 계산·비율·연회비 불변과 Python/브라우저 일치성을 비교한다. 실제 브라우저에서 표시하는 세부 금액 합계도 해당 층의 월 혜택과 대조한다. 두 모드 모두 연회비·바우처·신규 발급 캐시백을 비교 피킹률에 반영하지 않는다.

@@ -808,6 +808,59 @@ LAYERS = {
     },
 }
 
+# 공식 상품 안내로 수치와 한도를 다시 확인한 최대 적립·할인 규칙.
+STANDARD_KEYS = ("telecom", "cafe", "cvs", "subscription", "dining", "delivery",
+                 "online", "mart", "dept", "fuel", "general", "overseas")
+
+
+def whole_transaction_tiers(tiers, reason):
+    # 한 건의 총액이 속한 구간을 적용한다. 업종 간 금액은 한 결제로 합치지 않는다.
+    return {key: {**cat(tiers[0][1], basis=reason, unlimited=True),
+                  "spendTiers": tiers} for key in STANDARD_KEYS}
+
+
+LAYERS.update({
+    "디지로카 Las Vegas": {
+        "summary": "국내외 건당 0.5~2% · 10/30/50만원 구간 · 월 통합 10만원",
+        "maximumCap": 100_000,
+        "conditional": whole_transaction_tiers([[0, .5], [100_000, 1], [300_000, 1.5],
+                                                  [500_000, 2]], "국내외 적격 결제 건당 할인율"),
+    },
+    "IBK포인트(신용)": {
+        "summary": "국내외 건당 0.6~3.3% · 10/30/70/100만원 구간 · 월 통합 5만P",
+        "maximumCap": 50_000,
+        "conditional": whole_transaction_tiers([[0, .6], [100_000, .8], [300_000, 1.1],
+                                                  [700_000, 2.2], [1_000_000, 3.3]], "적격 결제 건당 적립률"),
+    },
+    "zgm Easy": {
+        "summary": "국내 온라인 2%·나머지 적격 결제 1% · 월 통합 10만P",
+        "maximumCap": 100_000,
+        "conditional": {key: cat(2, unlimited=True, basis="NH 업종코드상 국내 온라인")
+                        for key in ("online", "delivery", "subscription")},
+    },
+    "I-Mileage (대한항공)": {
+        "summary": "해외·국내 면세점 1천원당 1마일 추가 · 추가 통합 월 2천 마일",
+        "maximumMileage": {"keys": ["overseas", "general"], "capMiles": 2_000},
+    },
+    "삼성카드 & MILEAGE PLATINUM (스카이패스)": {
+        "summary": "지정 백화점·주유·커피·편의점·택시 1천원당 2마일 · 특별 월 2천 마일",
+        "conditional": {key: cat(2, group="samsung-skypass", group_cap=20_000,
+                                 basis="삼성카드 지정 특별적립 가맹점")
+                        for key in ("dept", "fuel", "cafe", "cvs", "general")},
+    },
+    "대한항공카드 the First Edition2": {
+        "summary": "외화 해외·국내 지정 업종 1천원당 3마일 · 각각 월 6천 마일",
+        "conditional": {
+            "overseas": cat(3, cap=60_000, basis="외화 결제 해외 가맹점"),
+            "dept": cat(3, group="first-domestic", group_cap=60_000, basis="국내 지정 백화점"),
+        },
+    },
+    **{name: {"summary": "외화 결제 해외 1천원당 2마일 · 월 4천 마일 한도",
+              "conditional": {"overseas": cat(2, cap=40_000, basis="외화 결제 해외 가맹점")}}
+       for name in ("대한항공카드 060", "대한항공카드 120")},
+})
+
+
 # 이름 변경: 2026-12-10 공식 페이지 기준 상품명
 RENAMES = {
     "K-패스 삼성카드": ("모두의카드 삼성카드", "AAP1830"),
@@ -823,8 +876,14 @@ def condition_tags(name):
     return spec.get("tags") or []
 
 
-def condition_summary(name, has_conditional):
+def condition_summary(name, rules, labels):
     spec = LAYERS.get(name) or {}
     if spec.get("summary"):
         return spec["summary"]
-    return "조건부 추가 혜택 있음" if has_conditional else "조건 없음"
+    if not rules:
+        return "현재 반영된 추가 산식 없음"
+    # 요약이 없는 규칙도 단순 '혜택 있음' 대신 계산에 쓰는 업종·율을 보여준다.
+    ordered = sorted(rules.items(), key=lambda item: -item[1]["rate"])
+    items = [f'{labels[key]} {rule["rate"]:.3g}%' for key, rule in ordered[:3]]
+    remaining = len(ordered) - len(items)
+    return " · ".join(items) + (f" 외 {remaining}개 업종" if remaining else "") + " (조건 충족 시)"

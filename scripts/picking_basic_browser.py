@@ -28,6 +28,8 @@ with sync_playwright() as runner:
         maximum.click()
         assert maximum.get_attribute("aria-pressed")=="true"
         assert "최대 혜택" in page.locator("#pick-live > h3").inner_text()
+        assert "바우처·숙박권·포인트" not in page.locator("#pick-live").inner_text()
+        assert "바우처·숙박권·포인트" not in page.locator("#pick-static").text_content()
         max_titles=page.locator("#pick-live .pick-sheet h3").all_text_contents()
         assert max_titles!=static
         assert page.locator("#pick-live .pick-sheet__rate b").all_text_contents()!=rates

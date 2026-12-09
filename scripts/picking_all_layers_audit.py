@@ -17,6 +17,7 @@ for c in cards:
 scenarios = [{}, b.EXAMPLE, {"general":100_000,"overseas":1_000_000}]
 scenarios += [{c["key"]:amount} for c in b.CATEGORIES for amount in (1, 99_999, 100_000, 10_000_000)]
 scenarios += [{c["key"]:v for c in b.CATEGORIES} for v in (150_000, 1_000_000)]
+scenarios += [{"general": a} for a in (299_999, 300_000, 499_999, 500_000, 699_999, 700_000, 999_999, 1_000_000)]
 vectors = []
 for c in cards:
     other_fee = deepcopy(c)
@@ -43,6 +44,22 @@ check("IBK포인트3.8 (신용)", {"overseas":500_000}, 7_500, 22_500)
 check("삼성 iD SIMPLE 카드", {"general":99_999}, 699.993, 699.993)
 check("삼성 iD SIMPLE 카드", {"general":100_000}, 700, 1000)
 
+check("디지로카 Las Vegas", {"general":500_000}, 2500, 10000)
+check("디지로카 Las Vegas", {"general":300_000, "overseas":300_000}, 1500, 9000)
+check("디지로카 Las Vegas", {"general":6_000_000, "overseas":6_000_000}, 30000, 100000)
+check("IBK포인트(신용)", {"general":700_000}, 4200, 15400)
+check("IBK포인트(신용)", {"general":1_000_000}, 6000, 33000)
+check("IBK포인트(신용)", {"general":2_000_000, "dept":2_000_000}, 24000, 50000)
+check("zgm Easy", {"online":100_000, "overseas":100_000}, 2000, 3000)
+check("zgm Easy", {"online":6_000_000, "overseas":2_000_000}, 80000, 100000)
+check("I-Mileage (대한항공)", {"overseas":3_000_000}, 30000, 50000)
+check("I-Mileage (대한항공)", {"overseas":1499}, 10, 20)
+check("I-Mileage (대한항공)", {"overseas":1500}, 20, 40)
+check("삼성카드 & MILEAGE PLATINUM (스카이패스)", {"fuel":100_000,"cafe":100_000}, 2000, 4000)
+check("대한항공카드 060", {"overseas":3_000_000}, 30000, 50000)
+check("대한항공카드 120", {"overseas":100_000}, 1000, 2000)
+check("대한항공카드 the First Edition2", {"overseas":100_000,"dept":100_000}, 2000, 6000)
+
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));
@@ -53,6 +70,9 @@ vm.runInContext(src+'\n cfg=cfgFixture; globalThis.layerCalc=layerCalc;\n})();',
 const vs=JSON.parse(fs.readFileSync(0,'utf8'));
 for(const [name,spend,...expected] of vs) {
  const r=ctx.layerCalc(cards.get(name),spend);
+ const sum=(rows)=>rows.reduce((total,row)=>total+row.gain,0);
+ assert(Math.abs(sum(r.confirmedRows)-r.confirmed)<1e-6);
+ assert(Math.abs(sum(r.maxRows)-r.max)<1e-6, JSON.stringify([name,spend,r]));
  const observed=[r.confirmed,r.max,r.confirmedRate,r.maxRate];
  for(let i=0;i<4;i++) assert(Math.abs(observed[i]-expected[i])<1e-6,JSON.stringify([name,spend,observed,expected]));
 }

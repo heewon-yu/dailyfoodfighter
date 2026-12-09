@@ -310,11 +310,57 @@
    "knownTransit": false,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "dept": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "삼성카드 지정 특별적립 가맹점",
+     "capAssumed": false,
+     "group": "samsung-skypass",
+     "groupCap": 20000
+    },
+    "fuel": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "삼성카드 지정 특별적립 가맹점",
+     "capAssumed": false,
+     "group": "samsung-skypass",
+     "groupCap": 20000
+    },
+    "cafe": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "삼성카드 지정 특별적립 가맹점",
+     "capAssumed": false,
+     "group": "samsung-skypass",
+     "groupCap": 20000
+    },
+    "cvs": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "삼성카드 지정 특별적립 가맹점",
+     "capAssumed": false,
+     "group": "samsung-skypass",
+     "groupCap": 20000
+    },
+    "general": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "삼성카드 지정 특별적립 가맹점",
+     "capAssumed": false,
+     "group": "samsung-skypass",
+     "groupCap": 20000
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "지정 백화점·주유·커피·편의점·택시 1천원당 2마일 · 특별 월 2천 마일",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -322,17 +368,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
+    "conditionalMaxMonthly": 16800.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 1.1125827814569536,
+    "conditionSummary": "지정 백화점·주유·커피·편의점·택시 1천원당 2마일 · 특별 월 2천 마일",
+    "conditionGap": 5100.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
+   "conditionalMaxMonthly": 16800.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
-   "conditionGap": 0.0
+   "conditionalRate": 1.1125827814569536,
+   "conditionGap": 5100.0
   },
   {
    "name": "신한카드 Air One",
@@ -560,7 +606,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [
@@ -594,7 +640,7 @@
     "conditionalMaxMonthly": 7800,
     "confirmedRate": 0.5165562913907286,
     "conditionalRate": 0.5165562913907286,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 7800,
@@ -860,7 +906,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.1% · 카페 0.1% · 편의점 0.1% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -872,7 +918,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.1% · 카페 0.1% · 편의점 0.1% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
@@ -1016,7 +1062,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [
@@ -1049,7 +1095,7 @@
     "conditionalMaxMonthly": 11115.0,
     "confirmedRate": 0.7360927152317881,
     "conditionalRate": 0.7360927152317881,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11115.0,
@@ -1309,7 +1355,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.133% · 카페 0.133% · 편의점 0.133% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -1321,7 +1367,7 @@
     "conditionalMaxMonthly": 14820.0,
     "confirmedRate": 0.9814569536423842,
     "conditionalRate": 0.9814569536423842,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.133% · 카페 0.133% · 편의점 0.133% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 14820.0,
@@ -1581,7 +1627,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 0.267% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -1593,7 +1639,7 @@
     "conditionalMaxMonthly": 8424.000000000002,
     "confirmedRate": 0.5578807947019868,
     "conditionalRate": 0.5578807947019868,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 0.267% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 8424.000000000002,
@@ -1868,7 +1914,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 10개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -1880,7 +1926,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 10개 업종 (조건 충족 시)",
     "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
@@ -1951,7 +1997,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "basicStatus": "modeled",
@@ -1960,7 +2006,7 @@
     "conditionalMaxMonthly": 5850.0,
     "confirmedRate": 0.38741721854304634,
     "conditionalRate": 0.38741721854304634,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
@@ -2209,7 +2255,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "basicStatus": "modeled",
@@ -2218,7 +2264,7 @@
     "conditionalMaxMonthly": 8190.0,
     "confirmedRate": 0.5423841059602649,
     "conditionalRate": 0.5423841059602649,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 8190.0,
@@ -2274,7 +2320,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "hanamoney",
@@ -2285,7 +2331,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.814569536423841,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 12300.0,
@@ -3759,7 +3805,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -3770,7 +3816,7 @@
     "conditionalMaxMonthly": 24600.0,
     "confirmedRate": 1.629139072847682,
     "conditionalRate": 1.629139072847682,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 24600.0,
@@ -3943,7 +3989,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -3954,7 +4000,7 @@
     "conditionalMaxMonthly": 14760.0,
     "confirmedRate": 0.9774834437086093,
     "conditionalRate": 0.9774834437086093,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 14760.0,
@@ -4494,7 +4540,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -4505,7 +4551,7 @@
     "conditionalMaxMonthly": 9360.0,
     "confirmedRate": 0.6198675496688743,
     "conditionalRate": 0.6198675496688743,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 9360.0,
@@ -4573,7 +4619,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 1.3% (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -4583,7 +4629,7 @@
     "conditionalMaxMonthly": 0.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.0,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 1.3% (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 0.0,
@@ -5328,7 +5374,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -5340,7 +5386,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
@@ -5595,7 +5641,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -5607,7 +5653,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
@@ -5862,7 +5908,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -5874,7 +5920,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
@@ -6119,7 +6165,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [
@@ -6155,7 +6201,7 @@
     "conditionalMaxMonthly": 9670,
     "confirmedRate": 0.6403973509933775,
     "conditionalRate": 0.6403973509933775,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 9670,
@@ -6940,7 +6986,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -6951,7 +6997,7 @@
     "conditionalMaxMonthly": 9840.0,
     "confirmedRate": 0.6516556291390728,
     "conditionalRate": 0.6516556291390728,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 9840.0,
@@ -7126,7 +7172,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7137,7 +7183,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.814569536423841,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 12300.0,
@@ -7478,7 +7524,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7489,7 +7535,7 @@
     "conditionalMaxMonthly": 14040.0,
     "confirmedRate": 0.9298013245033112,
     "conditionalRate": 0.9298013245033112,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 14040.0,
@@ -7664,7 +7710,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7675,7 +7721,7 @@
     "conditionalMaxMonthly": 18450.0,
     "confirmedRate": 1.2218543046357615,
     "conditionalRate": 1.2218543046357615,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 18450.0,
@@ -7937,7 +7983,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 2% · 통신·인터넷 0.7% · 카페 0.7% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7947,7 +7993,7 @@
     "conditionalMaxMonthly": 8190.0,
     "confirmedRate": 0.5423841059602649,
     "conditionalRate": 0.5423841059602649,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 2% · 통신·인터넷 0.7% · 카페 0.7% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 8190.0,
@@ -8590,7 +8636,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -8602,7 +8648,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
@@ -9150,7 +9196,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 10개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -9162,7 +9208,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 10개 업종 (조건 충족 시)",
     "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
@@ -9226,7 +9272,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 2% (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -9236,7 +9282,7 @@
     "conditionalMaxMonthly": 0.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.0,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 2% (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 0.0,
@@ -9480,7 +9526,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.5% · 카페 0.5% · 편의점 0.5% 외 8개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -9490,7 +9536,7 @@
     "conditionalMaxMonthly": 5850.0,
     "confirmedRate": 0.38741721854304634,
     "conditionalRate": 0.38741721854304634,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.5% · 카페 0.5% · 편의점 0.5% 외 8개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
@@ -9837,7 +9883,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "myshinhan",
@@ -9848,7 +9894,7 @@
     "conditionalMaxMonthly": 5850.0,
     "confirmedRate": 0.38741721854304634,
     "conditionalRate": 0.38741721854304634,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
@@ -9936,7 +9982,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
    "pointUnit": "myshinhan",
@@ -9947,7 +9993,7 @@
     "conditionalMaxMonthly": 5450.0,
     "confirmedRate": 0.3609271523178808,
     "conditionalRate": 0.3609271523178808,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 5450.0,
@@ -10425,7 +10471,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.5% · 대중교통 0.5% · 카페 0.5% 외 10개 업종 (조건 충족 시)",
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
    "components": [],
@@ -10437,7 +10483,7 @@
     "conditionalMaxMonthly": 6150.0,
     "confirmedRate": 0.38741721854304634,
     "conditionalRate": 0.4072847682119205,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.5% · 대중교통 0.5% · 카페 0.5% 외 10개 업종 (조건 충족 시)",
     "conditionGap": 300.0
    },
    "confirmedMonthly": 5850.0,
@@ -10494,27 +10540,353 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_conditional",
-   "condCats": {},
+   "condCats": {
+    "telecom": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "cafe": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "cvs": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "subscription": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "dining": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "delivery": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "online": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "mart": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "dept": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "fuel": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "general": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    },
+    "overseas": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내외 적격 결제 건당 할인율",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.5
+      ],
+      [
+       100000,
+       1
+      ],
+      [
+       300000,
+       1.5
+      ],
+      [
+       500000,
+       2
+      ]
+     ]
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "국내외 건당 0.5~2% · 10/30/50만원 구간 · 월 통합 10만원",
+   "maximumCap": 100000,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850.0,
-    "conditionalMaxMonthly": 5850.0,
+    "conditionalMaxMonthly": 12100.0,
     "confirmedRate": 0.38741721854304634,
-    "conditionalRate": 0.38741721854304634,
-    "conditionSummary": "조건 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 0.8013245033112583,
+    "conditionSummary": "국내외 건당 0.5~2% · 10/30/50만원 구간 · 월 통합 10만원",
+    "conditionGap": 6250.0
    },
    "confirmedMonthly": 5850.0,
-   "conditionalMaxMonthly": 5850.0,
+   "conditionalMaxMonthly": 12100.0,
    "confirmedRate": 0.38741721854304634,
-   "conditionalRate": 0.38741721854304634,
-   "conditionGap": 0.0
+   "conditionalRate": 0.8013245033112583,
+   "conditionGap": 6250.0
   },
   {
    "discoveryRank": 43,
@@ -10680,11 +11052,29 @@
    "knownTransit": false,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "overseas": {
+     "rate": 3,
+     "cap": 60000,
+     "assumedCap": null,
+     "basis": "외화 결제 해외 가맹점",
+     "capAssumed": false,
+     "group": null
+    },
+    "dept": {
+     "rate": 3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 지정 백화점",
+     "capAssumed": false,
+     "group": "first-domestic",
+     "groupCap": 60000
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "외화 해외·국내 지정 업종 1천원당 3마일 · 각각 월 6천 마일",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -10695,7 +11085,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "외화 해외·국내 지정 업종 1천원당 3마일 · 각각 월 6천 마일",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
@@ -10881,11 +11271,20 @@
    "knownTransit": false,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "overseas": {
+     "rate": 2,
+     "cap": 40000,
+     "assumedCap": null,
+     "basis": "외화 결제 해외 가맹점",
+     "capAssumed": false,
+     "group": null
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "외화 결제 해외 1천원당 2마일 · 월 4천 마일 한도",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -10896,7 +11295,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "외화 결제 해외 1천원당 2마일 · 월 4천 마일 한도",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
@@ -11211,11 +11610,20 @@
    "knownTransit": false,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "overseas": {
+     "rate": 2,
+     "cap": 40000,
+     "assumedCap": null,
+     "basis": "외화 결제 해외 가맹점",
+     "capAssumed": false,
+     "group": null
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "외화 결제 해외 1천원당 2마일 · 월 4천 마일 한도",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -11226,7 +11634,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "외화 결제 해외 1천원당 2마일 · 월 4천 마일 한도",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
@@ -11580,7 +11988,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "hanamoney",
@@ -11591,7 +11999,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.814569536423841,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 12300.0,
@@ -11766,7 +12174,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -11777,7 +12185,7 @@
     "conditionalMaxMonthly": 11700,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 11700,
@@ -11976,7 +12384,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 3% · 아파트관리비 1.2% · 공과금(전기·가스·수도) 1.2% 외 13개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -11988,7 +12396,7 @@
     "conditionalMaxMonthly": 18120.0,
     "confirmedRate": 0.0,
     "conditionalRate": 1.2,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 3% · 아파트관리비 1.2% · 공과금(전기·가스·수도) 1.2% 외 13개 업종 (조건 충족 시)",
     "conditionGap": 18120.0
    },
    "confirmedMonthly": 0.0,
@@ -12354,7 +12762,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 2% · 통신·인터넷 1% · 대중교통 1% 외 10개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -12366,7 +12774,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 2% · 통신·인터넷 1% · 대중교통 1% 외 10개 업종 (조건 충족 시)",
     "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
@@ -12616,14 +13024,385 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "verifiedOn": "2026-12-08",
    "benefitStatus": "verified_conditional",
-   "condCats": {},
+   "condCats": {
+    "telecom": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "cafe": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "cvs": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "subscription": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "dining": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "delivery": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "online": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "mart": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "dept": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "fuel": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "general": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    },
+    "overseas": {
+     "rate": 0.6,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 결제 건당 적립률",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true,
+     "spendTiers": [
+      [
+       0,
+       0.6
+      ],
+      [
+       100000,
+       0.8
+      ],
+      [
+       300000,
+       1.1
+      ],
+      [
+       700000,
+       2.2
+      ],
+      [
+       1000000,
+       3.3
+      ]
+     ]
+    }
+   },
    "confCats": {},
    "condExcluded": [],
-   "conditionTags": [
-    "건당 구간 0.7~1%",
-    "월 5만 한도"
-   ],
-   "conditionSummary": "건당 금액 구간 0.7~1% 적립 · 월 5만",
+   "conditionTags": [],
+   "conditionSummary": "국내외 건당 0.6~3.3% · 10/30/70/100만원 구간 · 월 통합 5만P",
+   "maximumCap": 50000,
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -12632,17 +13411,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 7020.0,
-    "conditionalMaxMonthly": 7020.0,
+    "conditionalMaxMonthly": 9820.0,
     "confirmedRate": 0.4649006622516556,
-    "conditionalRate": 0.4649006622516556,
-    "conditionSummary": "건당 금액 구간 0.7~1% 적립 · 월 5만",
-    "conditionGap": 0.0
+    "conditionalRate": 0.6503311258278146,
+    "conditionSummary": "국내외 건당 0.6~3.3% · 10/30/70/100만원 구간 · 월 통합 5만P",
+    "conditionGap": 2800.0
    },
    "confirmedMonthly": 7020.0,
-   "conditionalMaxMonthly": 7020.0,
+   "conditionalMaxMonthly": 9820.0,
    "confirmedRate": 0.4649006622516556,
-   "conditionalRate": 0.4649006622516556,
-   "conditionGap": 0.0
+   "conditionalRate": 0.6503311258278146,
+   "conditionGap": 2800.0
   },
   {
    "discoveryRank": 63,
@@ -12979,24 +13758,40 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "verifiedOn": "2026-12-08",
    "benefitStatus": "verified_conditional",
-   "condCats": {},
-   "confCats": {
+   "condCats": {
     "online": {
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "국내 온라인 결제 2%(무실적·월 10만P 통합)",
+     "basis": "NH 업종코드상 국내 온라인",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "NH 업종코드상 국내 온라인",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "NH 업종코드상 국내 온라인",
      "capAssumed": false,
      "group": null,
      "unlimited": true
     }
    },
+   "confCats": {},
    "condExcluded": [],
-   "conditionTags": [
-    "무실적",
-    "온라인 2%·오프라인 1%"
-   ],
-   "conditionSummary": "온라인 2%·오프라인 1%·해외 1% · 무실적",
+   "conditionTags": [],
+   "conditionSummary": "국내 온라인 2%·나머지 적격 결제 1% · 월 통합 10만P",
+   "maximumCap": 100000,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -13004,18 +13799,18 @@
    "pointConversion": "NH포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 13200.0,
-    "conditionalMaxMonthly": 13200.0,
-    "confirmedRate": 0.8741721854304637,
-    "conditionalRate": 0.8741721854304637,
-    "conditionSummary": "온라인 2%·오프라인 1%·해외 1% · 무실적",
-    "conditionGap": 0.0
+    "confirmedMonthly": 11700.0,
+    "conditionalMaxMonthly": 14000.0,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.9271523178807948,
+    "conditionSummary": "국내 온라인 2%·나머지 적격 결제 1% · 월 통합 10만P",
+    "conditionGap": 2300.0
    },
-   "confirmedMonthly": 13200.0,
-   "conditionalMaxMonthly": 13200.0,
-   "confirmedRate": 0.8741721854304637,
-   "conditionalRate": 0.8741721854304637,
-   "conditionGap": 0.0
+   "confirmedMonthly": 11700.0,
+   "conditionalMaxMonthly": 14000.0,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.9271523178807948,
+   "conditionGap": 2300.0
   },
   {
    "discoveryRank": 66,
@@ -13320,7 +14115,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [
@@ -13354,7 +14149,7 @@
     "conditionalMaxMonthly": 7800,
     "confirmedRate": 0.5165562913907286,
     "conditionalRate": 0.5165562913907286,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 7800,
@@ -13625,7 +14420,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -13637,7 +14432,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
@@ -13899,7 +14694,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 0.5% · 카페 0.5% · 편의점 0.5% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -13911,7 +14706,7 @@
     "conditionalMaxMonthly": 5850.0,
     "confirmedRate": 0.38741721854304634,
     "conditionalRate": 0.38741721854304634,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 0.5% · 카페 0.5% · 편의점 0.5% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
@@ -14440,7 +15235,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "basicStatus": "modeled",
@@ -14449,7 +15244,7 @@
     "conditionalMaxMonthly": 8190.0,
     "confirmedRate": 0.5423841059602649,
     "conditionalRate": 0.5423841059602649,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 8190.0,
@@ -15105,7 +15900,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 0.533% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -15117,7 +15912,7 @@
     "conditionalMaxMonthly": 8424.000000000002,
     "confirmedRate": 0.5578807947019868,
     "conditionalRate": 0.5578807947019868,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 0.533% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 8424.000000000002,
@@ -15406,7 +16201,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "아파트관리비 1% · 통신·인터넷 1% · 대중교통 1% 외 11개 업종 (조건 충족 시)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -15418,7 +16213,7 @@
     "conditionalMaxMonthly": 14300.0,
     "confirmedRate": 0.7258278145695365,
     "conditionalRate": 0.9470198675496689,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "아파트관리비 1% · 통신·인터넷 1% · 대중교통 1% 외 11개 업종 (조건 충족 시)",
     "conditionGap": 3340.0
    },
    "confirmedMonthly": 10960.0,
@@ -16069,7 +16864,14 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "해외·국내 면세점 1천원당 1마일 추가 · 추가 통합 월 2천 마일",
+   "maximumMileage": {
+    "keys": [
+     "overseas",
+     "general"
+    ],
+    "capMiles": 2000
+   },
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [
@@ -16100,17 +16902,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
-    "conditionalMaxMonthly": 11700,
+    "conditionalMaxMonthly": 14700,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionalRate": 0.9735099337748344,
+    "conditionSummary": "해외·국내 면세점 1천원당 1마일 추가 · 추가 통합 월 2천 마일",
+    "conditionGap": 3000
    },
    "confirmedMonthly": 11700,
-   "conditionalMaxMonthly": 11700,
+   "conditionalMaxMonthly": 14700,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
-   "conditionGap": 0
+   "conditionalRate": 0.9735099337748344,
+   "conditionGap": 3000
   },
   {
    "discoveryRank": 89,
@@ -16582,7 +17384,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "해외결제 1.5% · 통신·인터넷 1.2% · 카페 1.2% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -16594,7 +17396,7 @@
     "conditionalMaxMonthly": 14040.0,
     "confirmedRate": 0.9298013245033112,
     "conditionalRate": 0.9298013245033112,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "해외결제 1.5% · 통신·인터넷 1.2% · 카페 1.2% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 14040.0,
@@ -16959,7 +17761,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건부 추가 혜택 있음",
+   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -16971,7 +17773,7 @@
     "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "조건부 추가 혜택 있음",
+    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
     "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
@@ -17326,7 +18128,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "조건 없음",
+   "conditionSummary": "현재 반영된 추가 산식 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "woori",
@@ -17337,7 +18139,7 @@
     "conditionalMaxMonthly": 11700.0,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "조건 없음",
+    "conditionSummary": "현재 반영된 추가 산식 없음",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
