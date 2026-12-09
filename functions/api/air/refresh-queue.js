@@ -28,11 +28,32 @@ import { isoToMs, sinceIso } from '../../_shared/time.js';
  *     (워커가 꺼지거나 크롤 도중 죽었을 때 큐가 막히지 않도록). 회수 사유는 error_msg 에 남긴다.
  *   · 토큰 비교는 길이와 무관하게 전체 바이트를 비교한다(조기 종료 없음).
  *
+ * 인출 순서 (claim · peek 공통, 2026-12-09)
+ *   1) 30분 이상 대기한 요청이 먼저 — 기아(starvation) 방지.
+ *      requested_at 이 (지금 − 30분) 이하이면 0, 아니면 1.
+ *      기준 시각은 UTC ISO 문자열로 바인딩한다. requested_at 은 모두 `toISOString()`(UTC·Z)으로
+ *      저장되므로(등록·자동 재큐 모두) 같은 폭의 문자열 비교가 곧 시간 비교다.
+ *   2) 그다음 일등석을 실제로 운영하는 노선 — LAX·ORD·LHR·CDG·BOS(양방향).
+ *      2026-12-09 스냅숏(a18592173ef9c99e, 78개 파일)에서 cabin='first' & status='available'
+ *      행이 있는 방향이 이 5개 목적지(양방향 9개 방향)뿐이고 나머지는 일등석이 전부 unknown 이다.
+ *   3) 같은 그룹 안에서는 오래된 요청 순(FIFO) — requested_at ASC, id ASC.
+ *   요청 횟수 카운터는 두지 않는다(스키마 변경 없음). 응답 형식은 바꾸지 않는다(워커 의존).
+ *
  * 스키마: 같은 폴더 schema.sql (테이블 air_refresh_queue)
  */
 
 const PROGRAM = 'KE_SKYPASS';
 const STALE_PROCESSING_MINUTES = 30;
+/** 이 시간(분) 이상 기다린 요청은 노선과 무관하게 먼저 처리한다(기아 방지). */
+const STARVATION_MINUTES = 30;
+/**
+ * 일등석을 실제로 운영하는 노선(목적지 기준, 양방향 적용).
+ * 최신 스냅숏 air/data/preview/snapshots/a18592173ef9c99e 의 78개 파일에서
+ * cabin='first' && status='available' 행이 존재한 목적지가 이 5곳이다(양방향 9개 방향).
+ * 나머지 노선은 일등석 행이 전부 unknown 이라 뒤로 둔다.
+ * 코드 안의 상수이며 사용자 입력이 아니므로 SQL 리터럴로 넣는다(바인딩 순서 어긋남 없음).
+ */
+const FIRST_CLASS_DESTINATIONS = ['LAX', 'ORD', 'LHR', 'CDG', 'BOS'];
 const CLAIM_ATTEMPTS = 3;
 const MAX_RETRY_ATTEMPTS = 3;
 const REPORT_STATUSES = new Set(['done', 'failed']);
@@ -40,6 +61,23 @@ const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
 
 function authorized(request, env) {
   return authorizeBearer(request, env, ['AIR_INGEST_TOKEN']);
+}
+
+const FIRST_CLASS_SET_SQL = FIRST_CLASS_DESTINATIONS.filter(code => /^[A-Z]{3}$/.test(code))
+  .map(code => `'${code}'`)
+  .join(', ');
+
+/**
+ * 인출·미리보기 공용 ORDER BY. 바인딩은 기준 시각 1개뿐이라 순서가 어긋날 수 없다.
+ * @param {string} starvationCutoff (지금 − 30분) UTC ISO 문자열
+ */
+function claimOrderSql(starvationCutoff) {
+  return {
+    sql: `ORDER BY CASE WHEN requested_at <= ? THEN 0 ELSE 1 END ASC,
+              CASE WHEN destination IN (${FIRST_CLASS_SET_SQL}) OR origin IN (${FIRST_CLASS_SET_SQL}) THEN 0 ELSE 1 END ASC,
+              requested_at ASC, id ASC`,
+    params: [starvationCutoff]
+  };
 }
 
 function itemOf(row) {
@@ -173,14 +211,15 @@ export async function onRequestGet({ request, env }) {
 
   try {
     if (peek) {
+      const order = claimOrderSql(sinceIso(STARVATION_MINUTES));
       const { results } = await db
         .prepare(
           `SELECT * FROM air_refresh_queue
             WHERE status = 'pending'
-            ORDER BY requested_at ASC, id ASC
+            ${order.sql}
             LIMIT ?`
         )
-        .bind(limit)
+        .bind(...order.params, limit)
         .all();
       return json({
         ok: true,
@@ -194,14 +233,16 @@ export async function onRequestGet({ request, env }) {
     const staleRecovered = await recoverStale(db);
     await prunePendingQueue(db);
 
+    const order = claimOrderSql(sinceIso(STARVATION_MINUTES));
     for (let attempt = 0; attempt < CLAIM_ATTEMPTS; attempt += 1) {
       const candidate = await db
         .prepare(
           `SELECT * FROM air_refresh_queue
             WHERE status = 'pending'
-            ORDER BY requested_at ASC, id ASC
+            ${order.sql}
             LIMIT 1`
         )
+        .bind(...order.params)
         .first();
 
       if (!candidate) {

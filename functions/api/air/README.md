@@ -51,7 +51,7 @@ Authorization: Bearer $AIR_INGEST_TOKEN
 
 ## 재조회 요청 큐 (`air_refresh_queue`)
 
-웹에서 **최근 24시간 안에 확인하지 않은** 노선-월을 조회하면 그 노선-월만 집 PC 수집기가 다시 조회하도록 요청을 쌓는 큐입니다.
+웹에서 **최근 12시간 안에 확인하지 않은** 노선-월을 조회하면 그 노선-월만 집 PC 수집기가 다시 조회하도록 요청을 쌓는 큐입니다.
 테이블·인덱스는 `schema.sql`(부분 유니크 인덱스 `idx_air_refresh_queue_active`)에 있습니다.
 
 ### 요청 (공개 — `/air/` 프론트가 호출)
@@ -66,7 +66,7 @@ POST /api/air/refresh-request
 | status | 뜻 |
 |---|---|
 | `queued` | 새 요청을 큐에 넣었다 |
-| `fresh_enough` | 그 노선-월을 최근 24시간 안에 확인했다(수집 `collected_at` 또는 성공 조회 `finished_at`) — 넣지 않고 최근 결과를 보여 준다 |
+| `fresh_enough` | 그 노선-월을 최근 12시간 안에 확인했다(수집 `collected_at` 또는 성공 조회 `finished_at`) — 넣지 않고 최근 결과를 보여 준다 |
 | `deduped` | 같은 노선-월이 이미 pending/processing — 새로 넣지 않았다 |
 | `failed_cooldown` | 30분 안에 실패한 요청이 있다 — `retry_after_seconds` 뒤에 다시 |
 
@@ -75,8 +75,9 @@ GET /api/air/refresh-request?origin=ICN&destination=ORD&month=2026-12
 ```
 
 프론트 상태 배지용 공개 조회. `{ ok, status:"none|pending|processing|done|failed", item, fresh, queue }`.
-`fresh` 는 `{ rows, collected_at, hours, fresh, fresh_policy:"rolling_24h", fresh_date, today }` 이고
-`fresh.fresh` 가 true 면 최근 24시간 안에 확인한 노선-월입니다. `queue.daily_limit`·`requester_limit` 는 `null`(상한 폐지).
+`fresh` 는 `{ rows, collected_at, hours, fresh, fresh_policy:"rolling_12h", fresh_date, today }` 이고
+`fresh.fresh` 가 true 면 최근 12시간 안에 확인한 노선-월입니다. `queue.daily_limit`·`requester_limit` 는 `null`(상한 폐지).
+`queue.requested_24h` 는 최근 24시간 동안 들어온 요청 수(상태 배지용 통계)이며 신선도 기준과는 별개입니다.
 
 ### 워커 (집 PC 전용 — `Authorization: Bearer $AIR_INGEST_TOKEN`)
 
@@ -87,6 +88,11 @@ POST /api/air/refresh-queue            # { "id":12, "status":"done"|"failed", "e
 ```
 
 - 응답의 `fresh` 가 `true` 면 워커는 브라우저를 열지 않고 바로 `done` 을 보고해도 됩니다.
+- **인출 순서(2026-12-09, claim·peek 동일)** — ① 30분 이상 기다린 요청 먼저(기아 방지)
+  ② 그다음 일등석을 운영하는 노선(LAX·ORD·LHR·CDG·BOS, 양방향) ③ 같은 그룹 안에서는 오래된 요청 순(FIFO).
+  순서는 전적으로 서버가 정한다 — **워커(집 아이맥) 코드는 바꿀 필요가 없다.**
+  같은 노선-월 중복은 부분 유니크 인덱스로 pending/processing 1건만 유지되고(`deduped`),
+  처리 후 12시간 안의 재요청은 `fresh_enough` 로 큐에 들어가지 않습니다.
 - 30분 넘게 `processing` 인 행은 다음 `GET` 에서 자동으로 `pending` 으로 돌아옵니다(`stale_recovered`).
 - 토큰이 없으면 `401`, 틀리면 `403`, `AIR_INGEST_TOKEN` 미설정이면 `503`(fail‑closed).
 

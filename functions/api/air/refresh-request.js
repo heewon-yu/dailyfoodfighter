@@ -85,7 +85,7 @@ async function queueSummary(db) {
     pending: pending && Number.isFinite(pending.n) ? pending.n : 0,
     processing: processing && Number.isFinite(processing.n) ? processing.n : 0,
     requested_24h: requested && Number.isFinite(requested.n) ? requested.n : 0,
-    // 일일 상한은 폐지(rolling 24시간 정책이 대신한다). 필드는 호환용으로 남긴다.
+    // 일일 상한은 폐지(rolling 12시간 정책이 대신한다). 필드는 호환용으로 남긴다.
     daily_limit: null,
     requester_limit: null,
     fresh_policy: FRESH_POLICY

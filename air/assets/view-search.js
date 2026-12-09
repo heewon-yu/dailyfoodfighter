@@ -460,7 +460,7 @@
     state.page = Math.min(Math.max(1, state.page), pages);
     const pageRows = sorted.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
 
-    /* 이 노선-월을 최근 24시간 안에 확인하지 않았으면 조용히 재조회를 요청하고 상태를 보여 준다. */
+    /* 이 노선-월을 최근 12시간 안에 확인하지 않았으면 조용히 재조회를 요청하고 상태를 보여 준다. */
     const scope = refreshScope(payload.rows);
     const refresh = scope
       ? Air.refreshBar({ origin: scope.origin, destination: scope.destination,
