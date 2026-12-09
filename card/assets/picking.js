@@ -52,6 +52,7 @@
       var units = (part.capSpend == null ? subtotal : Math.min(subtotal, part.capSpend)) / part.unit;
       if (part.rounding === "half_up") units = Math.floor(units + 0.5);
       if (part.rounding === "ceil") units = Math.ceil(units);
+      if (part.rounding === "floor") units = Math.floor(units);
       var limit = part.capUnits;
       (part.capTiers || []).forEach(function (tier) { if (counted >= tier[0]) limit = tier[1]; });
       var cap = part.capSpend != null ? part.capSpend / part.unit * value : limit == null ? (part.capWon == null ? null : part.capWon) : Math.round(limit * value * 1e8) / 1e8;
@@ -324,7 +325,8 @@
     }
     var counted = Math.max(0, total - excluded - disc);
     if (priorEligible != null) counted = n(priorEligible);
-    if (card.components) {
+    if (card.basicAssumedPrior != null) counted = card.basicAssumedPrior;
+    if (card.components && card.components.length) {
       rows = componentRows(card, spends, counted, n(eligibleTransit), qualified);
       monthly = rows.reduce(function (sum, row) { return sum + row.gain; }, 0);
     }
@@ -336,7 +338,7 @@
       rows = transaction.rows;
       monthly = rows.reduce(function(sum,row){return sum+row.gain;},0);
     }
-    var met = counted >= card.preMonth;
+    var met = card.basicAssumedPrior == null ? counted >= card.preMonth : (!card.basicCurrentMin || rows.reduce(function(a,r){return a+r.spend;},0) >= card.basicCurrentMin);
     var monthlyMet = met ? monthly : 0;
     if (!met) rows.forEach(function (row) { row.gain = 0; });
     var v = voucherOf(card, ov);
@@ -402,15 +404,14 @@
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
         + '<span class="pick-sheet__rank">' + (i + 1) + '</span>'
         + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + ' · ' + (({legacy_estimate:"기존 추정",verified_base:"기본 혜택 기준",verified_conditional:"공식 조건 기반"})[r.benefitStatus] || "검증 중") + '</p></div>'
-        + '<div class="pick-sheet__rate"><b>' + r.monthlyRate.toFixed(2) + '%</b><small>월 순수 피킹률</small></div>'
+        + '<div class="pick-sheet__rate"><b>' + r.maintainRate.toFixed(2) + '%</b><small>유지 피킹률</small></div>'
         + '</header><dl class="pick-sheet__grid">'
         + '<div><dt>피킹률</dt><dd>월 순수 <b>' + r.monthlyRate.toFixed(2) + '%</b> · 유지 <b>' + r.maintainRate.toFixed(2) + '%</b> · 1년차 <b>' + r.firstRate.toFixed(2) + '%</b></dd></div>'
         + '<div><dt>연회비</dt><dd>' + (r.fee ? won(r.fee) : "없음") + '</dd></div>'
         + '<div><dt>월 혜택</dt><dd><b>' + won(r.monthly) + '</b> <span class="pick-note">· 연 ' + won(r.monthly * 12) + '</span></dd></div>'
         + '<div><dt>연 혜택</dt><dd>연 순혜택 <b>' + won(r.annualNet) + '</b> <span class="pick-note">· 월 체감 ' + won(r.monthlyNet) + '</span><br><span class="pick-note">1년차 순혜택 ' + won(r.firstNet) + '</span>'
         + (r.cashback ? '<br><span class="pick-note">1년차에 신규 캐시백 ' + won(r.cashback) + ' 포함</span>' : '') + '</dd></div>'
-        + '<div class="wide"><dt>전월실적 / 인정액</dt><dd>' + esc(r.preText || "무실적") + ' 기준 · 인정 <b>' + won(r.counted) + '</b> <b class="' + (r.met ? "ok" : "ng") + '">' + (r.met ? "충족" : "미달") + '</b>'
-        + (countedNote.length ? ' <span class="pick-note">(' + countedNote.join(' · ') + ')</span>' : '') + '</dd></div>'
+        + '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
         + voucherBlock(r)
         + '</dl><div class="pick-sheet__cols">'
         + '<div class="pick-sheet__pros"><h4>장점</h4><ul>' + pros + '</ul></div>'
@@ -433,23 +434,8 @@
     cfg.categories.forEach(function (c) { total += n(spends[c.key]); });
     var totalEl = q("pick-total");
     if (totalEl) totalEl.textContent = "월 총사용액 " + won(total);
-    function optional(id) { var el = q(id); return el && el.value.trim() !== "" ? n(el.value) : null; }
-    var prior = optional("pick-prior"), transit = optional("pick-eligible-transit"), qualified = {};
-    document.querySelectorAll("input[data-qualified]").forEach(function (field) { qualified[field.getAttribute("data-qualified")] = n(field.value); });
-    var tx = {};
-    document.querySelectorAll("[data-tx-card]").forEach(function(panel) {
-      var id = panel.getAttribute("data-tx-card"), prev = panel.querySelector("[data-tx-previous]");
-      var record = {previous:prev ? prev.value : "",groups:{},extra:{}};
-      panel.querySelectorAll("[data-tx-extra]").forEach(function(field) {
-        record.extra[field.getAttribute("data-tx-extra")] = field.value;
-      });
-      panel.querySelectorAll("[data-tx-group]").forEach(function(field) {
-        record.groups[field.getAttribute("data-tx-group")] = field.value;
-      });
-      tx[id] = record;
-    });
-    var res = cfg.cards.filter(function (c) { return !c.reviewOnly; }).map(function (c) { return calc(c, spends, ov, cb, prior, transit, qualified, c.txRule && tx[c.txRule.id]); });
-    res.sort(function (a, b) { return b.monthlyRate - a.monthlyRate || b.monthly - a.monthly || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
+    var res = cfg.cards.filter(function (c) { return !c.reviewOnly; }).map(function (c) { return calc(c, spends, ov, cb); });
+    res.sort(function (a, b) { return b.maintainRate - a.maintainRate || b.monthly - a.monthly || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
     var out = q("pick-live");
     if (out) {
       var pickedFamilies = new Set();
@@ -459,11 +445,6 @@
         return true;
       });
       out.innerHTML = eligible.length ? sheetHtml(eligible.slice(0, 5)) : '<p class="pick-note">' + (total ? '현재 입력에서 확인된 월 혜택이 없습니다.' : '월 소비금액을 입력하거나 예시 소비를 채워주세요.') + '</p>';
-      var conditional = res.filter(function(row){return row.detailStatus;});
-      var stateLabel = {needs_detail:"상세 입력 필요",invalid_detail:"상세 입력 형식 또는 합계 확인",unmet:"인정 이용금액 조건 미충족",calculated:"대상 거래 계산 완료"};
-      if (conditional.length) out.innerHTML += '<details class="pick-more"><summary>상세 조건형 카드 계산 상태</summary><ul>'
-        + conditional.map(function(r){return '<li>' + esc(r.name) + ' · ' + esc(stateLabel[r.detailStatus]) + '</li>';}).join("")
-        + '</ul></details>';
       out.hidden = false;
       var st = q("pick-static");
       if (st) st.hidden = true;
@@ -506,7 +487,7 @@
     var form = q("pick-form");
     if (form) {
       form.addEventListener("input", function (e) {
-        if (e.target && e.target.getAttribute && (e.target.getAttribute("data-cat") !== null || e.target.getAttribute("data-qualified") !== null || ["pick-prior", "pick-eligible-transit"].includes(e.target.id))) fmtInput(e.target);
+        if (e.target && e.target.getAttribute && e.target.getAttribute("data-cat") !== null) fmtInput(e.target);
       });
     }
     var calcBtn = q("pick-calc");
@@ -517,16 +498,11 @@
         var v = cfg.preset[i.getAttribute("data-cat")] || 0;
         i.value = v ? Number(v).toLocaleString("ko-KR") : "";
       });
-      var p = q("pick-prior"), tr = q("pick-eligible-transit");
-      document.querySelectorAll("input[data-qualified]").forEach(function (field) { field.value = ""; });
-      document.querySelectorAll("[data-tx-previous], [data-tx-group], [data-tx-extra]").forEach(function(field) { field.value = ""; });
-      if (p) p.value = "";
-      if (tr) tr.value = cfg.preset.transit ? Number(cfg.preset.transit).toLocaleString("ko-KR") : "";
       render();
     });
   }
 
-  fetch("/card/picking/picking-data.json", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=5", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

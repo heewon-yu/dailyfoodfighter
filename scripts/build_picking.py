@@ -29,6 +29,8 @@ from picking_issuer_components import ISSUER_COMPONENT_RULES, ISSUER_AUDITED_NOT
 
 from picking_transaction_rules import TX_CARDS, evaluate_transactions, DET_NEED
 
+from picking_basic_projection import project, MILE_WON, HOTEL_POINT_WON
+
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
@@ -279,6 +281,8 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
     counted = max(0.0, total_spend - excluded_sum - discount_deduction)
     if prior_eligible is not None:
         counted = normalized_amount(prior_eligible)
+    if "basicAssumedPrior" in card:
+        counted = card["basicAssumedPrior"]
     if card.get("components"):
         rows = component_rows(card, spends, sorted(known_keys), counted, eligible_transit, qualified)
         monthly = sum(row["gain"] for row in rows)
@@ -287,7 +291,7 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
         rows, detail_status, prior = evaluate_transactions(card["txRule"], spends, transaction_detail)
         counted = prior if prior is not None else 0
         monthly = sum(row["gain"] for row in rows)
-    met = counted >= card["preMonth"]
+    met = counted >= card["preMonth"] if "basicAssumedPrior" not in card else (not card.get("basicCurrentMin") or sum(row["spend"] for row in rows) >= card["basicCurrentMin"])
     monthly_met = monthly if met else 0.0
     if not met:
         rows = [dict(x, gain=0.0) for x in rows]
@@ -330,7 +334,7 @@ def _num(v) -> float:
 
 def manual(year_spend, year_benefit, fee, voucher, cashback, bonus=0):
     """연 단위 직접 계산. year_spend=연간 총사용금액, year_benefit=연간 할인·적립 혜택,
-    bonus=연간 부가혜택·달성보너스(원/년).
+    bonus=연간 매년 받는 기타 혜택(원/년).
 
     연 순혜택 = 연 혜택 + 연 바우처 + 부가혜택·달성보너스 − 연회비
     1년차 순혜택 = 연 순혜택 + 신규 캐시백
@@ -366,7 +370,7 @@ def short_won(n: float) -> str:
 
 def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | None = None) -> str:
     ranked = sorted(cards, key=lambda c: (-results[c["name"]]["maintainRate"], -results[c["name"]]["monthly"]))
-    ranked.sort(key=lambda c: bool(c.get("reviewOnly") or results[c["name"]].get("detailStatus") == DET_NEED))
+    ranked.sort(key=lambda c: (bool(c.get("reviewOnly")), results[c["name"]]["monthly"] <= 0))
     if limit:
         ranked = ranked[:limit]
     rows = []
@@ -384,10 +388,10 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
             rows.append(
                 f'<tr data-card="{esc(c["name"])}"><td data-label="순위">—</td>'
                 f'<td data-label="카드"><strong>{esc(c["name"])}</strong></td>'
-                f'<td colspan="10" data-label="조건"><a href="{esc(c["detailUrl"])}">{"후보 출처" if c.get("benefitStatus") == "pending" else "카드사 공식 조건"}</a> · {esc(benefit_label(c))} · {esc(c["officialNote"])}</td></tr>'
+                f'<td colspan="10" data-label="조건"><a href="{esc(c["detailUrl"])}">{"후보 출처" if c.get("benefitStatus") == "pending" else "카드사 공식 조건"}</a> · {esc("공통 기본 혜택 없음" if c.get("basicStatus") == "no_base" else "월 합계로 기본 혜택 산정 불가")} · {esc(c["issuer"])}</td></tr>'
             )
             continue
-        badge = "" if r["met"] else '<span class="pick-badge pick-badge--warn">실적 미달</span>'
+        badge = "" if r["met"] else '<span class="pick-badge pick-badge--warn">당월 이용 기준 미달</span>'
         if r["voucher"]:
             vtxt = ("변동 " if r["voucherVariable"] else "") + won(r["voucher"])
         elif c["voucherNote"]:
@@ -396,7 +400,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
             vtxt = "0원"
         rows.append(
             f'<tr data-card="{esc(c["name"])}">'
-            f'<td data-label="순위" class="cmp-rank-col"><span class="cmp-rank">{i}</span></td>'
+            f'<td data-label="순위" class="cmp-rank-col"><span class="cmp-rank">{i if r["monthly"] > 0 else "—"}</span></td>'
             f'<td data-label="카드"><strong>{esc(c["name"])}</strong><span class="cmp-issuer">{esc(c["issuer"])} · {esc(benefit_label(c))}</span>{badge}</td>'
             f'<td data-label="월 혜택">{won(r["monthly"])}</td>'
             f'<td data-label="월 순수 피킹률">{r["monthlyRate"]:.2f}%</td>'
@@ -412,7 +416,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
         )
     return (
         '<div class="cmp-wrap"><table class="cmp-table" id="pick-table"><caption class="cmp-caption">'
-        f'예시 소비 월 {won(sum(EXAMPLE.values()))} · 바우처 {"포함" if include_voucher else "미포함"} · {card_data.CONFIRM} 기준</caption>'
+        f'예시 소비 월 {won(sum(EXAMPLE.values()))} · 전월실적 충족 가정 · {card_data.CONFIRM} 기준</caption>'
         '<thead><tr><th scope="col" class="cmp-rank-col">순위</th><th scope="col">카드</th><th scope="col">월 혜택</th>'
         '<th scope="col">월 순수 피킹률</th><th scope="col">유지 피킹률</th><th scope="col">월 체감 순혜택</th>'
         '<th scope="col">연 순혜택</th><th scope="col">1년차 피킹률</th><th scope="col">1년차 순혜택</th>'
@@ -441,7 +445,7 @@ def voucher_block(c: dict, r: dict) -> str:
 
 def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
     """카드 1장당 1개 통합 장표 — 피킹률·연회비·월/연 혜택·전월실적 인정액·바우처·장단점·유의사항."""
-    ranked = sorted((c for c in cards if not c.get("reviewOnly") and results[c["name"]]["monthly"] > 0), key=lambda c: (-results[c["name"]]["monthlyRate"], -results[c["name"]]["monthly"], c["name"]))
+    ranked = sorted((c for c in cards if not c.get("reviewOnly") and results[c["name"]]["monthly"] > 0), key=lambda c: (-results[c["name"]]["maintainRate"], -results[c["name"]]["monthly"], c["name"]))
     selected, families = [], set()
     for c in ranked:
         family = c.get("rankFamily")
@@ -490,7 +494,7 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             '<header class="pick-sheet__head">'
             f'<span class="pick-sheet__rank">{i}</span>'
             f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])} · {esc(benefit_label(c))}</p></div>'
-            f'<div class="pick-sheet__rate"><b>{r["monthlyRate"]:.2f}%</b><small>월 순수 피킹률</small></div>'
+            f'<div class="pick-sheet__rate"><b>{r["maintainRate"]:.2f}%</b><small>유지 피킹률</small></div>'
             "</header>"
             '<dl class="pick-sheet__grid">'
             f'<div><dt>피킹률</dt><dd>월 순수 <b>{r["monthlyRate"]:.2f}%</b> · 유지 <b>{r["maintainRate"]:.2f}%</b> · 1년차 <b>{r["firstYearRate"]:.2f}%</b></dd></div>'
@@ -498,8 +502,7 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             f'<div><dt>월 혜택</dt><dd><b>{won(r["monthly"])}</b> <span class="pick-note">· 연 {won(r["monthly"] * 12)}</span></dd></div>'
             f'<div><dt>연 혜택</dt><dd>연 순혜택 <b>{won(r["annualNet"])}</b> <span class="pick-note">· 월 체감 {won(r["monthlyNet"])}</span>'
             f'<br><span class="pick-note">1년차 순혜택 {won(r["firstYearNet"])}</span>{cash_line}</dd></div>'
-            f'<div class="wide"><dt>전월실적 / 인정액</dt><dd>{esc(c["preMonthText"])} 기준 · 인정 <b>{won(r["counted"])}</b> '
-            f'<b class="{"ok" if r["met"] else "ng"}">{"충족" if r["met"] else "미달"}</b> {counted_note_html}</dd></div>'
+            '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
             f'{voucher_block(c, r)}'
             "</dl>"
             '<div class="pick-sheet__cols">'
@@ -546,13 +549,11 @@ def faq() -> list[tuple[str, str]]:
         ("연회비와 바우처를 왜 연 단위로 계산하나요?",
          "연회비와 바우처·숙박권은 1년에 한 번 발생하는 비용·혜택입니다. 12로 나눠 월 단위로 섞으면 실제 체감과 달라지므로, 연간 합산 금액과 연간 사용액으로 피킹률을 계산하고 월 체감 순혜택은 참고로 함께 표시합니다."),
         ("전월실적을 못 채우면 어떻게 되나요?",
-         "그 달에는 할인·적립이 0원이 됩니다. 계산기는 입력한 지출 중 그 카드의 실적 제외 항목을 빼서 실적 인정액을 계산하고, 기준에 못 미치면 ‘실적 미달’로 표시하며 혜택을 0원으로 계산합니다."),
-        ("할인받은 결제가 실적에서 빠지는 카드는 어떻게 반영하나요?",
-         "카드별로 할인받은 결제가 실적에 포함되는지 구분해 두었습니다. 할인받은 결제 전체가 실적에서 빠지는 카드는 할인액이 아닌 할인 대상 항목의 결제액을 보수적으로 뺍니다. 입력값이 항목별 합계라 실제 결제건별 인정액과 다를 수 있습니다. 카드사 약관에 따라 다르므로 카드 상세의 ‘할인·적립 결제건’ 표기를 함께 확인하세요."),
+         "이 비교는 카드별 전월실적을 충족했다고 가정합니다. 실제 적용 기준과 제외 거래는 카드사 약관을 확인하세요."),
         ("월 한도가 확인되지 않은 카드는 어떻게 계산하나요?",
-         "확인된 할인율만 적용하고, 월 한도는 항목별 가정 한도(관리비·공과금·통신 각 5천원, 대중교통·카페·편의점·구독·외식·배달 각 5천원, 온라인쇼핑·마트·백화점 각 1만원, 주유 1만원, 해외결제 3만원, 기타 1만원)를 적용합니다. 산출 근거에 ‘한도 가정’으로 표시되며, 카드사 통합 한도가 있는 항목은 묶어서 계산합니다."),
-        ("숙박권처럼 가치가 달라지는 바우처는 어떻게 계산하나요?",
-         "호텔 무료숙박권·마일리지 바우처는 ‘변동 가치(숙박권)’로 표시하고 보수적 기준값(10만~30만원)을 기본으로 넣습니다. 사용자가 실제 사용할 호텔·시기를 기준으로 예상 가치를 직접 수정하면 그 값으로 다시 계산합니다."),
+         "확인되지 않은 한도를 임의로 채우지 않습니다. 한도가 있으면 검증된 기본 실적 구간을 적용합니다."),
+        ("바우처·숙박권은 어떻게 계산하나요?",
+         "TOP5에서는 별도 지급 조건을 가정하지 않습니다. 직접 계산에서 받을 수 있는 연간 바우처의 실제 사용 가치를 입력하세요."),
         ("신규 발급 캐시백은 왜 따로 표시하나요?",
          "신규 발급 캐시백은 첫해 한 번만 받는 일회성 혜택입니다. 연간 유지 피킹률과 섞으면 2년차 이후 체감이 왜곡되므로, 1년차 피킹률에만 더하고 유지 피킹률에서는 제외합니다."),
         ("체크카드도 계산할 수 있나요?",
@@ -561,9 +562,9 @@ def faq() -> list[tuple[str, str]]:
 
 
 def render(data: dict) -> str:
-    cards = build_cards(data)
-    results = {c["name"]: evaluate(c, EXAMPLE, True, eligible_transit=EXAMPLE["transit"]) for c in cards}
-    results_no_voucher = {c["name"]: evaluate(c, EXAMPLE, False, eligible_transit=EXAMPLE["transit"]) for c in cards}
+    cards = [project(c) for c in build_cards(data)]
+    results = {c["name"]: evaluate(c, EXAMPLE, True) for c in cards}
+    results_no_voucher = {c["name"]: evaluate(c, EXAMPLE, False) for c in cards}
 
     mode_js = """
 <script>
@@ -600,7 +601,7 @@ def render(data: dict) -> str:
 <label class="pick-field"><span>연회비(원/년)</span><input type="text" inputmode="numeric" id="m-fee" value="120,000"></label>
 <label class="pick-field"><span>연간 바우처 가치(원)</span><input type="text" inputmode="numeric" id="m-voucher" value="100,000"></label>
 <label class="pick-field"><span>신규 캐시백(원, 1년차)</span><input type="text" inputmode="numeric" id="m-cashback" value="150,000"></label>
-<label class="pick-field"><span>부가혜택·달성보너스(원/년)</span><input type="text" inputmode="numeric" id="m-bonus" value="0" placeholder="0"></label>
+<label class="pick-field"><span>매년 받는 기타 혜택(원/년)</span><input type="text" inputmode="numeric" id="m-bonus" value="0" placeholder="0"></label>
 </div>
 <div class="pick-result" id="m-result">
 <div><span>월 순수 피킹률</span><b id="m-r1">MS1</b></div>
@@ -653,61 +654,15 @@ def render(data: dict) -> str:
     inputs = "".join(
         f'<label class="pick-field"><span>{esc(c["label"])}</span>'
         f'<input type="text" inputmode="numeric" autocomplete="off" data-cat="{c["key"]}" value="" placeholder="0">'
-        f'<small>{esc(c["hint"])}</small></label>'
+        f'<small>{esc("후불 시내버스·지하철만(택시·충전·시외버스 제외)" if c["key"] == "transit" else c["hint"])}</small></label>'
         for c in CATEGORIES
     )
-    qualified_inputs = "".join(
-        f'<label class="pick-field"><span>{esc(label)}</span><input data-qualified="{esc(key)}" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><small>{esc(hint)}</small></label>'
-        for key, (label, _, hint) in QUALIFIED_FIELDS.items())
-    category_labels = {c["key"]: c["label"] for c in CATEGORIES}
-    def tx_field(g, ordered=False):
-        date = "일자:금액으로 입력(예: 5:12000 11:18000)" if g.get("daily") else "금액을 띄어쓰기로 구분(예: 12000 18000)"
-        if ordered:
-            date = "일자.당일 결제순번:금액 (예: 5.1:12000 5.2:18000)"
-        scope = ("이미 위 총소비에 포함한 할인 대상 NH pay 거래" if g.get("overlaysPrincipal")
-                 else f'{category_labels[g["category"]]}에 포함된 거래만')
-        return (f'<label class="pick-field"><span>{esc(g["label"])}</span>'
-                f'<input type="text" data-tx-group="{esc(g["key"])}" autocomplete="off" placeholder="{esc(date)}">'
-                f'<small>{esc(scope)} · {esc(date)}</small></label>')
-    def tx_extra(rule):
-        f = rule.get("extraField")
-        return '' if not f else (f'<label class="pick-field"><span>{esc(f["label"])}</span>'
-            f'<input type="text" inputmode="numeric" data-tx-extra="{esc(f["key"])}" autocomplete="off" placeholder="{esc(f.get("placeholder", f'{f.get("min",0):,}~{f["max"]:,}'))}"></label>')
-    def tx_prior(rule):
-        if rule.get("noPriorInput"):
-            return ""
-        period = "당월" if rule.get("thresholdIsCurrent") else "전월"
-        hint = "금액 또는 발급유예" if rule.get("gracePrior") else f"{period} 실제 인정 금액"
-        grace_hint = "발급월 또는 다음 달: 발급유예, 전월 인정액도 적용하려면 예: 발급유예 750000" if rule.get("graceActualPrior") else "발급 당월 또는 다음 달이면 발급유예라고 입력하세요."
-        numeric = "" if rule.get("gracePrior") else ' inputmode="numeric"'
-        return (f'<label class="pick-field"><span>이 카드의 {period} 인정액(원)</span>'
-                f'<input type="text"{numeric} data-tx-previous autocomplete="off" placeholder="{hint}">'
-                + (f'<small>{grace_hint}</small>' if rule.get("gracePrior") else "") + "</label>")
-    tx_panels = "".join(
-        f'<details class="pick-more" id="detail-{esc(c["txRule"]["id"])}" data-tx-card="{esc(c["txRule"]["id"])}">'
-        f'<summary>{esc(c["name"])} 거래 상세</summary><p class="pick-note">{esc(c["txRule"]["notes"])}</p>'
-        '<div class="pick-grid">'
-        + tx_prior(c["txRule"]) + tx_extra(c["txRule"]) + "".join(tx_field(g, c["txRule"].get("orderedBenefit")) for g in c["txRule"]["groups"]) + '</div></details>'
-        for c in cards if c.get("txRule")
-    )
-    variable_cards = [c for c in cards if c["voucherVariable"]]
-    _unused_voucher_inputs = "".join(
-        f'<label class="pick-field pick-field--voucher"><span>{esc(c["name"])}</span>'
-        f'<input type="text" inputmode="numeric" autocomplete="off" data-voucher-card="{esc(c["name"])}" value="{c["voucherConservative"]:,}">'
-        f'<small>{esc(c["voucherNote"] or "변동 가치")}</small></label>'
-        for c in variable_cards
-    )
-    rules_json = json.dumps({
-        "cards": cards, "categories": CATEGORIES, "defaults": DEFAULT_SCENARIO, "preset": PRESET,
-        "mileValue": MILE_VALUE, "fuelPrice": FUEL_PRICE,
-    }, ensure_ascii=False, separators=(",", ":"))
-
     graph = [
         {
             "@type": "WebApplication", "@id": f"{URL}#app", "name": "신용카드 피킹률 계산기",
             "url": URL, "applicationCategory": "FinanceApplication", "operatingSystem": "Web",
             "inLanguage": "ko-KR",
-            "description": "월 소비 항목을 입력하면 전월실적 포함·제외와 할인·적립 결제의 실적 인정을 반영해 신용카드 실질 피킹률과 연간 순혜택 순위를 계산합니다.",
+            "description": "월 소비 항목을 입력하면 전월실적을 충족했다고 가정해 신용카드 실질 피킹률과 연간 순혜택 순위를 계산합니다.",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isAccessibleForFree": True,
             "publisher": {"@type": "Organization", "name": "쓸모있는 모음.zip", "url": f"{SITE}/"},
         },
@@ -733,13 +688,13 @@ def render(data: dict) -> str:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#b45309">
 <title>신용카드 피킹률 계산기 | 내 소비로 실질 혜택 TOP 5 | 이달의 카드지도</title>
-<meta name="description" content="월 소비 항목을 입력하면 전월실적 포함·제외와 할인·적립 결제의 실적 인정까지 반영해 신용카드 피킹률과 연간 순혜택 상위 5장을 계산합니다. 바우처·숙박권 가치 조정, 첫해 캐시백 분리 표시.">
+<meta name="description" content="월 소비 항목을 입력하면 전월실적 충족을 가정하고 기본 할인·적립으로 신용카드 피킹률과 연간 순혜택 상위 5장을 계산합니다. 바우처·숙박권 가치 조정, 첫해 캐시백 분리 표시.">
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="쓸모있는 모음.zip">
 <meta property="og:title" content="신용카드 피킹률 계산기 | 내 소비로 실질 혜택 TOP 5">
-<meta property="og:description" content="전월실적 포함·제외와 할인·적립 결제의 실적 인정까지 반영한 신용카드 실질 피킹률 계산기. 바우처·숙박권 가치와 신규 캐시백을 분리해 계산합니다.">
+<meta property="og:description" content="전월실적 충족을 가정한 기본 혜택 기준의 신용카드 실질 피킹률 계산기. 바우처·숙박권 가치와 신규 캐시백을 분리해 계산합니다.">
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="https://dailyfoodfighter.com/card/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -751,27 +706,25 @@ def render(data: dict) -> str:
 <a class="dff-home-back" href="/card/">← 이달의 카드지도</a>
 <header class="air-hero"><p class="air-hero__eyebrow">DAILY CARDS · 피킹률 계산기</p>
 <h1>신용카드 피킹률 계산기 — 내 소비로 TOP 5</h1>
-<p>전월실적 포함·제외와 할인·적립 결제의 실적 인정, 카드사 조건을 확인한 월 할인·적립액을 총사용액으로 나눠 피킹률 상위 카드 5장을 보여줍니다. 연회비·바우처·캐시백은 별도로 표시합니다.</p>
+<p>월 소비 금액으로 118장의 기본 할인·적립을 비교하고, 유지 피킹률 TOP5를 확인하세요.</p>
 <p class="air-hero__meta"><span>비공식 계산 도구</span><span>{esc(data["confirmDateText"])}</span><span>신용카드만 · 체크카드 제외</span></p></header>
 
 {manual_html}
 <div id="mpanel-top5" role="tabpanel" aria-labelledby="mtab-top5" hidden>
-<section class="topic-guide"><h2>계산 기준</h2><p>전월실적 포함·제외와 할인 결제건 인정을 반영한 <strong>월 순수 결제 피킹률</strong>(월 할인·적립 ÷ 월 사용액)로 추천합니다. TOP5는 현재 반영된 혜택으로만 계산해요. ‘기본 혜택 기준’인 카드는 지정 가맹점이나 추가 적립이 더해지면 순위가 달라질 수 있습니다. 연회비·바우처·캐시백은 순위에 합산하지 않습니다. 전월실적과 할인액은 월 소비 합계로 추정합니다. 가맹점·결제수단·건별 조건이 필요한 카드는 거래 상세를 입력하면 계산합니다. 같은 거래는 월 소비 항목 한 곳에만 넣으세요. 상품권·충전·무이자할부 등은 일반결제에 섞지 마세요.</p></section>
-
-<section class="topic-guide"><h2>공식</h2><p>월 순수 결제 피킹률 = 월 할인·적립 ÷ 월 총사용액 × 100 · 유지 피킹률 = (연 혜택 + 연 바우처 − 연회비) ÷ 연 사용액 × 100 · 1년차 = 유지 + 신규 캐시백.</p></section>
+<section class="topic-guide"><h2>계산 기준</h2><ul>
+<li>전월실적 충족 가정 · 기본 할인·적립만 반영</li>
+<li>카드사 한도·혜택 제외 항목 적용 · 가맹점·결제수단·건별 조건은 제외</li>
+<li>TOP5는 유지 피킹률 순 · 신규 캐시백은 1년차에만 반영</li>
+</ul></section>
+<section class="topic-guide"><h2>공식</h2><p>유지 = (연 할인·적립 + 받을 수 있는 연 바우처 − 연회비) ÷ 연 사용액 × 100<br>1년차 = 유지 + 신규 캐시백 ÷ 연 사용액 × 100</p></section>
 
 <section class="topic-guide"><h2>내 소비 입력</h2>
 <form class="pick-form" id="pick-form" onsubmit="return false">
 <div class="pick-grid">{inputs}</div>
-<details class="pick-more"><summary>실적·교통 상세 입력(선택)</summary><div class="pick-grid">{qualified_inputs}
-<label class="pick-field"><span>전월 인정액(원)</span><input id="pick-prior" type="text" inputmode="numeric" autocomplete="off" placeholder="빈칸이면 이번 달로 추정"><small>공통 시뮬레이션 값입니다. 카드별 실제 인정 기준은 다릅니다.</small></label>
-<label class="pick-field"><span>할인·적립 대상 교통비(원)</span><input id="pick-eligible-transit" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><small>전체 교통비에 포함된 금액 중 시외·고속버스나 교통카드 충전 등을 뺀 대상액입니다. 일부 카드에서만 씁니다.</small></label>
-</div></details>
-<details class="pick-more"><summary>카드별 거래 상세 입력(선택)</summary>{tx_panels}</details>
 <div class="pick-actions">
 <button type="button" id="pick-calc" class="pick-btn">계산하기</button>
 <button type="button" id="pick-preset" class="pick-btn pick-btn--ghost">예시 소비 채우기</button>
-<span class="pick-total" id="pick-total">월 총사용액 {won(total)}</span>
+<span class="pick-total" id="pick-total">월 총사용액 0원</span>
 </div>
 <p class="pick-note">입력값은 서버로 보내지 않고 브라우저에서만 계산합니다. 빈칸·0원·음수는 0원으로 처리합니다. 처음에는 모든 항목이 비어 있으니, ‘예시 소비 채우기’로 한 번에 채우거나 쓰는 항목만 입력하세요.</p>
 </form>
@@ -779,14 +732,13 @@ def render(data: dict) -> str:
 <div id="pick-live" class="pick-live" hidden></div></section>
 
 <section class="topic-guide"><div id="pick-static"><h2>기본 시나리오 결과 — 카드별 통합 장표 TOP 5</h2>
-<p>아래는 예시 소비(월 {won(total)}, 교통비는 대상 결제로 가정, 바우처는 연간 혜택에만 포함)로 계산한 <strong>카드 1장당 1장의 통합 장표</strong>입니다. 피킹률·연회비·월 혜택·연 혜택·전월실적/인정액·바우처·숙박권·포인트 안내·장단점·유의사항을 한 블록에 모았습니다. 자바스크립트 없이도 같은 결과를 볼 수 있습니다.</p>
+<p>예시 소비 월 {won(total)} · 전월실적 충족 가정 · 유지 피킹률 순</p>
 {sheets(cards, results, 5)}
 </div>
 <details class="pick-more" id="pick-catalog"><summary>전체 {len(cards)}장 예시 계산 결과 보기</summary>
 <h3>전체 {len(cards)}장 · 유지 피킹률 순</h3>
 {table(cards, results, True, None)}
-<p class="pick-note">후보 기준: {discovery_links}. 기존 45장과 카드고릴라 월간 TOP100을 합쳐 중복을 빼고, 카드사 공식 조건을 대조합니다. 단순 입력에서 계산하는 카드 {sum(not c.get("reviewOnly") and not c.get("txRule") for c in cards)}장, 거래 상세 입력으로 계산하는 카드 {sum(bool(c.get("txRule")) for c in cards)}장입니다. TOP5에는 입력한 소비에서 계산 가능한 공식 확인 혜택만 반영합니다.</p>
-<p class="pick-note">일반 결제 공통 혜택이 없는 카드는 목록에 표시하되, 미구현 지정 혜택을 0원으로 간주해 순위를 매기지 않습니다. 포인트 비교가와 세부 입력 조건은 카드별 안내를 확인하세요.</p>
+<p class="pick-note">기존 45장과 카드고릴라 월간 TOP100의 중복을 제거한 {len(cards)}장입니다. 월 소비 합계로 계산 {sum(c["basicStatus"] == "modeled" for c in cards)}장 · 공통 기본 혜택 없음 {sum(c["basicStatus"] == "no_base" for c in cards)}장 · 추가 조건 없이는 산정 불가 {sum(c["basicStatus"] == "unavailable" for c in cards)}장. 뒤의 두 그룹은 목록에는 남기고 TOP5에서 제외합니다.</p>
 </details></section>
 
 
@@ -807,9 +759,9 @@ def render(data: dict) -> str:
 <div class="dff-share" data-dff-share="내 소비로 계산한 피킹률, 공유해 보세요" data-dff-share-note="링크를 복사해 카카오톡·단톡방에 붙여넣으면 같은 계산기가 열립니다."></div>
 <script src="/assets/dff-share.js" defer></script>
 
-<footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 계산 가정(마일 1마일=15원, 주유 1,700원/L, 한도 미확인 시 카테고리 기본 한도, 숙박권 보수적 기준)은 화면에 표시했으며, 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
+<footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원. 실제 현금가가 아닙니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=4" defer></script>
+<script src="/card/assets/picking.js?v=5" defer></script>
 </body></html>
 """
     return page
@@ -865,10 +817,9 @@ def main() -> int:
     payload = {
         "confirmDate": card_data.CONFIRM,
         "categories": CATEGORIES,
-        "qualifiedFields": {k: list(v[1]) for k, v in QUALIFIED_FIELDS.items()},
         "defaults": DEFAULT_SCENARIO,
         "preset": PRESET,
-        "cards": build_cards(data),
+        "cards": [project(c) for c in build_cards(data)],
         "discoverySources": [{"name": name, "url": url} for name, url in SOURCES],
         "discovery": {
             "gorilla": {"month": GORILLA_SNAPSHOT,

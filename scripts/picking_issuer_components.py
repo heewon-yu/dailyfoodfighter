@@ -287,6 +287,8 @@ def component_rows(card, spends, categories, counted, eligible_transit, qualifie
         units = capped_spend / part["unit"]
         if part.get("rounding") == "half_up":
             units = floor(units + 0.5)
+        elif part.get("rounding") == "floor":
+            units = floor(units)
         elif part.get("rounding") == "ceil":
             units = ceil(units)
         limit = part.get("capUnits")
