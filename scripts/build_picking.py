@@ -586,7 +586,8 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
     for i, c in enumerate(ranked, 1):
         r = results[c["name"]]
         lay = c["layers"]
-        pros = "".join(f"<li>{esc(b)}</li>" for b in c["benefits"] if not any(word in b for word in ("바우처", "숙박권", "기프트", "상품권 제공"))) or "<li>확인된 핵심 혜택 문구가 없습니다.</li>"
+        features = [b for b in c["benefits"] if not any(word in b for word in ("바우처", "숙박권", "기프트", "상품권 제공"))]
+        pros = "".join(f"<li>{esc(b)}</li>" for b in features[:2]) or "<li>공식 조건 참고</li>"
         outs = c["perfOut"][0] if c["perfOut"] else "카드사 상품설명서 확인 필요"
         disc = {"in": "실적 포함 — 할인받은 결제도 승인금액 기준으로 실적에 잡힙니다.",
                 "out": "실적 제외 — 할인받은 이용금액 전체가 전월실적에서 빠집니다.",
@@ -619,28 +620,25 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             f'<article class="pick-sheet" data-card="{esc(c["name"])}">'
             '<header class="pick-sheet__head">'
             f'<span class="pick-sheet__rank">{i}</span>'
-            f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])} · {esc(benefit_label(c))}</p></div>'
+            f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])}</p></div>'
             f'<div class="pick-sheet__rate"><b>{lay["confirmedRate"]:.2f}%</b><small>확정 혜택 피킹률</small></div>'
             "</header>"
             '<dl class="pick-sheet__grid">'
-            f'<div><dt>피킹률</dt><dd>확정 <b>{lay["confirmedRate"]:.2f}%</b> · 최대 <b>{lay["conditionalRate"]:.2f}%</b></dd></div>'
+            f'<div><dt>확정 월 혜택</dt><dd><b>{won(lay["confirmedMonthly"])}</b> · {lay["confirmedRate"]:.2f}%</dd></div>'
+            f'<div><dt>최대 월 혜택</dt><dd><b>{won(lay["conditionalMaxMonthly"])}</b> · {lay["conditionalRate"]:.2f}%</dd></div>'
             f'<div><dt>연회비</dt><dd>{won(r["fee"]) if r["fee"] else "없음"}</dd></div>'
             f'{points_line}'
-            f'<div><dt>월 혜택</dt><dd><b>{won(lay["confirmedMonthly"])}</b> <span class="pick-note">· 연 {won(lay["confirmedMonthly"] * 12)}</span></dd></div>'
-            f'<div><dt>연 환산 혜택</dt><dd>{won(lay["confirmedMonthly"] * 12)}</dd></div>'
-            f'<div><dt>확정 / 조건부 최대</dt><dd><b>{won(lay["confirmedMonthly"])}</b> / {won(lay["conditionalMaxMonthly"])}</dd></div>'
             f'<div class="wide"><dt>조건 요약</dt><dd>{esc(lay["conditionSummary"])}</dd></div>'
-            '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
             "</dl>"
             '<div class="pick-sheet__cols">'
-            f'<div class="pick-sheet__pros"><h4>장점</h4><ul>{pros}</ul></div>'
-            '<div class="pick-sheet__cons"><h4>유의사항</h4><ul>'
+            f'<div class="pick-sheet__pros"><h4>특징</h4><ul>{pros}</ul></div>'
+            '<details class="pick-sheet__cons"><summary>유의사항</summary><ul>'
             f'<li><b>전월실적 제외</b> — {esc(outs)}</li>'
             f'<li><b>할인·적립 결제건</b> — {esc(disc)}</li>'
             f'<li><b>월 할인·적립 한도</b> — {esc(caps)}</li>'
             f'<li><b>1년차 캐시백</b> — {esc(cash)}</li>'
             + (f'<li><a href="{esc(c["detailUrl"])}">카드사 공식 조건</a></li>' if c.get("verifiedOn") else "")
-            +             "</ul></div></div>"
+            +             "</ul></details></div>"
             f'<details class="pick-sheet__ev"><summary>항목별 산출 근거 보기</summary><ul class="pick-evidence">{gain_rows}</ul></details>'
             "</article>"
         )
@@ -817,7 +815,7 @@ def render(data: dict) -> str:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#b45309">
 <title>신용카드 피킹률 계산기 | 내 소비로 실질 혜택 TOP 5 | 이달의 카드지도</title>
-<meta name="description" content="월 소비 항목을 입력하면 전월실적 충족을 가정하고 확정 혜택과 조건부 최대 혜택을 나눠 신용카드 피킹률과 순혜택 상위 5장을 계산합니다. 확정 혜택순·최대 혜택순 정렬, 첫해 캐시백 분리 표시.">
+<meta name="description" content="월 소비 항목을 입력하면 전월실적 충족을 가정하고 확정 혜택과 조건부 최대 혜택을 나눠 신용카드 피킹률 상위 5장을 계산합니다. 확정 혜택순·최대 혜택순 정렬, 첫해 캐시백 분리 표시.">
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -908,7 +906,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=15" defer></script>
+<script src="/card/assets/picking.js?v=16" defer></script>
 </body></html>
 """
     return page

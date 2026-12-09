@@ -65,10 +65,10 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
   assert(els["pick-live"].innerHTML.includes("월 소비금액을 입력"));
   els["pick-preset"].events.click();
   assert.equal((els["pick-live"].innerHTML.match(/<article class="pick-sheet">/g) || []).length, 5);
-  assert(els["pick-live"].innerHTML.includes("확정 / 조건부 최대"));
+  assert(els["pick-live"].innerHTML.includes("확정 월 혜택") && els["pick-live"].innerHTML.includes("최대 월 혜택"));
   els["pick-sort"] = els["pick-sort"] || make();
   const html = fs.readFileSync("card/picking/index.html", "utf8");
-  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=15'));
+  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=16'));
   assert.equal((html.match(/>검증 기준<\/a>/g) || []).length, 1);
   assert(html.includes("확정 혜택순") && !html.includes("보수적 기대값") && html.includes("최대 혜택순"));
   assert.equal((html.match(/<tr data-card="/g) || []).length, cfg.cards.length);

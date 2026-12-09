@@ -374,7 +374,7 @@
   function sheetHtml(rows) {
     var html = '<h3>계산 결과 — ' + (sortMode === 'max' ? '최대 혜택' : '확정 혜택') + ' TOP 5</h3>';
     rows.forEach(function (r, i) {
-      var pros = (r.benefits || []).filter(function(b) { return !/바우처|숙박권|기프트|상품권 제공/.test(b); }).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") || '<li>확인된 핵심 혜택 문구가 없습니다.</li>';
+      var pros = (r.benefits || []).filter(function(b) { return !/바우처|숙박권|기프트|상품권 제공/.test(b); }).slice(0, 2).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") || '<li>공식 조건 참고</li>';
       var outs = (r.perfOut || [])[0] || "카드사 상품설명서 확인 필요";
       var disc = r.preMonth === 0 ? "실적 조건이 없는 카드입니다."
         : (r.discountCounts === false ? "실적 제외 — 할인받은 이용금액 전체가 전월실적에서 빠집니다."
@@ -389,29 +389,25 @@
             : x.cap == null ? '' : ' <span class="pick-note">(월 한도 ' + won(x.cap) + (x.assumed ? ' 가정' : '') + ')</span>')
           + ' <span class="pick-note">— ' + esc(x.basis) + '</span></li>';
       }).join("") || '<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>';
-      var shown = sortMode === "max" ? r.layers.max : r.layers.confirmed;
       var shownRate = sortMode === "max" ? r.layers.maxRate : r.layers.confirmedRate;
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
         + '<span class="pick-sheet__rank">' + (i + 1) + '</span>'
-        + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + ' · ' + (({legacy_estimate:"기존 추정",verified_base:"기본 혜택 기준",verified_conditional:"공식 조건 기반",verified_no_base:"공통 기본 없음 · 조건부만"})[r.benefitStatus] || "검증 중") + '</p></div>'
+        + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + '</p></div>'
         + '<div class="pick-sheet__rate"><b>' + shownRate.toFixed(2) + '%</b><small>' + (sortMode === "max" ? "최대 혜택 피킹률" : "확정 혜택 피킹률") + '</small></div>'
         + '</header><dl class="pick-sheet__grid">'
-        + '<div><dt>피킹률</dt><dd>확정 <b>' + r.layers.confirmedRate.toFixed(2) + '%</b> · 최대 <b>' + r.layers.maxRate.toFixed(2) + '%</b></dd></div>'
+        + '<div><dt>확정 월 혜택</dt><dd><b>' + won(r.layers.confirmed) + '</b> · ' + r.layers.confirmedRate.toFixed(2) + '%</dd></div>'
+        + '<div><dt>최대 월 혜택</dt><dd><b>' + won(r.layers.max) + '</b> · ' + r.layers.maxRate.toFixed(2) + '%</dd></div>'
         + '<div><dt>연회비</dt><dd>' + (r.fee ? won(r.fee) : "없음") + '</dd></div>'
         + (r.pointConversion ? '<div class="wide"><dt>포인트 환산</dt><dd>' + esc(r.pointConversion) + '</dd></div>' : '')
-        + '<div><dt>확정 / 조건부 최대</dt><dd><b>' + won(r.layers.confirmed) + '</b> / ' + won(r.layers.max) + '</dd></div>'
         + '<div class="wide"><dt>조건 요약</dt><dd>' + esc(r.layers.summary) + '</dd></div>'
-        + '<div><dt>월 혜택</dt><dd><b>' + won(shown) + '</b> <span class="pick-note">· 연 ' + won(shown * 12) + '</span></dd></div>'
-        + '<div><dt>연 환산 혜택</dt><dd>' + won(shown * 12) + '</dd></div>'
-        + '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
         + '</dl><div class="pick-sheet__cols">'
-        + '<div class="pick-sheet__pros"><h4>장점</h4><ul>' + pros + '</ul></div>'
-        + '<div class="pick-sheet__cons"><h4>유의사항</h4><ul>'
+        + '<div class="pick-sheet__pros"><h4>특징</h4><ul>' + pros + '</ul></div>'
+        + '<details class="pick-sheet__cons"><summary>유의사항</summary><ul>'
         + '<li><b>전월실적 제외</b> — ' + esc(outs) + '</li>'
         + '<li><b>할인·적립 결제건</b> — ' + esc(disc) + '</li>'
         + '<li><b>1년차 캐시백</b> — ' + esc(r.cashbackNote || "별도 캐시백 미반영") + '</li>'
         + (r.officialUrl ? '<li><a href="' + esc(r.officialUrl) + '">카드사 공식 조건</a></li>' : '')
-        + '</ul></div></div>'
+        + '</ul></details></div>'
         + '<details class="pick-sheet__ev"><summary>항목별 산출 근거 보기</summary><ul class="pick-evidence">' + gainRows + '</ul></details>'
         + '</article>';
     });
@@ -637,7 +633,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=15", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=16", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {
