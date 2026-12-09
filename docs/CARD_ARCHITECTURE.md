@@ -92,6 +92,7 @@ Visa Infinite · AMEX Platinum · Mastercard World의 브랜드 공통 혜택과
   - **제외 기준과 사유(각주에 명시):** 초대 전용(현대 the Black), 2023-04-30 발급 중단(삼성 American Express Platinum·Gold·Green), 2026-09-30 갱신 포함 종료(롯데 플래티넘 위버스카이), 발급 중단(롯데 L.CLASS L20·L60, 현대 the Red Edition5·the Green Edition2·the Pink·넥슨 UNLIMITED), 등급 불일치(KB HERITAGE Classic 할인형=마스터 플래티넘, 신한 The ACE BLUE LABEL=비자·UPI 전용), 체크·선불(우리 그랑블루 체크 등).
   - **현대카드는 마스터월드 신규 발급분이 없다**(the Red·the Green·the Pink·넥슨 UNLIMITED 모두 발급 종료). 이 사실을 표 각주에 남겨 “누락”과 구분한다.
 - **2026년 기간:** 아멕스·마스터카드의 호텔스닷컴·Expedia 8%, 비자의 호텔스닷컴 최대 8%·Expedia 8%는 각 브랜드 전용 경로에서 예약 2026.12.31, 숙박 2027.06.30까지. 마스터카드 상반기 골프는 2026.06.30 종료, 후속 APAC 골프는 지역별 공식 표기가 달라 공통 기한을 단정하지 않는다.
+- **llms.txt 유지:** 루트 `llms.txt`의 `/card/` 목록에 `https://dailyfoodfighter.com/card/network-benefits/` 한 줄(브랜드 공통 혜택 + 9개 카드사 45종)을 항상 둔다. 새 서브페이지를 추가하면 이 목록도 같은 커밋에서 갱신한다.
 - **카드 접기 UI:** 카드가 많은 섹션은 브랜드별 `<details class="card-topics">`로 접는다(기본 접힘). `<summary>` 안에 `<h3>브랜드명 <small>N종 · 포함 카드사</small></h3>`를 넣어 접힌 상태에서도 종수·카드사가 보이게 하고, 본문은 `<div class="card-topics__body">`로 감싼다. 스타일은 `card/assets/card-topics.css`의 `.card-topics`(딥 앰버·골드, `--gold-line` 테두리, `▾` 회전)만 쓰고 새 임의 스타일을 만들지 않는다. 접힌 HTML에도 표가 그대로 있어 크롤러는 읽을 수 있다.
 - **갱신·검증:** 매월 2일·16일 10:00 KST 카드지도 정기 갱신에 함께 수행한다. 원격 `main`을 fetch한 임시 worktree에서 변경 카드를 확인·수정한다. `dateModified`와 최종 확인일, 화면 FAQ와 JSON-LD를 일치시킨다. Jekyll·sitemap·390/1280px·운영 배포 확인 후 `scripts/ping-indexnow.sh`로 `/card/network-benefits/`와 `/card/`를 제출한다. 변경이 없다면 확인일만 바꿔서 재배포하지 않는다.
 
