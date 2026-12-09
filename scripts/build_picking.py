@@ -41,6 +41,8 @@ ROOT = card_data.ROOT
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
 CSS_VERSION = "8"
+PICKING_CONFIRM = "2026-12-10"          # /card/picking/ 118장 2차 상세 조사 확인일
+PICKING_CONFIRM_TEXT = "최종 확인 2026년 12월 10일"
 
 DEFAULT_SCENARIO = {c["key"]: 0 for c in CATEGORIES}
 EXAMPLE = dict(PRESET)
@@ -545,7 +547,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
         )
     return (
         '<div class="cmp-wrap"><table class="cmp-table cmp-table--layers" id="pick-table"><caption class="cmp-caption">'
-        f'예시 소비 월 {won(sum(EXAMPLE.values()))} · 전월실적 충족 가정 · {card_data.CONFIRM} 기준 · 보수적 기대값순</caption>'
+        f'예시 소비 월 {won(sum(EXAMPLE.values()))} · 전월실적 충족 가정 · {PICKING_CONFIRM} 기준 · 보수적 기대값순</caption>'
         '<thead><tr><th scope="col" class="cmp-rank-col">순위</th><th scope="col">카드·조건 요약</th>'
         '<th scope="col">확정 월 혜택</th><th scope="col">조건부 최대</th><th scope="col">보수적 기대값</th>'
         '<th scope="col">유지 피킹률</th><th scope="col">1년차 피킹률</th><th scope="col">연회비</th></tr></thead>'
@@ -850,7 +852,7 @@ def render(data: dict) -> str:
 <header class="air-hero"><p class="air-hero__eyebrow">DAILY CARDS · 피킹률 계산기</p>
 <h1>신용카드 피킹률 계산기 — 내 소비로 TOP 5</h1>
 <p>월 소비 금액으로 118장을 비교합니다. 조건 없이 받는 <b>확정 혜택</b>과 상세 조건을 모두 채웠을 때의 <b>조건부 최대 혜택</b>을 나눠 보여 주고, 전월실적 충족을 가정해 보수적 기대값순·최대 혜택순으로 정렬합니다.</p>
-<p class="air-hero__meta"><span>비공식 계산 도구</span><span>{esc(data["confirmDateText"])}</span><span>신용카드만 · 체크카드 제외</span></p></header>
+<p class="air-hero__meta"><span>비공식 계산 도구</span><span>{PICKING_CONFIRM_TEXT}</span><span>신용카드만 · 체크카드 제외</span></p></header>
 
 {manual_html}
 <div id="mpanel-top5" role="tabpanel" aria-labelledby="mtab-top5" hidden>
@@ -976,7 +978,7 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     payload = {
-        "confirmDate": card_data.CONFIRM,
+        "confirmDate": PICKING_CONFIRM,
         "categories": CATEGORIES,
         "defaults": DEFAULT_SCENARIO,
         "preset": PRESET,
