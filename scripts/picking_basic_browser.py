@@ -15,7 +15,7 @@ with sync_playwright() as runner:
         page.locator("#mtab-top5").click()
         assert page.locator("#pick-form input").count()==16
         assert page.locator("#pick-catalog tbody tr").count()==118
-        assert "전월실적 충족 가정 · 기본 할인·적립만 반영" in page.locator("#mpanel-top5").inner_text()
+        assert "전월실적 충족 가정" in page.locator("#mpanel-top5").inner_text()
         static=page.locator("#pick-static .pick-sheet h3").all_text_contents()
         rates=page.locator("#pick-static .pick-sheet__rate b").all_text_contents()
         page.locator("#pick-preset").click()

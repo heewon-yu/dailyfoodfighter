@@ -21,6 +21,8 @@
 from math import inf
 
 
+from picking_point_values import ALL_WON
+
 def cat(rate, cap=None, group=None, group_cap=None, basis="", unlimited=None):
     """업종 규칙 한 줄. cap=None + unlimited=True면 한도 없음, 둘 다 없으면 미확인(가정)이다."""
     rule = {
@@ -107,9 +109,9 @@ LAYERS = {
         "tags": ["전월 100만↑", "온라인·음식점·해외 5%", "월 1만 M"],
         "summary": "기본 1.5% + 온라인·음식점·해외 5%(월 1만 M)",
         "conditional": {
-            "online": cat(5, group="hyun-m", group_cap=20000, basis="네이버쇼핑·쿠팡·G마켓 등 5%(전월 100만↑) — M 2/3원 환산"),
-            "dining": cat(5, group="hyun-m", group_cap=20000, basis="일반음식점 5%"),
-            "overseas": cat(5, group="hyun-m", group_cap=20000, basis="해외 온·오프라인 5%"),
+            "online": cat(5 * 2 / 3, group="hyun-m", group_cap=10000 * 2 / 3, basis="네이버쇼핑·쿠팡·G마켓 등 5%(전월 100만↑) — M 2/3원 환산"),
+            "dining": cat(5 * 2 / 3, group="hyun-m", group_cap=10000 * 2 / 3, basis="일반음식점 5%"),
+            "overseas": cat(5 * 2 / 3, group="hyun-m", group_cap=10000 * 2 / 3, basis="해외 온·오프라인 5%"),
         },
     },
     "현대카드 Summit": {
@@ -117,8 +119,8 @@ LAYERS = {
         "tags": ["전월 100만↑", "교육·병원·여행·골프 5%", "월 2만 M"],
         "summary": "기본 1.5% + 교육·병원·여행·골프 5%(월 2만 M)",
         "conditional": {
-            "general": cat(5, group="hyun-summit", group_cap=30000, basis="교육·병원·골프 5%(전월 100만↑)"),
-            "dept": cat(5, group="hyun-summit", group_cap=30000, basis="특급호텔·여행사 5%"),
+            "general": cat(5 * 2 / 3, group="hyun-summit", group_cap=20000 * 2 / 3, basis="교육·병원·골프 5%(전월 100만↑)"),
+            "dept": cat(5 * 2 / 3, group="hyun-summit", group_cap=20000 * 2 / 3, basis="특급호텔·여행사 5%"),
         },
     },
     "the Green Edition4": {
@@ -126,10 +128,10 @@ LAYERS = {
         "tags": ["전월 100만↑", "여행·해외·다이닝 5%", "영역별 5만/4만/1만"],
         "summary": "기본 1.5% + 여행 5%·해외 5%·다이닝 5%",
         "conditional": {
-            "general": cat(5, group="green-travel", group_cap=75000, basis="국내 항공·여행사·특급호텔·면세 5%(월 5만 M)"),
-            "dept": cat(5, group="green-travel", group_cap=75000, basis="면세점 업종 5%"),
-            "overseas": cat(5, cap=60000, basis="해외 온·오프라인 5%(월 4만 M)"),
-            "dining": cat(5, cap=15000, basis="국내 일반음식점 5%(월 1만 M)"),
+            "general": cat(5 * 2 / 3, group="green-travel", group_cap=50000 * 2 / 3, basis="국내 항공·여행사·특급호텔·면세 5%(월 5만 M)"),
+            "dept": cat(5 * 2 / 3, group="green-travel", group_cap=50000 * 2 / 3, basis="면세점 업종 5%"),
+            "overseas": cat(5 * 2 / 3, cap=40000 * 2 / 3, basis="해외 온·오프라인 5%(월 4만 M)"),
+            "dining": cat(5 * 2 / 3, cap=10000 * 2 / 3, basis="국내 일반음식점 5%(월 1만 M)"),
         },
     },
     "현대카드 the Purple": {
@@ -137,9 +139,9 @@ LAYERS = {
         "tags": ["전월 100만↑", "여행·해외·다이닝 5%", "월 2만 M"],
         "summary": "기본 1.5% + 여행·해외·다이닝 5%",
         "conditional": {
-            "general": cat(5, group="purple-extra", group_cap=30000, basis="여행·호텔·항공 5%(전월 100만↑)"),
-            "overseas": cat(5, group="purple-extra", group_cap=30000, basis="해외 5%"),
-            "dining": cat(5, group="purple-extra", group_cap=30000, basis="다이닝 5%"),
+            "general": cat(5 * 2 / 3, group="purple-extra", group_cap=20000 * 2 / 3, basis="여행·호텔·항공 5%(전월 100만↑)"),
+            "overseas": cat(5 * 2 / 3, group="purple-extra", group_cap=20000 * 2 / 3, basis="해외 5%"),
+            "dining": cat(5 * 2 / 3, group="purple-extra", group_cap=20000 * 2 / 3, basis="다이닝 5%"),
         },
     },
     "NOL 카드": {        "weight": 0.3,
@@ -167,10 +169,10 @@ LAYERS = {
     "대한항공카드 300": {
         "weight": 0.3,
         "tags": ["해외 3마일", "직판 연 3만 마일", "월 6천 한도"],
-        "summary": "해외·직판·호텔 3마일(1마일 15원) · 월 6천 한도",
+        "summary": "해외·직판·호텔 3마일(1마일 10원) · 월 6천 한도",
         "conditional": {
-            "overseas": cat(4.5, group="ka300", group_cap=90000, basis="해외 외화 결제 1천원당 3마일(1마일 15원, 월 6천 마일)"),
-            "general": cat(4.5, group="ka300", group_cap=90000, basis="대한항공 직판·국내 특급호텔·백화점·골프 3마일"),
+            "overseas": cat(3, group="ka300", group_cap=60000, basis="해외 외화 결제 1천원당 3마일(1마일 10원, 월 6천 마일)"),
+            "general": cat(3, group="ka300", group_cap=60000, basis="대한항공 직판·국내 특급호텔·백화점·골프 3마일"),
         },
     },
     "Hyundai Mobility(모빌리티) Platinum": {
@@ -262,10 +264,10 @@ LAYERS = {
     "신한카드 Air One": {
         "weight": 0.3,
         "tags": ["항공·면세 2마일", "해외 2마일", "월 2천 마일 한도"],
-        "summary": "항공·면세·해외 2마일(1마일 15원) · 월 2천 한도",
+        "summary": "항공·면세·해외 2마일(1마일 10원) · 월 2천 한도",
         "conditional": {
-            "dept": cat(3, cap=30000, basis="국내 항공·면세 업종 2마일(월 2천 마일 한도)"),
-            "overseas": cat(3, cap=30000, basis="해외 일시불 2마일(월 2천 마일 한도)"),
+            "dept": cat(2, cap=20000, basis="국내 항공·면세 업종 2마일(월 2천 마일 한도)"),
+            "overseas": cat(2, cap=20000, basis="해외 일시불 2마일(월 2천 마일 한도)"),
         },
     },
     "신한카드 SOL트래블": {
@@ -405,9 +407,9 @@ LAYERS = {
     "하나 스카이패스 아멕스 플래티늄 카드": {
         "weight": 0.3,
         "tags": ["해외 2마일", "월 2천 마일"],
-        "summary": "해외 2마일(1마일 15원) · 기본 1마일",
+        "summary": "해외 2마일(1마일 10원) · 기본 1마일",
         "conditional": {
-            "overseas": cat(3, cap=30000, basis="해외 결제 1천원당 2마일(월 2천 마일, 1마일 15원)"),
+            "overseas": cat(2, cap=20000, basis="해외 결제 1천원당 2마일(월 2천 마일, 1마일 10원)"),
         },
     },
     "원더카드 2.0 FREE": {
@@ -489,9 +491,9 @@ LAYERS = {
         "tags": ["전월 50만↑ 특별적립", "1P=€0.02", "월 2,000P"],
         "summary": "기본 1P/3천원 · 아코르·해외·커피 2~3P(월 2,000P)",
         "conditional": {
-            "online": cat(1.1, basis="기본 1P/3,000원(1P≈33원 가정)"),
-            "general": cat(3.3, group="all-premium", group_cap=66000, basis="아코르 호텔 3P·해외/커피/뷰티 2P(월 2,000P)"),
-            "dept": cat(2.2, group="all-premium", group_cap=66000, basis="백화점·애슬레저 2P(오프라인)"),
+            # Compare only the additional points above the domestic 1P base.
+            "general": cat(200 * ALL_WON / 3000, group="all-premium", group_cap=2000 * ALL_WON, basis="적격 아코르 3P 중 일반 기본 1P를 제외한 추가 2P"),
+            "dept": cat(100 * ALL_WON / 3000, group="all-premium", group_cap=2000 * ALL_WON, basis="지정 백화점·애슬레저 2P 중 일반 기본 1P를 제외한 추가 1P"),
         },
     },
     "카드의정석2 SHOPPING+": {

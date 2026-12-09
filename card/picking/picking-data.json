@@ -114,6 +114,118 @@
    "group": "기타"
   }
  ],
+ "pointValuations": {
+  "pointree": {
+   "label": "KB 포인트리",
+   "won": 1,
+   "basis": "일부 적립분 현금 환급 가능"
+  },
+  "myshinhan": {
+   "label": "마이신한포인트",
+   "won": 1,
+   "basis": "카드사 사용가"
+  },
+  "samsung": {
+   "label": "삼성카드 포인트",
+   "won": 1,
+   "basis": "카드대금 차감가"
+  },
+  "hanamoney": {
+   "label": "하나머니",
+   "won": 1,
+   "basis": "카드사 사용가"
+  },
+  "woori": {
+   "label": "모아포인트·우리WON꿀머니",
+   "won": 1,
+   "basis": "카드사 사용가"
+  },
+  "nh": {
+   "label": "NH포인트",
+   "won": 1,
+   "basis": "카드사 사용가"
+  },
+  "ibk": {
+   "label": "IBK포인트",
+   "won": 1,
+   "basis": "카드사 사용가"
+  },
+  "bctop": {
+   "label": "BC TOP포인트",
+   "won": 1,
+   "basis": "현금 캐시백 기준"
+  },
+  "lpoint": {
+   "label": "롯데 L.POINT",
+   "won": null,
+   "basis": "기본 계산에 연결된 상품 없음"
+  },
+  "mpoint": {
+   "label": "현대 M포인트",
+   "won": 0.6666666666666666,
+   "basis": "H-Coin 전환 기준"
+  },
+  "mr": {
+   "label": "현대 아멕스 MR",
+   "won": 10,
+   "basis": "비교 추정가"
+  },
+  "skypass": {
+   "label": "대한항공 마일",
+   "won": 10,
+   "basis": "비교 추정가"
+  },
+  "marriott": {
+   "label": "메리어트 본보이",
+   "won": 9.5,
+   "basis": "숙박 비교 추정가"
+  },
+  "hilton": {
+   "label": "힐튼 Honors",
+   "won": 5.4,
+   "basis": "숙박 비교 추정가"
+  },
+  "hyatt": {
+   "label": "월드 오브 하얏트",
+   "won": 24,
+   "basis": "숙박 비교 추정가"
+  },
+  "ihg": {
+   "label": "IHG One Rewards",
+   "won": 8.1,
+   "basis": "숙박 비교 추정가"
+  },
+  "accor": {
+   "label": "아코르 ALL",
+   "won": 28.7104,
+   "basis": "적격 숙박 차감·기준환율"
+  },
+  "npay": {
+   "label": "Npay 포인트",
+   "won": 1,
+   "basis": "지정 사용처 결제가·현금 아님"
+  },
+  "kakaopay": {
+   "label": "카카오페이포인트",
+   "won": 1,
+   "basis": "지정 사용처 결제가·현금 아님"
+  },
+  "coupang": {
+   "label": "쿠팡캐시",
+   "won": 1,
+   "basis": "쿠팡 결제가·현금 아님"
+  },
+  "blue": {
+   "label": "블루멤버스 포인트",
+   "won": 1,
+   "basis": "지정 사용처 결제가·현금 아님"
+  },
+  "nol": {
+   "label": "NOL 포인트",
+   "won": 1,
+   "basis": "지정 사용처 결제가·현금 아님"
+  }
+ },
  "defaults": {
   "rent": 0,
   "utility": 0,
@@ -184,7 +296,7 @@
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "국내외 기본 마일리지",
      "rounding": "estimate"
     }
@@ -205,25 +317,27 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": 0.89,
-    "confirmedNetRate": 0.89,
-    "conditionalNetRate": 0.89,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": 0.5,
+    "confirmedNetRate": 0.5,
+    "conditionalNetRate": 0.5,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": 0.89,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": 0.5,
    "conditionGap": 0
   },
   {
@@ -263,7 +377,7 @@
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "국내외 기본 마일리지",
      "rounding": "half_up",
      "previous": 500000
@@ -280,16 +394,16 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "dept": {
-     "rate": 3,
-     "cap": 30000,
+     "rate": 2,
+     "cap": 20000,
      "assumedCap": null,
      "basis": "국내 항공·면세 업종 2마일(월 2천 마일 한도)",
      "capAssumed": false,
      "group": null
     },
     "overseas": {
-     "rate": 3,
-     "cap": 30000,
+     "rate": 2,
+     "cap": 20000,
      "assumedCap": null,
      "basis": "해외 일시불 2마일(월 2천 마일 한도)",
      "capAssumed": false,
@@ -304,28 +418,30 @@
     "해외 2마일",
     "월 2천 마일 한도"
    ],
-   "conditionSummary": "항공·면세·해외 2마일(1마일 15원) · 월 2천 한도",
+   "conditionSummary": "항공·면세·해외 2마일(1마일 10원) · 월 2천 한도",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": 0.88,
-    "confirmedNetRate": 0.88,
-    "conditionalNetRate": 0.88,
-    "conditionSummary": "항공·면세·해외 2마일(1마일 15원) · 월 2천 한도",
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": 0.49,
+    "confirmedNetRate": 0.49,
+    "conditionalNetRate": 0.49,
+    "conditionSummary": "항공·면세·해외 2마일(1마일 10원) · 월 2천 한도",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": 0.88,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": 0.49,
    "conditionGap": 0
   },
   {
@@ -358,19 +474,19 @@
    "discoveryId": 2237,
    "discoveryRank": 80,
    "verifiedOn": "2026-12-08",
-   "officialNote": "실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 특별 적립은 이번 기본 비교에서 제외. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요. 해외 2마일은 조건부 혜택으로 분리했습니다(1마일=15원).",
+   "officialNote": "실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 특별 적립은 이번 기본 비교에서 제외. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요. 해외 2마일은 조건부 혜택으로 분리했습니다(1마일=10원).",
    "reviewOnly": false,
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "국내 일반 결제 기본 마일",
      "domesticOnly": true,
      "rounding": "ceil"
     },
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "해외 일반 결제 기본 마일",
      "keys": [
       "overseas"
@@ -388,10 +504,10 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "overseas": {
-     "rate": 3,
-     "cap": 30000,
+     "rate": 2,
+     "cap": 20000,
      "assumedCap": null,
-     "basis": "해외 결제 1천원당 2마일(월 2천 마일, 1마일 15원)",
+     "basis": "해외 결제 1천원당 2마일(월 2천 마일, 1마일 10원)",
      "capAssumed": false,
      "group": null
     }
@@ -403,28 +519,30 @@
     "해외 2마일",
     "월 2천 마일"
    ],
-   "conditionSummary": "해외 2마일(1마일 15원) · 기본 1마일",
+   "conditionSummary": "해외 2마일(1마일 10원) · 기본 1마일",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 18450,
-    "conditionalMaxMonthly": 18450,
-    "conservativeMonthly": 18450,
-    "confirmedRate": 1.22,
-    "conditionalRate": 1.22,
-    "conservativeRate": 0.97,
-    "confirmedNetRate": 0.97,
-    "conditionalNetRate": 0.97,
-    "conditionSummary": "해외 2마일(1마일 15원) · 기본 1마일",
+    "confirmedMonthly": 12300,
+    "conditionalMaxMonthly": 12300,
+    "conservativeMonthly": 12300,
+    "confirmedRate": 0.81,
+    "conditionalRate": 0.81,
+    "conservativeRate": 0.57,
+    "confirmedNetRate": 0.57,
+    "conditionalNetRate": 0.57,
+    "conditionSummary": "해외 2마일(1마일 10원) · 기본 1마일",
     "conditionGap": 0
    },
-   "confirmedMonthly": 18450,
-   "conditionalMaxMonthly": 18450,
-   "conservativeMonthly": 18450,
-   "confirmedRate": 1.22,
-   "conditionalRate": 1.22,
-   "conservativeRate": 0.97,
+   "confirmedMonthly": 12300,
+   "conditionalMaxMonthly": 12300,
+   "conservativeMonthly": 12300,
+   "confirmedRate": 0.81,
+   "conditionalRate": 0.81,
+   "conservativeRate": 0.57,
    "conditionGap": 0
   },
   {
@@ -438,7 +556,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=15원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산."
+    "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=10원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -455,7 +573,7 @@
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=15원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산.",
+   "officialNote": "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=10원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산.",
    "condCats": {},
    "confCats": {},
    "condExcluded": [],
@@ -482,30 +600,32 @@
       "general"
      ],
      "unit": 1500,
-     "value": 15,
+     "value": 10,
      "rounding": "floor"
     }
    ],
    "componentExcluded": [],
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 11700,
-    "conditionalMaxMonthly": 11700,
-    "conservativeMonthly": 11700,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "conservativeRate": 0.51,
-    "confirmedNetRate": 0.51,
-    "conditionalNetRate": 0.51,
+    "confirmedMonthly": 7800,
+    "conditionalMaxMonthly": 7800,
+    "conservativeMonthly": 7800,
+    "confirmedRate": 0.52,
+    "conditionalRate": 0.52,
+    "conservativeRate": 0.25,
+    "confirmedNetRate": 0.25,
+    "conditionalNetRate": 0.25,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 11700,
-   "conditionalMaxMonthly": 11700,
-   "conservativeMonthly": 11700,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "conservativeRate": 0.51,
+   "confirmedMonthly": 7800,
+   "conditionalMaxMonthly": 7800,
+   "conservativeMonthly": 7800,
+   "confirmedRate": 0.52,
+   "conditionalRate": 0.52,
+   "conservativeRate": 0.25,
    "conditionGap": 0
   },
   {
@@ -519,7 +639,7 @@
    "preMonthText": "없음",
    "cats": {
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -528,7 +648,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -537,7 +657,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -546,7 +666,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -555,7 +675,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -564,7 +684,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -573,7 +693,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -582,7 +702,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -591,7 +711,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -600,7 +720,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -609,7 +729,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -618,7 +738,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -628,7 +748,7 @@
     }
    },
    "benefits": [
-    "SC제일은행 제휴형 AAP1499가 아닌 일반 해외겸용. 대상 국내외 건별 접수액 1,000원당 1마일 반올림, 비교용 1마일=15원. 해외/국내 선택 추가와 연간 기프트는 별도. 무이자할부·이미 카드 할인이 적용된 거래·상품권·기프트/선불 구매와 충전은 제외. 국내 일반 기본혜택은 공과금·4대보험·세금·교육비·임대료·후불교통·택시·고속버스·통행료·일부 의약품/유류 대금 등도 제외합니다."
+    "SC제일은행 제휴형 AAP1499가 아닌 일반 해외겸용. 대상 국내외 건별 접수액 1,000원당 1마일 반올림, 비교용 1마일=10원. 해외/국내 선택 추가와 연간 기프트는 별도. 무이자할부·이미 카드 할인이 적용된 거래·상품권·기프트/선불 구매와 충전은 제외. 국내 일반 기본혜택은 공과금·4대보험·세금·교육비·임대료·후불교통·택시·고속버스·통행료·일부 의약품/유류 대금 등도 제외합니다."
    ],
    "perfOut": [
     "국세·지방세·공과금, 아파트관리비, 4대보험, 등록금, 대중교통·택시, 상품권·선불충전"
@@ -651,7 +771,7 @@
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "SC제일은행 제휴형 AAP1499가 아닌 일반 해외겸용. 대상 국내외 건별 접수액 1,000원당 1마일 반올림, 비교용 1마일=15원. 해외/국내 선택 추가와 연간 기프트는 별도. 무이자할부·이미 카드 할인이 적용된 거래·상품권·기프트/선불 구매와 충전은 제외. 국내 일반 기본혜택은 공과금·4대보험·세금·교육비·임대료·후불교통·택시·고속버스·통행료·일부 의약품/유류 대금 등도 제외합니다.",
+   "officialNote": "SC제일은행 제휴형 AAP1499가 아닌 일반 해외겸용. 대상 국내외 건별 접수액 1,000원당 1마일 반올림, 비교용 1마일=10원. 해외/국내 선택 추가와 연간 기프트는 별도. 무이자할부·이미 카드 할인이 적용된 거래·상품권·기프트/선불 구매와 충전은 제외. 국내 일반 기본혜택은 공과금·4대보험·세금·교육비·임대료·후불교통·택시·고속버스·통행료·일부 의약품/유류 대금 등도 제외합니다.",
    "condCats": {
     "telecom": {
      "rate": 0.1,
@@ -770,25 +890,27 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": -0.22,
-    "confirmedNetRate": -0.22,
-    "conditionalNetRate": -0.22,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": -0.6,
+    "confirmedNetRate": -0.6,
+    "conditionalNetRate": -0.6,
     "conditionSummary": "조건부 추가 혜택 있음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": -0.22,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": -0.6,
    "conditionGap": 0
   },
   {
@@ -802,7 +924,7 @@
    "preMonthText": "기본 없음",
    "cats": {},
    "benefits": [
-    "Visa Platinum 15만원. 기본 적립 대상 국내 청구액 월 합계를 3,000원으로 나누고 반올림, 실적·월 한도 없음. 100 ALL 포인트는 적격 사용 시 EUR 2 가치로, 입력한 원화 환산액만 비교에 사용합니다. 해외·아코르·지정 업종 특별적립 대상은 입력하지 마세요. 관리비·임대료·세금·공과금·학비·상품권/충전·고속버스·무이자할부 등 공식 제외건은 빼세요. 할부는 공식 조건의 첫 회 청구월만 해당하며, 연간 기프트 및 보너스는 미합산."
+    "국내 기본 적립 · 적립 대상 월 청구 합계 3,000원당 1 ALL 포인트, 소수점 버림"
    ],
    "perfOut": [],
    "perfIn": [],
@@ -819,33 +941,25 @@
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "Visa Platinum 15만원. 기본 적립 대상 국내 청구액 월 합계를 3,000원으로 나누고 반올림, 실적·월 한도 없음. 100 ALL 포인트는 적격 사용 시 EUR 2 가치로, 입력한 원화 환산액만 비교에 사용합니다. 해외·아코르·지정 업종 특별적립 대상은 입력하지 마세요. 관리비·임대료·세금·공과금·학비·상품권/충전·고속버스·무이자할부 등 공식 제외건은 빼세요. 할부는 공식 조건의 첫 회 청구월만 해당하며, 연간 기프트 및 보너스는 미합산.",
+   "officialNote": "Visa Platinum 15만원. 기본 적립 대상 국내 청구액 월 합계를 3,000원으로 나누고 소수점 버림, 실적·월 한도 없음. 100 ALL 포인트는 적격 사용 시 EUR 2 가치로, 입력한 원화 환산액만 비교에 사용합니다. 해외·아코르·지정 업종 특별적립 대상은 입력하지 마세요. 관리비·임대료·세금·공과금·학비·상품권/충전·고속버스·무이자할부 등 공식 제외건은 빼세요. 할부는 공식 조건의 첫 회 청구월만 해당하며, 연간 기프트 및 보너스는 미합산.",
    "condCats": {
-    "online": {
-     "rate": 1.1,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "기본 1P/3,000원(1P≈33원 가정)",
-     "capAssumed": false,
-     "group": null
-    },
     "general": {
-     "rate": 3.3,
+     "rate": 1.9140266666666665,
      "cap": null,
      "assumedCap": null,
-     "basis": "아코르 호텔 3P·해외/커피/뷰티 2P(월 2,000P)",
+     "basis": "적격 아코르 3P 중 일반 기본 1P를 제외한 추가 2P",
      "capAssumed": false,
      "group": "all-premium",
-     "groupCap": 66000
+     "groupCap": 57420.8
     },
     "dept": {
-     "rate": 2.2,
+     "rate": 0.9570133333333333,
      "cap": null,
      "assumedCap": null,
-     "basis": "백화점·애슬레저 2P(오프라인)",
+     "basis": "지정 백화점·애슬레저 2P 중 일반 기본 1P를 제외한 추가 1P",
      "capAssumed": false,
      "group": "all-premium",
-     "groupCap": 66000
+     "groupCap": 57420.8
     }
    },
    "confCats": {},
@@ -859,27 +973,50 @@
    "conditionSummary": "기본 1P/3천원 · 아코르·해외·커피 2~3P(월 2,000P)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
-   "components": [],
+   "components": [
+    {
+     "label": "공식 기본 적립 · 월 합계 기준",
+     "keys": [
+      "telecom",
+      "cafe",
+      "cvs",
+      "subscription",
+      "dining",
+      "delivery",
+      "online",
+      "mart",
+      "dept",
+      "fuel",
+      "general"
+     ],
+     "unit": 3000,
+     "value": 28.7104,
+     "rounding": "floor"
+    }
+   ],
+   "componentExcluded": [],
+   "pointUnit": "accor",
+   "pointConversion": "아코르 ALL 1P≈28.71원 · 적격 숙박 차감·기준환율 · 환율 기준일 2026-12-09",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 0,
-    "conditionalMaxMonthly": 11550,
-    "conservativeMonthly": 3465,
-    "confirmedRate": 0.0,
-    "conditionalRate": 0.76,
-    "conservativeRate": -0.6,
-    "confirmedNetRate": -0.83,
-    "conditionalNetRate": -0.06,
+    "confirmedMonthly": 11197,
+    "conditionalMaxMonthly": 16939,
+    "conservativeMonthly": 12920,
+    "confirmedRate": 0.74,
+    "conditionalRate": 1.12,
+    "conservativeRate": 0.03,
+    "confirmedNetRate": -0.09,
+    "conditionalNetRate": 0.29,
     "conditionSummary": "기본 1P/3천원 · 아코르·해외·커피 2~3P(월 2,000P)",
-    "conditionGap": 11550
+    "conditionGap": 5742
    },
-   "confirmedMonthly": 0,
-   "conditionalMaxMonthly": 11550,
-   "conservativeMonthly": 3465,
-   "confirmedRate": 0.0,
-   "conditionalRate": 0.76,
-   "conservativeRate": -0.6,
-   "conditionGap": 11550
+   "confirmedMonthly": 11197,
+   "conditionalMaxMonthly": 16939,
+   "conservativeMonthly": 12920,
+   "confirmedRate": 0.74,
+   "conditionalRate": 1.12,
+   "conservativeRate": 0.03,
+   "conditionGap": 5742
   },
   {
    "name": "메리어트 본보이™ 더 베스트 신한카드",
@@ -942,6 +1079,8 @@
     }
    ],
    "componentExcluded": [],
+   "pointUnit": "marriott",
+   "pointConversion": "메리어트 본보이 1P≈9.5원 · 숙박 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11115,
@@ -1219,6 +1358,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "marriott",
+   "pointConversion": "메리어트 본보이 1P≈9.5원 · 숙박 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 14820,
@@ -1496,6 +1637,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hilton",
+   "pointConversion": "힐튼 Honors 1P≈5.4원 · 숙박 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 8424,
@@ -1788,6 +1931,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -2060,6 +2205,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "ibk",
+   "pointConversion": "IBK포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 15300,
@@ -2215,6 +2362,8 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 12300,
@@ -2342,6 +2491,8 @@
    "conditionSummary": "항공·호텔·면세·배달 2%(1.5% 추가) · 국내 5만 한도",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "myshinhan",
+   "pointConversion": "마이신한포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850,
@@ -2960,6 +3111,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "blue",
+   "pointConversion": "블루멤버스 포인트 1P=1원 · 지정 사용처 결제가·현금 아님",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -3494,6 +3647,8 @@
    "conditionSummary": "4영역 각 10% · 최대 2.5만(80만↑ 3.6만)",
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
+   "pointUnit": "nol",
+   "pointConversion": "NOL 포인트 1P=1원 · 지정 사용처 결제가·현금 아님",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0,
@@ -3583,6 +3738,8 @@
    "conditionSummary": "쿠팡 2%(월 2만)·그 외 0.2%",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "coupang",
+   "pointConversion": "쿠팡캐시 1P=1원 · 쿠팡 결제가·현금 아님",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 2000,
@@ -4164,6 +4321,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "kakaopay",
+   "pointConversion": "카카오페이포인트 1P=1원 · 지정 사용처 결제가·현금 아님",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -4352,6 +4511,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "npay",
+   "pointConversion": "Npay 포인트 1P=1원 · 지정 사용처 결제가·현금 아님",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850,
@@ -4841,6 +5002,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850,
@@ -5107,6 +5270,8 @@
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "myshinhan",
+   "pointConversion": "마이신한포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0,
@@ -5399,6 +5564,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "mr",
+   "pointConversion": "현대 아멕스 MR 1P=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -5671,6 +5838,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -5943,6 +6112,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -5975,7 +6146,7 @@
    "preMonthText": "50만원",
    "cats": {
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -5984,7 +6155,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -5993,7 +6164,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6002,7 +6173,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6011,7 +6182,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6020,7 +6191,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6029,7 +6200,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6038,7 +6209,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6047,7 +6218,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6056,7 +6227,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6065,7 +6236,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6074,7 +6245,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -6084,7 +6255,7 @@
     }
    },
    "benefits": [
-    "직전 월 인정액 50만원 이상 또는 신규 등록월~익월 유예. M포인트 1.5% 기본 적립 · H-Coin 차감가로 환산, 기본 한도 없음. 전월 1일~말일 카드사 인정액으로 입력. 국내외 적격 매입을 건별로 입력하세요. 공과금·임대료·학비·상품권·충전·고속도로/하이패스/고속버스·수수료·무이자할부·타 할인 적용액 등 약관상 제외. Visa Infinite. 적립 유형은 택1: M포인트는 2/3원, 대한항공 1마일은 비교용 15원으로만 환산합니다. 스카이패스는 1천원당 1마일을 결제 건별 반올림합니다. 연간 바우처는 조건이 달라 자동 합산하지 않습니다."
+    "직전 월 인정액 50만원 이상 또는 신규 등록월~익월 유예. M포인트 1.5% 기본 적립 · H-Coin 차감가로 환산, 기본 한도 없음. 전월 1일~말일 카드사 인정액으로 입력. 국내외 적격 매입을 건별로 입력하세요. 공과금·임대료·학비·상품권·충전·고속도로/하이패스/고속버스·수수료·무이자할부·타 할인 적용액 등 약관상 제외. Visa Infinite. 적립 유형은 택1: M포인트는 2/3원, 대한항공 1마일은 비교용 10원으로만 환산합니다. 스카이패스는 1천원당 1마일을 결제 건별 반올림합니다. 연간 바우처는 조건이 달라 자동 합산하지 않습니다."
    ],
    "perfOut": [
     "국세·관세·지방세·공과금(상하수도·과태료 등), 상품권·선불충전, 현금서비스·카드론, 연회비·수수료"
@@ -6105,34 +6276,34 @@
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "직전 월 인정액 50만원 이상 또는 신규 등록월~익월 유예. M포인트 1.5% 기본 적립 · H-Coin 차감가로 환산, 기본 한도 없음. 전월 1일~말일 카드사 인정액으로 입력. 국내외 적격 매입을 건별로 입력하세요. 공과금·임대료·학비·상품권·충전·고속도로/하이패스/고속버스·수수료·무이자할부·타 할인 적용액 등 약관상 제외. Visa Infinite. 적립 유형은 택1: M포인트는 2/3원, 대한항공 1마일은 비교용 15원으로만 환산합니다. 스카이패스는 1천원당 1마일을 결제 건별 반올림합니다. 연간 바우처는 조건이 달라 자동 합산하지 않습니다.",
+   "officialNote": "직전 월 인정액 50만원 이상 또는 신규 등록월~익월 유예. M포인트 1.5% 기본 적립 · H-Coin 차감가로 환산, 기본 한도 없음. 전월 1일~말일 카드사 인정액으로 입력. 국내외 적격 매입을 건별로 입력하세요. 공과금·임대료·학비·상품권·충전·고속도로/하이패스/고속버스·수수료·무이자할부·타 할인 적용액 등 약관상 제외. Visa Infinite. 적립 유형은 택1: M포인트는 2/3원, 대한항공 1마일은 비교용 10원으로만 환산합니다. 스카이패스는 1천원당 1마일을 결제 건별 반올림합니다. 연간 바우처는 조건이 달라 자동 합산하지 않습니다.",
    "condCats": {
     "general": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "여행·호텔·항공 5%(전월 100만↑)",
      "capAssumed": false,
      "group": "purple-extra",
-     "groupCap": 30000
+     "groupCap": 13333.333333333334
     },
     "overseas": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "해외 5%",
      "capAssumed": false,
      "group": "purple-extra",
-     "groupCap": 30000
+     "groupCap": 13333.333333333334
     },
     "dining": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "다이닝 5%",
      "capAssumed": false,
      "group": "purple-extra",
-     "groupCap": 30000
+     "groupCap": 13333.333333333334
     }
    },
    "confCats": {},
@@ -6147,26 +6318,28 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "mpoint",
+   "pointConversion": "현대 M포인트 1P≈0.6667원 · H-Coin 전환 기준",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 35050,
-    "conservativeMonthly": 22800,
-    "confirmedRate": 1.16,
-    "conditionalRate": 2.32,
-    "conservativeRate": -4.01,
-    "confirmedNetRate": -4.36,
-    "conditionalNetRate": -3.2,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 20033,
+    "conservativeMonthly": 14200,
+    "confirmedRate": 0.77,
+    "conditionalRate": 1.33,
+    "conservativeRate": -4.58,
+    "confirmedNetRate": -4.74,
+    "conditionalNetRate": -4.19,
     "conditionSummary": "기본 1.5% + 여행·해외·다이닝 5%",
-    "conditionGap": 17500
+    "conditionGap": 8333
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 35050,
-   "conservativeMonthly": 22800,
-   "confirmedRate": 1.16,
-   "conditionalRate": 2.32,
-   "conservativeRate": -4.01,
-   "conditionGap": 17500
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 20033,
+   "conservativeMonthly": 14200,
+   "confirmedRate": 0.77,
+   "conditionalRate": 1.33,
+   "conservativeRate": -4.58,
+   "conditionGap": 8333
   },
   {
    "name": "신한카드 The ACE BLUE LABEL",
@@ -6179,7 +6352,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=15원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영."
+    "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영."
    ],
    "perfOut": [
     "국세·지방세·4대보험, 초중고·대학 등록금, 공공임대료·부동산임대료, 상품권·선불카드 충전, 현금서비스·카드론, 연회비·수수료"
@@ -6200,7 +6373,7 @@
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=15원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영.",
+   "officialNote": "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영.",
    "condCats": {},
    "confCats": {},
    "condExcluded": [],
@@ -6229,30 +6402,32 @@
       "general"
      ],
      "unit": 1500,
-     "value": 15,
+     "value": 10,
      "rounding": "half_up"
     }
    ],
    "componentExcluded": [],
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 14505,
-    "conditionalMaxMonthly": 14505,
-    "conservativeMonthly": 14505,
-    "confirmedRate": 0.96,
-    "conditionalRate": 0.96,
-    "conservativeRate": -2.93,
-    "confirmedNetRate": -2.93,
-    "conditionalNetRate": -2.93,
+    "confirmedMonthly": 9670,
+    "conditionalMaxMonthly": 9670,
+    "conservativeMonthly": 9670,
+    "confirmedRate": 0.64,
+    "conditionalRate": 0.64,
+    "conservativeRate": -3.25,
+    "confirmedNetRate": -3.25,
+    "conditionalNetRate": -3.25,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 14505,
-   "conditionalMaxMonthly": 14505,
-   "conservativeMonthly": 14505,
-   "confirmedRate": 0.96,
-   "conditionalRate": 0.96,
-   "conservativeRate": -2.93,
+   "confirmedMonthly": 9670,
+   "conditionalMaxMonthly": 9670,
+   "conservativeMonthly": 9670,
+   "confirmedRate": 0.64,
+   "conditionalRate": 0.64,
+   "conservativeRate": -3.25,
    "conditionGap": 0
   },
   {
@@ -8427,7 +8602,7 @@
    "type": "mileage",
    "reviewOnly": false,
    "detailUrl": "https://www.hyundaicard.com/upload/card/T_AZW-20240930-1342-70_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%EC%B9%B4%EB%93%9C_300_V2.pdf#page=3",
-   "officialNote": "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다. 해외 추가는 월 6천 마일, 직판 추가는 연 3만 마일 한도(초과분 기본 적립)입니다. 해외·직판·호텔 3마일은 조건부 혜택이며 1마일=15원으로 통일했습니다.",
+   "officialNote": "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다. 해외 추가는 월 6천 마일, 직판 추가는 연 3만 마일 한도(초과분 기본 적립)입니다. 해외·직판·호텔 3마일은 조건부 혜택이며 1마일=10원으로 통일했습니다.",
    "annualFee": 300000,
    "feeText": "300,000원",
    "preMonth": 500000,
@@ -8456,7 +8631,7 @@
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "기본 마일리지 추정",
      "previous": 500000,
      "rounding": "estimate"
@@ -8472,22 +8647,22 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "overseas": {
-     "rate": 4.5,
+     "rate": 3,
      "cap": null,
      "assumedCap": null,
-     "basis": "해외 외화 결제 1천원당 3마일(1마일 15원, 월 6천 마일)",
+     "basis": "해외 외화 결제 1천원당 3마일(1마일 10원, 월 6천 마일)",
      "capAssumed": false,
      "group": "ka300",
-     "groupCap": 90000
+     "groupCap": 60000
     },
     "general": {
-     "rate": 4.5,
+     "rate": 3,
      "cap": null,
      "assumedCap": null,
      "basis": "대한항공 직판·국내 특급호텔·백화점·골프 3마일",
      "capAssumed": false,
      "group": "ka300",
-     "groupCap": 90000
+     "groupCap": 60000
     }
    },
    "confCats": {},
@@ -8498,29 +8673,31 @@
     "직판 연 3만 마일",
     "월 6천 한도"
    ],
-   "conditionSummary": "해외·직판·호텔 3마일(1마일 15원) · 월 6천 한도",
+   "conditionSummary": "해외·직판·호텔 3마일(1마일 10원) · 월 6천 한도",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 31050,
-    "conservativeMonthly": 21600,
-    "confirmedRate": 1.16,
-    "conditionalRate": 2.06,
-    "conservativeRate": -0.23,
-    "confirmedNetRate": -0.49,
-    "conditionalNetRate": 0.4,
-    "conditionSummary": "해외·직판·호텔 3마일(1마일 15원) · 월 6천 한도",
-    "conditionGap": 13500
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 20700,
+    "conservativeMonthly": 14400,
+    "confirmedRate": 0.77,
+    "conditionalRate": 1.37,
+    "conservativeRate": -0.7,
+    "confirmedNetRate": -0.88,
+    "conditionalNetRate": -0.28,
+    "conditionSummary": "해외·직판·호텔 3마일(1마일 10원) · 월 6천 한도",
+    "conditionGap": 9000
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 31050,
-   "conservativeMonthly": 21600,
-   "confirmedRate": 1.16,
-   "conditionalRate": 2.06,
-   "conservativeRate": -0.23,
-   "conditionGap": 13500
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 20700,
+   "conservativeMonthly": 14400,
+   "confirmedRate": 0.77,
+   "conditionalRate": 1.37,
+   "conservativeRate": -0.7,
+   "conditionGap": 9000
   },
   {
    "discoveryRank": 20,
@@ -8789,6 +8966,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "mr",
+   "pointConversion": "현대 아멕스 MR 1P=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -9368,6 +9547,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "woori",
+   "pointConversion": "모아포인트·우리WON꿀머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -10087,6 +10268,8 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "myshinhan",
+   "pointConversion": "마이신한포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850,
@@ -10191,6 +10374,8 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
+   "pointUnit": "myshinhan",
+   "pointConversion": "마이신한포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5450,
@@ -10403,6 +10588,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850,
@@ -10691,6 +10878,8 @@
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "npay",
+   "pointConversion": "Npay 포인트 1P=1원 · 지정 사용처 결제가·현금 아님",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850,
@@ -10946,7 +11135,7 @@
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "기본 마일리지 추정",
      "previous": 500000,
      "rounding": "estimate"
@@ -10968,25 +11157,27 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": -3.25,
-    "confirmedNetRate": -3.25,
-    "conditionalNetRate": -3.25,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": -3.64,
+    "confirmedNetRate": -3.64,
+    "conditionalNetRate": -3.64,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": -3.25,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": -3.64,
    "conditionGap": 0
   },
   {
@@ -11099,6 +11290,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0,
@@ -11157,7 +11350,7 @@
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "기본 마일리지 추정",
      "previous": 500000,
      "rounding": "estimate"
@@ -11179,25 +11372,27 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": 0.83,
-    "confirmedNetRate": 0.83,
-    "conditionalNetRate": 0.83,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": 0.44,
+    "confirmedNetRate": 0.44,
+    "conditionalNetRate": 0.44,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": 0.83,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": 0.44,
    "conditionGap": 0
   },
   {
@@ -11446,6 +11641,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0,
@@ -11504,7 +11701,7 @@
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "기본 마일리지 추정",
      "previous": 500000,
      "rounding": "estimate"
@@ -11526,25 +11723,27 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": 0.5,
-    "confirmedNetRate": 0.5,
-    "conditionalNetRate": 0.5,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": 0.11,
+    "confirmedNetRate": 0.11,
+    "conditionalNetRate": 0.11,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": 0.5,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": 0.11,
    "conditionGap": 0
   },
   {
@@ -11841,6 +12040,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0,
@@ -11915,6 +12116,8 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 12300,
@@ -12092,7 +12295,7 @@
    "components": [
     {
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "label": "국내외 기본 마일리지",
      "rounding": "half_up"
     }
@@ -12113,25 +12316,27 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": 0.95,
-    "confirmedNetRate": 0.95,
-    "conditionalNetRate": 0.95,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": 0.56,
+    "confirmedNetRate": 0.56,
+    "conditionalNetRate": 0.56,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": 0.95,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": 0.56,
    "conditionGap": 0
   },
   {
@@ -12329,6 +12534,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "nh",
+   "pointConversion": "NH포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0,
@@ -12460,14 +12667,14 @@
    "type": "unclassified",
    "reviewOnly": false,
    "detailUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126",
-   "officialNote": "Mastercard. 기본 적립 1천원당 국내 1마일·해외 2마일, 전월실적 및 적립한도 없음. 납부 완료한 이용건별로 반올림하며 한국 원화 최종 결제액을 넣으세요(마일당 15원 가정). 무이자할부·상품권/충전·수수료·취소 제외, 국내는 공과금·관리비·학교납입금·신차 환급 할인 등 약관 추가 제외. KB Pay 추가 적립과 쿠폰은 이번에 합산하지 않습니다.",
+   "officialNote": "Mastercard. 기본 적립 1천원당 국내 1마일·해외 2마일, 전월실적 및 적립한도 없음. 납부 완료한 이용건별로 반올림하며 한국 원화 최종 결제액을 넣으세요(마일당 10원 가정). 무이자할부·상품권/충전·수수료·취소 제외, 국내는 공과금·관리비·학교납입금·신차 환급 할인 등 약관 추가 제외. KB Pay 추가 적립과 쿠폰은 이번에 합산하지 않습니다.",
    "annualFee": 200000,
    "feeText": "200,000원",
    "preMonth": 0,
    "preMonthText": "0만원",
    "cats": {
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12476,7 +12683,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12485,7 +12692,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12494,7 +12701,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12503,7 +12710,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12512,7 +12719,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12521,7 +12728,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12530,7 +12737,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12539,7 +12746,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12548,7 +12755,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12557,7 +12764,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 3.0,
+     "rate": 2.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12566,7 +12773,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -12576,7 +12783,7 @@
     }
    },
    "benefits": [
-    "Mastercard. 기본 적립 1천원당 국내 1마일·해외 2마일, 전월실적 및 적립한도 없음. 납부 완료한 이용건별로 반올림하며 한국 원화 최종 결제액을 넣으세요(마일당 15원 가정). 무이자할부·상품권/충전·수수료·취소 제외, 국내는 공과금·관리비·학교납입금·신차 환급 할인 등 약관 추가 제외. KB Pay 추가 적립과 쿠폰은 이번에 합산하지 않습니다."
+    "Mastercard. 기본 적립 1천원당 국내 1마일·해외 2마일, 전월실적 및 적립한도 없음. 납부 완료한 이용건별로 반올림하며 한국 원화 최종 결제액을 넣으세요(마일당 10원 가정). 무이자할부·상품권/충전·수수료·취소 제외, 국내는 공과금·관리비·학교납입금·신차 환급 할인 등 약관 추가 제외. KB Pay 추가 적립과 쿠폰은 이번에 합산하지 않습니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -12719,26 +12926,28 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
+    "confirmedMonthly": 11700,
     "conditionalMaxMonthly": 18450,
-    "conservativeMonthly": 17820,
-    "confirmedRate": 1.16,
+    "conservativeMonthly": 13725,
+    "confirmedRate": 0.77,
     "conditionalRate": 1.22,
-    "conservativeRate": 0.08,
-    "confirmedNetRate": 0.06,
+    "conservativeRate": -0.19,
+    "confirmedNetRate": -0.33,
     "conditionalNetRate": 0.12,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 900
+    "conditionGap": 6750
    },
-   "confirmedMonthly": 17550,
+   "confirmedMonthly": 11700,
    "conditionalMaxMonthly": 18450,
-   "conservativeMonthly": 17820,
-   "confirmedRate": 1.16,
+   "conservativeMonthly": 13725,
+   "confirmedRate": 0.77,
    "conditionalRate": 1.22,
-   "conservativeRate": 0.08,
-   "conditionGap": 900
+   "conservativeRate": -0.19,
+   "conditionGap": 6750
   },
   {
    "discoveryRank": 61,
@@ -12825,6 +13034,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "nh",
+   "pointConversion": "NH포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0,
@@ -12998,6 +13209,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "ibk",
+   "pointConversion": "IBK포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 7020,
@@ -13390,6 +13603,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "nh",
+   "pointConversion": "NH포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 13200,
@@ -13670,6 +13885,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "samsung",
+   "pointConversion": "삼성카드 포인트 1P=1원 · 카드대금 차감가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -13699,14 +13916,14 @@
    "type": "unclassified",
    "reviewOnly": false,
    "detailUrl": "https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=MILE%26POINT",
-   "officialNote": "Mastercard 신용형 7만5천원. 적격 국내 기본 1,500원당 1마일(무실적), 해외 기본은 전월 인정 50만원 또는 사용개시 다음 달까지 유예. 기본 결제월 총액을 1,500원으로 나눈 뒤 반올림, 1마일=15원은 비교 기준. 정부지원금·세금·공과금·관리비·임대료·학비·상품권/충전·고속버스·수수료·무이자할부 등 공식 제외건은 넣지 마세요. 해외 추가 월 2,000마일과 마일 연동 추가 포인트, 라운지는 후속 보강에 남겨둡니다.",
+   "officialNote": "Mastercard 신용형 7만5천원. 적격 국내 기본 1,500원당 1마일(무실적), 해외 기본은 전월 인정 50만원 또는 사용개시 다음 달까지 유예. 기본 결제월 총액을 1,500원으로 나눈 뒤 반올림, 1마일=10원은 비교 기준. 정부지원금·세금·공과금·관리비·임대료·학비·상품권/충전·고속버스·수수료·무이자할부 등 공식 제외건은 넣지 마세요. 해외 추가 월 2,000마일과 마일 연동 추가 포인트, 라운지는 후속 보강에 남겨둡니다.",
    "annualFee": 75000,
    "feeText": "75,000원",
    "preMonth": 0,
    "preMonthText": "국내 없음 · 해외 50만원",
    "cats": {},
    "benefits": [
-    "Mastercard 신용형 7만5천원. 적격 국내 기본 1,500원당 1마일(무실적), 해외 기본은 전월 인정 50만원 또는 사용개시 다음 달까지 유예. 기본 결제월 총액을 1,500원으로 나눈 뒤 반올림, 1마일=15원은 비교 기준. 정부지원금·세금·공과금·관리비·임대료·학비·상품권/충전·고속버스·수수료·무이자할부 등 공식 제외건은 넣지 마세요. 해외 추가 월 2,000마일과 마일 연동 추가 포인트, 라운지는 후속 보강에 남겨둡니다."
+    "Mastercard 신용형 7만5천원. 적격 국내 기본 1,500원당 1마일(무실적), 해외 기본은 전월 인정 50만원 또는 사용개시 다음 달까지 유예. 기본 결제월 총액을 1,500원으로 나눈 뒤 반올림, 1마일=10원은 비교 기준. 정부지원금·세금·공과금·관리비·임대료·학비·상품권/충전·고속버스·수수료·무이자할부 등 공식 제외건은 넣지 마세요. 해외 추가 월 2,000마일과 마일 연동 추가 포인트, 라운지는 후속 보강에 남겨둡니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -13748,30 +13965,32 @@
       "general"
      ],
      "unit": 1500,
-     "value": 15,
+     "value": 10,
      "rounding": "half_up"
     }
    ],
    "componentExcluded": [],
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 11700,
-    "conditionalMaxMonthly": 11700,
-    "conservativeMonthly": 11700,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "conservativeRate": 0.36,
-    "confirmedNetRate": 0.36,
-    "conditionalNetRate": 0.36,
+    "confirmedMonthly": 7800,
+    "conditionalMaxMonthly": 7800,
+    "conservativeMonthly": 7800,
+    "confirmedRate": 0.52,
+    "conditionalRate": 0.52,
+    "conservativeRate": 0.1,
+    "confirmedNetRate": 0.1,
+    "conditionalNetRate": 0.1,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 11700,
-   "conditionalMaxMonthly": 11700,
-   "conservativeMonthly": 11700,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "conservativeRate": 0.36,
+   "confirmedMonthly": 7800,
+   "conditionalMaxMonthly": 7800,
+   "conservativeMonthly": 7800,
+   "confirmedRate": 0.52,
+   "conditionalRate": 0.52,
+   "conservativeRate": 0.1,
    "conditionGap": 0
   },
   {
@@ -14041,6 +14260,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "mr",
+   "pointConversion": "현대 아멕스 MR 1P=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -14320,6 +14541,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "npay",
+   "pointConversion": "Npay 포인트 1P=1원 · 지정 사용처 결제가·현금 아님",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850,
@@ -14651,7 +14874,7 @@
    "preMonthText": "50만원",
    "cats": {
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14660,7 +14883,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14669,7 +14892,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14678,7 +14901,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14687,7 +14910,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14696,7 +14919,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14705,7 +14928,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14714,7 +14937,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14723,7 +14946,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14732,7 +14955,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14741,7 +14964,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14750,7 +14973,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -14778,22 +15001,22 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "general": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "교육·병원·골프 5%(전월 100만↑)",
      "capAssumed": false,
      "group": "hyun-summit",
-     "groupCap": 30000
+     "groupCap": 13333.333333333334
     },
     "dept": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "특급호텔·여행사 5%",
      "capAssumed": false,
      "group": "hyun-summit",
-     "groupCap": 30000
+     "groupCap": 13333.333333333334
     }
    },
    "confCats": {},
@@ -14808,26 +15031,28 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "mpoint",
+   "pointConversion": "현대 M포인트 1P≈0.6667원 · H-Coin 전환 기준",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 28050,
-    "conservativeMonthly": 20700,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.86,
-    "conservativeRate": 0.27,
-    "confirmedNetRate": 0.06,
-    "conditionalNetRate": 0.75,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 18700,
+    "conservativeMonthly": 13800,
+    "confirmedRate": 0.77,
+    "conditionalRate": 1.24,
+    "conservativeRate": -0.19,
+    "confirmedNetRate": -0.33,
+    "conditionalNetRate": 0.13,
     "conditionSummary": "기본 1.5% + 교육·병원·여행·골프 5%(월 2만 M)",
-    "conditionGap": 10500
+    "conditionGap": 7000
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 28050,
-   "conservativeMonthly": 20700,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.86,
-   "conservativeRate": 0.27,
-   "conditionGap": 10500
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 18700,
+   "conservativeMonthly": 13800,
+   "confirmedRate": 0.77,
+   "conditionalRate": 1.24,
+   "conservativeRate": -0.19,
+   "conditionGap": 7000
   },
   {
    "discoveryRank": 75,
@@ -15123,7 +15348,7 @@
    "preMonthText": "50만원",
    "cats": {
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15132,7 +15357,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15141,7 +15366,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15150,7 +15375,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15159,7 +15384,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15168,7 +15393,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15177,7 +15402,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15186,7 +15411,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15195,7 +15420,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15204,7 +15429,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15213,7 +15438,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15222,7 +15447,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -15250,34 +15475,34 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "general": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "국내 항공·여행사·특급호텔·면세 5%(월 5만 M)",
      "capAssumed": false,
      "group": "green-travel",
-     "groupCap": 75000
+     "groupCap": 33333.333333333336
     },
     "dept": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "면세점 업종 5%",
      "capAssumed": false,
      "group": "green-travel",
-     "groupCap": 75000
+     "groupCap": 33333.333333333336
     },
     "overseas": {
-     "rate": 5,
-     "cap": 60000,
+     "rate": 3.3333333333333335,
+     "cap": 26666.666666666668,
      "assumedCap": null,
      "basis": "해외 온·오프라인 5%(월 4만 M)",
      "capAssumed": false,
      "group": null
     },
     "dining": {
-     "rate": 5,
-     "cap": 15000,
+     "rate": 3.3333333333333335,
+     "cap": 6666.666666666667,
      "assumedCap": null,
      "basis": "국내 일반음식점 5%(월 1만 M)",
      "capAssumed": false,
@@ -15296,26 +15521,28 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "mpoint",
+   "pointConversion": "현대 M포인트 1P≈0.6667원 · H-Coin 전환 기준",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 35050,
-    "conservativeMonthly": 22800,
-    "confirmedRate": 1.16,
-    "conditionalRate": 2.32,
-    "conservativeRate": 0.41,
-    "confirmedNetRate": 0.06,
-    "conditionalNetRate": 1.22,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 23367,
+    "conservativeMonthly": 15200,
+    "confirmedRate": 0.77,
+    "conditionalRate": 1.55,
+    "conservativeRate": -0.1,
+    "confirmedNetRate": -0.33,
+    "conditionalNetRate": 0.44,
     "conditionSummary": "기본 1.5% + 여행 5%·해외 5%·다이닝 5%",
-    "conditionGap": 17500
+    "conditionGap": 11667
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 35050,
-   "conservativeMonthly": 22800,
-   "confirmedRate": 1.16,
-   "conditionalRate": 2.32,
-   "conservativeRate": 0.41,
-   "conditionGap": 17500
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 23367,
+   "conservativeMonthly": 15200,
+   "confirmedRate": 0.77,
+   "conditionalRate": 1.55,
+   "conservativeRate": -0.1,
+   "conditionGap": 11667
   },
   {
    "discoveryRank": 81,
@@ -15575,6 +15802,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hilton",
+   "pointConversion": "힐튼 Honors 1P≈5.4원 · 숙박 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 8424,
@@ -15604,132 +15833,132 @@
    "type": "unclassified",
    "reviewOnly": false,
    "detailUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306",
-   "officialNote": "Mastercard 30만원(K-World UPI 29만5천원). 전월 인정액 50만원, 최초 등록월~익월 유예. 납부 완료한 적격 건의 금액을 1,500원 단위로 반올림하고 기본 비교 단가 월~목 1.2 / 금~일 1.5마일 적용, 월 합산 3만 마일 한도. 1마일=15원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산.",
+   "officialNote": "Mastercard 30만원(K-World UPI 29만5천원). 전월 인정액 50만원, 최초 등록월~익월 유예. 납부 완료한 적격 건의 금액을 1,500원 단위로 반올림하고 기본 비교 단가 월~목 1.2 / 금~일 1.5마일 적용, 월 합산 3만 마일 한도. 1마일=10원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산.",
    "annualFee": 300000,
    "feeText": "300,000원",
    "preMonth": 500000,
    "preMonthText": "50만원",
    "cats": {
     "rent": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "telecom": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 1.2,
+     "rate": 0.7999999999999999,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
      "group": "base",
-     "groupCap": 450000.0,
+     "groupCap": 300000.0,
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     }
    },
    "benefits": [
-    "Mastercard 30만원(K-World UPI 29만5천원). 전월 인정액 50만원, 최초 등록월~익월 유예. 납부 완료한 적격 건의 금액을 1,500원 단위로 반올림하고 기본 비교 단가 월~목 1.2 / 금~일 1.5마일 적용, 월 합산 3만 마일 한도. 1마일=15원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산."
+    "Mastercard 30만원(K-World UPI 29만5천원). 전월 인정액 50만원, 최초 등록월~익월 유예. 납부 완료한 적격 건의 금액을 1,500원 단위로 반올림하고 기본 비교 단가 월~목 1.2 / 금~일 1.5마일 적용, 월 합산 3만 마일 한도. 1마일=10원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -15881,26 +16110,28 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 16440,
+    "confirmedMonthly": 10960,
     "conditionalMaxMonthly": 21450,
-    "conservativeMonthly": 17943,
-    "confirmedRate": 1.09,
+    "conservativeMonthly": 14107,
+    "confirmedRate": 0.73,
     "conditionalRate": 1.42,
-    "conservativeRate": -0.47,
-    "confirmedNetRate": -0.57,
+    "conservativeRate": -0.72,
+    "confirmedNetRate": -0.93,
     "conditionalNetRate": -0.24,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 5010
+    "conditionGap": 10490
    },
-   "confirmedMonthly": 16440,
+   "confirmedMonthly": 10960,
    "conditionalMaxMonthly": 21450,
-   "conservativeMonthly": 17943,
-   "confirmedRate": 1.09,
+   "conservativeMonthly": 14107,
+   "confirmedRate": 0.73,
    "conditionalRate": 1.42,
-   "conservativeRate": -0.47,
-   "conditionGap": 5010
+   "conservativeRate": -0.72,
+   "conditionGap": 10490
   },
   {
    "discoveryRank": 83,
@@ -16004,6 +16235,8 @@
    "conditionSummary": "생활 5%·특별 적립 5% · 월 2만/5만",
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
+   "pointUnit": "myshinhan",
+   "pointConversion": "마이신한포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 10010,
@@ -16588,30 +16821,32 @@
       "overseas"
      ],
      "unit": 1000,
-     "value": 15,
+     "value": 10,
      "rounding": "half_up"
     }
    ],
    "componentExcluded": [],
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 17550,
-    "conservativeMonthly": 17550,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.16,
-    "conservativeRate": 0.93,
-    "confirmedNetRate": 0.93,
-    "conditionalNetRate": 0.93,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 11700,
+    "conservativeMonthly": 11700,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.77,
+    "conservativeRate": 0.54,
+    "confirmedNetRate": 0.54,
+    "conditionalNetRate": 0.54,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 17550,
-   "conservativeMonthly": 17550,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.16,
-   "conservativeRate": 0.93,
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 11700,
+   "conservativeMonthly": 11700,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.77,
+   "conservativeRate": 0.54,
    "conditionGap": 0
   },
   {
@@ -17103,6 +17338,8 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "samsung",
+   "pointConversion": "삼성카드 포인트 1P=1원 · 카드대금 차감가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 14040,
@@ -17492,6 +17729,8 @@
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "hanamoney",
+   "pointConversion": "하나머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
@@ -17528,7 +17767,7 @@
    "preMonthText": "50만원",
    "cats": {
     "telecom": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17537,7 +17776,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cafe": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17546,7 +17785,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "cvs": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17555,7 +17794,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "subscription": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17564,7 +17803,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dining": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17573,7 +17812,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "delivery": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17582,7 +17821,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "online": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17591,7 +17830,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "mart": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17600,7 +17839,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "dept": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17609,7 +17848,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "fuel": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17618,7 +17857,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "overseas": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17627,7 +17866,7 @@
      "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
     },
     "general": {
-     "rate": 1.5,
+     "rate": 1.0,
      "cap": null,
      "unlimited": true,
      "assumedCap": null,
@@ -17655,31 +17894,31 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "online": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "네이버쇼핑·쿠팡·G마켓 등 5%(전월 100만↑) — M 2/3원 환산",
      "capAssumed": false,
      "group": "hyun-m",
-     "groupCap": 20000
+     "groupCap": 6666.666666666667
     },
     "dining": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "일반음식점 5%",
      "capAssumed": false,
      "group": "hyun-m",
-     "groupCap": 20000
+     "groupCap": 6666.666666666667
     },
     "overseas": {
-     "rate": 5,
+     "rate": 3.3333333333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "해외 온·오프라인 5%",
      "capAssumed": false,
      "group": "hyun-m",
-     "groupCap": 20000
+     "groupCap": 6666.666666666667
     }
    },
    "confCats": {},
@@ -17694,26 +17933,28 @@
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
+   "pointUnit": "mpoint",
+   "pointConversion": "현대 M포인트 1P≈0.6667원 · H-Coin 전환 기준",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 17550,
-    "conditionalMaxMonthly": 29800,
-    "conservativeMonthly": 21225,
-    "confirmedRate": 1.16,
-    "conditionalRate": 1.97,
-    "conservativeRate": 1.24,
-    "confirmedNetRate": 1.0,
-    "conditionalNetRate": 1.81,
+    "confirmedMonthly": 11700,
+    "conditionalMaxMonthly": 14867,
+    "conservativeMonthly": 12650,
+    "confirmedRate": 0.77,
+    "conditionalRate": 0.98,
+    "conservativeRate": 0.67,
+    "confirmedNetRate": 0.61,
+    "conditionalNetRate": 0.82,
     "conditionSummary": "기본 1.5% + 온라인·음식점·해외 5%(월 1만 M)",
-    "conditionGap": 12250
+    "conditionGap": 3167
    },
-   "confirmedMonthly": 17550,
-   "conditionalMaxMonthly": 29800,
-   "conservativeMonthly": 21225,
-   "confirmedRate": 1.16,
-   "conditionalRate": 1.97,
-   "conservativeRate": 1.24,
-   "conditionGap": 12250
+   "confirmedMonthly": 11700,
+   "conditionalMaxMonthly": 14867,
+   "conservativeMonthly": 12650,
+   "confirmedRate": 0.77,
+   "conditionalRate": 0.98,
+   "conservativeRate": 0.67,
+   "conditionGap": 3167
   },
   {
    "discoveryRank": 96,
@@ -17875,6 +18116,8 @@
    "conditionSummary": "조건 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
+   "pointUnit": "woori",
+   "pointConversion": "모아포인트·우리WON꿀머니 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,

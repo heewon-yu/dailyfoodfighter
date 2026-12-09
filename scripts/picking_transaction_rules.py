@@ -267,7 +267,7 @@ HYUN_GREEN4 = "the Green Edition4"
 HYUN_PURPLE = "현대카드 the Purple"
 
 purple_m = hyundai_point_base("hyundai-purple-tpe4",1000000,
-    "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TPE4",500000,225,True,
+    "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TPE4",500000,150,True,
     "Visa Infinite. 적립 유형은 택1: M포인트는 2/3원, 대한항공 1마일은 비교용 15원으로만 환산합니다. "
     "스카이패스는 1천원당 1마일을 결제 건별 반올림합니다. 연간 바우처는 조건이 달라 자동 합산하지 않습니다.")
 purple_sky = [
@@ -402,8 +402,8 @@ TX_CARDS = {
         groups=[group(g["key"],g["category"],"국내 기본적립 적격 "+g["label"],0)
                 for g in eligible_group_set(("tax","rent","utility","overseas"))],
         extraField=dict(key="point_won_100",label="ALL 100포인트 비교 가치(원)",placeholder="100포인트 = 2유로의 원화 환산액",min=1,max=100000),
-        aggregateBenefit=dict(unit=3000,label="ALL 기본 적립 · 월 합계 반올림",valuationDivisor=100),
-        notes="Visa Platinum 15만원. 기본 적립 대상 국내 청구액 월 합계를 3,000원으로 나누고 반올림, 실적·월 한도 없음. 100 ALL 포인트는 적격 사용 시 EUR 2 가치로, 입력한 원화 환산액만 비교에 사용합니다. "
+        aggregateBenefit=dict(unit=3000,label="ALL 기본 적립 · 월 합계 소수점 버림",valuationDivisor=100,rounding="complete_units"),
+        notes="Visa Platinum 15만원. 기본 적립 대상 국내 청구액 월 합계를 3,000원으로 나누고 소수점 버림, 실적·월 한도 없음. 100 ALL 포인트는 적격 사용 시 EUR 2 가치로, 입력한 원화 환산액만 비교에 사용합니다. "
               "해외·아코르·지정 업종 특별적립 대상은 입력하지 마세요. 관리비·임대료·세금·공과금·학비·상품권/충전·고속버스·무이자할부 등 공식 제외건은 빼세요. "
               "할부는 공식 조건의 첫 회 청구월만 해당하며, 연간 기프트 및 보너스는 미합산."),
     NH_CLASSY_TRAVEL:dict(id="nh-classy-travel-90010544",issuer="NH농협카드",fee=120000,minPrior=0,optionalPrior=True,
@@ -529,17 +529,17 @@ TX_CARDS = {
 
     HYUN_PURPLE: purple_rule,
     HYUN_GREEN4: hyundai_point_base("hyundai-green-tge4",200000,
-        "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=BRSCQ",500000,225,True,
+        "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=BRSCQ",500000,150,True,
         "Visa Signature. 1 M포인트를 2/3원으로 비교합니다. 여행·해외·다이닝 5%와 바우처·라운지는 이번 기본 비교에 합산하지 않습니다."),
 
     HYUN_NAVER3: hyundai_point_base("hyundai-naver-ed3",15000,
         "https://www.hyundaicard.com/upload/card/T_AZA-20260617-1710-05_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%84%A4%EC%9D%B4%EB%B2%84%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20Ed3_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4",400000,50,False,
         "Visa/Amex 공통. 멤버십 회원의 Npay+ 주문은 별도 적립 경로이므로 기본 입력에서 빼세요. 비회원의 해당 주문은 0.5%로 동일해 입력 가능. 기간제 두 배 적립과 멤버십 추가 적립은 미합산."),
     HYUN_M: hyundai_point_base("hyundai-m-me4",30000,
-        "https://www.hyundaicard.com/upload/card/M%20%EC%83%81%ED%92%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf#page=6",500000,225,True,
+        "https://www.hyundaicard.com/upload/card/M%20%EC%83%81%ED%92%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf#page=6",500000,150,True,
         "Visa/Amex 공통. 1 M포인트를 2/3원으로 비교하며 실제 H-Coin 전환 단위와 제휴 사용 가치는 별도입니다. 지정 사용처의 추가 적립은 보강 대상."),
     HYUN_SUMMIT: hyundai_point_base("hyundai-summit-spm",200000,
-        "https://www.hyundaicard.com/upload/card/260513_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_Summit.pdf#page=4",500000,225,True,
+        "https://www.hyundaicard.com/upload/card/260513_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_Summit.pdf#page=4",500000,150,True,
         "Visa Signature, Summit CE와 별개. 1 M포인트를 2/3원으로 비교. 교육·병원·여행·골프 우대와 연 바우처는 기본 적립에 미합산."),
 
     KB_HERITAGE_SMART: dict(id="kb-heritage-smart-skypass",issuer="KB국민카드",fee=200000,minPrior=0,

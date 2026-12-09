@@ -31,6 +31,7 @@ from picking_issuer_components import ISSUER_COMPONENT_RULES, ISSUER_AUDITED_NOT
 from picking_transaction_rules import TX_CARDS, evaluate_transactions, DET_NEED
 
 from picking_basic_projection import project, MILE_WON, HOTEL_POINT_WON
+from picking_point_values import ALL_WON, VALUES, BY_PRODUCT
 
 from picking_benefit_layers import LAYERS, condition_summary, condition_tags, layer_for, weight_for
 from picking_corrections_2026_12_10 import (
@@ -621,6 +622,7 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
         if r["discountDeduction"]:
             counted_note.append(f"할인 대상 항목 {won(r['discountDeduction'])} 보수적 차감")
         counted_note_html = f'<span class="pick-note">({esc(" · ".join(counted_note))})</span>' if counted_note else ""
+        points_line = ('<div class="wide"><dt>포인트 환산</dt><dd>' + esc(c["pointConversion"]) + "</dd></div>") if c.get("pointConversion") else ""
         cash_line = f'<br><span class="pick-note">1년차에 신규 캐시백 {won(r["cashback"])} 포함</span>' if r["cashback"] else ""
         blocks.append(
             f'<article class="pick-sheet" data-card="{esc(c["name"])}">'
@@ -632,6 +634,7 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             '<dl class="pick-sheet__grid">'
             f'<div><dt>피킹률</dt><dd>월 <b>{lay["conservativeMonthly"] / sum(EXAMPLE.values()) * 100:.2f}%</b> · 유지 <b>{lay["conservativeRate"]:.2f}%</b></dd></div>'
             f'<div><dt>연회비</dt><dd>{won(r["fee"]) if r["fee"] else "없음"}</dd></div>'
+            f'{points_line}'
             f'<div><dt>월 혜택</dt><dd><b>{won(lay["conservativeMonthly"])}</b> <span class="pick-note">· 연 {won(lay["conservativeMonthly"] * 12)} · 연회비 차감 전</span></dd></div>'
             f'<div><dt>연 혜택</dt><dd>연 순혜택 <b>{won(lay["conservativeMonthly"] * 12 - r["fee"])}</b> <span class="pick-note">· 월 체감 {won((lay["conservativeMonthly"] * 12 - r["fee"]) / 12)}</span>'
             f'<br><span class="pick-note">1년차 순혜택 {won(lay["conservativeMonthly"] * 12 - r["fee"] + r["cashback"])}</span>{cash_line}</dd></div>'
@@ -914,9 +917,9 @@ def render(data: dict) -> str:
 <div class="dff-share" data-dff-share="내 소비로 계산한 피킹률, 공유해 보세요" data-dff-share-note="링크를 복사해 카카오톡·단톡방에 붙여넣으면 같은 계산기가 열립니다."></div>
 <script src="/assets/dff-share.js" defer></script>
 
-<footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원. 실제 현금가가 아닙니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
+<footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=10" defer></script>
+<script src="/card/assets/picking.js?v=11" defer></script>
 </body></html>
 """
     return page
@@ -981,6 +984,7 @@ def main() -> int:
     payload = {
         "confirmDate": PICKING_CONFIRM,
         "categories": CATEGORIES,
+        "pointValuations": {k: {"label": label, "won": price, "basis": use} for k, (label, price, use) in VALUES.items()},
         "defaults": DEFAULT_SCENARIO,
         "preset": PRESET,
         "cards": payload_cards,

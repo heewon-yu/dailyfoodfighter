@@ -1,8 +1,7 @@
 """Public aggregate-only projection of the issuer-audited card catalog."""
 from copy import deepcopy
 
-MILE_WON = 15
-HOTEL_POINT_WON = {"Hyatt": 24, "Marriott": 9.5, "Hilton": 5.4, "IHG": 8.1}
+from picking_point_values import ALL_WON, MILE_WON, HOTEL_POINT_WON, BY_PRODUCT, point_description
 HOTEL_RULES = {
     "samsung-bonvoy-prestige-aap1908": "Marriott",
     "shinhan-bonvoy-best-1200288": "Marriott",
@@ -64,8 +63,17 @@ def project(card):
     component_rules = card.get("components", [])
     card["components"] = [p for p in component_rules if not p.get("subset") and "추가 마일리지" not in p["label"]
                           and "해외 우대분" not in p["label"]]
+    for p in card["components"]:
+        if "마일" in p["label"] and p["value"] == 15:
+            p["value"] = MILE_WON
+    for k in ("officialNote", "conditionSummary", "benefits"):
+        def update_text(t):
+            return t.replace("1마일=15원","1마일=10원").replace("1마일 15원","1마일 10원").replace("마일당 15원","마일당 10원").replace("1마일은 비교용 15원","1마일은 비교용 10원")
+        if isinstance(card.get(k), str):
+            card[k] = update_text(card[k])
+        elif isinstance(card.get(k), list):
+            card[k] = [update_text(x) for x in card[k]]
     if rule:
-        card["officialNote"] = card["officialNote"]
         card["benefits"] = [card["officialNote"]]
     if rule and not card["components"]:
         selectors = BASE_GROUPS.get(rule["id"], "").split()
@@ -76,14 +84,16 @@ def project(card):
         if groups and (model.get("unit") or mile):
             keys = [g["category"] for g in groups]
             value = (model.get("value", 0)) if not mile else mile["mileWon"]
-            if model.get("valuationDivisor") and rule["id"] in HOTEL_RULES:
+            if rule["id"] == "woori-all-premium-103188":
+                value = ALL_WON
+            elif model.get("valuationDivisor") and rule["id"] in HOTEL_RULES:
                 value = HOTEL_POINT_WON[HOTEL_RULES[rule["id"]]]
             elif (model.get("value") == 15 or mile) and value:
                 value = MILE_WON
             if value:
                 card["components"] = [{"label":"공식 기본 적립 · 월 합계 기준","keys":keys,
                                        "unit": model.get("unit") or mile["unit"], "value":value,
-                                       "rounding":"floor" if model.get("rounding") == "complete_units" else "half_up"}]
+                                       "rounding":"floor" if model.get("rounding") == "complete_units" or rule["id"] == "woori-all-premium-103188" else "half_up"}]
                 card["componentExcluded"] = []
         else:
             common = tier(rule.get("capTiers"), minimum)
@@ -118,6 +128,11 @@ def project(card):
     if rule and rule["id"] in HOTEL_RULES:
         chain = HOTEL_RULES[rule["id"]]
         card["benefits"] = [f"호텔 포인트 1P={HOTEL_POINT_WON[chain]:g}원 비교 추정 · 고정 현금가 아님"]
+    if unit := BY_PRODUCT.get(card["name"]):
+        card["pointUnit"] = unit
+        card["pointConversion"] = point_description(card["name"])
+        if rule and rule["id"] == "woori-all-premium-103188":
+            card["benefits"] = ["국내 기본 적립 · 적립 대상 월 청구 합계 3,000원당 1 ALL 포인트, 소수점 버림"]
     card["reviewOnly"] = not bool(card["cats"] or card["components"] or card.get("condCats"))
     card["basicStatus"] = "no_base" if card["benefitStatus"] == "verified_no_base" else (
         "unavailable" if card["reviewOnly"] else "modeled")
