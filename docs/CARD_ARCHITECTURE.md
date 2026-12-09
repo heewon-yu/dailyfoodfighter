@@ -86,15 +86,33 @@ Visa Infinite · AMEX Platinum · Mastercard World의 브랜드 공통 혜택과
 
 - **브랜드 공통표:** 카드사 전용 프로모션, 카드별 전월실적·발렛 횟수·바우처 금액은 수록하지 않는다. 아멕스 발급사 선택 서비스는 표·각주·FAQ에 “카드사가 제공하기로 한 경우에만”을 표시한다. 선택 서비스를 일반 플래티넘의 공통 혜택으로 표시하지 않는다.
 - **공식 근거:** Visa Korea Infinite·Visa Concierge, American Express Korea 다이닝·여행·쇼핑/라이프스타일·SELECTS 및 발급사별 안내, Mastercard Korea World·최신 Premium Mastercard Services·카드사 상품 안내장의 브랜드 운영 기간을 대조한다. 공식 상시 안내 또는 확정 해지·종료일을 적고, 개별 프로그램·예약일·투숙일은 분리한다. 확인되지 않은 값은 추정하지 않는다.
-- **카드 목록(2026-12-09 9개사 전수조사):** 현재 신규 발급·등급·연회비가 확인된 신용카드만 카드사·상품·(아멕스 등급)·해당 브랜드 연회비·핵심 유형 형식으로 싣는다. 카드명은 공식 상품 안내에 연결한다. 전수조사 대상은 **현대·하나·삼성·신한·KB국민·롯데·우리·NH농협·BC 9개사**이고, 확인 결과는 **Visa Infinite 11종 / AMEX Platinum 12종 / Mastercard World 22종(총 45종)**이다.
+- **카드 목록(2026-12-09 9개사 전수조사):** 현재 신규 발급·등급·연회비가 확인된 신용카드만 카드사·상품·(아멕스 등급)·해당 브랜드 연회비·핵심 유형 형식으로 싣는다. 카드명은 공식 상품 안내에 연결한다. 전수조사 대상은 **현대·하나·삼성·신한·KB국민·롯데·우리·NH농협·BC 9개사**이고, 확인 결과는 **Visa Infinite 12종 / AMEX Platinum 13종 / Mastercard World 25종(총 50종)**. 동일 상품군의 포인트·마일리지 선택형이나 AVENUEL 세부 회원등급을 한 행으로 합칠 수 있으며, JADE Classic·Flex처럼 서로 다른 브랜드에 해당하면 각 브랜드에서 센다.이다.
   - **카드사별 확인 경로:** 비자=비자코리아 `find-a-card/visa-infinite` 발급사·상품 목록 + 카드사 상품 안내, 아멕스=아멕스코리아 `network/credit-cards/{현대,롯데,하나,삼성,신한,kb,bc}` 발급사 페이지 + 카드사 상품설명서의 `PLATINUM`/`PLATINUM ELITE`/`THE PLATINUM` 표기, 마스터=카드사별 「Mastercard World 공통·선택서비스 안내(PDF)」의 대상 카드 목록 + 카드사 상품 페이지의 `국제브랜드 서비스` 문구.
   - **브랜드 선택형:** 하나 JADE Classic(비자 시그니처·마스터 월드·아멕스 플래티넘·UPI 다이아몬드), 롯데백화점 Flex(마스터 월드·아멕스 플래티넘 엘리트), KB HERITAGE Classic(스카이패스형만 월드, 할인형은 마스터 플래티넘)처럼 브랜드에 따라 등급이 달라지는 상품은 두 표에 모두 싣고 각주로 “선택 시에만 적용”을 밝힌다.
-  - **제외 기준과 사유(각주에 명시):** 초대 전용(현대 the Black), 2023-04-30 발급 중단(삼성 American Express Platinum·Gold·Green), 2026-09-30 갱신 포함 종료(롯데 플래티넘 위버스카이), 발급 중단(롯데 L.CLASS L20·L60, 현대 the Red Edition5·the Green Edition2·the Pink·넥슨 UNLIMITED), 등급 불일치(KB HERITAGE Classic 할인형=마스터 플래티넘, 신한 The ACE BLUE LABEL=비자·UPI 전용), 체크·선불(우리 그랑블루 체크 등).
-  - **현대카드는 마스터월드 신규 발급분이 없다**(the Red·the Green·the Pink·넥슨 UNLIMITED 모두 발급 종료). 이 사실을 표 각주에 남겨 “누락”과 구분한다.
+  - **제외:** 초대 전용 현대 the Black, 신규 발급 중단 삼성 American Express Platinum·Gold·Green, 신한 The ACE, 하나 CLUB1 100, 현대 구형 월드 카드 4종. 롯데 플래티넘 위버스카이·L.CLASS L20/L60은 신규 발급 확인 자료가 없으면 표에 넣지 않는다. KB HERITAGE Classic 할인형은 Mastercard Platinum, 신한 The ACE BLUE LABEL은 Visa Infinite(선택 시)이며 World는 아니다. 체크·선불은 제외.
+  - **신규 발급 판정:** 해당 등급의 기존 회원용 혜택 PDF만으로 발급 가능이라고 적지 않는다. 공식 공시·상품 신청 경로에서 현재 발급을 별도로 확인한다. 표 아래의 미확인은 해당 회사가 등급 카드를 제조하지 않는다는 의미가 아니다.
 - **2026년 기간:** 아멕스·마스터카드의 호텔스닷컴·Expedia 8%, 비자의 호텔스닷컴 최대 8%·Expedia 8%는 각 브랜드 전용 경로에서 예약 2026.12.31, 숙박 2027.06.30까지. 마스터카드 상반기 골프는 2026.06.30 종료, 후속 APAC 골프는 지역별 공식 표기가 달라 공통 기한을 단정하지 않는다.
-- **llms.txt 유지:** 루트 `llms.txt`의 `/card/` 목록에 `https://dailyfoodfighter.com/card/network-benefits/` 한 줄(브랜드 공통 혜택 + 9개 카드사 45종)을 항상 둔다. 새 서브페이지를 추가하면 이 목록도 같은 커밋에서 갱신한다.
+- **llms.txt 유지:** 루트 `llms.txt`의 `/card/` 목록에 `https://dailyfoodfighter.com/card/network-benefits/` 한 줄(브랜드 공통 혜택 + 9개 카드사 대표 신용카드)을 항상 둔다. 새 서브페이지를 추가하면 이 목록도 같은 커밋에서 갱신한다.
 - **카드 접기 UI:** 카드가 많은 섹션은 브랜드별 `<details class="card-topics">`로 접는다(기본 접힘). `<summary>` 안에 `<h3>브랜드명 <small>N종 · 포함 카드사</small></h3>`를 넣어 접힌 상태에서도 종수·카드사가 보이게 하고, 본문은 `<div class="card-topics__body">`로 감싼다. 스타일은 `card/assets/card-topics.css`의 `.card-topics`(딥 앰버·골드, `--gold-line` 테두리, `▾` 회전)만 쓰고 새 임의 스타일을 만들지 않는다. 접힌 HTML에도 표가 그대로 있어 크롤러는 읽을 수 있다.
 - **갱신·검증:** 매월 2일·16일 10:00 KST 카드지도 정기 갱신에 함께 수행한다. 원격 `main`을 fetch한 임시 worktree에서 변경 카드를 확인·수정한다. `dateModified`와 최종 확인일, 화면 FAQ와 JSON-LD를 일치시킨다. Jekyll·sitemap·390/1280px·운영 배포 확인 후 `scripts/ping-indexnow.sh`로 `/card/network-benefits/`와 `/card/`를 제출한다. 변경이 없다면 확인일만 바꿔서 재배포하지 않는다.
+
+AVENUEL은 SAPPHIRE·PURPLE·ORANGE 개별 신청만 확인했다. BLACK·EMERALD 및 우리 ROYAL BLUE M은 신규 발급 근거 미확인으로 구분한다. 기존 안내장과 현재 발급은 서로 다른 증거다.
+
+### 카드사별 수록 목록 (2026-12-09)
+
+| 카드사 | Visa Infinite | AMEX Platinum 계열 | Mastercard World |
+| --- | --- | --- | --- |
+| 현대카드 | 5종: the Purple; 대한항공카드 the First Edition2; 제네시스 현대카드 the Honors; the Red Stripe Edition2; SC제일은행-the Red Stripe Edition2 | 1종: American Express The Platinum Card® Edition2 | 신규 발급 확인 없음 |
+| 하나카드 | 2종: JADE First Centum; JADE First | 3종: 하나 스카이패스아멕스 플래티늄; CLUB H 아메리칸익스프레스 리저브; JADE Classic | 6종: JADE Classic; CLUB Leaders 10; CLUB Leaders 5; CLUB Leaders 8; CLUB Leaders 15; CLUB1 200 (스카이패스형) |
+| 삼성카드 | 1종: THE iD. TITANIUM (포인트) | 2종: American Express® Reserve; & MILEAGE PLATINUM (스카이패스) | 2종: THE iD. 1st; THE iD. PLATINUM (포인트) |
+| 신한카드 | 1종: The ACE BLUE LABEL | 2종: Air One; The CLASSIC Air | 4종: 싱가포르항공 크리스플라이어 더 베스트; The BEST+ (스카이패스형); The BEST-XO (포인트형·스카이패스형); Remember BLACK 신한카드 The BEST-XO |
+| KB국민카드 | 1종: HERITAGE Exclusive | 1종: HERITAGE Reserve (포인트형·스카이패스형) | 4종: HERITAGE Smart; HERITAGE Classic (스카이패스형); BeV Ⅴ (스카이패스형); BeV Ⅴ (포인트형) |
+| 롯데카드 | 신규 발급 확인 없음 | 3종: 힐튼 아너스 아멕스 프리미엄; 힐튼 아너스 아멕스; 롯데백화점 Flex 카드 | 2종: 롯데백화점 AVENUEL; 롯데백화점 Flex 카드 |
+| 우리카드 | 2종: TWO CHAIRS W; ALL 우리카드 Infinite | 신규 발급 확인 없음 | 2종: the OPUS blue; the OPUS silver |
+| NH농협카드 | 신규 발급 확인 없음 | 신규 발급 확인 없음 | 3종: 위카드; 위 레아카드 (포인트); 위 레아카드 (스카이패스) |
+| BC카드 및 제휴은행 | 신규 발급 확인 없음 | 1종: REXⅡ (TOP형) | 2종: 더 아우름 카드; REXⅡ 카드 |
+
+수록 행 합계: 12 / 13 / 25 (50행). 카드명 링크는 페이지 본문에 둔다.
 
 ## 관련 문서
 
