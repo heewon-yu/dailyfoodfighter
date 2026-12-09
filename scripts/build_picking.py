@@ -887,7 +887,7 @@ def render(data: dict) -> str:
 <button type="button" class="pick-sort" data-sort="max" aria-pressed="false">최대 혜택순</button>
 <span class="pick-note">전환하면 전체 표 순서와 TOP 5가 바뀝니다.</span>
 </div>
-{sheets(cards, results, 5)}
+<div id="pick-sheets">{sheets(cards, results, 5)}</div>
 </div>
 <details class="pick-more" id="pick-catalog"><summary>전체 {len(cards)}장 예시 계산 결과 보기</summary>
 <h3>전체 {len(cards)}장 · 보수적 기대값순</h3>

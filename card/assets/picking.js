@@ -544,6 +544,31 @@
     });
   }
 
+  /* 계산 버튼을 누르지 않았을 때도 예시 소비 기준 TOP 5를 선택한 정렬로 다시 그린다. */
+  function renderStatic() {
+    var box = q("pick-sheets");
+    if (!box) return;
+    var spends = cfg.preset;
+    var res = cfg.cards.filter(function (c) { return !c.reviewOnly; }).map(function (c) {
+      var r = calc(c, spends, {}, {});
+      r.layers = layerCalc(c, spends);
+      return r;
+    });
+    res.sort(function (a, b) {
+      var av = sortMode === "max" ? a.layers.maxRate : a.layers.conservativeRate;
+      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.conservativeRate;
+      return bv - av || b.maintainRate - a.maintainRate || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    });
+    var families = {};
+    var picked = res.filter(function (r) {
+      var score = sortMode === "max" ? r.layers.max : r.layers.conservative;
+      if (score <= 0 || (r.rankFamily && families[r.rankFamily])) return false;
+      if (r.rankFamily) families[r.rankFamily] = true;
+      return true;
+    }).slice(0, 5);
+    box.innerHTML = sheetHtml(picked);
+  }
+
   function setSort(mode) {
     sortMode = mode;
     document.querySelectorAll(".pick-sort").forEach(function (btn) {
@@ -552,8 +577,8 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     sortTable(mode);
-    if (!q("pick-live") || q("pick-live").hidden) return;
-    render();
+    if (q("pick-live") && !q("pick-live").hidden) { render(); return; }
+    renderStatic();
   }
 
   function bind() {
