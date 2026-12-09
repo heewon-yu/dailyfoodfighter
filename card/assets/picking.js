@@ -564,6 +564,8 @@
       var bv = sortMode === "max" ? b.layers.maxRate : b.layers.conservativeRate;
       return bv - av || b.maintainRate - a.maintainRate || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     });
+    var title = document.querySelector ? document.querySelector("#pick-static h2") : null;
+    if (title) title.textContent = sortMode === "max" ? "기본 시나리오 결과 — 최대 혜택 TOP 5" : "기본 시나리오 결과 — 보수적 기대값 TOP 5";
     var families = {};
     var picked = res.filter(function (r) {
       var score = sortMode === "max" ? r.layers.max : r.layers.conservative;
@@ -619,7 +621,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=9", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=10", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {
