@@ -82,31 +82,13 @@
 
 ## 국제브랜드 등급 혜택 (`/card/network-benefits/`, 2026-12-09)
 
-Visa Infinite · AMEX Platinum · Mastercard World 세 등급의 **브랜드 공식 공통 혜택**만 비교하는 정적 서브페이지. 카드사 전용 프로모션과 카드별 전월실적·발렛 횟수는 다루지 않고, 상단 고지로 "발급 카드사 및 상품 약관에 따라 다름"을 명시한다(2026-12-09 사용자 확정: "기본 카드 브랜드 공통혜택만").
+Visa Infinite · AMEX Platinum · Mastercard World의 브랜드 공통 혜택과 해당 등급 신용카드 목록을 분리한다. 페이지는 `card/network-benefits/index.html`, 진입 링크는 `card/index.html`의 14개 주제에 있다. 기존 카드지도 CSS와 `CollectionPage`, `BreadcrumbList`, `ItemList`, `FAQPage`를 유지한다.
 
-| 요소 | 내용 |
-| --- | --- |
-| 파일 | `card/network-benefits/index.html` (정적 HTML, 다른 `card/{topic}/`과 같은 헤더 규격 — `milemap-app.css`+`card-topics.css`, `← 이달의 카드지도`) |
-| 구성 | ① 3대 등급 한눈에 비교표 ② 이용 영역별 4개 비교표(호텔·공항/트래블·다이닝·쇼핑/면세) ③ 등급별 상세 + 공식 링크 ④ 국내 카드사별 해당 등급 대표 카드 3표 ⑤ 유의사항 ⑥ FAQ |
-| 구조화 데이터 | `CollectionPage` · `BreadcrumbList` · `ItemList`(브랜드 3종) · `FAQPage` |
-| 출처 | Visa Korea(`visakorea.com/pay-with-visa/find-a-card/visa-infinite.html`), American Express Korea(`americanexpress.com/ko-kr/network/benefits/` 하위 다이닝·여행·쇼핑), Mastercard Korea(`mastercard.co.kr/.../world-mastercard-credit.html`) + 카드사 공통서비스 안내장(하나 `MW002_20260209.pdf`, KB·신한·삼성 Mastercard World 안내장) |
-
-**카드 목록 원칙** — 등급이 공식 목록/상품 안내에서 확인된 **현재 발급 가능한 신용카드**만 넣는다. 초대·별도 자격 전용(현대 the Black, 우리 TWO CHAIRS W는 각주 표기), 발급 중단(삼성 American Express Platinum, 2023-04-30 중단)은 제외. 브랜드를 고르는 상품(JADE Classic·HERITAGE Smart)은 마스터카드 선택 시에만 월드 등급이 붙는다는 점을 각주로 밝힌다.
-
-### 브랜드 공통 혜택 원칙 (2026-12-09 사용자 확정)
-
-1. **브랜드 공통 혜택만 수록** — 유희원 님 확정 문구: "기본 카드 브랜드 공통혜택만 하는게 낫지 않아? 발급사까지 하면 너무 많잖아 카드마다도 다를 거 같은데". 카드사 전용 프로모션, 카드별 전월실적·발렛 횟수·바우처 금액은 **표에 넣지 않는다**. 상단 `card-notice`와 각주로 "발급 카드사 및 상품 약관에 따라 다름"을 명시한다.
-2. **공식 소스만** — Visa Korea(`visakorea.com`), American Express Korea(`americanexpress.com/ko-kr/network`), Mastercard Korea(`mastercard.co.kr`)의 한국어 페이지와 카드사 공통서비스 안내장에서 확인된 혜택·기간만 적는다. 확인되지 않은 할인율은 쓰지 않고 "브랜드 공통표로 제시하지 않음"처럼 사실만 쓴다.
-3. **상시/기한 구분** — 표마다 `상시·기한` 열을 두고, 기한이 있는 프로모션(예: 호텔스닷컴 8% 예약 2026.12.31, 마스터카드 골프 ~2026.6.30)은 날짜를 그대로 적는다.
-4. **발급사 선택 서비스 표기** — 아멕스는 특히 `발급사 선택 서비스` 비중이 크므로 표·각주·FAQ에서 "카드사가 제공하기로 한 경우에만"을 반복해 알린다.
-
-### 국내 카드사별 대표 카드 리스트 — 수록·갱신 규칙
-
-- **등급 확인 경로**: ① 브랜드사 공식 발급 카드 목록(비자코리아 '발급사 및 카드 상품', 아멕스코리아 발급사별 페이지, 카드사 상품 안내장의 `국제브랜드 서비스` 문구) ② 카드사 공식 상품 페이지의 연회비·등급 표기. 둘 다 확인된 카드만 넣는다.
-- **넣지 않는 것**: 체크·선불카드(카드지도 공통 규칙), 초대 전용(현대 the Black), 발급 중단(삼성 American Express Platinum), 등급이 카드사 안내에서 확인되지 않는 카드.
-- **표 형식**: `카드사 | 카드명 | (아멕스는 등급) | 연회비 | 핵심 한 줄`. 연회비는 본인카드 기준, 국내/해외가 다르면 병기.
-- **갱신 시점**: 매월 2·16일 `scheduled-actions/💳-이달의-카드지도-월간-갱신`이 `/card/` TOP 5·캐시백을 갱신할 때, 같은 회차에 ① 신규 발급 카드 추가 ② 단종·발급 중단 카드 제거 ③ 연회비 변동 반영 ④ 브랜드 공통 서비스 기간(1.1~12.31) 재확인을 함께 한다. 브랜드 공통 서비스는 대부분 1년 단위라 **12월 갱신 회차에는 세 브랜드 공식 페이지의 기간 표기를 전수 재확인**한다.
-- **갱신 후 확인**: `최종 확인` 표기·`dateModified`·표 하단 각주(제외 카드 사유)를 같이 고치고, IndexNow에 `/card/network-benefits/`를 다시 제출한다.
+- **브랜드 공통표:** 카드사 전용 프로모션, 카드별 전월실적·발렛 횟수·바우처 금액은 수록하지 않는다. 아멕스 발급사 선택 서비스는 표·각주·FAQ에 “카드사가 제공하기로 한 경우에만”을 표시한다. 선택 서비스를 일반 플래티넘의 공통 혜택으로 표시하지 않는다.
+- **공식 근거:** Visa Korea Infinite·Visa Concierge, American Express Korea 다이닝·여행·쇼핑/라이프스타일·SELECTS 및 발급사별 안내, Mastercard Korea World·최신 Premium Mastercard Services·카드사 상품 안내장의 브랜드 운영 기간을 대조한다. 공식 상시 안내 또는 확정 해지·종료일을 적고, 개별 프로그램·예약일·투숙일은 분리한다. 확인되지 않은 값은 추정하지 않는다.
+- **카드 목록:** 현재 신규 발급·등급·연회비가 확인된 신용카드만 카드사·상품·(아멕스 등급)·해당 브랜드 연회비·핵심 유형 형식으로 싣는다. 카드명은 공식 상품 안내에 연결한다. 현대 the Black(초대), 삼성 American Express Platinum(단종), 체크·선불은 제외한다. JADE Classic과 HERITAGE Smart는 마스터카드 선택 시에만 월드다.
+- **2026년 기간:** 아멕스·마스터카드의 호텔스닷컴·Expedia 8%, 비자의 호텔스닷컴 최대 8%·Expedia 8%는 각 브랜드 전용 경로에서 예약 2026.12.31, 숙박 2027.06.30까지. 마스터카드 상반기 골프는 2026.06.30 종료, 후속 APAC 골프는 지역별 공식 표기가 달라 공통 기한을 단정하지 않는다.
+- **갱신·검증:** 매월 2일·16일 10:00 KST 카드지도 정기 갱신에 함께 수행한다. 원격 `main`을 fetch한 임시 worktree에서 변경 카드를 확인·수정한다. `dateModified`와 최종 확인일, 화면 FAQ와 JSON-LD를 일치시킨다. Jekyll·sitemap·390/1280px·운영 배포 확인 후 `scripts/ping-indexnow.sh`로 `/card/network-benefits/`와 `/card/`를 제출한다. 변경이 없다면 확인일만 바꿔서 재배포하지 않는다.
 
 ## 관련 문서
 
