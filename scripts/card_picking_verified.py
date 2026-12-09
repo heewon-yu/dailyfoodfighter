@@ -12,8 +12,8 @@ CHECKED_ON = "2026-12-08"
 VERIFIED = {
     "카드의정석2 SUPER": dict(issuer="우리카드", official="https://m.wooricard.com/ai-data/cardDetail_standard2Super.html",
         fee=30_000, domestic=2, overseas=2, cap=100_000, excluded=STANDARD_EXCLUDED, note=WOORI_EXCLUSIONS),
-    "카드의정석2 SOLID": dict(issuer="우리카드", official="https://m.wooricard.com/ai-data/cardDetail_standard2.html",
-        fee=15_000, domestic=1.2, overseas=1.2, cap=None, excluded=STANDARD_EXCLUDED, note=WOORI_EXCLUSIONS + " 신용 결제 기준입니다."),
+    "카드의정석2 SOLID": dict(issuer="우리카드", official="https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371",
+        fee=15_000, domestic=1.2, overseas=1.2, cap=None, excluded=STANDARD_EXCLUDED, note=WOORI_EXCLUSIONS + " 연회비 15,000원인 SOLID 신용 상품 기준이며 일반 카드의정석2(별개 상품)와 다릅니다."),
     "LOCA LIKIT 1.5": dict(issuer="롯데카드", official="https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830",
         fee=10_000, domestic=0.8, overseas=1.5, cap=None, excluded=STANDARD_EXCLUDED + ("transit",),
         note="국내외 겸용 기준. 관리비·공과금·세금·4대보험, 버스·지하철·택시, 상품권·충전, 무이자할부 등은 제외됩니다."),

@@ -1,0 +1,342 @@
+[
+  {
+    "discoveryRank": 2,
+    "discoveryId": 2885,
+    "name": "삼성 iD SELECT ALL 카드"
+  },
+  {
+    "discoveryRank": 4,
+    "discoveryId": 3025,
+    "name": "BC 바로 케이뱅크 히든카드"
+  },
+  {
+    "discoveryRank": 8,
+    "discoveryId": 2441,
+    "name": "KB국민 My WE:SH 카드"
+  },
+  {
+    "discoveryRank": 14,
+    "discoveryId": 3015,
+    "name": "모니모페이카드"
+  },
+  {
+    "discoveryRank": 16,
+    "discoveryId": 2711,
+    "name": "대한항공카드 300"
+  },
+  {
+    "discoveryRank": 20,
+    "discoveryId": 2663,
+    "name": "American Express® Gold Card Edition2"
+  },
+  {
+    "discoveryRank": 22,
+    "discoveryId": 2835,
+    "name": "신한카드 Discount Plan+"
+  },
+  {
+    "discoveryRank": 23,
+    "discoveryId": 2964,
+    "name": "KB NEED Pay 카드"
+  },
+  {
+    "discoveryRank": 25,
+    "discoveryId": 3090,
+    "name": "THE SHOPPER"
+  },
+  {
+    "discoveryRank": 27,
+    "discoveryId": 2886,
+    "name": "삼성 iD SELECT ON 카드"
+  },
+  {
+    "discoveryRank": 28,
+    "discoveryId": 2986,
+    "name": "삼성 iD SELECT UP 카드"
+  },
+  {
+    "discoveryRank": 32,
+    "discoveryId": 2706,
+    "name": "zgm 할인카드"
+  },
+  {
+    "discoveryRank": 33,
+    "discoveryId": 2930,
+    "name": "KB YOU Prime 카드"
+  },
+  {
+    "discoveryRank": 35,
+    "discoveryId": 3027,
+    "name": "신한카드 Hi-Point Plan+"
+  },
+  {
+    "discoveryRank": 39,
+    "discoveryId": 2666,
+    "name": "신한카드 Point Plan"
+  },
+  {
+    "discoveryRank": 40,
+    "discoveryId": 2996,
+    "name": "MOVING카드 ONLINE모드"
+  },
+  {
+    "discoveryRank": 41,
+    "discoveryId": 3042,
+    "name": "네이버 현대카드 Edition3"
+  },
+  {
+    "discoveryRank": 42,
+    "discoveryId": 2707,
+    "name": "디지로카 Las Vegas"
+  },
+  {
+    "discoveryRank": 43,
+    "discoveryId": 2970,
+    "name": "KB YOU Wish 카드"
+  },
+  {
+    "discoveryRank": 44,
+    "discoveryId": 2712,
+    "name": "대한항공카드 the First Edition2"
+  },
+  {
+    "discoveryRank": 45,
+    "discoveryId": 2998,
+    "name": "MOVING카드 LIFE모드"
+  },
+  {
+    "discoveryRank": 46,
+    "discoveryId": 2709,
+    "name": "대한항공카드 060"
+  },
+  {
+    "discoveryRank": 47,
+    "discoveryId": 2690,
+    "name": "신한 모두의카드"
+  },
+  {
+    "discoveryRank": 48,
+    "discoveryId": 2999,
+    "name": "MOVING카드 GLOBAL모드"
+  },
+  {
+    "discoveryRank": 49,
+    "discoveryId": 2710,
+    "name": "대한항공카드 120"
+  },
+  {
+    "discoveryRank": 50,
+    "discoveryId": 2687,
+    "name": "카드의정석2 SHOPPING+"
+  },
+  {
+    "discoveryRank": 51,
+    "discoveryId": 2880,
+    "name": "알파벳카드O"
+  },
+  {
+    "discoveryRank": 52,
+    "discoveryId": 2997,
+    "name": "MOVING카드 PLAY모드"
+  },
+  {
+    "discoveryRank": 53,
+    "discoveryId": 2961,
+    "name": "트래블로그+(플러스) 신용카드"
+  },
+  {
+    "discoveryRank": 54,
+    "discoveryId": 2993,
+    "name": "카드의정석2 ROUTINE"
+  },
+  {
+    "discoveryRank": 55,
+    "discoveryId": 2553,
+    "name": "카드의정석 EVERY MILE SKYPASS"
+  },
+  {
+    "discoveryRank": 56,
+    "discoveryId": 2560,
+    "name": "K-패스카드(신용)"
+  },
+  {
+    "discoveryRank": 57,
+    "discoveryId": 2846,
+    "name": "클래시 트래블카드"
+  },
+  {
+    "discoveryRank": 59,
+    "discoveryId": 2879,
+    "name": "알파벳카드H"
+  },
+  {
+    "discoveryRank": 60,
+    "discoveryId": 2451,
+    "name": "HERITAGE Smart [대한항공 마일리지형]"
+  },
+  {
+    "discoveryRank": 61,
+    "discoveryId": 2593,
+    "name": "zgm.일본여행중 카드"
+  },
+  {
+    "discoveryRank": 62,
+    "discoveryId": 2779,
+    "name": "IBK포인트(신용)"
+  },
+  {
+    "discoveryRank": 63,
+    "discoveryId": 2967,
+    "name": "알파벳카드B"
+  },
+  {
+    "discoveryRank": 64,
+    "discoveryId": 2544,
+    "name": "zgm.play카드"
+  },
+  {
+    "discoveryRank": 65,
+    "discoveryId": 3079,
+    "name": "zgm Easy"
+  },
+  {
+    "discoveryRank": 66,
+    "discoveryId": 2428,
+    "name": "zgm.streaming카드"
+  },
+  {
+    "discoveryRank": 67,
+    "discoveryId": 2915,
+    "name": "THE iD. 1st"
+  },
+  {
+    "discoveryRank": 68,
+    "discoveryId": 2898,
+    "name": "카드의정석2 MILE&POINT"
+  },
+  {
+    "discoveryRank": 69,
+    "discoveryId": 2662,
+    "name": "American Express® Green Card Edition2"
+  },
+  {
+    "discoveryRank": 70,
+    "discoveryId": 458,
+    "name": "네이버페이 taptap"
+  },
+  {
+    "discoveryRank": 71,
+    "discoveryId": 2262,
+    "name": "LOCA LIKIT Eat"
+  },
+  {
+    "discoveryRank": 73,
+    "discoveryId": 2376,
+    "name": "삼성 iD SIMPLE 카드"
+  },
+  {
+    "discoveryRank": 74,
+    "discoveryId": 2692,
+    "name": "현대카드 Summit"
+  },
+  {
+    "discoveryRank": 75,
+    "discoveryId": 2633,
+    "name": "디지로카 Paris"
+  },
+  {
+    "discoveryRank": 77,
+    "discoveryId": 2591,
+    "name": "BC 바로 On&Off 카드"
+  },
+  {
+    "discoveryRank": 78,
+    "discoveryId": 2263,
+    "name": "LOCA LIKIT Play"
+  },
+  {
+    "discoveryRank": 79,
+    "discoveryId": 3037,
+    "name": "the Green Edition4"
+  },
+  {
+    "discoveryRank": 81,
+    "discoveryId": 2786,
+    "name": "힐튼 아너스 아멕스 프리미엄"
+  },
+  {
+    "discoveryRank": 82,
+    "discoveryId": 131,
+    "name": "BeV V카드(스카이패스형)"
+  },
+  {
+    "discoveryRank": 83,
+    "discoveryId": 8,
+    "name": "신한카드 The CLASSIC-Y"
+  },
+  {
+    "discoveryRank": 85,
+    "discoveryId": 2844,
+    "name": "현대카드 ZERO Up(할인형)"
+  },
+  {
+    "discoveryRank": 86,
+    "discoveryId": 2446,
+    "name": "원더카드 2.0 FREE"
+  },
+  {
+    "discoveryRank": 87,
+    "discoveryId": 2482,
+    "name": "I-ALL"
+  },
+  {
+    "discoveryRank": 88,
+    "discoveryId": 2674,
+    "name": "I-Mileage (대한항공)"
+  },
+  {
+    "discoveryRank": 89,
+    "discoveryId": 2386,
+    "name": "티머니 Pay & GO 신한카드"
+  },
+  {
+    "discoveryRank": 90,
+    "discoveryId": 2685,
+    "name": "WE:SH Travel"
+  },
+  {
+    "discoveryRank": 91,
+    "discoveryId": 2460,
+    "name": "THE iD. PLATINUM(포인트)"
+  },
+  {
+    "discoveryRank": 92,
+    "discoveryId": 2557,
+    "name": "모두의카드"
+  },
+  {
+    "discoveryRank": 93,
+    "discoveryId": 2703,
+    "name": "JADE Prime"
+  },
+  {
+    "discoveryRank": 95,
+    "discoveryId": 2669,
+    "name": "현대카드M"
+  },
+  {
+    "discoveryRank": 96,
+    "discoveryId": 2555,
+    "name": "K-패스카드"
+  },
+  {
+    "discoveryRank": 99,
+    "discoveryId": 2902,
+    "name": "the OPUS silver"
+  },
+  {
+    "discoveryRank": 100,
+    "discoveryId": 2851,
+    "name": "카드의정석2 7CORE"
+  }
+]

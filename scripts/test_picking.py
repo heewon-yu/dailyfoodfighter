@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -41,7 +42,7 @@ def main() -> int:
     print(f"cards={len(cards)}")
     check("발굴 순위 100개 중복 없음", len(GORILLA_PRODUCT_IDS) == len(set(GORILLA_PRODUCT_IDS)) == 100)
     super_card = card(cards, "카드의정석2 SUPER")
-    super_ex = evaluate(super_card, EXAMPLE, True)
+    super_ex = evaluate(super_card, EXAMPLE, True, eligible_transit=EXAMPLE["transit"])
     check("SUPER 예시 할인 24,600원", super_ex["monthly"] == 24600)
     grouped = evaluate(super_card, {"online": 4_000_000, "general": 1_000_000, "overseas": 1_000_000, "rent": 200_000}, True)
     check("SUPER 국내외 합산 월 10만원", grouped["monthly"] == 100000 and abs(sum(x["gain"] for x in grouped["rows"]) - 100000) < 0.01)
@@ -70,7 +71,10 @@ def main() -> int:
     check("미달 시 연 순혜택은 -연회비", r["annualNet"] == -card(cards, "신한카드 Deep Store")["annualFee"])
 
     print("\n[3] 실적 제외 + 할인 결제건 제외 재판정")
-    v2 = card(cards, "국민행복 삼성카드 V2")
+    # Keep the legacy estimated-spend engine regression on its pinned input.
+    # The upgraded V2 requires actual prior spend and separate official fixtures.
+    original = json.loads((Path(__file__).resolve().parents[1] / "scripts/picking_evidence/baseline.json").read_text())
+    v2 = card(original["cards"], "국민행복 삼성카드 V2")
     spends = {k: 0 for k in DEFAULT_SCENARIO}
     spends["rent"] = 250000   # 아파트관리비 → 전월실적 제외
     spends["general"] = 200000   # 일반 결제
@@ -96,15 +100,15 @@ def main() -> int:
     print("\n[4] 월 한도 상한")
     mr = card(cards, "신한카드 Mr.Life")
     spends = {k: 0 for k in DEFAULT_SCENARIO}
-    spends["rent"] = 1000000  # 10% = 10만, 한도 5,000
+    spends["rent"] = 1000000  # 관리비/임대료는 대상 월납 공과금과 다름
     r = evaluate(mr, spends, True)
-    check("한도 5,000원 적용", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+    check("Mr.Life 관리비·임대료 공통 할인으로 가정하지 않음", r["monthlyRaw"] == 0 and mr["reviewOnly"], f"monthly={r['monthlyRaw']}")
     disc = card(cards, "굿데이카드")
     spends = {k: 0 for k in DEFAULT_SCENARIO}
     spends["telecom"] = 100000
     spends["general"] = 300000
     r = evaluate(disc, spends, True)
-    check("한도 5,000원(통신 10%) 적용", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+    check("굿데이 일반 계산에는 추정 통신 할인 미합산", r["monthlyRaw"] == 0 and disc["reviewOnly"], f"monthly={r['monthlyRaw']}")
 
     print("\n[5] 연간 계산·피킹률")
     spends = dict(EXAMPLE)
@@ -117,8 +121,8 @@ def main() -> int:
           abs(r["firstYearNet"] - (r["annualNet"] + c["cashback"])) < 1)
     check("유지 피킹률 분모 = 연간 사용액",
           abs(r["maintainRate"] - r["annualNet"] / (total * 12) * 100) < 1e-9)
-    check("1년차 피킹률 > 유지 피킹률(캐시백 보유 카드)",
-          r["firstYearRate"] > r["maintainRate"], f"{r['firstYearRate']:.3f} vs {r['maintainRate']:.3f}")
+    cash_r = evaluate(c, spends, True, cashback_overrides={c["name"]: 20000})
+    check("직접 입력 캐시백이 1년차에 한 번만 반영", cash_r["firstYearNet"] - cash_r["annualNet"] == 20000)
     check("월 체감 순혜택 = 연 순혜택/12", abs(r["monthlyNet"] - r["annualNet"] / 12) < 1e-9)
 
     print("\n[6] 바우처 토글·변동 가치 조정")
@@ -137,19 +141,19 @@ def main() -> int:
     sp = {k: 0 for k in DEFAULT_SCENARIO}
     sp["rent"] = 100000; sp["utility"] = 100000; sp["general"] = 300000
     r = evaluate(mr2, sp, True)
-    check("생활요금 그룹 한도 5,000원(관리비+공과금 합산)", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+    check("Mr.Life 상세 입력 반영 전 월납 항목 자동 점수 없음", r["monthlyRaw"] == 0, f"monthly={r['monthlyRaw']}")
     sp = {k: 0 for k in DEFAULT_SCENARIO}
     sp["mart"] = 100000; sp["cvs"] = 100000; sp["general"] = 300000
     r = evaluate(mr2, sp, True)
-    check("생활(마트+편의점) 그룹 한도 5,000원", abs(r["monthlyRaw"] - 5000) < 1, f"monthly={r['monthlyRaw']}")
+    check("Mr.Life 주말·대상 가맹점 확인 전 일괄 점수 없음", r["monthlyRaw"] == 0, f"monthly={r['monthlyRaw']}")
     do = card(cards, "신한카드 Deep Oil")
     sp = {k: 0 for k in DEFAULT_SCENARIO}
     sp["fuel"] = 200000
-    r = evaluate(do, sp, True)
+    r = evaluate(do, sp, True, transaction_detail={"previous":"0","groups":{"fuel":"200000"}})
     check("주유 실적 제외 → 주유만 쓰면 미달", r["met"] is False and r["monthly"] == 0,
           f"counted={r['counted']} met={r['met']}")
     sp["general"] = 400000
-    r = evaluate(do, sp, True)
+    r = evaluate(do, sp, True, transaction_detail={"previous":"400000","groups":{"fuel":str(sp["fuel"])}})
     check("주유 할인은 유지, 실적은 일반결제로 충족", r["met"] is True and abs(r["monthlyRaw"] - 15000) < 1,
           f"monthly={r['monthlyRaw']} counted={r['counted']}")
 
@@ -181,8 +185,8 @@ def main() -> int:
     prem = card(cards, "현대카드 the Purple")
     rh = evaluate(hotel, big, True)
     rp = evaluate(prem, big, True)
-    check("호텔 카드 바우처 기본값 반영", rh["voucher"] > 0, str(rh["voucher"]))
-    check("프리미엄 카드 바우처 기본값 반영", rp["voucher"] >= 600000, str(rp["voucher"]))
+    check("공식 연간 실적을 모르는 호텔 숙박권은 자동 합산 안 함", rh["voucher"] == 0 and hotel["voucherVariable"], str(rh["voucher"]))
+    check("the Purple은 별도 조건 바우처를 자동 합산하지 않음", rp["voucher"] == 0, str(rp["voucher"]))
     check("호텔 카드 1년차 순혜택 계산", rh["firstYearNet"] == rh["annualNet"] + hotel["cashback"])
     check("프리미엄 카드 유지 피킹률이 유한값", -100 < rp["maintainRate"] < 100, str(rp["maintainRate"]))
     check("모든 주요 유형의 카드 후보 존재", all(any(c["type"] == t for c in cards) for t in ["mileage","hotel","premium","travel"]))
