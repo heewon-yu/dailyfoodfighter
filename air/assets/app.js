@@ -1014,6 +1014,27 @@
     return airport ? airport.name : code;
   }
 
+  /* 화면 공통 — 같은 노선 상세로 가는 링크. 검색·일등석·신규 카드가 모두 쓴다. */
+  function routeHref(row) {
+    return ROOT + "route/?" + new URLSearchParams({
+      origin: row.origin,
+      destination: row.destination,
+      month: row.month
+    }).toString();
+  }
+
+  /* flight-card 상단 — 노선 링크 + IATA 코드. 세 뷰에 복사되어 있던 같은 블록. */
+  function routeHead(row) {
+    return el("div", null, [
+      el("a", {
+        class: "flight-card__route",
+        href: routeHref(row),
+        text: `${airportShort(row.origin)} → ${airportShort(row.destination)}`
+      }),
+      el("span", { class: "flight-card__code", text: `${row.origin} → ${row.destination}` })
+    ]);
+  }
+
   function searchText(airport) {
     return [
       airport.code, airport.name, airport.english, airport.municipality, airport.region
@@ -1804,7 +1825,7 @@
     getManifest, loadRows, data, allData, manifestMeta, isStaleRow, safePath,
     priceOf, payableMiles, statusBadge, cabinChip, priceNode, emptyState,
     seasonBadge, milesText, hotpickBadge, hotpickNote,
-    airports, routeCatalog, airportLabel, airportShort, searchText, airport,
+    airports, routeCatalog, airportLabel, airportShort, searchText, airport, routeHref, routeHead,
     params, param, setParams, viewLink, onPopState,
     mountChrome, combobox, airportCombo, pageKey, renderHeaderUpdated,
     refreshBar, refreshFreshness, refreshPost, refreshGet,

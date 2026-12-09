@@ -217,14 +217,6 @@
     return rows.slice().sort(compare);
   }
 
-  function routeHref(row) {
-    return Air.ROOT + "route/?" + new URLSearchParams({
-      origin: row.origin,
-      destination: row.destination,
-      month: row.month
-    }).toString();
-  }
-
   function card(row) {
     const cardClass = ["flight-card"];
     if (row.status === "unknown") cardClass.push("flight-card--unknown");
@@ -235,14 +227,7 @@
     return Air.el("article", { class: cardClass.join(" "), "aria-label":
       `${row.origin} ${row.destination} ${row.date} ${row.cabin.name} ${Air.statusLabel(row.status)}` }, [
       Air.el("div", { class: "flight-card__top" }, [
-        Air.el("div", null, [
-          Air.el("a", {
-            class: "flight-card__route",
-            href: routeHref(row),
-            text: `${Air.airportShort(row.origin)} → ${Air.airportShort(row.destination)}`
-          }),
-          Air.el("span", { class: "flight-card__code", text: `${row.origin} → ${row.destination}` })
-        ]),
+        Air.routeHead(row),
         Air.el("div", { class: "flight-card__meta" }, [
           Air.statusBadge(row, state.meta)
         ])

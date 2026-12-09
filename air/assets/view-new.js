@@ -52,16 +52,7 @@
   function card(row) {
     return Air.el("article", { class: "flight-card" }, [
       Air.el("div", { class: "flight-card__top" }, [
-        Air.el("div", null, [
-          Air.el("a", {
-            class: "flight-card__route",
-            href: Air.ROOT + "route/?" + new URLSearchParams({
-              origin: row.origin, destination: row.destination, month: row.month
-            }).toString(),
-            text: `${Air.airportShort(row.origin)} → ${Air.airportShort(row.destination)}`
-          }),
-          Air.el("span", { class: "flight-card__code", text: `${row.origin} → ${row.destination}` })
-        ]),
+        Air.routeHead(row),
         Air.el("span", { class: "badge badge--new", text: "NEW" })
       ]),
       Air.el("div", { class: "flight-card__meta" }, [
