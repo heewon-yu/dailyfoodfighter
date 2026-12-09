@@ -1,6 +1,6 @@
 import { routeMonthFreshness, FRESH_HOURS } from '../../_lib/air-refresh-freshness.js';
 import { authorizeBearer } from '../../_shared/auth.js';
-import { json } from '../../_shared/http.js';
+import { json, routeHandler } from '../../_shared/http.js';
 import { isoToMs, sinceIso } from '../../_shared/time.js';
 
 /**
@@ -401,9 +401,4 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export async function onRequest({ request, env }) {
-  const method = request.method.toUpperCase();
-  if (method === 'GET' || method === 'HEAD') return onRequestGet({ request, env });
-  if (method === 'POST') return onRequestPost({ request, env });
-  return json({ ok: false, error: 'method_not_allowed' }, 405);
-}
+export const onRequest = routeHandler({ get: onRequestGet, post: onRequestPost });

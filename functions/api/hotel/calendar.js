@@ -10,6 +10,7 @@ import {
   monthWindowProblem,
   queueCounts
 } from '../../_lib/hotel-calendar.js';
+import { routeHandler } from '../../_shared/http.js';
 
 /**
  * 힐튼포숙지도 — 월별 달력 조회 (D1 저장분)
@@ -110,8 +111,4 @@ export async function onRequestGet({ request, env }) {
   }
 }
 
-export async function onRequest({ request, env }) {
-  const method = request.method.toUpperCase();
-  if (method === 'GET' || method === 'HEAD') return onRequestGet({ request, env });
-  return json({ ok: false, error: 'method_not_allowed' }, 405);
-}
+export const onRequest = routeHandler({ get: onRequestGet });

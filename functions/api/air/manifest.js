@@ -29,7 +29,7 @@
  */
 
 import { withEdgeCache } from '../../_lib/air-cache.js';
-import { json } from '../../_shared/http.js';
+import { json, routeHandler } from '../../_shared/http.js';
 
 const SOURCE = 'KOREAN_AIR_PUBLIC_AWARD_CALENDAR';
 const SOURCE_URL = 'https://www.koreanair.com/booking/book-and-manage/award-seat-availability';
@@ -189,8 +189,4 @@ export async function onRequestGet({ request, env }) {
   });
 }
 
-export async function onRequest({ request, env }) {
-  const method = request.method.toUpperCase();
-  if (method === 'GET' || method === 'HEAD') return onRequestGet({ request, env });
-  return json({ ok: false, error: 'method_not_allowed' }, 405);
-}
+export const onRequest = routeHandler({ get: onRequestGet });

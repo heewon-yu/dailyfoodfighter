@@ -14,6 +14,7 @@ import {
   monthWindowProblem,
   queueCounts
 } from '../../_lib/hotel-calendar.js';
+import { routeHandler } from '../../_shared/http.js';
 import { sinceIso } from '../../_shared/time.js';
 
 /**
@@ -275,9 +276,4 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export async function onRequest({ request, env }) {
-  const method = request.method.toUpperCase();
-  if (method === 'GET' || method === 'HEAD') return onRequestGet({ request, env });
-  if (method === 'POST') return onRequestPost({ request, env });
-  return json({ ok: false, error: 'method_not_allowed' }, 405);
-}
+export const onRequest = routeHandler({ get: onRequestGet, post: onRequestPost });

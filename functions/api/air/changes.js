@@ -28,7 +28,7 @@
  */
 
 import { withEdgeCache } from '../../_lib/air-cache.js';
-import { json } from '../../_shared/http.js';
+import { json, routeHandler } from '../../_shared/http.js';
 import { iata, isoMonth } from '../../_shared/validation.js';
 
 const DEFAULT_LIMIT = 60;
@@ -167,8 +167,4 @@ export async function onRequestGet({ request, env }) {
   });
 }
 
-export async function onRequest({ request, env }) {
-  const method = request.method.toUpperCase();
-  if (method === 'GET' || method === 'HEAD') return onRequestGet({ request, env });
-  return json({ ok: false, error: 'method_not_allowed' }, 405);
-}
+export const onRequest = routeHandler({ get: onRequestGet });
