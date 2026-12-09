@@ -323,20 +323,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": 0.5044150110375276,
-    "conditionalNetRate": 0.5044150110375276,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": 0.5044150110375276,
-   "conditionalNetRate": 0.5044150110375276,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "name": "신한카드 Air One",
@@ -392,20 +388,22 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "dept": {
-     "rate": 2,
+     "rate": 1,
      "cap": 20000,
      "assumedCap": null,
-     "basis": "국내 항공·면세 업종 2마일(월 2천 마일 한도)",
+     "basis": "국내 항공·면세 업종 기본 외 추가 1마일(추가 월 2천 마일)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "stacking": true
     },
     "overseas": {
-     "rate": 2,
+     "rate": 1,
      "cap": 20000,
      "assumedCap": null,
-     "basis": "해외 일시불 2마일(월 2천 마일 한도)",
+     "basis": "해외 일시불 기본 외 추가 1마일(추가 월 2천 마일)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "stacking": true
     }
    },
    "confCats": {},
@@ -424,19 +422,15 @@
    "layers": {
     "confirmedMonthly": 11700,
     "conditionalMaxMonthly": 11700,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": 0.49337748344370863,
-    "conditionalNetRate": 0.49337748344370863,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "항공·면세·해외 2마일(1마일 10원) · 월 2천 한도",
     "conditionGap": 0
    },
    "confirmedMonthly": 11700,
    "conditionalMaxMonthly": 11700,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": 0.49337748344370863,
-   "conditionalNetRate": 0.49337748344370863,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
    "conditionGap": 0
   },
   {
@@ -522,19 +516,15 @@
    "layers": {
     "confirmedMonthly": 12300,
     "conditionalMaxMonthly": 12300,
-    "confirmedRate": 0.81,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": 0.5662251655629139,
-    "conditionalNetRate": 0.5662251655629139,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "해외 2마일(1마일 10원) · 기본 1마일",
     "conditionGap": 0
    },
    "confirmedMonthly": 12300,
    "conditionalMaxMonthly": 12300,
-   "confirmedRate": 0.81,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": 0.5662251655629139,
-   "conditionalNetRate": 0.5662251655629139,
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
    "conditionGap": 0
   },
   {
@@ -602,19 +592,15 @@
    "layers": {
     "confirmedMonthly": 7800,
     "conditionalMaxMonthly": 7800,
-    "confirmedRate": 0.52,
-    "conditionalRate": 0.52,
-    "confirmedNetRate": 0.25165562913907286,
-    "conditionalNetRate": 0.25165562913907286,
+    "confirmedRate": 0.5165562913907286,
+    "conditionalRate": 0.5165562913907286,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 7800,
    "conditionalMaxMonthly": 7800,
-   "confirmedRate": 0.52,
-   "conditionalRate": 0.52,
-   "confirmedNetRate": 0.25165562913907286,
-   "conditionalNetRate": 0.25165562913907286,
+   "confirmedRate": 0.5165562913907286,
+   "conditionalRate": 0.5165562913907286,
    "conditionGap": 0
   },
   {
@@ -884,20 +870,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": -0.6048565121412804,
-    "conditionalNetRate": -0.6048565121412804,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": -0.6048565121412804,
-   "conditionalNetRate": -0.6048565121412804,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "name": "ALL 우리카드 Premium",
@@ -936,6 +918,7 @@
      "basis": "적격 아코르 3P 중 일반 기본 1P를 제외한 추가 2P",
      "capAssumed": false,
      "group": "all-premium",
+     "stacking": true,
      "groupCap": 57420.8
     },
     "dept": {
@@ -945,6 +928,7 @@
      "basis": "지정 백화점·애슬레저 2P 중 일반 기본 1P를 제외한 추가 1P",
      "capAssumed": false,
      "group": "all-premium",
+     "stacking": true,
      "groupCap": 57420.8
     }
    },
@@ -986,20 +970,16 @@
    "layers": {
     "confirmedMonthly": 11197.056,
     "conditionalMaxMonthly": 16939.136,
-    "confirmedRate": 0.74,
-    "conditionalRate": 1.12,
-    "confirmedNetRate": -0.08628768211920518,
-    "conditionalNetRate": 0.29398251655629126,
+    "confirmedRate": 0.7415268874172186,
+    "conditionalRate": 1.1217970860927151,
     "conditionSummary": "기본 1P/3천원 · 아코르·해외·커피 2~3P(월 2,000P)",
-    "conditionGap": 5742
+    "conditionGap": 5742.079999999998
    },
    "confirmedMonthly": 11197.056,
    "conditionalMaxMonthly": 16939.136,
-   "confirmedRate": 0.74,
-   "conditionalRate": 1.12,
-   "confirmedNetRate": -0.08628768211920518,
-   "conditionalNetRate": 0.29398251655629126,
-   "conditionGap": 5742
+   "confirmedRate": 0.7415268874172186,
+   "conditionalRate": 1.1217970860927151,
+   "conditionGap": 5742.079999999998
   },
   {
    "name": "메리어트 본보이™ 더 베스트 신한카드",
@@ -1067,20 +1047,16 @@
    "layers": {
     "confirmedMonthly": 11115.0,
     "conditionalMaxMonthly": 11115.0,
-    "confirmedRate": 0.74,
-    "conditionalRate": 0.74,
-    "confirmedNetRate": -0.7374172185430463,
-    "conditionalNetRate": -0.7374172185430463,
+    "confirmedRate": 0.7360927152317881,
+    "conditionalRate": 0.7360927152317881,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11115.0,
    "conditionalMaxMonthly": 11115.0,
-   "confirmedRate": 0.74,
-   "conditionalRate": 0.74,
-   "confirmedNetRate": -0.7374172185430463,
-   "conditionalNetRate": -0.7374172185430463,
-   "conditionGap": 0
+   "confirmedRate": 0.7360927152317881,
+   "conditionalRate": 0.7360927152317881,
+   "conditionGap": 0.0
   },
   {
    "name": "메리어트 본보이 더 프레스티지™ 삼성카드",
@@ -1343,20 +1319,16 @@
    "layers": {
     "confirmedMonthly": 14820.0,
     "conditionalMaxMonthly": 14820.0,
-    "confirmedRate": 0.98,
-    "conditionalRate": 0.98,
-    "confirmedNetRate": -4.537306843267109,
-    "conditionalNetRate": -4.537306843267109,
+    "confirmedRate": 0.9814569536423842,
+    "conditionalRate": 0.9814569536423842,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 14820.0,
    "conditionalMaxMonthly": 14820.0,
-   "confirmedRate": 0.98,
-   "conditionalRate": 0.98,
-   "confirmedNetRate": -4.537306843267109,
-   "conditionalNetRate": -4.537306843267109,
-   "conditionGap": 0
+   "confirmedRate": 0.9814569536423842,
+   "conditionalRate": 0.9814569536423842,
+   "conditionGap": 0.0
   },
   {
    "name": "힐튼 아너스 아멕스",
@@ -1619,20 +1591,16 @@
    "layers": {
     "confirmedMonthly": 8424.000000000002,
     "conditionalMaxMonthly": 8424.000000000002,
-    "confirmedRate": 0.56,
-    "conditionalRate": 0.56,
-    "confirmedNetRate": -0.8218101545253862,
-    "conditionalNetRate": -0.8218101545253862,
+    "confirmedRate": 0.5578807947019868,
+    "conditionalRate": 0.5578807947019868,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 8424.000000000002,
    "conditionalMaxMonthly": 8424.000000000002,
-   "confirmedRate": 0.56,
-   "conditionalRate": 0.56,
-   "confirmedNetRate": -0.8218101545253862,
-   "conditionalNetRate": -0.8218101545253862,
-   "conditionGap": 0
+   "confirmedRate": 0.5578807947019868,
+   "conditionalRate": 0.5578807947019868,
+   "conditionGap": 0.0
   },
   {
    "name": "JADE Classic",
@@ -1910,20 +1878,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": 0.11258278145695365,
-    "conditionalNetRate": 0.152317880794702,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 600
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": 0.11258278145695365,
-   "conditionalNetRate": 0.152317880794702,
-   "conditionGap": 600
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "name": "삼성 iD GLOBAL 카드",
@@ -1994,20 +1958,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 5850.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.39,
-    "confirmedNetRate": 0.2770419426048565,
-    "conditionalNetRate": 0.2770419426048565,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.38741721854304634,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 5850.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.39,
-   "confirmedNetRate": 0.2770419426048565,
-   "conditionalNetRate": 0.2770419426048565,
-   "conditionGap": 0
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.38741721854304634,
+   "conditionGap": 0.0
   },
   {
    "name": "IBK포인트3.8 (신용)",
@@ -2149,17 +2109,19 @@
      "rate": 5,
      "cap": 15000,
      "assumedCap": null,
-     "basis": "해외 5% 적립(월 1.5만 한도)",
+     "basis": "해외 기본 외 5% 추가 적립(추가 월 1.5만 한도)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "stacking": true
     },
     "online": {
-     "rate": 2,
+     "rate": 0.5,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "쿠팡·G마켓 등 0.5% 추가 적립",
+     "basis": "쿠팡·G마켓 등 기본 외 0.5% 추가 적립",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "stacking": true
     }
    },
    "confCats": {},
@@ -2178,20 +2140,16 @@
    "layers": {
     "confirmedMonthly": 15300.0,
     "conditionalMaxMonthly": 16050.0,
-    "confirmedRate": 1.01,
-    "conditionalRate": 1.06,
-    "confirmedNetRate": 0.8035320088300222,
-    "conditionalNetRate": 0.8532008830022074,
+    "confirmedRate": 1.0132450331125828,
+    "conditionalRate": 1.0629139072847682,
     "conditionSummary": "국내외 1.5% + 해외 5%·온라인 2%(월 한도)",
-    "conditionGap": 750
+    "conditionGap": 750.0
    },
    "confirmedMonthly": 15300.0,
    "conditionalMaxMonthly": 16050.0,
-   "confirmedRate": 1.01,
-   "conditionalRate": 1.06,
-   "confirmedNetRate": 0.8035320088300222,
-   "conditionalNetRate": 0.8532008830022074,
-   "conditionGap": 750
+   "confirmedRate": 1.0132450331125828,
+   "conditionalRate": 1.0629139072847682,
+   "conditionGap": 750.0
   },
   {
    "name": "알파벳카드T",
@@ -2258,20 +2216,16 @@
    "layers": {
     "confirmedMonthly": 8190.0,
     "conditionalMaxMonthly": 8190.0,
-    "confirmedRate": 0.54,
-    "conditionalRate": 0.54,
-    "confirmedNetRate": 0.4596026490066225,
-    "conditionalNetRate": 0.4596026490066225,
+    "confirmedRate": 0.5423841059602649,
+    "conditionalRate": 0.5423841059602649,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 8190.0,
    "conditionalMaxMonthly": 8190.0,
-   "confirmedRate": 0.54,
-   "conditionalRate": 0.54,
-   "confirmedNetRate": 0.4596026490066225,
-   "conditionalNetRate": 0.4596026490066225,
-   "conditionGap": 0
+   "confirmedRate": 0.5423841059602649,
+   "conditionalRate": 0.5423841059602649,
+   "conditionGap": 0.0
   },
   {
    "name": "트래블로그 신용카드",
@@ -2329,20 +2283,16 @@
    "layers": {
     "confirmedMonthly": 12300.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.81,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": 0.7041942604856511,
-    "conditionalNetRate": 0.7041942604856511,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 12300.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.81,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": 0.7041942604856511,
-   "conditionalNetRate": 0.7041942604856511,
-   "conditionGap": 0
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 0.0
   },
   {
    "name": "신한카드 SOL트래블",
@@ -2454,21 +2404,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850.0,
-    "conditionalMaxMonthly": 19850.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 1.31,
-    "confirmedNetRate": 0.2218543046357616,
-    "conditionalNetRate": 1.1490066225165563,
+    "conditionalMaxMonthly": 16350.0,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 1.0827814569536423,
     "conditionSummary": "항공·호텔·면세·배달 2%(1.5% 추가) · 국내 5만 한도",
-    "conditionGap": 14000
+    "conditionGap": 10500.0
    },
    "confirmedMonthly": 5850.0,
-   "conditionalMaxMonthly": 19850.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 1.31,
-   "confirmedNetRate": 0.2218543046357616,
-   "conditionalNetRate": 1.1490066225165563,
-   "conditionGap": 14000
+   "conditionalMaxMonthly": 16350.0,
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 1.0827814569536423,
+   "conditionGap": 10500.0
   },
   {
    "name": "신한카드 Deep Oil",
@@ -2568,19 +2514,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 36000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.38,
-    "confirmedNetRate": -0.0717439293598234,
-    "conditionalNetRate": 2.3123620309050774,
+    "conditionalRate": 2.384105960264901,
     "conditionSummary": "선택 정유사 주유 10% · 주유는 전월실적 제외",
-    "conditionGap": 36000
+    "conditionGap": 36000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 36000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.38,
-   "confirmedNetRate": -0.0717439293598234,
-   "conditionalNetRate": 2.3123620309050774,
-   "conditionGap": 36000
+   "conditionalRate": 2.384105960264901,
+   "conditionGap": 36000.0
   },
   {
    "name": "굿데이카드",
@@ -2691,19 +2633,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 29250.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.94,
-    "confirmedNetRate": -0.05518763796909492,
-    "conditionalNetRate": 1.8818984547461368,
+    "conditionalRate": 1.9370860927152318,
     "conditionSummary": "주유 3.5%·통신·교통 10%·음식·커피 10% · 영역 한도",
-    "conditionGap": 29250
+    "conditionGap": 29250.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 29250.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.94,
-   "confirmedNetRate": -0.05518763796909492,
-   "conditionalNetRate": 1.8818984547461368,
-   "conditionGap": 29250
+   "conditionalRate": 1.9370860927152318,
+   "conditionGap": 29250.0
   },
   {
    "name": "K-패스 (신용)",
@@ -2782,19 +2720,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 12200.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": -0.02207505518763797,
-    "conditionalNetRate": 0.7858719646799118,
+    "conditionalRate": 0.8079470198675496,
     "conditionSummary": "교통 건당 100~200원·일반교통 5%·통신 3%",
-    "conditionGap": 12200
+    "conditionGap": 12200.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 12200.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": -0.02207505518763797,
-   "conditionalNetRate": 0.7858719646799118,
-   "conditionGap": 12200
+   "conditionalRate": 0.8079470198675496,
+   "conditionGap": 12200.0
   },
   {
    "name": "에너지플러스 현대카드",
@@ -2867,19 +2801,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 12500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.83,
-    "confirmedNetRate": -0.05518763796909492,
-    "conditionalNetRate": 0.772626931567329,
+    "conditionalRate": 0.8278145695364238,
     "conditionSummary": "GS칼텍스 최저가 보장 + 앱 바로주유 5% · 주유는 실적 제외",
-    "conditionGap": 12500
+    "conditionGap": 12500.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 12500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.83,
-   "confirmedNetRate": -0.05518763796909492,
-   "conditionalNetRate": 0.772626931567329,
-   "conditionGap": 12500
+   "conditionalRate": 0.8278145695364238,
+   "conditionGap": 12500.0
   },
   {
    "name": "Hyundai Mobility(모빌리티) Platinum",
@@ -3059,21 +2989,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 18750.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 1.24,
-    "confirmedNetRate": 0.38852097130242824,
-    "conditionalNetRate": 0.8554083885209713,
+    "conditionalMaxMonthly": 11700.0,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "차량유지·모빌리티 최대 4.5% · 당월 인정액 구간",
-    "conditionGap": 7050
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 18750.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 1.24,
-   "confirmedNetRate": 0.38852097130242824,
-   "conditionalNetRate": 0.8554083885209713,
-   "conditionGap": 7050
+   "conditionalMaxMonthly": 11700.0,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "name": "알파벳카드S",
@@ -3182,19 +3108,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 0.9105960264900662,
+    "conditionalRate": 0.9933774834437087,
     "conditionSummary": "지정 온라인몰·마트·백화점 10% · 기본 통합 1만원",
-    "conditionGap": 15000
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 0.9105960264900662,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.0
   },
   {
    "name": "신세계 BC 바로 SEVEN FLEX",
@@ -3319,19 +3241,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 34200.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.26,
-    "confirmedNetRate": -0.11037527593818984,
-    "conditionalNetRate": 2.1545253863134657,
+    "conditionalRate": 2.2649006622516556,
     "conditionSummary": "5개 영역 7% · 통합 1만~5만",
-    "conditionGap": 34200
+    "conditionGap": 34200.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 34200.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.26,
-   "confirmedNetRate": -0.11037527593818984,
-   "conditionalNetRate": 2.1545253863134657,
-   "conditionGap": 34200
+   "conditionalRate": 2.2649006622516556,
+   "conditionGap": 34200.0
   },
   {
    "name": "신한카드 Deep Store",
@@ -3418,21 +3336,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15000.0,
+    "conditionalMaxMonthly": 15000.000000000002,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.0717439293598234,
-    "conditionalNetRate": 0.9216335540838851,
+    "conditionalRate": 0.9933774834437087,
     "conditionSummary": "생활쇼핑 15%·주말 지정점 10% · 통합 1.5만",
-    "conditionGap": 15000
+    "conditionGap": 15000.000000000002
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15000.0,
+   "conditionalMaxMonthly": 15000.000000000002,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.0717439293598234,
-   "conditionalNetRate": 0.9216335540838851,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.000000000002
   },
   {
    "name": "NOL 카드",
@@ -3585,19 +3499,15 @@
     "confirmedMonthly": 0,
     "conditionalMaxMonthly": 25000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.66,
-    "confirmedNetRate": -0.11037527593818984,
-    "conditionalNetRate": 1.545253863134658,
+    "conditionalRate": 1.6556291390728477,
     "conditionSummary": "4영역 각 10% · 최대 2.5만(80만↑ 3.6만)",
-    "conditionGap": 25000
+    "conditionGap": 25000.0
    },
    "confirmedMonthly": 0,
    "conditionalMaxMonthly": 25000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.66,
-   "confirmedNetRate": -0.11037527593818984,
-   "conditionalNetRate": 1.545253863134658,
-   "conditionGap": 25000
+   "conditionalRate": 1.6556291390728477,
+   "conditionGap": 25000.0
   },
   {
    "name": "쿠팡 와우카드",
@@ -3672,20 +3582,16 @@
    "layers": {
     "confirmedMonthly": 2000,
     "conditionalMaxMonthly": 5000.0,
-    "confirmedRate": 0.13,
-    "conditionalRate": 0.33,
-    "confirmedNetRate": 0.02207505518763797,
-    "conditionalNetRate": 0.22075055187637968,
+    "confirmedRate": 0.13245033112582782,
+    "conditionalRate": 0.33112582781456956,
     "conditionSummary": "쿠팡 2%(월 2만)·그 외 0.2%",
-    "conditionGap": 3000
+    "conditionGap": 3000.0
    },
    "confirmedMonthly": 2000,
    "conditionalMaxMonthly": 5000.0,
-   "confirmedRate": 0.13,
-   "conditionalRate": 0.33,
-   "confirmedNetRate": 0.02207505518763797,
-   "conditionalNetRate": 0.22075055187637968,
-   "conditionGap": 3000
+   "confirmedRate": 0.13245033112582782,
+   "conditionalRate": 0.33112582781456956,
+   "conditionGap": 3000.0
   },
   {
    "name": "카드의정석2 SUPER",
@@ -3862,20 +3768,16 @@
    "layers": {
     "confirmedMonthly": 24600.0,
     "conditionalMaxMonthly": 24600.0,
-    "confirmedRate": 1.63,
-    "conditionalRate": 1.63,
-    "confirmedNetRate": 1.4635761589403975,
-    "conditionalNetRate": 1.4635761589403975,
+    "confirmedRate": 1.629139072847682,
+    "conditionalRate": 1.629139072847682,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 24600.0,
    "conditionalMaxMonthly": 24600.0,
-   "confirmedRate": 1.63,
-   "conditionalRate": 1.63,
-   "confirmedNetRate": 1.4635761589403975,
-   "conditionalNetRate": 1.4635761589403975,
-   "conditionGap": 0
+   "confirmedRate": 1.629139072847682,
+   "conditionalRate": 1.629139072847682,
+   "conditionGap": 0.0
   },
   {
    "name": "카드의정석2 SOLID",
@@ -4050,20 +3952,16 @@
    "layers": {
     "confirmedMonthly": 14760.0,
     "conditionalMaxMonthly": 14760.0,
-    "confirmedRate": 0.98,
-    "conditionalRate": 0.98,
-    "confirmedNetRate": 0.8947019867549668,
-    "conditionalNetRate": 0.8947019867549668,
+    "confirmedRate": 0.9774834437086093,
+    "conditionalRate": 0.9774834437086093,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 14760.0,
    "conditionalMaxMonthly": 14760.0,
-   "confirmedRate": 0.98,
-   "conditionalRate": 0.98,
-   "confirmedNetRate": 0.8947019867549668,
-   "conditionalNetRate": 0.8947019867549668,
-   "conditionGap": 0
+   "confirmedRate": 0.9774834437086093,
+   "conditionalRate": 0.9774834437086093,
+   "conditionGap": 0.0
   },
   {
    "name": "카카오페이 신용카드",
@@ -4245,21 +4143,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 14100.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.93,
-    "confirmedNetRate": 0.7196467991169978,
-    "conditionalNetRate": 0.8785871964679911,
+    "conditionalMaxMonthly": 15000.0,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.9933774834437087,
     "conditionSummary": "카카오페이 2%·선물하기 3% · 통신 3천·스트리밍 10%",
-    "conditionGap": 2400
+    "conditionGap": 3300.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 14100.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.93,
-   "confirmedNetRate": 0.7196467991169978,
-   "conditionalNetRate": 0.8785871964679911,
-   "conditionGap": 2400
+   "conditionalMaxMonthly": 15000.0,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 3300.0
   },
   {
    "name": "네이버페이 라인프렌즈 신한카드",
@@ -4433,20 +4327,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 8550.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.57,
-    "confirmedNetRate": 0.33222958057395147,
-    "conditionalNetRate": 0.511037527593819,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.5662251655629139,
     "conditionSummary": "네이버 쇼핑·콘텐츠 2% · 그 외 0.5%",
-    "conditionGap": 2700
+    "conditionGap": 2700.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 8550.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.57,
-   "confirmedNetRate": 0.33222958057395147,
-   "conditionalNetRate": 0.511037527593819,
-   "conditionGap": 2700
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.5662251655629139,
+   "conditionGap": 2700.0
   },
   {
    "name": "LOCA LIKIT 1.5",
@@ -4613,20 +4503,16 @@
    "layers": {
     "confirmedMonthly": 9360.0,
     "conditionalMaxMonthly": 9360.0,
-    "confirmedRate": 0.62,
-    "conditionalRate": 0.62,
-    "confirmedNetRate": 0.5646799116997793,
-    "conditionalNetRate": 0.5646799116997793,
+    "confirmedRate": 0.6198675496688743,
+    "conditionalRate": 0.6198675496688743,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 9360.0,
    "conditionalMaxMonthly": 9360.0,
-   "confirmedRate": 0.62,
-   "conditionalRate": 0.62,
-   "confirmedNetRate": 0.5646799116997793,
-   "conditionalNetRate": 0.5646799116997793,
-   "conditionGap": 0
+   "confirmedRate": 0.6198675496688743,
+   "conditionalRate": 0.6198675496688743,
+   "conditionGap": 0.0
   },
   {
    "name": "삼성카드 taptap O",
@@ -4697,18 +4583,14 @@
     "conditionalMaxMonthly": 0.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.0,
-    "confirmedNetRate": -0.05518763796909492,
-    "conditionalNetRate": -0.05518763796909492,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 0.0,
    "confirmedRate": 0.0,
    "conditionalRate": 0.0,
-   "confirmedNetRate": -0.05518763796909492,
-   "conditionalNetRate": -0.05518763796909492,
-   "conditionGap": 0
+   "conditionGap": 0.0
   },
   {
    "name": "MOVING카드 ALLDAY모드",
@@ -4915,20 +4797,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 12900.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.85,
-    "confirmedNetRate": 0.2770419426048565,
-    "conditionalNetRate": 0.7439293598233996,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.8543046357615893,
     "conditionSummary": "쇼핑·마트·배달 2%·교통 3% · 통합 5만",
-    "conditionGap": 7050
+    "conditionGap": 7050.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 12900.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.85,
-   "confirmedNetRate": 0.2770419426048565,
-   "conditionalNetRate": 0.7439293598233996,
-   "conditionGap": 7050
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.8543046357615893,
+   "conditionGap": 7050.0
   },
   {
    "name": "올바른 FLEX 카드",
@@ -5047,19 +4925,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 40200.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.66,
-    "confirmedNetRate": -0.06622516556291391,
-    "conditionalNetRate": 2.5960264900662255,
+    "conditionalRate": 2.662251655629139,
     "conditionSummary": "커피 50%·스트리밍 20%·배달·영화·교통 5~30% · 영역 5천",
-    "conditionGap": 40200
+    "conditionGap": 40200.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 40200.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.66,
-   "confirmedNetRate": -0.06622516556291391,
-   "conditionalNetRate": 2.5960264900662255,
-   "conditionGap": 40200
+   "conditionalRate": 2.662251655629139,
+   "conditionGap": 40200.0
   },
   {
    "name": "신한카드 처음(ANNIVERSE)",
@@ -5178,19 +5052,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 18000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.19,
-    "confirmedNetRate": -0.09933774834437085,
-    "conditionalNetRate": 1.0927152317880795,
+    "conditionalRate": 1.1920529801324504,
     "conditionSummary": "음식·카페·편의점·온라인 5% · 영역별 5천~2만",
-    "conditionGap": 18000
+    "conditionGap": 18000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 18000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.19,
-   "confirmedNetRate": -0.09933774834437085,
-   "conditionalNetRate": 1.0927152317880795,
-   "conditionGap": 18000
+   "conditionalRate": 1.1920529801324504,
+   "conditionGap": 18000.0
   },
   {
    "name": "American Express The Platinum Card® Edition2",
@@ -5468,20 +5338,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": -4.7439293598234,
-    "conditionalNetRate": -4.7439293598234,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": -4.7439293598234,
-   "conditionalNetRate": -4.7439293598234,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "name": "JADE First",
@@ -5739,20 +5605,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": -2.5364238410596025,
-    "conditionalNetRate": -2.4966887417218544,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 600
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": -2.5364238410596025,
-   "conditionalNetRate": -2.4966887417218544,
-   "conditionGap": 600
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "name": "JADE First Centum",
@@ -6010,20 +5872,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": -4.7439293598234,
-    "conditionalNetRate": -4.704194260485652,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 600
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": -4.7439293598234,
-   "conditionalNetRate": -4.704194260485652,
-   "conditionGap": 600
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "name": "현대카드 the Purple",
@@ -6212,21 +6070,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 20033.333333333336,
-    "confirmedRate": 0.77,
-    "conditionalRate": 1.33,
-    "confirmedNetRate": -4.7439293598234,
-    "conditionalNetRate": -4.19205298013245,
+    "conditionalMaxMonthly": 21033.333333333332,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 1.3929359823399556,
     "conditionSummary": "기본 1.5% + 여행·해외·다이닝 5%",
-    "conditionGap": 8333
+    "conditionGap": 9333.333333333332
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 20033.333333333336,
-   "confirmedRate": 0.77,
-   "conditionalRate": 1.33,
-   "confirmedNetRate": -4.7439293598234,
-   "conditionalNetRate": -4.19205298013245,
-   "conditionGap": 8333
+   "conditionalMaxMonthly": 21033.333333333332,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 1.3929359823399556,
+   "conditionGap": 9333.333333333332
   },
   {
    "name": "신한카드 The ACE BLUE LABEL",
@@ -6299,19 +6153,15 @@
    "layers": {
     "confirmedMonthly": 9670,
     "conditionalMaxMonthly": 9670,
-    "confirmedRate": 0.64,
-    "conditionalRate": 0.64,
-    "confirmedNetRate": -3.250331125827815,
-    "conditionalNetRate": -3.250331125827815,
+    "confirmedRate": 0.6403973509933775,
+    "conditionalRate": 0.6403973509933775,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 9670,
    "conditionalMaxMonthly": 9670,
-   "confirmedRate": 0.64,
-   "conditionalRate": 0.64,
-   "confirmedNetRate": -3.250331125827815,
-   "conditionalNetRate": -3.250331125827815,
+   "confirmedRate": 0.6403973509933775,
+   "conditionalRate": 0.6403973509933775,
    "conditionGap": 0
   },
   {
@@ -6448,19 +6298,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 26000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.72,
-    "confirmedNetRate": -0.09933774834437085,
-    "conditionalNetRate": 1.6225165562913906,
+    "conditionalRate": 1.7218543046357615,
     "conditionSummary": "전기·가스·통신 10%, 시간대·주말 지정 10% · 영역별 한도",
-    "conditionGap": 26000
+    "conditionGap": 26000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 26000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.72,
-   "confirmedNetRate": -0.09933774834437085,
-   "conditionalNetRate": 1.6225165562913906,
-   "conditionGap": 26000
+   "conditionalRate": 1.7218543046357615,
+   "conditionGap": 26000.0
   },
   {
    "name": "LOCA 365 카드",
@@ -6571,19 +6417,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 30000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.99,
-    "confirmedNetRate": -0.11037527593818984,
-    "conditionalNetRate": 1.8763796909492272,
+    "conditionalRate": 1.9867549668874174,
     "conditionSummary": "7대 생활업종 10%·스트리밍 1,500원 · 영역별 5천",
-    "conditionGap": 30000
+    "conditionGap": 30000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 30000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.99,
-   "confirmedNetRate": -0.11037527593818984,
-   "conditionalNetRate": 1.8763796909492272,
-   "conditionGap": 30000
+   "conditionalRate": 1.9867549668874174,
+   "conditionGap": 30000.0
   },
   {
    "name": "알파벳카드R",
@@ -6701,19 +6543,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 0.9105960264900662,
+    "conditionalRate": 0.9933774834437087,
     "conditionSummary": "생활요금·통신·구독 정기결제 10% · 통합 1만원",
-    "conditionGap": 15000
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 0.9105960264900662,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.0
   },
   {
    "name": "국민행복 삼성카드 V2",
@@ -6844,19 +6682,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 10000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.66,
-    "confirmedNetRate": 0.0,
-    "conditionalNetRate": 0.6622516556291391,
+    "conditionalRate": 0.6622516556291391,
     "conditionSummary": "지정 쇼핑·보육·생활요금 7% · 통합 1만",
-    "conditionGap": 10000
+    "conditionGap": 10000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 10000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.66,
-   "confirmedNetRate": 0.0,
-   "conditionalNetRate": 0.6622516556291391,
-   "conditionGap": 10000
+   "conditionalRate": 0.6622516556291391,
+   "conditionGap": 10000.0
   },
   {
    "name": "별다줄카드",
@@ -6930,19 +6764,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 7000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.46,
-    "confirmedNetRate": -0.0772626931567329,
-    "conditionalNetRate": 0.3863134657836645,
+    "conditionalRate": 0.4635761589403974,
     "conditionSummary": "지정 온라인몰 7% · 월 7천 한도",
-    "conditionGap": 7000
+    "conditionGap": 7000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 7000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.46,
-   "confirmedNetRate": -0.0772626931567329,
-   "conditionalNetRate": 0.3863134657836645,
-   "conditionGap": 7000
+   "conditionalRate": 0.4635761589403974,
+   "conditionGap": 7000.0
   },
   {
    "name": "현대카드ZERO Edition3(할인형)",
@@ -7119,20 +6949,16 @@
    "layers": {
     "confirmedMonthly": 9840.0,
     "conditionalMaxMonthly": 9840.0,
-    "confirmedRate": 0.65,
-    "conditionalRate": 0.65,
-    "confirmedNetRate": 0.5688741721854305,
-    "conditionalNetRate": 0.5688741721854305,
+    "confirmedRate": 0.6516556291390728,
+    "conditionalRate": 0.6516556291390728,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 9840.0,
    "conditionalMaxMonthly": 9840.0,
-   "confirmedRate": 0.65,
-   "conditionalRate": 0.65,
-   "confirmedNetRate": 0.5688741721854305,
-   "conditionalNetRate": 0.5688741721854305,
-   "conditionGap": 0
+   "confirmedRate": 0.6516556291390728,
+   "conditionalRate": 0.6516556291390728,
+   "conditionGap": 0.0
   },
   {
    "name": "zgm.the pay",
@@ -7309,20 +7135,16 @@
    "layers": {
     "confirmedMonthly": 12300.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.81,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": 0.7483443708609271,
-    "conditionalNetRate": 0.7483443708609271,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 12300.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.81,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": 0.7483443708609271,
-   "conditionalNetRate": 0.7483443708609271,
-   "conditionGap": 0
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 0.0
   },
   {
    "name": "디지로카 London",
@@ -7489,20 +7311,16 @@
    "layers": {
     "confirmedMonthly": 8190.0,
     "conditionalMaxMonthly": 11190.0,
-    "confirmedRate": 0.54,
-    "conditionalRate": 0.74,
-    "confirmedNetRate": 0.4320088300220751,
-    "conditionalNetRate": 0.6306843267108168,
+    "confirmedRate": 0.5423841059602649,
+    "conditionalRate": 0.7410596026490066,
     "conditionSummary": "기본 0.7% + 즉시결제/Weekly 1% 추가",
-    "conditionGap": 3000
+    "conditionGap": 3000.0
    },
    "confirmedMonthly": 8190.0,
    "conditionalMaxMonthly": 11190.0,
-   "confirmedRate": 0.54,
-   "conditionalRate": 0.74,
-   "confirmedNetRate": 0.4320088300220751,
-   "conditionalNetRate": 0.6306843267108168,
-   "conditionGap": 3000
+   "confirmedRate": 0.5423841059602649,
+   "conditionalRate": 0.7410596026490066,
+   "conditionGap": 3000.0
   },
   {
    "name": "LOCA LIKIT 2.0",
@@ -7669,20 +7487,16 @@
    "layers": {
     "confirmedMonthly": 14040.0,
     "conditionalMaxMonthly": 14040.0,
-    "confirmedRate": 0.93,
-    "conditionalRate": 0.93,
-    "confirmedNetRate": 0.8194260485651214,
-    "conditionalNetRate": 0.8194260485651214,
+    "confirmedRate": 0.9298013245033112,
+    "conditionalRate": 0.9298013245033112,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 14040.0,
    "conditionalMaxMonthly": 14040.0,
-   "confirmedRate": 0.93,
-   "conditionalRate": 0.93,
-   "confirmedNetRate": 0.8194260485651214,
-   "conditionalNetRate": 0.8194260485651214,
-   "conditionGap": 0
+   "confirmedRate": 0.9298013245033112,
+   "conditionalRate": 0.9298013245033112,
+   "conditionGap": 0.0
   },
   {
    "name": "신한카드 Simple Plan+",
@@ -7859,20 +7673,16 @@
    "layers": {
     "confirmedMonthly": 18450.0,
     "conditionalMaxMonthly": 18450.0,
-    "confirmedRate": 1.22,
-    "conditionalRate": 1.22,
-    "confirmedNetRate": 0.9459161147902869,
-    "conditionalNetRate": 0.9459161147902869,
+    "confirmedRate": 1.2218543046357615,
+    "conditionalRate": 1.2218543046357615,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 18450.0,
    "conditionalMaxMonthly": 18450.0,
-   "confirmedRate": 1.22,
-   "conditionalRate": 1.22,
-   "confirmedNetRate": 0.9459161147902869,
-   "conditionalNetRate": 0.9459161147902869,
-   "conditionGap": 0
+   "confirmedRate": 1.2218543046357615,
+   "conditionalRate": 1.2218543046357615,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 2,
@@ -8135,20 +7945,16 @@
    "layers": {
     "confirmedMonthly": 8190.0,
     "conditionalMaxMonthly": 8190.0,
-    "confirmedRate": 0.54,
-    "conditionalRate": 0.54,
-    "confirmedNetRate": 0.4320088300220751,
-    "conditionalNetRate": 0.4320088300220751,
+    "confirmedRate": 0.5423841059602649,
+    "conditionalRate": 0.5423841059602649,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 8190.0,
    "conditionalMaxMonthly": 8190.0,
-   "confirmedRate": 0.54,
-   "conditionalRate": 0.54,
-   "confirmedNetRate": 0.4320088300220751,
-   "conditionalNetRate": 0.4320088300220751,
-   "conditionGap": 0
+   "confirmedRate": 0.5423841059602649,
+   "conditionalRate": 0.5423841059602649,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 4,
@@ -8216,19 +8022,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 9000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.6,
-    "confirmedNetRate": -0.13796909492273732,
-    "conditionalNetRate": 0.45805739514348787,
+    "conditionalRate": 0.5960264900662252,
     "conditionSummary": "간편결제 6%·해외 2% · 월 1만~4만",
-    "conditionGap": 9000
+    "conditionGap": 9000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 9000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.6,
-   "confirmedNetRate": -0.13796909492273732,
-   "conditionalNetRate": 0.45805739514348787,
-   "conditionGap": 9000
+   "conditionalRate": 0.5960264900662252,
+   "conditionGap": 9000.0
   },
   {
    "discoveryRank": 8,
@@ -8333,19 +8135,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 17500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.16,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 1.076158940397351,
+    "conditionalRate": 1.1589403973509933,
     "conditionSummary": "KB Pay·음식점·편의점 10%·통신/OTT 30% · 영역별 5천",
-    "conditionGap": 17500
+    "conditionGap": 17500.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 17500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.16,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 1.076158940397351,
-   "conditionGap": 17500
+   "conditionalRate": 1.1589403973509933,
+   "conditionGap": 17500.0
   },
   {
    "discoveryRank": 14,
@@ -8420,21 +8218,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15000.0,
+    "conditionalMaxMonthly": 14999.999999999998,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 0.9105960264900662,
+    "conditionalRate": 0.9933774834437085,
     "conditionSummary": "모니모페이 15% · 디지털 50% · 전월 구간 한도",
-    "conditionGap": 15000
+    "conditionGap": 14999.999999999998
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15000.0,
+   "conditionalMaxMonthly": 14999.999999999998,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 0.9105960264900662,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437085,
+   "conditionGap": 14999.999999999998
   },
   {
    "discoveryRank": 16,
@@ -8522,21 +8316,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 20700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 1.37,
-    "confirmedNetRate": -0.880794701986755,
-    "conditionalNetRate": -0.2847682119205298,
+    "conditionalMaxMonthly": 17700.0,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 1.1721854304635762,
     "conditionSummary": "해외·직판·호텔 3마일(1마일 10원) · 월 6천 한도",
-    "conditionGap": 9000
+    "conditionGap": 6000.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 20700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 1.37,
-   "confirmedNetRate": -0.880794701986755,
-   "conditionalNetRate": -0.2847682119205298,
-   "conditionGap": 9000
+   "conditionalMaxMonthly": 17700.0,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 1.1721854304635762,
+   "conditionGap": 6000.0
   },
   {
    "discoveryRank": 20,
@@ -8810,20 +8600,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": -0.880794701986755,
-    "conditionalNetRate": -0.880794701986755,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": -0.880794701986755,
-   "conditionalNetRate": -0.880794701986755,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 22,
@@ -8991,19 +8777,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 40000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.65,
-    "confirmedNetRate": -0.27593818984547464,
-    "conditionalNetRate": 2.3730684326710816,
+    "conditionalRate": 2.6490066225165565,
     "conditionSummary": "시간대·쇼핑·공과금 10% · 영역별 5천~3만",
-    "conditionGap": 40000
+    "conditionGap": 40000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 40000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.65,
-   "confirmedNetRate": -0.27593818984547464,
-   "conditionalNetRate": 2.3730684326710816,
-   "conditionGap": 40000
+   "conditionalRate": 2.6490066225165565,
+   "conditionGap": 40000.0
   },
   {
    "discoveryRank": 23,
@@ -9094,21 +8876,17 @@
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15000.0,
+    "conditionalMaxMonthly": 14999.999999999998,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.10485651214128036,
-    "conditionalNetRate": 0.8885209713024281,
+    "conditionalRate": 0.9933774834437085,
     "conditionSummary": "KB Pay 15%·타 페이 10%·구독 30%·해외 2%",
-    "conditionGap": 15000
+    "conditionGap": 14999.999999999998
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15000.0,
+   "conditionalMaxMonthly": 14999.999999999998,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.10485651214128036,
-   "conditionalNetRate": 0.8885209713024281,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437085,
+   "conditionGap": 14999.999999999998
   },
   {
    "discoveryRank": 25,
@@ -9382,20 +9160,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": -0.32891832229580575,
-    "conditionalNetRate": -0.28918322295805743,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 600
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": -0.32891832229580575,
-   "conditionalNetRate": -0.28918322295805743,
-   "conditionGap": 600
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "discoveryRank": 27,
@@ -9462,18 +9236,14 @@
     "conditionalMaxMonthly": 0.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.0,
-    "confirmedNetRate": -0.11037527593818984,
-    "conditionalNetRate": -0.11037527593818984,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 0.0,
    "confirmedRate": 0.0,
    "conditionalRate": 0.0,
-   "confirmedNetRate": -0.11037527593818984,
-   "conditionalNetRate": -0.11037527593818984,
-   "conditionGap": 0
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 28,
@@ -9718,20 +9488,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 5850.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.39,
-    "confirmedNetRate": 0.2880794701986755,
-    "conditionalNetRate": 0.2880794701986755,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.38741721854304634,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 5850.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.39,
-   "confirmedNetRate": 0.2880794701986755,
-   "conditionalNetRate": 0.2880794701986755,
-   "conditionGap": 0
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.38741721854304634,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 32,
@@ -9859,21 +9625,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 3000.0,
-    "conditionalMaxMonthly": 25000.0,
-    "confirmedRate": 0.2,
-    "conditionalRate": 1.66,
-    "confirmedNetRate": 0.033112582781456956,
-    "conditionalNetRate": 1.490066225165563,
+    "conditionalMaxMonthly": 27666.6666666667,
+    "confirmedRate": 0.1986754966887417,
+    "conditionalRate": 1.8322295805739537,
     "conditionSummary": "국내 1% 기본 + 생활 7영역 10~30% · 통합 2만",
-    "conditionGap": 22000
+    "conditionGap": 24666.6666666667
    },
    "confirmedMonthly": 3000.0,
-   "conditionalMaxMonthly": 25000.0,
-   "confirmedRate": 0.2,
-   "conditionalRate": 1.66,
-   "confirmedNetRate": 0.033112582781456956,
-   "conditionalNetRate": 1.490066225165563,
-   "conditionGap": 22000
+   "conditionalMaxMonthly": 27666.6666666667,
+   "confirmedRate": 0.1986754966887417,
+   "conditionalRate": 1.8322295805739537,
+   "conditionGap": 24666.6666666667
   },
   {
    "discoveryRank": 33,
@@ -9996,19 +9758,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 38000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.52,
-    "confirmedNetRate": -0.16556291390728478,
-    "conditionalNetRate": 2.3509933774834435,
+    "conditionalRate": 2.5165562913907285,
     "conditionSummary": "팩별 6영역 5~10% · 영역별 5천",
-    "conditionGap": 38000
+    "conditionGap": 38000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 38000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.52,
-   "confirmedNetRate": -0.16556291390728478,
-   "conditionalNetRate": 2.3509933774834435,
-   "conditionGap": 38000
+   "conditionalRate": 2.5165562913907285,
+   "conditionGap": 38000.0
   },
   {
    "discoveryRank": 35,
@@ -10088,20 +9846,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 5850.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.39,
-    "confirmedNetRate": 0.09492273730684327,
-    "conditionalNetRate": 0.09492273730684327,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.38741721854304634,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 5850.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.39,
-   "confirmedNetRate": 0.09492273730684327,
-   "conditionalNetRate": 0.09492273730684327,
-   "conditionGap": 0
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.38741721854304634,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 39,
@@ -10191,20 +9945,16 @@
    "layers": {
     "confirmedMonthly": 5450.0,
     "conditionalMaxMonthly": 5450.0,
-    "confirmedRate": 0.36,
-    "conditionalRate": 0.36,
-    "confirmedNetRate": 0.23399558498896247,
-    "conditionalNetRate": 0.23399558498896247,
+    "confirmedRate": 0.3609271523178808,
+    "conditionalRate": 0.3609271523178808,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 5450.0,
    "conditionalMaxMonthly": 5450.0,
-   "confirmedRate": 0.36,
-   "conditionalRate": 0.36,
-   "confirmedNetRate": 0.23399558498896247,
-   "conditionalNetRate": 0.23399558498896247,
-   "conditionGap": 0
+   "confirmedRate": 0.3609271523178808,
+   "conditionalRate": 0.3609271523178808,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 40,
@@ -10401,21 +10151,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850.0,
-    "conditionalMaxMonthly": 9500.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.63,
-    "confirmedNetRate": 0.2770419426048565,
-    "conditionalNetRate": 0.5187637969094923,
+    "conditionalMaxMonthly": 10809.0909090909,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.7158338350391324,
     "conditionSummary": "AI·디지털 구독 50% · 일반·간편결제 1.5%",
-    "conditionGap": 3650
+    "conditionGap": 4959.090909090901
    },
    "confirmedMonthly": 5850.0,
-   "conditionalMaxMonthly": 9500.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.63,
-   "confirmedNetRate": 0.2770419426048565,
-   "conditionalNetRate": 0.5187637969094923,
-   "conditionGap": 3650
+   "conditionalMaxMonthly": 10809.0909090909,
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.7158338350391324,
+   "conditionGap": 4959.090909090901
   },
   {
    "discoveryRank": 41,
@@ -10689,20 +10435,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 6150.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.41,
-    "confirmedNetRate": 0.304635761589404,
-    "conditionalNetRate": 0.3245033112582782,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.4072847682119205,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 300
+    "conditionGap": 300.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 6150.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.41,
-   "confirmedNetRate": 0.304635761589404,
-   "conditionalNetRate": 0.3245033112582782,
-   "conditionGap": 300
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.4072847682119205,
+   "conditionGap": 300.0
   },
   {
    "discoveryRank": 42,
@@ -10763,20 +10505,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 5850.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.39,
-    "confirmedNetRate": 0.2770419426048565,
-    "conditionalNetRate": 0.2770419426048565,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.38741721854304634,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 5850.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.39,
-   "confirmedNetRate": 0.2770419426048565,
-   "conditionalNetRate": 0.2770419426048565,
-   "conditionGap": 0
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.38741721854304634,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 43,
@@ -10881,19 +10619,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 17500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.16,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 1.076158940397351,
+    "conditionalRate": 1.1589403973509933,
     "conditionSummary": "KB Pay·음식점 10%·통신/OTT 30% · 영역별 5천",
-    "conditionGap": 17500
+    "conditionGap": 17500.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 17500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.16,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 1.076158940397351,
-   "conditionGap": 17500
+   "conditionalRate": 1.1589403973509933,
+   "conditionGap": 17500.0
   },
   {
    "discoveryRank": 44,
@@ -10959,20 +10693,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": -3.6401766004415013,
-    "conditionalNetRate": -3.6401766004415013,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": -3.6401766004415013,
-   "conditionalNetRate": -3.6401766004415013,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 45,
@@ -11090,19 +10820,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 75000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 4.97,
-    "confirmedNetRate": -0.11037527593818984,
-    "conditionalNetRate": 4.856512141280353,
+    "conditionalRate": 4.966887417218543,
     "conditionSummary": "쇼핑 10~20%·의료·학원·생활요금·주유 10% · 영역별 1만",
-    "conditionGap": 75000
+    "conditionGap": 75000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 75000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 4.97,
-   "confirmedNetRate": -0.11037527593818984,
-   "conditionalNetRate": 4.856512141280353,
-   "conditionGap": 75000
+   "conditionalRate": 4.966887417218543,
+   "conditionGap": 75000.0
   },
   {
    "discoveryRank": 46,
@@ -11168,20 +10894,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": 0.4437086092715232,
-    "conditionalNetRate": 0.4437086092715232,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": 0.4437086092715232,
-   "conditionalNetRate": 0.4437086092715232,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 47,
@@ -11304,19 +11026,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 7000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.46,
-    "confirmedNetRate": -0.05518763796909492,
-    "conditionalNetRate": 0.40838852097130246,
+    "conditionalRate": 0.4635761589403974,
     "conditionSummary": "교통 10%·간편결제·생활 5% · 통합 7천",
-    "conditionGap": 7000
+    "conditionGap": 7000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 7000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.46,
-   "confirmedNetRate": -0.05518763796909492,
-   "conditionalNetRate": 0.40838852097130246,
-   "conditionGap": 7000
+   "conditionalRate": 0.4635761589403974,
+   "conditionGap": 7000.0
   },
   {
    "discoveryRank": 48,
@@ -11432,19 +11150,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 15400.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.02,
-    "confirmedNetRate": -0.11037527593818984,
-    "conditionalNetRate": 0.9094922737306844,
+    "conditionalRate": 1.019867549668874,
     "conditionSummary": "국내 8영역 2% · 해외 2% · 실적 없음",
-    "conditionGap": 15400
+    "conditionGap": 15400.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 15400.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.02,
-   "confirmedNetRate": -0.11037527593818984,
-   "conditionalNetRate": 0.9094922737306844,
-   "conditionGap": 15400
+   "conditionalRate": 1.019867549668874,
+   "conditionGap": 15400.0
   },
   {
    "discoveryRank": 49,
@@ -11510,20 +11224,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": 0.11258278145695365,
-    "conditionalNetRate": 0.11258278145695365,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": 0.11258278145695365,
-   "conditionalNetRate": 0.11258278145695365,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 50,
@@ -11614,19 +11324,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 19000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.26,
-    "confirmedNetRate": -0.06622516556291391,
-    "conditionalNetRate": 1.1920529801324504,
+    "conditionalRate": 1.2582781456953642,
     "conditionSummary": "온라인·오프라인 쇼핀 10%(PAY 15%) · 4천/6천",
-    "conditionGap": 19000
+    "conditionGap": 19000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 19000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.26,
-   "confirmedNetRate": -0.06622516556291391,
-   "conditionalNetRate": 1.1920529801324504,
-   "conditionGap": 19000
+   "conditionalRate": 1.2582781456953642,
+   "conditionGap": 19000.0
   },
   {
    "discoveryRank": 51,
@@ -11713,19 +11419,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 0.9105960264900662,
+    "conditionalRate": 0.9933774834437087,
     "conditionSummary": "주유·충전·정비·세차 10% · 통합 1만원",
-    "conditionGap": 15000
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 0.9105960264900662,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.0
   },
   {
    "discoveryRank": 52,
@@ -11819,19 +11521,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 36000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.38,
-    "confirmedNetRate": -0.11037527593818984,
-    "conditionalNetRate": 2.273730684326711,
+    "conditionalRate": 2.384105960264901,
     "conditionSummary": "커피 30%·편의점 10%·쇼핑·배달 10% · 영역별 1만",
-    "conditionGap": 36000
+    "conditionGap": 36000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 36000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.38,
-   "confirmedNetRate": -0.11037527593818984,
-   "conditionalNetRate": 2.273730684326711,
-   "conditionGap": 36000
+   "conditionalRate": 2.384105960264901,
+   "conditionGap": 36000.0
   },
   {
    "discoveryRank": 53,
@@ -11891,20 +11589,16 @@
    "layers": {
     "confirmedMonthly": 12300.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.81,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": 0.7041942604856511,
-    "conditionalNetRate": 0.7041942604856511,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 12300.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.81,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": 0.7041942604856511,
-   "conditionalNetRate": 0.7041942604856511,
-   "conditionGap": 0
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 54,
@@ -12012,19 +11706,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 25000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.66,
-    "confirmedNetRate": -0.1545253863134658,
-    "conditionalNetRate": 1.5011037527593818,
+    "conditionalRate": 1.6556291390728477,
     "conditionSummary": "관리비·통신·교육·구독 정기결제 15~30% · 영역별 5천",
-    "conditionGap": 25000
+    "conditionGap": 25000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 25000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.66,
-   "confirmedNetRate": -0.1545253863134658,
-   "conditionalNetRate": 1.5011037527593818,
-   "conditionGap": 25000
+   "conditionalRate": 1.6556291390728477,
+   "conditionGap": 25000.0
   },
   {
    "discoveryRank": 55,
@@ -12085,19 +11775,15 @@
    "layers": {
     "confirmedMonthly": 11700,
     "conditionalMaxMonthly": 11700,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": 0.5596026490066225,
-    "conditionalNetRate": 0.5596026490066225,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 11700,
    "conditionalMaxMonthly": 11700,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": 0.5596026490066225,
-   "conditionalNetRate": 0.5596026490066225,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
    "conditionGap": 0
   },
   {
@@ -12302,18 +11988,14 @@
     "conditionalMaxMonthly": 18120.0,
     "confirmedRate": 0.0,
     "conditionalRate": 1.2,
-    "confirmedNetRate": -0.6622516556291391,
-    "conditionalNetRate": 0.5377483443708609,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 18120
+    "conditionGap": 18120.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 18120.0,
    "confirmedRate": 0.0,
    "conditionalRate": 1.2,
-   "confirmedNetRate": -0.6622516556291391,
-   "conditionalNetRate": 0.5377483443708609,
-   "conditionGap": 18120
+   "conditionGap": 18120.0
   },
   {
    "discoveryRank": 59,
@@ -12400,19 +12082,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 0.9105960264900662,
+    "conditionalRate": 0.9933774834437087,
     "conditionSummary": "학원·유치원·병원·약국 10% · 통합 1만원",
-    "conditionGap": 15000
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 0.9105960264900662,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.0
   },
   {
    "discoveryRank": 60,
@@ -12686,20 +12364,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": -0.32891832229580575,
-    "conditionalNetRate": -0.28918322295805743,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 600
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": -0.32891832229580575,
-   "conditionalNetRate": -0.28918322295805743,
-   "conditionGap": 600
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "discoveryRank": 61,
@@ -12792,19 +12466,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 6000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.4,
-    "confirmedNetRate": -0.13796909492273732,
-    "conditionalNetRate": 0.25938189845474613,
+    "conditionalRate": 0.3973509933774834,
     "conditionSummary": "일본 오프라인 10%·해외 1.5%·국내 지정 1%",
-    "conditionGap": 6000
+    "conditionGap": 6000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 6000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.4,
-   "confirmedNetRate": -0.13796909492273732,
-   "conditionalNetRate": 0.25938189845474613,
-   "conditionGap": 6000
+   "conditionalRate": 0.3973509933774834,
+   "conditionGap": 6000.0
   },
   {
    "discoveryRank": 62,
@@ -12963,20 +12633,16 @@
    "layers": {
     "confirmedMonthly": 7020.0,
     "conditionalMaxMonthly": 7020.0,
-    "confirmedRate": 0.46,
-    "conditionalRate": 0.46,
-    "confirmedNetRate": 0.34348785871964677,
-    "conditionalNetRate": 0.34348785871964677,
+    "confirmedRate": 0.4649006622516556,
+    "conditionalRate": 0.4649006622516556,
     "conditionSummary": "건당 금액 구간 0.7~1% 적립 · 월 5만",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 7020.0,
    "conditionalMaxMonthly": 7020.0,
-   "confirmedRate": 0.46,
-   "conditionalRate": 0.46,
-   "confirmedNetRate": 0.34348785871964677,
-   "conditionalNetRate": 0.34348785871964677,
-   "conditionGap": 0
+   "confirmedRate": 0.4649006622516556,
+   "conditionalRate": 0.4649006622516556,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 63,
@@ -13063,19 +12729,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.99,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 0.9105960264900662,
+    "conditionalRate": 0.9933774834437087,
     "conditionSummary": "뷰티·헬스·패션 10% · 통합 1만원",
-    "conditionGap": 15000
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.99,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 0.9105960264900662,
-   "conditionGap": 15000
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.0
   },
   {
    "discoveryRank": 64,
@@ -13167,19 +12829,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 21000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.39,
-    "confirmedNetRate": -0.06622516556291391,
-    "conditionalNetRate": 1.3245033112582782,
+    "conditionalRate": 1.390728476821192,
     "conditionSummary": "선택 영역 10%·커피 30%·외식 20% · 월 3만",
-    "conditionGap": 21000
+    "conditionGap": 21000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 21000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.39,
-   "confirmedNetRate": -0.06622516556291391,
-   "conditionalNetRate": 1.3245033112582782,
-   "conditionGap": 21000
+   "conditionalRate": 1.390728476821192,
+   "conditionGap": 21000.0
   },
   {
    "discoveryRank": 65,
@@ -13348,20 +13006,16 @@
    "layers": {
     "confirmedMonthly": 13200.0,
     "conditionalMaxMonthly": 13200.0,
-    "confirmedRate": 0.87,
-    "conditionalRate": 0.87,
-    "confirmedNetRate": 0.7417218543046358,
-    "conditionalNetRate": 0.7417218543046358,
+    "confirmedRate": 0.8741721854304637,
+    "conditionalRate": 0.8741721854304637,
     "conditionSummary": "온라인 2%·오프라인 1%·해외 1% · 무실적",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 13200.0,
    "conditionalMaxMonthly": 13200.0,
-   "confirmedRate": 0.87,
-   "conditionalRate": 0.87,
-   "confirmedNetRate": 0.7417218543046358,
-   "conditionalNetRate": 0.7417218543046358,
-   "conditionGap": 0
+   "confirmedRate": 0.8741721854304637,
+   "conditionalRate": 0.8741721854304637,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 66,
@@ -13444,19 +13098,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 13000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.86,
-    "confirmedNetRate": -0.06622516556291391,
-    "conditionalNetRate": 0.7947019867549668,
+    "conditionalRate": 0.8609271523178808,
     "conditionSummary": "스트리밍 50%·멤버십 7천·스타벅스 50% · 월 2만",
-    "conditionGap": 13000
+    "conditionGap": 13000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 13000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.86,
-   "confirmedNetRate": -0.06622516556291391,
-   "conditionalNetRate": 0.7947019867549668,
-   "conditionGap": 13000
+   "conditionalRate": 0.8609271523178808,
+   "conditionGap": 13000.0
   },
   {
    "discoveryRank": 67,
@@ -13624,20 +13274,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 13200.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.87,
-    "confirmedNetRate": -0.052980132450331126,
-    "conditionalNetRate": 0.046357615894039736,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.8741721854304637,
     "conditionSummary": "일상·쇼핑·여가 1.5% · 해외 3%",
-    "conditionGap": 1500
+    "conditionGap": 1500.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 13200.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.87,
-   "confirmedNetRate": -0.052980132450331126,
-   "conditionalNetRate": 0.046357615894039736,
-   "conditionGap": 1500
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.8741721854304637,
+   "conditionGap": 1500.0
   },
   {
    "discoveryRank": 68,
@@ -13706,19 +13352,15 @@
    "layers": {
     "confirmedMonthly": 7800,
     "conditionalMaxMonthly": 7800,
-    "confirmedRate": 0.52,
-    "conditionalRate": 0.52,
-    "confirmedNetRate": 0.10264900662251657,
-    "conditionalNetRate": 0.10264900662251657,
+    "confirmedRate": 0.5165562913907286,
+    "conditionalRate": 0.5165562913907286,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 7800,
    "conditionalMaxMonthly": 7800,
-   "confirmedRate": 0.52,
-   "conditionalRate": 0.52,
-   "confirmedNetRate": 0.10264900662251657,
-   "conditionalNetRate": 0.10264900662251657,
+   "confirmedRate": 0.5165562913907286,
+   "conditionalRate": 0.5165562913907286,
    "conditionGap": 0
   },
   {
@@ -13993,20 +13635,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": -0.052980132450331126,
-    "conditionalNetRate": -0.052980132450331126,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": -0.052980132450331126,
-   "conditionalNetRate": -0.052980132450331126,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 70,
@@ -14271,20 +13909,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 5850.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 0.39,
-    "confirmedNetRate": 0.304635761589404,
-    "conditionalNetRate": 0.304635761589404,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 0.38741721854304634,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 5850.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 0.39,
-   "confirmedNetRate": 0.304635761589404,
-   "conditionalNetRate": 0.304635761589404,
-   "conditionGap": 0
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 0.38741721854304634,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 71,
@@ -14368,21 +14002,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 13000.0,
+    "conditionalMaxMonthly": 12999.999999999998,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.86,
-    "confirmedNetRate": -0.05518763796909492,
-    "conditionalNetRate": 0.8057395143487859,
+    "conditionalRate": 0.8609271523178808,
     "conditionSummary": "음식점·배달·커피·멤버십 60% · 통합 1.3만",
-    "conditionGap": 13000
+    "conditionGap": 12999.999999999998
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 13000.0,
+   "conditionalMaxMonthly": 12999.999999999998,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.86,
-   "confirmedNetRate": -0.05518763796909492,
-   "conditionalNetRate": 0.8057395143487859,
-   "conditionGap": 13000
+   "conditionalRate": 0.8609271523178808,
+   "conditionGap": 12999.999999999998
   },
   {
    "discoveryRank": 73,
@@ -14531,7 +14161,8 @@
      "assumedCap": null,
      "basis": "건당 10만원 이상 결제 1%(미만 0.7%)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 100000
     },
     "subscription": {
      "rate": 50,
@@ -14559,21 +14190,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 8190.0,
-    "conditionalMaxMonthly": 13880.0,
-    "confirmedRate": 0.54,
-    "conditionalRate": 0.92,
-    "confirmedNetRate": 0.5037527593818985,
-    "conditionalNetRate": 0.8805739514348786,
+    "conditionalMaxMonthly": 14020.0,
+    "confirmedRate": 0.5423841059602649,
+    "conditionalRate": 0.928476821192053,
     "conditionSummary": "건당 10만↑ 1% · 멤버십 50% · 관리비·공과금 0%",
-    "conditionGap": 5690
+    "conditionGap": 5830.0
    },
    "confirmedMonthly": 8190.0,
-   "conditionalMaxMonthly": 13880.0,
-   "confirmedRate": 0.54,
-   "conditionalRate": 0.92,
-   "confirmedNetRate": 0.5037527593818985,
-   "conditionalNetRate": 0.8805739514348786,
-   "conditionGap": 5690
+   "conditionalMaxMonthly": 14020.0,
+   "confirmedRate": 0.5423841059602649,
+   "conditionalRate": 0.928476821192053,
+   "conditionGap": 5830.0
   },
   {
    "discoveryRank": 74,
@@ -14752,20 +14379,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 18700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 1.24,
-    "confirmedNetRate": -0.32891832229580575,
-    "conditionalNetRate": 0.1346578366445916,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 1.23841059602649,
     "conditionSummary": "기본 1.5% + 교육·병원·여행·골프 5%(월 2만 M)",
-    "conditionGap": 7000
+    "conditionGap": 7000.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 18700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 1.24,
-   "confirmedNetRate": -0.32891832229580575,
-   "conditionalNetRate": 0.1346578366445916,
-   "conditionGap": 7000
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 1.23841059602649,
+   "conditionGap": 7000.0
   },
   {
    "discoveryRank": 75,
@@ -14824,20 +14447,16 @@
    "layers": {
     "confirmedMonthly": 8190.0,
     "conditionalMaxMonthly": 8190.0,
-    "confirmedRate": 0.54,
-    "conditionalRate": 0.54,
-    "confirmedNetRate": 0.4320088300220751,
-    "conditionalNetRate": 0.4320088300220751,
+    "confirmedRate": 0.5423841059602649,
+    "conditionalRate": 0.5423841059602649,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 8190.0,
    "conditionalMaxMonthly": 8190.0,
-   "confirmedRate": 0.54,
-   "conditionalRate": 0.54,
-   "confirmedNetRate": 0.4320088300220751,
-   "conditionalNetRate": 0.4320088300220751,
-   "conditionGap": 0
+   "confirmedRate": 0.5423841059602649,
+   "conditionalRate": 0.5423841059602649,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 77,
@@ -14934,19 +14553,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 26000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.72,
-    "confirmedNetRate": -0.02759381898454746,
-    "conditionalNetRate": 1.6942604856512142,
+    "conditionalRate": 1.7218543046357615,
     "conditionSummary": "온라인·페이·식당·교통 10% · 통합 1~3.5만",
-    "conditionGap": 26000
+    "conditionGap": 26000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 26000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.72,
-   "confirmedNetRate": -0.02759381898454746,
-   "conditionalNetRate": 1.6942604856512142,
-   "conditionGap": 26000
+   "conditionalRate": 1.7218543046357615,
+   "conditionGap": 26000.0
   },
   {
    "discoveryRank": 78,
@@ -15023,19 +14638,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 13000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.86,
-    "confirmedNetRate": -0.05518763796909492,
-    "conditionalNetRate": 0.8057395143487859,
+    "conditionalRate": 0.8609271523178808,
     "conditionSummary": "주유·영화·스트리밍·멤버십 60% · 통합 1.3만",
-    "conditionGap": 13000
+    "conditionGap": 13000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 13000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.86,
-   "confirmedNetRate": -0.05518763796909492,
-   "conditionalNetRate": 0.8057395143487859,
-   "conditionGap": 13000
+   "conditionalRate": 0.8609271523178808,
+   "conditionGap": 13000.0
   },
   {
    "discoveryRank": 79,
@@ -15230,20 +14841,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 23366.666666666668,
-    "confirmedRate": 0.77,
-    "conditionalRate": 1.55,
-    "confirmedNetRate": -0.32891832229580575,
-    "conditionalNetRate": 0.4437086092715232,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 1.5474613686534218,
     "conditionSummary": "기본 1.5% + 여행 5%·해외 5%·다이닝 5%",
-    "conditionGap": 11667
+    "conditionGap": 11666.666666666668
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 23366.666666666668,
-   "confirmedRate": 0.77,
-   "conditionalRate": 1.55,
-   "confirmedNetRate": -0.32891832229580575,
-   "conditionalNetRate": 0.4437086092715232,
-   "conditionGap": 11667
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 1.5474613686534218,
+   "conditionGap": 11666.666666666668
   },
   {
    "discoveryRank": 81,
@@ -15508,20 +15115,16 @@
    "layers": {
     "confirmedMonthly": 8424.000000000002,
     "conditionalMaxMonthly": 8424.000000000002,
-    "confirmedRate": 0.56,
-    "conditionalRate": 0.56,
-    "confirmedNetRate": -2.201501103752759,
-    "conditionalNetRate": -2.201501103752759,
+    "confirmedRate": 0.5578807947019868,
+    "conditionalRate": 0.5578807947019868,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 8424.000000000002,
    "conditionalMaxMonthly": 8424.000000000002,
-   "confirmedRate": 0.56,
-   "conditionalRate": 0.56,
-   "confirmedNetRate": -2.201501103752759,
-   "conditionalNetRate": -2.201501103752759,
-   "conditionGap": 0
+   "confirmedRate": 0.5578807947019868,
+   "conditionalRate": 0.5578807947019868,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 82,
@@ -15813,20 +15416,16 @@
    "layers": {
     "confirmedMonthly": 10960.0,
     "conditionalMaxMonthly": 14300.0,
-    "confirmedRate": 0.73,
-    "conditionalRate": 0.95,
-    "confirmedNetRate": -0.9298013245033112,
-    "conditionalNetRate": -0.7086092715231789,
+    "confirmedRate": 0.7258278145695365,
+    "conditionalRate": 0.9470198675496689,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 3340
+    "conditionGap": 3340.0
    },
    "confirmedMonthly": 10960.0,
    "conditionalMaxMonthly": 14300.0,
-   "confirmedRate": 0.73,
-   "conditionalRate": 0.95,
-   "confirmedNetRate": -0.9298013245033112,
-   "conditionalNetRate": -0.7086092715231789,
-   "conditionGap": 3340
+   "confirmedRate": 0.7258278145695365,
+   "conditionalRate": 0.9470198675496689,
+   "conditionGap": 3340.0
   },
   {
    "discoveryRank": 83,
@@ -15934,21 +15533,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 10010.0,
-    "conditionalMaxMonthly": 30010.0,
-    "confirmedRate": 0.66,
-    "conditionalRate": 1.99,
-    "confirmedNetRate": 0.08344370860927153,
-    "conditionalNetRate": 1.4079470198675497,
+    "conditionalMaxMonthly": 27210.0,
+    "confirmedRate": 0.6629139072847682,
+    "conditionalRate": 1.8019867549668875,
     "conditionSummary": "생활 5%·특별 적립 5% · 월 2만/5만",
-    "conditionGap": 20000
+    "conditionGap": 17200.0
    },
    "confirmedMonthly": 10010.0,
-   "conditionalMaxMonthly": 30010.0,
-   "confirmedRate": 0.66,
-   "conditionalRate": 1.99,
-   "confirmedNetRate": 0.08344370860927153,
-   "conditionalNetRate": 1.4079470198675497,
-   "conditionGap": 20000
+   "conditionalMaxMonthly": 27210.0,
+   "confirmedRate": 0.6629139072847682,
+   "conditionalRate": 1.8019867549668875,
+   "conditionGap": 17200.0
   },
   {
    "discoveryRank": 85,
@@ -16097,7 +15692,8 @@
      "assumedCap": null,
      "basis": "네이버플러스·쿠팡·SSG·G마켓 공식 결제 건당 10만↑",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 100000
     },
     "mart": {
      "rate": 1.6,
@@ -16105,7 +15701,8 @@
      "assumedCap": null,
      "basis": "이마트·하나로·롯데마트 현장 건당 10만↑",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 100000
     },
     "fuel": {
      "rate": 1.6,
@@ -16113,7 +15710,8 @@
      "assumedCap": null,
      "basis": "등록 주유 업종 건당 10만↑",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 100000
     },
     "telecom": {
      "rate": 1.6,
@@ -16129,7 +15727,8 @@
      "assumedCap": null,
      "basis": "등록 학원·유치원 건당 10만↑",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 100000
     }
    },
    "confCats": {},
@@ -16146,20 +15745,16 @@
    "layers": {
     "confirmedMonthly": 9360.0,
     "conditionalMaxMonthly": 16000.0,
-    "confirmedRate": 0.62,
-    "conditionalRate": 1.06,
-    "confirmedNetRate": 0.45430463576158936,
-    "conditionalNetRate": 0.8940397350993378,
+    "confirmedRate": 0.6198675496688743,
+    "conditionalRate": 1.0596026490066226,
     "conditionSummary": "지정 5개 영역 건당 10만원↑ 1.6% · 그 외 0.8%",
-    "conditionGap": 6640
+    "conditionGap": 6640.0
    },
    "confirmedMonthly": 9360.0,
    "conditionalMaxMonthly": 16000.0,
-   "confirmedRate": 0.62,
-   "conditionalRate": 1.06,
-   "confirmedNetRate": 0.45430463576158936,
-   "conditionalNetRate": 0.8940397350993378,
-   "conditionGap": 6640
+   "confirmedRate": 0.6198675496688743,
+   "conditionalRate": 1.0596026490066226,
+   "conditionGap": 6640.0
   },
   {
    "discoveryRank": 86,
@@ -16236,21 +15831,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 8610.0,
-    "conditionalMaxMonthly": 14610.0,
-    "confirmedRate": 0.57,
-    "conditionalRate": 0.97,
-    "confirmedNetRate": 0.5039735099337748,
-    "conditionalNetRate": 0.9013245033112584,
+    "conditionalMaxMonthly": 13140.0,
+    "confirmedRate": 0.5701986754966888,
+    "conditionalRate": 0.8701986754966887,
     "conditionSummary": "간편결제·지정 가맹점·교통 우대(기본 0.7%)",
-    "conditionGap": 6000
+    "conditionGap": 4530.0
    },
    "confirmedMonthly": 8610.0,
-   "conditionalMaxMonthly": 14610.0,
-   "confirmedRate": 0.57,
-   "conditionalRate": 0.97,
-   "confirmedNetRate": 0.5039735099337748,
-   "conditionalNetRate": 0.9013245033112584,
-   "conditionGap": 6000
+   "conditionalMaxMonthly": 13140.0,
+   "confirmedRate": 0.5701986754966888,
+   "conditionalRate": 0.8701986754966887,
+   "conditionGap": 4530.0
   },
   {
    "discoveryRank": 87,
@@ -16432,20 +16023,16 @@
    "layers": {
     "confirmedMonthly": 5850.0,
     "conditionalMaxMonthly": 28200.0,
-    "confirmedRate": 0.39,
-    "conditionalRate": 1.87,
-    "confirmedNetRate": 0.304635761589404,
-    "conditionalNetRate": 1.78476821192053,
+    "confirmedRate": 0.38741721854304634,
+    "conditionalRate": 1.8675496688741724,
     "conditionSummary": "기본 0.5% + 특화 5~30% · 전월 50만",
-    "conditionGap": 22350
+    "conditionGap": 22350.0
    },
    "confirmedMonthly": 5850.0,
    "conditionalMaxMonthly": 28200.0,
-   "confirmedRate": 0.39,
-   "conditionalRate": 1.87,
-   "confirmedNetRate": 0.304635761589404,
-   "conditionalNetRate": 1.78476821192053,
-   "conditionGap": 22350
+   "confirmedRate": 0.38741721854304634,
+   "conditionalRate": 1.8675496688741724,
+   "conditionGap": 22350.0
   },
   {
    "discoveryRank": 88,
@@ -16514,19 +16101,15 @@
    "layers": {
     "confirmedMonthly": 11700,
     "conditionalMaxMonthly": 11700,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": 0.543046357615894,
-    "conditionalNetRate": 0.543046357615894,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건 없음",
     "conditionGap": 0
    },
    "confirmedMonthly": 11700,
    "conditionalMaxMonthly": 11700,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": 0.543046357615894,
-   "conditionalNetRate": 0.543046357615894,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
    "conditionGap": 0
   },
   {
@@ -16632,19 +16215,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 12000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.79,
-    "confirmedNetRate": -0.09933774834437085,
-    "conditionalNetRate": 0.695364238410596,
+    "conditionalRate": 0.7947019867549668,
     "conditionSummary": "모바일티머니 교통 30%·티머니GO 20% · 교통 7천",
-    "conditionGap": 12000
+    "conditionGap": 12000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 12000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.79,
-   "confirmedNetRate": -0.09933774834437085,
-   "conditionalNetRate": 0.695364238410596,
-   "conditionGap": 12000
+   "conditionalRate": 0.7947019867549668,
+   "conditionGap": 12000.0
   },
   {
    "discoveryRank": 90,
@@ -16740,19 +16319,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 20000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.32,
-    "confirmedNetRate": -0.13796909492273732,
-    "conditionalNetRate": 1.1865342163355408,
+    "conditionalRate": 1.3245033112582782,
     "conditionSummary": "일상 5영역 10%·여행 5~10% · 월 1~3만",
-    "conditionGap": 20000
+    "conditionGap": 20000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 20000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.32,
-   "confirmedNetRate": -0.13796909492273732,
-   "conditionalNetRate": 1.1865342163355408,
-   "conditionGap": 20000
+   "conditionalRate": 1.3245033112582782,
+   "conditionGap": 20000.0
   },
   {
    "discoveryRank": 91,
@@ -17017,20 +16592,16 @@
    "layers": {
     "confirmedMonthly": 14040.0,
     "conditionalMaxMonthly": 14040.0,
-    "confirmedRate": 0.93,
-    "conditionalRate": 0.93,
-    "confirmedNetRate": 0.7642384105960265,
-    "conditionalNetRate": 0.7642384105960265,
+    "confirmedRate": 0.9298013245033112,
+    "conditionalRate": 0.9298013245033112,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 14040.0,
    "conditionalMaxMonthly": 14040.0,
-   "confirmedRate": 0.93,
-   "conditionalRate": 0.93,
-   "confirmedNetRate": 0.7642384105960265,
-   "conditionalNetRate": 0.7642384105960265,
-   "conditionGap": 0
+   "confirmedRate": 0.9298013245033112,
+   "conditionalRate": 0.9298013245033112,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 92,
@@ -17134,19 +16705,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 7000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.46,
-    "confirmedNetRate": -0.033112582781456956,
-    "conditionalNetRate": 0.4304635761589404,
+    "conditionalRate": 0.4635761589403974,
     "conditionSummary": "교통 15%·OTT 10%·카페/편의점/통신 5% · 통합 1만",
-    "conditionGap": 7000
+    "conditionGap": 7000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 7000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.46,
-   "confirmedNetRate": -0.033112582781456956,
-   "conditionalNetRate": 0.4304635761589404,
-   "conditionGap": 7000
+   "conditionalRate": 0.4635761589403974,
+   "conditionGap": 7000.0
   },
   {
    "discoveryRank": 93,
@@ -17402,20 +16969,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 12300.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.81,
-    "confirmedNetRate": -0.880794701986755,
-    "conditionalNetRate": -0.8410596026490067,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "조건부 추가 혜택 있음",
-    "conditionGap": 600
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 12300.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.81,
-   "confirmedNetRate": -0.880794701986755,
-   "conditionalNetRate": -0.8410596026490067,
-   "conditionGap": 600
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "discoveryRank": 95,
@@ -17602,21 +17165,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 14866.666666666668,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.98,
-    "confirmedNetRate": 0.609271523178808,
-    "conditionalNetRate": 0.8189845474613686,
+    "conditionalMaxMonthly": 16366.666666666668,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 1.0838852097130245,
     "conditionSummary": "기본 1.5% + 온라인·음식점·해외 5%(월 1만 M)",
-    "conditionGap": 3167
+    "conditionGap": 4666.666666666668
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 14866.666666666668,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.98,
-   "confirmedNetRate": 0.609271523178808,
-   "conditionalNetRate": 0.8189845474613686,
-   "conditionGap": 3167
+   "conditionalMaxMonthly": 16366.666666666668,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 1.0838852097130245,
+   "conditionGap": 4666.666666666668
   },
   {
    "discoveryRank": 96,
@@ -17707,19 +17266,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 17000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.13,
-    "confirmedNetRate": -0.04415011037527594,
-    "conditionalNetRate": 1.0816777041942605,
+    "conditionalRate": 1.1258278145695364,
     "conditionSummary": "교통 10%·생활서비스 5%+KB Pay 5% · 월 1.5만",
-    "conditionGap": 17000
+    "conditionGap": 17000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 17000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.13,
-   "confirmedNetRate": -0.04415011037527594,
-   "conditionalNetRate": 1.0816777041942605,
-   "conditionGap": 17000
+   "conditionalRate": 1.1258278145695364,
+   "conditionGap": 17000.0
   },
   {
    "discoveryRank": 99,
@@ -17780,20 +17335,16 @@
    "layers": {
     "confirmedMonthly": 11700.0,
     "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.77,
-    "conditionalRate": 0.77,
-    "confirmedNetRate": -0.052980132450331126,
-    "conditionalNetRate": -0.052980132450331126,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
     "conditionSummary": "조건 없음",
-    "conditionGap": 0
+    "conditionGap": 0.0
    },
    "confirmedMonthly": 11700.0,
    "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.77,
-   "conditionalRate": 0.77,
-   "confirmedNetRate": -0.052980132450331126,
-   "conditionalNetRate": -0.052980132450331126,
-   "conditionGap": 0
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 100,
@@ -17892,19 +17443,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 24000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.59,
-    "confirmedNetRate": -0.27593818984547464,
-    "conditionalNetRate": 1.3134657836644592,
+    "conditionalRate": 1.5894039735099337,
     "conditionSummary": "7대 영역 10% · 영역별 4천(최대 2.8만)",
-    "conditionGap": 24000
+    "conditionGap": 24000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 24000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.59,
-   "confirmedNetRate": -0.27593818984547464,
-   "conditionalNetRate": 1.3134657836644592,
-   "conditionGap": 24000
+   "conditionalRate": 1.5894039735099337,
+   "conditionGap": 24000.0
   },
   {
    "name": "모두의카드 삼성카드",
@@ -17997,21 +17544,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5000.0,
-    "conditionalMaxMonthly": 17000.0,
-    "confirmedRate": 0.33,
-    "conditionalRate": 1.13,
-    "confirmedNetRate": 0.27593818984547464,
-    "conditionalNetRate": 1.0706401766004414,
+    "conditionalMaxMonthly": 18000.0,
+    "confirmedRate": 0.33112582781456956,
+    "conditionalRate": 1.1920529801324504,
     "conditionSummary": "교통 10%·카페/구독/온라인 20%/3% · 영역별 4~8천",
-    "conditionGap": 12000
+    "conditionGap": 13000.0
    },
    "confirmedMonthly": 5000.0,
-   "conditionalMaxMonthly": 17000.0,
-   "confirmedRate": 0.33,
-   "conditionalRate": 1.13,
-   "confirmedNetRate": 0.27593818984547464,
-   "conditionalNetRate": 1.0706401766004414,
-   "conditionGap": 12000
+   "conditionalMaxMonthly": 18000.0,
+   "confirmedRate": 0.33112582781456956,
+   "conditionalRate": 1.1920529801324504,
+   "conditionGap": 13000.0
   },
   {
    "discoveryRank": 56,
@@ -18114,19 +17657,15 @@
     "confirmedMonthly": 0.0,
     "conditionalMaxMonthly": 18000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.19,
-    "confirmedNetRate": -0.08278145695364239,
-    "conditionalNetRate": 1.109271523178808,
+    "conditionalRate": 1.1920529801324504,
     "conditionSummary": "모빌리티 10%·라이프① 5%·라이프② 10% · 월 3.3만",
-    "conditionGap": 18000
+    "conditionGap": 18000.0
    },
    "confirmedMonthly": 0.0,
    "conditionalMaxMonthly": 18000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.19,
-   "confirmedNetRate": -0.08278145695364239,
-   "conditionalNetRate": 1.109271523178808,
-   "conditionGap": 18000
+   "conditionalRate": 1.1920529801324504,
+   "conditionGap": 18000.0
   }
  ],
  "discoverySources": [
@@ -18278,5 +17817,5 @@
    "KB 금융포인트리카드"
   ]
  },
- "note": "2026-12-10 2차 상세 혜택 반영판입니다. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 연회비 차감 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다."
+ "note": "2026-12-10 2차 상세 혜택 반영판입니다. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 월 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다."
 }

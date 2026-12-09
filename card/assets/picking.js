@@ -404,21 +404,19 @@
           + ' <span class="pick-note">— ' + esc(x.basis) + '</span></li>';
       }).join("") || '<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>';
       var shown = sortMode === "max" ? r.layers.max : r.layers.confirmed;
-      var shownRate = sortMode === "max" ? r.layers.maxRate : r.layers.confirmedNetRate;
-      var shownAnnual = shown * 12 - r.fee;
+      var shownRate = sortMode === "max" ? r.layers.maxRate : r.layers.confirmedRate;
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
         + '<span class="pick-sheet__rank">' + (i + 1) + '</span>'
         + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + ' · ' + (({legacy_estimate:"기존 추정",verified_base:"기본 혜택 기준",verified_conditional:"공식 조건 기반",verified_no_base:"공통 기본 없음 · 조건부만"})[r.benefitStatus] || "검증 중") + '</p></div>'
         + '<div class="pick-sheet__rate"><b>' + shownRate.toFixed(2) + '%</b><small>' + (sortMode === "max" ? "최대 혜택 피킹률" : "확정 혜택 피킹률") + '</small></div>'
         + '</header><dl class="pick-sheet__grid">'
-        + '<div><dt>피킹률(연회비 차감)</dt><dd>확정 <b>' + r.layers.confirmedNetRate.toFixed(2) + '%</b> · 최대 <b>' + r.layers.maxRate.toFixed(2) + '%</b></dd></div>'
+        + '<div><dt>피킹률</dt><dd>확정 <b>' + r.layers.confirmedRate.toFixed(2) + '%</b> · 최대 <b>' + r.layers.maxRate.toFixed(2) + '%</b></dd></div>'
         + '<div><dt>연회비</dt><dd>' + (r.fee ? won(r.fee) : "없음") + '</dd></div>'
         + (r.pointConversion ? '<div class="wide"><dt>포인트 환산</dt><dd>' + esc(r.pointConversion) + '</dd></div>' : '')
         + '<div><dt>확정 / 조건부 최대</dt><dd><b>' + won(r.layers.confirmed) + '</b> / ' + won(r.layers.max) + '</dd></div>'
         + '<div class="wide"><dt>조건 요약</dt><dd>' + esc(r.layers.summary) + '</dd></div>'
-        + '<div><dt>월 혜택</dt><dd><b>' + won(shown) + '</b> <span class="pick-note">· 연 ' + won(shown * 12) + ' · 연회비 차감 전</span></dd></div>'
-        + '<div><dt>연 혜택</dt><dd>연 순혜택 <b>' + won(shownAnnual) + '</b> <span class="pick-note">· 월 체감 ' + won(shownAnnual / 12) + '</span><br><span class="pick-note">1년차 순혜택 ' + won(shownAnnual + r.cashback) + '</span>'
-        + (r.cashback ? '<br><span class="pick-note">1년차에 신규 캐시백 ' + won(r.cashback) + ' 포함</span>' : '') + '</dd></div>'
+        + '<div><dt>월 혜택</dt><dd><b>' + won(shown) + '</b> <span class="pick-note">· 연 ' + won(shown * 12) + '</span></dd></div>'
+        + '<div><dt>연 환산 혜택</dt><dd>' + won(shown * 12) + '</dd></div>'
         + '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
         + voucherBlock(r)
         + '</dl><div class="pick-sheet__cols">'
@@ -447,28 +445,30 @@
     base.cats = confCats;
     delete base.txRule;
     var confirmed = calc(base, spends, {}, {}, null, null, null, null).monthly;
-    var cond = card.condCats || {};
+    var cond = {};
+    Object.keys(card.condCats || {}).forEach(function(k) {
+      var rule = card.condCats[k];
+      if (n(spends[k]) >= (rule.minimumSpend || 0)) cond[k] = rule;
+    });
     var maximum = confirmed;
     if (Object.keys(cond).length) {
-      if ((card.components || []).length) {
-        var extra = {};
-        Object.keys(base).forEach(function (k) { extra[k] = base[k]; });
-        extra.components = [];
-        extra.cats = cond;
-        maximum = confirmed + calc(extra, spends, {}, {}, null, null, null, null).monthly;
-      } else {
-        var mixed = {};
-        Object.keys(base).forEach(function (k) { mixed[k] = base[k]; });
-        mixed.cats = Object.assign({}, confCats, cond);
-        maximum = calc(mixed, spends, {}, {}, null, null, null, null).monthly;
-      }
+      var selected = Object.assign({}, base, {components: [], cats: cond});
+      var chosen = calc(selected, spends, {}, {}).rows;
+      var remaining = Object.assign({}, spends);
+      chosen.forEach(function(row) {
+        if (!cond[row.key].stacking && row.rate > 0) {
+          var used = Math.min(row.spend, row.gain * 100 / row.rate);
+          remaining[row.key] = Math.max(0, Math.round((n(remaining[row.key]) - used) * 1e8) / 1e8);
+        }
+      });
+      var alternativeBase = Object.assign({}, base, {basicCurrentMin: 0});
+      var residual = !card.basicCurrentMin || confirmed > 0 ? calc(alternativeBase, remaining, {}, {}).monthly : 0;
+      maximum = Math.max(confirmed, residual + chosen.reduce(function(sum, row) {return sum + row.gain;}, 0));
     }
-    maximum = Math.max(confirmed, maximum);
-    var total = 0;
-    cfg.categories.forEach(function (c) { total += n(spends[c.key]); });
-    var netRate = function (monthly) { return total ? (monthly * 12 - (card.annualFee || 0)) / (total * 12) * 100 : 0; };
+    var total = cfg.categories.reduce(function(sum, c) {return sum + n(spends[c.key]);}, 0);
+    var rate = function (monthly) { return total ? monthly / total * 100 : 0; };
     return { confirmed: confirmed, max: maximum,
-             gap: maximum - confirmed, confirmedNetRate: netRate(confirmed), maxRate: netRate(maximum),
+             gap: maximum - confirmed, confirmedRate: rate(confirmed), maxRate: rate(maximum),
              summary: card.conditionSummary || (maximum > confirmed ? "조건부 추가 혜택" : "조건 없음") };
   }
 
@@ -487,8 +487,8 @@
       return r;
     });
     res.sort(function (a, b) {
-      var av = sortMode === "max" ? a.layers.maxRate : a.layers.confirmedNetRate;
-      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.confirmedNetRate;
+      var av = sortMode === "max" ? a.layers.maxRate : a.layers.confirmedRate;
+      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.confirmedRate;
       return bv - av || (sortMode === "max" ? b.layers.max - a.layers.max : b.layers.confirmed - a.layers.confirmed) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     });
     var out = q("pick-live");
@@ -564,8 +564,8 @@
       return r;
     });
     res.sort(function (a, b) {
-      var av = sortMode === "max" ? a.layers.maxRate : a.layers.confirmedNetRate;
-      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.confirmedNetRate;
+      var av = sortMode === "max" ? a.layers.maxRate : a.layers.confirmedRate;
+      var bv = sortMode === "max" ? b.layers.maxRate : b.layers.confirmedRate;
       return bv - av || (sortMode === "max" ? b.layers.max - a.layers.max : b.layers.confirmed - a.layers.confirmed) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     });
     var title = document.querySelector ? document.querySelector("#pick-static h2") : null;
@@ -625,7 +625,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=13", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=14", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

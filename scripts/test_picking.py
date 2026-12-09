@@ -238,8 +238,8 @@ def main() -> int:
     check("K-패스 삼성카드 → 모두의카드 삼성카드 개명", {"모두의카드 삼성카드"} <= {c["name"] for c in projected})
     check("NH 모두의카드(신용) 표기", {"NH 모두의카드(신용)"} <= {c["name"] for c in projected})
     check("전월실적 충족 가정 기본 카드가 TOP에 노출", max(layers.values(), key=lambda x: x["confirmedMonthly"])["confirmedMonthly"] > 0)
-    by_confirmed = sorted(projected, key=lambda c: -layers[c["name"]]["confirmedNetRate"])
-    by_max = sorted(projected, key=lambda c: -layers[c["name"]]["conditionalNetRate"])
+    by_confirmed = sorted(projected, key=lambda c: -layers[c["name"]]["confirmedRate"])
+    by_max = sorted(projected, key=lambda c: -layers[c["name"]]["conditionalRate"])
     check("확정 혜택순과 최대 혜택순 정렬이 구분됨", [c["name"] for c in by_confirmed][:5] != [c["name"] for c in by_max][:5])
 
     print()

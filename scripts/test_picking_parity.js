@@ -54,8 +54,8 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
       const near = (a, b, label) => assert(Math.abs(a - b) <= 1, label + ": " + a + " vs " + b);
       near(layer.confirmed, shown.layers.confirmedMonthly, card.name + " confirmed(monthly)");
       near(layer.max, shown.layers.conditionalMaxMonthly, card.name + " conditional max");
-      almost(layer.confirmedNetRate, shown.layers.confirmedNetRate, card.name + " confirmed rate");
-      almost(layer.maxRate, shown.layers.conditionalNetRate, card.name + " maximum rate");
+      almost(layer.confirmedRate, shown.layers.confirmedRate, card.name + " confirmed rate");
+      almost(layer.maxRate, shown.layers.conditionalRate, card.name + " maximum rate");
       assert(!("condWeight" in shown) && !("conservativeMonthly" in shown.layers));
     }
   }
@@ -68,7 +68,7 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
   assert(els["pick-live"].innerHTML.includes("확정 / 조건부 최대"));
   els["pick-sort"] = els["pick-sort"] || make();
   const html = fs.readFileSync("card/picking/index.html", "utf8");
-  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=13'));
+  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=14'));
   assert.equal((html.match(/>검증 기준<\/a>/g) || []).length, 1);
   assert(html.includes("확정 혜택순") && !html.includes("보수적 기대값") && html.includes("최대 혜택순"));
   assert.equal((html.match(/<tr data-card="/g) || []).length, cfg.cards.length);

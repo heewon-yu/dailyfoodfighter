@@ -431,38 +431,39 @@ def _conf_card(card: dict) -> dict:
 
 
 def layer_eval(card: dict, spends: dict) -> dict:
-    """확정 및 조건부 최대 혜택과 각각의 연회비 차감 피킹률.
-
-    - 확정: 전월실적 충족 + 가맹점·결제수단·건당 조건 없는 기본 혜택
-    - 조건부 최대: 상세 조건을 모두 충족했을 때의 월 최대 혜택
-    components 카드의 조건부 규칙은 기본 적립에 더하는 추가분이다.
-    """
+    """Monthly rewards and spending-based rates, without annual fee or voucher."""
+    spends = {k: normalized_amount(v) for k, v in spends.items()}
     base = _conf_card(card)
     confirmed = evaluate(base, spends, False)["monthly"]
-    conditional = card.get("condCats") or {}
-    if not conditional:
-        maximum = confirmed
-    elif card.get("components"):
-        extra = deepcopy(base)
-        extra["components"] = []
-        extra["cats"] = {k: dict(v) for k, v in conditional.items()}
-        maximum = confirmed + evaluate(extra, spends, False)["monthly"]
-    else:
-        mixed = deepcopy(base)
-        mixed["cats"] = {**base["cats"], **{k: dict(v) for k, v in conditional.items()}}
-        maximum = evaluate(mixed, spends, False)["monthly"]
-    maximum = max(confirmed, maximum)
+    conditional = {k: v for k, v in (card.get("condCats") or {}).items()
+                   if spends.get(k, 0) >= v.get("minimumSpend", 0)}
+    maximum = confirmed
+    if conditional:
+        selected = deepcopy(base)
+        selected["components"] = []
+        selected["cats"] = conditional
+        selected_rows = evaluate(selected, spends, False)["rows"]
+        remaining = dict(spends)
+        for row in selected_rows:
+            spec = conditional[row["key"]]
+            if not spec.get("stacking") and row["rate"] > 0:
+                # Transactions receiving a replacement benefit cannot also earn
+                # the standard rate; spending past its cap can still earn base.
+                used = min(row["spend"], row["gain"] * 100 / row["rate"])
+                remaining[row["key"]] = max(0.0, round(remaining.get(row["key"], 0) - used, 8))
+        alternative_base = deepcopy(base)
+        if card.get("basicCurrentMin"):
+            alternative_base["basicCurrentMin"] = 0
+        residual = (evaluate(alternative_base, remaining, False)["monthly"]
+                    if not card.get("basicCurrentMin") or confirmed > 0 else 0.0)
+        maximum = max(confirmed, residual + sum(row["gain"] for row in selected_rows))
     total = sum(spends.get(k, 0) for k in {c["key"] for c in CATEGORIES})
-    def rate(v):
-        return round(v / total * 100, 2) if total else 0.0
-    fee = card.get("annualFee", 0)
-    net = lambda monthly: (monthly * 12 - fee) / (total * 12) * 100 if total else 0.0
+    rate = lambda v: v / total * 100 if total else 0.0
     return {
         "confirmedMonthly": confirmed, "conditionalMaxMonthly": maximum,
         "confirmedRate": rate(confirmed), "conditionalRate": rate(maximum),
-        "confirmedNetRate": net(confirmed), "conditionalNetRate": net(maximum),
         "conditionSummary": card.get("conditionSummary") or ("조건 없음" if maximum <= confirmed else "조건부 추가 혜택"),
-        "conditionGap": round(maximum - confirmed),
+        "conditionGap": maximum - confirmed,
     }
 
 
@@ -513,7 +514,7 @@ def short_won(n: float) -> str:
 
 
 def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | None = None) -> str:
-    ranked = sorted(cards, key=lambda c: (-c["layers"]["confirmedNetRate"], -c["layers"]["confirmedMonthly"], c["name"]))
+    ranked = sorted(cards, key=lambda c: (-c["layers"]["confirmedRate"], -c["layers"]["confirmedMonthly"], c["name"]))
     ranked.sort(key=lambda c: (c["layers"]["confirmedMonthly"] <= 0,))
     if limit:
         ranked = ranked[:limit]
@@ -523,7 +524,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
         lay = c["layers"]
         if r.get("detailStatus") == DET_NEED:
             rows.append(
-                f'<tr data-card="{esc(c["name"])}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedNetRate"]}" data-max-rate="{lay["conditionalNetRate"]}"><td data-label="순위">—</td>'
+                f'<tr data-card="{esc(c["name"])}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedRate"]}" data-max-rate="{lay["conditionalRate"]}"><td data-label="순위">—</td>'
                 f'<td data-label="카드"><strong>{esc(c["name"])}</strong></td>'
                 f'<td colspan="7" data-label="조건"><a href="#detail-{esc(c["txRule"]["id"])}">상세 입력 필요</a> · '
                 f'<a href="{esc(c["detailUrl"])}">카드사 공식 조건</a></td></tr>'
@@ -532,14 +533,14 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
         badge = "" if r["met"] else '<span class="pick-badge pick-badge--warn">당월 이용 기준 미달</span>'
         gap = f'<span class="pick-gap">+{won(lay["conditionGap"])}</span>' if lay["conditionGap"] > 0 else '<span class="pick-note">—</span>'
         rows.append(
-            f'<tr data-card="{esc(c["name"])}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedNetRate"]}" data-max-rate="{lay["conditionalNetRate"]}">'
+            f'<tr data-card="{esc(c["name"])}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedRate"]}" data-max-rate="{lay["conditionalRate"]}">'
             f'<td data-label="순위" class="cmp-rank-col"><span class="cmp-rank">{i if lay["confirmedMonthly"] > 0 else "—"}</span></td>'
             f'<td data-label="카드"><strong>{esc(c["name"])}</strong><span class="cmp-issuer">{esc(c["issuer"])} · {esc(benefit_label(c))}</span>{badge}'
             f'<span class="pick-cond">{esc(lay["conditionSummary"])}</span></td>'
             f'<td data-label="확정 월 혜택"><b>{won(lay["confirmedMonthly"])}</b></td>'
             f'<td data-label="조건부 최대">{won(lay["conditionalMaxMonthly"])} {gap}</td>'
-            f'<td data-label="확정 피킹률">{lay["confirmedNetRate"]:.2f}%</td>'
-            f'<td data-label="최대 피킹률">{lay["conditionalNetRate"]:.2f}%</td>'
+            f'<td data-label="확정 피킹률">{lay["confirmedRate"]:.2f}%</td>'
+            f'<td data-label="최대 피킹률">{lay["conditionalRate"]:.2f}%</td>'
             f'<td data-label="연회비">{won(r["fee"]) if r["fee"] else "없음"}</td>'
             "</tr>"
         )
@@ -574,7 +575,7 @@ def voucher_block(c: dict, r: dict) -> str:
 def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
     """카드 1장당 1개 통합 장표 — 피킹률·연회비·월/연 혜택·전월실적 인정액·바우처·장단점·유의사항."""
     ranked = sorted((c for c in cards if c["layers"]["confirmedMonthly"] > 0),
-                    key=lambda c: (-c["layers"]["confirmedNetRate"], -c["layers"]["confirmedMonthly"], c["name"]))
+                    key=lambda c: (-c["layers"]["confirmedRate"], -c["layers"]["confirmedMonthly"], c["name"]))
     selected, families = [], set()
     for c in ranked:
         family = c.get("rankFamily")
@@ -625,15 +626,14 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             '<header class="pick-sheet__head">'
             f'<span class="pick-sheet__rank">{i}</span>'
             f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])} · {esc(benefit_label(c))}</p></div>'
-            f'<div class="pick-sheet__rate"><b>{lay["confirmedNetRate"]:.2f}%</b><small>확정 혜택 피킹률</small></div>'
+            f'<div class="pick-sheet__rate"><b>{lay["confirmedRate"]:.2f}%</b><small>확정 혜택 피킹률</small></div>'
             "</header>"
             '<dl class="pick-sheet__grid">'
-            f'<div><dt>피킹률(연회비 차감)</dt><dd>확정 <b>{lay["confirmedNetRate"]:.2f}%</b> · 최대 <b>{lay["conditionalNetRate"]:.2f}%</b></dd></div>'
+            f'<div><dt>피킹률</dt><dd>확정 <b>{lay["confirmedRate"]:.2f}%</b> · 최대 <b>{lay["conditionalRate"]:.2f}%</b></dd></div>'
             f'<div><dt>연회비</dt><dd>{won(r["fee"]) if r["fee"] else "없음"}</dd></div>'
             f'{points_line}'
-            f'<div><dt>월 혜택</dt><dd><b>{won(lay["confirmedMonthly"])}</b> <span class="pick-note">· 연 {won(lay["confirmedMonthly"] * 12)} · 연회비 차감 전</span></dd></div>'
-            f'<div><dt>연 혜택</dt><dd>연 순혜택 <b>{won(lay["confirmedMonthly"] * 12 - r["fee"])}</b> <span class="pick-note">· 월 체감 {won((lay["confirmedMonthly"] * 12 - r["fee"]) / 12)}</span>'
-            f'<br><span class="pick-note">1년차 순혜택 {won(lay["confirmedMonthly"] * 12 - r["fee"] + r["cashback"])}</span>{cash_line}</dd></div>'
+            f'<div><dt>월 혜택</dt><dd><b>{won(lay["confirmedMonthly"])}</b> <span class="pick-note">· 연 {won(lay["confirmedMonthly"] * 12)}</span></dd></div>'
+            f'<div><dt>연 환산 혜택</dt><dd>{won(lay["confirmedMonthly"] * 12)}</dd></div>'
             f'<div><dt>확정 / 조건부 최대</dt><dd><b>{won(lay["confirmedMonthly"])}</b> / {won(lay["conditionalMaxMonthly"])}</dd></div>'
             f'<div class="wide"><dt>조건 요약</dt><dd>{esc(lay["conditionSummary"])}</dd></div>'
             '<div class="wide"><dt>전월실적</dt><dd>충족 가정</dd></div>'
@@ -679,7 +679,7 @@ def type_leaders(cards: list[dict], results: dict) -> str:
 def faq() -> list[tuple[str, str]]:
     return [
         ("피킹률이 무엇인가요?",
-         "카드로 쓴 금액 대비 실제로 돌려받는 혜택의 비율입니다. 이 계산기는 월 순수 결제 피킹률(월 할인·적립 ÷ 월 총사용액), 연간 유지 피킹률((월 혜택×12 + 연 바우처 − 연회비) ÷ 연간 사용액), 첫해 총 피킹률((월 혜택×12 + 연 바우처 + 신규 캐시백 − 연회비) ÷ 연간 사용액) 세 가지를 함께 보여 줍니다."),
+         "TOP5의 피킹률은 월 할인·적립을 월 총사용액으로 나눈 비율입니다. 연회비와 바우처는 TOP5 계산에서 제외합니다. 직접 계산에서는 사용자가 입력한 연회비·바우처·신규 캐시백으로 별도의 유지 및 첫해 피킹률을 계산할 수 있습니다."),
         ("연회비와 바우처를 왜 연 단위로 계산하나요?",
          "연회비와 바우처·숙박권은 1년에 한 번 발생하는 비용·혜택입니다. 12로 나눠 월 단위로 섞으면 실제 체감과 달라지므로, 연간 합산 금액과 연간 사용액으로 피킹률을 계산하고 월 체감 순혜택은 참고로 함께 표시합니다."),
         ("전월실적을 못 채우면 어떻게 되나요?",
@@ -859,13 +859,13 @@ def render(data: dict) -> str:
 <section class="topic-guide"><h2>계산 기준</h2><ul>
 <li><b>전월실적 충족 가정</b> — 모든 카드가 각자의 전월실적 기준을 채웠다고 보고 비교합니다.</li>
 <li><b>확정 월 혜택</b> — 지정 가맹점·결제수단·건당금액·횟수 조건 없이 업종 합계로 받는 기본 혜택.</li>
-<li><b>조건부 최대 월 혜택</b> — 상세 조건을 모두 충족했을 때의 월 최대 혜택. 카드마다 1줄 조건 요약을 함께 표기합니다.</li>
-<li><b>정렬</b> — 선택한 혜택의 연회비 차감 후 피킹률을 기준으로 비교합니다.</li>
+<li><b>조건부 최대 월 혜택</b> — 상세 조건을 모두 충족했다고 가정한 월 소비 합계 기준 추정치입니다. 건별 결제·횟수에 따라 실제 금액은 달라질 수 있습니다.</li>
+<li><b>정렬</b> — 월 혜택 ÷ 월 총사용액. 연회비와 바우처는 순위 계산에 넣지 않습니다.</li>
 <li>카드사 한도·혜택 제외 항목 적용 · 신규 발급 캐시백은 1년차에만 반영</li>
 </ul>
-<p class="pick-note">정렬: 확정 혜택순(기본) / 최대 혜택순 전환은 아래 <b>정렬 기준</b> 버튼을 누르세요. 월 혜택은 연회비·바우처를 빼기 전 순수 혜택입니다.</p>
+<p class="pick-note">정렬: 확정 혜택순(기본) / 최대 혜택순 전환은 아래 <b>정렬 기준</b> 버튼을 누르세요. 연회비는 참고 정보이고, 바우처·신규 발급 혜택은 이 비교에 합산하지 않습니다.</p>
 </section>
-<section class="topic-guide"><h2>공식</h2><p>유지 = (연 할인·적립 + 받을 수 있는 연 바우처 − 연회비) ÷ 연 사용액 × 100<br>1년차 = 유지 + 신규 캐시백 ÷ 연 사용액 × 100</p></section>
+<section class="topic-guide"><h2>공식</h2><p>확정 피킹률 = 확정 월 혜택 ÷ 월 총사용액 × 100<br>최대 피킹률 = 조건부 최대 월 혜택 ÷ 월 총사용액 × 100</p></section>
 
 <section class="topic-guide"><h2>내 소비 입력</h2>
 <form class="pick-form" id="pick-form" onsubmit="return false">
@@ -915,7 +915,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=13" defer></script>
+<script src="/card/assets/picking.js?v=14" defer></script>
 </body></html>
 """
     return page
@@ -960,8 +960,8 @@ def main() -> int:
         layers = layer_eval(projected, EXAMPLE)
         projected["layers"] = layers
         projected.update({k: layers[k] for k in ("confirmedMonthly", "conditionalMaxMonthly",
-                                                 "confirmedRate", "conditionalRate", "confirmedNetRate",
-                                                 "conditionalNetRate", "conditionSummary", "conditionGap")})
+                                                 "confirmedRate", "conditionalRate",
+                                                 "conditionSummary", "conditionGap")})
         payload_cards.append(projected)
     if args.release_check or args.base_release_check:
         phase = "full" if args.release_check else "base"
@@ -994,7 +994,7 @@ def main() -> int:
             "banksaladNoMinimumEditorial": BANKSALAD_NO_MINIMUM,
             "ajeongdangEditorial": AJEONGDANG_EDITORIAL,
         },
-        "note": "2026-12-10 2차 상세 혜택 반영판입니다. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 연회비 차감 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다.",
+        "note": "2026-12-10 2차 상세 혜택 반영판입니다. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 월 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다.",
     }
     (ROOT / "card" / "picking" / "picking-data.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

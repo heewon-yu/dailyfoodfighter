@@ -49,4 +49,4 @@ with sync_playwright() as runner:
         assert not errors,errors
         page.close()
     browser.close()
-print("PASS Chromium 375/1440: 118 cards, compact options, static/live TOP5, zero spend, maintenance/first-year cashback, no overflow")
+print("PASS Chromium 375/1440: 118 cards, compact options, static/live TOP5, zero spend, fee-free comparison and separate manual first-year cashback, no overflow")

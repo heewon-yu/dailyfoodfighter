@@ -12,9 +12,9 @@
    - `조건부 최대 월 혜택(conditionalMaxMonthly)` — 상세 조건을 **모두 충족**했을 때의 월 최대 혜택.
    - `conditionSummary` — 핵심 걸림돌 1줄 요약(예: `건당 2만↑ · 7영역 분산 · 영역별 4천`).
 2. **정렬 전환**
-   - 기본: **확정 혜택순**. 확정 혜택을 기준으로 연회비 차감 피킹률을 계산한다.
+   - 기본: **확정 혜택순**. 확정 월 혜택을 월 총사용액으로 나눈다.
    - 전환: **[최대 혜택순]** — 조건부 최대 월 혜택 기준.
-   - 두 정렬 모두 **연회비를 뺀 순 피킹률**(`confirmedNetRate`, `conditionalNetRate`)로 줄을 세워, 연회비가 큰 프리미엄 카드가 월 혜택만으로 1위가 되지 않게 했다.
+   - 두 정렬 모두 **월 총사용액 대비 피킹률**(`confirmedRate`, `conditionalRate`)로 정렬한다. 연회비는 참고로 표시하고 바우처와 함께 순위에서 제외한다.
 3. **입력은 기존 16개 월 소비 항목 그대로** — 거래 건별 입력 없이 업종 합계만으로 계산한다. 모든 비교는 **전월실적 충족 가정**이며 화면 상단·계산 기준·표 캡션에 명시한다.
 4. **신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리** — 1년차 피킹률에만 반영한다(기존 정책 유지).
 
@@ -36,7 +36,6 @@
 | --- | --- |
 | `confirmedMonthly` / `confirmedRate` | 예시 소비 기준 확정 월 혜택·비율 |
 | `conditionalMaxMonthly` / `conditionalRate` | 조건부 최대 월 혜택·비율 |
-| `confirmedNetRate` / `conditionalNetRate` | 연회비 차감 순 피킹률 |
 | `conditionSummary` / `conditionGap` | 1줄 조건 요약 / 조건부 추가분 |
 | `condCats` | 조건부 업종 규칙(브라우저가 같은 계산을 재현) |
 | `conditionTags` | 조건 태그 |
@@ -88,3 +87,10 @@ PATH=/workspace/.tools/node/bin:$PATH node scripts/test_picking_parity.js
 - `scripts/picking_union_qa.py`: 118장 · 독립 카드사 기대값 383건 · Python/브라우저 JS 비교 1,209건 PASS.
 - `scripts/test_picking_parity.js`: 118장 × 5 시나리오 계산·2층 값 브라우저/파이썬 일치, TOP5·빈 입력·HTML 검사 PASS.
 - 카드 상태 분포: `verified_base` 63 · `verified_conditional` 42 · `verified_no_base` 13, 순위 미포함 0장.
+
+## 8. 2026-12-10 최종 검수 — 확정·최대 혜택순
+
+- TOP5의 두 피킹률은 모두 `선택한 월 혜택 ÷ 월 총사용액 × 100`. 연회비는 참고 표시만 하고, 바우처와 발급 캐시백도 순위에는 합산하지 않는다. 사용자가 직접 입력하는 별도 계산기의 연간·첫해 산식은 그대로다.
+- 확정 혜택순이 기본이다. 최대 혜택순에서는 조건 충족을 가정한 추정치로 카드 순위·월 금액·피킹률을 동시에 갱신한다. 월 합계만으로는 실제 결제건별 자격·횟수·승인순서를 알 수 없으므로 카드사 실제 청구액을 보장하지 않는다.
+- **중복 및 한도:** 쿠팡 와우카드의 쿠팡 내 2%와 쿠팡 외 0.2%는 같은 거래에 합산하지 않고, 조건 적용 한도를 넘는 잔여액의 기본 적립을 구분한다. 신한 Air One과 IBK포인트3.8은 공식적으로 추가 적립이므로 기본과 별도 한도를 함께 적용한다. iD SIMPLE의 1%는 월 합계가 최소 건당 기준에도 못 미치면 적용하지 않는다.
+- **전수 검산:** 118장 × 69개 입력 = 8,142건에서 확정·최대 금액, 비율 분모, 연회비 변경 불변성 및 Python/JS 일치를 확인했다. 별도 카드사 예상금액 383건과 1,209개 교차 검사, Jekyll 및 375px·1440px 필터 전환도 통과했다. 공식 조건을 다시 확인한 수정은 [쿠팡 와우](https://news.coupang.com/archives/64440/), [신한 Air One](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html), [IBK포인트3.8](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347) 및 [삼성 iD SIMPLE](https://www.samsungcard.com/personal/card/showroom/UHPPCA0212M0.jsp) 등에서 확인했다.

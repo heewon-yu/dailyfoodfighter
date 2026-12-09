@@ -10,9 +10,6 @@
 `removeConfirmed`에 적은 업종은 기존 기본 규칙이 실제로는 지정 가맹점 전용이라
 확정층에서 빼고 조건부층으로 옮긴다.
 
-0.5(쉬움: 업종 그대로 지정 가맹점) / 0.35(보통: 결제수단·영역 한도) / 0.2(어려움: 건당금액·횟수·
-영역 분산) / 0.1(매우 어려움: 앱·전용 결제만).
-
 근거는 `/workspace/stage2-99/ALL_118_CARDS_REPORT.json`(2026-12-10, 카드사 공식 상품설명서·약관)이며,
 카드별 공식 링크와 확인일은 각 카드의 detailUrl·verifiedOn을 따른다.
 """
@@ -22,7 +19,7 @@ from math import inf
 
 from picking_point_values import ALL_WON
 
-def cat(rate, cap=None, group=None, group_cap=None, basis="", unlimited=None):
+def cat(rate, cap=None, group=None, group_cap=None, basis="", unlimited=None, stacking=False, minimum_spend=0):
     """업종 규칙 한 줄. cap=None + unlimited=True면 한도 없음, 둘 다 없으면 미확인(가정)이다."""
     rule = {
         "rate": rate,
@@ -32,6 +29,10 @@ def cat(rate, cap=None, group=None, group_cap=None, basis="", unlimited=None):
         "capAssumed": False,
         "group": group,
     }
+    if stacking:
+        rule["stacking"] = True
+    if minimum_spend:
+        rule["minimumSpend"] = minimum_spend
     if unlimited:
         rule["unlimited"] = True
     if group_cap is not None:
@@ -175,11 +176,11 @@ LAYERS = {
         "tags": ["건당 10만↑ 1.6%", "지정 5개 영역"],
         "summary": "지정 5개 영역 건당 10만원↑ 1.6% · 그 외 0.8%",
         "conditional": {
-            "online": cat(1.6, basis="네이버플러스·쿠팡·SSG·G마켓 공식 결제 건당 10만↑"),
-            "mart": cat(1.6, basis="이마트·하나로·롯데마트 현장 건당 10만↑"),
-            "fuel": cat(1.6, basis="등록 주유 업종 건당 10만↑"),
+            "online": cat(1.6, minimum_spend=100000, basis="네이버플러스·쿠팡·SSG·G마켓 공식 결제 건당 10만↑"),
+            "mart": cat(1.6, minimum_spend=100000, basis="이마트·하나로·롯데마트 현장 건당 10만↑"),
+            "fuel": cat(1.6, minimum_spend=100000, basis="등록 주유 업종 건당 10만↑"),
             "telecom": cat(1.6, basis="SKT·KT·LG U+ 정기결제"),
-            "general": cat(1.6, basis="등록 학원·유치원 건당 10만↑"),
+            "general": cat(1.6, minimum_spend=100000, basis="등록 학원·유치원 건당 10만↑"),
         },
     },
     # ── 삼성카드 ────────────────────────────────────────────────────────────
@@ -198,7 +199,7 @@ LAYERS = {
         "tags": ["건당 10만↑ 1%", "멤버십 50%", "관리비·공과금 제외"],
         "summary": "건당 10만↑ 1% · 멤버십 50% · 관리비·공과금 0%",
         "conditional": {
-            "general": cat(1, basis="건당 10만원 이상 결제 1%(미만 0.7%)"),
+            "general": cat(1, minimum_spend=100000, basis="건당 10만원 이상 결제 1%(미만 0.7%)"),
             "subscription": cat(50, cap=5000, basis="쿠팡와우·컬리멤버스·네이버플러스 정기결제 50%"),
         },
     },
@@ -245,8 +246,8 @@ LAYERS = {
         "tags": ["항공·면세 2마일", "해외 2마일", "월 2천 마일 한도"],
         "summary": "항공·면세·해외 2마일(1마일 10원) · 월 2천 한도",
         "conditional": {
-            "dept": cat(2, cap=20000, basis="국내 항공·면세 업종 2마일(월 2천 마일 한도)"),
-            "overseas": cat(2, cap=20000, basis="해외 일시불 2마일(월 2천 마일 한도)"),
+            "dept": cat(1, cap=20000, stacking=True, basis="국내 항공·면세 업종 기본 외 추가 1마일(추가 월 2천 마일)"),
+            "overseas": cat(1, cap=20000, stacking=True, basis="해외 일시불 기본 외 추가 1마일(추가 월 2천 마일)"),
         },
     },
     "신한카드 SOL트래블": {
@@ -453,8 +454,8 @@ LAYERS = {
         "summary": "기본 1P/3천원 · 아코르·해외·커피 2~3P(월 2,000P)",
         "conditional": {
             # Compare only the additional points above the domestic 1P base.
-            "general": cat(200 * ALL_WON / 3000, group="all-premium", group_cap=2000 * ALL_WON, basis="적격 아코르 3P 중 일반 기본 1P를 제외한 추가 2P"),
-            "dept": cat(100 * ALL_WON / 3000, group="all-premium", group_cap=2000 * ALL_WON, basis="지정 백화점·애슬레저 2P 중 일반 기본 1P를 제외한 추가 1P"),
+            "general": cat(200 * ALL_WON / 3000, group="all-premium", group_cap=2000 * ALL_WON, stacking=True, basis="적격 아코르 3P 중 일반 기본 1P를 제외한 추가 2P"),
+            "dept": cat(100 * ALL_WON / 3000, group="all-premium", group_cap=2000 * ALL_WON, stacking=True, basis="지정 백화점·애슬레저 2P 중 일반 기본 1P를 제외한 추가 1P"),
         },
     },
     "카드의정석2 SHOPPING+": {
@@ -739,8 +740,8 @@ LAYERS = {
         "tags": ["해외 5%", "월 1.5만 한도"],
         "summary": "국내외 1.5% + 해외 5%·온라인 2%(월 한도)",
         "conditional": {
-            "overseas": cat(5, cap=15000, basis="해외 5% 적립(월 1.5만 한도)"),
-            "online": cat(2, cap=10000, basis="쿠팡·G마켓 등 0.5% 추가 적립"),
+            "overseas": cat(5, cap=15000, stacking=True, basis="해외 기본 외 5% 추가 적립(추가 월 1.5만 한도)"),
+            "online": cat(0.5, cap=10000, stacking=True, basis="쿠팡·G마켓 등 기본 외 0.5% 추가 적립"),
         },
     },
     "IBK포인트(신용)": {
