@@ -5,6 +5,11 @@
 .cmp-table th,.cmp-table td{border-bottom:1px solid var(--line-2);padding:10px 8px;text-align:left;vertical-align:top}
 .cmp-table thead th{background:var(--gold-soft);font-size:12px;color:var(--gold-700);font-weight:800;white-space:nowrap}
 .cmp-table td strong{display:block;font-size:13.5px;color:var(--navy);line-height:1.4}
+/* 국제브랜드 비교표 1열 — 'Mastercard World' 같은 브랜드명이 단어 중간에서 끊기지 않게 (2026-12-09) */
+@media(min-width:761px){
+  .cmp-table--net th:first-child,.cmp-table--net td:first-child{width:150px;min-width:150px;overflow-wrap:normal}
+  .cmp-table--net td:first-child strong{white-space:nowrap}
+}
 .cmp-issuer{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
 .cmp-links{display:block;margin-top:4px;font-size:11.5px}
 .cmp-links a{color:var(--gold-700);font-weight:700;text-decoration:none}
