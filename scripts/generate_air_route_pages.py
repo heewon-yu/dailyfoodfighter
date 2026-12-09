@@ -122,6 +122,7 @@ def collect_availability(index: dict, active_legs: set[tuple[str, str]]):
         raise ValueError("snapshot has no files")
     data: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
     used: dict = defaultdict(dict)
+    checked: dict = defaultdict(dict)
     newest: dict[str, datetime] = {}
     keys, file_pairs, file_snapshots = set(), set(), set()
     row_count = 0
@@ -160,6 +161,8 @@ def collect_availability(index: dict, active_legs: set[tuple[str, str]]):
             acquired = parse_instant(item["collected_at"])
             if snapshot not in newest or acquired > newest[snapshot]:
                 newest[snapshot] = acquired
+            if month not in checked[leg] or acquired > checked[leg][month]:
+                checked[leg][month] = acquired
             used[leg][month] = snapshot
             data[leg][month][cabin][status] += 1
     regions = {r for r, _ in file_pairs}
@@ -169,7 +172,7 @@ def collect_availability(index: dict, active_legs: set[tuple[str, str]]):
             row_count != index["total"] or not newest):
         raise ValueError("manifest snapshot/route/record coverage mismatch")
     index["_latest_collected_at"] = max(newest.values()).isoformat()
-    return data, used, {snap: dt.astimezone(KST).date().isoformat() for snap, dt in newest.items()}
+    return data, used, checked, {snap: dt.astimezone(KST).date().isoformat() for snap, dt in newest.items()}
 
 
 def days_in_month(month: str) -> int:
@@ -349,7 +352,7 @@ def haversine_km(a: dict, b: dict) -> float:
     return 2 * 6371.0 * asin(sqrt(h))
 
 
-def build_route_record(route, airports, chart_regions, data, used, peak, months, index, snap_dates):
+def build_route_record(route, airports, chart_regions, data, used, checked, peak, months, index, snap_dates):
     o, d = route["o"], route["d"]
     region_key = route["region"]
     region = chart_regions[region_key]
@@ -374,6 +377,7 @@ def build_route_record(route, airports, chart_regions, data, used, peak, months,
                     "f_unavailable": f.get("unavailable", 0),
                     "f_unknown": f.get("unknown", 0),
                     "snapshot": used.get(leg, {}).get(month),
+                    "checked_at": checked.get(leg, {}).get(month),
                 }
             )
         leg_stats[leg] = per_month
@@ -443,17 +447,28 @@ def month_list_text(months: list[str]) -> str:
     return "·".join(month_label(m) for m in months)
 
 
-def availability_cell(available: int, unavailable: int, unknown: int, days: int) -> str:
+def checked_text(checked_at: datetime | None) -> str:
+    if not checked_at:
+        return ""
+    local = checked_at.astimezone(KST)
+    return f"확인 {local.year}.{local.month}.{local.day}"
+
+
+def availability_cell(available: int, unavailable: int, unknown: int, days: int,
+                      checked_at: datetime | None = None) -> str:
     observed = available + unavailable
+    checked_label = checked_text(checked_at)
+    checked_suffix = f" · {checked_label}" if checked_label else ""
     if observed == 0 and unknown == 0:
         return '<span class="cell-muted">자료 없음</span>'
     if observed == 0:
-        return f'<span class="cell-muted">미조회 {unknown}일</span>'
+        checked_line = f'<span class="cell-sub">{checked_label}</span>' if checked_label else ''
+        return f'<span class="cell-muted">미조회 {unknown}일</span>{checked_line}'
     if available == 0:
-        return f'<span class="cell-zero">0일</span><span class="cell-sub">조회 {observed}일</span>'
+        return f'<span class="cell-zero">좌석 없음</span><span class="cell-sub">조회 {observed}일{checked_suffix}</span>'
     return (
         f'<span class="cell-ok">{available}일</span>'
-        f'<span class="cell-sub">조회 {observed}일·없음 {unavailable}일</span>'
+        f'<span class="cell-sub">조회 {observed}일·없음 {unavailable}일{checked_suffix}</span>'
     )
 
 
@@ -579,15 +594,15 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         cells = [
             f'<th scope="row">{month_label(month)}</th>',
             f'<td class="num">{peak_cell}</td>',
-            f'<td class="num">{availability_cell(out_row["p_available"], out_row["p_unavailable"], out_row["p_unknown"], out_row["days"])}</td>',
-            f'<td class="num">{availability_cell(back_row["p_available"], back_row["p_unavailable"], back_row["p_unknown"], back_row["days"])}</td>',
+            f'<td class="num">{availability_cell(out_row["p_available"], out_row["p_unavailable"], out_row["p_unknown"], out_row["days"], out_row["checked_at"])}</td>',
+            f'<td class="num">{availability_cell(back_row["p_available"], back_row["p_unavailable"], back_row["p_unknown"], back_row["days"], back_row["checked_at"])}</td>',
         ]
         if has_first:
             cells.append(
-                f'<td class="num">{availability_cell(out_row["f_available"], out_row["f_unavailable"], out_row["f_unknown"], out_row["days"])}</td>'
+                f'<td class="num">{availability_cell(out_row["f_available"], out_row["f_unavailable"], out_row["f_unknown"], out_row["days"], out_row["checked_at"])}</td>'
             )
             cells.append(
-                f'<td class="num">{availability_cell(back_row["f_available"], back_row["f_unavailable"], back_row["f_unknown"], back_row["days"])}</td>'
+                f'<td class="num">{availability_cell(back_row["f_available"], back_row["f_unavailable"], back_row["f_unknown"], back_row["days"], back_row["checked_at"])}</td>'
             )
         rows.append("<tr>" + "".join(cells) + "</tr>")
 
@@ -1064,9 +1079,9 @@ def main() -> None:
     if (len(active) != 54 or len(expected) != 54 or len(legs) != 108 or
             len(manifest_legs) != 108 or set(manifest_legs) != {f"{o}-{d}" for o, d in legs}):
         raise ValueError("expected 54 active routes and 108 directional manifest routes")
-    data, used, snap_dates = collect_availability(index, legs)
+    data, used, checked, snap_dates = collect_availability(index, legs)
     records = [
-        build_route_record(route, airports, regions, data, used, peak, months, index, snap_dates)
+        build_route_record(route, airports, regions, data, used, checked, peak, months, index, snap_dates)
         for route in active
     ]
 

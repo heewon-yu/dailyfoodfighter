@@ -92,6 +92,8 @@ class RouteGeneratorTest(unittest.TestCase):
         self.assertNotIn(RETAINED, px)
         self.assertIn('"dateModified": "2026-12-10"', px)   # actual latest collection converted UTC → KST
         self.assertIn("12월 10일 03:30 KST", px)
+        self.assertIn("좌석 없음", px)
+        self.assertIn("확인 2026.12.10", px)
         self.assertRegex(px, r'2027년 1월.*자료 없음')
         self.assertEqual(self.generate("--check").returncode, 0)
         self.assertIn("0 files changed", self.generate().stdout)
