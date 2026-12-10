@@ -606,7 +606,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "적격 국내외 신용결제 1,500원당 1마일 · 한도 없음",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [
@@ -614,6 +614,7 @@
      "label": "공식 기본 적립 · 월 합계 기준",
      "keys": [
       "telecom",
+      "transit",
       "cafe",
       "cvs",
       "subscription",
@@ -636,17 +637,17 @@
    "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 7800,
-    "conditionalMaxMonthly": 7800,
-    "confirmedRate": 0.5165562913907286,
-    "conditionalRate": 0.5165562913907286,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
+    "confirmedMonthly": 8200,
+    "conditionalMaxMonthly": 8200,
+    "confirmedRate": 0.543046357615894,
+    "conditionalRate": 0.543046357615894,
+    "conditionSummary": "적격 국내외 신용결제 1,500원당 1마일 · 한도 없음",
     "conditionGap": 0
    },
-   "confirmedMonthly": 7800,
-   "conditionalMaxMonthly": 7800,
-   "confirmedRate": 0.5165562913907286,
-   "conditionalRate": 0.5165562913907286,
+   "confirmedMonthly": 8200,
+   "conditionalMaxMonthly": 8200,
+   "confirmedRate": 0.543046357615894,
+   "conditionalRate": 0.543046357615894,
    "conditionGap": 0
   },
   {
@@ -3733,7 +3734,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월실적 없이 적격 국내외 2% · 월 통합 10만원",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -3744,7 +3745,7 @@
     "conditionalMaxMonthly": 24600.0,
     "confirmedRate": 1.629139072847682,
     "conditionalRate": 1.629139072847682,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
+    "conditionSummary": "전월실적 없이 적격 국내외 2% · 월 통합 10만원",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 24600.0,
@@ -4468,7 +4469,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월실적·한도 없이 국내 0.8%·적격 해외 1.5%",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -4479,7 +4480,7 @@
     "conditionalMaxMonthly": 9360.0,
     "confirmedRate": 0.6198675496688743,
     "conditionalRate": 0.6198675496688743,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
+    "conditionSummary": "전월실적·한도 없이 국내 0.8%·적격 해외 1.5%",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 9360.0,
@@ -6089,11 +6090,31 @@
    "reviewOnly": false,
    "benefitStatus": "verified_base",
    "officialNote": "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영.",
-   "condCats": {},
+   "condCats": {
+    "overseas": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 오프라인 해외 가맹점 마이신한포인트",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 3,
+     "cap": 9000,
+     "assumedCap": null,
+     "basis": "GS칼텍스 휘발유·경유 등 · 적격 결제액 월 30만원",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "대한항공 1,500원당 1마일 · 적격 해외 오프라인 1%·GS칼텍스 3% 별도 적립",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [
@@ -6126,17 +6147,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 9670,
-    "conditionalMaxMonthly": 9670,
+    "conditionalMaxMonthly": 14170.0,
     "confirmedRate": 0.6403973509933775,
-    "conditionalRate": 0.6403973509933775,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0
+    "conditionalRate": 0.9384105960264901,
+    "conditionSummary": "대한항공 1,500원당 1마일 · 적격 해외 오프라인 1%·GS칼텍스 3% 별도 적립",
+    "conditionGap": 4500.0
    },
    "confirmedMonthly": 9670,
-   "conditionalMaxMonthly": 9670,
+   "conditionalMaxMonthly": 14170.0,
    "confirmedRate": 0.6403973509933775,
-   "conditionalRate": 0.6403973509933775,
-   "conditionGap": 0
+   "conditionalRate": 0.9384105960264901,
+   "conditionGap": 4500.0
   },
   {
    "name": "신한카드 Mr.Life",
@@ -7096,11 +7117,20 @@
     }
    },
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "online": {
+     "rate": 1.7,
+     "cap": 100000,
+     "assumedCap": null,
+     "basis": "국내 적격 온라인 NH페이 · 일반 할인과 중복 없음",
+     "capAssumed": false,
+     "group": null
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "국내외 1% · 국내 적격 NH페이 온라인 1.7% · 간편결제 월 10만원",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7108,17 +7138,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 12300.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 13350.0,
     "confirmedRate": 0.814569536423841,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 0.8841059602649007,
+    "conditionSummary": "국내외 1% · 국내 적격 NH페이 온라인 1.7% · 간편결제 월 10만원",
+    "conditionGap": 1050.0
    },
    "confirmedMonthly": 12300.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 13350.0,
    "confirmedRate": 0.814569536423841,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 0.0
+   "conditionalRate": 0.8841059602649007,
+   "conditionGap": 1050.0
   },
   {
    "name": "디지로카 London",
@@ -7452,7 +7482,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월실적·한도 없이 국내 1.2%·적격 해외 2%",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7463,7 +7493,7 @@
     "conditionalMaxMonthly": 14040.0,
     "confirmedRate": 0.9298013245033112,
     "conditionalRate": 0.9298013245033112,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
+    "conditionSummary": "전월실적·한도 없이 국내 1.2%·적격 해외 2%",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 14040.0,
@@ -15511,27 +15541,36 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "online": {
+     "rate": 5,
+     "cap": 100000,
+     "assumedCap": null,
+     "basis": "적격 온라인몰 및 카드로 정상 결제한 해당 멤버십",
+     "capAssumed": false,
+     "group": null
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월 50만원 · 지정 온라인몰 2%, 해당 멤버십 정상 결제 시 5% · 이용액 월 200만원",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 8190.0,
-    "conditionalMaxMonthly": 8190.0,
+    "conditionalMaxMonthly": 14640.0,
     "confirmedRate": 0.5423841059602649,
-    "conditionalRate": 0.5423841059602649,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 0.9695364238410596,
+    "conditionSummary": "전월 50만원 · 지정 온라인몰 2%, 해당 멤버십 정상 결제 시 5% · 이용액 월 200만원",
+    "conditionGap": 6450.0
    },
    "confirmedMonthly": 8190.0,
-   "conditionalMaxMonthly": 8190.0,
+   "conditionalMaxMonthly": 14640.0,
    "confirmedRate": 0.5423841059602649,
-   "conditionalRate": 0.5423841059602649,
-   "conditionGap": 0.0
+   "conditionalRate": 0.9695364238410596,
+   "conditionGap": 6450.0
   },
   {
    "discoveryRank": 77,

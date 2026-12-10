@@ -75,6 +75,16 @@ check("신한카드 Hi-Point Plan+", {"mart":2_000_000,"general":2_000_000}, 200
 check("신한카드 Point Plan", {"general":300_000}, 1500, 6300)
 check("신한카드 Point Plan", {"general":1_000_000}, 5000, 31000)
 
+check("zgm.the pay", {"online":100_000,"overseas":100_000}, 2000, 2700)
+check("zgm.the pay", {"online":6_800_000}, 68000, 109176.4705882353)
+check("디지로카 Paris", {"online":100_000,"overseas":100_000}, 1400, 5700)
+check("디지로카 Paris", {"online":3_000_000}, 21000, 107000)
+check("신한카드 The ACE BLUE LABEL", {"overseas":150_000,"fuel":450_000}, 4000, 14500)
+check("LOCA LIKIT 1.5", {"online":100_000,"overseas":100_000}, 2300, 2300)
+check("LOCA LIKIT 2.0", {"online":100_000,"overseas":100_000}, 3200, 3200)
+check("트래블로그 SKYPASS 신용카드", {"general":900,"overseas":600}, 10, 10)
+check("트래블로그 SKYPASS 신용카드", {"transit":3000,"tax":1500}, 20, 20)
+
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));

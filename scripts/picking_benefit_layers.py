@@ -918,6 +918,29 @@ LAYERS.update({
 })
 
 
+LAYERS.update({
+    "zgm.the pay": {
+        "summary": "국내외 1% · 국내 적격 NH페이 온라인 1.7% · 간편결제 월 10만원",
+        "conditional": {"online": cat(1.7, cap=100_000, basis="국내 적격 온라인 NH페이 · 일반 할인과 중복 없음")},
+    },
+    "디지로카 Paris": {
+        "summary": "전월 50만원 · 지정 온라인몰 2%, 해당 멤버십 정상 결제 시 5% · 이용액 월 200만원",
+        "conditional": {"online": cat(5, cap=100_000, basis="적격 온라인몰 및 카드로 정상 결제한 해당 멤버십")},
+    },
+    "신한카드 The ACE BLUE LABEL": {
+        "summary": "대한항공 1,500원당 1마일 · 적격 해외 오프라인 1%·GS칼텍스 3% 별도 적립",
+        "conditional": {
+            "overseas": cat(1, unlimited=True, stacking=True, basis="적격 오프라인 해외 가맹점 마이신한포인트"),
+            "fuel": cat(3, cap=9_000, stacking=True, basis="GS칼텍스 휘발유·경유 등 · 적격 결제액 월 30만원"),
+        },
+    },
+    "LOCA LIKIT 1.5": {"summary": "전월실적·한도 없이 국내 0.8%·적격 해외 1.5%"},
+    "LOCA LIKIT 2.0": {"summary": "전월실적·한도 없이 국내 1.2%·적격 해외 2%"},
+    "카드의정석2 SUPER": {"summary": "전월실적 없이 적격 국내외 2% · 월 통합 10만원"},
+    "트래블로그 SKYPASS 신용카드": {"summary": "적격 국내외 신용결제 1,500원당 1마일 · 한도 없음"},
+})
+
+
 # 이름 변경: 2026-12-10 공식 페이지 기준 상품명
 RENAMES = {
     "K-패스 삼성카드": ("모두의카드 삼성카드", "AAP1830"),

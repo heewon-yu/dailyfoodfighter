@@ -28,19 +28,19 @@
 | NH농협카드 | zgm 할인카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) | 미착수 |
 | NH농협카드 | zgm.play카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467) | 미착수 |
 | NH농협카드 | zgm.streaming카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179) | 미착수 |
-| NH농협카드 | zgm.the pay | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085) | 미착수 |
+| NH농협카드 | zgm.the pay | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085) | 공식 월 할인 대조 · 온라인 NH페이 최대 보강 |
 | NH농협카드 | zgm.일본여행중 카드 | [대조 출발점](https://card.nonghyup.com/file/ebank/product/info/F10730.pdf#page=2) | 미착수 |
 | NH농협카드 | 별다줄카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010137) | 미착수 |
 | NH농협카드 | 올바른 FLEX 카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043) | 미착수 |
 | NH농협카드 | 클래시 트래블카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544&IMG_UYN=1&WRS_TUP_C=F10794&menu_id=IPCC010101) | 미착수 |
 | 롯데카드 | LOCA 365 카드 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?bId=69957&vtCdKndC=P14028-A14028) | 미착수 |
-| 롯데카드 | LOCA LIKIT 1.5 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830) | 미착수 |
-| 롯데카드 | LOCA LIKIT 2.0 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835) | 미착수 |
+| 롯데카드 | LOCA LIKIT 1.5 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
+| 롯데카드 | LOCA LIKIT 2.0 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
 | 롯데카드 | LOCA LIKIT Eat | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13943-A13943) | 미착수 |
 | 롯데카드 | LOCA LIKIT Play | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13949-A13949) | 미착수 |
 | 롯데카드 | 디지로카 Las Vegas | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584) | 미착수 |
 | 롯데카드 | 디지로카 London | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718) | 미착수 |
-| 롯데카드 | 디지로카 Paris | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14728-A14728) | 미착수 |
+| 롯데카드 | 디지로카 Paris | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14728-A14728) | 공식 월 할인 대조 · 지정몰·멤버십 최대 보강 |
 | 롯데카드 | 힐튼 아너스 아멕스 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14733-A14733) | 미착수 |
 | 롯데카드 | 힐튼 아너스 아멕스 프리미엄 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735) | 미착수 |
 | 삼성카드 | THE 1 (스카이패스) | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1450) | 미착수 |
@@ -51,7 +51,7 @@
 | 삼성카드 | 메리어트 본보이 더 프레스티지™ 삼성카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1908) | 공식 파트너 적립 확인 · 해외/백화점 추정 검산 · 카드사 한도 세부 확인 중 |
 | 삼성카드 | 모니모페이카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1918) | 미착수 |
 | 삼성카드 | 모두의카드 삼성카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1830) | 미착수 |
-| 삼성카드 | 삼성 iD GLOBAL 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1824) | 미착수 |
+| 삼성카드 | 삼성 iD GLOBAL 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1824) | 공식 할인율·해외 한도 일부 확인 · 중복·기타 한도 미확인 |
 | 삼성카드 | 삼성 iD SELECT ALL 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1875) | 미착수 |
 | 삼성카드 | 삼성 iD SELECT ON 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1877) | 미착수 |
 | 삼성카드 | 삼성 iD SELECT UP 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1913) | 미착수 |
@@ -68,10 +68,10 @@
 | 신한카드 | 신한카드 Discount Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Hi-Point Plan+ | [공식 상품](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html) | 월 적립 산식 부분 보강 · 리필 조건 미식별 |
 | 신한카드 | 신한카드 Mr.Life | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html) | 미착수 |
-| 신한카드 | 신한카드 Point Plan | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html) | 공식 자료 일부 확인 · 산식 미반영 |
+| 신한카드 | 신한카드 Point Plan | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html) | 공식 일상 적립 대조 · 일부 산식 보강, 주말·정기결제 검토 중 |
 | 신한카드 | 신한카드 SOL트래블 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Simple Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html?empSeq=544) | 미착수 |
-| 신한카드 | 신한카드 The ACE BLUE LABEL | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1188283_2205.html) | 미착수 |
+| 신한카드 | 신한카드 The ACE BLUE LABEL | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1188283_2205.html) | 공식 마일·특별적립 대조 · 해외/주유 보강, 정액·기타 업종 미식별 |
 | 신한카드 | 신한카드 The CLASSIC-Y | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1187940_2205.html?empSeq=12) | 미착수 |
 | 신한카드 | 신한카드 처음(ANNIVERSE) | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1229296_2207.html?EntryLoc=3485&btnApp=DP1W&empSeq=524) | 미착수 |
 | 신한카드 | 티머니 Pay & GO 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1216792_2207.html) | 미착수 |
@@ -84,7 +84,7 @@
 | 우리카드 | 카드의정석2 ROUTINE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard25Routine.html) | 미착수 |
 | 우리카드 | 카드의정석2 SHOPPING+ | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html) | 미착수 |
 | 우리카드 | 카드의정석2 SOLID | [대조 출발점](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371) | 미착수 |
-| 우리카드 | 카드의정석2 SUPER | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html) | 미착수 |
+| 우리카드 | 카드의정석2 SUPER | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
 | 하나카드 | JADE Classic | [대조 출발점](https://m.hanacard.co.kr/leaflet/14/14955_UNION_20260825.pdf#page=2) | 미착수 |
 | 하나카드 | JADE First | [대조 출발점](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17850) | 미착수 |
 | 하나카드 | JADE First Centum | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768) | 미착수 |
@@ -95,7 +95,7 @@
 | 하나카드 | MOVING카드 ONLINE모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=5) | 미착수 |
 | 하나카드 | MOVING카드 PLAY모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=6) | 미착수 |
 | 하나카드 | 원더카드 2.0 FREE | [대조 출발점](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780) | 미착수 |
-| 하나카드 | 트래블로그 SKYPASS 신용카드 | [대조 출발점](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17945) | 미착수 |
+| 하나카드 | 트래블로그 SKYPASS 신용카드 | [대조 출발점](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17945) | 공식 마일·제외군 대조 · 적격 후불교통 보강 |
 | 하나카드 | 트래블로그 신용카드 | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16640) | 미착수 |
 | 하나카드 | 트래블로그+(플러스) 신용카드 | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18908) | 미착수 |
 | 하나카드 | 하나 스카이패스 아멕스 플래티늄 카드 | [대조 출발점](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912) | 미착수 |
@@ -139,3 +139,13 @@
 - [우리 the OPUS silver](https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html): 전월 50만원, 특별Ⅰ 지정 백화점/공식 온라인몰 2% 통합 5만P, 특별Ⅱ 적격 해외 3% 통합 5만P. 기본과 중복 없음. 해외 한도 초과 적립 없음. 국내는 이후 거래 기준 기본 1%로 복귀. 월 집계 모형은 적격 국내 소비가 분할될 수 있다고 가정한다. 국내 항공권·호텔·골프·면세점은 별도 미식별.
 - [신한 Hi-Point Plan+](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html): 최대층만 전월 150만원 가정(기본 2%, 지정 생활 6%), 전월 무실적 기준 확정층 유지. 통합 7만P, 특별 거래에 기본 중복 금지. 지정 마트·주유·카페·통신 자동납부를 반영했고, 다이소·올리브영은 집계 소비에서 식별하지 않는다. 포인트를 1만P 사용하면 3천P 리필(월 1회), 신규 1회 별도: 일반 소비 피킹률에 미반영.
 - [신한 Point Plan](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html): 일반월 최대층만 전월 120만원·통합 5만P, 건당 구간과 지정 SOL페이를 반영. 5·12월 한도 +1만P 및 주말 정액/정기결제는 별도 검토 필요.
+
+## 10:00 KST 점검: 공식 페이지 8장 추가 대조, 금액 산식 4장 보강
+
+- [NH zgm.the pay 90010178](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085) (심의필 2025-C1a-14370): 실물 1.2만원, 모바일 6천원. 국내외 1% 무실적·무한도. 국내 온라인 NH페이 1.7%, 기타 지정 페이 1.2%, 간편결제 합산 할인 월 10만원. 일반 할인과 중복하지 않고 한도 뒤 1%로 복귀. 최대층은 해당 온라인 소비가 NH페이 대상일 때만 가정. 오프라인/해외/제약 간편결제는 우대 제외. 세금·공과금·임대료·관리비·학교·선불·가상자산·무이자할부 등은 기본과 우대 공통 제외.
+- [롯데 디지로카 Paris P14728-A14728](https://jiwon3.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14728-A14728): 연회비 2만원, 일반 0.7% 무실적·무한도. 전월 50만원(지정 온라인몰 결제액 제외) 충족 시 지정몰 2%, 이 카드로 해당 멤버십 정상가를 결제해 혜택 기간 중이면 총 5%. 통합 우대 이용액 월 200만원. 멤버십 구독료 자체와 특정 PG·제외 네이버페이 업종, 세금·공과금·대중교통·무이자할부 등은 해당되지 않는다. 동일 거래 중복 없음. 월 합계 최대는 우대 대상 거래가 한도에 맞게 나뉜 경우의 금액이며, 큰 단일 거래는 공식 예시처럼 0.7%가 선택될 수 있음.
+- [신한 The ACE BLUE LABEL 1188283 Visa SKYPASS](https://www.shinhancard.com/pconts/html/card/apply/premium/1188283_2205.html): ₩1,500당 1마일 총 적격 청구액 반올림. 별도 마이신한포인트 해외 오프라인 등 1%, GS칼텍스 3%(LPG 제외, 월 대상액 30만원/9천P). 마일과 포인트 각각 일반 제외: 세금·수도·선불·무이자·기타 할인 적용·포인트 사용 등. 병원 10%(월 3만·연 20만), JDC 8%(전월 30만/60만 구간), 폴바셋 건당 4,900원·월 2회 및 합산 11,400원은 범주나 건별 할인액이 분리되지 않아 미산정. 분기·연간·선택 혜택은 월 랭킹 밖.
+- [롯데 LIKIT 1.5 P15830-A15830](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830)와 [2.0 P15835-A15835](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835): 연회비 1만/2만원, 각각 국내 0.8/1.2% 및 해외 1.5/2.0%, 실적·월 한도 없음. 국내로 승인된 해외 PG는 국내율. 공통 할부·세금·임대·관리·교통·선불 등을 제외, 타 청구할인 중복 없음. 무이자 혜택은 별도. 테스트에 해외/국내 동시 입력.
+- [우리 카드의정석2 SUPER](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html): 연회비 3만원, 2%·월 합산 10만원·무실적. 관리·과세·공과금·공공임대·상품권·선불·할부 등 공식 제외, 교통카드 구입/충전과 시외·고속버스 별도 제외. 해외 비용 면제·무이자 할부 서비스는 매월 할인·적립 산식 밖. 예시 24,600원과 해외·국내 통합 한도 검산.
+- [하나 트래블로그 SKYPASS 17945](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17945): Mastercard 4.8만원(국내형도 동일), 정상 납부 합계 1,500원/1마일, 무실적·무한도. 후불교통 승인 없는 매출도 접수월 합산 명시되어 적격 교통을 기본에 포함. 공공요금·교육비·관리비·임대료·선불·무이자·미납 등 제외. 소수 처리 미기재로 비교 산식은 완성 단위만 유지. 해외 외화 하나머니 선택은 수수료 면제이며 신용결제 마일과 동시 적용 안 함.
+- [삼성 iD GLOBAL AAP1824](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1824): [삼성 공식 비교 안내](https://www.samsungcard.com/home/card/cardinfo/PGHPPMCCardCardinfoGlobalCardRecommendation001?site=QQMNMABRD)에서 적격 해외 2%(무실적·월 30만원)·삼성페이 해외 오프라인 5%(전월 100만원 조건에서 통합 월 2만원) 확인. 해당 카드 혜택 상세 원문에서 2%와 5% 중복 및 산정 순서, 생활 1%·디지털 50%의 각 적용 한도까지 확인 전에는 추가 산식에 넣지 않음.

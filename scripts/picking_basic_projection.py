@@ -71,7 +71,7 @@ def project(card):
     if rule and not card["components"]:
         selectors = BASE_GROUPS.get(rule["id"], "").split()
         groups = [g for g in rule["groups"] if matches(g["key"], selectors) and not g["key"].endswith("_double")
-                  and (g["category"] != "transit" or rule["id"] == "samsung-kpass-aap1830") and (not g.get("minAmount") or g.get("pointMode") == "unit_carry")]
+                  and (g["category"] != "transit" or rule["id"] in {"samsung-kpass-aap1830", "hana-travlog-skypass-17945"}) and (not g.get("minAmount") or g.get("pointMode") == "unit_carry")]
         model = rule.get("aggregateBenefit") or {}
         mile = rule.get("mileagePools")
         if groups and (model.get("unit") or mile):
