@@ -8242,14 +8242,14 @@
    "type": "mileage",
    "reviewOnly": false,
    "detailUrl": "https://www.hyundaicard.com/upload/card/T_AZW-20240930-1342-70_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%EC%B9%B4%EB%93%9C_300_V2.pdf#page=3",
-   "officialNote": "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다. 해외 추가는 월 6천 마일, 직판 추가는 연 3만 마일 한도(초과분 기본 적립)입니다. 해외·직판·호텔 3마일은 조건부 혜택이며 1마일=10원으로 통일했습니다.",
+   "officialNote": "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 해외와 국내 지정 업종은 각각 월 6천 마일, 직판은 연 3만 마일 우대 한도입니다(초과분 기본 적립). 해외·직판·호텔 3마일은 조건부 혜택이며 1마일=10원으로 통일했습니다.",
    "annualFee": 300000,
    "feeText": "300,000원",
    "preMonth": 500000,
    "preMonthText": "50만원",
    "cats": {},
    "benefits": [
-    "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다. 해외 추가는 월 6천 마일, 직판 추가는 연 3만 마일 한도(초과분 기본 적립)입니다."
+    "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 해외와 국내 지정 업종은 각각 월 6천 마일, 직판은 연 3만 마일 우대 한도입니다(초과분 기본 적립)."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -8282,55 +8282,52 @@
     "utility",
     "tax"
    ],
-   "knownTransit": false,
+   "knownTransit": true,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
    "condCats": {
     "overseas": {
      "rate": 3,
-     "cap": null,
+     "cap": 60000,
      "assumedCap": null,
-     "basis": "해외 외화 결제 1천원당 3마일(1마일 10원, 월 6천 마일)",
+     "basis": "해외 외화 결제 1천원당 3마일, 해외 월 6천 마일",
      "capAssumed": false,
-     "group": "ka300",
-     "groupCap": 60000
+     "group": null
     },
-    "general": {
+    "dept": {
      "rate": 3,
-     "cap": null,
+     "cap": 60000,
      "assumedCap": null,
-     "basis": "대한항공 직판·국내 특급호텔·백화점·골프 3마일",
+     "basis": "국내 오프라인 백화점, 특급호텔·골프와 같은 월 6천 마일 한도",
      "capAssumed": false,
-     "group": "ka300",
-     "groupCap": 60000
+     "group": null
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "해외 3마일",
-    "직판 연 3만 마일",
-    "월 6천 한도"
+    "해외·지정 국내 각 월 6천 마일",
+    "대한항공 직판 별도"
    ],
-   "conditionSummary": "해외·직판·호텔 3마일(1마일 10원) · 월 6천 한도",
+   "conditionSummary": "전월 50만원 · 적격 해외·국내 오프라인 백화점 1천원당 3마일 · 각 월 6천 마일",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
    "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 17700.0,
-    "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 1.1721854304635762,
-    "conditionSummary": "해외·직판·호텔 3마일(1마일 10원) · 월 6천 한도",
-    "conditionGap": 6000.0
+    "confirmedMonthly": 12300.0,
+    "conditionalMaxMonthly": 12300.0,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
+    "conditionSummary": "전월 50만원 · 적격 해외·국내 오프라인 백화점 1천원당 3마일 · 각 월 6천 마일",
+    "conditionGap": 0.0
    },
-   "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 17700.0,
-   "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 1.1721854304635762,
-   "conditionGap": 6000.0
+   "confirmedMonthly": 12300.0,
+   "conditionalMaxMonthly": 12300.0,
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 0.0
   },
   {
    "discoveryRank": 20,
@@ -11319,14 +11316,14 @@
    "type": "mileage",
    "reviewOnly": false,
    "detailUrl": "https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_the%20First_V1.pdf#page=3",
-   "officialNote": "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다. 해외와 국내 지정 호텔·백화점·골프 추가는 각각 월 6천 마일, 직판 추가는 연 5만 마일 한도(초과분 기본 적립)입니다.",
+   "officialNote": "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 해외와 국내 지정 호텔·백화점·골프 추가는 각각 월 6천 마일, 직판 추가는 연 5만 마일 한도(초과분 기본 적립)입니다.",
    "annualFee": 800000,
    "feeText": "800,000원",
    "preMonth": 500000,
    "preMonthText": "50만원",
    "cats": {},
    "benefits": [
-    "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다. 해외와 국내 지정 호텔·백화점·골프 추가는 각각 월 6천 마일, 직판 추가는 연 5만 마일 한도(초과분 기본 적립)입니다."
+    "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 해외와 국내 지정 호텔·백화점·골프 추가는 각각 월 6천 마일, 직판 추가는 연 5만 마일 한도(초과분 기본 적립)입니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -11359,7 +11356,7 @@
     "utility",
     "tax"
    ],
-   "knownTransit": false,
+   "knownTransit": true,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
    "condCats": {
@@ -11391,17 +11388,17 @@
    "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
+    "confirmedMonthly": 12300.0,
+    "conditionalMaxMonthly": 12300.0,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "외화 해외·국내 지정 업종 1천원당 3마일 · 각각 월 6천 마일",
     "conditionGap": 0.0
    },
-   "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
+   "confirmedMonthly": 12300.0,
+   "conditionalMaxMonthly": 12300.0,
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
    "conditionGap": 0.0
   },
   {
@@ -11538,14 +11535,14 @@
    "type": "mileage",
    "reviewOnly": false,
    "detailUrl": "https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_060_V1.pdf#page=3",
-   "officialNote": "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다.",
+   "officialNote": "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 적격 해외는 월 4천 마일, 직판은 연 2만 마일 우대 한도입니다(초과분 기본 적립).",
    "annualFee": 60000,
    "feeText": "60,000원",
    "preMonth": 500000,
    "preMonthText": "50만원",
    "cats": {},
    "benefits": [
-    "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다."
+    "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 적격 해외는 월 4천 마일, 직판은 연 2만 마일 우대 한도입니다(초과분 기본 적립)."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -11578,7 +11575,7 @@
     "utility",
     "tax"
    ],
-   "knownTransit": false,
+   "knownTransit": true,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
    "condCats": {
@@ -11601,17 +11598,17 @@
    "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
+    "confirmedMonthly": 12300.0,
+    "conditionalMaxMonthly": 12300.0,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "외화 결제 해외 1천원당 2마일 · 월 4천 마일 한도",
     "conditionGap": 0.0
    },
-   "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
+   "confirmedMonthly": 12300.0,
+   "conditionalMaxMonthly": 12300.0,
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
    "conditionGap": 0.0
   },
   {
@@ -11877,14 +11874,14 @@
    "type": "mileage",
    "reviewOnly": false,
    "detailUrl": "https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_120_V1.pdf#page=2",
-   "officialNote": "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다.",
+   "officialNote": "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 적격 해외는 월 4천 마일, 직판은 연 2만 마일 우대 한도입니다(초과분 기본 적립).",
    "annualFee": 120000,
    "feeText": "120,000원",
    "preMonth": 500000,
    "preMonthText": "50만원",
    "cats": {},
    "benefits": [
-    "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다."
+    "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다. 적격 해외는 월 4천 마일, 직판은 연 2만 마일 우대 한도입니다(초과분 기본 적립)."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -11917,7 +11914,7 @@
     "utility",
     "tax"
    ],
-   "knownTransit": false,
+   "knownTransit": true,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
    "condCats": {
@@ -11940,17 +11937,17 @@
    "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
+    "confirmedMonthly": 12300.0,
+    "conditionalMaxMonthly": 12300.0,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 0.814569536423841,
     "conditionSummary": "외화 결제 해외 1천원당 2마일 · 월 4천 마일 한도",
     "conditionGap": 0.0
    },
-   "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
+   "confirmedMonthly": 12300.0,
+   "conditionalMaxMonthly": 12300.0,
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 0.814569536423841,
    "conditionGap": 0.0
   },
   {

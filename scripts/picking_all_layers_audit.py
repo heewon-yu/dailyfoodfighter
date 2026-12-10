@@ -61,6 +61,13 @@ check("삼성카드 & MILEAGE PLATINUM (스카이패스)", {"fuel":100_000,"cafe
 check("대한항공카드 060", {"overseas":3_000_000}, 30000, 50000)
 check("대한항공카드 120", {"overseas":100_000}, 1000, 2000)
 check("대한항공카드 the First Edition2", {"overseas":100_000,"dept":100_000}, 2000, 6000)
+for ka_card in ("대한항공카드 060", "대한항공카드 120", "대한항공카드 300", "대한항공카드 the First Edition2"):
+    check(ka_card, {"transit": 100_000, "tax": 500_000, "utility": 500_000}, 1_000, 1_000)
+for ka_card in ("대한항공카드 300", "대한항공카드 the First Edition2"):
+    check(ka_card, {"overseas": 3_000_000, "dept": 3_000_000, "general": 100_000}, 61_000, 141_000)
+check("대한항공카드 300", {"general": 1_000_000}, 10_000, 10_000)
+check("대한항공카드 300", {"overseas": 2_000_000, "dept": 2_000_000}, 40_000, 120_000)
+
 # Official source examples: test currency conversion, qualifying categories and no double award.
 check("메리어트 본보이™ 더 베스트 신한카드", {"overseas":150_000,"cafe":150_000}, 1425, 8550)
 check("메리어트 본보이™ 더 베스트 신한카드", {"overseas":150_000,"dept":150_000}, 1425, 5700)

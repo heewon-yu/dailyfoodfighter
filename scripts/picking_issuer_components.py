@@ -18,7 +18,7 @@ KA120 = "대한항공카드 120"
 KA300 = "대한항공카드 300"
 KAFIRST = "대한항공카드 the First Edition2"
 KA_PARTS_BASE = [{"unit":1000, "value":MILE_WON, "label":"기본 마일리지 추정", "previous":500000, "rounding":"estimate"}]
-KA_BASE_NOTE = "전월 인정액 50만원 이상. 대상 국내 및 해외 결제의 기본 1마일/1천원만 비교합니다. 해외·직판의 추가 적립, 건별 반올림, 보너스·쿠폰은 미반영입니다."
+KA_BASE_NOTE = "전월 인정액 50만원 이상 가정. 대상 결제 1천원당 기본 1마일. 시내버스·지하철은 포함하고, 고속버스·하이패스·상품권 등 제외 거래는 입력 대상이 아닙니다. 매출 건별 반올림은 월 합계에서 재현할 수 없습니다. 직판·호텔·골프 등 별도 입력이 없는 우대와 보너스·쿠폰은 계산하지 않습니다."
 SAMSUNG_GLOBAL = "삼성 iD GLOBAL 카드"
 SHIN_SOL_TRAVEL = "신한카드 SOL트래블"
 SHIN_HIPOINT_PLUS = "신한카드 Hi-Point Plan+"
@@ -139,20 +139,20 @@ ISSUER_COMPONENT_RULES = {
         parts=[{"unit":1000,"value":7,"label":"국내외 일반 신용 결제 기본 할인"}]),
     KA300: dict(
         issuer="현대카드", url="https://www.hyundaicard.com/upload/card/T_AZW-20240930-1342-70_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%EC%B9%B4%EB%93%9C_300_V2.pdf#page=3",
-        fee=300000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=False, state="verified_base",
-        estimation_excluded=EXCLUDED_PUBLIC, note=KA_BASE_NOTE + " 해외 추가는 월 6천 마일, 직판 추가는 연 3만 마일 한도(초과분 기본 적립)입니다.", parts=KA_PARTS_BASE),
+        fee=300000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=True, state="verified_base",
+        estimation_excluded=EXCLUDED_PUBLIC, note=KA_BASE_NOTE + " 해외와 국내 지정 업종은 각각 월 6천 마일, 직판은 연 3만 마일 우대 한도입니다(초과분 기본 적립).", parts=KA_PARTS_BASE),
     KAFIRST: dict(
         issuer="현대카드", url="https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_the%20First_V1.pdf#page=3",
-        fee=800000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=False, state="verified_base",
+        fee=800000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=True, state="verified_base",
         estimation_excluded=EXCLUDED_PUBLIC, note=KA_BASE_NOTE + " 해외와 국내 지정 호텔·백화점·골프 추가는 각각 월 6천 마일, 직판 추가는 연 5만 마일 한도(초과분 기본 적립)입니다.", parts=KA_PARTS_BASE),
     KA060: dict(
         issuer="현대카드", url="https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_060_V1.pdf#page=3",
-        fee=60000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=False, state="verified_base",
-        estimation_excluded=EXCLUDED_PUBLIC, note=KA_BASE_NOTE, parts=KA_PARTS_BASE),
+        fee=60000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=True, state="verified_base",
+        estimation_excluded=EXCLUDED_PUBLIC, note=KA_BASE_NOTE + " 적격 해외는 월 4천 마일, 직판은 연 2만 마일 우대 한도입니다(초과분 기본 적립).", parts=KA_PARTS_BASE),
     KA120: dict(
         issuer="현대카드", url="https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_120_V1.pdf#page=2",
-        fee=120000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=False, state="verified_base",
-        estimation_excluded=EXCLUDED_PUBLIC, note=KA_BASE_NOTE, parts=KA_PARTS_BASE),
+        fee=120000, previous=500000, excluded=EXCLUDED_PUBLIC, knownTransit=True, state="verified_base",
+        estimation_excluded=EXCLUDED_PUBLIC, note=KA_BASE_NOTE + " 적격 해외는 월 4천 마일, 직판은 연 2만 마일 우대 한도입니다(초과분 기본 적립).", parts=KA_PARTS_BASE),
 
     SHIN_SOL_TRAVEL: dict(
         issuer="신한카드", url="https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html",

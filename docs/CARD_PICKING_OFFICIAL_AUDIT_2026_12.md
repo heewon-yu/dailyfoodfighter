@@ -106,10 +106,10 @@
 | 현대카드 | NOL 카드 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZG-20260323-1455-28_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_NOL_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4) | 미착수 |
 | 현대카드 | the Green Edition4 | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=BRSCQ) | 미착수 |
 | 현대카드 | 네이버 현대카드 Edition3 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZA-20260617-1710-05_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%84%A4%EC%9D%B4%EB%B2%84%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20Ed3_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4) | 미착수 |
-| 현대카드 | 대한항공카드 060 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_060_V1.pdf#page=3) | 미착수 |
-| 현대카드 | 대한항공카드 120 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_120_V1.pdf#page=2) | 미착수 |
-| 현대카드 | 대한항공카드 300 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20240930-1342-70_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%EC%B9%B4%EB%93%9C_300_V2.pdf#page=3) | 미착수 |
-| 현대카드 | 대한항공카드 the First Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_the%20First_V1.pdf#page=3) | 미착수 |
+| 현대카드 | 대한항공카드 060 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_060_V1.pdf#page=3) | 공식 월 마일·한도 대조 · 교통 및 업종 산식 검산 |
+| 현대카드 | 대한항공카드 120 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_120_V1.pdf#page=2) | 공식 월 마일·한도 대조 · 교통 및 업종 산식 검산 |
+| 현대카드 | 대한항공카드 300 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20240930-1342-70_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%EC%B9%B4%EB%93%9C_300_V2.pdf#page=3) | 공식 월 마일·한도 대조 · 교통 및 업종 산식 검산 |
+| 현대카드 | 대한항공카드 the First Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_the%20First_V1.pdf#page=3) | 공식 월 마일·한도 대조 · 교통 및 업종 산식 검산 |
 | 현대카드 | 알파벳카드B | [대조 출발점](https://card.hyundaicard.com/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9C.hdc) | 미착수 |
 | 현대카드 | 알파벳카드H | [대조 출발점](https://card.hyundaicard.com/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9C.hdc) | 미착수 |
 | 현대카드 | 알파벳카드O | [대조 출발점](https://card.hyundaicard.com/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9C.hdc) | 미착수 |
@@ -163,3 +163,9 @@
 - [7CORE](https://m.wooricard.com/ai-data/cardDetail_standard7Core.html): 7영역 10%, 전월 국내 인정 실적 50/100/200만원 → 영역당 4/6/12천원. 최대 8.4만원. 공식 온라인몰·마트·배달앱은 건당 2만원 이상. 교육/병원은 일반 지출의 일부로 배분 가정, 나머지 오프라인·지정 가맹점/결제형태 조건도 사용자 집계에서 구분 불가. 할인받은 결제 전체와 해외, 무이자할부, 상품권·세금 등은 전월실적 제외.
 - [ROUTINE](https://m.wooricard.com/ai-data/cardDetail_standard25Routine.html): 실물 2.8만원, 모바일 2.2만원. 국내외 전월 인정액 50/100만원에서 6영역 한도 각 5천/1만원(합 3만/6만). 관리비·전기·가스가 한 영역, 지정 통신 1건 및 교육·도서·렌탈 15%, 지정 디지털구독·멤버십 30%. 해외 1.5%는 전월 50만원 및 해당 반기 잔여 6만원 가정의 최대이며, 해외 구독과 중복 금지. 3대 간편결제 건당 5만원 이상 1천원·통합 3회는 입력에서 따로 정산하지 않음. 공과금·보험·세금 등의 실적 제외와 관리비 실적 인정은 구분.
 - [SHOPPING+](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html): 국내/UnionPay 1만원, Visa/Mastercard 1.2만원. 전월 국내 30/70/120만원에서 온라인 4/8/16천원, 오프라인 6/12/24천원 공유한도. 온라인 10% 또는 온라인 삼성페이/네이버페이/카카오페이/PAYCO 15%로 같은 한도 공유. 대상 거래 건당 5만원까지만 할인하여 집계 상한은 적격 분할 결제 가정. 커피는 월 5천원·건당 결제액 1천원까지만 10%. 지정 주말 주유는 GS칼텍스 공시가와 결제 이력 필요(리터당 60원, 이용액 건당 10만·월 30만원), 고정 유가 추정 제거. 체크 매출·이벤트 제외.
+
+### 2026-12-10 22:00 KST: 현대 대한항공카드 4종
+
+- [060·120·300·the First Edition2 공식 비교](https://www.hyundaicard.com/koreanair/pc/html/hub_kal1.html): 본인 연회비 순서대로 6만/12만/30만/80만원. 네 카드 모두 전월 인정액 50만원 이상에서 기본 1천원당 1마일. 통상 첫 신규 유예 기간은 순위 가정과 분리한다. 국내 시내버스·지하철은 기본 비교에 포함한다. 상품권·선불 충전, 공과금·세금, 등록금, 도시가스·전기·관리비·월세, 사회보험, 고속도로·후불하이패스·고속버스, 할인·무이자할부 등 적립 제외(실적 제외와 일부 범위가 다름). 매출 건별 반올림은 월 집계에서 재현하지 않으므로 추정으로 표기한다.
+- 060·120: 적격 해외 및 대한항공 직판 각각 2마일/1천원, 해외 월 4천 마일·직판 연 2만 마일을 별도로 적용한다. 초과 거래는 기본 적립. 해외 원화결제는 해외 우대 제외.
+- 300·the First Edition2: 해외 3마일/1천원과 지정 국내 특급호텔·오프라인 백화점·골프 3마일/1천원은 **각각 다른 월 6천 마일 한도**. 직판은 300이 3마일/연 3만, the First Edition2가 5마일/연 5만(1천원당). 300의 해외·국내 합산 한도와 일반 지출 전체의 우대 적용을 제거했다. 국내 우대는 입력에 구분되는 백화점만 조건부 최대에 반영한다. 직판·호텔·골프처럼 분리되지 않는 지출과 연간 보너스·쿠폰·라운지는 월 비교에서 제외한다.
