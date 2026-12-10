@@ -85,6 +85,11 @@ check("LOCA LIKIT 2.0", {"online":100_000,"overseas":100_000}, 3200, 3200)
 check("트래블로그 SKYPASS 신용카드", {"general":900,"overseas":600}, 10, 10)
 check("트래블로그 SKYPASS 신용카드", {"transit":3000,"tax":1500}, 20, 20)
 
+check("WE:SH Travel", {"online":100_000,"cafe":100_000,"cvs":150_000}, 0, 30_000)
+check("WE:SH Travel", {"dept":200_000,"general":200_000,"overseas":200_000}, 0, 0)
+check("I-ALL", {"fuel":600_000,"subscription":100_000,"general":100_000}, 500, 15_000)
+check("I-ALL", {"subscription":1_000_000,"fuel":500_000}, 0, 40_000)
+
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));

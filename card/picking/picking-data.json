@@ -17099,54 +17099,120 @@
    "benefitStatus": "verified_conditional",
    "condCats": {
     "online": {
-     "rate": 5,
-     "cap": 30000,
+     "rate": 1.5,
+     "cap": null,
      "assumedCap": null,
-     "basis": "온라인쇼핑 5%(전월 50만↑)",
+     "basis": "지정 온라인몰·홈쇼핑",
      "capAssumed": false,
-     "group": null
+     "group": "iall-special",
+     "groupCap": 40000
+    },
+    "delivery": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 배달 공식 앱",
+     "capAssumed": false,
+     "group": "iall-special",
+     "groupCap": 40000
+    },
+    "mart": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 대형마트 오프라인",
+     "capAssumed": false,
+     "group": "iall-special",
+     "groupCap": 40000
+    },
+    "cafe": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 커피 브랜드",
+     "capAssumed": false,
+     "group": "iall-special",
+     "groupCap": 40000
+    },
+    "cvs": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 편의점 오프라인",
+     "capAssumed": false,
+     "group": "iall-special",
+     "groupCap": 40000
+    },
+    "transit": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "대상 버스·지하철",
+     "capAssumed": false,
+     "group": "iall-special",
+     "groupCap": 40000
+    },
+    "telecom": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 이동통신 자동납부",
+     "capAssumed": false,
+     "group": "iall-special",
+     "groupCap": 40000
     },
     "fuel": {
-     "rate": 5,
-     "cap": 30000,
+     "rate": 1.5,
+     "cap": 7500,
      "assumedCap": null,
-     "basis": "주유 5%",
+     "basis": "국내 주유·충전 인정액 50만원",
      "capAssumed": false,
-     "group": null
+     "group": "iall-special",
+     "groupCap": 40000
     },
     "subscription": {
-     "rate": 30,
-     "cap": 30000,
+     "rate": 7,
+     "cap": null,
      "assumedCap": null,
-     "basis": "멤버십·구독 30%",
+     "basis": "지정 OTT·온라인 멤버십 정기결제",
      "capAssumed": false,
-     "group": null
+     "group": "iall-special",
+     "groupCap": 40000
     }
    },
    "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [
-    "전월 50만↑",
-    "특화 영역 5~30%"
+   "condExcluded": [
+    "online",
+    "delivery",
+    "mart",
+    "fuel",
+    "cafe",
+    "cvs",
+    "telecom",
+    "subscription"
    ],
-   "conditionSummary": "기본 0.5% + 특화 5~30% · 전월 50만",
+   "conditionTags": [
+    "전월 100만원·3개월 매달 50만원 가정",
+    "지정 영역 통합 4만원"
+   ],
+   "conditionSummary": "일반 적격 0.5% · 지정 생활 1.5%·멤버십 7%(통합 월 최대 4만원)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 5850.0,
-    "conditionalMaxMonthly": 28200.0,
-    "confirmedRate": 0.38741721854304634,
-    "conditionalRate": 1.8675496688741724,
-    "conditionSummary": "기본 0.5% + 특화 5~30% · 전월 50만",
-    "conditionGap": 22350.0
+    "confirmedMonthly": 2500.0,
+    "conditionalMaxMonthly": 15100.0,
+    "confirmedRate": 0.16556291390728478,
+    "conditionalRate": 1.0,
+    "conditionSummary": "일반 적격 0.5% · 지정 생활 1.5%·멤버십 7%(통합 월 최대 4만원)",
+    "conditionGap": 12600.0
    },
-   "confirmedMonthly": 5850.0,
-   "conditionalMaxMonthly": 28200.0,
-   "confirmedRate": 0.38741721854304634,
-   "conditionalRate": 1.8675496688741724,
-   "conditionGap": 22350.0
+   "confirmedMonthly": 2500.0,
+   "conditionalMaxMonthly": 15100.0,
+   "confirmedRate": 0.16556291390728478,
+   "conditionalRate": 1.0,
+   "conditionGap": 12600.0
   },
   {
    "discoveryRank": 88,
@@ -17382,73 +17448,55 @@
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "온라인쇼핑·패션 10%(KB Pay, 건당 1만)",
+     "basis": "지정 온라인 쇼핑·패션 10%",
      "capAssumed": false,
      "group": "wesh-travel",
-     "groupCap": 10000
+     "groupCap": 30000
     },
     "cafe": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "커피전문점 오프라인 10%",
+     "basis": "대상 커피 결제 10%",
      "capAssumed": false,
      "group": "wesh-travel",
-     "groupCap": 10000
+     "groupCap": 30000
     },
     "cvs": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "편의점 오프라인 10%",
+     "basis": "GS25·CU 대상 오프라인 10%",
      "capAssumed": false,
      "group": "wesh-travel",
-     "groupCap": 10000
-    },
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "영화관·철도·고속버스 10%",
-     "capAssumed": false,
-     "group": "wesh-travel-etc",
-     "groupCap": 10000
-    },
-    "dept": {
-     "rate": 5,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "온라인면세점 5%(KB Pay)",
-     "capAssumed": false,
-     "group": "wesh-travel-etc",
-     "groupCap": 10000
+     "groupCap": 30000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "KB Pay 결제만",
-    "건당 1만 한도",
-    "3구간 1~3만"
+    "지정 가맹점·KB Pay",
+    "건당 1만원",
+    "전월 국내 120만원 가정"
    ],
-   "conditionSummary": "일상 5영역 10%·여행 5~10% · 월 1~3만",
+   "conditionSummary": "KB Pay 적격 쇼핑·커피·편의점 10% · 통합 월 최대 3만원",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 20000.0,
+    "conditionalMaxMonthly": 21000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.3245033112582782,
-    "conditionSummary": "일상 5영역 10%·여행 5~10% · 월 1~3만",
-    "conditionGap": 20000.0
+    "conditionalRate": 1.390728476821192,
+    "conditionSummary": "KB Pay 적격 쇼핑·커피·편의점 10% · 통합 월 최대 3만원",
+    "conditionGap": 21000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 20000.0,
+   "conditionalMaxMonthly": 21000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.3245033112582782,
-   "conditionGap": 20000.0
+   "conditionalRate": 1.390728476821192,
+   "conditionGap": 21000.0
   },
   {
    "discoveryRank": 91,

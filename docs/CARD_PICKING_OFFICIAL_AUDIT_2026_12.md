@@ -8,7 +8,7 @@
 | BC 바로카드 | 신세계 BC 바로 SEVEN FLEX | [대조 출발점](https://www.bccard.com/down/individual/customer/101883.pdf#page=2) | 미착수 |
 | BC카드 | BC 바로 On&Off 카드 | [대조 출발점](https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=1020400000) | 미착수 |
 | BC카드 | BC 바로 케이뱅크 히든카드 | [대조 출발점](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000) | 미착수 |
-| IBK기업은행 | I-ALL | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000) | 미착수 |
+| IBK기업은행 | I-ALL | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000) | 공식 혜택 대조 · 집계 산식 보강 |
 | IBK기업은행 | I-Mileage (대한항공) | [대조 출발점](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail) | 미착수 |
 | IBK기업은행 | IBK포인트(신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY) | 미착수 |
 | IBK기업은행 | IBK포인트3.8 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=cashback) | 미착수 |
@@ -20,7 +20,7 @@
 | KB국민카드 | KB YOU Prime 카드 | [대조 출발점](https://card.kbcard.com/cards/products/credit-cards/kb-you-prime-card) | 미착수 |
 | KB국민카드 | KB YOU Wish 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09780) | 미착수 |
 | KB국민카드 | KB국민 My WE:SH 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09923) | 미착수 |
-| KB국민카드 | WE:SH Travel | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561) | 미착수 |
+| KB국민카드 | WE:SH Travel | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561) | 공식 혜택 대조 · 집계 산식 보강 |
 | KB국민카드 | 굿데이카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061) | 미착수 |
 | KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 미착수 |
 | NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 미착수 |
@@ -149,3 +149,9 @@
 - [우리 카드의정석2 SUPER](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html): 연회비 3만원, 2%·월 합산 10만원·무실적. 관리·과세·공과금·공공임대·상품권·선불·할부 등 공식 제외, 교통카드 구입/충전과 시외·고속버스 별도 제외. 해외 비용 면제·무이자 할부 서비스는 매월 할인·적립 산식 밖. 예시 24,600원과 해외·국내 통합 한도 검산.
 - [하나 트래블로그 SKYPASS 17945](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17945): Mastercard 4.8만원(국내형도 동일), 정상 납부 합계 1,500원/1마일, 무실적·무한도. 후불교통 승인 없는 매출도 접수월 합산 명시되어 적격 교통을 기본에 포함. 공공요금·교육비·관리비·임대료·선불·무이자·미납 등 제외. 소수 처리 미기재로 비교 산식은 완성 단위만 유지. 해외 외화 하나머니 선택은 수수료 면제이며 신용결제 마일과 동시 적용 안 함.
 - [삼성 iD GLOBAL AAP1824](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1824): [삼성 공식 비교 안내](https://www.samsungcard.com/home/card/cardinfo/PGHPPMCCardCardinfoGlobalCardRecommendation001?site=QQMNMABRD)에서 적격 해외 2%(무실적·월 30만원)·삼성페이 해외 오프라인 5%(전월 100만원 조건에서 통합 월 2만원) 확인. 해당 카드 혜택 상세 원문에서 2%와 5% 중복 및 산정 순서, 생활 1%·디지털 50%의 각 적용 한도까지 확인 전에는 추가 산식에 넣지 않음.
+
+## 14:00 KST 검증: IBK I-ALL 및 KB WE:SH Travel 정정
+
+- [IBK I-ALL 0001/338](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000): BC 14,000원/마스터 15,000원. ALL 0.5% 무실적·무한도이나 LIVING·MEMBERSHIP 대상 가맹점은 제외된다. 전월 50만원 이상 시 각각 1%·5%; 최근 3개월 매월 50만원 이상 시 1.5%·7%, 일반과 우대 중복 없음. 전월 50/70/100만원 시 특별 영역 합산 한도 2/3/4만원. 주유·충전 인정액 합산 50만원(우대 할인 7,500원). 구분 불가 혼합 카테고리는 확정 0.5%에서 빼고, 적격 거래 조건을 충족하는 비교 최대값에만 반영했다. 반려동물·택시는 별도 미식별. 세금·공과금·관리비·교육비·선불·무이자할부 등 거래 단위 제한과 초기 우대 기간은 공식 안내 기준.
+- [KB WE:SH Travel 09561](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561&mainCC=a): 실물 25,000원/모바일 19,000원. 전월 국내 30·70·120만원 시 일상 통합 월 1·2·3만원(건당 할인 1만원), 지정 KB Pay 10%. 단일 건일 수 있는 입력에서 거래 수를 알 수 없으므로 최대액은 적격 거래가 나뉘는 경우. 영화·철도·버스의 일반 소비 매핑과 백화점→면세점 매핑을 제거했다. 지정 온라인 항공/면세 5%(월 2만/연 8만), KB손해보험 여행자보험 10%, 영화는 입력상 별도 식별하지 않는다. 해외 수수료·환율·라운지와 첫 달 완화 조건은 월 순위에 포함하지 않는다. 할인 이용건(여행자보험 제외)과 해외 사용액은 전월 국내 실적에 포함되지 않는다.
+- 삼성 iD GLOBAL 상세 상품 화면과 공식 추천 안내 재조회. 공식 공개 텍스트에서 2%와 5%의 비중복 및 초기·세부 한도에 필요한 모든 문구를 확보하지 못해 산식 보강을 보류했다. 제3자 표만으로 확정하지 않는다.

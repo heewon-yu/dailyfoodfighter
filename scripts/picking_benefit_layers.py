@@ -570,14 +570,15 @@ LAYERS = {
         },
     },
     "WE:SH Travel": {
-        "tags": ["KB Pay 결제만", "건당 1만 한도", "3구간 1~3만"],
-        "summary": "일상 5영역 10%·여행 5~10% · 월 1~3만",
+        "tags": ["지정 가맹점·KB Pay", "건당 1만원", "전월 국내 120만원 가정"],
+        "summary": "KB Pay 적격 쇼핑·커피·편의점 10% · 통합 월 최대 3만원",
         "conditional": {
-            "online": cat(10, group="wesh-travel", group_cap=10000, basis="온라인쇼핑·패션 10%(KB Pay, 건당 1만)"),
-            "cafe": cat(10, group="wesh-travel", group_cap=10000, basis="커피전문점 오프라인 10%"),
-            "cvs": cat(10, group="wesh-travel", group_cap=10000, basis="편의점 오프라인 10%"),
-            "general": cat(10, group="wesh-travel-etc", group_cap=10000, basis="영화관·철도·고속버스 10%"),
-            "dept": cat(5, group="wesh-travel-etc", group_cap=10000, basis="온라인면세점 5%(KB Pay)"),
+            key: cat(10, group="wesh-travel", group_cap=30000, basis=basis)
+            for key, basis in {
+                "online": "지정 온라인 쇼핑·패션 10%",
+                "cafe": "대상 커피 결제 10%",
+                "cvs": "GS25·CU 대상 오프라인 10%",
+            }.items()
         },
     },
     "쿠팡 와우카드": {
@@ -750,12 +751,25 @@ LAYERS = {
         "conditional": {},
     },
     "I-ALL": {
-        "tags": ["전월 50만↑", "특화 영역 5~30%"],
-        "summary": "기본 0.5% + 특화 5~30% · 전월 50만",
+        # Special merchants are not eligible for ALL, including above the cap.
+        "removeConfirmed": ["online", "delivery", "mart", "fuel", "cafe", "cvs", "telecom", "subscription"],
+        "tags": ["전월 100만원·3개월 매달 50만원 가정", "지정 영역 통합 4만원"],
+        "summary": "일반 적격 0.5% · 지정 생활 1.5%·멤버십 7%(통합 월 최대 4만원)",
         "conditional": {
-            "online": cat(5, cap=30000, basis="온라인쇼핑 5%(전월 50만↑)"),
-            "fuel": cat(5, cap=30000, basis="주유 5%"),
-            "subscription": cat(30, cap=30000, basis="멤버십·구독 30%"),
+            **{
+                key: cat(1.5, group="iall-special", group_cap=40000, basis=basis)
+                for key, basis in {
+                    "online": "지정 온라인몰·홈쇼핑",
+                    "delivery": "지정 배달 공식 앱",
+                    "mart": "지정 대형마트 오프라인",
+                    "cafe": "지정 커피 브랜드",
+                    "cvs": "지정 편의점 오프라인",
+                    "transit": "대상 버스·지하철",
+                    "telecom": "지정 이동통신 자동납부",
+                }.items()
+            },
+            "fuel": cat(1.5, cap=7500, group="iall-special", group_cap=40000, basis="국내 주유·충전 인정액 50만원"),
+            "subscription": cat(7, group="iall-special", group_cap=40000, basis="지정 OTT·온라인 멤버십 정기결제"),
         },
     },
     "K-패스 (신용)": {
