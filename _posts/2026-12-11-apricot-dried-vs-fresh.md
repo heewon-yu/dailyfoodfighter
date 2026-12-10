@@ -2,7 +2,7 @@
 layout: post
 title: "살구 생것과 건살구, 칼륨 4.7배는 100g 기준일 때 이야기다"
 date: 2026-12-11 05:20:00 +0900
-last_modified_at: 2026-12-11 06:09:00 +0900
+last_modified_at: 2026-12-11 06:25:00 +0900
 lang: ko
 category: "과일"
 tags: [비타민·미네랄, 식품안전]
@@ -191,7 +191,7 @@ nutrition:
 살구는 생것과 말린 것의 무게 차이가 커서, 기준을 밝히지 않으면 같은 과일이 6배 다른 열량으로 보인다. 국내 생살구는 국가표준식품성분 DB를, 말린 살구는 공식 자료가 없어 USDA 값을 썼다.
 
 - [농촌진흥청 국립식량과학원 국가표준식품성분 DB 10.4](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563) — '살구, 생것'(항목 1522) 가식부 100g: 41kcal·당류 7.09g·식이섬유 1.8g·칼륨 249mg·비타민A 170µg RAE
-- [USDA FoodData Central FDC 173941](https://fdc.nal.usda.gov/food-details/173941/nutrients) — 'Apricots, dried, sulfured, uncooked' 100g: 241kcal·당류 53.4g·식이섬유 7.3g·칼륨 1,162mg·1알(반쪽) 3.5g
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 'Apricots, dried, sulfured, uncooked'(FDC 173941) 100g: 241kcal·당류 53.4g·식이섬유 7.3g·칼륨 1,162mg·1알(반쪽) 3.5g
 - [식품의약품안전처 보도자료 '식물 열매나 씨앗 섭취 시 주의하세요'](https://impfood.mfds.go.kr/CFBBB02F02/getCntntsDetail?cntntsSn=282200) — 살구씨의 아미그달린과 섭취 금지 안내
 - [유럽식품안전청(EFSA) 'Apricot kernels pose risk of cyanide poisoning'](https://www.efsa.europa.eu/en/press/news/160427) — 아미그달린 1회 노출 기준 20µg/kg, 성인 작은 씨 3알·유아 반 알
 - [한국소비자원 소비자시대 '위험천만 살구씨'](https://www.kca.go.kr/webzine/board/view?div=kca_1907&linkId=66&menuId=MENU00307) — 식품원료 사용 금지와 온라인 유통 실태

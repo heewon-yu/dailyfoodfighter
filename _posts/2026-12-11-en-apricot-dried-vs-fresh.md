@@ -2,7 +2,7 @@
 layout: post
 title: "Fresh vs Dried Apricots: The 4.7× Potassium Is Per 100 g, Not Per Bite"
 date: 2026-12-11 05:25:00 +0900
-last_modified_at: 2026-12-11 06:09:00 +0900
+last_modified_at: 2026-12-11 06:25:00 +0900
 lang: en
 category: "Fruits"
 tags: [Vitamins & Minerals, Food Safety]
@@ -175,8 +175,8 @@ If you want to see what a handful does to your day, the calorie calculator at <a
 
 Fresh and dried apricots differ so much by weight that every figure here names its basis. The fresh values are USDA and Korean national database entries; the dried values are USDA only, because no Korean entry for dried apricots exists.
 
-- [USDA FoodData Central FDC 9021](https://fdc.nal.usda.gov/food-details/9021/nutrients) — 'Apricots, raw', per 100 g: 48 kcal, 9.24 g sugars, 2.0 g fibre, 259 mg potassium
-- [USDA FoodData Central FDC 173941](https://fdc.nal.usda.gov/food-details/173941/nutrients) — 'Apricots, dried, sulfured, uncooked', per 100 g: 241 kcal, 53.4 g sugars, 7.3 g fibre, 1,162 mg potassium; one half = 3.5 g
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 'Apricots, raw'(FDC 9021), per 100 g: 48 kcal, 9.24 g sugars, 2.0 g fibre, 259 mg potassium
+- [USDA FoodData Central](https://fdc.nal.usda.gov/) — 'Apricots, dried, sulfured, uncooked'(FDC 173941), per 100 g: 241 kcal, 53.4 g sugars, 7.3 g fibre, 1,162 mg potassium; one half = 3.5 g
 - [Korea National Food Composition Database 10.4 (RDA)](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563) — domestic 'apricot, raw', item 1522: 41 kcal, 249 mg potassium, 170 µg RAE vitamin A
 - [EFSA, 'Apricot kernels pose risk of cyanide poisoning' (2016)](https://www.efsa.europa.eu/en/press/news/160427) — acute reference dose of 20 µg/kg body weight, three small kernels for adults
 - [Ministry of Food and Drug Safety, warning on fruit seeds (2016)](https://impfood.mfds.go.kr/CFBBB02F02/getCntntsDetail?cntntsSn=282200) — amygdalin in apricot kernels, do not consume
