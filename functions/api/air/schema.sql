@@ -51,6 +51,17 @@ CREATE INDEX IF NOT EXISTS idx_air_award_cabin_status
 CREATE INDEX IF NOT EXISTS idx_air_award_month
   ON air_award_dates (month, origin, destination, departure_date);
 
+-- ────────────────────────────────────────── 2026-12-10 D1 읽기 한도(5백만 행/일) 재악화 대책
+--   · ORDER BY 를 인덱스 순서로 만족시킨다. 예전 정렬식
+--     `CASE cabin WHEN 'business' THEN 0 ELSE 1 END` 는 표현식이라 인덱스를 못 써서
+--     달 단위 조회가 그 달 전체를 두 번 읽었다(12-09 하루 4.2M 행).
+--   · 등급은 business·first 두 값이고 business < first 라 `cabin ASC` 와 결과 순서가 같다.
+CREATE INDEX IF NOT EXISTS idx_air_award_month_order
+  ON air_award_dates (month, departure_date, origin, destination, cabin);
+
+CREATE INDEX IF NOT EXISTS idx_air_award_route_month_order
+  ON air_award_dates (origin, destination, month, departure_date, cabin);
+
 -- 매니페스트용 월별 집계 — /api/air/manifest 가 전체 표를 GROUP BY 하지 않게 한다.
 --   ingest(POST /api/air/routes)가 그 달 행을 다시 세어 이 표를 갱신한다.
 CREATE TABLE IF NOT EXISTS air_month_summary (
@@ -134,6 +145,11 @@ CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_key
 
 CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requested
   ON air_refresh_queue (requested_at);
+
+-- 끝난 행 집계(status='done'/'failed' AND finished_at >= ?)가 끝난 행 전체(수백~수천)를
+-- 읽지 않게 한다(2026-12-10 — 워커 폴링마다 3~4회 돌던 COUNT).
+CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_status_finished
+  ON air_refresh_queue (status, finished_at);
 
 -- ─────────────────────────────────────────────────────────────────────────
 -- 수집 워커 상태 (2026-11-30)

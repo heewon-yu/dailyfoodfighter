@@ -23,6 +23,14 @@
  *      같은 조회는 D1 에 닿지 않는다 — 자세한 규칙은 ../_lib/air-cache.js 참고.
  *      `?fresh=1` 또는 `_=난수`(수집기 verify)는 캐시를 건너뛰고 D1 을 직접 읽는다.
  *
+ *      정렬은 인덱스 순서 그대로 쓴다(2026-12-10 D1 rows_read 대책).
+ *        ORDER BY … cabin ASC 는 idx_air_award_month_order(month, departure_date, origin,
+ *        destination, cabin)·idx_air_award_route_month_order(origin, destination, month,
+ *        departure_date, cabin)와 같은 순서라, 정렬용 임시 B-TREE 없이 LIMIT 에서 끊긴다.
+ *        예전 `CASE cabin WHEN 'business' THEN 0 ELSE 1 END` 는 표현식이라 인덱스를 못 썼고,
+ *        달 단위 조회가 그 달 전체를 두 번 읽었다(12-09 하루 4.2M 행의 원인).
+ *        등급은 business·first 두 값뿐이고 business < first 라 결과 순서는 같다.
+ *
  * POST /api/air/routes   (Authorization: Bearer $AIR_INGEST_TOKEN)
  *      body: { origin:"ICN", destination:"SIN", month:"2027-05",
  *              collected_at?: "2027-05-01T04:20:00+09:00",
@@ -51,6 +59,12 @@ const READ_LIMIT_DEFAULT = 3000;
 const READ_LIMIT_MAX = 20000;
 const SCOPES_MAX = 50;
 const SCOPES_ROW_LIMIT = 20000;
+
+/* 오래된 행 정리 주기·보관 기간 (2026-12-10 D1 읽기 절감 — runMaintenance 참고) */
+const MAINTENANCE_INTERVAL_MS = 6 * 3600 * 1000;
+const QUEUE_RETENTION_DAYS = 7;
+const INGEST_RUNS_KEEP = 3000;
+let lastMaintenanceAt = 0;
 
 function isoDate(value) {
   const v = String(value || '').trim();
@@ -177,8 +191,7 @@ export async function onRequestGet({ request, env }) {
           db
             .prepare(
               `SELECT * FROM air_award_dates${clause}
-               ORDER BY departure_date ASC, origin ASC, destination ASC,
-                        CASE cabin WHEN 'business' THEN 0 ELSE 1 END
+               ORDER BY departure_date ASC, origin ASC, destination ASC, cabin ASC
                LIMIT ? OFFSET ?`
             )
             .bind(...args, limit + 1, offset)
@@ -254,8 +267,7 @@ function scopedGet(request, env, raw) {
           .prepare(
             `SELECT * FROM air_award_dates
               WHERE ${clause}
-              ORDER BY month ASC, origin ASC, destination ASC, departure_date ASC,
-                       CASE cabin WHEN 'business' THEN 0 ELSE 1 END
+              ORDER BY month ASC, origin ASC, destination ASC, departure_date ASC, cabin ASC
               LIMIT ?`
           )
           .bind(...args, SCOPES_ROW_LIMIT)
@@ -281,35 +293,145 @@ function scopedGet(request, env, raw) {
   });
 }
 
+/** 노선-월 한 개의 행 수·최신 수집 시각·최초 출처 시각.
+ *  (origin, destination, month) 인덱스로 그 노선-월 수십 행만 읽는다. 실패하면 null. */
+async function routeMonthStats(db, program, origin, destination, month) {
+  try {
+    const row = await db
+      .prepare(
+        `SELECT COUNT(*) AS n,
+                MAX(collected_at) AS collected_max,
+                MIN(source_updated_at) AS source_min
+           FROM air_award_dates
+          WHERE program = ? AND origin = ? AND destination = ? AND month = ?`
+      )
+      .bind(program, origin, destination, month)
+      .first();
+    if (!row) return null;
+    return {
+      n: Number.isFinite(row.n) ? row.n : 0,
+      collected_max: row.collected_max || null,
+      source_min: row.source_min || null
+    };
+  } catch (err) {
+    return null;
+  }
+}
+
+/** 그 달 전체를 한 번 세어 집계 한 행을 다시 만든다 — 월 첫 업로드·델타 계산 실패 때만. */
+async function recountMonth(db, month) {
+  await db
+    .prepare(
+      `INSERT INTO air_month_summary (month, total, collected_max, updated_max, source_min)
+       SELECT ?, COUNT(*), MAX(collected_at), MAX(updated_at), MIN(source_updated_at)
+         FROM air_award_dates
+        WHERE month = ?
+       ON CONFLICT(month) DO UPDATE SET
+         total = excluded.total,
+         collected_max = excluded.collected_max,
+         updated_max = excluded.updated_max,
+         source_min = excluded.source_min`
+    )
+    .bind(month, month)
+    .run();
+}
+
 /**
  * /api/air/manifest 가 전체 표(약 8만 행)를 GROUP BY 하지 않도록 월별 집계를 유지한다.
  *  · air_month_summary : 달 1행(total·최신 수집/갱신 시각·최초 출처 시각)
  *  · air_routes         : 노선(출발-도착) 목록
- * 집계 표가 아직 없으면(마이그레이션 전) 조용히 건너뛰고, 매니페스트는 예전 GROUP BY 로 동작한다.
- * 쓰기가 실패해도 업로드 응답은 성공으로 남긴다(집계는 다음 업로드에서 다시 맞춰진다).
+ *
+ * 2026-12-10 (D1 rows_read 일일 한도 초과 대책)
+ *   예전에는 업로드 1건마다 `SELECT COUNT(*) … WHERE month = ?` 로 **그 달 전체**를 다시 셌다.
+ *   하루 230여 업로드 × 그 달 6천여 행 = 약 150만 행/일 — 무료 한도(5백만 행/일)의 30%였고,
+ *   달이 채워질수록 매일 비싸졌다. 지금은 업로드 전/후의 **노선-월 한 개** 행 수 차이만 total 에 더한다.
+ *   (읽기 약 120행/업로드 → 약 3만 행/일)
+ *   집계 표에 그 달 행이 아직 없을 때만 예전 방식으로 한 번 세어 만든다(달에 1회).
+ *   쓰기가 실패해도 업로드 응답은 성공으로 남긴다(집계는 다음 업로드에서 다시 맞춰진다).
  */
-async function refreshManifestSummary(db, origin, destination, month) {
+async function refreshManifestSummary(db, scope) {
+  const { program, origin, destination, month, beforeStats } = scope;
+
   try {
-    await db.batch([
-      db
+    const afterStats = await routeMonthStats(db, program, origin, destination, month);
+    if (!beforeStats || !afterStats) {
+      await recountMonth(db, month);
+    } else {
+      const delta = afterStats.n - beforeStats.n;
+      const nowIso = new Date().toISOString();
+      const updated = await db
         .prepare(
-          `INSERT INTO air_month_summary (month, total, collected_max, updated_max, source_min)
-           SELECT ?, COUNT(*), MAX(collected_at), MAX(updated_at), MIN(source_updated_at)
-             FROM air_award_dates
-            WHERE month = ?
-           ON CONFLICT(month) DO UPDATE SET
-             total = excluded.total,
-             collected_max = excluded.collected_max,
-             updated_max = excluded.updated_max,
-             source_min = excluded.source_min`
+          `UPDATE air_month_summary
+              SET total = MAX(0, total + ?),
+                  collected_max = CASE
+                    WHEN ? IS NULL THEN collected_max
+                    WHEN collected_max IS NULL OR collected_max < ? THEN ?
+                    ELSE collected_max END,
+                  updated_max = ?,
+                  source_min = CASE
+                    WHEN ? IS NULL THEN source_min
+                    WHEN source_min IS NULL OR source_min > ? THEN ?
+                    ELSE source_min END
+            WHERE month = ?`
         )
-        .bind(month, month),
-      db
-        .prepare('INSERT OR IGNORE INTO air_routes (origin, destination) VALUES (?, ?)')
-        .bind(origin, destination)
-    ]);
+        .bind(
+          delta,
+          afterStats.collected_max, afterStats.collected_max, afterStats.collected_max,
+          nowIso,
+          afterStats.source_min, afterStats.source_min, afterStats.source_min,
+          month
+        )
+        .run();
+      /* 그 달 집계 행이 아직 없으면(월 첫 업로드) 이때 한 번 전체를 센다. */
+      if (!updated || !updated.meta || !updated.meta.changes) await recountMonth(db, month);
+    }
+  } catch (err) {
+    try { await recountMonth(db, month); } catch (ignored) { /* 집계 표가 없으면 폴백 경로로 동작한다 */ }
+  }
+
+  try {
+    await db
+      .prepare('INSERT OR IGNORE INTO air_routes (origin, destination) VALUES (?, ?)')
+      .bind(origin, destination)
+      .run();
   } catch (err) {
     /* 집계 표가 없거나 쓰기 한도에 걸린 경우 — 매니페스트는 폴백 경로로 정확히 동작한다. */
+  }
+}
+
+/* ─────────────────────────────── 오래된 행 정리 (2026-12-10 D1 읽기 절감)
+   큐와 갱신 이력 표가 무한히 커지면 COUNT·스캔 비용이 매일 늘어난다(12-08~09 악화의 원인).
+   · air_refresh_queue 의 끝난(done/failed) 행은 7일만 남긴다 — 신선도 12시간·실패 쿨타임 30분,
+     중복 방지(대기/처리 중) 판정에 7일보다 오래된 행은 쓰이지 않는다.
+   · air_ingest_runs 는 최근 3,000건(약 12일)만 남긴다 — /api/air/changes 는 그보다 최근 구간만 본다.
+   업로드(POST)마다 부르지만 6시간에 한 번만 실제로 지운다(삭제할 행이 없으면 0행 읽기). */
+async function runMaintenance(db) {
+  const now = Date.now();
+  if (now - lastMaintenanceAt < MAINTENANCE_INTERVAL_MS) return;
+  lastMaintenanceAt = now;
+
+  try {
+    await db
+      .prepare(
+        `DELETE FROM air_refresh_queue
+          WHERE status IN ('done', 'failed')
+            AND finished_at IS NOT NULL
+            AND finished_at < ?`
+      )
+      .bind(new Date(now - QUEUE_RETENTION_DAYS * 86400000).toISOString())
+      .run();
+  } catch (err) {
+    /* 정리 실패는 업로드에 영향을 주지 않는다 */
+  }
+
+  try {
+    const head = await db.prepare('SELECT MAX(id) AS id FROM air_ingest_runs').first();
+    const maxId = head && Number.isFinite(head.id) ? head.id : 0;
+    if (maxId > INGEST_RUNS_KEEP) {
+      await db.prepare('DELETE FROM air_ingest_runs WHERE id <= ?').bind(maxId - INGEST_RUNS_KEEP).run();
+    }
+  } catch (err) {
+    /* 정리 실패는 업로드에 영향을 주지 않는다 */
   }
 }
 
@@ -444,11 +566,17 @@ export async function onRequestPost({ request, env }) {
       .bind(program, origin, destination, month, rows.length, 0, collectedAt, nowIso, actor)
   );
 
+  /* 월별 집계(air_month_summary)는 이번 노선-월의 '행 수 변화분'만 반영한다.
+     업로드 전/후 행 수를 한 번씩(노선-월 수십 행) 재는 것이라, 예전처럼 업로드마다
+     그 달 전체(6천여 행)를 COUNT(*) 하지 않는다(2026-12-10 D1 rows_read 대책). */
+  const beforeStats = await routeMonthStats(db, program, origin, destination, month);
+
   try {
     const results = await db.batch(statements);
     /* 월별 집계 유지(2026-12-01 D1 읽기 한도 대책) — /api/air/manifest 가 전체 표를 GROUP BY 하지
        않도록 ingest 가 그 달 집계 한 행과 노선 목록만 갱신한다. 표가 아직 없으면 조용히 건너뛴다. */
-    await refreshManifestSummary(db, origin, destination, month);
+    await refreshManifestSummary(db, { program, origin, destination, month, beforeStats });
+    await runMaintenance(db);
     const pruneResult = results[results.length - 2];
     return json(
       {

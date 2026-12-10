@@ -33,7 +33,9 @@ import { iata, isoMonth } from '../../_shared/validation.js';
 
 const DEFAULT_LIMIT = 60;
 const MAX_LIMIT = 400;
-const DEFAULT_SPAN = 2000;
+/* 2026-12-10: 기본 스캔 폭 2000 → 800. 업로드는 하루 230건 남짓이라 800건이면 3일치를 덮고,
+   스냅숏(생성 후 최대 48시간)보다 새로운 변경은 모두 들어온다. */
+const DEFAULT_SPAN = 800;
 const MAX_SPAN = 8000;
 
 function isoStamp(value) {
@@ -88,8 +90,10 @@ export async function onRequestGet({ request, env }) {
         const maxId = head && Number.isFinite(head.max_id) ? head.max_id : 0;
         const windowStart = Math.max(0, maxId - span);
 
-        const where = ['id > ?', 'datetime(collected_at) > datetime(?)'];
-        const args = [windowStart, since];
+        /* id 상한(maxId)을 함께 주면 갱신 이력 표 전체를 훑지 않고 PK 범위(창)만 읽는다.
+           상한이 없으면 SQLite 가 GROUP BY 인덱스를 골라 표 전체(수천 행)를 스캔했다. */
+        const where = ['id > ?', 'id <= ?', 'datetime(collected_at) > datetime(?)'];
+        const args = [windowStart, maxId, since];
         if (origin) {
           where.push('origin = ?');
           args.push(origin);
