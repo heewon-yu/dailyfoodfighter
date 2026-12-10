@@ -122,7 +122,7 @@ NH_DISCOUNT_GROUPS = [
 ] + [
     group("nh_"+cat["key"],cat["key"],"국내 온라인 NH pay 할인 대상 거래 · "+cat["label"],0,baseRate=2)
     for cat in CATEGORIES if cat["key"] not in {"rent","utility","tax","overseas","transit"}
-] + [group("base_transit","transit","교통 분류 중 버스·지하철·택시 및 기타 약관 제외가 아닌 결제",0,baseRate=1)]
+]
 MOVING_PLAY = "MOVING카드 PLAY모드"
 MOVING_LIFE = "MOVING카드 LIFE모드"
 MOVING_GLOBAL = "MOVING카드 GLOBAL모드"

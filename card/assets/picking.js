@@ -288,7 +288,7 @@
   }
 
   function calc(card, spends, ov, cb, priorEligible, eligibleTransit, qualified, transactionDetail) {
-    var monthly = 0, rows = [], total = 0, excluded = 0, groups = {};
+    var monthly = 0, rows = [], total = 0, excluded = 0, groups = {}, subRemaining = {};
     cfg.categories.forEach(function (c) { total += n(spends[c.key]); });
     cfg.categories.forEach(function (c) {
       var spend = n(spends[c.key]), r = card.cats[c.key];
@@ -298,6 +298,11 @@
       var cap = unknownCap ? r.assumedCap : (r.cap == null ? null : r.cap);
       var raw = spend * r.rate / 100;
       var gain = cap == null ? raw : Math.min(raw, cap);
+      if (r.subGroup) {
+        var available = subRemaining[r.subGroup] ?? r.subGroupCap;
+        gain = Math.min(gain, available);
+        subRemaining[r.subGroup] = available - gain;
+      }
       var row = { key: c.key, label: c.label, spend: spend, rate: r.rate, cap: cap, assumed: unknownCap, gain: gain, basis: r.basis };
       rows.push(row);
       if (r.group) {

@@ -25,7 +25,7 @@
 | KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 미착수 |
 | NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 미착수 |
 | NH농협카드 | zgm Easy | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635) | 미착수 |
-| NH농협카드 | zgm 할인카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) | 미착수 |
+| NH농협카드 | zgm 할인카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) | 공식 안내 대조 · 집계 산식 보강(온라인 NH페이 중복 선택 미산정) |
 | NH농협카드 | zgm.play카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467) | 미착수 |
 | NH농협카드 | zgm.streaming카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179) | 미착수 |
 | NH농협카드 | zgm.the pay | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085) | 공식 월 할인 대조 · 온라인 NH페이 최대 보강 |
@@ -83,7 +83,7 @@
 | 우리카드 | 카드의정석2 MILE&POINT | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=MILE%26POINT) | 미착수 |
 | 우리카드 | 카드의정석2 ROUTINE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard25Routine.html) | 공식 정기결제 한도·해외 반기 대조 · 최대 보강, 정액 간편결제 미모델링 |
 | 우리카드 | 카드의정석2 SHOPPING+ | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html) | 공식 4대 PAY·통합 한도 대조 · 최대 보강, 리터제 주유 분리 |
-| 우리카드 | 카드의정석2 SOLID | [대조 출발점](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371) | 미착수 |
+| 우리카드 | 카드의정석2 SOLID | [대조 출발점](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371) | 발급/연회비·기본율 대조 · 정확한 상품설명서 제외표 재확인 필요 |
 | 우리카드 | 카드의정석2 SUPER | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
 | 하나카드 | JADE Classic | [대조 출발점](https://m.hanacard.co.kr/leaflet/14/14955_UNION_20260825.pdf#page=2) | 미착수 |
 | 하나카드 | JADE First | [대조 출발점](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17850) | 미착수 |
@@ -118,10 +118,10 @@
 | 현대카드 | 알파벳카드T | [대조 출발점](https://www.hyundaicard.com/upload/card/%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9CT%20%EC%83%81%ED%92%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_0701.pdf#page=3) | 미착수 |
 | 현대카드 | 에너지플러스 현대카드 | [대조 출발점](https://www.hyundaicard.com/upload/card/%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EC%97%90%EB%84%88%EC%A7%80%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C.pdf) | 미착수 |
 | 현대카드 | 현대카드 Summit | [대조 출발점](https://www.hyundaicard.com/upload/card/260513_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_Summit.pdf#page=4) | 미착수 |
-| 현대카드 | 현대카드 ZERO Up(할인형) | [대조 출발점](https://www.hyundaicard.com/upload/card/%28%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81%29%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20ZERO%20Up%28%ED%95%A0%EC%9D%B8%ED%98%95%29_260616.pdf) | 미착수 |
+| 현대카드 | 현대카드 ZERO Up(할인형) | [대조 출발점](https://www.hyundaicard.com/upload/card/%28%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81%29%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20ZERO%20Up%28%ED%95%A0%EC%9D%B8%ED%98%95%29_260616.pdf) | 공식 안내 대조 · 건당 통신 조건 보강 |
 | 현대카드 | 현대카드 the Purple | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TPE4) | 미착수 |
 | 현대카드 | 현대카드M | [대조 출발점](https://www.hyundaicard.com/upload/card/M%20%EC%83%81%ED%92%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf#page=6) | 미착수 |
-| 현대카드 | 현대카드ZERO Edition3(할인형) | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3) | 미착수 |
+| 현대카드 | 현대카드ZERO Edition3(할인형) | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3) | 공식 안내 대조 · 기존 산식 유지 |
 
 ## 먼저 발견한 차이
 
@@ -178,3 +178,10 @@
 - LIFE: 전월 50만원. 지정 온라인/오프라인 쇼핑 각 10→20%, 각 월 1만P. 의료·학원도 각각 10%, 각 1만P. 관리비·전기·도시가스·통신은 같은 생활요금 1만P를 공유. 주유 10%·제휴 EV 30%는 함께 1만P(충전 포함 입력의 최대 가정); 구독 30% 별도 1만P.
 - PLAY: 전월 50만원. 지정 카페 30→60%, 편의점 10→20% 각 1만P. 온라인 쇼핑·패션·배달 각 10%, 독립 한도 각 1만P. 구독 30% 별도 1만P. 온라인 합계의 최대는 쇼핑·패션 둘 모두에 배분되는 경우.
 - GLOBAL: 무실적 해외 신용결제 2% 월 30만P는 확정층. 지정 국내 8영역은 1→2%·통합 월 3만P. 백화점과 면세를 동일시하던 산식을 제거했다. 항공·여행·면세와 수수료 면제는 입력에서 분리되지 않아 미산정.
+
+### 2026-12-11 06:00 KST: 농협·현대·우리 일반 신용카드 4종
+
+- [NH zgm 할인카드 90010515](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) (심의 2026-C1a-10031): 국내전용 2.7만원, 해외겸용 3만원. 전월 인정액 40만원에서 국내 1%와 해외·온라인 NH페이 2%가 **일 1만·월 통합 4만**. 기본 초과 적립을 막고, 버스·지하철·택시는 실적과 할인 모두 제외. 생활은 관리비/주택용 전기/도시가스 한 영역, 통신·새벽배송·마트·보험·반려동물·정기구독이 별도, 각각 5천원·모두 월 2만원. 생활과 기본은 동일 건 중복 불가, 생활 한도 소진 후 기본 적용, 기본이 더 크면 기본이다. 공개 월 합계는 적격 결제일 분산을 전제하며 기본·생활 합산은 해당 지출의 별도 거래를 가정한다. NH페이와 10% 새벽배송의 결제수단별 배분, 실제 일별 결제 순서는 이번 산식에서 미산정. 생활은 등록월에는 제공하지 않고, 기본만 등록 이후 유예가 있다. 라운지 연 2회는 월 순위에 미포함.
+- [현대 ZERO Up 할인형 ZRUP](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZRUP): 3만원, 국내외 0.8% 무실적·무한도. 지정 온라인몰·대형마트·학원/유치원·주유·이동통신 정기납부 **모두 단일 결제 10만원 이상**일 때만 기본 대신 1.6%. 취소 후 기준, 직접 승인 가맹점 및 세금·공과금·관리비·교통유가증권·등재 제외 거래는 약관을 적용. 월 합계 10만원 이상은 10만원 이상의 적격 건이 있는 경우의 조건부 수치이며 확정 할인으로 쓰지 않는다.
+- [현대 ZERO Edition3 할인형 ZROE3](https://gwww.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3): 국내외겸용·국내전용 1.5만원, 전월실적과 월 한도 없이 적격 국내외 0.8%. 해외 수수료 자체는 할인 대상 아님. 공과금/관리비/세금, 상품권·선불 충전, 고속도로·후불 하이패스·고속버스, 무이자할부 등 제외. 포인트형 1.2% M포인트와 혼동하지 않는다. 긴급할인 상환이나 이벤트는 월 반복 혜택이 아님.
+- [우리 카드의정석2 SOLID 공식 안내](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371): 1.5만원, 적격 국내외 1.2% 무실적·무한도. 일반 카드의정석2의 분기 혜택 및 별도 프로모션을 SOLID 산식에 합산하지 않는다. 같은 SOLID SKU의 상세설명서 제외표를 독립 확인하기 전 기존 제외군을 추가 수정하지 않음.

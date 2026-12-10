@@ -9536,25 +9536,29 @@
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "아파트관리비 자동납부 10%",
+     "basis": "아파트관리비 자동납부 10%(전기·도시가스와 공유 5천)",
      "capAssumed": false,
      "group": "nh-life-all",
-     "groupCap": 20000
+     "groupCap": 20000,
+     "subGroup": "nh-life-bills",
+     "subGroupCap": 5000
     },
     "utility": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "전기·도시가스 자동납부 10%",
+     "basis": "주택용 전기·도시가스 자동납부 10%(수도 제외)",
      "capAssumed": false,
      "group": "nh-life-all",
-     "groupCap": 20000
+     "groupCap": 20000,
+     "subGroup": "nh-life-bills",
+     "subGroupCap": 5000
     },
     "telecom": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "통신 자동납부 10%",
+     "basis": "통신 3사 이동통신 자동납부 10%(TV·인터넷·알뜰폰 제외)",
      "capAssumed": false,
      "group": "nh-life-all",
      "groupCap": 20000
@@ -9563,7 +9567,7 @@
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "새벽배송·오픈마켓 10%",
+     "basis": "쿠팡·컬리·오아시스마켓 새벽배송 대상 10%",
      "capAssumed": false,
      "group": "nh-life-all",
      "groupCap": 20000
@@ -9572,16 +9576,16 @@
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "대형마트 오프라인 10%",
+     "basis": "지정 대형마트 오프라인 10%",
      "capAssumed": false,
      "group": "nh-life-all",
      "groupCap": 20000
     },
     "general": {
      "rate": 10,
-     "cap": 5000,
+     "cap": 10000,
      "assumedCap": null,
-     "basis": "보험·반려동물 10%",
+     "basis": "보험·반려동물 양쪽 적격 결제 시 최대(각 5천)",
      "capAssumed": false,
      "group": "nh-life-all",
      "groupCap": 20000
@@ -9590,53 +9594,158 @@
      "rate": 30,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "디지털구독 30%",
+     "basis": "지정 디지털구독 자동납부 30%",
      "capAssumed": false,
-     "group": null
-    },
-    "overseas": {
-     "rate": 2,
-     "cap": 40000,
-     "assumedCap": null,
-     "basis": "해외 전 가맹점 2%",
-     "capAssumed": false,
-     "group": null
+     "group": "nh-life-all",
+     "groupCap": 20000
     }
    },
    "confCats": {
+    "telecom": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "cafe": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "cvs": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "subscription": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "dining": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "delivery": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "online": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "mart": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "dept": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "fuel": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
+     "capAssumed": false,
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
+    },
     "general": {
      "rate": 1,
-     "cap": 40000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "국내 전 가맹점 1%(일 1만·월 4만)",
+     "basis": "국내 1%·해외 2% 기본 통합 월 4만·일 1만(월 합계는 적격 거래 분산 가정)",
      "capAssumed": false,
-     "group": null
+     "group": "nh-discount-base",
+     "unlimited": true,
+     "groupCap": 40000
     }
    },
    "condExcluded": [],
    "conditionTags": [
     "전월 40만↑",
-    "7개 생활영역",
-    "영역 5천·통합 2만"
+    "기본 통합 4만",
+    "생활 통합 2만"
    ],
-   "conditionSummary": "국내 1% 기본 + 생활 7영역 10~30% · 통합 2만",
+   "conditionSummary": "전월 40만↑ 기본 국내 1%·해외 2% 통합 4만(일 1만), 지정 생활 10~30% 통합 2만",
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 3000.0,
-    "conditionalMaxMonthly": 27666.6666666667,
-    "confirmedRate": 0.1986754966887417,
-    "conditionalRate": 1.8322295805739537,
-    "conditionSummary": "국내 1% 기본 + 생활 7영역 10~30% · 통합 2만",
-    "conditionGap": 24666.6666666667
+    "confirmedMonthly": 11700.0,
+    "conditionalMaxMonthly": 30176.1904761904,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 1.998423210343735,
+    "conditionSummary": "전월 40만↑ 기본 국내 1%·해외 2% 통합 4만(일 1만), 지정 생활 10~30% 통합 2만",
+    "conditionGap": 18476.1904761904
    },
-   "confirmedMonthly": 3000.0,
-   "conditionalMaxMonthly": 27666.6666666667,
-   "confirmedRate": 0.1986754966887417,
-   "conditionalRate": 1.8322295805739537,
-   "conditionGap": 24666.6666666667
+   "confirmedMonthly": 11700.0,
+   "conditionalMaxMonthly": 30176.1904761904,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 1.998423210343735,
+   "conditionGap": 18476.1904761904
   },
   {
    "discoveryRank": 33,
@@ -16794,7 +16903,8 @@
      "basis": "네이버플러스·쿠팡·SSG·G마켓 공식 결제 건당 10만↑",
      "capAssumed": false,
      "group": null,
-     "minimumSpend": 100000
+     "minimumSpend": 100000,
+     "unlimited": true
     },
     "mart": {
      "rate": 1.6,
@@ -16803,7 +16913,8 @@
      "basis": "이마트·하나로·롯데마트 현장 건당 10만↑",
      "capAssumed": false,
      "group": null,
-     "minimumSpend": 100000
+     "minimumSpend": 100000,
+     "unlimited": true
     },
     "fuel": {
      "rate": 1.6,
@@ -16812,15 +16923,18 @@
      "basis": "등록 주유 업종 건당 10만↑",
      "capAssumed": false,
      "group": null,
-     "minimumSpend": 100000
+     "minimumSpend": 100000,
+     "unlimited": true
     },
     "telecom": {
      "rate": 1.6,
      "cap": null,
      "assumedCap": null,
-     "basis": "SKT·KT·LG U+ 정기결제",
+     "basis": "SKT·KT·LG U+ 이동통신 정기결제 건당 10만↑",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 100000,
+     "unlimited": true
     },
     "general": {
      "rate": 1.6,
@@ -16829,7 +16943,8 @@
      "basis": "등록 학원·유치원 건당 10만↑",
      "capAssumed": false,
      "group": null,
-     "minimumSpend": 100000
+     "minimumSpend": 100000,
+     "unlimited": true
     }
    },
    "confCats": {},
@@ -16845,17 +16960,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 9360.0,
-    "conditionalMaxMonthly": 16000.0,
+    "conditionalMaxMonthly": 15360.0,
     "confirmedRate": 0.6198675496688743,
-    "conditionalRate": 1.0596026490066226,
+    "conditionalRate": 1.0172185430463576,
     "conditionSummary": "지정 5개 영역 건당 10만원↑ 1.6% · 그 외 0.8%",
-    "conditionGap": 6640.0
+    "conditionGap": 6000.0
    },
    "confirmedMonthly": 9360.0,
-   "conditionalMaxMonthly": 16000.0,
+   "conditionalMaxMonthly": 15360.0,
    "confirmedRate": 0.6198675496688743,
-   "conditionalRate": 1.0596026490066226,
-   "conditionGap": 6640.0
+   "conditionalRate": 1.0172185430463576,
+   "conditionGap": 6000.0
   },
   {
    "discoveryRank": 86,
