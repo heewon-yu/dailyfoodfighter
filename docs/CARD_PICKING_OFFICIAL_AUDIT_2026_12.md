@@ -78,11 +78,11 @@
 | 우리카드 | ALL 우리카드 Premium | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=ALL%20Premium) | 미착수 |
 | 우리카드 | THE SHOPPER | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=SHOPPER) | 미착수 |
 | 우리카드 | the OPUS silver | [공식 상품](https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html) | 지정 쇼핑·해외 적립 산식 보강 · 기타 지정 업종 미식별 |
-| 우리카드 | 카드의정석 EVERY MILE SKYPASS | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardEveryMileSkypass.html) | 미착수 |
-| 우리카드 | 카드의정석2 7CORE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard7Core.html) | 미착수 |
+| 우리카드 | 카드의정석 EVERY MILE SKYPASS | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardEveryMileSkypass.html) | 공식 기본·해외 마일 및 반올림 대조 · 최대 적립 보강 |
+| 우리카드 | 카드의정석2 7CORE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard7Core.html) | 공식 7영역·전월 한도 대조 · 건당 기준과 최대 보강 |
 | 우리카드 | 카드의정석2 MILE&POINT | [대조 출발점](https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=MILE%26POINT) | 미착수 |
-| 우리카드 | 카드의정석2 ROUTINE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard25Routine.html) | 미착수 |
-| 우리카드 | 카드의정석2 SHOPPING+ | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html) | 미착수 |
+| 우리카드 | 카드의정석2 ROUTINE | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard25Routine.html) | 공식 정기결제 한도·해외 반기 대조 · 최대 보강, 정액 간편결제 미모델링 |
+| 우리카드 | 카드의정석2 SHOPPING+ | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html) | 공식 4대 PAY·통합 한도 대조 · 최대 보강, 리터제 주유 분리 |
 | 우리카드 | 카드의정석2 SOLID | [대조 출발점](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371) | 미착수 |
 | 우리카드 | 카드의정석2 SUPER | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
 | 하나카드 | JADE Classic | [대조 출발점](https://m.hanacard.co.kr/leaflet/14/14955_UNION_20260825.pdf#page=2) | 미착수 |
@@ -155,3 +155,11 @@
 - [IBK I-ALL 0001/338](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000): BC 14,000원/마스터 15,000원. ALL 0.5% 무실적·무한도이나 LIVING·MEMBERSHIP 대상 가맹점은 제외된다. 전월 50만원 이상 시 각각 1%·5%; 최근 3개월 매월 50만원 이상 시 1.5%·7%, 일반과 우대 중복 없음. 전월 50/70/100만원 시 특별 영역 합산 한도 2/3/4만원. 주유·충전 인정액 합산 50만원(우대 할인 7,500원). 구분 불가 혼합 카테고리는 확정 0.5%에서 빼고, 적격 거래 조건을 충족하는 비교 최대값에만 반영했다. 반려동물·택시는 별도 미식별. 세금·공과금·관리비·교육비·선불·무이자할부 등 거래 단위 제한과 초기 우대 기간은 공식 안내 기준.
 - [KB WE:SH Travel 09561](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561&mainCC=a): 실물 25,000원/모바일 19,000원. 전월 국내 30·70·120만원 시 일상 통합 월 1·2·3만원(건당 할인 1만원), 지정 KB Pay 10%. 단일 건일 수 있는 입력에서 거래 수를 알 수 없으므로 최대액은 적격 거래가 나뉘는 경우. 영화·철도·버스의 일반 소비 매핑과 백화점→면세점 매핑을 제거했다. 지정 온라인 항공/면세 5%(월 2만/연 8만), KB손해보험 여행자보험 10%, 영화는 입력상 별도 식별하지 않는다. 해외 수수료·환율·라운지와 첫 달 완화 조건은 월 순위에 포함하지 않는다. 할인 이용건(여행자보험 제외)과 해외 사용액은 전월 국내 실적에 포함되지 않는다.
 - 삼성 iD GLOBAL 상세 상품 화면과 공식 추천 안내 재조회. 공식 공개 텍스트에서 2%와 5%의 비중복 및 초기·세부 한도에 필요한 모든 문구를 확보하지 못해 산식 보강을 보류했다. 제3자 표만으로 확정하지 않는다.
+
+
+### 2026-12-10 KST 저녁: 우리카드 4장 공식 대조
+
+- [EVERY MILE SKYPASS](https://m.wooricard.com/ai-data/cardDetail_standardEveryMileSkypass.html): Mastercard 본인 3.9만원, 적립은 실적 없음. 월 적격 국내외 1천원당 1마일 무한도, 적격 해외 1마일 추가(가족 합산 월 1천), 기본/추가 독립 합산 후 각각 반올림. 아파트관리비·공과금·무이자할부·상품권/충전 등 제외; 국내 PG 결제는 해외 아님. 수수료 면제·라운지(국내 실적 50만원)는 월 적립 밖.
+- [7CORE](https://m.wooricard.com/ai-data/cardDetail_standard7Core.html): 7영역 10%, 전월 국내 인정 실적 50/100/200만원 → 영역당 4/6/12천원. 최대 8.4만원. 공식 온라인몰·마트·배달앱은 건당 2만원 이상. 교육/병원은 일반 지출의 일부로 배분 가정, 나머지 오프라인·지정 가맹점/결제형태 조건도 사용자 집계에서 구분 불가. 할인받은 결제 전체와 해외, 무이자할부, 상품권·세금 등은 전월실적 제외.
+- [ROUTINE](https://m.wooricard.com/ai-data/cardDetail_standard25Routine.html): 실물 2.8만원, 모바일 2.2만원. 국내외 전월 인정액 50/100만원에서 6영역 한도 각 5천/1만원(합 3만/6만). 관리비·전기·가스가 한 영역, 지정 통신 1건 및 교육·도서·렌탈 15%, 지정 디지털구독·멤버십 30%. 해외 1.5%는 전월 50만원 및 해당 반기 잔여 6만원 가정의 최대이며, 해외 구독과 중복 금지. 3대 간편결제 건당 5만원 이상 1천원·통합 3회는 입력에서 따로 정산하지 않음. 공과금·보험·세금 등의 실적 제외와 관리비 실적 인정은 구분.
+- [SHOPPING+](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html): 국내/UnionPay 1만원, Visa/Mastercard 1.2만원. 전월 국내 30/70/120만원에서 온라인 4/8/16천원, 오프라인 6/12/24천원 공유한도. 온라인 10% 또는 온라인 삼성페이/네이버페이/카카오페이/PAYCO 15%로 같은 한도 공유. 대상 거래 건당 5만원까지만 할인하여 집계 상한은 적격 분할 결제 가정. 커피는 월 5천원·건당 결제액 1천원까지만 10%. 지정 주말 주유는 GS칼텍스 공시가와 결제 이력 필요(리터당 60원, 이용액 건당 10만·월 30만원), 고정 유가 추정 제거. 체크 매출·이벤트 제외.

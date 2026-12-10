@@ -11986,42 +11986,45 @@
    "benefitStatus": "verified_no_base",
    "condCats": {
     "online": {
-     "rate": 10,
-     "cap": 4000,
+     "rate": 15,
+     "cap": 16000,
      "assumedCap": null,
-     "basis": "온라인 쇼핑 10%(건당 5만까지·4대 PAY 15%)",
+     "basis": "4대 PAY 대상 온라인 15%, 건당 5만원 단위로 나눠 결제 가정",
      "capAssumed": false,
      "group": null
     },
     "mart": {
      "rate": 10,
-     "cap": 6000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "오프라인 쇼핑 10%(백화점·할인점·슈퍼·편의점)",
+     "basis": "지정 마트·창고형 매장·슈퍼 10%, 건당 5만원까지",
      "capAssumed": false,
-     "group": null
+     "group": "woori-shop-offline",
+     "groupCap": 24000
     },
     "dept": {
      "rate": 10,
-     "cap": 6000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "백화점·프리미엄아울렛 10%",
+     "basis": "지정 백화점·아울렛 10%, 건당 5만원까지",
      "capAssumed": false,
-     "group": null
+     "group": "woori-shop-offline",
+     "groupCap": 24000
+    },
+    "cvs": {
+     "rate": 10,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 편의점 10%, 건당 5만원까지",
+     "capAssumed": false,
+     "group": "woori-shop-offline",
+     "groupCap": 24000
     },
     "cafe": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "스타벅스·폴바셋 10%(건당 1천까지)",
-     "capAssumed": false,
-     "group": null
-    },
-    "fuel": {
-     "rate": 3.5,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "주말 주유 리터당 60원(1,700원/L 가정)",
+     "basis": "스타벅스·폴바셋 10%, 건당 결제액 1천원까지·월 5천원",
      "capAssumed": false,
      "group": null
     }
@@ -12029,28 +12032,28 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "건당 5만↑",
-    "3구간 한도",
-    "4대 PAY 추가"
+    "건당 5만원까지",
+    "최대 전월 120만↑",
+    "온라인 4대 PAY"
    ],
-   "conditionSummary": "온라인·오프라인 쇼핀 10%(PAY 15%) · 4천/6천",
+   "conditionSummary": "전월 120만↑ 온라인 4대 PAY 15%(월 1.6만원)·지정 오프라인 10%(공유 월 2.4만원)",
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 19000.0,
+    "conditionalMaxMonthly": 37000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.2582781456953642,
-    "conditionSummary": "온라인·오프라인 쇼핀 10%(PAY 15%) · 4천/6천",
-    "conditionGap": 19000.0
+    "conditionalRate": 2.4503311258278146,
+    "conditionSummary": "전월 120만↑ 온라인 4대 PAY 15%(월 1.6만원)·지정 오프라인 10%(공유 월 2.4만원)",
+    "conditionGap": 37000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 19000.0,
+   "conditionalMaxMonthly": 37000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.2582781456953642,
-   "conditionGap": 19000.0
+   "conditionalRate": 2.4503311258278146,
+   "conditionGap": 37000.0
   },
   {
    "discoveryRank": 51,
@@ -12352,58 +12355,51 @@
    "condCats": {
     "rent": {
      "rate": 15,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
      "basis": "아파트관리비 자동납부 15%",
      "capAssumed": false,
-     "group": null
+     "group": "routine-life",
+     "groupCap": 10000
     },
     "utility": {
      "rate": 15,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "전기·도시가스 자동납부 15%",
+     "basis": "전기·도시가스 자동납부 15%(관리비와 같은 한도)",
      "capAssumed": false,
-     "group": null
+     "group": "routine-life",
+     "groupCap": 10000
     },
     "telecom": {
      "rate": 15,
-     "cap": 5000,
+     "cap": 10000,
      "assumedCap": null,
-     "basis": "휴대전화 자동납부 15%(월 1회)",
+     "basis": "지정 휴대전화 자동납부 15%(월 1건, 합계를 한 건으로 가정)",
      "capAssumed": false,
      "group": null
     },
     "subscription": {
      "rate": 30,
-     "cap": 5000,
+     "cap": 20000,
      "assumedCap": null,
-     "basis": "디지털구독·멤버십 30%",
+     "basis": "디지털구독·멤버십 30%(두 독립 영역 각 1만원에 나눠 결제 가정)",
      "capAssumed": false,
      "group": null
     },
     "general": {
      "rate": 15,
-     "cap": 5000,
+     "cap": 20000,
      "assumedCap": null,
-     "basis": "학원·학습지·렌탈 15%",
+     "basis": "교육·도서와 지정 렌탈 15%(두 독립 영역 각 1만원에 사용 가정)",
      "capAssumed": false,
      "group": null
-    },
-    "online": {
-     "rate": 0,
-     "cap": 3000,
-     "assumedCap": null,
-     "basis": "간편결제 건당 5만↑ 1,000원(월 3회)",
-     "capAssumed": false,
-     "group": "routine-pay",
-     "groupCap": 3000
     },
     "overseas": {
      "rate": 1.5,
      "cap": 60000,
      "assumedCap": null,
-     "basis": "해외 1.5%(반기 6만 한도)",
+     "basis": "적격 해외 결제 1.5%(반기 잔여 한도 6만원 가정, 구독 입력과 중복 제외)",
      "capAssumed": false,
      "group": null
     }
@@ -12411,28 +12407,28 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "전월 50만↑",
+    "최대 전월 100만↑",
     "정기결제만",
-    "영역별 5천"
+    "해외 반기 한도"
    ],
-   "conditionSummary": "관리비·통신·교육·구독 정기결제 15~30% · 영역별 5천",
+   "conditionSummary": "전월 100만↑ 정기결제 15~30%, 영역별 1만원 · 해외 1.5%는 반기 잔여 6만원 가정",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 25000.0,
+    "conditionalMaxMonthly": 49000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.6556291390728477,
-    "conditionSummary": "관리비·통신·교육·구독 정기결제 15~30% · 영역별 5천",
-    "conditionGap": 25000.0
+    "conditionalRate": 3.245033112582781,
+    "conditionSummary": "전월 100만↑ 정기결제 15~30%, 영역별 1만원 · 해외 1.5%는 반기 잔여 6만원 가정",
+    "conditionGap": 49000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 25000.0,
+   "conditionalMaxMonthly": 49000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.6556291390728477,
-   "conditionGap": 25000.0
+   "conditionalRate": 3.245033112582781,
+   "conditionGap": 49000.0
   },
   {
    "discoveryRank": 55,
@@ -12483,8 +12479,17 @@
    "condCats": {},
    "confCats": {},
    "condExcluded": [],
-   "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionTags": [
+    "해외 1천원당 1마일 추가",
+    "월 추가 1천 마일"
+   ],
+   "conditionSummary": "기본 1천원당 1마일 · 적격 해외 결제는 추가 1마일(월 1천 마일)",
+   "maximumMileage": {
+    "keys": [
+     "overseas"
+    ],
+    "capMiles": 1000
+   },
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -12495,7 +12500,7 @@
     "conditionalMaxMonthly": 11700,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
+    "conditionSummary": "기본 1천원당 1마일 · 적격 해외 결제는 추가 1마일(월 1천 마일)",
     "conditionGap": 0
    },
    "confirmedMonthly": 11700,
@@ -18576,49 +18581,52 @@
    "condCats": {
     "online": {
      "rate": 10,
-     "cap": 4000,
+     "cap": 12000,
      "assumedCap": null,
-     "basis": "지정 온라인몰 10%(건당 2만↑)",
+     "basis": "지정 온라인몰 공식몰 10%(건당 2만↑)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "mart": {
      "rate": 10,
-     "cap": 4000,
+     "cap": 12000,
      "assumedCap": null,
-     "basis": "지정 대형마트 10%(건당 2만↑)",
+     "basis": "지정 대형마트 오프라인 10%(건당 2만↑)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "delivery": {
      "rate": 10,
-     "cap": 4000,
+     "cap": 12000,
      "assumedCap": null,
-     "basis": "배달앱 10%(건당 2만↑)",
+     "basis": "대상 배달앱 내 음식 결제 10%(건당 2만↑)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "cafe": {
      "rate": 10,
-     "cap": 4000,
+     "cap": 12000,
      "assumedCap": null,
-     "basis": "지정 커피 10%",
+     "basis": "지정 커피 매장·공식앱 대상결제 10%",
      "capAssumed": false,
      "group": null
     },
     "general": {
      "rate": 10,
-     "cap": 4000,
+     "cap": 24000,
      "assumedCap": null,
-     "basis": "학원·서점·병원 10%",
+     "basis": "지정 교육과 병원 10%(각 1.2만원, 두 업종에 나눠 사용 가정)",
      "capAssumed": false,
      "group": null
     },
     "fuel": {
      "rate": 10,
-     "cap": 4000,
+     "cap": 12000,
      "assumedCap": null,
-     "basis": "지정 주유 10%",
+     "basis": "지정 주유소 휘발유·경유·등유 10%",
      "capAssumed": false,
      "group": null
     }
@@ -18626,28 +18634,28 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "건당 2만↑",
-    "7영역 분산",
-    "영역별 4천"
+    "지정 7영역",
+    "쇼핑·마트·배달 건당 2만↑",
+    "최대 전월 200만↑"
    ],
-   "conditionSummary": "7대 영역 10% · 영역별 4천(최대 2.8만)",
+   "conditionSummary": "전월 200만↑ 지정 7영역 10%, 각 1.2만원·최대 8.4만원 · 업종 조건 충족 가정",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 24000.0,
+    "conditionalMaxMonthly": 69000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.5894039735099337,
-    "conditionSummary": "7대 영역 10% · 영역별 4천(최대 2.8만)",
-    "conditionGap": 24000.0
+    "conditionalRate": 4.56953642384106,
+    "conditionSummary": "전월 200만↑ 지정 7영역 10%, 각 1.2만원·최대 8.4만원 · 업종 조건 충족 가정",
+    "conditionGap": 69000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 24000.0,
+   "conditionalMaxMonthly": 69000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.5894039735099337,
-   "conditionGap": 24000.0
+   "conditionalRate": 4.56953642384106,
+   "conditionGap": 69000.0
   },
   {
    "name": "모두의카드 삼성카드",
