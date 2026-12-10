@@ -81,7 +81,7 @@ function boolInt(value) {
   return value === true || value === 1 || value === '1' || value === 'true' ? 1 : 0;
 }
 
-function rowToItem(row) {
+function rowToItem(row, checkedAt = null) {
   return {
     program: row.program,
     origin: row.origin,
@@ -97,9 +97,96 @@ function rowToItem(row) {
     availability_type: row.availability_type || null,
     source: row.source || null,
     source_updated_at: row.source_updated_at || null,
-    collected_at: row.collected_at,
+    collected_at: checkedAt || row.collected_at,
     updated_at: row.updated_at
   };
+}
+
+const COMPLETE_SCOPE_ACTOR_PREFIX = 'full-scope:';
+
+/**
+ * 내용이 바뀌지 않은 좌석 행의 collected_at 을 다시 쓰지 않고도, 완전 조회가 성공한
+ * 노선·월의 최신 확인 시각을 응답에 겹쳐 준다. partial/legacy ingest run 은 제외한다.
+ */
+async function latestCompleteChecks(db, scopes, program = PROGRAM_DEFAULT) {
+  if (!scopes.length) return new Map();
+  const clause = scopes.map(() => '(origin = ? AND destination = ? AND month = ?)').join(' OR ');
+  const args = [];
+  for (const scope of scopes) args.push(scope.origin, scope.destination, scope.month);
+  try {
+    const { results } = await db
+      .prepare(
+        `SELECT origin, destination, month, MAX(collected_at) AS collected_at
+           FROM air_ingest_runs
+          WHERE program = ? AND actor LIKE ? AND (${clause})
+          GROUP BY origin, destination, month`
+      )
+      .bind(program, `${COMPLETE_SCOPE_ACTOR_PREFIX}%`, ...args)
+      .all();
+    return new Map((results || []).map(row => [
+      `${row.origin}-${row.destination}-${row.month}`,
+      row.collected_at || null
+    ]));
+  } catch (err) {
+    return new Map();
+  }
+}
+
+function daysInMonth(month) {
+  const [year, value] = month.split('-').map(Number);
+  return new Date(Date.UTC(year, value, 0)).getUTCDate();
+}
+
+/** 완전 조회 표식은 현재 KST 기준 남은 날짜가 두 등급 모두 있을 때만 인정한다. */
+function completeScopeCoverage(rows, month, now = Date.now()) {
+  const today = new Date(now + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const todayMonth = today.slice(0, 7);
+  if (month < todayMonth) return false;
+  const firstDay = month === todayMonth ? Number(today.slice(8, 10)) : 1;
+  const expected = new Set();
+  for (let day = firstDay; day <= daysInMonth(month); day += 1) {
+    const date = `${month}-${String(day).padStart(2, '0')}`;
+    for (const cabin of CABINS) expected.add(`${date}|${cabin}`);
+  }
+  const actual = new Set(rows.map(row => `${row.departure_date}|${row.cabin}`));
+  return actual.size === rows.length && actual.size === expected.size && [...expected].every(key => actual.has(key));
+}
+
+const CONTENT_FIELDS = [
+  'status',
+  'seat_count',
+  'points',
+  'first_combined',
+  'operating_status',
+  'availability_type',
+  'source'
+];
+
+function sameSeatContent(stored, incoming) {
+  return CONTENT_FIELDS.every(field => (stored[field] ?? null) === (incoming[field] ?? null));
+}
+
+/** 노선·월을 한 번 읽어 실제 내용이 달라진 행만 UPSERT 대상으로 남긴다. */
+async function changedSeatRows(db, rows, program, origin, destination, month) {
+  try {
+    const { results } = await db
+      .prepare(
+        `SELECT departure_date, cabin, status, seat_count, points, first_combined,
+                operating_status, availability_type, source
+           FROM air_award_dates
+          WHERE program = ? AND origin = ? AND destination = ? AND month = ?`
+      )
+      .bind(program, origin, destination, month)
+      .all();
+    const stored = new Map((results || []).map(row => [`${row.departure_date}|${row.cabin}`, row]));
+    return rows.filter(row => {
+      const current = stored.get(`${row.departure_date}|${row.cabin}`);
+      return !current || !sameSeatContent(current, row);
+    });
+  } catch (err) {
+    // 읽기 실패 시에도 누락을 만들지 않는다. SQL WHERE 가 동일 행의 쓰기를 다시 막는다.
+    return rows;
+  }
 }
 
 export async function onRequestGet({ request, env }) {
@@ -204,7 +291,21 @@ export async function onRequestGet({ request, env }) {
         const [page, countRow] = await Promise.all(queries);
         const fetched = (page && page.results) || [];
         const hasMore = fetched.length > limit;
-        const items = (hasMore ? fetched.slice(0, limit) : fetched).map(rowToItem);
+        let checkedAt = null;
+        if (origin && destination && month) {
+          const normalizedOrigin = iata(origin);
+          const normalizedDestination = iata(destination);
+          const normalizedMonth = isoMonth(month);
+          const normalizedProgram = program ? String(program).trim().toUpperCase() : PROGRAM_DEFAULT;
+          const checks = await latestCompleteChecks(db, [{
+            origin: normalizedOrigin,
+            destination: normalizedDestination,
+            month: normalizedMonth
+          }], normalizedProgram);
+          checkedAt = checks.get(`${normalizedOrigin}-${normalizedDestination}-${normalizedMonth}`) || null;
+        }
+        const items = (hasMore ? fetched.slice(0, limit) : fetched)
+          .map(row => rowToItem(row, checkedAt));
 
         return json(
           {
@@ -273,7 +374,11 @@ function scopedGet(request, env, raw) {
           .bind(...args, SCOPES_ROW_LIMIT)
           .all();
 
-        const items = (results || []).map(rowToItem);
+        const checks = await latestCompleteChecks(db, scopes);
+        const items = (results || []).map(row => rowToItem(
+          row,
+          checks.get(`${row.origin}-${row.destination}-${row.month}`) || null
+        ));
         return json(
           {
             ok: true,
@@ -507,6 +612,16 @@ export async function onRequestPost({ request, env }) {
   const db = env.AIR_DB;
   if (!db) return json({ ok: false, error: 'database_unavailable' }, 503);
 
+  const completeRequested = body.coverage === 'full_month';
+  const coverageComplete = completeRequested && completeScopeCoverage(rows, month);
+  if (completeRequested && !coverageComplete) {
+    return json({
+      ok: false,
+      error: 'incomplete_scope',
+      detail: 'full_month_requires_all_remaining_dates_and_cabins'
+    }, 400);
+  }
+
   const insertSql = `INSERT INTO air_award_dates
       (program, origin, destination, departure_date, month, cabin, status, seat_count, points,
        first_combined, operating_status, availability_type, source, source_updated_at,
@@ -523,11 +638,19 @@ export async function onRequestPost({ request, env }) {
       source = excluded.source,
       source_updated_at = excluded.source_updated_at,
       collected_at = excluded.collected_at,
-      updated_at = excluded.updated_at`;
+      updated_at = excluded.updated_at
+    WHERE air_award_dates.status IS NOT excluded.status
+       OR air_award_dates.seat_count IS NOT excluded.seat_count
+       OR air_award_dates.points IS NOT excluded.points
+       OR air_award_dates.first_combined IS NOT excluded.first_combined
+       OR air_award_dates.operating_status IS NOT excluded.operating_status
+       OR air_award_dates.availability_type IS NOT excluded.availability_type
+       OR air_award_dates.source IS NOT excluded.source`;
 
   const dates = [...new Set(rows.map(r => r.departure_date))];  const collectedAt = rows[0].collected_at;
 
-  const statements = rows.map(r =>
+  const rowsToWrite = await changedSeatRows(db, rows, program, origin, destination, month);
+  const statements = rowsToWrite.map(r =>
     db
       .prepare(insertSql)
       .bind(
@@ -550,11 +673,13 @@ export async function onRequestPost({ request, env }) {
       )
   );
 
-  // 같은 노선-월 안에서, 이번에 오지 않은 출발일 행만 정리한다(범위 밖은 손대지 않음).
-  const pruneSql = `DELETE FROM air_award_dates
-     WHERE program = ? AND origin = ? AND destination = ? AND month = ?
-       AND departure_date NOT IN (${dates.map(() => '?').join(',')})`;
-  statements.push(db.prepare(pruneSql).bind(program, origin, destination, month, ...dates));
+  // 완전 조회가 검증된 요청만 누락 날짜를 정리한다. 부분/legacy 요청은 기존 날짜를 보호한다.
+  if (coverageComplete) {
+    const pruneSql = `DELETE FROM air_award_dates
+       WHERE program = ? AND origin = ? AND destination = ? AND month = ?
+         AND departure_date NOT IN (${dates.map(() => '?').join(',')})`;
+    statements.push(db.prepare(pruneSql).bind(program, origin, destination, month, ...dates));
+  }
 
   statements.push(
     db
@@ -563,7 +688,17 @@ export async function onRequestPost({ request, env }) {
            (program, origin, destination, month, upserted, pruned, collected_at, received_at, actor)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
-      .bind(program, origin, destination, month, rows.length, 0, collectedAt, nowIso, actor)
+      .bind(
+        program,
+        origin,
+        destination,
+        month,
+        rowsToWrite.length,
+        0,
+        collectedAt,
+        nowIso,
+        coverageComplete ? `${COMPLETE_SCOPE_ACTOR_PREFIX}${actor}`.slice(0, 120) : actor
+      )
   );
 
   /* 월별 집계(air_month_summary)는 이번 노선-월의 '행 수 변화분'만 반영한다.
@@ -573,18 +708,25 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const results = await db.batch(statements);
+    const changedRows = results.slice(0, rowsToWrite.length)
+      .reduce((total, result) => total + Number(result?.meta?.changes || 0), 0);
+    const pruneResult = coverageComplete ? results[rowsToWrite.length] : null;
+    const pruned = Number(pruneResult?.meta?.changes || 0);
     /* 월별 집계 유지(2026-12-01 D1 읽기 한도 대책) — /api/air/manifest 가 전체 표를 GROUP BY 하지
        않도록 ingest 가 그 달 집계 한 행과 노선 목록만 갱신한다. 표가 아직 없으면 조용히 건너뛴다. */
-    await refreshManifestSummary(db, { program, origin, destination, month, beforeStats });
+    if (changedRows || pruned) {
+      await refreshManifestSummary(db, { program, origin, destination, month, beforeStats });
+    }
     await runMaintenance(db);
-    const pruneResult = results[results.length - 2];
     return json(
       {
         ok: true,
         source: 'd1',
         scope: { program, origin, destination, month },
-        upserted: rows.length,
-        pruned: (pruneResult && pruneResult.meta && pruneResult.meta.changes) || 0,
+        upserted: changedRows,
+        unchanged: rows.length - changedRows,
+        pruned,
+        coverage_complete: coverageComplete,
         collected_at: collectedAt,
         updated_at: nowIso
       },

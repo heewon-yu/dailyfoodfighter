@@ -86,7 +86,7 @@ async function main() {
 
   /* 1) 월 첫 업로드 — 집계 행을 전체 COUNT 로 만든다 */
   d1.resetStats();
-  const first = await upload('ICN', 'GUM', month, [`${month}-03`, `${month}-04`]);
+  const first = await upload('AAA', 'BBB', month, [`${month}-03`, `${month}-04`]);
   ok(first.ok === true && first.upserted === 4, '첫 업로드 성공', first);
   const afterFirst = monthTotal(d1, month);
   ok(afterFirst !== null, '첫 업로드가 집계 행을 만든다');
@@ -97,7 +97,7 @@ async function main() {
   /* 2) 두 번째 업로드 — 다른 노선-월 추가(델타 +) */
   d1.resetStats();
   const dates = Array.from({ length: 10 }, (_, i) => `${month}-${String(10 + i).padStart(2, '0')}`);
-  const second = await upload('ICN', 'DAD', month, dates);
+  const second = await upload('AAA', 'CCC', month, dates);
   ok(second.ok === true, '두 번째 업로드 성공', second);
   const afterSecond = monthTotal(d1, month);
   ok(afterSecond.total === actualCount(d1, month), '두 번째 업로드 후 total == 실제 행 수',
@@ -106,16 +106,16 @@ async function main() {
   ok(secondRead <= monthRows, '업로드 1회 읽기가 그 달 전체(COUNT)보다 작다',
     { secondRead, monthRows });
 
-  /* 3) 같은 노선-월을 더 적은 날짜로 다시 올림(prune) — 델타 − */
-  const third = await upload('ICN', 'DAD', month, [`${month}-10`, `${month}-11`]);
+  /* 3) 부분 요청은 기존 날짜를 지우지 않는다 — 누락 날짜 보호 */
+  const third = await upload('AAA', 'CCC', month, [`${month}-10`, `${month}-11`]);
   ok(third.ok === true, '세 번째 업로드 성공', third);
   const afterThird = monthTotal(d1, month);
-  ok(afterThird.total === actualCount(d1, month), 'prune 후에도 total == 실제 행 수',
+  ok(afterThird.total === actualCount(d1, month), '부분 재처리 후에도 total == 실제 행 수',
     { total: afterThird.total, actual: actualCount(d1, month) });
 
   /* 4) 여러 번 반복해도 누적 오차가 없다 */
   for (let i = 0; i < 5; i += 1) {
-    await upload('ICN', 'GUM', month, [`${month}-03`, `${month}-04`, `${month}-05`]);
+    await upload('AAA', 'BBB', month, [`${month}-03`, `${month}-04`, `${month}-05`]);
   }
   const afterLoop = monthTotal(d1, month);
   ok(afterLoop.total === actualCount(d1, month), '반복 업로드 후에도 total == 실제 행 수',

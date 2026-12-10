@@ -22,12 +22,21 @@ export async function routeMonthFreshness(db, program, origin, destination, mont
   const observed = await db.prepare(`SELECT COUNT(*) AS n, MAX(collected_at) AS latest
     FROM air_award_dates WHERE program = ? AND origin = ? AND destination = ? AND month = ?`)
     .bind(program, origin, destination, month).first();
+  let ingested = null;
+  try {
+    ingested = await db.prepare(`SELECT MAX(collected_at) AS latest FROM air_ingest_runs
+      WHERE program = ? AND origin = ? AND destination = ? AND month = ?
+        AND actor LIKE 'full-scope:%'`)
+      .bind(program, origin, destination, month).first();
+  } catch (err) {
+    /* 이전 스키마/일시 장애에서는 좌석 행·큐 성공 시각만 사용한다. */
+  }
   const checked = await db.prepare(`SELECT MAX(finished_at) AS latest FROM air_refresh_queue
     WHERE origin = ? AND destination = ? AND month = ? AND status = 'done'
       AND COALESCE(note, '') NOT LIKE 'skipped_fresh%'`)
     .bind(origin, destination, month).first();
   let latest = null;
-  for (const value of [observed?.latest, checked?.latest]) {
+  for (const value of [observed?.latest, ingested?.latest, checked?.latest]) {
     const at = value ? Date.parse(String(value)) : NaN;
     if (Number.isFinite(at) && (latest === null || at > Date.parse(latest))) latest = String(value);
   }

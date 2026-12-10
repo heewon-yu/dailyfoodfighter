@@ -215,13 +215,12 @@ async function main() {
 
   const afterPost = await callRoutes(env, `origin=ICN&destination=ORD&month=${month}&limit=20000`);
   ok(afterPost.cache === 'MISS', '업로드 직후 세대가 바뀌어 캐시 MISS', afterPost.cache);
-  eq(afterPost.payload.total, 4, '업로드 후 total 은 올린 노선-월 행 수(수집기 verify 계약)');
-  ok(afterPost.payload.items.every(item => item.collected_at === body.collected_at), '업로드 후 collected_at 일치');
+  eq(afterPost.payload.total, refreshed, '부분 요청은 기존 노선-월의 누락 날짜를 보존');
+  ok(afterPost.payload.items.some(item => item.departure_date > `${month}-02`), '요청에 없던 날짜 보존');
 
   /* verify 와 같은 조회(캐시버스터)도 같은 결과 */
   const verifyAfter = await callRoutes(env, `origin=ICN&destination=ORD&month=${month}&limit=20000&_=${Date.now()}`);
-  eq(verifyAfter.payload.total, 4, 'verify 조회 total 4');
-  ok(verifyAfter.payload.items.every(item => item.collected_at === body.collected_at), 'verify 조회 collected_at 일치');
+  eq(verifyAfter.payload.total, refreshed, 'verify 조회에서도 기존 날짜 보존');
 
   /* 스냅숏 이후 업로드도 changes 에 잡힌다 */
   const changesAfterPost = await callChanges(env, `since=${encodeURIComponent(index.generated_at)}&limit=40`);

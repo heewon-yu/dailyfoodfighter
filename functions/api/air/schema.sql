@@ -56,6 +56,8 @@ CREATE INDEX IF NOT EXISTS idx_air_award_month
 --     `CASE cabin WHEN 'business' THEN 0 ELSE 1 END` 는 표현식이라 인덱스를 못 써서
 --     달 단위 조회가 그 달 전체를 두 번 읽었다(12-09 하루 4.2M 행).
 --   · 등급은 business·first 두 값이고 business < first 라 `cabin ASC` 와 결과 순서가 같다.
+--   · 아래 둘은 서로 다른 조회 형태용이며 최초 생성 때만 기존 행 전체의 인덱스 엔트리를 쓴다.
+--     운영에서는 DROP/재생성하지 않는다. IF NOT EXISTS 재실행은 쓰기 0행이다.
 CREATE INDEX IF NOT EXISTS idx_air_award_month_order
   ON air_award_dates (month, departure_date, origin, destination, cabin);
 
@@ -88,7 +90,9 @@ CREATE TABLE IF NOT EXISTS air_routes (
 -- INSERT OR IGNORE INTO air_routes (origin, destination)
 --   SELECT DISTINCT origin, destination FROM air_award_dates;
 
--- 갱신 이력 (노선-월 단위 부분 갱신 로그 — 어느 노선이 언제 갱신됐는지)
+-- 갱신 이력 (노선-월 단위 갱신 로그 — 어느 노선이 언제 갱신됐는지)
+-- actor 가 'full-scope:' 로 시작하면 현재 KST 기준 남은 모든 날짜·두 등급을 확인한 실행이다.
+-- 좌석 내용이 같을 때 air_award_dates 의 시각을 다시 쓰지 않고 이 1행으로 신선도를 보관한다.
 CREATE TABLE IF NOT EXISTS air_ingest_runs (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
   program      TEXT    NOT NULL DEFAULT 'KE_SKYPASS',
