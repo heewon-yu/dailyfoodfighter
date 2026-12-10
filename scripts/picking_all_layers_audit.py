@@ -36,6 +36,16 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# Hana MOVING: official mode benefits and the amounts separable in the 16 inputs.
+check("MOVING카드 ALLDAY모드", {"transit": 2_000_000}, 0, 50_000)
+check("MOVING카드 ALLDAY모드", {"online": 100_000}, 500, 2_000)
+check("MOVING카드 ONLINE모드", {"subscription": 30_000, "cafe": 10_000, "dining": 10_000, "transit": 100_000}, 250, 20_050)
+check("MOVING카드 ONLINE모드", {"online": 1_500_000}, 7_500, 32_500)
+check("MOVING카드 ONLINE모드", {"transit": 100_000}, 0, 0)  # No taxi assumed.
+check("MOVING카드 LIFE모드", {"rent": 100_000, "utility": 100_000, "telecom": 100_000, "online": 50_000, "fuel": 40_000}, 0, 30_000)
+check("MOVING카드 PLAY모드", {"cafe": 10_000, "cvs": 30_000, "online": 250_000}, 0, 32_000)
+check("MOVING카드 GLOBAL모드", {"overseas": 17_000_000, "mart": 2_000_000, "dept": 100_000, "general": 200_000}, 300_000, 330_000)
+check("MOVING카드 GLOBAL모드", {"dept": 100_000, "general": 200_000}, 0, 0)
 check("카드의정석2 SUPER", b.EXAMPLE, 24_600, 24_600)
 check("쿠팡 와우카드", {"online":100_000}, 200, 2_000)
 check("쿠팡 와우카드", {"online":1_100_000}, 2_000, 20_200)

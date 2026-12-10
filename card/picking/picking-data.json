@@ -4713,7 +4713,7 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "지정 온라인쇼핑 2%(2배 적용일 4%)",
+     "basis": "지정 온라인쇼핑·식품 2%(이 영역은 2배 대상 아님)",
      "capAssumed": false,
      "group": "moving-allday",
      "groupCap": 50000
@@ -4722,7 +4722,7 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "지정 오프라인쇼핑 2%",
+     "basis": "지정 마트·슈퍼 2%",
      "capAssumed": false,
      "group": "moving-allday",
      "groupCap": 50000
@@ -4731,7 +4731,7 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "신세계·현대·롯데백화점 2%",
+     "basis": "신세계·현대·롯데백화점 현장 2%",
      "capAssumed": false,
      "group": "moving-allday",
      "groupCap": 50000
@@ -4740,7 +4740,7 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "배달앱 2%",
+     "basis": "지정 배달앱 2%",
      "capAssumed": false,
      "group": "moving-allday",
      "groupCap": 50000
@@ -4749,7 +4749,7 @@
      "rate": 3,
      "cap": null,
      "assumedCap": null,
-     "basis": "버스·지하철·택시 3%",
+     "basis": "후불 시내버스·지하철 3%",
      "capAssumed": false,
      "group": "moving-allday",
      "groupCap": 50000
@@ -4758,11 +4758,11 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "3일 연속 2배",
-    "영역 통합 5만",
-    "모드 고정"
+    "지정 쇼핑·교통",
+    "특별 통합 5만",
+    "무실적"
    ],
-   "conditionSummary": "쇼핑·마트·배달 2%·교통 3% · 통합 5만",
+   "conditionSummary": "지정 쇼핑·배달 2%·후불 시내교통 3% 통합 5만P · 2배는 일반·지정 온라인 간편결제만",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -4774,7 +4774,7 @@
     "conditionalMaxMonthly": 12900.0,
     "confirmedRate": 0.38741721854304634,
     "conditionalRate": 0.8543046357615893,
-    "conditionSummary": "쇼핑·마트·배달 2%·교통 3% · 통합 5만",
+    "conditionSummary": "지정 쇼핑·배달 2%·후불 시내교통 3% 통합 5만P · 2배는 일반·지정 온라인 간편결제만",
     "conditionGap": 7050.0
    },
    "confirmedMonthly": 5850.0,
@@ -10453,49 +10453,47 @@
    "condCats": {
     "subscription": {
      "rate": 50,
-     "cap": null,
+     "cap": 15000,
      "assumedCap": null,
-     "basis": "ChatGPT·Claude·스트리밍 공식 구독 50%",
+     "basis": "지정 AI(1만P)·디지털(5천P)에 각각 적격 구독이 있는 최대; 디지털만 5천P",
      "capAssumed": false,
-     "group": "moving-online",
-     "groupCap": 10000
-    },
-    "transit": {
-     "rate": 50,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "카카오T·택시 50%",
-     "capAssumed": false,
-     "group": "moving-online",
-     "groupCap": 5000
+     "group": null
     },
     "cafe": {
      "rate": 50,
      "cap": null,
      "assumedCap": null,
-     "basis": "스타벅스 지정 결제 50%",
+     "basis": "스타벅스 지정 결제 50%(패스트푸드와 한도 공유)",
      "capAssumed": false,
-     "group": "moving-online",
+     "group": "moving-online-food",
      "groupCap": 5000
     },
     "dining": {
      "rate": 50,
      "cap": null,
      "assumedCap": null,
-     "basis": "지정 패스트푸드 50%",
+     "basis": "지정 패스트푸드 50%(스타벅스와 한도 공유)",
      "capAssumed": false,
-     "group": "moving-online",
+     "group": "moving-online-food",
      "groupCap": 5000
+    },
+    "online": {
+     "rate": 3,
+     "cap": 30000,
+     "assumedCap": null,
+     "basis": "지정 온라인 간편결제, 3일 연속 이용 후 2배 적용일 최대 3%",
+     "capAssumed": false,
+     "group": null
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
     "지정 구독 50%",
-    "일반 1.5%",
-    "영역별 한도"
+    "일반 0.5%",
+    "푸드 통합 5천"
    ],
-   "conditionSummary": "AI·디지털 구독 50% · 일반·간편결제 1.5%",
+   "conditionSummary": "전월 50만↑ AI 1만P·디지털 5천P·푸드 통합 5천P까지 50% · 간편결제 연속이용 최대 3%",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -10504,17 +10502,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 5850.0,
-    "conditionalMaxMonthly": 10809.0909090909,
+    "conditionalMaxMonthly": 29400.0,
     "confirmedRate": 0.38741721854304634,
-    "conditionalRate": 0.7158338350391324,
-    "conditionSummary": "AI·디지털 구독 50% · 일반·간편결제 1.5%",
-    "conditionGap": 4959.090909090901
+    "conditionalRate": 1.9470198675496688,
+    "conditionSummary": "전월 50만↑ AI 1만P·디지털 5천P·푸드 통합 5천P까지 50% · 간편결제 연속이용 최대 3%",
+    "conditionGap": 23550.0
    },
    "confirmedMonthly": 5850.0,
-   "conditionalMaxMonthly": 10809.0909090909,
+   "conditionalMaxMonthly": 29400.0,
    "confirmedRate": 0.38741721854304634,
-   "conditionalRate": 0.7158338350391324,
-   "conditionGap": 4959.090909090901
+   "conditionalRate": 1.9470198675496688,
+   "conditionGap": 23550.0
   },
   {
    "discoveryRank": 41,
@@ -11435,58 +11433,61 @@
    "rankFamily": "hana-moving",
    "condCats": {
     "online": {
-     "rate": 10,
+     "rate": 20,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "지정 온라인쇼핑 10%(2배일 20%)",
+     "basis": "지정 온라인쇼핑 10%, 3일 연속 이용 후 2배 적용일 20%",
      "capAssumed": false,
      "group": null
     },
     "mart": {
-     "rate": 10,
+     "rate": 20,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "지정 오프라인쇼핑 10%(2배일 20%)",
+     "basis": "지정 오프라인쇼핑 10%, 3일 연속 이용 후 2배 적용일 20%",
      "capAssumed": false,
      "group": null
     },
     "general": {
      "rate": 10,
-     "cap": 10000,
+     "cap": 20000,
      "assumedCap": null,
-     "basis": "병의원·약국·학원 10%",
+     "basis": "기타 중 지정 의료·학원이 각각 있을 때 최대(각 1만P)",
      "capAssumed": false,
      "group": null
     },
     "rent": {
      "rate": 10,
-     "cap": 10000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "아파트관리비 10%",
+     "basis": "대상 아파트관리비 자동납부 10%",
      "capAssumed": false,
-     "group": null
+     "group": "moving-life-bills",
+     "groupCap": 10000
     },
     "utility": {
      "rate": 10,
-     "cap": 10000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "전기·도시가스 10%",
+     "basis": "대상 전기·도시가스 자동납부 10%(수도 제외)",
      "capAssumed": false,
-     "group": null
+     "group": "moving-life-bills",
+     "groupCap": 10000
     },
     "telecom": {
      "rate": 10,
-     "cap": 10000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "통신 자동납부 10%",
+     "basis": "통신 3사 대상 자동납부 10%",
      "capAssumed": false,
-     "group": null
+     "group": "moving-life-bills",
+     "groupCap": 10000
     },
     "fuel": {
-     "rate": 10,
+     "rate": 30,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "주유 10%·EV충전 30%",
+     "basis": "제휴 EV 충전 30% 조건 충족 최대; 지정 일반 주유는 10%, 한도 공유",
      "capAssumed": false,
      "group": null
     },
@@ -11494,7 +11495,7 @@
      "rate": 30,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "디지털구독 30%",
+     "basis": "지정 디지털구독 자동납부 30%",
      "capAssumed": false,
      "group": null
     }
@@ -11502,11 +11503,11 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "3일 연속 2배",
-    "영역별 1만",
-    "모드 고정"
+    "전월 50만↑",
+    "쇼핑 연속이용 2배",
+    "생활요금 통합 1만"
    ],
-   "conditionSummary": "쇼핑 10~20%·의료·학원·생활요금·주유 10% · 영역별 1만",
+   "conditionSummary": "전월 50만↑ 쇼핑 10~20%·의료/학원·생활요금·주유 10%·제휴 EV/구독 30%",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -11515,17 +11516,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 75000.0,
+    "conditionalMaxMonthly": 69000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 4.966887417218543,
-    "conditionSummary": "쇼핑 10~20%·의료·학원·생활요금·주유 10% · 영역별 1만",
-    "conditionGap": 75000.0
+    "conditionalRate": 4.56953642384106,
+    "conditionSummary": "전월 50만↑ 쇼핑 10~20%·의료/학원·생활요금·주유 10%·제휴 EV/구독 30%",
+    "conditionGap": 69000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 75000.0,
+   "conditionalMaxMonthly": 69000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 4.966887417218543,
-   "conditionGap": 75000.0
+   "conditionalRate": 4.56953642384106,
+   "conditionGap": 69000.0
   },
   {
    "discoveryRank": 46,
@@ -11755,7 +11756,17 @@
    "feeText": "20,000원",
    "preMonth": 0,
    "preMonthText": "0만원",
-   "cats": {},
+   "cats": {
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "unlimited": true,
+     "assumedCap": null,
+     "group": "foreign",
+     "groupCap": 300000,
+     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
+    }
+   },
    "benefits": [
     "해외겸용 신용카드, 한 달 내내 같은 모드 기준. 카드사에서 확인한 2배 적용일의 거래만 2배 칸에 입력하세요. 연속 3일을 채운 다음 날부터 적용하며 같은 거래를 중복 입력하지 마세요. 무이자할부, 세금·충전 등 서비스 제외 거래는 빼세요. 전월실적 없음. 해외는 외화 하나머니가 아닌 해외겸용 신용 결제만; 수수료 면제 금액은 순위에 별도 합산하지 않습니다."
    ],
@@ -11779,7 +11790,7 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "온라인쇼핑·간편결제 2%(2배일 4%)",
+     "basis": "지정 온라인쇼핑·간편결제 1%, 3일 연속 이용 후 2배 적용일 2%",
      "capAssumed": false,
      "group": "moving-global",
      "groupCap": 30000
@@ -11788,7 +11799,7 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "마트·슈퍼·편의점 2%",
+     "basis": "지정 마트·슈퍼 2배 적용일 2%",
      "capAssumed": false,
      "group": "moving-global",
      "groupCap": 30000
@@ -11797,7 +11808,7 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "편의점 2%",
+     "basis": "지정 편의점 2배 적용일 2%",
      "capAssumed": false,
      "group": "moving-global",
      "groupCap": 30000
@@ -11806,46 +11817,20 @@
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "주유 2%",
+     "basis": "지정 주유·LPG 2배 적용일 2%",
      "capAssumed": false,
      "group": "moving-global",
      "groupCap": 30000
-    },
-    "general": {
-     "rate": 2,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "항공·여행 2%",
-     "capAssumed": false,
-     "group": "moving-global",
-     "groupCap": 30000
-    },
-    "dept": {
-     "rate": 2,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "면세 2%",
-     "capAssumed": false,
-     "group": "moving-global",
-     "groupCap": 30000
-    },
-    "overseas": {
-     "rate": 2,
-     "cap": 300000,
-     "assumedCap": null,
-     "basis": "해외 가맹점 2%(월 30만)",
-     "capAssumed": false,
-     "group": null
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "국내 8영역 2배",
-    "해외 2%",
-    "실적 없음"
+    "지정 국내 1~2% 통합 3만",
+    "해외 2% 월 30만",
+    "무실적"
    ],
-   "conditionSummary": "국내 8영역 2% · 해외 2% · 실적 없음",
+   "conditionSummary": "무실적 · 해외 신용결제 2% 월 30만P · 지정 국내 연속이용 최대 2% 통합 3만P",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -11854,17 +11839,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15400.0,
+    "conditionalMaxMonthly": 9400.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.019867549668874,
-    "conditionSummary": "국내 8영역 2% · 해외 2% · 실적 없음",
-    "conditionGap": 15400.0
+    "conditionalRate": 0.6225165562913908,
+    "conditionSummary": "무실적 · 해외 신용결제 2% 월 30만P · 지정 국내 연속이용 최대 2% 통합 3만P",
+    "conditionGap": 9400.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15400.0,
+   "conditionalMaxMonthly": 9400.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.019867549668874,
-   "conditionGap": 15400.0
+   "conditionalRate": 0.6225165562913908,
+   "conditionGap": 9400.0
   },
   {
    "discoveryRank": 49,
@@ -12181,26 +12166,26 @@
    "rankFamily": "hana-moving",
    "condCats": {
     "cafe": {
-     "rate": 30,
+     "rate": 60,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "지정 커피 30%(2배일 60%)",
+     "basis": "지정 카페 30%, 3일 연속 이용 후 2배 적용일 60%",
      "capAssumed": false,
      "group": null
     },
     "cvs": {
-     "rate": 10,
+     "rate": 20,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "지정 편의점 10%(2배일 20%)",
+     "basis": "지정 편의점 10%, 3일 연속 이용 후 2배 적용일 20%",
      "capAssumed": false,
      "group": null
     },
     "online": {
      "rate": 10,
-     "cap": 10000,
+     "cap": 20000,
      "assumedCap": null,
-     "basis": "지정 온라인쇼핑·패션 10%",
+     "basis": "지정 쇼핑·패션에 각각 소비가 있을 때 최대(각 1만P)",
      "capAssumed": false,
      "group": null
     },
@@ -12208,7 +12193,7 @@
      "rate": 10,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "딜리버리 10%",
+     "basis": "지정 배달앱 10%",
      "capAssumed": false,
      "group": null
     },
@@ -12216,7 +12201,7 @@
      "rate": 30,
      "cap": 10000,
      "assumedCap": null,
-     "basis": "디지털구독 30%",
+     "basis": "지정 디지털구독 자동납부 30%",
      "capAssumed": false,
      "group": null
     }
@@ -12224,11 +12209,11 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "3일 연속 2배",
-    "영역별 1만",
+    "전월 50만↑",
+    "커피·편의점 연속이용 2배",
     "모드 고정"
    ],
-   "conditionSummary": "커피 30%·편의점 10%·쇼핑·배달 10% · 영역별 1만",
+   "conditionSummary": "전월 50만↑ 지정 커피·편의점 연속이용 2배 최대 60%·20% · 쇼핑·패션·배달 각 10%",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -12237,17 +12222,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 36000.0,
+    "conditionalMaxMonthly": 43000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.384105960264901,
-    "conditionSummary": "커피 30%·편의점 10%·쇼핑·배달 10% · 영역별 1만",
-    "conditionGap": 36000.0
+    "conditionalRate": 2.847682119205298,
+    "conditionSummary": "전월 50만↑ 지정 커피·편의점 연속이용 2배 최대 60%·20% · 쇼핑·패션·배달 각 10%",
+    "conditionGap": 43000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 36000.0,
+   "conditionalMaxMonthly": 43000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.384105960264901,
-   "conditionGap": 36000.0
+   "conditionalRate": 2.847682119205298,
+   "conditionGap": 43000.0
   },
   {
    "discoveryRank": 53,

@@ -25,6 +25,7 @@ BASE_GROUPS = {
     "samsung-select-all-aap1875": "dom_* abroad", "hyundai-amex-gold-ed2": "mr_*",
     "woori-the-shopper-500102": "ordinary_*", "samsung-select-on-aap1877": "abroad",
     "samsung-select-up-aap1913": "dom_*", "hana-moving-online": "base_*",
+    "hana-moving-global": "foreign",
     "hyundai-naver-ed3": "ordinary_*", "lotte-digiroca-vegas": "purchase_*",
     "kb-heritage-smart-skypass": "ordinary_*", "ibk-point-credit": "purchase_*",
     "samsung-id-first-aap1886": "dom_* abroad", "woori-mile-point-104154": "eligible_*",
