@@ -102,6 +102,7 @@
     { key: "calendar", href: "calendar/", label: "달력/지도" },
     { key: "first", href: "first/", label: "일등석" },
     { key: "mileage", href: "mileage/", label: "공제표" },
+    { key: "today", href: "today/", label: "오늘의 좌석" },
     { key: "guide", href: "guide/", label: "이용안내" }
   ];
 

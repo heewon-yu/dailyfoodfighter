@@ -1,0 +1,84 @@
+(() => {
+  "use strict";
+  const PAGE_SIZE = 12;
+  const airport = code => `${Air.airportShort(code)} ${code}`;
+  const cabin = (label, date, seen, combined) =>
+    Air.el("span", {
+      class: "badge " + (date ? "badge--available" : seen ? "badge--idle" : "badge--unknown"),
+      text: `${label} · ${date ? (combined ? "좌석·승급 통합 표식" : "좌석 표식 있음") : seen ? "좌석 표식 없음" : "미확인"}`
+    });
+
+  function card(row) {
+    const date = [row.business_date, row.first_date].filter(Boolean).sort()[0];
+    const scope = { origin: row.origin, destination: row.destination, month: row.month };
+    return Air.el("article", { class: "flight-card" }, [
+      Air.el("div", { class: "flight-card__top" }, [
+        Air.el("strong", { text: `${airport(row.origin)} → ${airport(row.destination)}` })
+      ]),
+      Air.el("div", { class: "flight-card__meta" }, [
+        Air.el("span", { class: "flight-card__date", text: `${Air.fmtMonth(row.month)} 탑승` }),
+        Air.el("span", { class: "flight-card__observed", text: `확인 ${Air.fmtDateTime(row.checked_at)}` })
+      ]),
+      Air.el("div", { class: "flight-card__meta" }, [
+        cabin("프레스티지", row.business_date, row.business_seen, false),
+        cabin("일등석", row.first_date, row.first_seen, row.first_combined)
+      ]),
+      Air.el("div", { class: "flight-card__meta" }, [
+        Air.el("a", { class: "flight-card__link", href: "/air/route/?" + new URLSearchParams(scope), text: "월 전체 보기" }),
+        date && Air.liveSeatLink({ ...scope, date }),
+        date && Air.el("span", { class: "flight-card__observed", text: Air.fmtDate(date) + " 출발" })
+      ])
+    ]);
+  }
+
+  function section(title, rows, empty) {
+    const grid = Air.el("div", { class: "air-result-grid" });
+    const directions = new Set(rows.map(r => `${r.origin}-${r.destination}`)).size;
+    const box = Air.el("section", null, [
+      Air.el("div", { class: "air-results-head" }, [
+        Air.el("h2", { text: title }),
+        Air.el("p", { class: "air-results-summary", text: `${directions}개 방향 · 노선·월 ${rows.length}건` })
+      ])
+    ]);
+    if (!rows.length) {
+      box.append(Air.emptyState(empty, "완료된 확인 기록이 들어오면 여기에 표시됩니다."));
+      return box;
+    }
+    let next = 0;
+    const more = Air.el("button", { class: "air-btn air-btn--ghost", type: "button" });
+    function append() {
+      const page = rows.slice(next, next + PAGE_SIZE);
+      grid.append(...page.map(card));
+      next += page.length;
+      more.hidden = next >= rows.length;
+      more.textContent = `더 보기 (남은 ${rows.length - next}건)`;
+    }
+    more.addEventListener("click", append);
+    box.append(grid, Air.el("div", { class: "air-actions" }, [more]));
+    append();
+    return box;
+  }
+
+  async function init() {
+    const root = document.getElementById("air-today-view");
+    try {
+      const [response] = await Promise.all([fetch("/api/air/today"), Air.airports().catch(() => {})]);
+      const data = await response.json();
+      if (!response.ok || !data.ok || !Array.isArray(data.items)) throw new Error("unavailable");
+      const queue = data.items.filter(row => row.source === "queue");
+      const collection = data.items.filter(row => row.source === "collection");
+      root.replaceChildren(
+        Air.el("p", { class: "air-inline-note", text: `한국시간 ${data.date} · 오늘 확인 기록과 최신 공개 좌석 표식입니다. 실제 잔여 좌석 수가 아닙니다.` }),
+        ...(data.partial ? [Air.el("p", { class: "air-inline-note", text: "기록이 많아 오늘의 최신 기록부터 표시합니다." })] : []),
+        section("웹큐 갱신", queue, "오늘 완료된 웹큐 기록이 없습니다"),
+        section("일일 증분 등 수집", collection, "오늘 완료된 수집 기록이 없습니다")
+      );
+    } catch {
+      root.replaceChildren(Air.emptyState("오늘의 갱신 내역을 불러오지 못했어요", "잠시 후 다시 열어 주세요. 기존 검색과 달력은 그대로 이용할 수 있습니다."));
+    } finally {
+      root.setAttribute("aria-busy", "false");
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();

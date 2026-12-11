@@ -35,7 +35,8 @@ for (const [page, view, count] of [
   ["air/first/index.html", "first", 1], ["air/new/index.html", "new", 1],
   ["air/route/index.html", "route", 1]
 ]) {
-  assert.match(read(page), /app\.js\?v=28/);
+  const app = read(page).match(/app\.js\?v=(\d+)/);
+  assert(app && Number(app[1]) >= 28);
   assert.equal((read("air/assets/view-" + view + ".js").match(/Air\.liveSeatLink\(/g) || []).length, count);
 }
 console.log("PASS: booking URL, labels, valid dates, reverse legs, and five connected views");
