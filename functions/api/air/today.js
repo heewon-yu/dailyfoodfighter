@@ -18,7 +18,7 @@ export function kstWindow(now) {
 // errors remain private. A queue completion counts only if its own run is proven.
 export const SQL = `
 WITH recent AS (
-  SELECT id, origin, destination, month, collected_at, received_at, upserted
+  SELECT id, origin, destination, month, collected_at, received_at, upserted, actor
   FROM air_ingest_runs
   WHERE id > ? AND id <= ? AND program = 'KE_SKYPASS'
     AND received_at >= ? AND received_at < ?
@@ -53,7 +53,9 @@ WITH recent AS (
   GROUP BY s.origin, s.destination, s.month
 )
 SELECT r.origin, r.destination, r.month, r.collected_at AS checked_at,
-       CASE WHEN r.queue_status = 'done' THEN 'queue' ELSE 'collection' END AS source,
+       CASE WHEN r.queue_status = 'done' THEN 'queue'
+            WHEN r.actor = 'full-scope:near-term-first' THEN 'near_term_first'
+            ELSE 'collection' END AS source,
        (r.upserted > 0) AS rows_written,
        s.business_date, s.first_date, s.business_seen, s.first_seen, s.first_combined
 FROM ranked r JOIN seats s USING (origin,destination,month)
@@ -81,7 +83,7 @@ export async function onRequest(context) {
   if (!env?.AIR_DB) return json({ ok: false, error: 'database_unavailable' }, 503);
   const window = kstWindow(Date.now());
   // Fixed day key; arbitrary params and collector updates do not bust this cache.
-  const key = new Request(cacheKeyUrl(request, 'today-seats-v1', window.date));
+  const key = new Request(cacheKeyUrl(request, 'today-seats-v2', window.date));
   const cache = globalThis.caches?.default;
   try {
     const hit = await cache?.match(key);

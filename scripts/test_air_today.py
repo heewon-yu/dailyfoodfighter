@@ -15,6 +15,7 @@ class TodaySeats(unittest.TestCase):
         for dst, t, actor, collected in [
             ("JFK", "01:00", "full-scope:daily", "10:00"),
             ("JFK", "01:10", "full-scope:daily", "10:10"),
+            ("FRA", "01:20", "full-scope:near-term-first", "10:20"),
             ("JFK", "02:00", "full-scope:queue", "11:00"),
             ("LHR", "02:00", "full-scope:queue", "11:00"),
             ("HKG", "02:00", "full-scope:queue", "11:00"),
@@ -37,13 +38,20 @@ class TodaySeats(unittest.TestCase):
         self.assertIn("idx_air_award_route_month_order", plan)
         self.assertIn("INTEGER PRIMARY KEY", plan)
         rows = [dict(row) for row in db.execute(SQL, args)]
-        self.assertEqual([(r["destination"], r["source"]) for r in rows], [("JFK","queue"),("JFK","collection")])
-        self.assertEqual(rows[1]["checked_at"], "2026-12-11T10:10:00+09:00")
-        for r in rows:
+        self.assertEqual([(r["destination"], r["source"]) for r in rows],
+                         [("JFK","queue"),("FRA","near_term_first"),("JFK","collection")])
+        self.assertEqual(rows[2]["checked_at"], "2026-12-11T10:10:00+09:00")
+        for r in [row for row in rows if row["destination"] == "JFK"]:
             self.assertEqual(r["business_date"], "2027-01-02")
             self.assertFalse(r["first_seen"])
             self.assertIsNone(r["first_date"])
             self.assertFalse(set(r) & {"requester","note","actor","id"})
+
+    def test_today_view_has_separate_near_term_first_submenu(self):
+        view = (ROOT / "air/assets/view-today.js").read_text()
+        self.assertIn('row.source === "near_term_first"', view)
+        self.assertIn('href: "#near-term-first"', view)
+        self.assertIn("한 달 이내 인천 출발 일등석 운항 노선", view)
 
 
 if __name__ == "__main__":

@@ -38,10 +38,10 @@
     ]);
   }
 
-  function section(title, rows, empty) {
+  function section(id, title, rows, empty) {
     const grid = Air.el("div", { class: "air-result-grid" });
     const directions = new Set(rows.map(r => `${r.origin}-${r.destination}`)).size;
-    const box = Air.el("section", { class: "air-today-group" }, [
+    const box = Air.el("section", { class: "air-today-group", id }, [
       Air.el("div", { class: "air-results-head" }, [
         Air.el("h2", { text: title }),
         Air.el("p", { class: "air-results-summary", text: `${directions}개 방향 · 노선·월 ${rows.length}건` })
@@ -73,12 +73,20 @@
       const data = await response.json();
       if (!response.ok || !data.ok || !Array.isArray(data.items)) throw new Error("unavailable");
       const queue = data.items.filter(row => row.source === "queue");
+      const nearTermFirst = data.items.filter(row => row.source === "near_term_first");
       const collection = data.items.filter(row => row.source === "collection");
       root.replaceChildren(
         Air.el("p", { class: "air-inline-note", text: `한국시간 ${data.date} · 오늘 확인 기록과 최신 공개 좌석 표식입니다. 실제 잔여 좌석 수가 아닙니다.` }),
         ...(data.partial ? [Air.el("p", { class: "air-inline-note", text: "기록이 많아 오늘의 최신 기록부터 표시합니다." })] : []),
-        section("웹큐 갱신", queue, "오늘 완료된 웹큐 기록이 없습니다"),
-        section("일일 증분 등 수집", collection, "오늘 완료된 수집 기록이 없습니다")
+        Air.el("nav", { class: "air-today-subnav", "aria-label": "오늘의 좌석 갱신 종류" }, [
+          Air.el("a", { href: "#near-term-first", text: "한 달 이내 인천 출발 일등석 운항 노선" }),
+          Air.el("a", { href: "#queue-refresh", text: "웹큐 갱신" }),
+          Air.el("a", { href: "#daily-collection", text: "일일 증분 등 수집" })
+        ]),
+        section("near-term-first", "한 달 이내 인천 출발 일등석 운항 노선",
+          nearTermFirst, "오늘 완료된 한 달 이내 인천 출발 일등석 운항 노선 갱신이 없습니다"),
+        section("queue-refresh", "웹큐 갱신", queue, "오늘 완료된 웹큐 기록이 없습니다"),
+        section("daily-collection", "일일 증분 등 수집", collection, "오늘 완료된 수집 기록이 없습니다")
       );
     } catch {
       root.replaceChildren(Air.emptyState("오늘의 갱신 내역을 불러오지 못했어요", "잠시 후 다시 열어 주세요. 기존 검색과 달력은 그대로 이용할 수 있습니다."));
