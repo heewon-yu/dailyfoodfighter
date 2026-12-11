@@ -431,9 +431,7 @@
           Air.el("div", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap" }, [
             Air.el("strong", { style: "color:#0f2340", text: Air.fmtDate(date) }),
             season ? Air.seasonBadge(state.origin || "ICN", date) : null
-          ]),
-          Air.el("a", { href: Air.KE_AWARD_URL, target: "_blank", rel: "noopener noreferrer",
-            style: "font-size:12px;font-weight:700", text: "공식 조회 ↗" })
+          ])
         ])
       ]);
 
@@ -449,7 +447,8 @@
               ? `${price.season.label} ${Air.milesText(price.miles)}`
               : "공제 구간 확인 중" }),
           Air.hotpickBadge(row),
-          hotpick
+          hotpick,
+          Air.liveSeatLink(row)
         ]));
       }
 
@@ -511,8 +510,7 @@
             style: "font-weight:800;color:#0f2340;text-decoration:none",
             text: `${Air.airportShort(origin)} ${origin} → ${Air.airportShort(destination)} ${destination}`
           }),
-          Air.el("a", { href: Air.KE_AWARD_URL, target: "_blank", rel: "noopener noreferrer",
-            style: "font-size:12px;font-weight:700", text: "공식 조회 ↗" })
+          Air.liveSeatLink({ origin, destination, date })
         ])
       ]);
 

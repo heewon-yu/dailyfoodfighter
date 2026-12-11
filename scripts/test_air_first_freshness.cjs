@@ -8,7 +8,7 @@ const now = Date.parse("2026-12-09T03:00:00Z");
 const Air = {
   hoursSince: iso => !iso || !Number.isFinite(Date.parse(iso)) ? null : (now - Date.parse(iso)) / 3600000,
   el: (tag, attrs, children) => ({tag, attrs, children}),
-  routeHead() {}, fmtDate() {}, seasonBadge() {}, hotpickBadge() {}, cabinChip() {}, priceNode() {}
+  routeHead() {}, fmtDate() {}, seasonBadge() {}, hotpickBadge() {}, cabinChip() {}, priceNode() {}, liveSeatLink() {}
 };
 const bootstrap = '  if (document.readyState === "loading")';
 assert(source.includes(bootstrap));

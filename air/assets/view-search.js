@@ -245,13 +245,7 @@
           observed
             ? Air.el("span", { class: "flight-card__observed", text: `관측 ${observed}` })
             : Air.el("span", { class: "flight-card__observed", text: "관측 시각 없음" }),
-          Air.el("a", {
-            class: "flight-card__link",
-            href: Air.KE_AWARD_URL,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: "공식 조회 ↗"
-          })
+          Air.liveSeatLink(row)
         ])
       ])
     ]);
@@ -569,7 +563,8 @@
 
     wrapper.append(Air.el("div", { class: "round-leg__date" }, [
       Air.el("span", { class: "air-field__label", text: isOut ? "가는 날" : "오는 날" }),
-      Air.el("strong", { text: date ? Air.fmtDate(date) : "날짜 미선택" })
+      Air.el("strong", { text: date ? Air.fmtDate(date) : "날짜 미선택" }),
+      Air.liveSeatLink({ origin, destination, date })
     ]));
 
     if (!price || price.state !== "ok") {
@@ -801,7 +796,8 @@
             Air.el("th", { scope: "col", text: "날짜" }),
             Air.el("th", { scope: "col", text: "좌석" }),
             Air.el("th", { scope: "col", text: "성수기" }),
-            Air.el("th", { scope: "col", class: "num", text: "편도 공제" })
+            Air.el("th", { scope: "col", class: "num", text: "편도 공제" }),
+            Air.el("th", { scope: "col", text: "대한항공" })
           ])
         ]),
         Air.el("tbody", null, list.map(row => {
@@ -818,7 +814,8 @@
                 Air.el("b", { text: `핫픽 ${Air.milesText(hit.miles)}` }),
                 Air.el("span", { text: ` (-${Air.milesText(hit.discount)})` })
               ]) : null
-            ])
+            ]),
+            Air.el("td", null, [Air.liveSeatLink(row)])
           ]);
         }))
       ])

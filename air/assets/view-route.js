@@ -156,7 +156,8 @@
       const row = Air.el("tr", null, [
         Air.el("th", { scope: "row", class: "num", style: "font-weight:700;white-space:nowrap" }, [
           Air.el("div", { text: Air.fmtDate(date) }),
-          Air.seasonBadge(state.origin, date)
+          Air.seasonBadge(state.origin, date),
+          Air.el("div", null, [Air.liveSeatLink({ origin: state.origin, destination: state.destination, date })])
         ])
       ]);
 

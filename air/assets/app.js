@@ -135,6 +135,31 @@
     return node;
   }
 
+  // gnb=true opens the default booking form and ignores the itinerary.
+  function liveSeatUrl({ origin, destination, date } = {}) {
+    if (typeof origin !== "string" || typeof destination !== "string" ||
+        !/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(destination) ||
+        origin === destination || typeof date !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    const day = new Date(date + "T00:00:00Z");
+    if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) return null;
+
+    const query = new URLSearchParams({
+      bookingType: "A", tripType: "OW", departure: origin, arrival: destination,
+      adults: "1", children: "0", infants: "0", departureDate: date
+    });
+    return "https://www.koreanair.com/booking/search?" + query;
+  }
+
+  function liveSeatLink(row, className = "flight-card__link") {
+    const href = liveSeatUrl(row);
+    if (!href) return null;
+    return el("a", {
+      class: className, href, target: "_blank", rel: "noopener noreferrer",
+      text: "실시간 좌석 보기 ↗"
+    });
+  }
+
   const nf = new Intl.NumberFormat("ko-KR");
 
   function fmtMiles(n) {
@@ -1819,7 +1844,7 @@
 
   window.Air = {
     ROOT, DATA_ROOT, API_ROOT, FRESH_HOURS, PROGRAM, PROGRAM_LABEL,
-    KE_AWARD_URL, KE_HOTPICK_URL,
+    KE_AWARD_URL, KE_HOTPICK_URL, liveSeatUrl, liveSeatLink,
     CABINS, CABIN_BY_KEY, CABIN_BY_LETTER, NAV, REGION_LABEL,
     el, fmtMiles, fmtDate, fmtMonth, fmtDateTime, fmtAge, hoursSince, todayKst,
     getManifest, loadRows, data, allData, manifestMeta, isStaleRow, safePath,

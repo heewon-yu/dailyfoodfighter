@@ -462,13 +462,7 @@
       Air.el("div", { class: "flight-card__bottom" }, [
         Air.priceNode(row),
         Air.el("div", { class: "flight-card__side" }, [
-          Air.el("a", {
-            class: "flight-card__link",
-            href: Air.KE_AWARD_URL,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: "공식 조회 ↗"
-          })
+          Air.liveSeatLink(row)
         ])
       ]),
       Air.el("p", {

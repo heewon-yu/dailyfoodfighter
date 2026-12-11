@@ -67,7 +67,8 @@
           Air.el("span", { class: "flight-card__observed", text:
             row.collectedAt ? `관측 ${Air.fmtDateTime(row.collectedAt)}` : "관측 시각 없음" }),
           Air.el("span", { class: "flight-card__observed", text:
-            row.previousStatus === "unavailable" ? "이전 조회: 좌석 없음" : "전환 근거: 확인됨" })
+            row.previousStatus === "unavailable" ? "이전 조회: 좌석 없음" : "전환 근거: 확인됨" }),
+          Air.liveSeatLink(row)
         ])
       ])
     ]);
