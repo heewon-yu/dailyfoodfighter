@@ -9563,8 +9563,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9577,8 +9577,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9586,13 +9586,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-02",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9605,8 +9605,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9619,8 +9619,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-09T01:30:00+09:00",
-      "collected_at": "2026-12-09T05:28:01.512Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9633,8 +9633,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9647,8 +9647,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9661,8 +9661,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9670,13 +9670,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-05",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9689,8 +9689,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9703,8 +9703,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-09T01:30:00+09:00",
-      "collected_at": "2026-12-09T05:28:01.512Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9717,8 +9717,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9726,13 +9726,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-07",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-09T01:30:00+09:00",
-      "collected_at": "2026-12-09T05:28:01.512Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9745,8 +9745,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9754,13 +9754,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-08",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-09T01:30:00+09:00",
-      "collected_at": "2026-12-09T05:28:01.512Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9773,8 +9773,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9787,8 +9787,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9801,8 +9801,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9815,8 +9815,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9829,8 +9829,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9843,8 +9843,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9857,8 +9857,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9871,8 +9871,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9885,8 +9885,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9899,8 +9899,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9913,8 +9913,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9927,8 +9927,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9941,8 +9941,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9955,8 +9955,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9969,8 +9969,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9978,13 +9978,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-16",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9997,8 +9997,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10011,8 +10011,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-30T01:30:00+09:00",
-      "collected_at": "2026-11-30T07:36:56.834Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10025,8 +10025,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10039,8 +10039,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10053,8 +10053,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10067,8 +10067,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10081,8 +10081,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10090,13 +10090,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-20",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10109,8 +10109,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10123,8 +10123,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10137,8 +10137,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10151,8 +10151,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-11-30T01:30:00+09:00",
-      "collected_at": "2026-11-30T07:36:56.834Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10165,8 +10165,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10174,13 +10174,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-23",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10193,8 +10193,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10202,13 +10202,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-24",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10221,8 +10221,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10230,13 +10230,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-25",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-09T01:30:00+09:00",
-      "collected_at": "2026-12-09T05:28:01.512Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10249,8 +10249,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10258,13 +10258,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-26",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10277,8 +10277,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10291,8 +10291,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10305,8 +10305,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10319,8 +10319,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-09T01:30:00+09:00",
-      "collected_at": "2026-12-09T05:28:01.512Z"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10333,8 +10333,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10347,8 +10347,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10361,8 +10361,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10375,8 +10375,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10389,8 +10389,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10398,13 +10398,13 @@
       "destination": "HKT",
       "departure_date": "2027-01-31",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10417,8 +10417,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2026-12-11T01:30:00+09:00",
+      "collected_at": "2026-12-11T06:51:45.193Z"
     },
     {
       "program": "KE_SKYPASS",
