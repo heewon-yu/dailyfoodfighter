@@ -143,6 +143,13 @@ check("WE:SH Travel", {"dept":200_000,"general":200_000,"overseas":200_000}, 0, 
 check("I-ALL", {"fuel":600_000,"subscription":100_000,"general":100_000}, 500, 15_000)
 check("I-ALL", {"subscription":1_000_000,"fuel":500_000}, 0, 40_000)
 
+check("신한카드 Deep Oil", {"fuel":150_001}, 0, 15_000.1)
+check("신한카드 Deep Oil", {"fuel":400_000,"cvs":200_000,"cafe":200_000}, 0, 45_000)
+check("신한카드 Deep Oil", {"general":500_000,"transit":200_000}, 0, 0)
+check("신한카드 Mr.Life", {"utility":200_000,"telecom":200_000}, 0, 10_000)
+check("신한카드 Mr.Life", {"online":300_000,"dining":300_000,"cvs":300_000}, 0, 25_000)
+check("신한카드 Mr.Life", {"mart":500_000,"fuel":300_000,"transit":100_000,"general":100_000}, 0, 10_000)
+
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));

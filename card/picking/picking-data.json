@@ -2303,48 +2303,31 @@
    "discoveryRank": 24,
    "reviewOnly": false,
    "officialNote": "Mastercard 기준. 등록된 정유사 한 곳의 휘발유·경유·등유만 적고 다른 주유소·LPG는 빼세요. 전월 인정액에는 모든 주유소와 LPG 이용금액이 제외됩니다.",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-11",
    "benefitStatus": "verified_conditional",
    "condCats": {
     "fuel": {
      "rate": 10,
-     "cap": 15000,
+     "cap": 30000,
      "assumedCap": null,
-     "basis": "등록 정유사 1곳 휘발유·경유·등유 10%(이용액 15만 한도)",
-     "capAssumed": false,
-     "group": null
-    },
-    "general": {
-     "rate": 10,
-     "cap": 15000,
-     "assumedCap": null,
-     "basis": "스피드메이트·주차장 업종 10%",
+     "basis": "선택 정유사 1곳 휘발유·경유·등유, LPG 제외 · 전월 70만 시 이용액 30만",
      "capAssumed": false,
      "group": null
     },
     "cvs": {
      "rate": 5,
-     "cap": 15000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "GS25·CU 5%",
+     "basis": "GS25·CU 5% · 생활 한도 공유",
      "capAssumed": false,
      "group": "oil-life",
      "groupCap": 15000
     },
     "cafe": {
      "rate": 5,
-     "cap": 15000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "스타벅스·이디야 5%",
-     "capAssumed": false,
-     "group": "oil-life",
-     "groupCap": 15000
-    },
-    "transit": {
-     "rate": 5,
-     "cap": 15000,
-     "assumedCap": null,
-     "basis": "택시 현장 5%",
+     "basis": "스타벅스·이디야 5% · 상품권·충전 제외, 생활 한도 공유",
      "capAssumed": false,
      "group": "oil-life",
      "groupCap": 15000
@@ -2355,26 +2338,27 @@
    "conditionTags": [
     "선택 정유사 1곳",
     "주유 실적 제외",
-    "월 15만 이용한도"
+    "전월 70만 시 영역별 이용액 30만"
    ],
-   "conditionSummary": "선택 정유사 주유 10% · 주유는 전월실적 제외",
+   "conditionSummary": "전월 70만 가정 · 선택 주유 10% 최대 3만, 지정 편의점·커피 5% 통합 1.5만 · 차량·택시·영화는 입력에서 별도 구분 안 됨",
+   "maximumPrior": 700000,
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 36000.0,
+    "conditionalMaxMonthly": 18000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.384105960264901,
-    "conditionSummary": "선택 정유사 주유 10% · 주유는 전월실적 제외",
-    "conditionGap": 36000.0
+    "conditionalRate": 1.1920529801324504,
+    "conditionSummary": "전월 70만 가정 · 선택 주유 10% 최대 3만, 지정 편의점·커피 5% 통합 1.5만 · 차량·택시·영화는 입력에서 별도 구분 안 됨",
+    "conditionGap": 18000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 36000.0,
+   "conditionalMaxMonthly": 18000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.384105960264901,
-   "conditionGap": 36000.0
+   "conditionalRate": 1.1920529801324504,
+   "conditionGap": 18000.0
   },
   {
    "name": "굿데이카드",
@@ -6079,7 +6063,7 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 13,
    "discoveryRank": 1,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-11",
    "reviewOnly": false,
    "benefitStatus": "verified_no_base",
    "officialNote": "Visa 발급 연회비 1만8천원(S& 1만5천원). 일반 가맹점 공통 할인·적립은 없습니다. 전기·가스·정해진 통신비, 시간대 지정 생활업종, 주말 지정 마트·주유 등이 대상입니다. 아파트관리비를 전기·가스 요금으로 간주하지 않습니다. 상세 거래와 한도 계산은 2차 대상입니다.",
@@ -6088,109 +6072,82 @@
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "전기·도시가스 자동납부 10%(1회 5만까지)",
+     "basis": "전기·도시가스 10% · 수도 제외, 일 1회·건당 이용액 5만",
      "capAssumed": false,
      "group": "life-bills",
-     "groupCap": 3000
+     "groupCap": 10000
     },
     "telecom": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "SKT·KT·LG U+ 통신요금 10%",
+     "basis": "SKT·KT·LG U+ 10% · 일 1회·건당 이용액 5만, 월납 한도 공유",
      "capAssumed": false,
      "group": "life-bills",
-     "groupCap": 3000
+     "groupCap": 10000
     },
     "cvs": {
      "rate": 10,
-     "cap": null,
+     "cap": 5000,
      "assumedCap": null,
-     "basis": "편의점 10%(일 1회·월 5회)",
+     "basis": "편의점 10% · 일 1회·월 5회, 건당 이용액 1만",
      "capAssumed": false,
      "group": "life-time",
-     "groupCap": 10000
-    },
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "병원·약국·세탁소 10%",
-     "capAssumed": false,
-     "group": "life-time",
-     "groupCap": 10000
+     "groupCap": 30000
     },
     "online": {
      "rate": 10,
-     "cap": null,
+     "cap": 10000,
      "assumedCap": null,
-     "basis": "21~09시 온라인쇼핑 10%(월 10회)",
+     "basis": "21~09시 지정 온라인쇼핑 10% · 일 1회·월 10회, 건당 이용액 1만",
      "capAssumed": false,
-     "group": "life-night",
-     "groupCap": 10000
+     "group": "life-time",
+     "groupCap": 30000
     },
     "dining": {
      "rate": 10,
-     "cap": null,
+     "cap": 10000,
      "assumedCap": null,
-     "basis": "21~09시 식음료 10%",
+     "basis": "21~09시 대상 식음료 10% · 일 1회·월 10회, 건당 이용액 1만",
      "capAssumed": false,
-     "group": "life-night",
-     "groupCap": 10000
-    },
-    "transit": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "21~09시 택시 10%",
-     "capAssumed": false,
-     "group": "life-night",
-     "groupCap": 10000
+     "group": "life-time",
+     "groupCap": 30000
     },
     "mart": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "주말 할인마트 10%(1회 5만까지)",
+     "basis": "토·일 지정 마트 10% · 일 1회·건당 이용액 5만, 상품권 제외",
      "capAssumed": false,
      "group": "life-weekend",
-     "groupCap": 3000
-    },
-    "fuel": {
-     "rate": 3.5,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "주말 주유 리터당 60원(1,700원/L 가정)",
-     "capAssumed": false,
-     "group": "life-weekend",
-     "groupCap": 3000
+     "groupCap": 10000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
     "월납·시간대·주말",
-    "아파트관리비 제외",
-    "영역별 3천~3만"
+    "전월 100만 시 1만·3만·1만"
    ],
-   "conditionSummary": "전기·가스·통신 10%, 시간대·주말 지정 10% · 영역별 한도",
+   "conditionSummary": "전월 100만 가정 · 월납·TIME·주말 한도 1만·3만·1만 · 승인시간·횟수 조건, 병원·택시·주유량 등 별도 확인",
+   "maximumPrior": 1000000,
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 26000.0,
+    "conditionalMaxMonthly": 42000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.7218543046357615,
-    "conditionSummary": "전기·가스·통신 10%, 시간대·주말 지정 10% · 영역별 한도",
-    "conditionGap": 26000.0
+    "conditionalRate": 2.781456953642384,
+    "conditionSummary": "전월 100만 가정 · 월납·TIME·주말 한도 1만·3만·1만 · 승인시간·횟수 조건, 병원·택시·주유량 등 별도 확인",
+    "conditionGap": 42000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 26000.0,
+   "conditionalMaxMonthly": 42000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.7218543046357615,
-   "conditionGap": 26000.0
+   "conditionalRate": 2.781456953642384,
+   "conditionGap": 42000.0
   },
   {
    "name": "LOCA 365 카드",
