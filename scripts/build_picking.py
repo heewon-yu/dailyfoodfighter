@@ -306,7 +306,7 @@ def _finalize(cards: list[dict]) -> list[dict]:
             card["condCats"] = _auto_conditional(card)
         card["conditionTags"] = condition_tags(name)
         card["conditionSummary"] = condition_summary(name, card["condCats"], {c["key"]: c["label"] for c in CATEGORIES})
-        for key in ("maximumCap", "maximumMileage", "maximumPointGroups", "maximumPrior"):
+        for key in ("maximumCap", "maximumMileage", "maximumPointGroups", "maximumPrior", "maximumDomesticCap"):
             if key in spec:
                 card[key] = spec[key]
         if card["condCats"]:
@@ -499,6 +499,9 @@ def layer_eval(card: dict, spends: dict) -> dict:
     if mileage := card.get("maximumMileage"):
         eligible = sum(spends.get(key, 0) for key in mileage["keys"])
         maximum += min(mileage["capMiles"], int(eligible / 1000 + 0.5)) * MILE_WON
+    if card.get("maximumDomesticCap") is not None:
+        overseas = evaluate(base, {"overseas": spends.get("overseas", 0)}, False)["monthly"]
+        maximum = min(maximum, overseas + card["maximumDomesticCap"])
     if card.get("maximumCap") is not None:
         maximum = min(maximum, card["maximumCap"])
     total = sum(spends.get(k, 0) for k in {c["key"] for c in CATEGORIES})
@@ -938,7 +941,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=18" defer></script>
+<script src="/card/assets/picking.js?v=19" defer></script>
 </body></html>
 """
     return page

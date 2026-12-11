@@ -253,13 +253,14 @@ LAYERS = {
         "maximumMileage": {"keys": ["overseas"], "capMiles": 2000},
     },
     "신한카드 SOL트래블": {
-        "tags": ["국내 40만↑", "항공·호텔·면세·KTX", "국내 통합 5만"],
-        "summary": "항공·호텔·면세·배달 2%(1.5% 추가) · 국내 5만 한도",
+        "verifiedOn": "2026-12-12",
+        "maximumPrior": 400000,
+        "maximumDomesticCap": 50000,
+        "tags": ["국내·해외 기본 0.5%", "전월 국내 40만 시 대상 2%", "국내·해외 각각 월 5만P"],
+        "summary": "국내·해외 적격 0.5% · 전월 국내 40만 가정 시 주중 지정 배달·주말 지정 외식 2%, 국내 기본·추가 통합 월 5만P",
         "conditional": {
-            "general": cat(2, group="sol-domestic", group_cap=50000, basis="항공·호텔·KTX·카카오T·면세·아울렛 국내 2%"),
-            "online": cat(2, group="sol-domestic", group_cap=50000, basis="항공·호텔 공식 홈 원화 결제 2%"),
-            "delivery": cat(2, group="sol-domestic", group_cap=50000, basis="평일 배달앱 앱 내 카드결제 2%"),
-            "dining": cat(2, group="sol-domestic", group_cap=50000, basis="주말 음식점 업종 2%"),
+            "delivery": cat(1.5, unlimited=True, stacking=True, basis="평일 지정 배달앱 앱 내 카드결제 1.5% 추가"),
+            "dining": cat(1.5, unlimited=True, stacking=True, basis="토·일 국내 대상 음식점 현장결제 1.5% 추가"),
         },
     },
     "신한카드 Deep Store": {
@@ -379,11 +380,12 @@ LAYERS = {
         },
     },
     "네이버페이 라인프렌즈 신한카드": {
+        "verifiedOn": "2026-12-12",
         "tags": ["네이버 결제만 2%", "그 외 0.5%"],
         "summary": "네이버 쇼핑·콘텐츠 2% · 그 외 0.5%",
         "conditional": {
-            "online": cat(2, basis="네이버 쇼핑·점내 결제 2%(외부 가맹점 네이버페이 0.5%)"),
-            "subscription": cat(2, basis="네이버 디지털콘텐츠 2%"),
+            "online": cat(2, unlimited=True, basis="네이버 쇼핑·점내 결제 2%(외부 가맹점 네이버페이 0.5%)"),
+            "subscription": cat(2, unlimited=True, basis="네이버 디지털콘텐츠 2%"),
         },
     },
     # ── 하나카드 ────────────────────────────────────────────────────────────

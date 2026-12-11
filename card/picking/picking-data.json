@@ -2157,7 +2157,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "해외겸용 Mastercard. 국내 대상 결제 0.5% 및 해외 대상 일시불 0.5%, 각각 월 5만 포인트. 국내 추가 적립과 외화 수수료·환율·라운지 편익은 합산하지 않았습니다."
+    "해외겸용 Mastercard. 국내 대상 결제 0.5% 및 해외 대상 일시불 0.5%, 각각 월 5만 포인트. 통신요금은 적립 제외. 최대층은 주중 지정 배달·주말 지정 외식에 한해 국내 기본·추가 합계 한도를 적용합니다. 환전·수수료·라운지는 점수에 미합산."
    ],
    "perfOut": [],
    "perfIn": [
@@ -2173,8 +2173,8 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "officialNote": "해외겸용 Mastercard. 국내 대상 결제 0.5% 및 해외 대상 일시불 0.5%, 각각 월 5만 포인트. 국내 추가 적립과 외화 수수료·환율·라운지 편익은 합산하지 않았습니다. 국내 추가 1.5%(총 2%)는 전월 국내 40만원 이상·항공/호텔/면세/KTX/주말 음식점 등 지정 대상만 해당해 조건부 혜택으로 분리했습니다.",
+   "verifiedOn": "2026-12-12",
+   "officialNote": "해외겸용 Mastercard. 국내 대상 결제 0.5% 및 해외 대상 일시불 0.5%, 각각 월 5만 포인트. 통신요금은 적립 제외. 최대층은 주중 지정 배달·주말 지정 외식에 한해 국내 기본·추가 합계 한도를 적용합니다. 환전·수수료·라운지는 점수에 미합산. 국내 추가 1.5%(총 2%)는 전월 국내 40만원 이상·항공/호텔/면세/KTX/주말 음식점 등 지정 대상만 해당해 조건부 혜택으로 분리했습니다.",
    "reviewOnly": false,
    "components": [
     {
@@ -2191,6 +2191,7 @@
      "keys": [
       "overseas"
      ],
+     "scope": "overseas",
      "capUnits": 10000
     }
    ],
@@ -2198,75 +2199,62 @@
     "rent",
     "utility",
     "tax",
-    "transit"
+    "transit",
+    "telecom"
    ],
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
    "condCats": {
-    "general": {
-     "rate": 2,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "항공·호텔·KTX·카카오T·면세·아울렛 국내 2%",
-     "capAssumed": false,
-     "group": "sol-domestic",
-     "groupCap": 50000
-    },
-    "online": {
-     "rate": 2,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "항공·호텔 공식 홈 원화 결제 2%",
-     "capAssumed": false,
-     "group": "sol-domestic",
-     "groupCap": 50000
-    },
     "delivery": {
-     "rate": 2,
+     "rate": 1.5,
      "cap": null,
      "assumedCap": null,
-     "basis": "평일 배달앱 앱 내 카드결제 2%",
+     "basis": "평일 지정 배달앱 앱 내 카드결제 1.5% 추가",
      "capAssumed": false,
-     "group": "sol-domestic",
-     "groupCap": 50000
+     "group": null,
+     "stacking": true,
+     "unlimited": true
     },
     "dining": {
-     "rate": 2,
+     "rate": 1.5,
      "cap": null,
      "assumedCap": null,
-     "basis": "주말 음식점 업종 2%",
+     "basis": "토·일 국내 대상 음식점 현장결제 1.5% 추가",
      "capAssumed": false,
-     "group": "sol-domestic",
-     "groupCap": 50000
+     "group": null,
+     "stacking": true,
+     "unlimited": true
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "국내 40만↑",
-    "항공·호텔·면세·KTX",
-    "국내 통합 5만"
+    "국내·해외 기본 0.5%",
+    "전월 국내 40만 시 대상 2%",
+    "국내·해외 각각 월 5만P"
    ],
-   "conditionSummary": "항공·호텔·면세·배달 2%(1.5% 추가) · 국내 5만 한도",
+   "conditionSummary": "국내·해외 적격 0.5% · 전월 국내 40만 가정 시 주중 지정 배달·주말 지정 외식 2%, 국내 기본·추가 통합 월 5만P",
+   "maximumPrior": 400000,
+   "maximumDomesticCap": 50000,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "myshinhan",
    "pointConversion": "마이신한포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 5850.0,
-    "conditionalMaxMonthly": 16350.0,
-    "confirmedRate": 0.38741721854304634,
-    "conditionalRate": 1.0827814569536423,
-    "conditionSummary": "항공·호텔·면세·배달 2%(1.5% 추가) · 국내 5만 한도",
-    "conditionGap": 10500.0
+    "confirmedMonthly": 5450.0,
+    "conditionalMaxMonthly": 9200.0,
+    "confirmedRate": 0.3609271523178808,
+    "conditionalRate": 0.609271523178808,
+    "conditionSummary": "국내·해외 적격 0.5% · 전월 국내 40만 가정 시 주중 지정 배달·주말 지정 외식 2%, 국내 기본·추가 통합 월 5만P",
+    "conditionGap": 3750.0
    },
-   "confirmedMonthly": 5850.0,
-   "conditionalMaxMonthly": 16350.0,
-   "confirmedRate": 0.38741721854304634,
-   "conditionalRate": 1.0827814569536423,
-   "conditionGap": 10500.0
+   "confirmedMonthly": 5450.0,
+   "conditionalMaxMonthly": 9200.0,
+   "confirmedRate": 0.3609271523178808,
+   "conditionalRate": 0.609271523178808,
+   "conditionGap": 3750.0
   },
   {
    "name": "신한카드 Deep Oil",
@@ -4137,7 +4125,7 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-12",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
    "officialNote": "해외겸용 Visa 연 1만원(국내전용 7천원). 전월실적·적립 한도 없음. 네이버 쇼핑·디지털콘텐츠·NAVER.COM 점내 결제만 2%; 외부 가맹점에서 네이버페이를 쓴 경우에는 0.5%입니다. 상품권·선불 충전·무이자할부·사용한 포인트 금액·세금·4대보험·초중고 학교납입금·수도·전기·도시가스·아파트관리비·카드사의 할인 적용 거래는 아래 적립 대상에 넣지 마세요. 같은 거래를 두 칸에 입력하지 마세요.",
@@ -4148,7 +4136,8 @@
      "assumedCap": null,
      "basis": "네이버 쇼핑·점내 결제 2%(외부 가맹점 네이버페이 0.5%)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "subscription": {
      "rate": 2,
@@ -4156,7 +4145,8 @@
      "assumedCap": null,
      "basis": "네이버 디지털콘텐츠 2%",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "unlimited": true
     }
    },
    "confCats": {},

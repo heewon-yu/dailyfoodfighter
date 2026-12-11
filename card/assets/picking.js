@@ -57,7 +57,7 @@
       (part.capTiers || []).forEach(function (tier) { if (counted >= tier[0]) limit = tier[1]; });
       var cap = part.capSpend != null ? part.capSpend / part.unit * value : limit == null ? (part.capWon == null ? null : part.capWon) : Math.round(limit * value * 1e8) / 1e8;
       var raw = units * value;
-      rows.push({key:"component", label:part.label, spend:subtotal, rate:value / part.unit * 100,
+      rows.push({key:"component", label:part.label, scope:part.scope, spend:subtotal, rate:value / part.unit * 100,
         cap:cap, assumed:false, gain:cap == null ? raw : Math.min(raw, cap),
         basis:"카드사 공식 기본 조건 · 적용 대상 결제만" + (part.rounding === "half_up" ? " · 마일은 월 단위 반올림" : part.rounding === "ceil" ? " · 청구 구분별 마일 올림" : "")});
     });
@@ -496,6 +496,17 @@
       maximum += mileGain;
       maxRows = maxRows.concat([{label: "해외·국내 면세점 추가 마일", spend: mileSpend, gain: mileGain,
         cap: miles.capMiles * cfg.mileWon, basis: "월 합계 천원 단위 반올림"}]);
+    }
+    if (card.maximumDomesticCap != null) {
+      var foreign = maxRows.reduce(function(sum, row) { return sum + (row.scope === "overseas" ? row.gain : 0); }, 0);
+      var domestic = maximum - foreign;
+      if (domestic > card.maximumDomesticCap) {
+        var domesticScale = card.maximumDomesticCap / domestic;
+        maxRows = maxRows.map(function(row) {
+          return row.scope === "overseas" ? row : Object.assign({}, row, {gain: row.gain * domesticScale, groupCap: card.maximumDomesticCap});
+        });
+        maximum = foreign + card.maximumDomesticCap;
+      }
     }
     if (card.maximumCap != null && maximum > card.maximumCap) {
       var scale = card.maximumCap / maximum;

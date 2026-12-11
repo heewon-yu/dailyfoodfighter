@@ -150,6 +150,13 @@ check("신한카드 Mr.Life", {"utility":200_000,"telecom":200_000}, 0, 10_000)
 check("신한카드 Mr.Life", {"online":300_000,"dining":300_000,"cvs":300_000}, 0, 25_000)
 check("신한카드 Mr.Life", {"mart":500_000,"fuel":300_000,"transit":100_000,"general":100_000}, 0, 10_000)
 
+check("신한카드 SOL트래블", {"dining":100000,"delivery":100000,"overseas":100000,"telecom":100000}, 1500, 4500)
+check("신한카드 SOL트래블", {"dining":2400000,"general":1500000,"overseas":1200000}, 25500, 56000)
+check("신한카드 SOL트래블", {"online":200000,"general":300000,"telecom":100000}, 2500, 2500)
+check("신한카드 SOL트래블", {"dining":12000000,"overseas":20000000}, 100000, 100000)
+check("네이버페이 라인프렌즈 신한카드", {"online":3000000,"subscription":300000,"rent":300000}, 16500, 66000)
+check("네이버페이 라인프렌즈 신한카드", {"online":10000,"general":100000,"overseas":100000}, 1050, 1200)
+
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));

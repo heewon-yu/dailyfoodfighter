@@ -156,11 +156,11 @@ ISSUER_COMPONENT_RULES = {
 
     SHIN_SOL_TRAVEL: dict(
         issuer="신한카드", url="https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html",
-        fee=30000, previous=0, excluded=EXCLUDED_PUBLIC + ("transit",), state="verified_base",
-        note="해외겸용 Mastercard. 국내 대상 결제 0.5% 및 해외 대상 일시불 0.5%, 각각 월 5만 포인트. 국내 추가 적립과 외화 수수료·환율·라운지 편익은 합산하지 않았습니다.",
+        fee=30000, previous=0, excluded=EXCLUDED_PUBLIC + ("transit", "telecom"), state="verified_base",
+        note="해외겸용 Mastercard. 국내 대상 결제 0.5% 및 해외 대상 일시불 0.5%, 각각 월 5만 포인트. 통신요금은 적립 제외. 최대층은 주중 지정 배달·주말 지정 외식에 한해 국내 기본·추가 합계 한도를 적용합니다. 환전·수수료·라운지는 점수에 미합산.",
         parts=[
             {"unit":1000, "value":5, "label":"국내 기본 적립", "domesticOnly":True, "capUnits":10000},
-            {"unit":1000, "value":5, "label":"해외 기본 적립", "keys":["overseas"], "capUnits":10000},
+            {"unit":1000, "value":5, "label":"해외 기본 적립", "keys":["overseas"], "scope":"overseas", "capUnits":10000},
         ]),
     SHIN_HIPOINT_PLUS: dict(
         issuer="신한카드", url="https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html",

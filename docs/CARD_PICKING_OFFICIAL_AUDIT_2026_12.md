@@ -59,7 +59,7 @@
 | 삼성카드 | 삼성카드 & MILEAGE PLATINUM (스카이패스) | [대조 출발점](https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452) | 미착수 |
 | 삼성카드 | 삼성카드 taptap O | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483) | 미착수 |
 | 삼성카드 | 카카오페이 신용카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1712) | 미착수 |
-| 신한카드 | 네이버페이 라인프렌즈 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) | 미착수 |
+| 신한카드 | 네이버페이 라인프렌즈 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) | 신한 공식 2% 무한도 반영 · Npay 별도 0.5% 조건·기간 미확인 |
 | 신한카드 | 메리어트 본보이™ 더 베스트 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1200288_2205.html) | 공식 월 적립 대조 · 해외/카페 산식 검산 · 그 외 미식별 |
 | 신한카드 | 신한 모두의카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html) | 공식 월 2구간·후불교통/Pay/생활 대조 · 조건부 상한·업종·거래 문턱 정정 |
 | 신한카드 | 신한카드 Air One | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html) | 공식 기본·추가 마일·청구월 반올림 대조 · 해외 반올림 및 백화점 오매핑 정정 |
@@ -69,7 +69,7 @@
 | 신한카드 | 신한카드 Hi-Point Plan+ | [공식 상품](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html) | 월 적립 산식 부분 보강 · 리필 조건 미식별 |
 | 신한카드 | 신한카드 Mr.Life | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html) | 공식 할인·연회비 대조 · TIME 통합·횟수와 월납·주말 한도 정정, 리터·비식별 지출 제외 |
 | 신한카드 | 신한카드 Point Plan | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html) | 공식 일상 적립 대조 · 일부 산식 보강, 주말·정기결제 검토 중 |
-| 신한카드 | 신한카드 SOL트래블 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html) | 미착수 |
+| 신한카드 | 신한카드 SOL트래블 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html) | 공식 국내·해외 적립 대조 · 국내 기본·추가 공유 한도/통신 제외 정정 |
 | 신한카드 | 신한카드 Simple Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html?empSeq=544) | 공식 기본 할인 및 제외 대조 · 기존 비교 산식 유지 |
 | 신한카드 | 신한카드 The ACE BLUE LABEL | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1188283_2205.html) | 공식 마일·특별적립 대조 · 해외/주유 보강, 정액·기타 업종 미식별 |
 | 신한카드 | 신한카드 The CLASSIC-Y | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1187940_2205.html?empSeq=12) | 미착수 |
@@ -214,3 +214,10 @@
 - [Mr.Life 1187937](https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html): [공식 연회비](https://www.shinhancard.com/pconts/html/landing/bestCardC.html?epCase=naver) 낮은 연회비형 1.5만원, 해외겸용 1.8만원. 전월 30/50/100만원 구간에서 월납 3천/7천/1만원, TIME(주간+야간 전체 공유) 1만/2만/3만원, 주말 3천/7천/1만원. 월납 10%는 전기·가스·지정 통신(수도·관리비 제외), 일 1회·건당 이용액 5만원. TIME 10%는 건당 이용액 1만원과 일 1회, 편의점·병원·약국·세탁소 각 월 5회, 21~09시 지정 온라인·택시·식음료 각 월 10회. 주말 지정 마트 10% 일 1회·건당 이용액 5만원, 4사 주유는 리터당 60원·일 1회·건당 10만/월 30만원 이용액 한도(LPG 제외). 월 총액을 적격 거래로 나눌 수 있다는 최대층 가정이며, 연료 가격/리터·택시·병원/세탁·지정 인테이크몰·식음료와 중복될 수 있는 커피 입력은 보수적으로 미합산. 실적에서 기프트카드·충전·금융성 이용·취소 등 제외. 일반결제 확정 혜택 없음.
 
 공식 자료 부분 대조 누적 45/118장, 금액 산식 수정 누적 35장. 운영 미반영.
+
+### 2026-12-12 02:00 KST: 신한 SOL트래블·네이버페이 라인프렌즈
+
+- [SOL트래블 신용 1227751](https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html) · [연회비](https://www.shinhancard.com/pconts/html/card/travel/travel_credit.html): 국내 27,000원, Mastercard 30,000원. 적격 국내·해외 모두 기본 0.5% 마이신한포인트, 전월 실적 없음. 해외 일시불은 별도 월 50,000P. 국내 추가 1.5%는 전월 적격 국내 40만원 이상, 국내 기본과 합해 월 50,000P. 주중 지정 배달 앱 내 카드결제·주말 대상 음식점 현장 결제만 최대층에서 구분. 항공·호텔·KTX·카카오T·면세·아울렛·운동을 기타 또는 온라인 전체와 동일시하지 않음. 통신·세금·관리비·공과금·선불/상품권·금융성 이용·무이자·이벤트 적용 거래·약국/제약 등 적립 제외. 전월 실적 제외와 적립 제외는 별개. 버스·지하철은 카드사 적립 적용 여부를 별도 확정하지 못해 기존 보수 처리 유지. 해외 환율·수수료·ATM·라운지 혜택은 월 점수에 합산하지 않음.
+- [네이버페이 라인프렌즈 신한 1196945](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) · [연회비 공식 발표](https://www.shinhancard.com/pconts/company/html/promotion/press/1545802_54362.html): 국내 7,000원, Visa 10,000원. 신한 약정은 적격 네이버 점내 쇼핑·디지털콘텐츠 2%, 나머지 국내외 0.5%, 둘 다 실적·한도 없음, 우대율과 일반율 중복 없음. 세금·관리비·공과금·선불/상품권·4대보험·학교납입금·무이자·포인트 사용분·신한 할인 적용 거래 등 제외. 최대층의 임의 한도를 제거. [Npay 도움말](https://help.pay.naver.com/faq/content.help?faqId=11184)은 네이버 외 추가 0.5%를 별도로 안내하나 신한 약정과 출처가 다르고 적용 기간·해외 범위 미확인으로 이 회차 점수에서 분리. 현재 신규 발급 완료 경로는 확인하지 않음.
+
+공식 자료 부분 대조 누적 47/118장, 금액 산식 수정 누적 37장. 운영 미반영.
