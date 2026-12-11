@@ -1439,124 +1439,15 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-11",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
    "officialNote": "아멕스 해외겸용 연회비 250,000원. 적격 국내 1,500원당 2P, 해외 4P, 실적·한도 없음. 건별 완성 단위 먼저 적립하고, 1,500원 이상 거래의 절사 잔액을 월 합산하여 1,500원 단위로 올려 기본 2P 적용. 비교 금액은 입력한 100포인트 가치로 환산(해지 시 환수 단가는 현금가가 아님). 세금·공과금·관리비·임대료·학비·택시·대중교통·통행료·무이자할부·현금성 상품권/충전 등 제외. 국내 힐튼·항공·면세 특별 적립, 숙박권·등급은 미합산.",
-   "condCats": {
-    "telecom": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 통신·인터넷",
-     "group": null
-    },
-    "cafe": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 0.26666666666666666,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 기타 일반결제",
-     "group": null
-    }
-   },
+   "condCats": {},
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "해외결제 0.267% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
+   "conditionSummary": "1,500원당 국내 2P·해외 4P · 힐튼 호텔 4P·대상 항공/오프라인 면세 4P(월 입력에서 별도 미산정)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -1568,7 +1459,7 @@
     "conditionalMaxMonthly": 8424.000000000002,
     "confirmedRate": 0.5578807947019868,
     "conditionalRate": 0.5578807947019868,
-    "conditionSummary": "해외결제 0.267% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
+    "conditionSummary": "1,500원당 국내 2P·해외 4P · 힐튼 호텔 4P·대상 항공/오프라인 면세 4P(월 입력에서 별도 미산정)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 8424.000000000002,
@@ -16298,122 +16189,13 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-11",
    "benefitStatus": "verified_base",
-   "condCats": {
-    "telecom": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 통신·인터넷",
-     "group": null
-    },
-    "cafe": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 0.5333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 0.13333333333333333,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 힐튼 기본 적립 적격 카드사 인정 대상 기타 일반결제",
-     "group": null
-    }
-   },
+   "condCats": {},
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "해외결제 0.533% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
+   "conditionSummary": "1,500원당 국내 2P·해외 8P · 힐튼 호텔 8P·대상 항공/오프라인 면세 6P(월 입력에서 별도 미산정)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -16425,7 +16207,7 @@
     "conditionalMaxMonthly": 8424.000000000002,
     "confirmedRate": 0.5578807947019868,
     "conditionalRate": 0.5578807947019868,
-    "conditionSummary": "해외결제 0.533% · 통신·인터넷 0.133% · 카페 0.133% 외 9개 업종 (조건 충족 시)",
+    "conditionSummary": "1,500원당 국내 2P·해외 8P · 힐튼 호텔 8P·대상 항공/오프라인 면세 6P(월 입력에서 별도 미산정)",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 8424.000000000002,
