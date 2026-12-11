@@ -41,6 +41,15 @@
       card.append(summary);
     }
     const actions = node("div", "hcard__actions");
+    if (row.month) {
+      const month = node("button", "btn btn--ghost btn--sm", "월 전체 보기");
+      month.type = "button";
+      month.dataset.cal = h.code;
+      month.dataset.calContext = "today";
+      month.dataset.calMonth = row.month;
+      month.dataset.calAdults = row.adults;
+      actions.append(month);
+    }
     const link = node("a", "btn btn--sm", "힐튼에서 보기 ↗");
     link.href = row.checkIn && row.checkIn >= day()
       ? HotelApi.officialUrl(h.code, row.checkIn, plusDay(row.checkIn), row.adults)
@@ -109,7 +118,8 @@
       }
       const queued = (queue?.items || []).flatMap(v => {
         const hotel = hotels.get(v.hotelCode);
-        if (!hotel || !/^\d{4}-\d{2}$/.test(v.month) || kst(v.observedAt).slice(0, 10) !== today) return [];
+        if (!hotel || !/^\d{4}-(0[1-9]|1[0-2])$/.test(v.month) || v.month < today.slice(0, 7) ||
+            !Number.isInteger(v.adults) || v.adults < 1 || v.adults > 8 || kst(v.observedAt).slice(0, 10) !== today) return [];
         return [{ ...v, hotel, scope: yMonth(v.month) + " · 성인 " + v.adults + "명" }];
       });
       root.replaceChildren(

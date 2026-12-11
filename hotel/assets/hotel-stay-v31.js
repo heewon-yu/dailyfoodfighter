@@ -1273,11 +1273,12 @@
     var start = searched ? selectedRange(context)[0] : "";
     CAL.code = code;
     CAL.name = hotel.name;
-    CAL.adults = Number(searched && state[context].adults) || 2;
+    var todayCard = context === "today" && opener;
+    CAL.adults = Number(todayCard ? opener.dataset.calAdults : searched && state[context].adults) || 2;
     CAL.tries = 0;
     CAL.selected = start || "";
     CAL.opener = opener || null;
-    var month = (start || kstToday()).slice(0, 7);
+    var month = todayCard ? opener.dataset.calMonth : (start || kstToday()).slice(0, 7);
 
     layer.hidden = false;
     document.body.style.overflow = "hidden";
