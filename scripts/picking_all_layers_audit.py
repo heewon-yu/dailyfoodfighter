@@ -157,6 +157,12 @@ check("신한카드 SOL트래블", {"dining":12000000,"overseas":20000000}, 1000
 check("네이버페이 라인프렌즈 신한카드", {"online":3000000,"subscription":300000,"rent":300000}, 16500, 66000)
 check("네이버페이 라인프렌즈 신한카드", {"online":10000,"general":100000,"overseas":100000}, 1050, 1200)
 
+check("신한카드 Discount Plan+", {"overseas":500_000}, 0, 12_500)
+check("신한카드 Discount Plan+", {"online":400_000,"mart":400_000,"fuel":400_000,"overseas":400_000}, 0, 50_000)
+check("신한카드 Discount Plan+", {"rent":100_000,"subscription":100_000,"telecom":100_000}, 0, 20_000)
+check("신한카드 Discount Plan+", {"cafe":300_000,"delivery":300_000}, 0, 20_000)
+check("신한카드 Discount Plan+", {"general":900_000,"dept":100_000,"transit":100_000}, 0, 0)
+
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));

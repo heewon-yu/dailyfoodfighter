@@ -65,7 +65,7 @@
 | 신한카드 | 신한카드 Air One | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html) | 공식 기본·추가 마일·청구월 반올림 대조 · 해외 반올림 및 백화점 오매핑 정정 |
 | 신한카드 | 신한카드 Deep Oil | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188274_2207.html) | 공식 할인·연회비 대조 · 주유 및 생활 최대 한도 정정, 택시·차량·영화 미식별 |
 | 신한카드 | 신한카드 Deep Store | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188279_2207.html) | 공식 월 4구간·건별/횟수 대조 · 편의점/마트/카페 최대 보강, 그 외 미식별 |
-| 신한카드 | 신한카드 Discount Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Discount Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html) | 공식 4구간·시간·횟수 대조 · 쇼핑·주유·해외 및 정기 합산 정정 |
 | 신한카드 | 신한카드 Hi-Point Plan+ | [공식 상품](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html) | 월 적립 산식 부분 보강 · 리필 조건 미식별 |
 | 신한카드 | 신한카드 Mr.Life | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html) | 공식 할인·연회비 대조 · TIME 통합·횟수와 월납·주말 한도 정정, 리터·비식별 지출 제외 |
 | 신한카드 | 신한카드 Point Plan | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html) | 공식 일상 적립 대조 · 일부 산식 보강, 주말·정기결제 검토 중 |
@@ -221,3 +221,10 @@
 - [네이버페이 라인프렌즈 신한 1196945](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) · [연회비 공식 발표](https://www.shinhancard.com/pconts/company/html/promotion/press/1545802_54362.html): 국내 7,000원, Visa 10,000원. 신한 약정은 적격 네이버 점내 쇼핑·디지털콘텐츠 2%, 나머지 국내외 0.5%, 둘 다 실적·한도 없음, 우대율과 일반율 중복 없음. 세금·관리비·공과금·선불/상품권·4대보험·학교납입금·무이자·포인트 사용분·신한 할인 적용 거래 등 제외. 최대층의 임의 한도를 제거. [Npay 도움말](https://help.pay.naver.com/faq/content.help?faqId=11184)은 네이버 외 추가 0.5%를 별도로 안내하나 신한 약정과 출처가 다르고 적용 기간·해외 범위 미확인으로 이 회차 점수에서 분리. 현재 신규 발급 완료 경로는 확인하지 않음.
 
 공식 자료 부분 대조 누적 47/118장, 금액 산식 수정 누적 37장. 운영 미반영.
+
+### 2026-12-12 06:00 KST: 신한 Discount Plan+
+
+- [신한 Discount Plan+ 1232390](https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html) · [해외겸용 연회비 안내](https://www.shinhancard.com/pconts/html/landing/1238533_2424.html): 비교 대상 Mastercard 5만원. 국내전용 안내 금액은 공식 안내본끼리 달라 별도 확정하지 않음. 전월 40/80/120/180만원에서 Time 5천/1만/1.5만/2만원, Daily 1.5만/2.5만/3.5만/5만원, 정기결제 5천/1만/1.5만/2만원. Day 07~15시 지정 카페·음식점, Night 18~22시 지정 편의점·배달 10%, 각 영역 일 1회·건당 1만원. 개별 인정액으로부터 Daily 쇼핑 10%(지정 마트·온라인은 일 1/월 5회, 건당 5만원), 지정 주유 및 해외 일시불 5%(각 일 1/월 5회, 건당 5만원) 적용. 정기결제 공과금 10%·구독 20% 하나의 월 한도, 건당 각각 5만/1만원과 3사 통신 첫 자동납부 월 1회 적용. 수도·알뜰폰·결합요금 등 해당 영역 제외. 일반 소비를 병원·미용·주차로, 백화점 전체를 지정 아울렛으로 계산하지 않음. 모든 수치는 적격 거래 분배 및 최고 전월 구간 가정의 월 합계이며 승인 순서를 재구성하지 않음.
+- 매월 1일 첫 Time/Daily 승인 2배(각 1회·해외 제외·기존 한도 내), 영화 1.2만원 이상 5천원 월 1회, 피트니스, 월간 리워드 150만/180만원의 3천/5천원(해당 사용월 +2개월 지급, 합산 금지), 연간 장보기/정비/테마파크는 이 16개 월 합계로 별도 확정하지 않음. 월 리워드는 기존 거래상세 별도 산식 유지. 전월 실적에서 관리비·공과금·세금·4대보험·학교 납입/등록금·철도·충전·상품권·수수료 등을 제외하며 할인·캐시백 제외와 별도임.
+
+공식 자료 부분 대조 누적 48/118장, 금액 산식 수정 누적 38장. 운영 미반영.
