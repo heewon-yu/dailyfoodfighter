@@ -33,13 +33,13 @@
 | NH농협카드 | 별다줄카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010137) | 미착수 |
 | NH농협카드 | 올바른 FLEX 카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043) | 미착수 |
 | NH농협카드 | 클래시 트래블카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544&IMG_UYN=1&WRS_TUP_C=F10794&menu_id=IPCC010101) | 미착수 |
-| 롯데카드 | LOCA 365 카드 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?bId=69957&vtCdKndC=P14028-A14028) | 미착수 |
+| 롯데카드 | LOCA 365 카드 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?bId=69957&vtCdKndC=P14028-A14028) | 공식 월 할인·건당 최소·정액 대조 · 집계 보강 |
 | 롯데카드 | LOCA LIKIT 1.5 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
 | 롯데카드 | LOCA LIKIT 2.0 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
-| 롯데카드 | LOCA LIKIT Eat | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13943-A13943) | 미착수 |
-| 롯데카드 | LOCA LIKIT Play | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13949-A13949) | 미착수 |
-| 롯데카드 | 디지로카 Las Vegas | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584) | 미착수 |
-| 롯데카드 | 디지로카 London | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718) | 미착수 |
+| 롯데카드 | LOCA LIKIT Eat | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13943-A13943) | 공식 업종·통합한도 대조 · 조건 문구 보강 |
+| 롯데카드 | LOCA LIKIT Play | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13949-A13949) | 공식 업종·통합한도 대조 · 영화의 일반 소비 매핑 제거 |
+| 롯데카드 | 디지로카 Las Vegas | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584) | 공식 건별 국내외 할인 대조 · 해외 확정 하한 보강 |
+| 롯데카드 | 디지로카 London | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718) | 공식 기본·추가 캐시백 대조 · 적격 국내외 최대 보강 |
 | 롯데카드 | 디지로카 Paris | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14728-A14728) | 공식 월 할인 대조 · 지정몰·멤버십 최대 보강 |
 | 롯데카드 | 힐튼 아너스 아멕스 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14733-A14733) | 미착수 |
 | 롯데카드 | 힐튼 아너스 아멕스 프리미엄 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735) | 미착수 |
@@ -185,3 +185,11 @@
 - [현대 ZERO Up 할인형 ZRUP](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZRUP): 3만원, 국내외 0.8% 무실적·무한도. 지정 온라인몰·대형마트·학원/유치원·주유·이동통신 정기납부 **모두 단일 결제 10만원 이상**일 때만 기본 대신 1.6%. 취소 후 기준, 직접 승인 가맹점 및 세금·공과금·관리비·교통유가증권·등재 제외 거래는 약관을 적용. 월 합계 10만원 이상은 10만원 이상의 적격 건이 있는 경우의 조건부 수치이며 확정 할인으로 쓰지 않는다.
 - [현대 ZERO Edition3 할인형 ZROE3](https://gwww.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3): 국내외겸용·국내전용 1.5만원, 전월실적과 월 한도 없이 적격 국내외 0.8%. 해외 수수료 자체는 할인 대상 아님. 공과금/관리비/세금, 상품권·선불 충전, 고속도로·후불 하이패스·고속버스, 무이자할부 등 제외. 포인트형 1.2% M포인트와 혼동하지 않는다. 긴급할인 상환이나 이벤트는 월 반복 혜택이 아님.
 - [우리 카드의정석2 SOLID 공식 안내](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371): 1.5만원, 적격 국내외 1.2% 무실적·무한도. 일반 카드의정석2의 분기 혜택 및 별도 프로모션을 SOLID 산식에 합산하지 않는다. 같은 SOLID SKU의 상세설명서 제외표를 독립 확인하기 전 기존 제외군을 추가 수정하지 않음.
+
+
+### 2026-12-11 10:00 KST: 롯데카드 5종
+
+- [LOCA 365 P14028-A14028](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14028-A14028): 연 2만원, 전월 인정액 50만원, 생활 7개 영역 건당 2만원 이상 10% 및 영역마다 월 5천원, 통신 월 1회. 지정 직접 정기결제 스트리밍은 최소금액 없이 월 1회 1,500원(공개 비교에서는 결제 합계를 넘지 않음). 보험료와 학습지 각각의 영역은 일반 소비에 섞이므로 월 집계에서 미산정. 관리비/전기·가스/통신의 자동납부, 교육·선불·세금 및 적격 가맹점, 건별 승인 조건을 구분한다. 전월 제외 목록에는 본 카드로 할인받은 거래 전부를 제외한다는 일반 조항이 없다.
+- [LOCA LIKIT Eat P13943-A13943](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13943-A13943), [Play P13949-A13949](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13949-A13949): 본인 연회비 각 1만원, 전월 인정 40만원, 지정 영역 60% 공유 월 1.3만원, 할인 적용 거래 전체는 전월실적에서 제외. Eat 등록 음식점 범위에서 주점·베이커리·입점 음식점 제외, 공식 앱 배달만 해당; Play LPG 제외, 지정 스트리밍 직접 정기결제 및 영화 공식 예매, 지정 멤버십. 영화는 월 입력의 일반 소비에서 자동 계산하지 않는다. 무이자·상품권·선불 등 제외, 타 청구할인은 중복 없이 큰 쪽, 본인/가족 공유.
+- [디지로카 London P14718-A14718](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718)·[공식 비교](https://m.lottecard.co.kr/app/LPCDXAA_V020.lc): 2만원, 무실적·무한도 적격 국내외 0.7%. 5영업일 이내 즉시결제 또는 Weekly 자동 전액 출금 조건 충족한 적격 일시불에는 중복 없이 기본에 1% 추가. 출금일 기준이므로 비교 최대는 해당 월 출금 가정. 세금·공과금·학교납입·관리비·대중교통·택시·상품권·포인트/선불 충전·무이자·LOCA 나누기 등을 제외하고, 유이자할부·분할납부·리볼빙은 추가에서 제외. 기존 일반 항목만 1.7%던 범위를 기본 적격 국내외 전부로 맞췄다.
+- [디지로카 Las Vegas P15584-A15584](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584)·[공식 비교](https://m.lottecard.co.kr/app/LPCDXAA_V020.lc): 2만원, 전월실적 없음. 적격 국내외 0.5%부터 건당 10/30/50만원 경계로 1/1.5/2%, 본인·가족 합산 월 10만원. 공식 해외 기본 0.5%도 확정 비교 하한에 넣었다. 무이자·취소·공과금·관리비·교통·택시·선불/상품권·교육비·무승인 등은 제외. 월 합계 최대는 적격 업종별로 가능한 단일 승인 금액에 해당하는 경우이며 실제 승인 횟수는 미확인이다.

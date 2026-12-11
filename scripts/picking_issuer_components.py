@@ -238,10 +238,10 @@ ISSUER_COMPONENT_RULES = {
         note="플러스 Mastercard 신용결제 설정 기준. 외화 하나머니 선불 결제는 적립 제외. 해외 우대 3% 통합 5만 하나머니 초과분은 기본 1%. 지정 여행·하나Pay 및 건별 포인트 반올림은 미반영합니다.",
         parts=TRAVLOG_PARTS),
     VEGAS: dict(
-        issuer="롯데카드", url="https://m.lottecard.co.kr/app/LPCDXAA_V020.lc",
-        fee=20000, previous=0, excluded=EXCLUDED_PUBLIC + ("transit", "overseas"), state="verified_base",
-        note="국내 할인 대상 결제에 건별 최저 0.5%를 적용한 보수적 하한입니다. 건별 10·30·50만원에서 1·1.5·2%로 달라지며, 해외 금액과 건별 추가 할인은 미반영합니다. 월 통합 한도는 10만원입니다.",
-        parts=[{"unit":1000, "value":5, "label":"국내 기본 할인 하한", "capUnits":20000}]),
+        issuer="롯데카드", url="https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584",
+        fee=20000, previous=0, excluded=EXCLUDED_PUBLIC + ("transit",), state="verified_base",
+        note="적격 국내외 건별 최저 0.5%가 확정 비교의 하한입니다. 건별 10·30·50만원부터 1·1.5·2%; 월 통합 한도 10만원. 교통·공과금·관리비·세금·선불/상품권·무이자할부 등은 제외입니다.",
+        parts=[{"unit":1000, "value":5, "label":"국내외 기본 할인 하한", "capUnits":20000}]),
     OPUS: dict(
         issuer="우리카드", url="https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html",
         fee=150000, previous=0, excluded=EXCLUDED_PUBLIC + ("overseas",), knownTransit=False, state="verified_base",

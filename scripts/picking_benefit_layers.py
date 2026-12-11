@@ -790,21 +790,20 @@ LAYERS = {
         },
     },
     "LOCA 365 카드": {
-        "tags": ["건당 2만↑", "7대 업종", "영역별 5천"],
-        "summary": "7대 생활업종 10%·스트리밍 1,500원 · 영역별 5천",
+        "tags": ["전월 50만↑", "생활 건당 2만↑", "영역별 월 5천"],
+        "summary": "관리비·전기/가스·통신·교통·배달 등 10% · 건당 2만↑ · 지정 스트리밍 월 1회",
         "conditional": {
-            "rent": cat(10, cap=5000, basis="아파트관리비 10%"),
-            "utility": cat(10, cap=5000, basis="공과금 10%"),
-            "telecom": cat(10, cap=5000, basis="통신 10%(월 1회)"),
-            "transit": cat(10, cap=5000, basis="대중교통 10%"),
-            "general": cat(10, cap=5000, basis="보험료·학습지 10%"),
-            "delivery": cat(10, cap=5000, basis="배달앱 10%"),
-            "subscription": cat(0, cap=1500, basis="스트리밍 1,500원 정액"),
+            "rent": cat(10, cap=5000, minimum_spend=20000, basis="아파트관리비 자동납부 10%"),
+            "utility": cat(10, cap=5000, minimum_spend=20000, basis="가정용 전기·도시가스 자동납부 10%(수도 제외)"),
+            "telecom": cat(10, cap=5000, minimum_spend=20000, basis="지정 이동통신 자동납부 10%(월 1회)"),
+            "transit": cat(10, cap=5000, minimum_spend=20000, basis="시내버스·지하철 대상 청구액 10%"),
+            "delivery": cat(10, cap=5000, minimum_spend=20000, basis="지정 배달앱 결제 10%"),
+            "subscription": cat(100, cap=1500, basis="지정 스트리밍 직접 정기결제 1회, 할인 최대 1,500원"),
         },
     },
     "LOCA LIKIT Eat": {
         "tags": ["전월 40만↑", "4영역 통합 1.3만"],
-        "summary": "음식점·배달·커피·멤버십 60% · 통합 1.3만",
+        "summary": "등록 음식점·지정 배달앱·커피·멤버십 60% · 월 1.3만 공유",
         "conditional": {
             "dining": cat(60, group="loca-eat", group_cap=13000, basis="등록 음식점 60%"),
             "delivery": cat(60, group="loca-eat", group_cap=13000, basis="배달앱 60%"),
@@ -814,10 +813,9 @@ LAYERS = {
     },
     "LOCA LIKIT Play": {
         "tags": ["전월 40만↑", "4영역 통합 1.3만"],
-        "summary": "주유·영화·스트리밍·멤버십 60% · 통합 1.3만",
+        "summary": "지정 주유·스트리밍·멤버십 60% · 월 1.3만 공유(영화는 일반 소비에서 미산정)",
         "conditional": {
             "fuel": cat(60, group="loca-play", group_cap=13000, basis="주유 60%(LPG 제외)"),
-            "general": cat(60, group="loca-play", group_cap=13000, basis="영화 60%"),
             "subscription": cat(60, group="loca-play", group_cap=13000, basis="스트리밍·멤버십 60%"),
         },
     },
@@ -825,7 +823,9 @@ LAYERS = {
         "tags": ["즉시결제·Weekly 조건", "추가 1%"],
         "summary": "기본 0.7% + 즉시결제/Weekly 1% 추가",
         "conditional": {
-            "general": cat(1.7, unlimited=True, basis="즉시결제 또는 Weekly 자동결제 전액 출금 시 총 1.7%"),
+            key: cat(1, stacking=True, unlimited=True, basis="적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가")
+            for key in ("telecom", "cafe", "cvs", "subscription", "dining", "delivery",
+                        "online", "mart", "dept", "fuel", "general", "overseas")
         },
     },
 }

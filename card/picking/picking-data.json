@@ -6343,55 +6343,52 @@
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "아파트관리비 10%",
+     "basis": "아파트관리비 자동납부 10%",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "utility": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "공과금 10%",
+     "basis": "가정용 전기·도시가스 자동납부 10%(수도 제외)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "telecom": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "통신 10%(월 1회)",
+     "basis": "지정 이동통신 자동납부 10%(월 1회)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "transit": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "대중교통 10%",
+     "basis": "시내버스·지하철 대상 청구액 10%",
      "capAssumed": false,
-     "group": null
-    },
-    "general": {
-     "rate": 10,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "보험료·학습지 10%",
-     "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "delivery": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "배달앱 10%",
+     "basis": "지정 배달앱 결제 10%",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     },
     "subscription": {
-     "rate": 0,
+     "rate": 100,
      "cap": 1500,
      "assumedCap": null,
-     "basis": "스트리밍 1,500원 정액",
+     "basis": "지정 스트리밍 직접 정기결제 1회, 할인 최대 1,500원",
      "capAssumed": false,
      "group": null
     }
@@ -6399,28 +6396,28 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "건당 2만↑",
-    "7대 업종",
-    "영역별 5천"
+    "전월 50만↑",
+    "생활 건당 2만↑",
+    "영역별 월 5천"
    ],
-   "conditionSummary": "7대 생활업종 10%·스트리밍 1,500원 · 영역별 5천",
+   "conditionSummary": "관리비·전기/가스·통신·교통·배달 등 10% · 건당 2만↑ · 지정 스트리밍 월 1회",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 30000.0,
+    "conditionalMaxMonthly": 26500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.9867549668874174,
-    "conditionSummary": "7대 생활업종 10%·스트리밍 1,500원 · 영역별 5천",
-    "conditionGap": 30000.0
+    "conditionalRate": 1.7549668874172186,
+    "conditionSummary": "관리비·전기/가스·통신·교통·배달 등 10% · 건당 2만↑ · 지정 스트리밍 월 1회",
+    "conditionGap": 26500.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 30000.0,
+   "conditionalMaxMonthly": 26500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.9867549668874174,
-   "conditionGap": 30000.0
+   "conditionalRate": 1.7549668874172186,
+   "conditionGap": 26500.0
   },
   {
    "name": "알파벳카드R",
@@ -7291,13 +7288,124 @@
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
    "condCats": {
-    "general": {
-     "rate": 1.7,
+    "telecom": {
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
-     "basis": "즉시결제 또는 Weekly 자동결제 전액 출금 시 총 1.7%",
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
      "capAssumed": false,
      "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 일시불을 5영업일 이내 즉시결제 또는 Weekly 전액 출금한 경우 1% 추가",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
      "unlimited": true
     }
    },
@@ -7314,17 +7422,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 8190.0,
-    "conditionalMaxMonthly": 11190.0,
+    "conditionalMaxMonthly": 19890.0,
     "confirmedRate": 0.5423841059602649,
-    "conditionalRate": 0.7410596026490066,
+    "conditionalRate": 1.3172185430463577,
     "conditionSummary": "기본 0.7% + 즉시결제/Weekly 1% 추가",
-    "conditionGap": 3000.0
+    "conditionGap": 11700.0
    },
    "confirmedMonthly": 8190.0,
-   "conditionalMaxMonthly": 11190.0,
+   "conditionalMaxMonthly": 19890.0,
    "confirmedRate": 0.5423841059602649,
-   "conditionalRate": 0.7410596026490066,
-   "conditionGap": 3000.0
+   "conditionalRate": 1.3172185430463577,
+   "conditionGap": 11700.0
   },
   {
    "name": "LOCA LIKIT 2.0",
@@ -10940,7 +11048,7 @@
     {
      "unit": 1000,
      "value": 5,
-     "label": "국내 기본 할인 하한",
+     "label": "국내외 기본 할인 하한",
      "capUnits": 20000
     }
    ],
@@ -10948,8 +11056,7 @@
     "rent",
     "utility",
     "tax",
-    "transit",
-    "overseas"
+    "transit"
    ],
    "knownTransit": null,
    "componentSharedCapTiers": [],
@@ -15196,7 +15303,7 @@
     "전월 40만↑",
     "4영역 통합 1.3만"
    ],
-   "conditionSummary": "음식점·배달·커피·멤버십 60% · 통합 1.3만",
+   "conditionSummary": "등록 음식점·지정 배달앱·커피·멤버십 60% · 월 1.3만 공유",
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
    "components": [],
@@ -15206,7 +15313,7 @@
     "conditionalMaxMonthly": 12999.999999999998,
     "confirmedRate": 0.0,
     "conditionalRate": 0.8609271523178808,
-    "conditionSummary": "음식점·배달·커피·멤버십 60% · 통합 1.3만",
+    "conditionSummary": "등록 음식점·지정 배달앱·커피·멤버십 60% · 월 1.3만 공유",
     "conditionGap": 12999.999999999998
    },
    "confirmedMonthly": 0.0,
@@ -15814,15 +15921,6 @@
      "group": "loca-play",
      "groupCap": 13000
     },
-    "general": {
-     "rate": 60,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "영화 60%",
-     "capAssumed": false,
-     "group": "loca-play",
-     "groupCap": 13000
-    },
     "subscription": {
      "rate": 60,
      "cap": null,
@@ -15839,24 +15937,24 @@
     "전월 40만↑",
     "4영역 통합 1.3만"
    ],
-   "conditionSummary": "주유·영화·스트리밍·멤버십 60% · 통합 1.3만",
+   "conditionSummary": "지정 주유·스트리밍·멤버십 60% · 월 1.3만 공유(영화는 일반 소비에서 미산정)",
    "basicAssumedPrior": 400000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 13000.0,
+    "conditionalMaxMonthly": 12999.999999999998,
     "confirmedRate": 0.0,
     "conditionalRate": 0.8609271523178808,
-    "conditionSummary": "주유·영화·스트리밍·멤버십 60% · 통합 1.3만",
-    "conditionGap": 13000.0
+    "conditionSummary": "지정 주유·스트리밍·멤버십 60% · 월 1.3만 공유(영화는 일반 소비에서 미산정)",
+    "conditionGap": 12999.999999999998
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 13000.0,
+   "conditionalMaxMonthly": 12999.999999999998,
    "confirmedRate": 0.0,
    "conditionalRate": 0.8609271523178808,
-   "conditionGap": 13000.0
+   "conditionGap": 12999.999999999998
   },
   {
    "discoveryRank": 79,
