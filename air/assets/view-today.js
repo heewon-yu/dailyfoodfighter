@@ -33,10 +33,7 @@
         Air.liveSeatLink({ ...scope, date }) || Air.el("a", {
           class: "flight-card__link", href: "https://www.koreanair.com/booking/search?bookingType=A",
           target: "_blank", rel: "noopener noreferrer", text: "실시간 좌석 보기 ↗"
-        }),
-        Air.el("span", { class: "flight-card__observed", text: date
-          ? (observed ? "출발 " : "조회 시작일 ") + Air.fmtDate(date)
-          : "대한항공에서 날짜 선택" })
+        })
       ])
     ]);
   }
