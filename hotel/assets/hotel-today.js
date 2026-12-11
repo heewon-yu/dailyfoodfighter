@@ -41,15 +41,17 @@
       card.append(summary);
     }
     const actions = node("div", "hcard__actions");
+    const month = node("button", "btn btn--ghost btn--sm", "월 전체 보기");
+    month.type = "button";
+    month.dataset.cal = h.code;
+    // Daily cards are 30-day summaries, so open the regular current-month calendar.
+    // Queue cards retain their exact saved month and guest count.
+    month.dataset.calContext = row.month ? "today" : "directory";
     if (row.month) {
-      const month = node("button", "btn btn--ghost btn--sm", "월 전체 보기");
-      month.type = "button";
-      month.dataset.cal = h.code;
-      month.dataset.calContext = "today";
       month.dataset.calMonth = row.month;
       month.dataset.calAdults = row.adults;
-      actions.append(month);
     }
+    actions.append(month);
     const link = node("a", "btn btn--sm", "힐튼에서 보기 ↗");
     link.href = row.checkIn && row.checkIn >= day()
       ? HotelApi.officialUrl(h.code, row.checkIn, plusDay(row.checkIn), row.adults)
