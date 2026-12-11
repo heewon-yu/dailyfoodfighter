@@ -559,10 +559,18 @@ img { max-width: 100%; }
   font-weight: 800;
   text-decoration: none;
 }
-.air-today-subnav a:first-child {
-  border-color: #f1c36c;
-  background: var(--cabin-f-bg);
-  color: var(--cabin-f);
+.air-today-subnav a:hover {
+  border-color: var(--blue-100);
+  color: var(--blue-700);
+}
+.air-today-subnav a[aria-current="location"] {
+  border-color: var(--blue-100);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+.air-today-subnav a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 .air-today-group { scroll-margin-top: 88px; }
 .air-results-summary b { color: var(--navy); }

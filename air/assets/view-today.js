@@ -66,6 +66,19 @@
     return box;
   }
 
+  function bindSectionNavigation(root) {
+    const links = Array.from(root.querySelectorAll(".air-today-subnav a"));
+    function syncSelection() {
+      const selected = links.find(link => link.hash === window.location.hash) || links[0];
+      links.forEach(link => {
+        if (link === selected) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("hashchange", syncSelection);
+    syncSelection();
+  }
+
   async function init() {
     const root = document.getElementById("air-today-view");
     try {
@@ -88,6 +101,7 @@
         section("queue-refresh", "웹큐 갱신", queue, "오늘 완료된 웹큐 기록이 없습니다"),
         section("daily-collection", "일일 증분 등 수집", collection, "오늘 완료된 수집 기록이 없습니다")
       );
+      bindSectionNavigation(root);
     } catch {
       root.replaceChildren(Air.emptyState("오늘의 갱신 내역을 불러오지 못했어요", "잠시 후 다시 열어 주세요. 기존 검색과 달력은 그대로 이용할 수 있습니다."));
     } finally {
