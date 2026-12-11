@@ -964,3 +964,26 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 .hcard__stay-list { list-style: none; margin: 0; padding: 0; }
 .hcard__stay-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .65rem; padding: .4rem 0; border-top: 1px solid rgba(110, 80, 160, .16); font-size: .85rem; }
 .hcard__stay-note { margin: .45rem 0 0; font-size: .8rem; }
+
+/* This link sits beside the tablist, not inside its keyboard tab order. */
+.hotel-header__links {
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hotel-header__links .hotel-nav { min-width: 0; width: auto; margin-left: 0; }
+.hotel-instagram {
+  flex: 0 0 42px;
+  width: 42px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+.hotel-instagram:hover { background: var(--p50); }
+.hotel-instagram img { display: block; }
+@media (max-width: 760px) {
+  .hotel-header__links { width: 100%; margin-left: 0; }
+}

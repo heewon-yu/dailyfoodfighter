@@ -1183,13 +1183,20 @@
             el("small", { text: "대한항공 SKYPASS 국제선" })
           ])
         ]),
-        el("nav", { class: "air-nav", "aria-label": "주요 메뉴" },
-          NAV.map(item => el("a", {
-            href: viewLink(item.href),
-            "aria-current": item.key === key ? "page" : null,
-            text: item.label
-          }))
-        )
+        el("div", { class: "air-header__links" }, [
+          el("nav", { class: "air-nav", "aria-label": "주요 메뉴" },
+            NAV.map(item => el("a", {
+              href: viewLink(item.href),
+              "aria-current": item.key === key ? "page" : null,
+              text: item.label
+            }))
+          ),
+          el("a", {
+            class: "air-instagram", href: "https://www.instagram.com/cc071429/",
+            target: "_blank", rel: "noopener noreferrer",
+            "aria-label": "인스타그램 @cc071429 (새 창)", title: "인스타그램 @cc071429"
+          }, [el("img", { src: "/assets/icons/instagram-glyph.svg", alt: "", width: 20, height: 20 })])
+        ])
       ])
     ]);
 

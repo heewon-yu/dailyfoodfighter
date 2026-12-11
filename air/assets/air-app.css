@@ -2101,3 +2101,29 @@ img { max-width: 100%; }
   .air-calc__step { width: 42px; }
   .air-calc__people-input { width: 56px; }
 }
+
+/* Keep Instagram visible when the navigation scrolls on narrow screens. */
+.air-header__links {
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.air-header__links .air-nav { min-width: 0; width: auto; margin-left: 0; }
+.air-instagram {
+  flex: 0 0 42px;
+  width: 42px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+.air-instagram:hover { background: var(--blue-50); }
+.air-instagram img { display: block; }
+@media (max-width: 720px) {
+  .air-header__links { width: 100%; margin-left: 0; }
+}
+@media print {
+  .air-header__links { display: none; }
+}
