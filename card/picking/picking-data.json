@@ -411,8 +411,8 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 466,
    "discoveryRank": 36,
-   "verifiedOn": "2026-12-08",
-   "officialNote": "적립 대상 국내 결제와 해외 일시불 기준. 해외 추가 적립은 월 2천 마일까지만 계산합니다. 항공·면세 특별 적립, 기간 한정 포인트와 미확인 신규 캐시백은 미반영합니다. 전월 실적에 아파트 관리비 등이 잡혀도 마일리지는 적립되지 않습니다. 연회비 국내전용 49,000원·해외겸용 51,000원(비교는 해외겸용 기준) 연회비 국내전용 49,000원·해외겸용 51,000원. 항공·면세 추가 1마일(월 2,000마일), 해외 일시불 추가 1마일(월 2,000마일)은 조건부 혜택으로 분리했습니다.",
+   "verifiedOn": "2026-12-11",
+   "officialNote": "적립 대상 국내 결제와 해외 일시불 기준. 해외 추가 적립은 월 2천 마일까지만 계산합니다. 항공·면세 특별 적립, 기간 한정 포인트와 미확인 신규 캐시백은 미반영합니다. 전월 실적에 아파트 관리비 등이 잡혀도 마일리지는 적립되지 않습니다. 연회비 국내전용 49,000원·해외겸용 51,000원(비교는 해외겸용 기준) 추가 1마일 한도는 해외 일시불과 국내 항공·오프라인 면세가 각각 월 2천 마일입니다. 신라 온라인 면세는 별도 무한도입니다. 국내 추가분은 업종 입력이 없어 미산정합니다.",
    "reviewOnly": false,
    "components": [
     {
@@ -432,34 +432,20 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {
-    "dept": {
-     "rate": 1,
-     "cap": 20000,
-     "assumedCap": null,
-     "basis": "국내 항공·면세 업종 기본 외 추가 1마일(추가 월 2천 마일)",
-     "capAssumed": false,
-     "group": null,
-     "stacking": true
-    },
-    "overseas": {
-     "rate": 1,
-     "cap": 20000,
-     "assumedCap": null,
-     "basis": "해외 일시불 기본 외 추가 1마일(추가 월 2천 마일)",
-     "capAssumed": false,
-     "group": null,
-     "stacking": true
-    }
-   },
+   "condCats": {},
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "항공·면세 2마일",
-    "해외 2마일",
-    "월 2천 마일 한도"
+    "전월 50만",
+    "해외 추가 월 2천 마일"
    ],
-   "conditionSummary": "항공·면세·해외 2마일(1마일 10원) · 월 2천 한도",
+   "conditionSummary": "해외 일시불 1천원당 1마일 추가(월 2천 마일) · 국내 항공·면세는 입력에서 별도 구분 안 됨",
+   "maximumMileage": {
+    "keys": [
+     "overseas"
+    ],
+    "capMiles": 2000
+   },
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -470,7 +456,7 @@
     "conditionalMaxMonthly": 11700,
     "confirmedRate": 0.7748344370860927,
     "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "항공·면세·해외 2마일(1마일 10원) · 월 2천 한도",
+    "conditionSummary": "해외 일시불 1천원당 1마일 추가(월 2천 마일) · 국내 항공·면세는 입력에서 별도 구분 안 됨",
     "conditionGap": 0
    },
    "confirmedMonthly": 11700,
@@ -3146,73 +3132,85 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-11",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
    "officialNote": "전월 인정액에 할인 적용 결제 전액, 관리비, 세금, 수도요금, 4대보험 등을 빼세요. 생활쇼핑은 대상 오프라인 가맹점만, 주말 할인은 토·일 카드사 지정 가맹점만 입력하세요. 각 칸에서는 카드사 거래 순서대로 적으세요. 할인 적용 매출 전액은 전월실적에서 제외됩니다.",
    "condCats": {
-    "mart": {
-     "rate": 15,
-     "cap": null,
+    "cvs": {
+     "rate": 10,
+     "cap": 50000,
      "assumedCap": null,
-     "basis": "대상 오프라인 생활쇼핑(건당 5만↑ 15%, 월 4회)",
+     "basis": "대상 오프라인 편의점 10%·건당 5만원 이상 15%",
      "capAssumed": false,
      "group": "store",
-     "groupCap": 15000
+     "groupCap": 50000,
+     "spendTiers": [
+      [
+       0,
+       10
+      ],
+      [
+       50000,
+       15
+      ]
+     ]
+    },
+    "mart": {
+     "rate": 10,
+     "cap": 50000,
+     "assumedCap": null,
+     "basis": "대상 생활쇼핑 슈퍼 10~15% 또는 지정 대형마트 주말 10% · 적격 거래 가정",
+     "capAssumed": false,
+     "group": "store",
+     "groupCap": 50000,
+     "spendTiers": [
+      [
+       0,
+       10
+      ],
+      [
+       50000,
+       15
+      ]
+     ]
     },
     "cafe": {
      "rate": 10,
-     "cap": null,
+     "cap": 15000,
      "assumedCap": null,
-     "basis": "커피·제과점 10%(건당 1만↑, 일 1회·월 3회)",
+     "basis": "대상 카페 10%·건당 1~5만원, 일 1·월 3회",
      "capAssumed": false,
      "group": "store",
-     "groupCap": 15000
-    },
-    "dept": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "주말 복합쇼핑몰 10%",
-     "capAssumed": false,
-     "group": "store",
-     "groupCap": 15000
-    },
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "주말 할인점·롯데시네마 현장",
-     "capAssumed": false,
-     "group": "store",
-     "groupCap": 15000
+     "minimumSpend": 10000,
+     "groupCap": 50000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "건당 5만↑",
-    "주말·월 8회",
-    "통합 1.5만"
+    "대상 생활쇼핑 10~15%",
+    "전월 120만 시 통합 5만"
    ],
-   "conditionSummary": "생활쇼핑 15%·주말 지정점 10% · 통합 1.5만",
+   "conditionSummary": "대상 오프라인 생활쇼핑 10~15%·커피/주말 지정점 10% · 전월 120만 가정 월 5만",
+   "maximumPrior": 1200000,
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15000.000000000002,
+    "conditionalMaxMonthly": 28500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.9933774834437087,
-    "conditionSummary": "생활쇼핑 15%·주말 지정점 10% · 통합 1.5만",
-    "conditionGap": 15000.000000000002
+    "conditionalRate": 1.8874172185430464,
+    "conditionSummary": "대상 오프라인 생활쇼핑 10~15%·커피/주말 지정점 10% · 전월 120만 가정 월 5만",
+    "conditionGap": 28500.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15000.000000000002,
+   "conditionalMaxMonthly": 28500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.9933774834437087,
-   "conditionGap": 15000.000000000002
+   "conditionalRate": 1.8874172185430464,
+   "conditionGap": 28500.0
   },
   {
    "name": "NOL 카드",
@@ -7524,8 +7522,8 @@
    "perfDiscount": "",
    "perfExcluded": [],
    "discountCounts": true,
-   "verifiedOn": "2026-12-08",
-   "officialNote": "Mastercard 기준. 관리비·세금·공과금, 신차·일부 약국 등 상품설명서 제외 대상 및 조건부 캐시백은 미반영합니다. 연회비 50,000원·가족카드 20,000원 업종 구분 없이 국내 1.5%·해외 2% 단일 할인입니다.",
+   "verifiedOn": "2026-12-11",
+   "officialNote": "Mastercard 기준. 관리비·세금·공과금, 신차·일부 약국 등 상품설명서 제외 대상 및 조건부 캐시백은 미반영합니다. 연회비 해외겸용 50,000원·국내전용 47,000원·가족카드 20,000원 적격 국내 1.5%·해외 2% 무실적·무한도. 무이자할부, 약국 등 제외 거래와 해외 승인 조건이 적용됩니다.",
    "benefits": [
     "국내 1.5% · 해외 2% 기본 혜택",
     "Mastercard 기준. 관리비·세금·공과금, 신차·일부 약국 등 상품설명서 제외 대상 및 조건부 캐시백은 미반영합니다."
@@ -7667,7 +7665,7 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "적격 국내 1.5%·해외 2%, 실적·한도 없음 · 가족 분기/웰컴 캐시백 미산입",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7678,7 +7676,7 @@
     "conditionalMaxMonthly": 18450.0,
     "confirmedRate": 1.2218543046357615,
     "conditionalRate": 1.2218543046357615,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
+    "conditionSummary": "적격 국내 1.5%·해외 2%, 실적·한도 없음 · 가족 분기/웰컴 캐시백 미산입",
     "conditionGap": 0.0
    },
    "confirmedMonthly": 18450.0,
@@ -11748,107 +11746,155 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-11",
    "benefitStatus": "verified_no_base",
    "condCats": {
     "transit": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "후불교통 버스·지하철 10%(건당 2만↑)",
+     "basis": "후불 교통 버스·지하철 터치(RF) 10%, 택시 제외",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "groupCap": 15000
     },
     "online": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "간편결제 국내 5%",
+     "basis": "대상 국내 간편결제 5%",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "minimumSpend": 20000,
+     "groupCap": 15000
     },
     "dining": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "배달앱 5%",
+     "basis": "대상 국내 간편결제 5%",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "minimumSpend": 20000,
+     "groupCap": 15000
+    },
+    "delivery": {
+     "rate": 5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 배달앱 직접 결제 5%",
+     "capAssumed": false,
+     "group": "modu",
+     "minimumSpend": 20000,
+     "groupCap": 15000
     },
     "cvs": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "GS25·CU 오프라인 5%",
+     "basis": "GS25·CU 오프라인 또는 대상 Pay 5%",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "minimumSpend": 20000,
+     "groupCap": 15000
     },
     "cafe": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "지정 커피 5%",
+     "basis": "지정 카페 또는 대상 Pay 5%",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "minimumSpend": 20000,
+     "groupCap": 15000
     },
     "general": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "올리브영·병원·약국 5%",
+     "basis": "대상 국내 간편결제 또는 지정 생활 가맹점 5%",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "minimumSpend": 20000,
+     "groupCap": 15000
     },
     "subscription": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "OTT 정기결제 5%",
+     "basis": "넷플릭스·유튜브 프리미엄 공식 정기결제 5%",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "minimumSpend": 10000,
+     "groupCap": 15000
     },
     "telecom": {
      "rate": 5,
-     "cap": null,
+     "cap": 3000,
      "assumedCap": null,
-     "basis": "통신 자동납부 5%",
+     "basis": "통신 3사 자동납부 월 1회, 이용액 6만원까지",
      "capAssumed": false,
      "group": "modu",
-     "groupCap": 7000
+     "minimumSpend": 20000,
+     "groupCap": 15000
+    },
+    "mart": {
+     "rate": 5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "대상 국내 간편결제 5%",
+     "capAssumed": false,
+     "group": "modu",
+     "minimumSpend": 20000,
+     "groupCap": 15000
+    },
+    "dept": {
+     "rate": 5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "대상 국내 간편결제 5%",
+     "capAssumed": false,
+     "group": "modu",
+     "minimumSpend": 20000,
+     "groupCap": 15000
+    },
+    "fuel": {
+     "rate": 5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "대상 국내 간편결제 5%",
+     "capAssumed": false,
+     "group": "modu",
+     "minimumSpend": 20000,
+     "groupCap": 15000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "건당 2만↑",
-    "통합 7천/1.5만",
-    "30만 미만 0원"
+    "교통 후불 터치",
+    "생활·Pay 건당 2만↑",
+    "전월 60만 시 통합 1.5만"
    ],
-   "conditionSummary": "교통 10%·간편결제·생활 5% · 통합 7천",
+   "conditionSummary": "버스·지하철 10%·대상 Pay/생활 5% · 전월 60만 가정 공유 1.5만",
+   "maximumPrior": 600000,
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 7000.0,
+    "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.4635761589403974,
-    "conditionSummary": "교통 10%·간편결제·생활 5% · 통합 7천",
-    "conditionGap": 7000.0
+    "conditionalRate": 0.9933774834437087,
+    "conditionSummary": "버스·지하철 10%·대상 Pay/생활 5% · 전월 60만 가정 공유 1.5만",
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 7000.0,
+   "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.4635761589403974,
-   "conditionGap": 7000.0
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.0
   },
   {
    "discoveryRank": 48,

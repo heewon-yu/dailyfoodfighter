@@ -295,6 +295,8 @@ def _finalize(cards: list[dict]) -> list[dict]:
         if name in NOTES_ADD:
             card["officialNote"] = (card.get("officialNote") or "") + NOTES_ADD[name]
         spec = layer_for(name) or {}
+        if "verifiedOn" in spec:
+            card["verifiedOn"] = spec["verifiedOn"]
         if spec.get("checkedOn"):
             card["verifiedOn"] = spec["checkedOn"]
         card["condCats"] = {k: dict(v) for k, v in spec.get("conditional", {}).items()}

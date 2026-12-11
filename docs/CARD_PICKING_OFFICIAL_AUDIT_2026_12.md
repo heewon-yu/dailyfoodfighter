@@ -61,16 +61,16 @@
 | 삼성카드 | 카카오페이 신용카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1712) | 미착수 |
 | 신한카드 | 네이버페이 라인프렌즈 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) | 미착수 |
 | 신한카드 | 메리어트 본보이™ 더 베스트 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1200288_2205.html) | 공식 월 적립 대조 · 해외/카페 산식 검산 · 그 외 미식별 |
-| 신한카드 | 신한 모두의카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html) | 미착수 |
-| 신한카드 | 신한카드 Air One | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html) | 미착수 |
+| 신한카드 | 신한 모두의카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html) | 공식 월 2구간·후불교통/Pay/생활 대조 · 조건부 상한·업종·거래 문턱 정정 |
+| 신한카드 | 신한카드 Air One | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html) | 공식 기본·추가 마일·청구월 반올림 대조 · 해외 반올림 및 백화점 오매핑 정정 |
 | 신한카드 | 신한카드 Deep Oil | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188274_2207.html) | 미착수 |
-| 신한카드 | 신한카드 Deep Store | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188279_2207.html) | 미착수 |
+| 신한카드 | 신한카드 Deep Store | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1188279_2207.html) | 공식 월 4구간·건별/횟수 대조 · 편의점/마트/카페 최대 보강, 그 외 미식별 |
 | 신한카드 | 신한카드 Discount Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Hi-Point Plan+ | [공식 상품](https://www.shinhancard.com/pconts/html/card/apply/credit/2013775_2207.html) | 월 적립 산식 부분 보강 · 리필 조건 미식별 |
 | 신한카드 | 신한카드 Mr.Life | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html) | 미착수 |
 | 신한카드 | 신한카드 Point Plan | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1228747_2207.html) | 공식 일상 적립 대조 · 일부 산식 보강, 주말·정기결제 검토 중 |
 | 신한카드 | 신한카드 SOL트래블 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html) | 미착수 |
-| 신한카드 | 신한카드 Simple Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html?empSeq=544) | 미착수 |
+| 신한카드 | 신한카드 Simple Plan+ | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html?empSeq=544) | 공식 기본 할인 및 제외 대조 · 기존 비교 산식 유지 |
 | 신한카드 | 신한카드 The ACE BLUE LABEL | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1188283_2205.html) | 공식 마일·특별적립 대조 · 해외/주유 보강, 정액·기타 업종 미식별 |
 | 신한카드 | 신한카드 The CLASSIC-Y | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/premium/1187940_2205.html?empSeq=12) | 미착수 |
 | 신한카드 | 신한카드 처음(ANNIVERSE) | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1229296_2207.html?EntryLoc=3485&btnApp=DP1W&empSeq=524) | 미착수 |
@@ -200,3 +200,10 @@
 - [힐튼 아너스 아멕스 프리미엄 P14735-A14735 공식 비교](https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14735-A14735) · [상세 안내](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735): 본인 해외겸용 50만원/국내전용 49.7만원, 가족 10만원. 1,500원당 국내 일반 2P, 해외·힐튼 호텔 8P, 대상 항공권/오프라인 면세 6P. 힐튼 호텔 해외 결제에 해외율과 호텔율을 두 번 합산하지 않음.
 - 공통 제외는 카드사 상품 안내 검색본에서 확인한 무이자할부·취소·세금/사회보험·공과금/관리비·교육비·임대료·교통/택시·상품권/선불/포인트 충전 및 금융성 거래. 동일 승인에 일반율과 우대율을 더하지 않는다. 국내 힐튼, 대상 항공권·면세 거래를 식별하는 입력이 없어 추가 금액 계산에 쓰지 않는다. 숙박권·등급·이벤트·연회비는 월 순위 제외.
 - 공개 비교의 기존 국내/해외 환산율(5.4원/P 추정, 국내 0.72%, 해외 각각 1.44%·2.88%)은 유지. 건별 모형 내부 포인트 배율을 조건부 원화율(예: 0.133%)로 표시하던 두 카드의 설명과 무의미한 중복 조건부 규칙을 제거하고 공식 단위로 표기했다. 적격 15만원씩 국내/해외라면 두 층 각각 일반형 3,240원, 프리미엄 5,400원. 거래별 단위·잔액 절상과 청구할인 중복의 정확한 최신 상세 문구·별도 적립 한도 원문은 상세 페이지 본문 접근 제한으로 미검증. 기존 비교 산식에 새 가정을 넣지 않았다. 118장 전체 공식 검증 및 운영 반영은 아직 미완료.
+
+### 2026-12-11 18:00 KST: 신한 4종
+
+- [Air One 1187901](https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html) · [연회비](https://www.shinhancard.com/pconts/html/benefit/event/1235457_2239.html): 51,000원 AMEX, 49,000원 국내형. 전월 50만원, 월 적격 청구합계 1천원당 기본 1마일. 해외 일시불과 국내 등록 항공/오프라인 면세는 별도 추가 월 2천 마일, 신라 온라인 면세 별도 무한도. 적립군별 월 합계 반올림을 해외 최대 산식에도 적용. 백화점 전체를 항공·면세로 간주한 규칙 제거. 관리비·세금·공과금·교통·무이자·충전·할인 거래 등은 적립 제외이나 전월실적 제외와 별개. AMEX 해외 1% 마이신한포인트는 2026-12-31까지의 기간 한정 서비스라 반복 월 비교 밖에 둠. 적격 해외 일시불은 비교 가정, 항공·면세는 입력에서 미식별.
+- [Deep Store 1188279](https://www.shinhancard.com/pconts/html/card/apply/credit/1188279_2207.html): 전월 30/60/90/120만원의 공유 한도 1.5/2.5/3.5/5만원. 생활쇼핑 오프라인 기본 10%·건당 5만원 이상 15%, 할인대상액 건당 10만원, 월 8회(15% 4회). 카페/제과·지정 복합몰/3대 할인점 주말은 건당 1~5만원·각 일 1회 월 3회. 편의점/마트/카페의 적격 거래 배분을 가정해 최대층 적용. 복합몰 현장 영화·백화점과 구분 안 되는 지정 복합몰·Mastercard 해외 서비스 수수료 환급은 미산정. 할인된 결제 전액·관리비·세금·수도·4대보험·충전·금융성 거래 등 실적 제외. 공식 HTML의 본인 연회비가 동적이라 기존 13,000원을 이번에 독립 확정하지 못함.
+- [신한 모두의카드 1225543](https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html): 전월 30/60만원 시 공유 월 7천/1.5만원. 버스·지하철 터치 10%에는 생활/Pay의 2만원 문턱을 적용하지 않음. 생활·대상 국내 Pay는 건별 2만원, 지정 직접 OTT는 1만원, 할인대상 건 6만원·일 1회. 이동통신은 지정 3사 순수요금 자동납부 월 1회. 적격 거래가 여러 날에 분산되는 경우의 최대, 동일 건 생활+Pay 중복 없음. 정부 K-패스 환급은 미산입. 취소·연회비·금융성 거래·상품권/충전·세금·공공요금·학교 등이 실적 제외, 카드 할인 거래 관련 조항은 혜택 제외와 구분. 기존 국내 7천/해외 1만원은 동적 페이지에서 별도 검증하지 못함.
+- [Simple Plan+ 1237252](https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html) · [연회비](https://www.shinhancard.com/pconts/html/benefit/event/2013475_2239.html): 47,000원 국내, 50,000원 Mastercard, 가족 20,000원. 적격 국내 1.5%/해외 2% 무실적·무한도. 국내 승인 해외 PG는 국내율, 해외 할부전환·현금인출 미적용. 세금·공과금·관리비·등록금·상품권/충전·약국/제약·신차·무이자할부·별도 할인 등 제외. 약국과 신차는 기타 일반 소비액에서 따로 식별할 수 없어 적격 지출을 전제로 기존 기본산식 유지. 가족카드 분기 캐시백 및 최초 1회 웰컴 캐시백은 월 순위에 미합산.
