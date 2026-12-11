@@ -987,3 +987,11 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 @media (max-width: 760px) {
   .hotel-header__links { width: 100%; margin-left: 0; }
 }
+
+/* 오늘의 호텔: 기존 결과 카드와 버튼을 그대로 사용. */
+.hotel-today-group + .hotel-today-group { margin-top: clamp(28px, 4vw, 44px); }
+.hotel-today-group .hcard__main { flex-wrap: wrap; }
+.hotel-today-group .hcard__name { overflow-wrap: anywhere; }
+.hotel-today-group .hotel-today-more { justify-content: center; }
+.hotel-today-group .hotel-today-more .btn { flex: 0 1 auto; }
+.hotel-today-group .hotel-today-more[hidden] { display: none; }

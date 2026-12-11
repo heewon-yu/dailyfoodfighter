@@ -1164,8 +1164,10 @@
 
   /* ---------------------------------------------------------------- tabs */
 
+  var hotelsPromise;
+
   function setTab(tab, push) {
-    if (["points", "weekend", "directory", "guide"].indexOf(tab) === -1) tab = "points";
+    if (["points", "weekend", "directory", "today", "guide"].indexOf(tab) === -1) tab = "points";
     /* 다른 탭으로 옮기면 D1·웹큐 폴링을 정리한다(새 검색이 다시 켠다). */
     if (D1SYNC.ctx && D1SYNC.ctx !== tab) stopD1Sync();
     state.tab = tab;
@@ -1177,11 +1179,13 @@
     $("#panel-points").hidden = tab !== "points";
     $("#panel-weekend").hidden = tab !== "weekend";
     $("#panel-directory").hidden = tab !== "directory";
+    $("#panel-today").hidden = tab !== "today";
     $("#panel-guide").hidden = tab !== "guide";
     if (push !== false && location.hash !== "#" + tab) {
       try { history.replaceState(null, "", "#" + tab); } catch (err) { /* noop */ }
     }
     if (tab === "directory") renderDirectory();
+    if (tab === "today") HotelToday.show(hotelsPromise);
   }
 
   function bindTabs() {
@@ -1772,10 +1776,11 @@
     bindCalcToggles();
     bindHotelCalendar();
 
+    hotelsPromise = HotelApi.loadHotels();
     var hash = (location.hash || "").replace("#", "");
     setTab(hash || "points", false);
 
-    HotelApi.loadHotels().then(function (data) {
+    hotelsPromise.then(function (data) {
       state.meta = data.meta || {};
       state.meta.counts = state.meta.counts || {};
       state.meta.regions = state.meta.regions || [];

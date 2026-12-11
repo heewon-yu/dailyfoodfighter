@@ -24,7 +24,7 @@
 <meta name="description" content="힐튼 아너스 포인트로 콘래드·월도프 아스토리아·LXR 119곳의 포인트 숙박가를 현금가와 비교하고 1포인트 가치를 계산하세요. 힐튼 무료숙박권(FNC)·주말숙박권(롯데 힐튼 아멕스 등) 사용 가능 호텔을 도시·날짜별로. 공식 주소 dailyfoodfighter.com/hotel/">
 <meta name="theme-color" content="#6d28d9">
 <link rel="canonical" href="https://dailyfoodfighter.com/hotel/">
-<link rel="stylesheet" href="/hotel/assets/hotel-layout-v12.css?v=2">
+<link rel="stylesheet" href="/hotel/assets/hotel-layout-v12.css?v=3">
 <style>
 /* 힐튼포숙지도 — 큰 제목 아래 검색용 한 줄 부제 (2026-11-30) */
 .hotel-hero p.hotel-hero__kw{margin:0 0 12px;color:#e4d8ff;font-size:.9rem;font-weight:700;letter-spacing:.01em;line-height:1.55;word-break:keep-all}
@@ -57,6 +57,7 @@
         <button type="button" class="hotel-tab" id="tab-points" role="tab" data-tab="points" aria-selected="true" aria-controls="panel-points"><span class="t-long">포인트 숙박 조회</span><span class="t-short">포인트 조회</span></button>
         <button type="button" class="hotel-tab" id="tab-weekend" role="tab" data-tab="weekend" aria-selected="false" aria-controls="panel-weekend"><span class="t-long">주말숙박권 조회</span><span class="t-short">주말숙박권</span></button>
         <button type="button" class="hotel-tab" id="tab-directory" role="tab" data-tab="directory" aria-selected="false" aria-controls="panel-directory"><span class="t-long">호텔 디렉터리</span><span class="t-short">디렉터리</span></button>
+        <button type="button" class="hotel-tab" id="tab-today" role="tab" data-tab="today" aria-selected="false" aria-controls="panel-today"><span>오늘의 호텔</span></button>
         <button type="button" class="hotel-tab" id="tab-guide" role="tab" data-tab="guide" aria-selected="false" aria-controls="panel-guide"><span class="t-long">가이드</span><span class="t-short">가이드</span></button>
       </nav>
       <a class="hotel-instagram" href="https://www.instagram.com/cc071429/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @cc071429 (새 창)" title="인스타그램 @cc071429"><img src="/assets/icons/instagram-glyph.svg" width="19" height="19" alt=""></a>
@@ -262,6 +263,14 @@
   </section>
 
   <!-- ============================================================ TAB 4 -->
+  <section class="tab-panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today" hidden>
+    <div class="panel">
+      <h2 class="result__title">오늘의 호텔</h2>
+      <p class="result__meta">한국시간 기준으로 오늘 확인한 숙박 기록입니다. 일일 갱신은 향후 30일 요약이고, 웹큐 갱신은 개별 숙박 월의 확인분입니다. 실제 요금과 객실은 힐튼에서 확인하세요.</p>
+      <div id="hotel-today-results" aria-busy="false"></div>
+    </div>
+  </section>
+
   <section class="tab-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
 
     <div class="panel">
@@ -527,7 +536,8 @@
   ]
 }
 </script>
-<script src="/hotel/assets/hotel-stay-v31.js" defer></script>
+<script src="/hotel/assets/hotel-today.js?v=1" defer></script>
+<script src="/hotel/assets/hotel-stay-v31.js?v=2" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>
