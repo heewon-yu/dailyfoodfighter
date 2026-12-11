@@ -9,7 +9,12 @@
     });
 
   function card(row) {
-    const date = [row.business_date, row.first_date].filter(Boolean).sort()[0];
+    const today = Air.todayKst();
+    const observed = [row.business_date, row.first_date].filter(value => value && value >= today).sort()[0];
+    // A blank or unavailable observation is not a reason to hide the official link.
+    // Use the first future day of the listed month, never a past or unrelated day.
+    const firstOfMonth = row.month + "-01";
+    const date = observed || (row.month === today.slice(0, 7) ? today : firstOfMonth > today ? firstOfMonth : null);
     const scope = { origin: row.origin, destination: row.destination, month: row.month };
     return Air.el("article", { class: "flight-card" }, [
       Air.el("div", { class: "flight-card__top" }, [
@@ -25,8 +30,13 @@
       ]),
       Air.el("div", { class: "flight-card__meta" }, [
         Air.el("a", { class: "flight-card__link", href: "/air/route/?" + new URLSearchParams(scope), text: "월 전체 보기" }),
-        date && Air.liveSeatLink({ ...scope, date }),
-        date && Air.el("span", { class: "flight-card__observed", text: Air.fmtDate(date) + " 출발" })
+        Air.liveSeatLink({ ...scope, date }) || Air.el("a", {
+          class: "flight-card__link", href: "https://www.koreanair.com/booking/search?bookingType=A",
+          target: "_blank", rel: "noopener noreferrer", text: "실시간 좌석 보기 ↗"
+        }),
+        Air.el("span", { class: "flight-card__observed", text: date
+          ? (observed ? "출발 " : "조회 시작일 ") + Air.fmtDate(date)
+          : "대한항공에서 날짜 선택" })
       ])
     ]);
   }
@@ -34,7 +44,7 @@
   function section(title, rows, empty) {
     const grid = Air.el("div", { class: "air-result-grid" });
     const directions = new Set(rows.map(r => `${r.origin}-${r.destination}`)).size;
-    const box = Air.el("section", null, [
+    const box = Air.el("section", { class: "air-today-group" }, [
       Air.el("div", { class: "air-results-head" }, [
         Air.el("h2", { text: title }),
         Air.el("p", { class: "air-results-summary", text: `${directions}개 방향 · 노선·월 ${rows.length}건` })
