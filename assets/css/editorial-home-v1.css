@@ -56,3 +56,63 @@
 .editorial-home__panel .living-guide__recent-title { font-size:12px;min-width:0;overflow-wrap:anywhere; }
 .editorial-home__panel .living-guide__recent-date,.editorial-home__panel .living-guide__recent-category { font-size:11px; }
 .editorial-home__panel .living-guide__text-link { display:inline;min-height:0;border:0;text-decoration:underline; }
+
+/* Give the primary navigation a clearer scale and balance the gallery vertically. */
+.editorial-home__quick a { font-size:16px; min-height:48px; padding-inline:10px; }
+.editorial-home__wordmark { font-size:16px; }
+.editorial-home__brand { min-height:48px; }
+.editorial-home__brand svg { width:21px; height:21px; }
+.editorial-home__menu > summary { min-width:48px; min-height:48px; }
+.editorial-home__hamb { width:23px; height:8px; }
+
+@media (min-width:761px) {
+  .editorial-home__gallery { height:clamp(460px,calc(100svh - 132px),900px); margin:16px auto 23px; }
+  .editorial-home__flight { top:12%; left:4%; width:62%; }
+  .editorial-home__stay { top:34%; right:4%; width:34%; }
+  .editorial-home__stay .editorial-home__art { width:clamp(134px,56%,202px); }
+  .editorial-home__payment { top:auto; bottom:8%; left:24%; width:24%; }
+}
+@media (max-width:760px) {
+  .editorial-home__mast { min-height:76px; }
+  .editorial-home__quick { gap:clamp(2px,1.8vw,9px); }
+  .editorial-home__quick a { font-size:15px; padding-inline:5px; min-width:44px; }
+  .editorial-home__wordmark { font-size:14px; }
+}
+@media (max-width:540px) {
+  .editorial-home__mast { grid-template-columns:minmax(0,1fr) auto 48px; }
+  .editorial-home__brand { gap:7px; }
+  .editorial-home__brand svg { width:18px; height:18px; }
+  .editorial-home__wordmark { font-size:12px; }
+  .editorial-home__quick { gap:2px; }
+  .editorial-home__quick a { font-size:15px; }
+  .editorial-home__gallery { height:clamp(450px,calc(100svh - 104px),760px); margin:15px auto 13px; }
+  .editorial-home__flight { top:10%; left:3%; width:91%; }
+  .editorial-home__stay { top:38%; right:0; width:56%; }
+  .editorial-home__stay .editorial-home__art { width:clamp(82px,60%,128px); }
+  .editorial-home__payment { top:auto; bottom:8%; left:10%; width:39%; }
+}
+
+/* Home-only OFL typefaces; the Korean derivative is renamed for SUIT's reserved font name. */
+@font-face {
+  font-family:"Packed Hangul"; src:url("/assets/fonts/editorial-home/packed-hangul-v1.woff2") format("woff2");
+  font-style:normal; font-weight:100 900; font-display:swap; unicode-range:U+00B7,U+2197,U+AC00-D7A3;
+}
+@font-face {
+  font-family:"Editorial DM Sans"; src:url("/assets/fonts/editorial-home/dm-sans-home-v1.woff2") format("woff2");
+  font-style:normal; font-weight:100 1000; font-display:swap; unicode-range:U+0020-007E;
+}
+body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(--sans); }
+.editorial-home__wordmark {
+  font-family:"Editorial DM Sans","Noto Sans CJK KR",sans-serif; font-style:normal;
+  font-weight:750; letter-spacing:-.042em; line-height:1.18;
+}
+.editorial-home__quick a { font-weight:700; }
+@media (max-width:355px) {
+  .editorial-home__brand { gap:5px; }
+  .editorial-home__wordmark { font-size:11.5px; }
+  .editorial-home__quick { gap:0; }
+}
+@media (min-width:761px) {
+  .editorial-home__stay { right:11%; width:clamp(134px,20%,202px); }
+  .editorial-home__stay .editorial-home__art { width:100%; }
+}
