@@ -515,6 +515,8 @@ hotel_weekend:
     - question: "힐튼 주말숙박권은 어디에 쓰면 효율이 좋나요?"
       answer: "같은 숙박권이라도 세금 포함 현금가가 높은 호텔에 쓰면 가성비가 좋습니다. 주말숙박권 탭에서 Standard 보상이 열린 호텔을 도시별로 비교하고, 포인트 숙박 탭의 1포인트 가치(원/P)가 높은 호텔을 함께 보면 사용처를 고르기 쉽습니다."
   related:
+    - label: "금~월 3박이면 주말숙박권을 어느 날 쓸까"
+      url: "/hotel/weekend-reward-three-nights/"
     - label: "힐튼 포인트 숙박 조회"
       url: "/hotel/points-stay/"
     - label: "힐튼 호텔 전체 디렉터리"

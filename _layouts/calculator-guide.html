@@ -119,7 +119,7 @@
   {
     "@context": "https://schema.org",
     "@type": {% if page.layout == 'post' %}"BlogPosting"{% elsif canonical_path == '/' or canonical_path == '/en/' %}"WebSite"{% else %}"WebPage"{% endif %},
-    "name": {{ page.site_name | default: page.title | default: site.title | jsonify }},
+    "name": {% if page.portal_editorial %}{{ page.site_name | default: page.title | jsonify }}{% else %}{{ page.title | default: site.title | jsonify }}{% endif %},
     {% if page.alt_name %}"alternateName": "{{ page.alt_name | escape }}",{% endif %}
     "headline": {{ page.title | default: site.title | jsonify }},
     "description": {{ page.description | default: site.description | jsonify }},
@@ -148,22 +148,26 @@
     "genre": "Nutrition Science & Food Chemistry",
     "author": {
       "@type": "Organization",
+      "@id": "https://dailyfoodfighter.com/#organization",
       "name": "Everyday.zip",
-      "url": "{% if page.lang == 'en' %}{{ '/en/about/' | absolute_url }}{% else %}{{ '/about/' | absolute_url }}{% endif %}"
+      "url": "https://dailyfoodfighter.com/"
     },
     "publisher": {
       "@type": "Organization",
+      "@id": "https://dailyfoodfighter.com/#organization",
       "name": "Everyday.zip",
-      "url": "{{ site.url }}{{ site.baseurl }}"
+      "url": "https://dailyfoodfighter.com/"
     },
     "keywords": {{ page.tags | join: ', ' | jsonify }}
     {% else %}
     {% unless page.site_name %}"alternateName": "데일리푸드파이터",{% endunless %}
     "inLanguage": "{% if page.lang %}{{ page.lang }}{% else %}ko{% endif %}",
+    "isPartOf": { "@id": "https://dailyfoodfighter.com/#website" },
     "publisher": {
       "@type": "Organization",
-      "name": "{{ page.site_name | default: 'Everyday.zip' }}",
-      "url": "{{ site.url }}{{ site.baseurl }}"
+      "@id": "https://dailyfoodfighter.com/#organization",
+      "name": "Everyday.zip",
+      "url": "https://dailyfoodfighter.com/"
     }
     {% endif %}
   }
@@ -281,8 +285,8 @@
     "inLanguage": "ko",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-    "isPartOf": { "@type": "WebSite", "name": "Everyday.zip", "url": "https://dailyfoodfighter.com/" },
-    "publisher": { "@type": "Organization", "name": "Everyday.zip", "url": "https://dailyfoodfighter.com/" }
+    "isPartOf": { "@type": "WebSite", "@id": "https://dailyfoodfighter.com/#website", "name": "Everyday.zip", "url": "https://dailyfoodfighter.com/" },
+    "publisher": { "@type": "Organization", "@id": "https://dailyfoodfighter.com/#organization", "name": "Everyday.zip", "url": "https://dailyfoodfighter.com/" }
   }
   </script>
   {% endif %}

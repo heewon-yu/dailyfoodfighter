@@ -74,9 +74,10 @@ const pages = [
           inLanguage: 'ko',
           isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
-          isPartOf: { '@type': 'WebSite', name: 'Everyday.zip', url: `${SITE}/` },
+          isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Everyday.zip', url: `${SITE}/` },
           publisher: {
             '@type': 'Organization',
+            '@id': `${SITE}/#organization`,
             name: 'Everyday.zip',
             url: `${SITE}/`
           }
@@ -118,7 +119,7 @@ const pages = [
       url: `${SITE}/benefits/privacy/`,
       inLanguage: 'ko',
       isPartOf: { '@type': 'WebApplication', name: '혜택찾기', url: `${SITE}/benefits/` },
-      publisher: { '@type': 'Organization', name: 'Everyday.zip', url: `${SITE}/` }
+      publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Everyday.zip', url: `${SITE}/` }
     },
     required: [
       '<title>혜택찾기 개인정보 처리 안내 | Everyday.zip</title>',

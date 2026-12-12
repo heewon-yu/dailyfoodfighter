@@ -125,8 +125,8 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": {% if page.layout == 'post' %}"BlogPosting"{% elsif canonical_path == '/' or canonical_path == '/en/' %}"WebSite"{% else %}"WebPage"{% endif %},
-    "name": {{ page.site_name | default: page.title | default: site.title | jsonify }},
+    "@type": {% if page.layout == 'post' %}"BlogPosting"{% elsif page.portal_editorial %}"WebSite"{% else %}"WebPage"{% endif %},
+    "name": {% if page.portal_editorial %}{{ page.site_name | default: page.title | jsonify }}{% else %}{{ page.title | default: site.title | jsonify }}{% endif %},
     {% if page.alt_name %}"alternateName": "{{ page.alt_name | escape }}",{% endif %}
     "headline": {{ page.title | default: site.title | jsonify }},
     "description": {{ page.description | default: site.description | jsonify }},
@@ -158,11 +158,14 @@
     "publisher": { "@id": "https://dailyfoodfighter.com/#organization" },
     "keywords": {{ page.tags | join: ', ' | jsonify }}
     {% else %}
+    {%- comment -%} 2026-12-12: 사이트 엔터티(WebSite)는 포털 홈(/) 한 곳에서만 정의한다.
+      다른 페이지는 WebPage로 두고, 사이트 이름·별칭 대신 그 페이지의 언어를 적는다. {%- endcomment %}
+    {% if page.portal_editorial %}
     {% unless page.site_name %}"alternateName": "데일리푸드파이터",{% endunless %}
     "inLanguage": ["ko", "en"],
-    {% if page.portal_editorial %}
     "@id": "https://dailyfoodfighter.com/#website",
     {% else %}
+    "inLanguage": "{% if page.lang %}{{ page.lang }}{% else %}ko{% endif %}",
     "isPartOf": { "@id": "https://dailyfoodfighter.com/#website" },
     {% endif %}
     "publisher": { "@id": "https://dailyfoodfighter.com/#organization" }
@@ -198,8 +201,8 @@
     }]
   }
   </script>
-  {%- comment -%} 홈(/, /en/)은 위 WebSite 블록이 이미 사이트 엔터티이므로 중복 정의하지 않는다. {%- endcomment -%}
-  {% unless canonical_path == '/' or canonical_path == '/en/' %}
+  {%- comment -%} 포털 홈(/)은 위 WebSite 블록이 이미 사이트 엔터티이므로 중복 정의하지 않는다. {%- endcomment -%}
+  {% unless page.portal_editorial %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
