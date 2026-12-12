@@ -27,9 +27,9 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Bean sprout soup tastes fishy for two reasons: the sprouts were boiled too long, or the pot was covered.</strong> Make the anchovy and kelp stock first for <strong>10 minutes</strong>, then add the sprouts to the boiling liquid and cook <strong>4 minutes with the lid off</strong>. Add soup soy sauce and salt <strong>one minute before turning off the heat</strong>. Raw soybean sprouts per 100 g are <strong>43 kcal with 4.66 g protein and 218 mg potassium.</strong>
 </div>
 
-The first time I made bean sprout soup I put the lid on. I was pleased the pot came to the boil quickly. Then I lifted the lid and a raw bean smell came up, and the sprouts broke if I so much as lifted them with a spoon. Same ingredients as my mother's, and the broth was cloudy too.
+Cover the pot and it comes to the boil quickly. Lift the lid and a raw bean smell comes up, and the sprouts break if you so much as lift them with a spoon. The broth goes cloudy too, with the same ingredients that otherwise make a clear one.
 
-The cause was not the recipe but <strong>the order</strong>. I had put the sprouts in from the start and boiled them for over twenty minutes. Now I make the stock first and add the sprouts at the end. Same ingredients, clear broth, sprouts that still have a snap.
+The cause is not the recipe but <strong>the order</strong>. Put the sprouts in from the start and boil them over twenty minutes and that is the result. Make the stock first and add the sprouts at the end and the broth stays clear, with sprouts that still have a snap.
 
 This piece is not a list of benefits. It is <strong>one sequence</strong> for removing the smell and keeping the crunch — why the anchovies are headed, when the kelp comes out, and why soup soy sauce rather than salt.
 
@@ -66,7 +66,7 @@ The second cause is <strong>time</strong>. Past ten minutes the cells burst, the
 3. <strong>Remove the heads and guts</strong> from the anchovies and add them. Left in, the dark gut gives a bitter taste. Twist the head off by hand and it comes away in one go.
 4. Simmer <strong>10 minutes</strong> over medium heat, then lift the anchovies out.
 
-Toasting the anchovies in a dry pan first deepens the stock. It also leaves the kitchen smelling of them for hours, so I skip it on weekdays and toast only at weekends. <strong>Past ten minutes the anchovies turn bitter, so I stop at ten.</strong>
+Toasting the anchovies in a dry pan first deepens the stock. It also leaves the kitchen smelling of them for hours, so it can be skipped on a weekday. <strong>Past ten minutes the anchovies turn bitter, so stop at ten.</strong>
 
 ---
 
@@ -250,4 +250,4 @@ For the calories and protein of rice in soup, put the sprout weight and the rice
 - A bowl is <strong>60–90 kcal</strong>; with rice, <strong>around 400 kcal</strong>.
 - Do not store sprouts in water; keep them bagged for <strong>2–3 days</strong> in the fridge.
 
-**Sources:** nutrient values from the Korean national food composition database (Rural Development Administration, DB 10.4), "soybean sprouts, raw" (source item 1214, analysed by the RDA in 2023), per 100 g edible portion; Daily Value percentages computed from FDA Daily Values for a 2,000-calorie diet. The per-bowl calorie figure combines 70 g of sprouts with anchovy and kelp stock and half a teaspoon of sesame oil from the same dataset. The link between the raw bean aroma and the lipoxygenase enzyme, and the need to cook sprouts before eating, follow standard food-science and food-safety descriptions. Boiling times and water ratios come from repeated batches at home and vary with sprout thickness and pan size. Discuss with a clinician if you have a diagnosed condition or take regular medication.
+**Sources:** nutrient values from the Korean national food composition database (Rural Development Administration, DB 10.4), "soybean sprouts, raw" (source item 1214, analysed by the RDA in 2023), per 100 g edible portion; Daily Value percentages computed from FDA Daily Values for a 2,000-calorie diet. The per-bowl calorie figure combines 70 g of sprouts with anchovy and kelp stock and half a teaspoon of sesame oil from the same dataset. The link between the raw bean aroma and the lipoxygenase enzyme, and the need to cook sprouts before eating, follow standard food-science and food-safety descriptions. Boiling times and water ratios follow the usual cooking guidance (anchovy and kelp stock 10 minutes, sprouts 4 minutes after it comes back to the boil, seasoning in the last minute) and vary with sprout thickness and pan size. Discuss with a clinician if you have a diagnosed condition or take regular medication.

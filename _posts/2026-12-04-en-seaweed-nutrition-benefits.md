@@ -27,15 +27,15 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Soak dried seaweed in cold water — 10 minutes for a salad, 30 minutes for soup.</strong> Five grams of dry seaweed makes a pot of soup, and that five grams carries <strong>about 800 µg of iodine</strong> (dry seaweed runs 16 mg per 100 g). So for soup the real rule is <strong>soak at least 30 minutes and rinse three or four times under running water.</strong> Dried seaweed per 100 g is 150 kcal with 35.6 g fiber, 1,109 mg calcium and 7,535 mg sodium.
 </div>
 
-One winter I put a handful of dried seaweed into lukewarm water for five minutes and lifted it out. The water was slippery; the seaweed was still stiff. I stir-fried it and made soup anyway, and it chewed like rubber with a raw sea smell over the top.
+A handful of dried seaweed left in lukewarm water for about five minutes turns the water slippery while the leaf itself is still stiff. Stir-fried and made into soup at that point, the seaweed chews like rubber and the raw sea smell carries through the broth.
 
-What I learned is that <strong>seaweed has to be soaked in cold water, and the time depends on what it is for</strong>. This piece is not a list of benefits. It is <strong>the order for splitting one bag between salad and soup</strong>, why soup needs the full 30 minutes, and what that does to the iodine.
+The rule that comes out of it is that <strong>seaweed has to be soaked in cold water, and the time depends on what it is for</strong>. This piece is not a list of benefits. It is <strong>the order for splitting one bag between salad and soup</strong>, why soup needs the full 30 minutes, and what that does to the iodine.
 
 ---
 
 ## 1. How far does a small handful of dried seaweed expand after soaking?
 
-A bag labelled "soup for four" turns out to be <strong>a handful that barely covers your palm</strong>. Weighing it at home, <strong>5 g of dry seaweed reached 42 g after 10 minutes in cold water and 52 g after 30</strong>. Ten times the weight is a good working figure.
+A bag labelled "soup for four" turns out to be <strong>a handful that barely covers your palm</strong>. <strong>Five grams of dry seaweed comes to about 40 g after 10 minutes in cold water and about 50 g after 30</strong>. Ten times the weight is a good working figure.
 
 Ten grams makes soup for four; seven or eight grams fills a salad plate. Dried seaweed is 150 kcal per 100 g, but <strong>5 g is 7.5 kcal</strong> — so the calories in a bowl of seaweed soup come from <strong>the sesame oil, the broth and whatever meat goes in</strong>, not the seaweed.
 
@@ -45,7 +45,7 @@ Ten grams makes soup for four; seven or eight grams fills a salad plate. Dried s
 
 When you are in a hurry, warm water is tempting. But <strong>in warm water the alginates leave the seaweed too fast.</strong> Alginate is the slippery component and a soluble fibre; once it has washed out, the seaweed turns mealy and the water turns slimy. Korean fisheries and rural-development guidance both recommend <strong>cold water.</strong>
 
-I soaked the same seaweed two ways — 30 minutes cold, 5 minutes warm — and set them side by side. The warm batch had <strong>collapsed leaves with torn edges.</strong> Use at least <strong>ten times the volume of water</strong> to seaweed, and loosen the bundle by hand every 5 minutes so no part stays stuck together and stiff.
+Set the same seaweed side by side, one soaked 30 minutes in cold water and one soaked 5 minutes in warm, and the difference is plain: the warm batch has <strong>collapsed leaves with torn edges.</strong> Use at least <strong>ten times the volume of water</strong> to seaweed, and loosen the bundle by hand every 5 minutes so no part stays stuck together and stiff.
 
 ---
 
@@ -55,7 +55,7 @@ The 30 minutes for soup is not about taste. It is about <strong>iodine</strong>.
 
 The number looks alarming because the reference line is low. <strong>Iodine needs are around 150 µg a day</strong>, and the Korean upper limit is <strong>2,400 µg a day</strong> (2020 Korean Dietary Reference Intakes). The U.S. Institute of Medicine sets its upper limit lower still, at <strong>1,100 µg.</strong>
 
-That is why the same guidance advises <strong>soaking dried seaweed for 30 minutes or more and rinsing it several times under running water</strong> to reduce iodine intake, and why it recommends <strong>seaweed soup no more than twice a day</strong>. <strong>On soup days I soak 30 minutes and throw the soaking water away</strong> — much of the iodine and salt goes with it.
+That is why the same guidance advises <strong>soaking dried seaweed for 30 minutes or more and rinsing it several times under running water</strong> to reduce iodine intake, and why it recommends <strong>seaweed soup no more than twice a day</strong>. <strong>For soup, soak 30 minutes and throw the soaking water away</strong> — much of the iodine and salt goes with it.
 
 ---
 
@@ -79,7 +79,7 @@ Dried seaweed already carries <strong>7,535 mg of sodium per 100 g.</strong> Nob
 3. <strong>Turn the heat down and season with soup soy sauce.</strong> It covers the sea smell better than salt.
 4. Using <strong>anchovy or bone broth</strong> instead of kelp stock lowers the iodine load further.
 
-<strong>Simply holding the seasoning back made the broth much cleaner.</strong> I used to salt the water the moment it went in, and by the time it reduced it was too salty, so I had to add more water.
+<strong>Simply holding the seasoning back makes the broth much cleaner.</strong> Salt the water the moment it goes in and the reduced broth turns too salty, so more water has to go in.
 
 ---
 

@@ -27,7 +27,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Oriental melon (chamoe) has 40 calories, 0.59 g protein and 27.88 mg vitamin C per 100 g.</strong> Counted with the seeds it is 43 kcal. The yellow peel and the soft pulp around the seeds carry more polyphenols and flavonoid than the pale flesh, so washing and eating them beats peeling them off. The old warning that the seeds cause a stomachache does not hold up.
 </div>
 
-The first time I bought a box of chamoe, I peeled every one down to the pale flesh and scraped the seeds out with a spoon. The pile of yellow skin beside the cutting board looked like waste, and it turned out to be the most concentrated part of the fruit. That habit changed once I read a study that measured the peel, the seed pulp and the flesh separately.
+A box of chamoe usually gets peeled down to pale flesh, with the seeds scraped out and the skin left in a pile beside the cutting board. That pile looks like waste, yet studies that measured the peel, the seed pulp and the flesh separately put the most concentrated part in the peel and the pulp.
 
 This page answers two questions instead of listing benefits: **can you actually eat the peel and seeds**, and **why does the same melon show up as 30, 32, 40 and 43 calories** depending on the source. Both answers take a minute to read before you cut the next one.
 
@@ -80,13 +80,13 @@ A second 2008 paper in the Journal of the Korean Society for Applied Biological 
 
 One limit has to be stated plainly. These are **extracts ground up and measured in a test tube**, not effects measured in people eating melon. Eating the peel does not reproduce those numbers in your body. What the data does support is the narrower point that the peel is not the nutrition-free wrapper it is treated as, and peeling it off throws away fiber and polyphenols.
 
-In practice I now take off only 2–3 mm with a peeler and leave the rest. A thick peel leaves a chewy texture that children refuse; a thinly peeled one disappears from the plate.
+In practice, taking off only 2–3 mm with a peeler and leaving the rest is easier to eat. A thick peel leaves a chewy texture that children refuse; a thinly peeled one disappears from the plate.
 
 ## 3. "Don't eat the seeds or you'll get a stomachache"
 
 That warning is old and, according to the Rural Development Administration's consumer magazine, not true. The seeds and the pulp around them carry minerals and fiber, and the seed oil contains tocopherols. The database numbers agree in their own way: the with-seed entry has more fat and protein than the seeds-removed one.
 
-There is a real but limited caveat. If your gut is sensitive, eating a lot of seed and pulp at once can loosen your stool, because the seed coats are hard to digest. I usually leave about half the seeds in and have never had a problem. If you get stomachaches easily, scraping them out costs you very little.
+There is a real but limited caveat. If your gut is sensitive, eating a lot of seed and pulp at once can loosen your stool, because the seed coats are hard to digest. Leaving about half the seeds in is usually no trouble at all. If you get stomachaches easily, scraping them out costs you very little.
 
 The part to actually avoid is the **stem end**. Melons, cucumbers and squash can produce bitter cucurbitacins, and a record from the Seongju Agricultural Technology Center notes that unripe chamoe stems were once used as an emetic because of a bitter compound. If a bite tastes sharply bitter, throw that fruit away rather than cooking with it.
 
@@ -107,7 +107,7 @@ The skin color and the depth of the ridges tell you most of what you need.
 1. **Color** — a deep, even yellow. Pale yellow with green streaks is underripe.
 2. **Ridges** — deep and clear ridges mean more sugar. Run a finger along them; a faint fuzz means it is fresh.
 3. **Blossom end** — small and tightly closed is fully ripe.
-4. **Weight and size** — heavy for its size, and medium fruit tasted sweeter to me than the oversized ones in the same box.
+4. **Weight and size** — heavy for its size; medium fruit in a box tends to taste sweeter than the oversized ones.
 
 Soft spots mean the flesh has already gone mealy. Skip fruit with cuts on the skin, because that is where mold starts.
 
@@ -140,7 +140,7 @@ Chamoe carries about five times the sugar of cucumber and ten times the vitamin 
 
 ## 8. When the fruit is too firm to eat
 
-A chamoe that is hard and pale is underripe, not spoiled. Leaving it on the counter for one or two days at room temperature softens the flesh and raises the sweetness, which is why I never put a new box straight into the fridge. Once it gives slightly at the blossom end, move it to the fridge to hold it there.
+A chamoe that is hard and pale is underripe, not spoiled. Leaving it on the counter for one or two days at room temperature softens the flesh and raises the sweetness, which is why a new box is best left out of the fridge at first. Once it gives slightly at the blossom end, move it to the fridge to hold it there.
 
 If you have already cut one and it is still firm, it works as a crunchy component rather than a snack: slice it thin, salt lightly for ten minutes, drain, and dress with vinegar and a little sugar. The texture holds up where a ripe melon would turn to mush. Overripe fruit goes the other way — blend it with ice and a squeeze of lemon rather than eating it with a spoon.
 

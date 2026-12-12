@@ -27,11 +27,11 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Soak 1 cup (150 g) of dry soybeans for 8–12 hours, boil them 20 minutes, then blend with 500–600 ml of water.</strong> Blend raw soybeans straight from the bag and <strong>the lectins and trypsin inhibitors</strong> will give you a stomach upset, so they have to be cooked through in boiling water first. One 200 ml glass made from 50 g of beans is <strong>about 220 kcal with 18 g of protein.</strong>
 </div>
 
-Soy milk became popular here after someone on television claimed to have lost 3 kg on it. I made it then and the first attempt failed. I blended soaked raw beans and drank it, and the smell hit the back of my nose. By the afternoon my stomach was aching.
+Soy milk became popular here after someone on television claimed to have lost 3 kg on it. The mistake most first attempts make is to blend soaked raw beans and drink the result: the smell hits the back of your nose, and by the afternoon the stomach is aching.
 
-The cause was simple. Soybeans are <strong>a food that has to be cooked</strong>, and I had treated them like tofu or shop-bought soy milk, which are already processed. Once I kept to the boiling step, the smell went and so did the stomach aches.
+The cause is simple. Soybeans are <strong>a food that has to be cooked</strong>, and it is easy to treat them like tofu or shop-bought soy milk, which are already processed. Keep to the boiling step and the smell goes, and so do the stomach aches.
 
-Now I boil a bag of beans on Sunday and freeze it, then blend a portion on weekday mornings. On school mornings I add a banana to thicken it.
+That is why soy milk suits a weekend batch: boil a bag of beans, freeze it, and blend a portion on weekday mornings. On school mornings a banana thickens it.
 
 ---
 
@@ -54,7 +54,7 @@ The base recipe is <strong>1 cup (150 g) of dry beans</strong>, which makes 500�
 - <strong>Soak:</strong> <strong>three times the volume of water, 8–12 hours.</strong> Room temperature in winter, fridge if the house is warm. On a summer counter they turn sour.
 - <strong>The beans double in weight.</strong> 150 g reaching about 300 g is enough. Wrinkled skins or a hard centre mean not enough time.
 
-I put them in water at night and boil in the morning. Hot water is a shortcut that soaks the outside and leaves the inside hard, which gives a grainy soy milk. If you are short of time, <strong>lukewarm water for 4 hours</strong> is the limit.
+Soaking them overnight and boiling in the morning is the simplest order. Hot water is a shortcut that soaks the outside and leaves the inside hard, which gives a grainy soy milk. If you are short of time, <strong>lukewarm water for 4 hours</strong> is the limit.
 
 ---
 
@@ -65,7 +65,7 @@ I put them in water at night and boil in the morning. Hot water is a shortcut th
 3. Once boiling, <strong>reduce to medium and cook 20 minutes.</strong> Longer and it takes on a fermented bean-paste smell; shorter and the raw note stays.
 4. Break one bean in half: <strong>yellow to the centre and easily mashed</strong> means done.
 
-If the smell bothers you, <strong>boil a piece of spring onion root or a strip of kelp with them.</strong> It cuts the raw bean note noticeably. In winter I add one 5 cm piece of dried kelp; almost none of the kelp taste reaches the milk.
+If the smell bothers you, <strong>boil a piece of spring onion root or a strip of kelp with them.</strong> It cuts the raw bean note noticeably. In winter one 5 cm piece of dried kelp is enough, and almost none of the kelp taste reaches the milk.
 
 <strong>Do not rinse boiled beans in cold water.</strong> Cooling the surface that way brings the raw smell back. Just drain them in a colander and let the steam off.
 
@@ -79,9 +79,9 @@ If you cannot wait for them to cool, take them to lukewarm and blend. Boiling be
 - <strong>Drinking consistency:</strong> 300 g of boiled beans with 700–800 ml of water.
 - <strong>Blend time:</strong> 2–3 minutes, stopping once to shake the jug so fewer lumps remain.
 
-<strong>Straining</strong> gives a smooth drink; <strong>leaving it unstrained</strong> keeps the fiber and makes it thick. I strain for drinking and leave it whole for noodles and soup.
+<strong>Straining</strong> gives a smooth drink; <strong>leaving it unstrained</strong> keeps the fiber and makes it thick. Strain for drinking and leave it whole for noodles and soup.
 
-If the skins bother you, rub them off the boiled beans by hand. The colour lightens and the raw taste drops again, but it costs 30 minutes. <strong>I only do it on a weekend with time.</strong> On a weekday the unpeeled version is nutty enough.
+If the skins bother you, rub them off the boiled beans by hand. The colour lightens and the raw taste drops again, but it costs 30 minutes. <strong>Do it on a weekend with time, or skip it.</strong> On a weekday the unpeeled version is nutty enough.
 
 ---
 
@@ -251,4 +251,4 @@ If you are replacing meals and want to see where your weight band sits, start wi
 - Keeps <strong>2–3 days refrigerated, two weeks frozen.</strong> Shake if it separates.
 - Do not replace a whole meal indefinitely, and check the <strong>sugar line</strong> on shop-bought versions.
 
-**Sources:** nutrient values from USDA FoodData Central, "Soybeans, mature seeds, raw" (FDC 174270, SR Legacy), per 100 g edible portion; Daily Value percentages computed from FDA Daily Values for a 2,000-calorie diet. The per-glass figures are calculated from 50 g of beans and 150–200 ml of water using the same dataset. The inactivation of lectins (phytohaemagglutinin) and trypsin inhibitors by heat, and the gastrointestinal effects of undercooked soybeans, follow standard food-safety descriptions. Soaking and boiling times and water ratios come from repeated batches at home and vary with bean variety and dryness. Discuss with a clinician if you have a diagnosed condition or take regular medication.
+**Sources:** nutrient values from USDA FoodData Central, "Soybeans, mature seeds, raw" (FDC 174270, SR Legacy), per 100 g edible portion; Daily Value percentages computed from FDA Daily Values for a 2,000-calorie diet. The per-glass figures are calculated from 50 g of beans and 150–200 ml of water using the same dataset. The inactivation of lectins (phytohaemagglutinin) and trypsin inhibitors by heat, and the gastrointestinal effects of undercooked soybeans, follow standard food-safety descriptions. Soaking and boiling times and water ratios follow the usual guidance (1 cup, 150 g of dry beans, three times the water, 8–12 hours, then 20 minutes at a medium boil) and vary with bean variety and dryness. Discuss with a clinician if you have a diagnosed condition or take regular medication.

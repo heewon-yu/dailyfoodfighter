@@ -27,7 +27,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>A raw peach has 39–49 calories and 8.4–9.5 g of sugar per 100 g; canned peaches in heavy syrup have 74–81 calories and 18.6–18.8 g of sugar.</strong> Potassium moves the other way — 216 mg in fresh fruit against 48 mg in Korean canned peaches — because it leaches into the syrup during processing. Pouring the syrup off does not cut the sugar much: the drained solids still carry 18.5 g per 100 g, and the products that end up sweeter also tend to lose the mineral advantage that made the fruit worth eating.
 </div>
 
-In December, peach season is five months gone, and the fruit aisle offers two things instead: expensive imported peaches that were picked hard, and cans of yellow halves in syrup. I used to treat the can as the harmless option. Once, during a stretch of dieting, I emptied a whole 425 g can for dinner on the logic that fruit does not count. It took one look at the back of the tin to learn that the can held roughly 340 calories and 80 g of sugar.
+In December, peach season is five months gone, and the fruit aisle offers two things instead: expensive imported peaches that were picked hard, and cans of yellow halves in syrup. The can is easy to treat as the harmless option, and on the logic that fruit does not count a whole 425 g can can go down as dinner. The back of the tin says otherwise: roughly 340 calories and 80 g of sugar.
 
 That is what this page is about: **what actually changes when a peach goes into a can**, **whether draining the syrup is worth anything**, and **who should think twice for reasons that have nothing to do with calories**.
 
@@ -68,18 +68,18 @@ That exchange is the whole story of canned peaches. Sugar in, potassium out. If 
 
 Less than most people assume. The Korean national database publishes a separate entry for canned peaches, drained solids: 83 kcal and **18.5 g sugar** per 100 g, against 18.81 g for the product with syrup. The sugar barely moves because it is already inside the flesh.
 
-What draining does remove is liquid calories from the syrup itself. If you drink the syrup — which is easy to do when it is poured over yoghurt or ice cream — you add another 15–20 g of sugar per half cup. I stopped pouring the syrup over anything years ago and now drain the halves into a sieve, pat them dry and use them as a topping. The difference in sweetness is smaller than I expected; the difference in how much I eat in one sitting was bigger.
+What draining does remove is liquid calories from the syrup itself. Poured over yoghurt or ice cream, the syrup is easy to drink along with the fruit, and half a cup adds another 15–20 g of sugar. Draining the halves into a sieve, patting them dry and using them as a topping is the more usual habit; the difference in sweetness is smaller than the difference in how much gets eaten in one sitting.
 
 ## 3. Potassium: 216 mg becoming 48 mg is a real change of character
 
 The Korean figure is the striking one. Fresh white peach carries 216 mg of potassium per 100 g; the Korean canned product carries 48 mg. That is not a small processing loss, it is a different food from a mineral standpoint.
 
-This cuts both ways, which is why I do not call canned peaches "worse" without a qualifier.
+This cuts both ways, which is why canned peaches are not simply "worse".
 
 - **For blood pressure control**, fresh is the better buy. Potassium counters sodium, and 216 mg per 100 g puts peach above apple (about 120 mg) though below banana (about 350 mg). Canning throws most of that away.
 - **For anyone on a potassium-restricted diet** — advanced kidney disease, some transplant patients, people on certain diuretics — canned peaches can be the safer choice precisely because the mineral has been reduced. That is a conversation to have with a dietitian, not a decision to make from a nutrition table, but the direction of the difference is real.
 
-I have bought cans for an older relative on a potassium restriction and explained it exactly that way: the mineral has gone into the syrup, so eat the fruit and leave the liquid. That instruction was easier to follow than any calorie rule I have ever given.
+For an older relative on a potassium restriction the explanation is exactly that: the mineral has gone into the syrup, so eat the fruit and leave the liquid. That instruction is easier to follow than any calorie rule.
 
 ## 4. The vitamin C reversal, and what is in the can besides peaches
 
@@ -87,7 +87,7 @@ Here the numbers flip. A raw peach has 6.6 mg of vitamin C per 100 g. USDA canne
 
 The reason is on the label. Many Korean and Japanese cans add ascorbic acid as an antioxidant, to keep the fruit from browning and to protect colour during the two-year shelf life. The 10.8 mg figure includes what was added, not just what survived in the fruit.
 
-So "canned has more vitamin C" is true of some products and false of others, depending on one line of the ingredient list. I turned over four cans in a supermarket to check; two listed an antioxidant, two did not. If vitamin C is the reason you are buying peaches, fresh or frozen is the honest route, and canned is not a substitute for a citrus fruit either way.
+So "canned has more vitamin C" is true of some products and false of others, depending on one line of the ingredient list. Turning over four cans in a supermarket turns up two with an antioxidant listed and two without. If vitamin C is the reason you are buying peaches, fresh or frozen is the honest route, and canned is not a substitute for a citrus fruit either way.
 
 ## 5. Reading the can in three lines
 
@@ -109,11 +109,11 @@ If a reaction has involved hives, wheezing, throat tightness or vomiting, swappi
 Fresh peach season is July to August in Korea. What is sold in December is either imports picked hard or cold-stored fruit, and the price reflects it.
 
 - **Ripen on the counter.** A hard peach needs one to two days at room temperature. The test is gentle palm pressure near the stem end, not colour — a peach can be fully blushed and still hard.
-- **Add an apple to speed it up.** A cut apple in a paper bag raises ethylene around the fruit. I have taken peaches from rock-hard to edible in two days this way, and overdone it in three.
+- **Add an apple to speed it up.** A cut apple in a paper bag raises ethylene around the fruit. Two days is usually enough to take peaches from rock-hard to edible, and three is too many.
 - **Refrigerate only what you will not finish.** Ripe peaches keep two to four weeks at 0 °C, but cold storage makes the flesh mealy and the flavour flat. Three to four days in the drawer is a better trade than two weeks of disappointment.
 - **Wash just before eating.** Water trapped under the fuzz speeds up softening, so a washed peach left in the fridge goes soft faster than a dry one.
 
-## 8. Three questions I get most often
+## 8. Three questions that come up most often
 
 **Q1. Are canned peaches fattening compared with fresh ones?**  
 Per 100 g, canned peaches in heavy syrup are 74 kcal against 39 kcal for raw, and 18.6 g sugar against 8.4 g. The bigger difference is portion: one fresh peach is about 150 g of edible fruit (60 kcal), while half a 425 g can with syrup is roughly 145 kcal and 36 g of sugar. Comparing 100 g with 100 g understates what actually happens at the table.

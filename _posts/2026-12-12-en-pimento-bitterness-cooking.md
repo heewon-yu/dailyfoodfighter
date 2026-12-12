@@ -27,7 +27,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>A green bell pepper (called pimento in Korean, 100 g raw) is 22 kcal with 2.7 g fibre, 1.35 g sugars and 21.52 mg vitamin C.</strong> The grassy, slightly bitter character comes from 2-isobutyl-3-methoxypyrazine, which falls as the fruit ripens, and from seeds and white pith. Cooking method decides the rest: <strong>stir-frying costs about 14% of the vitamin C, while 15 minutes in boiling water costs 66.5%</strong> — and boiling makes the bitterness stronger, not weaker.
 </div>
 
-Green peppers are the awkward item in the shopping bag. A Korean pack holds three, and one dinner never uses three. The first time I tried to use the leftovers as a blanched namul, my child took one bite and pushed the bowl away. The peppers had turned more bitter, not milder. I assumed that was simply what pimento tastes like. It was the blanching.
+Green peppers are the awkward item in the shopping bag. A Korean pack holds three, and one dinner never uses three. Use the leftovers as a blanched namul and the bitterness comes up rather than down: a child takes one bite and pushes the bowl away. It is easy to assume that is simply what pimento tastes like. It is the blanching.
 
 This page is not a benefits list. It is about **where the bitterness and grassy smell actually come from**, **why frying and boiling push the flavour in opposite directions**, and **how to use a three-pepper pack without binning the third**.
 
@@ -80,7 +80,7 @@ It is also why you pick peppers with tight, glossy skin and a fresh green stem. 
 
 This is the useful part. Change the cooking method and taste and nutrition part ways.
 
-Korean sensory work on peppers compared dry heat with moist heat. Pimento cooked dry (pan-roasted, grilled) scored **lower bitterness and higher sweetness**, while moist heat left the grassy note in place and **raised the bitterness score** (Sempio food research). That matches what happened to my blanched namul.
+Korean sensory work on peppers compared dry heat with moist heat. Pimento cooked dry (pan-roasted, grilled) scored **lower bitterness and higher sweetness**, while moist heat left the grassy note in place and **raised the bitterness score** (Sempio food research). That matches the blanched namul, where the bitterness rises instead of fading.
 
 Vitamin C goes the other way. A Korean study cooked red pepper by boiling, steaming, stir-frying and roasting for 5, 10 and 15 minutes. At 15 minutes the vitamin C losses were <strong>66.5% boiling, 34.2% steaming, 25.9% roasting and 14.0% stir-frying</strong> (PMC3866734). The more water involved, the bigger the loss.
 
@@ -119,7 +119,7 @@ Pimento earns its place for **texture, aroma and price** — 22 kcal with 2.7 g 
 
 ## 6. Using a three-pepper pack without wasting the third
 
-The order I actually follow.
+The order to follow.
 
 1. **Seed and core them as soon as they come home.** That is where the bitterness starts, and seeded peppers also keep longer. Cut the stem only when you cook.
 2. **Freeze what you will not use this week.** Slice seeded peppers into 0.5 cm strips, spread them flat in a bag and freeze. They go straight into a stir-fry or curry; they go soft on thawing, so keep them out of raw salads.
@@ -127,7 +127,7 @@ The order I actually follow.
 4. **Two minutes, high heat, salt last.** Heat the pan properly, add oil, then the peppers. Salt at the end; salting first draws water and you end up steaming them.
 5. **If blanching, under a minute and no ice bath.** Drain and dress with sesame oil while warm. The bitterness rises less that way.
 
-One pack becomes a stir-fry on day one, a curry or japchae on day two, and frozen strips after that. Personally, halving a pepper, seeding it and roasting it skin-side down for three minutes then one minute more is the version I am happiest with: blistered outside, still crisp inside, and the one my child finishes.
+One pack becomes a stir-fry on day one, a curry or japchae on day two, and frozen strips after that. Halving a pepper, seeding it and roasting it skin-side down for three minutes, then one minute more, gives a blistered outside and a still-crisp centre — the version children tend to finish.
 
 ## 7. Three questions about green peppers
 
@@ -195,7 +195,7 @@ Pimento and paprika have separate entries in the Korean table, and the cooking l
 
 - [Korea National Standard Food Composition DB 10.4](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563) — 'pimento, green, raw' and 'pimento, red, raw', per 100 g edible portion
 - [USDA FoodData Central, FDC 170427 'Peppers, sweet, green, raw'](https://fdc.nal.usda.gov/) — 20 kcal, 1.7 g fibre, 2.4 g sugars, 80.4 mg vitamin C
-- [Sempio food research: pimento and paprika sensory and cooking properties](https://www.sempio.com/research/result/35) — sweetness, bitterness and grassy notes under dry and moist heat
+- [Sempio food research: pimento and paprika sensory and cooking properties](https://www.sempio.com/research/result/35) — dry heat raised sweetness and lowered bitterness; moist heat raised bitterness and kept the green-pea note
 - [Hwang et al., effects of cooking methods on red pepper antioxidants](https://pmc.ncbi.nlm.nih.gov/articles/PMC3866734/) — vitamin C losses at 15 minutes: 66.5% boiling, 34.2% steaming, 25.9% roasting, 14.0% stir-frying
 - [Hwang et al., thermal pre-treatment of bell pepper (2015)](https://doi.org/10.13050/foodengprog.2015.19.2.96) — 29.4–55.2% vitamin C loss from blanching, steaming and stir-frying, 3-minute steam optimal
 - [Jin et al., true retention of vitamins in peppers by cooking method (2022)](https://doi.org/10.3746/jkfn.2022.51.4.334) — roasting, steaming and superheated steam compared across pepper colours

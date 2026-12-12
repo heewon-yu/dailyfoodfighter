@@ -27,9 +27,9 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Three to five prunes (30–50 g) a day, with a glass of water, is the baseline.</strong> In a four-week study of 51 constipated adults eating <strong>56–59 g a day (5.6–5.9 prunes)</strong>, bowel movements increased and time on the toilet fell. <strong>Start at two prunes.</strong> More than that and the gut rumbles and the stomach aches. Dried plums per 100 g are 240 kcal with 7.1 g fiber and 732 mg potassium.
 </div>
 
-On mornings when my child had not been to the toilet in days, the house was not quiet. Twenty minutes in the bathroom, then "my tummy hurts" — not enough for a doctor, too much to ignore. That is when a bag of prunes went into the shopping basket.
+When a child has not been to the toilet for days, mornings begin with twenty minutes in the bathroom and then a small voice complaining of a tummy ache — not enough for a doctor, too much to ignore. A bag of prunes is a common thing to put in the basket at that point.
 
-At first I thought more would work better and fed eight at once before bed. Around dawn there was a rumble from the small stomach and a child doubled over. It worked, but the method was wrong. Cutting the amount and adding water brought the rhythm back within three days without any of that.
+The first instinct is that more will work better, so eight are given at once before bed. Around dawn the stomach rumbles and the child doubles over. It works, but the method is wrong. Cutting the amount and adding water is far gentler.
 
 Prunes are not medicine; they are dried fruit. Which means <strong>the amount and the way you eat them decide almost all of the effect.</strong>
 
@@ -61,7 +61,7 @@ One more number from that study is worth keeping. Total daily fiber intake rose 
 
 ## 3. What quantity of prunes is a practical starting portion?
 
-My baseline is <strong>three to five for an adult, one or two for a young child.</strong> Prunes vary in size, so weight is the more accurate measure. A pitted prune is about <strong>9.5 g</strong>, so five is roughly 48 g.
+The practical baseline is <strong>three to five for an adult, one or two for a young child.</strong> Prunes vary in size, so weight is the more accurate measure. A pitted prune is about <strong>9.5 g</strong>, so five is roughly 48 g.
 
 | Situation | Daily amount | Note |
 | :--- | :--- | :--- |
@@ -73,7 +73,7 @@ My baseline is <strong>three to five for an adult, one or two for a young child.
 
 *The amount that produced the trial result (56–59 g) is about six prunes a day, slightly above the top of this table. That was four weeks of daily eating, with total calories and water also raised. There is no need to start there at home.*
 
-<strong>Two prunes on an empty stomach in the morning and one as an afternoon snack was the most comfortable split for me.</strong> All at once and the stomach rumbles; late in the evening and I have woken at four or five in the morning with a sore belly.
+<strong>Two prunes on an empty stomach in the morning and one as an afternoon snack is the most comfortable split.</strong> All at once and the stomach rumbles; late in the evening and sleep can be broken around four or five in the morning by a sore belly.
 
 ---
 
@@ -84,7 +84,7 @@ My baseline is <strong>three to five for an adult, one or two for a young child.
 Sorbitol and soluble fiber only work if there is <strong>water in the bowel to draw on.</strong> Without it, fiber can clump and make the stool firmer. So <strong>200–300 ml of water alongside</strong> is part of the dose.
 
 - <strong>Morning, empty stomach, a glass of water and two or three prunes</strong> — the most active window for gut motility.
-- <strong>Avoid one or two prunes right before bed</strong> — I have woken at four in the morning with cramps after that.
+- <strong>Avoid one or two prunes right before bed</strong> — cramps around four in the morning are a common result.
 - <strong>Soak them in warm water for 10 minutes</strong> — for a child this works best of all. The water turns brown and the flesh softens enough to chew easily.
 
 ---
@@ -95,7 +95,7 @@ Gas and stomach ache after prunes are usually <strong>the sorbitol.</strong> It 
 
 For the same reason prunes may not suit people with <strong>irritable bowel syndrome</strong> or anyone on a low-FODMAP diet — sorbitol is a FODMAP.
 
-What has worked for me:
+What helps:
 
 - <strong>Start at two, increase every three days.</strong> Once the gut adapts, the same amount rumbles less.
 - <strong>Skip them the day before going out.</strong> Start on a day you will be at home.
@@ -105,14 +105,14 @@ What has worked for me:
 
 ## 6. What should you look for when buying and storing prunes?
 
-Squeezing the bag is the most reliable test in a shop. Here are the ones that went wrong for me first.
+Squeezing the bag is the most reliable test in a shop. Here are the signals to watch first.
 
 - <strong>A rattle when you shake the bag — put it back.</strong> They have dried too hard. Edible, but hard to chew and in need of soaking.
 - <strong>A white crystalline sheen on the surface — check the label.</strong> It may be natural sugar bloom, but some products are coated with sugar or preservatives. Look for sugar, glucose syrup, sorbitol and sulfur dioxide in the ingredients.
 - <strong>They should give softly when pressed and stick to each other when you pull one out.</strong> That is a prune dried properly.
 - <strong>Pitted prunes</strong> are easier for a child's snack. They cost more, and the flesh suffers slightly in pitting.
 
-Store in a <strong>sealed container in the fridge for one to two months.</strong> Left at room temperature the surface dries even in winter. For longer, <strong>freeze them</strong>: straight from the freezer they are a little firm, and ten minutes at room temperature brings the texture back. I keep a month's worth in the fridge and freeze the rest in small bags.
+Store in a <strong>sealed container in the fridge for one to two months.</strong> Left at room temperature the surface dries even in winter. For longer, <strong>freeze them</strong>: straight from the freezer they are a little firm, and ten minutes at room temperature brings the texture back. Keep a month's worth in the fridge and freeze the rest in small bags.
 
 ---
 

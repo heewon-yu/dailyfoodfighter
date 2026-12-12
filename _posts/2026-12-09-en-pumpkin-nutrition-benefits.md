@@ -27,7 +27,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Pumpkin has 26 calories and 1 g protein per 100 g, and zucchini has 17 calories.</strong> Beta-carotene is where they part company: 3,100 µg in pumpkin against 120 µg in zucchini. In Korean markets the word "hobak" covers three different squashes — aehobak, danhobak and neulgeun-hobak — and their storage temperatures do not overlap. Summer squash keeps 1–2 weeks at 7–10 °C; ripe pumpkin keeps 2–6 months at 12–15 °C.
 </div>
 
-The first time I bought a Korean pumpkin I put it in the coldest part of the fridge, because that is what you do with vegetables. Three days later the skin had pockmarks and the flesh had gone soft at the edge. Summer squash is a tropical plant that sulks below 5 °C, and the fridge drawer is often colder than that. Ripe winter squash has the opposite problem — it wants a cool room, not a cold box — and will rot faster in a refrigerator than on a shaded balcony.
+Put a Korean summer squash in the coldest part of the fridge, as most vegetables are stored, and three days later the skin has pockmarks and the flesh has gone soft at the edge. Summer squash is a tropical plant that sulks below 5 °C, and the fridge drawer is often colder than that. Ripe winter squash has the opposite problem — it wants a cool room, not a cold box — and will rot faster in a refrigerator than on a shaded balcony.
 
 This page answers the questions that actually come up at the market: **which of the three to buy**, **how to cook it so the beta-carotene is absorbed**, and **where to keep the rest of it**.
 
@@ -87,7 +87,7 @@ Nothing here ranks them. Aehobak wins on calories, danhobak wins on fiber and ca
 
 Beta-carotene is fat-soluble. Cooking breaks the cell walls and makes it available, but the absorption step needs lipids in the same meal. A 2004 study in the American Journal of Clinical Nutrition fed volunteers salads with dressings containing 0, 6 or 28 g of canola oil. With the fat-free dressing, **carotenoid appearance in blood was essentially negligible**; absorption rose with reduced-fat dressing and rose further with full-fat. A 2002 review put the minimum needed at roughly 3–5 g of fat per meal.
 
-This is why the Korean habit of tossing zucchini in a little sesame or perilla oil is not just flavour. Aehobak stir-fried in a tablespoon of oil (about 12 g) absorbs more carotenoid than the same squash blanched and dipped in soy sauce, even though the blanched version is lower in calories. I cook mine on low heat for 3–4 minutes with one tablespoon of oil and stop while it still has bite — more oil absorbs more, but the texture goes.
+This is why the Korean habit of tossing zucchini in a little sesame or perilla oil is not just flavour. Aehobak stir-fried in a tablespoon of oil (about 12 g) absorbs more carotenoid than the same squash blanched and dipped in soy sauce, even though the blanched version is lower in calories. A tablespoon of oil (about 12 g) on low heat for 3–4 minutes, stopping while the squash still has bite, is the balance: more oil absorbs more, but the texture goes.
 
 If you would rather not add oil, put something fatty beside it: sesame seeds, pine nuts, or tofu in the same dish.
 
@@ -108,7 +108,7 @@ In summer the margin is thinner. Squash that sat warm on a market shelf and then
 
 By December the ripe pumpkins in Korean shops have already been in storage. Open-field neulgeun-hobak is harvested from early September to mid-October and sold mostly in late September and early October, then held in cool warehouses through winter. Storage guidance for mature squash is **12–15 °C, 60–70% humidity, and 2–6 months** depending on variety; below 10 °C it becomes sensitive to chilling injury and rots from the pitting.
 
-At home that means an unheated room or a shaded balcony — but never a balcony that freezes. Stand it on newspaper with the stem up, leave space between fruits, and turn it once a month to check the underside. A cut pumpkin is different: scoop the seeds, press plastic wrap against the cut face, and use it within 3–4 days. For a whole pumpkin that is too much, peel and cube it, boil until soft, mash and freeze in portions. I used half a pumpkin that way over six months and could not tell the difference between the boiled-frozen and raw-frozen batches.
+At home that means an unheated room or a shaded balcony — but never a balcony that freezes. Stand it on newspaper with the stem up, leave space between fruits, and turn it once a month to check the underside. A cut pumpkin is different: scoop the seeds, press plastic wrap against the cut face, and use it within 3–4 days. For a whole pumpkin that is too much, peel and cube it, boil until soft, mash and freeze in portions. Half a pumpkin keeps that way for six months, and the boiled-frozen and raw-frozen batches taste much the same.
 
 ## 6. Peel sweet pumpkin after cooking, not before
 

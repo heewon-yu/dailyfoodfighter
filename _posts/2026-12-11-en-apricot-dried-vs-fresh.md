@@ -27,7 +27,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Raw apricots are 48 kcal with 259 mg potassium and 9.24 g sugar per 100 g; dried apricots are 241 kcal with 1,162 mg potassium and 53.4 g sugar.</strong> Nothing is fortified — the fruit simply loses about 70 % of its water, so 100 g of dried apricots represents around 570 g of fresh fruit. Counted the way people actually eat them, three dried halves (10.5 g) deliver 25 kcal, 122 mg potassium and 5.6 g sugar, which is close to 50 g of fresh apricot in potassium and 1.6 times its sugar. The 4.7× figure is real, but only per 100 g.
 </div>
 
-Every December the dried-fruit shelf becomes the only place apricots exist, and the bags are small enough to finish in three days. I did exactly that one winter, on a friend's advice that dried apricots help with constipation. Three halves a day was the plan; a 200 g bag was gone in under a week — roughly 480 calories and 107 g of sugar I never counted, because "it's just fruit."
+Every December the dried-fruit shelf becomes the only place apricots exist, and the bags are small enough to finish in three days. That is exactly what can happen: three halves a day is the plan, and a 200 g bag is gone in under a week — roughly 480 calories and 107 g of sugar that never get counted, because "it's just fruit".
 
 So this page starts with a scale, not a list of benefits: **how to compare dried and fresh apricots without being misled by the 100 g column**, **what to read on the label**, and **why the kernel inside the stone is not food**.
 
@@ -84,7 +84,7 @@ Labeling rules exist for a reason: in the US, sulfites must be declared at 10 pp
 
 The reaction that matters is respiratory. Surveys put sulfite sensitivity at 3–10 % of people with asthma, and controlled challenges have established a real link with bronchoconstriction; deaths have been reported in sulfite-sensitive asthmatics.
 
-If you have asthma, or have reacted to dried fruit, wine or sulfited shrimp before, buy the brown ones. They are chewier and less pretty, which is not a bad property in a snack. I keep the bright ones for yogurt and the brown ones for eating by hand.
+If you have asthma, or have reacted to dried fruit, wine or sulfited shrimp before, buy the brown ones. They are chewier and less pretty, which is not a bad property in a snack. Bright ones suit yogurt; brown ones suit eating by hand.
 
 ## 5. The kernel inside the stone is not food
 
@@ -106,12 +106,12 @@ The same fruit is a good snack, a poor choice or a caution depending on which nu
 
 Fresh apricots peak in June and July, so December means frozen or imported fruit. For dried, storage is simple but has two failure points.
 
-- **Seal and refrigerate.** Left out, they pull moisture from the air and grow mould at the wrinkled ends first. I clip the bag and keep it in the vegetable drawer, which buys about three weeks.
+- **Seal and refrigerate.** Left out, they pull moisture from the air and grow mould at the wrinkled ends first. Clipping the bag and keeping it in the vegetable drawer buys about three weeks.
 - **Freeze anything past a month.** Colour darkens and aroma fades; let a portion sit out ten minutes after freezing, or the surface sweats.
 - **Rehydrate before giving up.** Old halves turn hard as stones. Twenty minutes in cold water, or ten seconds in a microwave, brings the chew back.
 - **Discard white fuzz.** Sugar bloom looks similar, but if you cannot tell the difference, throw it out.
 
-## 8. Three questions I get most about dried apricots
+## 8. Three questions that come up most about dried apricots
 
 **Q1. Do dried apricots actually help with constipation?**  
 Fibre, sorbitol and potassium are all present, and the combination does seem to help bowel movement for many people. But one half carries only 0.26 g of fibre, so a useful dose is five to eight halves — which brings 10–15 g of sugar with it. Drink water alongside, and treat the dose as individual: two halves work for some people and eight do nothing for others.

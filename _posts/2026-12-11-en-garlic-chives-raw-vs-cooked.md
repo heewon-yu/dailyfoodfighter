@@ -27,9 +27,9 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Garlic chives (Allium tuberosum) are 30 kcal per 100 g with 4.8 g fibre, 0.83 mg iron and 178 µg RAE of vitamin A.</strong> The popular claim that chives are good for the stomach traces back to test-tube work showing chive extract suppresses Helicobacter pylori, and to rat studies on garlic-derived sulfur compounds — not to any human trial showing gastritis improving. Raw juice concentrates those sulfur compounds against an empty stomach and can sting; cooking reduces the irritation, and the antibacterial compounds survive heat in vitro, but a chive pancake multiplies the calories sevenfold because of the batter.
 </div>
 
-I buy garlic chives in winter for two reasons: the soup needs a green, or the pan is already hot for pancakes. Mostly the second. The first few times I made buchu-jeon, the batter turned wet and the pancake tore when I flipped it. I blamed the flour. The water was coming out of the chives.
+In winter, garlic chives get bought for one of two reasons: the soup needs a green, or the pan is already hot for pancakes. The pancake is the more common one. Add a generous amount of chives to the batter and it turns wet, and the pancake tears when it is flipped. The flour is not to blame; the water is coming out of the chives.
 
-Now I slice them, toss them in the dry flour first, and fold that into the batter. Less liquid, and the chives stay on top instead of sinking. This page is about that kind of detail rather than a list of benefits: **what changes when chives are eaten raw versus cooked**, **how far the stomach-health claim actually goes**, and **how to use a bunch within four days**.
+Slicing them, tossing them in the dry flour first, and folding that into the batter fixes it. Less liquid, and the chives stay on top instead of sinking. This page is about that kind of detail rather than a list of benefits: **what changes when chives are eaten raw versus cooked**, **how far the stomach-health claim actually goes**, and **how to use a bunch within four days**.
 
 ---
 
@@ -60,7 +60,7 @@ The table below is Korea's national food composition database, entry 985 ('garli
 
 ¹ Water has no daily reference value. Percentages use Korea's Ministry of Food and Drug Safety reference intakes for a 2,000 kcal diet. A handful (50 g) — what actually goes into a soup or a side dish — is 15 kcal with 2.4 g fibre and 89 µg RAE of vitamin A.
 
-One caveat about the database, because it matters if you go looking. The same database carries a second entry for the traditional variety (item 983) at 22 kcal and 3.4 mg iron, but with potassium recorded as 8 mg. No leafy green contains 8 mg of potassium per 100 g; that value is a data error, so I did not use that entry. The 22–30 kcal spread between varieties is real. The potassium figure is not.
+One caveat about the database, because it matters if you go looking. The same database carries a second entry for the traditional variety (item 983) at 22 kcal and 3.4 mg iron, but with potassium recorded as 8 mg. No leafy green contains 8 mg of potassium per 100 g; that value is a data error, so that entry is not used here. The 22–30 kcal spread between varieties is real. The potassium figure is not.
 
 ## 2. How far does "good for the stomach" actually go?
 
@@ -68,9 +68,9 @@ Search in Korean and you will find people drinking chive juice on an empty stoma
 
 - **Test tube.** A water extract of Allium tuberosum inhibited Helicobacter pylori, including antibiotic-resistant isolates, and the activity survived heat and low pH. That is a real result, and it is also a dish.
 - **Animals.** A garlic-derived sulfur compound, S-allyl-cysteine, reduced NSAID-induced gastric damage in rats. Note that this is a purified compound from a different Allium, injected into animals, not chives eaten at a table.
-- **People.** I could not find a human trial in which eating chives improved gastritis. Garlic has been tested in people, and one trial with ten cloves of fresh garlic found no change in H. pylori status. Strong in a dish, nothing in a stomach.
+- **People.** No human trial showing that eating chives improves gastritis turns up. Garlic has been tested in people, and one trial with ten cloves of fresh garlic found no change in H. pylori status. Strong in a dish, nothing in a stomach.
 
-So the honest phrasing is not "chives heal the stomach" but **"chives have not been shown to heal anything in humans, though the compounds do something interesting in a lab."** Korean tradition treats chives as a warming vegetable, and the lab work gives that tradition a scientific-looking gloss. I would not build a treatment on it.
+So the honest phrasing is not "chives heal the stomach" but **"chives have not been shown to heal anything in humans, though the compounds do something interesting in a lab."** Korean tradition treats chives as a warming vegetable, and the lab work gives that tradition a scientific-looking gloss. A treatment should not be built on it.
 
 ## 3. Raw juice sits on a knife edge between soothing and stinging
 
@@ -78,7 +78,7 @@ The smell of chives is sulfur chemistry. An analysis of the volatile oil found d
 
 Those compounds cut both ways. At low doses, antibacterial and antioxidant activity is reported. At higher concentrations, they irritate mucosa, and the toxicology literature on Allium sulfur compounds includes reports of exactly that. Grinding raw chives into juice concentrates them and delivers the concentrate straight to an empty stomach wall.
 
-My own test: a few years ago, on a morning when my stomach already felt raw, I drank half a cup of chive juice. For about two hours there was a pressing feeling under the ribs. I cannot prove the juice caused it, but I stopped drinking it on an empty stomach. Now I have it after a meal or eat the chives blanched.
+Half a cup of raw chive juice on a morning when the stomach already feels raw can leave a pressing feeling under the ribs for an hour or two. Whether the juice is the cause or the day is, an empty stomach is the wrong place for it. After a meal, or blanched as a side dish, is safer.
 
 The practical version:
 
@@ -92,7 +92,7 @@ Twenty or thirty seconds in boiling water and the chives go almost fluorescent. 
 
 The colour deepens because air trapped between cells is driven out, so less light scatters back. Spinach and water dropwort do the same thing. Meanwhile vitamin C and folate, both water-soluble, leave with the water. Studies on cooking methods find vitamin C retention ranging from close to nothing to over 90 %, depending on how much water is used and for how long.
 
-Three rules I keep:
+Three rules that matter:
 
 1. **Plenty of water, short time.** At least a litre for 100 g, 20–30 seconds. A small pot cools down when the chives go in, and you end up leaving them longer.
 2. **Do not dunk in cold water.** It protects the colour and washes out more water-soluble compounds. Drain in a colander, let residual heat finish the job, then dress with sesame oil.
@@ -115,7 +115,7 @@ The pancake is the most common way chives get eaten, and the chives are not what
 
 Twelve calories of chives become a 207 kcal piece — seventeen times over. Dip it in soy sauce (one tablespoon carries roughly 900 mg sodium) and you approach half a day's sodium in one snack. That is why calling buchu-jeon a vegetable dish is misleading.
 
-Personally, raising the chive-to-flour ratio worked better than trying to use less oil. Thirty grams of mix with seventy grams of chives lands under 180 kcal and tastes more of chive. It also becomes harder to flip: spread it thinner, and slide it onto a plate to invert rather than trying to flip it in the pan.
+Raising the chive-to-flour ratio works better than trying to use less oil. Thirty grams of mix with seventy grams of chives lands under 180 kcal and tastes more of chive. It also becomes harder to flip: spread it thinner, and slide it onto a plate to invert rather than trying to flip it in the pan.
 
 ## 6. Four days, not a week
 
@@ -127,7 +127,7 @@ Chives yellow at the tips and go slippery at the base within about three days, f
 - **Keep them away from apples and bananas.** Ethylene from ripening fruit speeds up yellowing in leafy greens.
 - **Blanch and freeze the rest.** Thirty seconds, squeeze dry, portion and freeze. They will not work raw afterwards, but they are fine for soups and namul.
 
-Chives are cheap enough that buying often feels free, but half a bunch used within four days is cheaper than a whole bunch thrown out. My sequence is pancake on day one, geotjeori on day two, blanched namul with whatever is left.
+Chives are cheap enough that buying often feels free, but half a bunch used within four days is cheaper than a whole bunch thrown out. Pancake on day one, geotjeori on day two, blanched namul with whatever is left.
 
 ## 7. Three questions that keep coming up
 

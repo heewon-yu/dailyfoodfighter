@@ -27,7 +27,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Raw halibut has 91 calories, 18.56 g protein and 1.33 g fat per 100 g.</strong> Korean gwang-eo — farmed olive flounder, the fish behind most Korean sashimi — is listed at 125 kcal with 3.28 g fat and 476 mg DHA. A restaurant plate is 200–300 g, so one plate is 250–375 kcal before the dipping sauce and rice. Grilling removes fat, and with it some of the moisture.
 </div>
 
-Order a plate of gwang-eo in Korea and the fish arrives in thin overlapping slices, too few to look like a meal and too many to count. Nobody weighs it, so nobody can say what it costs you. I once bought 400 g to eat at home, weighed it out of curiosity, and finished it in one sitting — 89 g of protein in a single dinner. That number surprised me more than the calories did.
+Order a plate of gwang-eo in Korea and the fish arrives in thin overlapping slices, too few to look like a meal and too many to count. Nobody weighs it, so nobody can say what it costs you. A two-person order is often 400 g, and that much sashimi carries 89 g of protein in a single dinner — a number that surprises more people than the calorie count does.
 
 This page is about the three things that actually get asked: **what is really on the plate**, **whether grilling is better**, and **how far the parasite warnings should change your order**.
 
@@ -92,7 +92,7 @@ So if you are counting a Korean sashimi plate, use the Korean figure of 125 kcal
 
 Grilling drives off water and renders some fat. Fish loses 20–30% of its weight in cooking, mostly as water, while protein and fat stay behind — which is why **cooked fish looks higher in calories per 100 g than raw fish of the same species**. The plate is smaller; the nutrition is more concentrated. If you eat the same weight of cooked fish as you would have eaten raw, total calories are similar or slightly lower.
 
-The real difference is sodium and added fat. Grilled halibut needs salt, but you control how much, and no dipping sauce follows it to the table. DHA survives cooking but not indefinitely: high heat for a long time oxidises some of it. For a lean fish like this, 200 °C for 8–10 minutes is enough. I salt the fillet, leave it 10 minutes, pat it dry and then grill — it holds together better and browns instead of steaming.
+The real difference is sodium and added fat. Grilled halibut needs salt, but you control how much, and no dipping sauce follows it to the table. DHA survives cooking but not indefinitely: high heat for a long time oxidises some of it. For a lean fish like this, 200 °C for 8–10 minutes is enough. Salt the fillet, leave it 10 minutes, pat it dry and then grill — it holds together better and browns instead of steaming.
 
 ## 5. Telling a flounder from other flatfish
 

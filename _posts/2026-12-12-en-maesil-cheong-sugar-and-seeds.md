@@ -25,7 +25,7 @@ nutrition:
 <span class="answer-label">Quick answer</span> <strong>Green plums (Prunus mume, Korean maesil) are 41 kcal per 100 g with 301 mg potassium and 11 mg vitamin C.</strong> Almost nobody eats them raw: Korean food regulators warn that unripe flesh and the stone contain cyanogenic compounds, so the fruit is steeped in sugar or alcohol before use. That means real intake is measured in <strong>maesil cheong</strong> — plum syrup — and Korean Consumer Agency testing found 57.2 g of sugar per 100 g in commercial syrup and 49.6 g in homemade. <strong>One tablespoon carries 5 g of sugar.</strong>
 </div>
 
-Late in June I buy five kilos of green plums and lose the evening to stoning them. A stainless stoner pushed through each fruit works faster than a knife, but after five kilos your hands smell of acid and you cannot handle anything else in the kitchen that night. For the first few summers I left the stones in, because half the internet says the stones deepen the flavour. I take them out now — not for the taste, but for the numbers below.
+Late in June, five kilos of green plums can swallow an evening of stoning. A stainless stoner pushed through each fruit works faster than a knife, but after five kilos your hands smell of acid and you cannot handle anything else in the kitchen that night. Half the internet says leaving the stones in deepens the flavour. They come out anyway — not for the taste, but for the numbers below.
 
 This page is not a list of benefits. It is about **how far the "don't eat raw plums" warning actually goes**, **how much sugar is in the cup of plum tea you drink in winter**, and **when a batch put down in June is ready to open in December**.
 
@@ -54,7 +54,7 @@ Plums are a low-calorie fruit. The table below is entry 1439 ('maesil, raw') in 
 
 ¹ Entry 1439 does not carry sugars, fibre or a water reference. Leaving them blank rather than writing 0 keeps the table from claiming the fruit has no sugar. Percentages use the Korean Ministry of Food and Drug Safety daily reference values for a 2,000 kcal diet.
 
-² The iron figure is the one number here I would not build advice on. USDA lists 0.17 mg of iron per 100 g for raw plums, and Korea's own plum entry sits near that. A twenty-fold gap is more likely an old analysis (this entry dates from 2008) than a real difference, so nothing in this article rests on plum iron.
+² The iron figure is the one number here that advice should not rest on. USDA lists 0.17 mg of iron per 100 g for raw plums, and Korea's own plum entry sits near that. A twenty-fold gap is more likely an old analysis (this entry dates from 2008) than a real difference, so nothing in this article rests on plum iron.
 
 What survives the table is potassium at 301 mg and vitamin C at 11 mg — and even those describe a fruit you are not going to eat raw in 100 g portions.
 
@@ -81,11 +81,11 @@ The Korean Consumer Agency tested eight commercial syrups and 33 homemade ones i
 | :--- | ---: | ---: |
 | 1 part syrup to 4 parts water (commercial, agency survey) | about 40 ml | 23 g |
 | 1 part syrup to 4 parts water (homemade, agency survey) | about 40 ml | 20 g |
-| One tablespoon of syrup plus 200 ml hot water (my method) | 1 tbsp (about 15 ml) | 5 g |
+| One tablespoon of syrup plus 200 ml hot water (a light dilution) | 1 tbsp (about 15 ml) | 5 g |
 | WHO daily free-sugar guideline (2,000 kcal) | — | 50 g |
 {: .cmp}
 
-The same words, "a cup of plum tea", cover 5 g and 23 g. Café plum tea tasting syrupy is not imagination. In winter I use one tablespoon in 200 ml of hot water: the aroma survives, the sweetness drops to a hint, and my child gets half a tablespoon.
+The same words, "a cup of plum tea", cover 5 g and 23 g. Café plum tea tasting syrupy is not imagination. One tablespoon in 200 ml of hot water is enough in winter: the aroma survives, the sweetness drops to a hint, and half a tablespoon is plenty for a child.
 
 Korea's Rural Development Administration analysed 44 g of sugar per 100 g in a 2020 batch, below the consumer agency's numbers. Steeping time and sugar ratio move the figure by that much. Neither version is "almost sugar-free syrup", because that product does not exist.
 
@@ -112,27 +112,27 @@ The sourness of plums is citric and malic acid. A Korean study measured citric a
 
 In the same study, plum extract and citric acid increased stool frequency and water content in rats with induced constipation and lowered aquaporin-3 expression in the colon. That is a rat model, not a human trial. The antioxidant side is similar: flavonoids from plum fruit showed strong radical-scavenging activity in test tubes. None of it supports "plum tea cures fatigue".
 
-I drink it because a warm sour drink in winter helps me cut back on coffee, not because I expect a pharmacological effect. Three cautions are worth keeping.
+The reason to drink it is a warm sour drink in winter that helps cut back on coffee, not a pharmacological effect. Three cautions are worth keeping.
 
 - **Sensitive stomachs**: a strong cup on an empty stomach can sting. Drink it after a meal or dilute it further.
 - **Teeth**: sipping an acidic drink all afternoon erodes enamel. Use a straw and rinse with water afterwards.
 - **Blood sugar**: the volume of syrup is the whole story. One tablespoon (5 g sugar) and a 1:4 glass (20–23 g) are not the same drink.
 
-## 6. Six months from jar to cup: the order I actually follow
+## 6. Six months from jar to cup: the order to follow
 
-I have ruined batches, so the sequence is now fairly fixed.
+The sequence matters more than any single ingredient.
 
 1. **Buy yellow plums.** If only green ones are available, leave them somewhere cool for seven days. That single step cuts the compounds by about 70%.
 2. **Pull the stems.** A needle or toothpick works; leftovers taste bitter. Five kilos takes half an hour.
 3. **Stone the fruit.** Push each stone out with a stoner and set aside any fruit that burst — bruised flesh releases water and gives mould a route in.
-4. **Dry the fruit completely.** Two to three hours on a rack. One drop of water is enough to start a white bloom on the surface. I lost a jar in my first year to exactly that.
+4. **Dry the fruit completely.** Two to three hours on a rack. One drop of water is enough to start a white bloom on the surface, and a missed step means losing a whole jar.
 5. **Layer 1:1 with sugar and cover the top with sugar.** No fruit should be exposed.
 6. **Leave the lid loose for the first month and vent the gas weekly.** Stir so the sugar dissolves evenly; the volume drops as it liquefies.
-7. **Strain the fruit after 3–4 months and age the liquid somewhere cool for at least 6 months.** Mine goes down in June; by December it has passed six months and is ready.
+7. **Strain the fruit after 3–4 months and age the liquid somewhere cool for at least 6 months.** Put down in June, the syrup has passed six months by December and is ready.
 
 Store the syrup in glass in the body of the fridge, not the door where the temperature swings. A thin white film and a fuzzy mould are different things — if it is fuzzy, or smells sharp, throw the jar out rather than skimming it.
 
-## 7. Three questions I get about plum syrup
+## 7. Three questions that come up about plum syrup
 
 **Can I drink plum syrup every day?**  
 The syrup matters less than the dose. At 5 g of sugar per tablespoon, one or two tablespoons a day is 10–20% of the WHO guideline. Two glasses diluted 1:4 is 40–46 g, which nearly fills the day. If you are managing blood sugar, measure the syrup instead of pouring it.
