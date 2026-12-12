@@ -223,7 +223,12 @@ body {
   box-shadow: 0 4px 16px rgba(0,0,0,0.06);
 }
 
-.post-content img + em {
+.post-content picture {
+  display: block;
+}
+
+.post-content img + em,
+.post-content picture + em {
   display: block;
   text-align: center;
   font-size: 0.85rem;
