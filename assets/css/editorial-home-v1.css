@@ -172,6 +172,8 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
 
 /* Compose in rows to reserve whitespace even at the widest rotation. */
 .editorial-home__gallery--shuffled {
+  --key-size:min(73%,180px);
+  --card-area-match:1.475;
   --scatter-x:clamp(5px,2.5vw,32px);
   --scatter-y:clamp(4px,1.5vw,15px);
   display:grid;
@@ -197,8 +199,9 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   width:min(77%,620px);
   --scatter-x:clamp(7px,7vw,86px);
 }
-.editorial-home__gallery--shuffled .editorial-home__stay { width:min(73%,180px); }
-.editorial-home__gallery--shuffled .editorial-home__payment { width:min(86%,265px); }
+.editorial-home__gallery--shuffled .editorial-home__stay { width:var(--key-size); }
+/* Opaque artwork areas match when the wider card uses this width ratio. */
+.editorial-home__gallery--shuffled .editorial-home__payment { width:calc(var(--key-size) * var(--card-area-match)); }
 .editorial-home__gallery--shuffled .editorial-home__piece .editorial-home__art {
   width:100%; transform:rotate(var(--piece-turn));
 }
@@ -207,17 +210,16 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
     transform:translate(calc(var(--piece-x) * var(--scatter-x)),calc(var(--piece-y) * var(--scatter-y) - 4px));
   }
 }
-@media (max-width:540px) {
+@media (max-width:760px) {
   .editorial-home__gallery--shuffled {
+    --key-size:min(77%,clamp(128px,23vw,160px));
     --scatter-x:clamp(4px,1.2vw,6px);
     --scatter-y:clamp(4px,1.5vw,8px);
-    column-gap:clamp(25px,7.3vw,39px);
-    row-gap:clamp(70px,calc(45px + 7.5vw + 2svh),100px);
+    column-gap:clamp(38px,10vw,63px);
+    row-gap:clamp(70px,calc(45px + 8.8vw + 2svh),120px);
     align-content:center;
     min-height:min(660px,calc(100svh - 124px));
-    padding:36px clamp(5px,2.2vw,12px) 33px;
+    padding:36px clamp(17px,6.2vw,42px) 33px;
   }
   .editorial-home__gallery--shuffled .editorial-home__flight { width:88%; --scatter-x:clamp(5px,2vw,10px); }
-  .editorial-home__gallery--shuffled .editorial-home__stay { width:min(77%,128px); }
-  .editorial-home__gallery--shuffled .editorial-home__payment { width:min(94%,188px); }
 }
