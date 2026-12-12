@@ -119,14 +119,19 @@
   function section(id, title, rows, empty) {
     const grid = Air.el("div", { class: "air-result-grid" });
     const directions = new Set(rows.map(r => `${r.origin}-${r.destination}`)).size;
-    const box = Air.el("section", { class: "air-today-group", id }, [
-      Air.el("div", { class: "air-results-head" }, [
-        Air.el("h2", { text: title }),
-        Air.el("p", { class: "air-results-summary", text: `${directions}개 방향 · 노선·월 ${rows.length}건` })
-      ])
+    const body = Air.el("div", { class: "air-today-group__body" });
+    const box = Air.el("details", { class: "air-today-group", id, name: "air-today-groups" }, [
+      Air.el("summary", { class: "air-today-group__summary" }, [
+        Air.el("div", { class: "air-today-group__heading" }, [
+          Air.el("h2", { text: title }),
+          Air.el("span", { class: "air-results-summary", text: `${directions}개 방향 · 노선·월 ${rows.length}건` })
+        ]),
+        Air.el("span", { class: "air-today-group__chevron", "aria-hidden": "true" })
+      ]),
+      body
     ]);
     if (!rows.length) {
-      box.append(Air.emptyState(empty, "완료된 확인 기록이 들어오면 여기에 표시됩니다."));
+      body.append(Air.emptyState(empty, "완료된 확인 기록이 들어오면 여기에 표시됩니다."));
       return box;
     }
     let next = 0;
@@ -139,22 +144,38 @@
       more.textContent = `더 보기 (남은 ${rows.length - next}건)`;
     }
     more.addEventListener("click", append);
-    box.append(grid, Air.el("div", { class: "air-actions" }, [more]));
+    body.append(grid, Air.el("div", { class: "air-actions" }, [more]));
     append();
     return box;
   }
 
   function bindSectionNavigation(root) {
     const links = Array.from(root.querySelectorAll(".air-today-subnav a"));
+    const groups = Array.from(root.querySelectorAll("details.air-today-group"));
     function syncSelection() {
-      const selected = links.find(link => link.hash === window.location.hash) || links[0];
       links.forEach(link => {
-        if (link === selected) link.setAttribute("aria-current", "location");
+        const group = groups.find(panel => "#" + panel.id === link.hash);
+        if (group && group.open) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
     }
-    window.addEventListener("hashchange", syncSelection);
-    syncSelection();
+    function reveal(hash) {
+      const group = groups.find(panel => "#" + panel.id === hash) || groups[0];
+      if (!group) return null;
+      groups.forEach(panel => { panel.open = panel === group; });
+      syncSelection();
+      return group;
+    }
+    links.forEach(link => link.addEventListener("click", event => {
+      if (!event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) reveal(link.hash);
+    }));
+    groups.forEach(panel => panel.addEventListener("toggle", syncSelection));
+    window.addEventListener("hashchange", () => {
+      const hash = window.location.hash;
+      if (!hash || groups.some(panel => "#" + panel.id === hash)) reveal(hash);
+    });
+    const initial = reveal(window.location.hash);
+    if (initial && "#" + initial.id === window.location.hash) initial.scrollIntoView();
   }
 
   async function init() {

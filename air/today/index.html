@@ -12,8 +12,22 @@
 <script src="/air/assets/app.js?v=33-unified-logo" defer></script>
 <script src="/air/assets/award.js?v=8" defer></script>
 <script src="/air/assets/month-calendar.js?v=1" defer></script>
-<script src="/air/assets/view-today.js?v=8" defer></script>
-<style>.air-today-group + .air-today-group { margin-block-start: clamp(28px, 4vw, 44px); }</style>
+<script src="/air/assets/view-today.js?v=9" defer></script>
+<style>
+.air-today-group { overflow: clip; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.air-today-group + .air-today-group { margin-block-start: 12px; }
+.air-today-group__summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px clamp(12px, 3vw, 20px); list-style: none; cursor: pointer; color: var(--navy); }
+.air-today-group__summary::-webkit-details-marker { display: none; }
+.air-today-group__summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
+.air-today-group__summary:hover, .air-today-group[open] > .air-today-group__summary { background: var(--blue-50); color: var(--blue-700); }
+.air-today-group__heading { min-width: 0; }
+.air-today-group__heading h2 { margin: 0; font-size: clamp(15px, 3.8vw, 19px); }
+.air-today-group__heading .air-results-summary { display: block; margin-top: 3px; }
+.air-today-group__chevron { flex: 0 0 auto; width: 9px; height: 9px; margin-inline: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.air-today-group[open] .air-today-group__chevron { transform: rotate(225deg); }
+.air-today-group__body { padding: clamp(8px, 2vw, 16px); }
+.air-today-group .air-result-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+</style>
 <script src="/assets/analytics.js?v=1"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
