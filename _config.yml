@@ -1,6 +1,8 @@
 ---
-title: "DailyFoodFighter - Evidence-Based Food Nutrition Science Guide"
-description: "Daily scientific nutrition analysis, bioavailability kinetics, and health benefits of natural foods."
+# 2026-12-13 사이트 이름을 홈·구조화 데이터(Organization name)와 같은 Everyday.zip으로 맞춘다.
+# 페이지 제목이 없을 때의 기본값과 /feed.xml 채널 이름에 쓰인다.
+title: "Everyday.zip — 생활 도구와 영양학 블로그"
+description: "항공 마일리지·호텔 포인트·카드 혜택 비교, 생활 계산기, 맛집·숙소 지도, 정부지원금 검색, 식재료 영양학 블로그를 모은 생활 정보 사이트입니다."
 baseurl: ""
 url: "https://dailyfoodfighter.com"
 lang: "ko"
