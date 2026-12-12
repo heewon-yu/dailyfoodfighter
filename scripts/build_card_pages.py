@@ -218,6 +218,12 @@ def related_nav(current: str) -> str:
     return f'<nav class="src-list" aria-label="카드 혜택 주제별 비교">{"".join(links)}</nav>'
 
 
+def examples_section(examples: list[tuple[str, str]]) -> str:
+    """주제와 이어지는 사례 설명 페이지 링크 (고아 페이지 방지, 2026-12-12)."""
+    items = "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label in examples)
+    return f'<section class="topic-guide"><h2>사례로 보는 계산</h2><ul>{items}</ul></section>'
+
+
 def sources_section(cards: list[dict], extra: str = "") -> str:
     def source_link(card: dict) -> str:
         if not card.get("detailUrl"):
@@ -437,6 +443,8 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
     body_parts.append(faq_html(faqs))
     if slug in AIR_LINK_TOPICS:
         body_parts.append(AIR_LINK_SECTION)
+    if cfg.get("examples"):
+        body_parts.append(examples_section(cfg["examples"]))
     body_parts.append(f'<section class="topic-guide"><h2>다른 신용카드 비교 페이지</h2>{related_nav(slug)}</section>')
     share_prompt = f"{cfg['label']} 순위, 지인에게 공유해 보세요"
 
