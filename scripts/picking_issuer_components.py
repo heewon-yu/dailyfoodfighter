@@ -67,8 +67,8 @@ ISSUER_NO_GENERAL = {
         note="Visa/국내전용 신용형 8천원. 버스·지하철 및 지정 생활서비스 할인형이며 KB Pay 추가 할인도 그 생활서비스에만 적용합니다. 일반 결제 공통 할인·적립은 없고 정부 K-패스 환급은 카드 혜택 계산에서 제외합니다."),
 
     "KB NEED Pay 카드": dict(issuer="KB국민카드",fee=19000,prior="지정 할인 40만원",
-        url="https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=09800",
-        note="실물 Mastercard/국내전용 1만9천원(모바일 단독 1만3천원). 선택 간편결제·지정 구독/멤버십·온라인 패션몰 할인형으로, 일반 결제 공통 적립이나 할인은 없습니다."),
+        url="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09800&mainCC=a",
+        note="실물 Mastercard/국내전용 1만9천원(모바일 단독 1만3천원). 국내 일반 할인 없음. 해외겸용 적격 해외 2%는 실적·한도 없음. 간편결제 택1과 지정 구독·패션 및 건당 2만원 이상 해외 추가 할인은 별도입니다."),
     "KB YOU Prime 카드": dict(issuer="KB국민카드",fee=30000,prior="지정 할인 40만원",
         url="https://card.kbcard.com/cards/products/credit-cards/kb-you-prime-card",
         note="실물카드 3만원. 일상팩 또는 가족팩 선택 및 지정 결제만 청구할인합니다. 해외 수수료 면제는 일반 결제 할인·적립과 구분하며 월 피킹률에서는 제외합니다."),

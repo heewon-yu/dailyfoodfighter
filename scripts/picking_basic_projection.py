@@ -127,6 +127,8 @@ def project(card):
         if rule and rule["id"] == "woori-all-premium-103188":
             card["benefits"] = ["국내 기본 적립 · 적립 대상 월 청구 합계 3,000원당 1 ALL 포인트, 소수점 버림"]
     card["reviewOnly"] = not bool(card["cats"] or card["components"] or card.get("condCats"))
+    if card.get("confCats") and card["benefitStatus"] == "verified_no_base":
+        card["benefitStatus"] = "verified_base"
     card["basicStatus"] = "no_base" if card["benefitStatus"] == "verified_no_base" else (
         "unavailable" if card["reviewOnly"] else "modeled")
     return card

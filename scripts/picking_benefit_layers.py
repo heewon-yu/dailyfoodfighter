@@ -42,6 +42,10 @@ def cat(rate, cap=None, group=None, group_cap=None, basis="", unlimited=None, st
 
 NOTE_NO_COND = "전월실적 충족 가정 · 업종 합계에 그대로 적용되는 기본 혜택(지정 가맹점·건당 조건 없음)"
 
+# Direct recurring payments and excluded bills/transit cannot be inferred as KB Pay.
+KB_PAY_KEYS = ["cafe", "cvs", "dining", "delivery", "online", "mart", "dept", "fuel", "general"]
+
+
 LAYERS = {
     # ── 현대카드 ────────────────────────────────────────────────────────────
     "알파벳카드S": {
@@ -538,15 +542,20 @@ LAYERS = {
         },
     },
     "KB NEED Pay 카드": {
-        "tags": ["간편결제 택1", "건당 한도", "전월 40/80만"],
-        "summary": "KB Pay 15%·타 페이 10%·구독 30%·해외 2%",
+        "checkedOn": "2026-12-12",
+        "tags": ["해외겸용", "간편결제 택1", "최대 전월 80만원"],
+        "summary": "해외 기본 2% + 건당 2만원↑ 10%(월 3천) · KB Pay 최대 15%(월 3만) · 지정 구독·패션 별도",
+        "confirmed": {"overseas": cat(2, unlimited=True, basis="해외겸용 적격 해외 온·오프라인 2%, 실적·한도 없음")},
         "conditional": {
-            "general": cat(10, group="needpay", group_cap=10000, basis="선택 간편결제 10~15%(건당 2~3천)"),
-            "online": cat(10, group="needpay", group_cap=10000, basis="간편결제 온라인 10~15%"),
-            "subscription": cat(30, cap=5000, basis="디지털콘텐츠·멤버십 30%(건당 3천)"),
-            "dept": cat(5, cap=5000, basis="온라인 패션몰 5%"),
-            "overseas": cat(10, cap=3000, basis="AI구독·인앱·해외 10%(월 3천)"),
+            "subscription": cat(30, cap=5000, basis="지정 디지털 콘텐츠·멤버십 공식 정기결제 · 건당 할인 3천원"),
+            "online": cat(5, cap=5000, basis="지정 온라인 패션몰 공식 웹·앱 KB Pay · KB Pay 선택 할인과 중복"),
+            "overseas": cat(10, cap=3000, stacking=True, minimum_spend=20000,
+                            basis="건당 2만원 이상 해외 10% · AI/인앱과 공유 월 3천원, 해외 기본 2%와 중복"),
         },
+        "maximumAddons": [
+            dict(keys=KB_PAY_KEYS, rate=15, cap=30000, label="국내 KB Pay 선택 할인",
+                 basis="4개 Pay 중 KB Pay 선택 · 전월 80만원 이상 월 3만원, 건당 3천원"),
+        ],
     },
     "KB YOU Prime 카드": {
         "tags": ["일상팩/가족팩 택1", "KB Pay 결제", "3구간 5~10천"],
@@ -564,16 +573,21 @@ LAYERS = {
         },
     },
     "KB YOU Wish 카드": {
-        "tags": ["전월 40만↑", "KB Pay 결제", "영역별 5천"],
-        "summary": "KB Pay·음식점 10%·통신/OTT 30% · 영역별 5천",
+        "checkedOn": "2026-12-12",
+        "tags": ["전월 40만↑", "KB Pay 중복", "배달팩 기준"],
+        "summary": "KB Pay·음식점 10% 중복 가능 · 통신 10%/OTT 30% 공유 · 배달팩 5%",
         "conditional": {
-            "general": cat(10, group="wish-pay", group_cap=5000, basis="KB Pay 국내 10%(건당 2,500)"),
-            "dining": cat(10, group="wish-food", group_cap=5000, basis="음식점 10%"),
-            "cvs": cat(10, group="wish-food", group_cap=5000, basis="GS25·CU 오프라인 10%"),
-            "telecom": cat(10, group="wish-tel", group_cap=5000, basis="통신 10%+OTT 30% 통합"),
-            "subscription": cat(30, group="wish-tel", group_cap=5000, basis="OTT 정기결제 30%"),
-            "delivery": cat(5, group="wish-pick", group_cap=5000, basis="위시 픽: 배달·커피 5%"),
+            "dining": cat(10, group="wish-food", group_cap=5000, basis="대상 음식점 10% · 건당 2,500원"),
+            "cvs": cat(10, group="wish-food", group_cap=5000, basis="GS25·CU 오프라인 10% · 건당 2,500원"),
+            "telecom": cat(10, group="wish-tel", group_cap=5000, basis="이동통신 자동납부 10% · 건당 2,500원"),
+            "subscription": cat(30, group="wish-tel", group_cap=5000, basis="지정 OTT 공식 정기결제 30% · 건당 2,500원"),
+            "delivery": cat(5, group="wish-pick", group_cap=5000, basis="배달팩: 지정 배달앱 5% · 카페와 공유"),
+            "cafe": cat(5, group="wish-pick", group_cap=5000, basis="배달팩: 적격 커피·음료 5% · 배달과 공유"),
         },
+        "maximumAddons": [
+            dict(keys=KB_PAY_KEYS, rate=10, cap=5000, label="국내 KB Pay 할인",
+                 basis="대상 국내 KB Pay 10% · 건당 2,500원 · 적격 음식점·위시 픽 등과 중복"),
+        ],
     },
     "K-패스카드": {
         "tags": ["모두의카드 표기", "교통 10%", "월 1.5만"],
@@ -599,6 +613,7 @@ LAYERS = {
         },
     },
     "쿠팡 와우카드": {
+        "checkedOn": "2026-12-12",
         "tags": ["쿠팡 대상액 입력", "월 2만/2천"],
         "summary": "쿠팡 2%(월 2만)·그 외 0.2%",
         "conditional": {

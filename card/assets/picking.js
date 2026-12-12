@@ -489,6 +489,14 @@
         maxRows = pointResidual.rows.concat(pointRows);
       }
     }
+    (card.maximumAddons || []).forEach(function (addon) {
+      var spend = addon.keys.reduce(function (sum, k) { return sum + n(spends[k]); }, 0);
+      if (!spend) return;
+      var gain = Math.min(addon.cap, spend * addon.rate / 100);
+      maximum += gain;
+      maxRows = maxRows.concat([{label: addon.label, spend: spend, rate: addon.rate, cap: addon.cap,
+        gain: gain, basis: addon.basis}]);
+    });
     if (card.maximumMileage) {
       var miles = card.maximumMileage;
       var mileSpend = miles.keys.reduce(function(sum, k) { return sum + n(spends[k]); }, 0);

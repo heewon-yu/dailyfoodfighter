@@ -20,6 +20,12 @@ scenarios = [{}, b.EXAMPLE, {"general":100_000,"overseas":1_000_000},
 scenarios += [{c["key"]:amount} for c in b.CATEGORIES for amount in (1, 99_999, 100_000, 10_000_000)]
 scenarios += [{c["key"]:v for c in b.CATEGORIES} for v in (150_000, 1_000_000)]
 scenarios += [{"general": a} for a in (299_999, 300_000, 499_999, 500_000, 699_999, 700_000, 999_999, 1_000_000)]
+scenarios += [
+    {"overseas":19_999}, {"overseas":20_000},
+    {"overseas":100_000,"general":200_000,"online":100_000,"subscription":20_000},
+    {"dining":50_000},
+    {"dining":100_000,"delivery":100_000,"cafe":100_000,"telecom":50_000,"subscription":30_000},
+]
 vectors = []
 for c in cards:
     other_fee = deepcopy(c)
@@ -36,6 +42,15 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# KB official stacking, separated payment channels, and excluded categories.
+check("KB NEED Pay 카드", {"overseas":19_999}, 399.98, 399.98)
+check("KB NEED Pay 카드", {"overseas":20_000}, 400, 2_400)
+check("KB NEED Pay 카드", {"overseas":100_000,"general":200_000,"online":100_000,"subscription":20_000}, 2_000, 45_000)
+check("KB NEED Pay 카드", {"dept":100_000,"tax":100_000,"utility":100_000}, 0, 15_000)
+check("KB YOU Wish 카드", {"dining":50_000}, 0, 10_000)
+check("KB YOU Wish 카드", {"dining":100_000,"delivery":100_000,"cafe":100_000,"telecom":50_000,"subscription":30_000}, 0, 20_000)
+check("KB YOU Wish 카드", {"overseas":100_000,"rent":100_000,"tax":100_000,"transit":100_000}, 0, 0)
+check("쿠팡 와우카드", {"rent":200_000,"utility":100_000,"transit":100_000,"overseas":200_000}, 400, 400)
 # Shinhan official terms: avoid generic spend proxies and test independent/shared caps.
 check("신한카드 처음(ANNIVERSE)", {"overseas":1_000_000,"dining":1_000_000,"telecom":100_000,"subscription":100_000}, 0, 58_000)
 check("신한카드 처음(ANNIVERSE)", {"general":1_000_000,"transit":100_000}, 0, 0)

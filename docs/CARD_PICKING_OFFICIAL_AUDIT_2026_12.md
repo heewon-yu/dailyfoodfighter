@@ -16,13 +16,13 @@
 | KB국민카드 | BeV V카드(스카이패스형) | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306) | 미착수 |
 | KB국민카드 | HERITAGE Smart [대한항공 마일리지형] | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126) | 미착수 |
 | KB국민카드 | K-패스카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09321) | 미착수 |
-| KB국민카드 | KB NEED Pay 카드 | [대조 출발점](https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=09800) | 미착수 |
+| KB국민카드 | KB NEED Pay 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09800&mainCC=a) | 공식 전월 2구간·공유 한도·중복 대조 · 해외 기본 및 KB Pay 정정 |
 | KB국민카드 | KB YOU Prime 카드 | [대조 출발점](https://card.kbcard.com/cards/products/credit-cards/kb-you-prime-card) | 미착수 |
-| KB국민카드 | KB YOU Wish 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09780) | 미착수 |
+| KB국민카드 | KB YOU Wish 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09780) | 공식 베이직·택1·중복 대조 · 월 KB Pay와 배달팩 보강 |
 | KB국민카드 | KB국민 My WE:SH 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09923) | 미착수 |
 | KB국민카드 | WE:SH Travel | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561) | 공식 혜택 대조 · 집계 산식 보강 |
 | KB국민카드 | 굿데이카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061) | 미착수 |
-| KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 미착수 |
+| KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 공식 월 2개 한도·적립 제외 대조 · 상시 산식 유지 |
 | NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 미착수 |
 | NH농협카드 | zgm Easy | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635) | 미착수 |
 | NH농협카드 | zgm 할인카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) | 공식 안내 대조 · 집계 산식 보강(온라인 NH페이 중복 선택 미산정) |
@@ -236,3 +236,11 @@
 - [티머니 Pay & GO 1216792](https://www.shinhancard.com/pconts/html/card/apply/credit/1216792_2207.html): 2017년 모바일 Tmoney 카드와 다른 SKU. 전월 30/50/100만원, 교통 공유 7천/1.2만/1.8만원 및 별도 생활 공유 5천/1만/1.5만원. 안드로이드의 등록 후불 버스·지하철 30%, 티머니GO 등록된 지정 결제 20%(일 1회·건당 할인 2천)는 일반/택시·타 교통액을 임의 대입하지 않음. 지정 생활 5% 중 백화점 월 2건 × 이용액 10만(최대 1만원), 편의점 5건 × 1만(2,500원), 순수 통신 자동이체 2건 × 5만(5천원), 커피 8건 × 1만(4천원), 공유 한도 적용. 직접 결제/등록 앱·단말 조건, 상품권/충전·할인 적용건·포인트·무이자 등 제외. 신규 유예, 별도 K-패스 환급 미합산. 공식 동적 본인 연회비 본문은 이 회차에서 독립 재확정하지 않아 기존 Mastercard 18,000원 유지.
 
 공식 자료 부분 대조 누적 51/118장, 금액 산식 수정 누적 41장. 운영 미반영.
+
+### 2026-12-12 14:00 KST: KB NEED Pay·KB YOU Wish·쿠팡 와우
+
+- [KB NEED Pay 09800](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09800&mainCC=a): 실물 국내/Mastercard 19,000원, 모바일 13,000원. 해외겸용 해외 2%는 전월조건·한도 없음. 건당 2만원 이상 해외에 추가 10%, AI·인앱과 월 3천원 공유(같은 건의 10%는 한 번만, 해외 2%와는 중복). 지정 정기 구독 30% 월 5천원·건당 3천원, 지정 온라인 패션몰 KB Pay 5% 월 5천원은 KB Pay 선택 할인과 중복. 전월 40/80만원의 간편결제 택1: KB Pay 15%, 건당 3천원·월 1.5만/3만원; 네이버/카카오/토스 10%, 건당 2천원·월 1만/2만원. 최대층은 전월 80만원·KB Pay 선택·적격 거래 분산 가정. AI/인앱·멤버십 결제경로는 추정하지 않고 별도 차감/가산하지 않음. 공과금·세금·관리비·상품권/충전·무승인·무이자 등은 할인/실적 제외 범위를 따르며 할인받은 매출은 실적에서도 제외. 신규 유예·전월실적 채워드림은 월 점수 제외.
+- [KB YOU Wish 09780](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09780&mainCC=a): 실물 국내/Mastercard/AMEX 15,000원, 모바일 9,000원. 전월 40만원, 적격 KB Pay 국내 10%, 음식점·지정 오프라인 편의점 10%, 통신 자동납부 10%·지정 OTT 정기결제 30% 공유. 세 한도 각각 월 5천원·건당 2,500원. 공식 Q&A가 KB Pay와 별도 서비스의 동일 거래 중복(대상 음식점 최대 20%)을 명시. 배달팩의 지정 배달·커피 5% 월 공유 5천원만 대표 최대층에 적용. 일상팩(택시·커피·영화), 관리팩(미용·운동·지정 온라인 서점·올리브영), 생일 한도 두 배는 별도 조건 미식별로 기존 16개 월 입력에서 미합산. 상품권/충전·무이자·공과금·관리비·세금·무승인 등 할인 제외, 할인받은 전체 거래금액·교통 등 실적 제외.
+- [쿠팡 와우 09293](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a): 실물 국내/Visa 20,000원, 전월실적 없음. 쿠팡·쿠팡이츠·쿠팡플레이 2% 월 2만원, 그 밖의 적격 국내외 0.2% 월 2천원, 동일 거래 중복 없음. 1쿠팡캐시=1원 사용가(현금가 아님). 상품권/충전·무이자·공과금·세금·관리비·교육비·무승인 등 제외. 조건부층은 온라인 입력 내 대상 거래를 가정하며, 배달/구독 입력 전체를 쿠팡이츠/플레이로 단정하지 않음. 기간제 추가 적립 및 신청 자격은 별도. 상시 비교 산식 유지.
+
+공식 자료 부분 대조 누적 54/118장, 금액 산식 수정 누적 43장. 운영 미반영.

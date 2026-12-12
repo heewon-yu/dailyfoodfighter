@@ -3372,7 +3372,7 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2609,
    "discoveryRank": 26,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-12",
    "officialNote": "상시 기준 쿠팡·쿠팡이츠·쿠팡플레이 2%(월 2만원), 그 밖 0.2%(월 2천원), 실적 없음. 쿠팡 대상액을 직접 입력해야 별도 2%를 계산합니다. 종료일·자격이 있는 이벤트 적립은 미반영합니다.",
    "reviewOnly": false,
    "components": [
@@ -8733,15 +8733,15 @@
    "issuer": "KB국민카드",
    "type": "unclassified",
    "reviewOnly": false,
-   "detailUrl": "https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=09800",
-   "officialNote": "실물 Mastercard/국내전용 1만9천원(모바일 단독 1만3천원). 선택 간편결제·지정 구독/멤버십·온라인 패션몰 할인형으로, 일반 결제 공통 적립이나 할인은 없습니다.",
+   "detailUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09800&mainCC=a",
+   "officialNote": "실물 Mastercard/국내전용 1만9천원(모바일 단독 1만3천원). 국내 일반 할인 없음. 해외겸용 적격 해외 2%는 실적·한도 없음. 간편결제 택1과 지정 구독·패션 및 건당 2만원 이상 해외 추가 할인은 별도입니다.",
    "annualFee": 19000,
    "feeText": "19,000원",
    "preMonth": 0,
    "preMonthText": "지정 할인 40만원",
    "cats": {},
    "benefits": [
-    "실물 Mastercard/국내전용 1만9천원(모바일 단독 1만3천원). 선택 간편결제·지정 구독/멤버십·온라인 패션몰 할인형으로, 일반 결제 공통 적립이나 할인은 없습니다."
+    "실물 Mastercard/국내전용 1만9천원(모바일 단독 1만3천원). 국내 일반 할인 없음. 해외겸용 적격 해외 2%는 실적·한도 없음. 간편결제 택1과 지정 구독·패션 및 건당 2만원 이상 해외 추가 할인은 별도입니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -8755,40 +8755,22 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "benefitStatus": "verified_no_base",
+   "verifiedOn": "2026-12-12",
+   "benefitStatus": "verified_base",
    "condCats": {
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "선택 간편결제 10~15%(건당 2~3천)",
-     "capAssumed": false,
-     "group": "needpay",
-     "groupCap": 10000
-    },
-    "online": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "간편결제 온라인 10~15%",
-     "capAssumed": false,
-     "group": "needpay",
-     "groupCap": 10000
-    },
     "subscription": {
      "rate": 30,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "디지털콘텐츠·멤버십 30%(건당 3천)",
+     "basis": "지정 디지털 콘텐츠·멤버십 공식 정기결제 · 건당 할인 3천원",
      "capAssumed": false,
      "group": null
     },
-    "dept": {
+    "online": {
      "rate": 5,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "온라인 패션몰 5%",
+     "basis": "지정 온라인 패션몰 공식 웹·앱 KB Pay · KB Pay 선택 할인과 중복",
      "capAssumed": false,
      "group": null
     },
@@ -8796,36 +8778,67 @@
      "rate": 10,
      "cap": 3000,
      "assumedCap": null,
-     "basis": "AI구독·인앱·해외 10%(월 3천)",
+     "basis": "건당 2만원 이상 해외 10% · AI/인앱과 공유 월 3천원, 해외 기본 2%와 중복",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "stacking": true,
+     "minimumSpend": 20000
     }
    },
-   "confCats": {},
+   "confCats": {
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "해외겸용 적격 해외 온·오프라인 2%, 실적·한도 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
    "condExcluded": [],
    "conditionTags": [
+    "해외겸용",
     "간편결제 택1",
-    "건당 한도",
-    "전월 40/80만"
+    "최대 전월 80만원"
    ],
-   "conditionSummary": "KB Pay 15%·타 페이 10%·구독 30%·해외 2%",
+   "conditionSummary": "해외 기본 2% + 건당 2만원↑ 10%(월 3천) · KB Pay 최대 15%(월 3만) · 지정 구독·패션 별도",
+   "maximumAddons": [
+    {
+     "keys": [
+      "cafe",
+      "cvs",
+      "dining",
+      "delivery",
+      "online",
+      "mart",
+      "dept",
+      "fuel",
+      "general"
+     ],
+     "rate": 15,
+     "cap": 30000,
+     "label": "국내 KB Pay 선택 할인",
+     "basis": "4개 Pay 중 KB Pay 선택 · 전월 80만원 이상 월 3만원, 건당 3천원"
+    }
+   ],
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
-   "basicStatus": "no_base",
+   "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 14999.999999999998,
+    "conditionalMaxMonthly": 40000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.9933774834437085,
-    "conditionSummary": "KB Pay 15%·타 페이 10%·구독 30%·해외 2%",
-    "conditionGap": 14999.999999999998
+    "conditionalRate": 2.6490066225165565,
+    "conditionSummary": "해외 기본 2% + 건당 2만원↑ 10%(월 3천) · KB Pay 최대 15%(월 3만) · 지정 구독·패션 별도",
+    "conditionGap": 40000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 14999.999999999998,
+   "conditionalMaxMonthly": 40000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.9933774834437085,
-   "conditionGap": 14999.999999999998
+   "conditionalRate": 2.6490066225165565,
+   "conditionGap": 40000.0
   },
   {
    "discoveryRank": 25,
@@ -11268,23 +11281,14 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-12",
    "benefitStatus": "verified_no_base",
    "condCats": {
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "KB Pay 국내 10%(건당 2,500)",
-     "capAssumed": false,
-     "group": "wish-pay",
-     "groupCap": 5000
-    },
     "dining": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "음식점 10%",
+     "basis": "대상 음식점 10% · 건당 2,500원",
      "capAssumed": false,
      "group": "wish-food",
      "groupCap": 5000
@@ -11293,7 +11297,7 @@
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "GS25·CU 오프라인 10%",
+     "basis": "GS25·CU 오프라인 10% · 건당 2,500원",
      "capAssumed": false,
      "group": "wish-food",
      "groupCap": 5000
@@ -11302,7 +11306,7 @@
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "통신 10%+OTT 30% 통합",
+     "basis": "이동통신 자동납부 10% · 건당 2,500원",
      "capAssumed": false,
      "group": "wish-tel",
      "groupCap": 5000
@@ -11311,7 +11315,7 @@
      "rate": 30,
      "cap": null,
      "assumedCap": null,
-     "basis": "OTT 정기결제 30%",
+     "basis": "지정 OTT 공식 정기결제 30% · 건당 2,500원",
      "capAssumed": false,
      "group": "wish-tel",
      "groupCap": 5000
@@ -11320,7 +11324,16 @@
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "위시 픽: 배달·커피 5%",
+     "basis": "배달팩: 지정 배달앱 5% · 카페와 공유",
+     "capAssumed": false,
+     "group": "wish-pick",
+     "groupCap": 5000
+    },
+    "cafe": {
+     "rate": 5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "배달팩: 적격 커피·음료 5% · 배달과 공유",
      "capAssumed": false,
      "group": "wish-pick",
      "groupCap": 5000
@@ -11330,27 +11343,46 @@
    "condExcluded": [],
    "conditionTags": [
     "전월 40만↑",
-    "KB Pay 결제",
-    "영역별 5천"
+    "KB Pay 중복",
+    "배달팩 기준"
    ],
-   "conditionSummary": "KB Pay·음식점 10%·통신/OTT 30% · 영역별 5천",
+   "conditionSummary": "KB Pay·음식점 10% 중복 가능 · 통신 10%/OTT 30% 공유 · 배달팩 5%",
+   "maximumAddons": [
+    {
+     "keys": [
+      "cafe",
+      "cvs",
+      "dining",
+      "delivery",
+      "online",
+      "mart",
+      "dept",
+      "fuel",
+      "general"
+     ],
+     "rate": 10,
+     "cap": 5000,
+     "label": "국내 KB Pay 할인",
+     "basis": "대상 국내 KB Pay 10% · 건당 2,500원 · 적격 음식점·위시 픽 등과 중복"
+    }
+   ],
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 17500.0,
+    "conditionalMaxMonthly": 19500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.1589403973509933,
-    "conditionSummary": "KB Pay·음식점 10%·통신/OTT 30% · 영역별 5천",
-    "conditionGap": 17500.0
+    "conditionalRate": 1.2913907284768211,
+    "conditionSummary": "KB Pay·음식점 10% 중복 가능 · 통신 10%/OTT 30% 공유 · 배달팩 5%",
+    "conditionGap": 19500.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 17500.0,
+   "conditionalMaxMonthly": 19500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.1589403973509933,
-   "conditionGap": 17500.0
+   "conditionalRate": 1.2913907284768211,
+   "conditionGap": 19500.0
   },
   {
    "discoveryRank": 44,
