@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/icons/icon-192.png' | relative_url }}">
   {% if page.portal_editorial %}
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/icons/everyday-zip-relief-192.png' | relative_url }}">
+  <meta name="application-name" content="Everyday.zip">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icons/everyday-zip-relief-180.png' | relative_url }}">
   <meta name="apple-mobile-web-app-title" content="Everyday.zip">
   {% else %}
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/icons/icon-192.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
   {% endif %}
   <title>{% if page.title %}{{ page.title | escape }}{% if page.brand_suffix == false %}{% elsif page.layout == 'post' %} | DFF{% else %} | 쓸모있는 모음.zip{% endif %}{% else %}{{ site.title | escape }}{% endif %}</title>
@@ -271,7 +273,7 @@
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=4">{% endif %}
+  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=5">{% endif %}
   
   <!-- Google Analytics 4 (GA4) + 네이버 애널리틱스 — 실서버 도메인에서만 로드·전송 -->
   {% include analytics.html %}
@@ -282,17 +284,15 @@
   <meta name="google-adsense-account" content="{{ site.adsense_client }}">
   {% endif %}
   <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="manifest" href="/manifest.webmanifest{% if page.portal_editorial %}?v=20261212-2{% endif %}">
   <meta name="theme-color" content="{% if page.portal_editorial %}#ffffff{% else %}#042362{% endif %}">
   {% if page.portal_editorial %}
   <script>
   (function () {
-    var promptEvent;
     var standalone = navigator.standalone === true || ['standalone', 'minimal-ui', 'fullscreen'].some(function (mode) {
       return window.matchMedia('(display-mode: ' + mode + ')').matches;
     });
     if (standalone) {
-      document.documentElement.classList.add('pwa-standalone');
       try {
         if (!sessionStorage.getItem('everyday-launch-seen')) {
           sessionStorage.setItem('everyday-launch-seen', '1');
@@ -300,41 +300,6 @@
         }
       } catch (_) {}
     }
-    window.addEventListener('beforeinstallprompt', function (event) {
-      event.preventDefault();
-      promptEvent = event;
-    });
-    window.addEventListener('appinstalled', function () {
-      promptEvent = null;
-      var button = document.getElementById('home-install');
-      var dialog = document.getElementById('home-install-help');
-      if (button) button.hidden = true;
-      if (dialog && dialog.open) dialog.close();
-    });
-    document.addEventListener('DOMContentLoaded', function () {
-      var button = document.getElementById('home-install');
-      var dialog = document.getElementById('home-install-help');
-      if (standalone || !button || !dialog || !dialog.showModal) return;
-      button.hidden = false;
-      var isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (isAppleMobile) {
-        dialog.querySelector('[data-install-other]').hidden = true;
-        dialog.querySelector('[data-install-ios]').hidden = false;
-      }
-      button.addEventListener('click', async function () {
-        if (promptEvent) {
-          var pending = promptEvent;
-          promptEvent = null;
-          try {
-            var result = await pending.prompt();
-            if (result && result.outcome === 'accepted') button.hidden = true;
-            return;
-          } catch (_) {}
-        }
-        dialog.showModal();
-      });
-    });
   })();
   </script>
   {% endif %}

@@ -117,30 +117,6 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   .editorial-home__stay .editorial-home__art { width:100%; }
 }
 
-/* PWA install lives beside the primary service links. */
-.editorial-home__install {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:none;
-  min-width:44px; min-height:44px; padding:0 11px; margin-inline-start:2px;
-  border:1px solid #dcd6dd; border-radius:999px; color:#352d3a;
-  background:#ffffff83; font-family:inherit;
-  font-size:13px; font-weight:700; white-space:nowrap; cursor:pointer;
-}
-.editorial-home__install[hidden], .pwa-standalone .editorial-home__install { display:none; }
-.editorial-home__install:hover { border-color:#8b7d98; background:#fff; }
-.editorial-home__install:focus-visible,.editorial-home__install-help button:focus-visible { outline:2px solid #584680; outline-offset:3px; }
-.editorial-home__install-help {
-  box-sizing:border-box; width:min(360px,calc(100% - 36px)); padding:22px; border:1px solid var(--line);
-  border-radius:16px; color:var(--ink); background:#fff; box-shadow:0 18px 55px #201e2833;
-}
-.editorial-home__install-help::backdrop { background:#201e2859; }
-.editorial-home__install-help h2 { margin:0 0 10px; font-size:18px; }
-.editorial-home__install-help p { margin:0 0 18px; font-size:14px; line-height:1.65; }
-.editorial-home__install-help form { display:flex; justify-content:flex-end; }
-.editorial-home__install-help button { min-height:44px; padding:0 17px; border:0; border-radius:9px; background:#30283a; color:#fff; font:inherit; cursor:pointer; }
-@media (max-width:540px) {
-  .editorial-home__install { width:44px; padding:0; margin-inline-start:0; }
-  .editorial-home__install span { display:none; }
-}
 @media (max-width:365px) {
   .editorial-home__mast { grid-template-columns:minmax(0,1fr) 48px; }
   .editorial-home__brand { grid-area:1/1; }
