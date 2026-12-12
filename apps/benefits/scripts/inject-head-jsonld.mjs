@@ -74,17 +74,17 @@ const pages = [
           inLanguage: 'ko',
           isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
-          isPartOf: { '@type': 'WebSite', name: '쓸모있는 모음.zip', url: `${SITE}/` },
+          isPartOf: { '@type': 'WebSite', name: 'Everyday.zip', url: `${SITE}/` },
           publisher: {
             '@type': 'Organization',
-            name: '쓸모있는 모음.zip',
+            name: 'Everyday.zip',
             url: `${SITE}/`
           }
         },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '쓸모있는 모음.zip', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 1, name: 'Everyday.zip', item: `${SITE}/` },
             { '@type': 'ListItem', position: 2, name: '혜택찾기', item: `${SITE}/benefits/` }
           ]
         },
@@ -118,10 +118,10 @@ const pages = [
       url: `${SITE}/benefits/privacy/`,
       inLanguage: 'ko',
       isPartOf: { '@type': 'WebApplication', name: '혜택찾기', url: `${SITE}/benefits/` },
-      publisher: { '@type': 'Organization', name: '쓸모있는 모음.zip', url: `${SITE}/` }
+      publisher: { '@type': 'Organization', name: 'Everyday.zip', url: `${SITE}/` }
     },
     required: [
-      '<title>혜택찾기 개인정보 처리 안내 | 쓸모있는 모음.zip</title>',
+      '<title>혜택찾기 개인정보 처리 안내 | Everyday.zip</title>',
       'name="description"',
       'name="robots"',
       'rel="canonical"',

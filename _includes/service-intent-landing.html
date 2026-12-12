@@ -10,8 +10,8 @@
     .intent-deep{margin-top:40px}.intent-deep h2{margin:0 0 10px;font-size:1.36rem;letter-spacing:-.03em;line-height:1.35}.intent-deep p{margin:0 0 12px;color:#3f3f46}.intent-deep p:last-child{margin-bottom:0}.intent-lead{margin:0 0 14px;color:#52525b;font-size:.98rem}.intent-bullets{margin:4px 0 14px;padding-left:1.2rem;color:#3f3f46}.intent-bullets li{margin:.45rem 0}.intent-tablewrap{margin:6px 0 14px;border:1px solid #e4e4e7;border-radius:14px;overflow-x:auto;background:#fff}.intent-table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.6;min-width:520px}.intent-table caption{caption-side:top;padding:12px 15px 0;text-align:left;color:#52525b;font-size:.85rem;font-weight:700}.intent-table th,.intent-table td{padding:10px 15px;border-bottom:1px solid #e4e4e7;text-align:left;vertical-align:top}.intent-table thead th{background:#fafafa;font-weight:800;white-space:nowrap;color:#27272a}.intent-table tbody th{font-weight:700;white-space:nowrap;color:#3f3f46}.intent-table tbody tr:last-child td,.intent-table tbody tr:last-child th{border-bottom:0}.intent-tablenote{margin:0 0 14px;color:#62626b;font-size:.84rem}
     @media(max-width:720px){.intent-landing{padding-inline:16px}.intent-grid{grid-template-columns:1fr}.intent-hero{border-radius:18px}.intent-action{width:100%;text-align:center}.intent-table{font-size:.88rem;min-width:460px}.intent-table th,.intent-table td{padding:9px 11px}}
   </style>
-  <a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
-  <nav class="intent-crumb" aria-label="현재 위치"><a href="/">쓸모있는 모음.zip</a> › <a href="{{ page.service_url }}">{{ landing.service | escape }}</a> › {{ landing.heading | escape }}</nav>
+  <a class="dff-home-back" href="/">← Everyday.zip</a>
+  <nav class="intent-crumb" aria-label="현재 위치"><a href="/">Everyday.zip</a> › <a href="{{ page.service_url }}">{{ landing.service | escape }}</a> › {{ landing.heading | escape }}</nav>
   <header class="intent-hero">
     <p class="intent-eyebrow">{{ landing.eyebrow | escape }}</p>
     <h1>{{ landing.heading | escape }}</h1>
@@ -47,5 +47,5 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_json }}]}</script>
 {% if landing.dataset %}
 {% capture dataset_vars %}{% for v in landing.dataset.variables %}{"@type":"PropertyValue","name":{{ v | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":{{ landing.dataset.name | jsonify }},"description":{{ landing.dataset.description | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"license":"https://dailyfoodfighter.com/privacy/","isAccessibleForFree":true,"inLanguage":"ko","creator":{"@type":"Organization","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/"},"variableMeasured":[{{ dataset_vars }}],"temporalCoverage":"{{ landing.dataset.temporal | default: '2026-11-30/..' }}"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":{{ landing.dataset.name | jsonify }},"description":{{ landing.dataset.description | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"license":"https://dailyfoodfighter.com/privacy/","isAccessibleForFree":true,"inLanguage":"ko","creator":{"@type":"Organization","name":"Everyday.zip","url":"https://dailyfoodfighter.com/"},"variableMeasured":[{{ dataset_vars }}],"temporalCoverage":"{{ landing.dataset.temporal | default: '2026-11-30/..' }}"}</script>
 {% endif %}

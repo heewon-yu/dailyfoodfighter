@@ -533,7 +533,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><div><a class="site-brand" href={base + '/'}><span class="brand-mark"><Leaf size={20}/></span><span>혜택찾기<span class="brand-dot">.</span></span></a><p>좋은 정보를 더 쉽게, 필요한 혜택을 더 가까이.</p></div><div class="footer-links"><a href={base + '/privacy/'}>개인정보 처리방침 (초안)</a><a href="#results">혜택 탐색</a><a href="/about/">사이트 소개</a><a href="/editorial-policy/">콘텐츠 작성 원칙</a><a href="/contact/">문의·오류 제보</a><a href="/privacy/">쓸모있는 모음.zip 개인정보처리방침</a><button onclick={()=>profileOpen=true}>내 정보 관리</button></div></div><div class="container footer-bottom">정부·공공기관 공식 운영 서비스가 아닙니다. 정보의 정확성과 최종 자격은 해당 기관의 최신 공고를 확인하세요. © 2026 혜택찾기</div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="site-brand" href={base + '/'}><span class="brand-mark"><Leaf size={20}/></span><span>혜택찾기<span class="brand-dot">.</span></span></a><p>좋은 정보를 더 쉽게, 필요한 혜택을 더 가까이.</p></div><div class="footer-links"><a href={base + '/privacy/'}>개인정보 처리방침 (초안)</a><a href="#results">혜택 탐색</a><a href="/about/">사이트 소개</a><a href="/editorial-policy/">콘텐츠 작성 원칙</a><a href="/contact/">문의·오류 제보</a><a href="/privacy/">Everyday.zip 개인정보처리방침</a><button onclick={()=>profileOpen=true}>내 정보 관리</button></div></div><div class="container footer-bottom">정부·공공기관 공식 운영 서비스가 아닙니다. 정보의 정확성과 최종 자격은 해당 기관의 최신 공고를 확인하세요. © 2026 혜택찾기</div></footer>
 </div>
 
 {#if profileOpen}

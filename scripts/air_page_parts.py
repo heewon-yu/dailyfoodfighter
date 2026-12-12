@@ -70,7 +70,7 @@ CROSS_LINKS = (
 SITE_FOOTER = (
     '<footer class="air-sitefoot">\n'
     f'  <p>마일지도: {_links(AIR_LINKS)}</p>\n'
-    f'  <p><strong>쓸모있는 모음.zip</strong> · {_links(SITE_LINKS)}</p>\n'
+    f'  <p><strong>Everyday.zip</strong> · {_links(SITE_LINKS)}</p>\n'
     f'  <p>{DISCLAIMER}</p>\n'
     '</footer>'
 )

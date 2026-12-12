@@ -1,4 +1,4 @@
-/* 쓸모있는 모음.zip — 결과 페이지 공유 바 (2026-12-04)
+/* Everyday.zip — 결과 페이지 공유 바 (2026-12-04)
  * 사용: 페이지에 <div class="dff-share" data-dff-share="문구"></div> 를 두고 이 스크립트를 한 번 불러온다.
  * - Web Share API(navigator.share)를 지원하면 '공유하기', 항상 '링크 복사'를 붙인다.
  * - 링크 복사는 클립보드 API 실패 시 execCommand로 한 번 더 시도한다.

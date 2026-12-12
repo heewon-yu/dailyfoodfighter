@@ -784,7 +784,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     breadcrumb = {
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "쓸모있는 모음.zip", "item": f"{ORIGIN}/"},
+            {"@type": "ListItem", "position": 1, "name": "Everyday.zip", "item": f"{ORIGIN}/"},
             {"@type": "ListItem", "position": 2, "name": "마일지도", "item": f"{ORIGIN}/air/"},
             {"@type": "ListItem", "position": 3, "name": "노선별 보너스 좌석", "item": f"{ORIGIN}/air/route/"},
             {"@type": "ListItem", "position": 4, "name": f"{route_name} 보너스 좌석", "item": url},
@@ -814,7 +814,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         "publisher": {
             "@type": "Organization",
             "@id": f"{ORIGIN}/#organization",
-            "name": "쓸모있는 모음.zip",
+            "name": "Everyday.zip",
             "url": f"{ORIGIN}/",
         },
         "about": {
@@ -848,7 +848,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
 
     body = f"""<body data-air-page="route-detail">
 <main id="air-main" class="air-main">
-  <a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
+  <a class="dff-home-back" href="/">← Everyday.zip</a>
   <nav class="route-breadcrumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/air/">마일지도</a> › <a href="/air/route/">노선별 보너스 좌석</a> › <span aria-current="page">{esc(route_name)}</span></nav>
 
   <div class="air-page-head">

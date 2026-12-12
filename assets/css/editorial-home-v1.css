@@ -160,3 +160,12 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
 @media (max-width:540px) {
   .editorial-home__payment { width:clamp(123px,51%,195px); left:8%; }
 }
+
+/* Use the installed app's sculpted zipper for the mobile home link. */
+@media (max-width:760px) {
+  .editorial-home__brand > svg { display:none; }
+  .editorial-home__brand::before {
+    content:""; display:block; flex:none; width:32px; height:32px; border-radius:9px;
+    background:#fff url("/assets/icons/everyday-zip-relief-192.png") center / 146% no-repeat;
+  }
+}

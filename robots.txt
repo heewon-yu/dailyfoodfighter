@@ -2,7 +2,7 @@
 permalink: /robots.txt
 layout: null
 ---
-# 쓸모있는 모음.zip — https://dailyfoodfighter.com
+# Everyday.zip — https://dailyfoodfighter.com
 # 정책 기준일: 2026-12-05 (KST). 아래 4개 공식 문서를 직접 확인하고 토큰을 적었다.
 #   Google AI 최적화  https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 #   OpenAI 크롤러     https://developers.openai.com/api/docs/bots

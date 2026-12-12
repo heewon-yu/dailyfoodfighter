@@ -2,21 +2,21 @@
   import { base } from '$app/paths';
 </script>
 <svelte:head>
-  <title>혜택찾기 개인정보 처리 안내 | 쓸모있는 모음.zip</title>
+  <title>혜택찾기 개인정보 처리 안내 | Everyday.zip</title>
   <meta name="description" content="혜택찾기(정부지원금·복지 혜택 검색)에서 내 조건 설정 값이 어떻게 저장되고 처리되는지, 계정 없이 브라우저 저장소만 쓰는 구조와 삭제 방법, 호스팅·방문 분석·광고 처리 기준을 안내합니다."/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://dailyfoodfighter.com/benefits/privacy/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="ko_KR"/>
-  <meta property="og:site_name" content="쓸모있는 모음.zip"/>
+  <meta property="og:site_name" content="Everyday.zip"/>
   <meta property="og:url" content="https://dailyfoodfighter.com/benefits/privacy/"/>
-  <meta property="og:title" content="혜택찾기 개인정보 처리 안내 | 쓸모있는 모음.zip"/>
+  <meta property="og:title" content="혜택찾기 개인정보 처리 안내 | Everyday.zip"/>
   <meta property="og:description" content="혜택찾기에서 조건 설정 값이 어떻게 저장되고 처리되는지 안내합니다."/>
   <meta property="og:image" content="https://dailyfoodfighter.com/benefits/og-benefits-20261119.jpg"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="혜택찾기 개인정보 처리 안내 | 쓸모있는 모음.zip"/>
+  <meta name="twitter:title" content="혜택찾기 개인정보 처리 안내 | Everyday.zip"/>
   <meta name="twitter:description" content="혜택찾기에서 조건 설정 값이 어떻게 저장되고 처리되는지 안내합니다."/>
   <meta name="twitter:image" content="https://dailyfoodfighter.com/benefits/og-benefits-20261119.jpg"/>
 </svelte:head>
@@ -27,11 +27,11 @@
       <h1>개인정보 처리방침</h1>
       <p class="legal-sub">작성일: 2026년 11월 19일 · 시행일: 2026년 12월 1일</p>
       <ul class="legal-meta">
-        <li><strong>운영자</strong> 쓸모있는 모음.zip (운영자 유희원)</li>
+        <li><strong>운영자</strong> Everyday.zip (운영자 유희원)</li>
         <li><strong>문의처</strong> <a href="mailto:leemovie89@gmail.com">leemovie89@gmail.com</a></li>
         <li><strong>적용 대상</strong> 혜택찾기(/benefits/) 정부지원금·복지 혜택 검색</li>
       </ul>
-      <p class="legal-emphasis">이 방침은 쓸모있는 모음.zip이 운영하는 혜택찾기 화면에 적용됩니다. 블로그·지도·계산기·마일지도·게임까지 사이트 전체에 공통 적용되는 기준과 쿠키·광고 설정 방법은 <a href="/privacy/">전체 개인정보처리방침</a>에서 함께 확인할 수 있습니다.</p>
+      <p class="legal-emphasis">이 방침은 Everyday.zip이 운영하는 혜택찾기 화면에 적용됩니다. 블로그·지도·계산기·마일지도·게임까지 사이트 전체에 공통 적용되는 기준과 쿠키·광고 설정 방법은 <a href="/privacy/">전체 개인정보처리방침</a>에서 함께 확인할 수 있습니다.</p>
       <h2>1. 맞춤 조건의 처리</h2>
       <p>브라우저에서 입력한 지역, 출생연도, 가구원 수, 자녀 수 및 자녀 출생연도, 임신·출산 예정 여부, 혼인 상태, 주거 형태, 취업 상태, 중위소득 비율, 사업 시작일과 매출 등의 맞춤 조건은 사용자 브라우저의 로컬 저장소에 보관됩니다. 이 맞춤 조건은 공고 수집기·Ollama·데이터베이스로 전송하지 않습니다. 서버에서는 개인 조건이 아닌 공고 검색어와 공개 분류 필터만 사용하며, 회원가입·로그인 계정을 만들지 않아 이름·주민등록번호·전화번호를 받지 않습니다.</p>
       <h2>2. 브라우저에 저장되는 정보와 삭제</h2>
@@ -43,7 +43,7 @@
       <h2>5. 이용자 권리 및 문의</h2>
       <p>이용자는 자신과 관련된 정보의 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. 혜택찾기가 직접 보관하는 정보는 문의 기록 정도이고 맞춤 조건은 이용자 기기에만 있으므로, 요청은 아래 문의처로 보내 주시면 확인 후 처리합니다. 개인정보 침해 상담이 필요하면 개인정보침해신고센터(국번 없이 118)에 문의할 수 있습니다.</p>
       <ul class="legal-contact">
-        <li>운영자: 쓸모있는 모음.zip (운영자 유희원)</li>
+        <li>운영자: Everyday.zip (운영자 유희원)</li>
         <li>이메일: <a href="mailto:leemovie89@gmail.com">leemovie89@gmail.com</a></li>
         <li>문의·오류 제보: <a href="/contact/">문의 페이지</a></li>
       </ul>

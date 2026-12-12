@@ -791,12 +791,12 @@ def render(data: dict) -> str:
             "inLanguage": "ko-KR",
             "description": "월 소비 항목을 입력하면 전월실적을 충족했다고 가정해 신용카드 실질 피킹률과 연간 순혜택 순위를 계산합니다.",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isAccessibleForFree": True,
-            "publisher": {"@type": "Organization", "name": "쓸모있는 모음.zip", "url": f"{SITE}/"},
+            "publisher": {"@type": "Organization", "name": "Everyday.zip", "url": f"{SITE}/"},
         },
         {
             "@type": "BreadcrumbList", "@id": f"{URL}#breadcrumb",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "쓸모있는 모음.zip", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 1, "name": "Everyday.zip", "item": f"{SITE}/"},
                 {"@type": "ListItem", "position": 2, "name": "이달의 카드지도", "item": f"{SITE}/card/"},
                 {"@type": "ListItem", "position": 3, "name": "신용카드 피킹률 계산기", "item": URL},
             ],
@@ -819,7 +819,7 @@ def render(data: dict) -> str:
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="쓸모있는 모음.zip">
+<meta property="og:site_name" content="Everyday.zip">
 <meta property="og:title" content="신용카드 피킹률 계산기 | 내 소비로 실질 혜택 TOP 5">
 <meta property="og:description" content="전월실적 충족을 가정해 확정 혜택과 조건부 최대 혜택을 나눈 신용카드 피킹률 계산기. 조건 요약과 확정 혜택순·최대 혜택순 정렬을 제공합니다.">
 <meta property="og:url" content="{URL}">

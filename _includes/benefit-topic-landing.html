@@ -41,8 +41,8 @@
     .bt-notice{margin-top:28px;padding:15px 17px;border-left:4px solid #23573d;border-radius:4px 12px 12px 4px;background:#f2f8f2;color:#3f3f46;font-size:.9rem}
     @media(max-width:600px){.benefit-topic{padding-inline:16px}.bt-hero{border-radius:18px}.bt-hero .bt-cta{width:100%;text-align:center}}
   </style>
-  <a class="dff-home-back" href="/">← 쓸모있는 모음.zip</a>
-  <nav class="bt-crumb" aria-label="현재 위치"><a href="/">쓸모있는 모음.zip</a> › <a href="/benefits/">정부지원금·복지 찾기</a> › {{ t.h1 | escape }}</nav>
+  <a class="dff-home-back" href="/">← Everyday.zip</a>
+  <nav class="bt-crumb" aria-label="현재 위치"><a href="/">Everyday.zip</a> › <a href="/benefits/">정부지원금·복지 찾기</a> › {{ t.h1 | escape }}</nav>
 
   <header class="bt-hero">
     <p class="bt-hero__eyebrow">정부지원금·복지 찾기 · 주제별</p>
@@ -105,6 +105,6 @@
   {% include share-bar.html text="이 지원금 정보, 필요할 사람에게 보내주세요" note="링크를 복사해 가족·지인에게 보내면 같은 조건으로 다시 확인할 수 있습니다." accent="#2c7655" %}
 </article>
 {% capture bt_faq %}{% for faq in t.faqs %}{"@type":"Question","name":{{ faq.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":{{ t.h1 | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/"},"publisher":{"@type":"Organization","name":"쓸모있는 모음.zip","url":"https://dailyfoodfighter.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":{{ t.h1 | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"Everyday.zip","url":"https://dailyfoodfighter.com/"},"publisher":{"@type":"Organization","name":"Everyday.zip","url":"https://dailyfoodfighter.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":{{ page.url | absolute_url | append: '#faq' | jsonify }},"mainEntity":[{{ bt_faq }}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"쓸모있는 모음.zip","item":"https://dailyfoodfighter.com/"},{"@type":"ListItem","position":2,"name":"정부지원금·복지 찾기","item":"https://dailyfoodfighter.com/benefits/"},{"@type":"ListItem","position":3,"name":{{ t.h1 | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Everyday.zip","item":"https://dailyfoodfighter.com/"},{"@type":"ListItem","position":2,"name":"정부지원금·복지 찾기","item":"https://dailyfoodfighter.com/benefits/"},{"@type":"ListItem","position":3,"name":{{ t.h1 | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]}</script>
