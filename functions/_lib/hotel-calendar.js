@@ -32,6 +32,10 @@ export const MAX_RETRY = 3; // failed → 맨 뒷순위 재시도는 최대 3회
 export const REWARD_TYPES = new Set(['standard', 'premium', 'sold_out', 'unknown']);
 export const SOURCE = 'HILTON_CDP';
 
+// Keep the predicate identical in the partial index and indexed reads.
+const REAL_QUEUE_COMPLETION = `status = 'done' AND finished_at IS NOT NULL
+  AND COALESCE(note, '') NOT LIKE 'skipped_fresh%'`;
+
 const DDL = [
   `CREATE TABLE IF NOT EXISTS hotel_calendar_observations (
      hotel_code       TEXT    NOT NULL,
@@ -79,6 +83,17 @@ const DDL = [
      WHERE status IN ('pending', 'processing')`,
   `CREATE INDEX IF NOT EXISTS idx_hotel_refresh_queue_status
      ON hotel_refresh_queue (status, requested_at)`,
+  // Separate indexes for the scoped latest request and the 24-hour counters.
+  `CREATE INDEX IF NOT EXISTS idx_hotel_queue_scope_latest
+     ON hotel_refresh_queue (hotel_code, month, adults, id DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_hotel_queue_scope_checked
+     ON hotel_refresh_queue (hotel_code, month, adults, finished_at DESC)
+     WHERE ${REAL_QUEUE_COMPLETION}`,
+  `CREATE INDEX IF NOT EXISTS idx_hotel_queue_requested
+     ON hotel_refresh_queue (requested_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_hotel_queue_status_finished
+     ON hotel_refresh_queue (status, finished_at)
+     WHERE finished_at IS NOT NULL`,
   `CREATE TABLE IF NOT EXISTS hotel_worker_status (
      worker      TEXT PRIMARY KEY,
      state       TEXT NOT NULL,
@@ -185,18 +200,17 @@ export async function monthFreshness(db, hotel, month, adults, now = Date.now())
     )
     .bind(hotel, month, adults)
     .first();
-  const checked = await db
-    .prepare(
-      `SELECT MAX(finished_at) AS latest
-         FROM hotel_refresh_queue
-        WHERE hotel_code = ? AND month = ? AND adults = ? AND status = 'done'
-          AND COALESCE(note, '') NOT LIKE 'skipped_fresh%'`
-    )
-    .bind(hotel, month, adults)
-    .first();
+  const cutoff = new Date(now - FRESH_HOURS * 3600 * 1000).toISOString();
+  const checked = await latestCompleted(db, hotel, month, adults, cutoff);
+  // Old completions still supply the visible "last checked" timestamp, but only
+  // if neither source gave us a recent value. This is one indexed seek, not a scan.
+  const observedAt = Date.parse(observed?.latest ?? '');
+  const historical = !checked && !(observedAt >= Date.parse(cutoff))
+    ? await latestCompleted(db, hotel, month, adults)
+    : null;
 
   let latest = null;
-  for (const value of [observed && observed.latest, checked && checked.latest]) {
+  for (const value of [observed?.latest, (checked ?? historical)?.latest]) {
     if (!value) continue;
     const at = Date.parse(String(value));
     if (!Number.isFinite(at)) continue;
@@ -216,8 +230,19 @@ export async function monthFreshness(db, hotel, month, adults, now = Date.now())
   };
 }
 
-async function count(db, where, args = []) {
-  const row = await db.prepare(`SELECT COUNT(*) AS n FROM hotel_refresh_queue WHERE ${where}`)
+async function latestCompleted(db, hotel, month, adults, cutoff) {
+  return db.prepare(
+    `SELECT finished_at AS latest
+       FROM hotel_refresh_queue INDEXED BY idx_hotel_queue_scope_checked
+      WHERE hotel_code = ? AND month = ? AND adults = ? AND ${REAL_QUEUE_COMPLETION}
+        ${cutoff ? 'AND finished_at >= ?' : ''}
+      ORDER BY finished_at DESC LIMIT 1`
+  ).bind(hotel, month, adults, ...(cutoff ? [cutoff] : [])).first();
+}
+
+async function count(db, where, args = [], index = null) {
+  const source = index ? "hotel_refresh_queue INDEXED BY " + index : "hotel_refresh_queue";
+  const row = await db.prepare(`SELECT COUNT(*) AS n FROM ${source} WHERE ${where}`)
     .bind(...args)
     .first();
   return row && Number.isFinite(row.n) ? row.n : 0;
@@ -227,11 +252,11 @@ async function count(db, where, args = []) {
 export async function queueCounts(db) {
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const [pending, processing, requested, done24, failed24] = await Promise.all([
-    count(db, `status = 'pending'`),
-    count(db, `status = 'processing'`),
-    count(db, `requested_at >= ?`, [since]),
-    count(db, `status = 'done' AND finished_at >= ?`, [since]),
-    count(db, `status = 'failed' AND finished_at >= ?`, [since])
+    count(db, "status = 'pending'"),
+    count(db, "status = 'processing'"),
+    count(db, "requested_at >= ?", [since], 'idx_hotel_queue_requested'),
+    count(db, "status = 'done' AND finished_at >= ?", [since], 'idx_hotel_queue_status_finished'),
+    count(db, "status = 'failed' AND finished_at >= ?", [since], 'idx_hotel_queue_status_finished')
   ]);
   return {
     pending,

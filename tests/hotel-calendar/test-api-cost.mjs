@@ -32,7 +32,7 @@ assert.equal(payload.hotelCode, 'SELCICI');
 assert.equal(payload.days.length, 31);
 assert.equal(payload.counts.days, 31);
 assert.equal(payload.counts.withCash, 31);
-assert.equal(payload.freshness.fresh_policy, 'rolling_24h');
+assert.equal(payload.freshness.fresh_policy, 'rolling_12h');
 
 // 호텔 1곳·1개월 범위만 읽어야 하며 전체 마스터/달력 스캔으로 커지면 실패한다.
 assert.ok(db.stats.rowsReturned <= 40, `rows returned must stay scoped: ${db.stats.rowsReturned}`);
