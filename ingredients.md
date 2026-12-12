@@ -59,10 +59,10 @@
 - [x] 우엉 (Burdock Root) - 2026-12-04 국문 발행완료
 - [x] 청경채 (Bok Choy) - 2026-12-02 한/영 발행완료
 - [x] 피망 (Pimento) - 2026-12-12 한/영 발행완료
-- [ ] 양상추 (Iceberg Lettuce)
+- [x] 양상추 (Iceberg Lettuce) - 2026-12-13 한/영 발행완료
 - [x] 콜리플라워 (Cauliflower) - 2026-11-25 한/영 발행완료
 - [ ] 죽순 (Bamboo Shoot)
-- [ ] 고사리 (Bracken)
+- [x] 고사리 (Bracken) - 2026-12-13 한/영 발행완료
 - [x] 도라지 (Bellflower Root) - 2026-12-07 한/영 발행완료
 
 ## 🥩 육류·달걀·단백질 (Meat & Protein) - 20종
