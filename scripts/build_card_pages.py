@@ -196,6 +196,18 @@ def schema_block(graph: list[dict]) -> str:
     )
 
 
+# 마일리지·라운지 카드 페이지 → 마일지도 역링크 (2026-12-12).
+# /air/가 이 두 페이지로 링크하는데 반대 방향 링크가 없어, 주제가 가까운 두 서비스를 서로 잇는다.
+AIR_LINK_TOPICS = {"mileage", "lounge"}
+AIR_LINK_SECTION = (
+    '<section class="topic-guide" aria-labelledby="air-link-h"><h2 id="air-link-h">모은 마일리지로 탈 좌석 찾기</h2>'
+    '<p>대한항공 마일리지로 예약할 수 있는 프레스티지·일등석 보너스 좌석은 '
+    '<a href="/air/">마일지도 대한항공 보너스 좌석 조회</a>에서 노선·날짜별로 볼 수 있고, '
+    '필요한 마일은 <a href="/air/mileage/">대한항공 마일리지 공제표</a>에서 확인할 수 있습니다. '
+    '예약이 열리는 시점은 <a href="/air/award-seat-opening/">보너스 좌석 오픈일</a>에 정리했습니다.</p></section>'
+)
+
+
 def related_nav(current: str) -> str:
     links = ['<a href="/card/picking/"><strong>🧮 내 소비 피킹률 계산기</strong></a>']
     for slug, cfg in TOPICS.items():
@@ -423,6 +435,8 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
             + "</section>"
         )
     body_parts.append(faq_html(faqs))
+    if slug in AIR_LINK_TOPICS:
+        body_parts.append(AIR_LINK_SECTION)
     body_parts.append(f'<section class="topic-guide"><h2>다른 신용카드 비교 페이지</h2>{related_nav(slug)}</section>')
     share_prompt = f"{cfg['label']} 순위, 지인에게 공유해 보세요"
 

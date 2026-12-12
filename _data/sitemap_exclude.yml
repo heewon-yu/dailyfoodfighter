@@ -27,3 +27,5 @@
   reason: "스토어 심사용 계정 삭제 안내"
 - url: /benefits/privacy/
   reason: "스토어 심사용 개인정보처리방침"
+- url: /air/today/
+  reason: "오늘 갱신분만 자바스크립트로 그리는 화면(noindex). 같은 정보는 노선·달력 페이지에 정적 HTML로 있음 (2026-12-12)"

@@ -255,7 +255,7 @@ CROSS_LINKS = """<section aria-labelledby="air-cross-tools" style="max-width:112
 </section>"""
 
 FOOTER = CROSS_LINKS + """<footer style="max-width:1120px;margin:36px auto 0;padding:20px 20px 32px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.85">
-  <p style="margin:0 0 6px">마일지도: <a href="/air/">보너스 좌석 검색</a> · <a href="/air/calendar/">달력·노선 지도</a> · <a href="/air/route/">노선 상세·전체 노선</a> · <a href="/air/new/">신규 좌석</a> · <a href="/air/first/">일등석</a> · <a href="/air/mileage/">공제표</a> · <a href="/air/guide/">이용안내</a> · <a href="/cal/miles/">마일 가치 계산기</a></p>
+  <p style="margin:0 0 6px">마일지도: <a href="/air/">보너스 좌석 검색</a> · <a href="/air/calendar/">달력·노선 지도</a> · <a href="/air/route/">노선 상세·전체 노선</a> · <a href="/air/new/">신규 좌석</a> · <a href="/air/first/">일등석</a> · <a href="/air/mileage/">공제표</a> · <a href="/air/guide/">이용안내</a> · <a href="/air/award-seat-opening/">좌석 오픈일</a> · <a href="/cal/miles/">마일 가치 계산기</a></p>
   <p style="margin:0 0 4px"><strong style="color:#0f2340">쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>
   <p style="margin:0">표시되는 보너스 좌석은 수집 시점 기준이며 실제 예약 가능 여부를 보장하지 않습니다. 마일리지·좌석 최종 확인과 예약은 대한항공 공식 사이트에서 하세요.</p>
 </footer>"""
@@ -858,11 +858,13 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         "dateModified": data_modified_date(index),
         "isPartOf": {
             "@type": "WebApplication",
+            "@id": f"{ORIGIN}/air/#app",
             "name": "마일지도",
             "url": f"{ORIGIN}/air/",
         },
         "publisher": {
             "@type": "Organization",
+            "@id": f"{ORIGIN}/#organization",
             "name": "쓸모있는 모음.zip",
             "url": f"{ORIGIN}/",
         },
