@@ -29,7 +29,7 @@
         cabin("일등석", row.first_date, row.first_seen, row.first_combined)
       ]),
       Air.el("div", { class: "flight-card__meta" }, [
-        Air.el("a", { class: "flight-card__link", href: "/air/route/?" + new URLSearchParams(scope), text: "월 전체 보기" }),
+        Air.el("a", { class: "flight-card__link", href: "/air/calendar/?" + new URLSearchParams(scope) + "#air-calendar-slot", text: "월 전체 보기" }),
         Air.liveSeatLink({ ...scope, date }) || Air.el("a", {
           class: "flight-card__link", href: "https://www.koreanair.com/booking/search?bookingType=A",
           target: "_blank", rel: "noopener noreferrer", text: "실시간 좌석 보기 ↗"

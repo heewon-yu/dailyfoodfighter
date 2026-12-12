@@ -14,6 +14,7 @@
     month: "",
     previewMonth: "",
     selectedDate: "",
+    savedScope: "",
     rows: [],
     meta: null,
     mounted: false,
@@ -25,6 +26,10 @@
   let monthSelect;
   let slot;
 
+  function scopeKey(month) {
+    return `${state.origin}-${state.destination}-${month}`;
+  }
+
   function readUrl() {
     const params = Air.params();
     state.origin = (params.get("origin") || "").toUpperCase();
@@ -34,6 +39,9 @@
     const todayMonth = Air.todayKst().slice(0, 7);
     state.month = /^\d{4}-\d{2}$/.test(monthParam) && monthParam >= todayMonth ? monthParam : "";
     state.selectedDate = "";
+    if (location.hash === "#air-calendar-slot" && state.origin && state.destination && state.month) {
+      state.savedScope = scopeKey(state.month);
+    }
   }
 
   function syncUrl() {
@@ -98,6 +106,7 @@
       } else if (!state.destination) {
         $("air-cal-destination-input").focus();
       }
+      state.savedScope = "";
       clearDirty();
       render();
     });
@@ -270,7 +279,11 @@
     });
 
     const head = Air.el("div", { class: "calendar-head" }, [
-      Air.el("h2", { text: `${year}년 ${monthNumber}월` }),
+      Air.el("div", null, [
+        Air.el("h2", { text: `${year}년 ${monthNumber}월` }),
+        Air.el("p", { class: "air-results-summary", text:
+          `${Air.airportShort(state.origin)} ${state.origin} → ${Air.airportShort(state.destination)} ${state.destination}` })
+      ]),
       Air.el("div", { class: "calendar-nav" }, [
         prev,
         Air.el("strong", { text: `${months.length}개 조회 월` }),
@@ -378,7 +391,7 @@
 
     return Air.el("div", null, [
       Air.refreshBar({ origin: state.origin, destination: state.destination,
-        month, rows: state.rows }) || null,
+        month, rows: state.rows, auto: scopeKey(month) !== state.savedScope }) || null,
       head,
       grid,
       legend,
@@ -604,6 +617,14 @@
 
     mountMap();
     render();
+
+    if (state.savedScope) {
+      requestAnimationFrame(() => {
+        const headerHeight = document.querySelector(".air-header")?.getBoundingClientRect().height || 0;
+        slot.style.scrollMarginTop = `${Math.ceil(headerHeight) + 12}px`;
+        slot.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    }
   }
 
   if (document.readyState === "loading") {
