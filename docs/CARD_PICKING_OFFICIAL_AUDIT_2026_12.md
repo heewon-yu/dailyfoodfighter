@@ -85,10 +85,10 @@
 | 우리카드 | 카드의정석2 SHOPPING+ | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html) | 공식 4대 PAY·통합 한도 대조 · 최대 보강, 리터제 주유 분리 |
 | 우리카드 | 카드의정석2 SOLID | [대조 출발점](https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30005371) | 발급/연회비·기본율 대조 · 정확한 상품설명서 제외표 재확인 필요 |
 | 우리카드 | 카드의정석2 SUPER | [대조 출발점](https://m.wooricard.com/ai-data/cardDetail_standard2Super.html) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
-| 하나카드 | JADE Classic | [대조 출발점](https://m.hanacard.co.kr/leaflet/14/14955_UNION_20260825.pdf#page=2) | 미착수 |
-| 하나카드 | JADE First | [대조 출발점](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17850) | 미착수 |
-| 하나카드 | JADE First Centum | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768) | 미착수 |
-| 하나카드 | JADE Prime | [대조 출발점](https://drt.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17766) | 미착수 |
+| 하나카드 | JADE Classic | [공식 상품안내](https://qpay.hanacard.co.kr/JADEINTROM.web?CD_PD_SEQ=17503) | 공식 기본·특별 한도 대조 · 월 산식 보강 |
+| 하나카드 | JADE First | [공식 상품안내](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17850) | 공식 기본·특별 한도 대조 · 월 산식 보강 |
+| 하나카드 | JADE First Centum | [공식 상품안내](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768&cateType=MKCDPD2000M) | 공식 기본·특별 한도 대조 · 월 산식 보강 |
+| 하나카드 | JADE Prime | [공식 상품안내](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17848) | 공식 기본·특별 한도 대조 · 월 산식 보강 |
 | 하나카드 | MOVING카드 ALLDAY모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=4) | 공식 안내 대조 · 집계 산식 보강(일부 거래조건 미산정) |
 | 하나카드 | MOVING카드 GLOBAL모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=8) | 공식 안내 대조 · 집계 산식 보강(일부 거래조건 미산정) |
 | 하나카드 | MOVING카드 LIFE모드 | [대조 출발점](https://m.hanacard.co.kr/leaflet/15/15729_20260608.pdf#page=7) | 공식 안내 대조 · 집계 산식 보강(일부 거래조건 미산정) |
@@ -244,3 +244,12 @@
 - [쿠팡 와우 09293](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a): 실물 국내/Visa 20,000원, 전월실적 없음. 쿠팡·쿠팡이츠·쿠팡플레이 2% 월 2만원, 그 밖의 적격 국내외 0.2% 월 2천원, 동일 거래 중복 없음. 1쿠팡캐시=1원 사용가(현금가 아님). 상품권/충전·무이자·공과금·세금·관리비·교육비·무승인 등 제외. 조건부층은 온라인 입력 내 대상 거래를 가정하며, 배달/구독 입력 전체를 쿠팡이츠/플레이로 단정하지 않음. 기간제 추가 적립 및 신청 자격은 별도. 상시 비교 산식 유지.
 
 공식 자료 부분 대조 누적 54/118장, 금액 산식 수정 누적 43장. 운영 미반영.
+
+
+### 2026-12-12 18:00 KST: 하나 JADE 4장 기본·특별 적립
+
+- [Classic 17503](https://qpay.hanacard.co.kr/JADEINTROM.web?CD_PD_SEQ=17503) · [상품설명서 14955](https://m.hanacard.co.kr/leaflet/14/14955_UNION_20260825.pdf#page=2): Visa/Mastercard 12만원, 국내 11.5만원. 적격 국내외 기본 1%, 무실적·무한도. 전월 50만원 이상 해외 1.5%, 지정 항공·면세·여행 1.5%와 지정 온라인몰·마트·백화점/아울렛·주유 1.2%는 동일 월 10만 하나머니. 공식 자동납부 디지털 콘텐츠 50%(월 1만), 스타벅스 적격 직접 결제 50%(월 5천)는 별도. 지정 택시 50%(월 5천)는 대중교통 입력에 넣지 않음.
+- [Prime 17848](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17848), [First 17850](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17850), [First Centum 17768](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768&cateType=MKCDPD2000M): Visa 본인 각각 30/60/100만원(국내 29.5/59.5/99.5만원). 상세 기본 적립표 기준 국내 1.0% 무한도 또는 전월 200만원 이상 국내 1.5% 월 10만 하나머니(Prime 요약의 '국내외' 표현보다 상세표 우선). 전월 50만원부터 해외·지정 항공·면세·여행 3% 공유 월 5만/10만/20만. Prime의 지정 OTT 자동납부 50%(월 1만) 적용, 택시 50%(월 5천) 미합산. 세 카드의 리터당 적립·EV 전용 혜택은 월 주유 입력에서 유종·충전 가맹점·리터가 구분되지 않아 가산하지 않음.
+- 하나머니 1=1원, 세금·공과금·관리비·사회보험·학교 납입/등록금·상품권/선불 충전·임대료·무이자 등 적립 제외. 실적 제외와 적립 제외는 별개. 기본/특별 동일 거래 중복 금지, 최대층은 적격 가맹점 배분 가정. 16개 월 입력으로 따로 식별할 수 없는 직접 항공·면세·여행, 다른 모든 한도 소진 후의 기본 적립, 신규 유예, 승인·매입 순서와 건별 반올림, 연 바우처·라운지는 미합산. 수치가 확인돼도 해당 입력만으로 계산할 수 없는 항목은 별도 검증 대상으로 둔다.
+
+공식 자료 부분 대조 누적 **58/118장**, 금액 산식 수정 누적 **47장**. 감사 브랜치 전용, 운영 미반영.

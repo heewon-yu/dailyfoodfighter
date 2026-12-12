@@ -42,6 +42,16 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# JADE: preserve the ordinary tier, separate the shared special cap, and replace
+# rather than stack preferential purchases.
+check("JADE Classic", {"overseas":100_000,"general":200_000}, 3_000, 3_500)
+check("JADE Classic", {"cafe":10_000,"subscription":20_000,"online":500_000}, 5_300, 21_000)
+check("JADE Classic", {"overseas":2_000_000,"online":5_000_000}, 70_000, 90_000)
+for jade, cap in (("JADE Prime", 50_000), ("JADE First", 100_000), ("JADE First Centum", 200_000)):
+    check(jade, {"overseas":100_000,"general":200_000}, 2_000, 6_000)
+    check(jade, {"overseas":10_000_000,"general":10_000_000}, 100_000, 100_000+cap)
+    check(jade, {"tax":100_000,"rent":100_000,"utility":100_000}, 0, 0)
+check("JADE Prime", {"subscription":20_000,"general":200_000}, 2_200, 13_000)
 # KB official stacking, separated payment channels, and excluded categories.
 check("KB NEED Pay 카드", {"overseas":19_999}, 399.98, 399.98)
 check("KB NEED Pay 카드", {"overseas":20_000}, 400, 2_400)
@@ -190,7 +200,7 @@ js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));
 const cards=new Map(cfgFixture.cards.map(c=>[c.name,c]));
-const src=fs.readFileSync('card/assets/picking.js','utf8').split('  fetch(')[0];
+const src=fs.readFileSync('card/assets/picking.js','utf8').split('  bind();')[0];
 const ctx={cfgFixture};vm.createContext(ctx);
 vm.runInContext(src+'\n cfg=cfgFixture; globalThis.layerCalc=layerCalc;\n})();',ctx);
 const vs=JSON.parse(fs.readFileSync(0,'utf8'));

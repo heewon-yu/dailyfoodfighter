@@ -1594,133 +1594,78 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2657,
    "discoveryRank": 12,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-12",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
    "officialNote": "해외겸용 연회비 기준. 일반 적립 대상 결제만 건별로 입력하세요. 무이자할부·부동산임대료·세금·공과금·관리비·등록금·상품권·선불 충전 등 제외. 바우처·특별 적립·다른 영역과 중복되는 결제는 기본 적립과 합산하지 않습니다. 국내외 기본 적립률 1%, 실적·월 적립 한도 없음.",
    "condCats": {
-    "telecom": {
-     "rate": 1,
+    "overseas": {
+     "rate": 1.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "해외 적격 가맹점 · 지정 항공·면세·여행과 공유",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 통신·인터넷",
-     "group": null
+     "group": "jade-special",
+     "groupCap": 100000,
+     "noResidual": true
     },
-    "transit": {
-     "rate": 1,
+    "mart": {
+     "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "공식 지정 마트·채널",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 대중교통",
-     "group": null
+     "group": "jade-special",
+     "groupCap": 100000
+    },
+    "dept": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 지정 백화점·아울렛·채널",
+     "capAssumed": false,
+     "group": "jade-special",
+     "groupCap": 100000
+    },
+    "online": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 지정 온라인몰·채널",
+     "capAssumed": false,
+     "group": "jade-special",
+     "groupCap": 100000
+    },
+    "fuel": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 지정 주유소·채널",
+     "capAssumed": false,
+     "group": "jade-special",
+     "groupCap": 100000
     },
     "cafe": {
-     "rate": 1,
-     "cap": null,
+     "rate": 50,
+     "cap": 5000,
      "assumedCap": null,
+     "basis": "스타벅스 지정 직접 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 편의점",
      "group": null
     },
     "subscription": {
-     "rate": 1,
-     "cap": null,
+     "rate": 50,
+     "cap": 10000,
      "assumedCap": null,
+     "basis": "지정 디지털 콘텐츠 공식 자동납부",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 기타 일반결제",
      "group": null
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 10개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 해외 1.5% 등 특별 월 10만 하나머니 · 지정 구독·스타벅스 별도",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -1729,17 +1674,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 27300.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 10개 업종 (조건 충족 시)",
-    "conditionGap": 600.0
+    "conditionalRate": 1.8079470198675496,
+    "conditionSummary": "전월 50만원 · 해외 1.5% 등 특별 월 10만 하나머니 · 지정 구독·스타벅스 별도",
+    "conditionGap": 15600.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 27300.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 600.0
+   "conditionalRate": 1.8079470198675496,
+   "conditionGap": 15600.0
   },
   {
    "name": "삼성 iD GLOBAL 카드",
@@ -5318,124 +5263,29 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-12",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
    "officialNote": "해외겸용 연회비 기준. 일반 적립 대상 결제만 건별로 입력하세요. 무이자할부·부동산임대료·세금·공과금·관리비·등록금·상품권·선불 충전 등 제외. 바우처·특별 적립·다른 영역과 중복되는 결제는 기본 적립과 합산하지 않습니다. 국내 일반 결제 기준. 전월 인정액 200만원 미만 1% 무제한, 이상 1.5% 구간 월 10만 하나머니. 약관상 기본·특별 등 해당 한도를 모두 소진한 후의 1% 적립은 이 기본 구간 계산과 구분하며 세부 보강 대상입니다.",
    "condCats": {
-    "telecom": {
-     "rate": 1,
+    "overseas": {
+     "rate": 3,
      "cap": null,
      "assumedCap": null,
+     "basis": "해외 적격 가맹점 · 지정 항공·면세·여행과 공유",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 통신·인터넷",
-     "group": null
-    },
-    "transit": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 대중교통",
-     "group": null
-    },
-    "cafe": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 주유",
-     "group": null
-    },
-    "general": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 기타 일반결제",
-     "group": null
+     "group": "jade-special",
+     "groupCap": 100000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 해외 3% 등 특별 월 10만 하나머니 · 전월 200만원 국내 1.5%(월 10만)",
+   "maximumBaseTier": {
+    "rate": 1.5,
+    "cap": 100000
+   },
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -5444,17 +5294,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 17550.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
-    "conditionGap": 600.0
+    "conditionalRate": 1.1622516556291391,
+    "conditionSummary": "전월 50만원 · 해외 3% 등 특별 월 10만 하나머니 · 전월 200만원 국내 1.5%(월 10만)",
+    "conditionGap": 5850.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 17550.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 600.0
+   "conditionalRate": 1.1622516556291391,
+   "conditionGap": 5850.0
   },
   {
    "name": "JADE First Centum",
@@ -5585,124 +5435,29 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-12",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
    "officialNote": "해외겸용 연회비 기준. 일반 적립 대상 결제만 건별로 입력하세요. 무이자할부·부동산임대료·세금·공과금·관리비·등록금·상품권·선불 충전 등 제외. 바우처·특별 적립·다른 영역과 중복되는 결제는 기본 적립과 합산하지 않습니다. 국내 일반 결제 기준. 전월 인정액 200만원 미만 1% 무제한, 이상 1.5% 구간 월 10만 하나머니. 약관상 기본·특별 등 해당 한도를 모두 소진한 후의 1% 적립은 이 기본 구간 계산과 구분하며 세부 보강 대상입니다.",
    "condCats": {
-    "telecom": {
-     "rate": 1,
+    "overseas": {
+     "rate": 3,
      "cap": null,
      "assumedCap": null,
+     "basis": "해외 적격 가맹점 · 지정 항공·면세·여행과 공유",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 통신·인터넷",
-     "group": null
-    },
-    "transit": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 대중교통",
-     "group": null
-    },
-    "cafe": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 주유",
-     "group": null
-    },
-    "general": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 기타 일반결제",
-     "group": null
+     "group": "jade-special",
+     "groupCap": 200000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 해외 3% 등 특별 월 20만 하나머니 · 전월 200만원 국내 1.5%(월 10만)",
+   "maximumBaseTier": {
+    "rate": 1.5,
+    "cap": 100000
+   },
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -5711,17 +5466,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 17550.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
-    "conditionGap": 600.0
+    "conditionalRate": 1.1622516556291391,
+    "conditionSummary": "전월 50만원 · 해외 3% 등 특별 월 20만 하나머니 · 전월 200만원 국내 1.5%(월 10만)",
+    "conditionGap": 5850.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 17550.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 600.0
+   "conditionalRate": 1.1622516556291391,
+   "conditionGap": 5850.0
   },
   {
    "name": "현대카드 the Purple",
@@ -17979,122 +17734,35 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-12",
    "benefitStatus": "verified_base",
    "condCats": {
-    "telecom": {
-     "rate": 1,
+    "overseas": {
+     "rate": 3,
      "cap": null,
      "assumedCap": null,
+     "basis": "해외 적격 가맹점 · 지정 항공·면세·여행과 공유",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 통신·인터넷",
-     "group": null
-    },
-    "transit": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 대중교통",
-     "group": null
-    },
-    "cafe": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 편의점",
-     "group": null
+     "group": "jade-special",
+     "groupCap": 50000
     },
     "subscription": {
-     "rate": 1,
-     "cap": null,
+     "rate": 50,
+     "cap": 10000,
      "assumedCap": null,
+     "basis": "지정 디지털 콘텐츠 공식 자동납부",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 주유",
-     "group": null
-    },
-    "general": {
-     "rate": 1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 적립 대상 기타 일반결제",
      "group": null
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 해외 3% 등 특별 월 5만 하나머니 · 전월 200만원 국내 1.5%(월 10만) · 지정 구독 별도",
+   "maximumBaseTier": {
+    "rate": 1.5,
+    "cap": 100000
+   },
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -18103,17 +17771,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 27250.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "통신·인터넷 1% · 대중교통 1% · 카페 1% 외 9개 업종 (조건 충족 시)",
-    "conditionGap": 600.0
+    "conditionalRate": 1.804635761589404,
+    "conditionSummary": "전월 50만원 · 해외 3% 등 특별 월 5만 하나머니 · 전월 200만원 국내 1.5%(월 10만) · 지정 구독 별도",
+    "conditionGap": 15550.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 27250.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 600.0
+   "conditionalRate": 1.804635761589404,
+   "conditionGap": 15550.0
   },
   {
    "discoveryRank": 95,

@@ -46,7 +46,34 @@ NOTE_NO_COND = "전월실적 충족 가정 · 업종 합계에 그대로 적용�
 KB_PAY_KEYS = ["cafe", "cvs", "dining", "delivery", "online", "mart", "dept", "fuel", "general"]
 
 
+def jade_layers(special_cap, *, classic=False, prime=False):
+    travel_keys = ("overseas",)
+    special = {key: cat(1.5 if classic else 3, group="jade-special",
+                        group_cap=special_cap, basis="해외 적격 가맹점 · 지정 항공·면세·여행과 공유")
+               for key in travel_keys}
+    if classic:
+        # 해외는 전 가맹점 특별 적립 대상이다. 다른 한도의 소진 여부를
+        # 월 합계로 확인할 수 없으므로 특별 한도 후 기본을 자동 합산하지 않는다.
+        special["overseas"]["noResidual"] = True
+        for key, name in (("mart", "마트"), ("dept", "백화점·아울렛"),
+                          ("online", "온라인몰"), ("fuel", "주유소")):
+            special[key] = cat(1.2, group="jade-special", group_cap=special_cap,
+                               basis="공식 지정 " + name + "·채널")
+        special["cafe"] = cat(50, cap=5000, basis="스타벅스 지정 직접 결제")
+    if classic or prime:
+        special["subscription"] = cat(50, cap=10000, basis="지정 디지털 콘텐츠 공식 자동납부")
+    summary = (f"전월 50만원 · 해외 {1.5 if classic else 3}% 등 특별 월 {special_cap // 10000}만 하나머니"
+               + (" · 지정 구독·스타벅스 별도" if classic else
+                  " · 전월 200만원 국내 1.5%(월 10만)" + (" · 지정 구독 별도" if prime else "")))
+    return {"checkedOn": "2026-12-12", "summary": summary, "conditional": special,
+            **({} if classic else {"maximumBaseTier": {"rate": 1.5, "cap": 100_000}})}
+
+
 LAYERS = {
+    "JADE Classic": jade_layers(100_000, classic=True),
+    "JADE Prime": jade_layers(50_000, prime=True),
+    "JADE First": jade_layers(100_000),
+    "JADE First Centum": jade_layers(200_000),
     # ── 현대카드 ────────────────────────────────────────────────────────────
     "알파벳카드S": {
         "tags": ["전월 40만↑", "지정 가맹점만", "기본 통합 1만/추가 5천"],

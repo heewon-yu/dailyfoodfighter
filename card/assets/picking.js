@@ -447,23 +447,41 @@
     var maxBaseResult = maxBase === base ? baseResult : calc(maxBase, spends, {}, {});
     var maximum = Math.max(confirmed, maxBaseResult.monthly);
     if (maxBaseResult.monthly > confirmed) maxRows = maxBaseResult.rows;
+    var alternatives = [maxBase];
+    if (card.maximumBaseTier) {
+      var tier = card.maximumBaseTier;
+      var tierCats = Object.fromEntries(Object.entries(maxBase.cats).map(function(entry) {
+        return [entry[0], Object.assign({}, entry[1], {rate: tier.rate, group: "issuer-base-tier", groupCap: tier.cap})];
+      }));
+      var upper = Object.assign({}, maxBase, {cats: tierCats});
+      alternatives.push(upper);
+      var upperResult = calc(upper, spends, {}, {});
+      if (upperResult.monthly > maximum) {
+        maximum = upperResult.monthly;
+        maxRows = upperResult.rows;
+      }
+    }
     if (Object.keys(cond).length) {
       var selected = Object.assign({}, maxBase, {components: [], cats: cond});
       var chosen = calc(selected, spends, {}, {}).rows;
       var remaining = Object.assign({}, spends);
       chosen.forEach(function(row) {
-        if (!cond[row.key].stacking && row.rate > 0) {
+        if (cond[row.key].noResidual) {
+          remaining[row.key] = 0;
+        } else if (!cond[row.key].stacking && row.rate > 0) {
           var used = Math.min(row.spend, row.gain * 100 / row.rate);
           remaining[row.key] = Math.max(0, Math.round((n(remaining[row.key]) - used) * 1e8) / 1e8);
         }
       });
-      var alternativeBase = Object.assign({}, maxBase, {basicCurrentMin: 0});
-      var residual = !card.basicCurrentMin || confirmed > 0 ? calc(alternativeBase, remaining, {}, {}) : {monthly: 0, rows: []};
-      var alternative = residual.monthly + chosen.reduce(function(sum, row) {return sum + row.gain;}, 0);
-      if (alternative > maximum) {
-        maximum = alternative;
-        maxRows = residual.rows.concat(chosen);
-      }
+      alternatives.forEach(function(option) {
+        var alternativeBase = Object.assign({}, option, {basicCurrentMin: 0});
+        var residual = !card.basicCurrentMin || confirmed > 0 ? calc(alternativeBase, remaining, {}, {}) : {monthly: 0, rows: []};
+        var alternative = residual.monthly + chosen.reduce(function(sum, row) {return sum + row.gain;}, 0);
+        if (alternative > maximum) {
+          maximum = alternative;
+          maxRows = residual.rows.concat(chosen);
+        }
+      });
     }
     if (card.maximumPointGroups) {
       var pt = card.maximumPointGroups, pointRows = [], pointRemaining = Object.assign({}, spends);
@@ -696,7 +714,7 @@
   bind();
   setRankControls(false);
   var status = q("pick-load-status");
-  fetch("/card/picking/picking-data.json?v=18", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=19", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) {
       if (!data || !Array.isArray(data.cards) || !data.cards.length ||

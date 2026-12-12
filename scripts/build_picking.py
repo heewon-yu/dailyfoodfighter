@@ -306,7 +306,7 @@ def _finalize(cards: list[dict]) -> list[dict]:
             card["condCats"] = _auto_conditional(card)
         card["conditionTags"] = condition_tags(name)
         card["conditionSummary"] = condition_summary(name, card["condCats"], {c["key"]: c["label"] for c in CATEGORIES})
-        for key in ("maximumCap", "maximumMileage", "maximumPointGroups", "maximumPrior", "maximumDomesticCap", "maximumAddons"):
+        for key in ("maximumCap", "maximumMileage", "maximumPointGroups", "maximumPrior", "maximumDomesticCap", "maximumAddons", "maximumBaseTier"):
             if key in spec:
                 card[key] = spec[key]
         if card["condCats"]:
@@ -457,6 +457,13 @@ def layer_eval(card: dict, spends: dict) -> dict:
     if "maximumPrior" in card:
         max_base["basicAssumedPrior"] = card["maximumPrior"]
     maximum = max(confirmed, evaluate(max_base, spends, False)["monthly"]) if "maximumPrior" in card else confirmed
+    alternatives = [max_base]
+    if tier := card.get("maximumBaseTier"):
+        upper = deepcopy(max_base)
+        upper["cats"] = {k: {**spec, "rate": tier["rate"], "group": "issuer-base-tier",
+                             "groupCap": tier["cap"]} for k, spec in upper["cats"].items()}
+        alternatives.append(upper)
+        maximum = max(maximum, evaluate(upper, spends, False)["monthly"])
     if conditional:
         selected = deepcopy(max_base)
         selected["components"] = []
@@ -465,17 +472,18 @@ def layer_eval(card: dict, spends: dict) -> dict:
         remaining = dict(spends)
         for row in selected_rows:
             spec = conditional[row["key"]]
-            if not spec.get("stacking") and row["rate"] > 0:
-                # Transactions receiving a replacement benefit cannot also earn
-                # the standard rate; spending past its cap can still earn base.
+            if spec.get("noResidual"):
+                remaining[row["key"]] = 0
+            elif not spec.get("stacking") and row["rate"] > 0:
                 used = min(row["spend"], row["gain"] * 100 / row["rate"])
                 remaining[row["key"]] = max(0.0, round(remaining.get(row["key"], 0) - used, 8))
-        alternative_base = deepcopy(max_base)
-        if card.get("basicCurrentMin"):
-            alternative_base["basicCurrentMin"] = 0
-        residual = (evaluate(alternative_base, remaining, False)["monthly"]
-                    if not card.get("basicCurrentMin") or confirmed > 0 else 0.0)
-        maximum = max(maximum, residual + sum(row["gain"] for row in selected_rows))
+        for option in alternatives:
+            alternative_base = deepcopy(option)
+            if card.get("basicCurrentMin"):
+                alternative_base["basicCurrentMin"] = 0
+            residual = (evaluate(alternative_base, remaining, False)["monthly"]
+                        if not card.get("basicCurrentMin") or confirmed > 0 else 0.0)
+            maximum = max(maximum, residual + sum(row["gain"] for row in selected_rows))
     if point_rule := card.get("maximumPointGroups"):
         value = VALUES[point_rule["pointUnit"]][1]
         remaining = dict(spends)
@@ -945,7 +953,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=22" defer></script>
+<script src="/card/assets/picking.js?v=23" defer></script>
 </body></html>
 """
     return page
