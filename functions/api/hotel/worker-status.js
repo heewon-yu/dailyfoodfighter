@@ -1,4 +1,4 @@
-import { authorized, ensureSchema, json, queueCounts } from '../../_lib/hotel-calendar.js';
+import { authorized, ensureSchema, json, activeQueueCounts } from '../../_lib/hotel-calendar.js';
 import { routeHandler } from '../../_shared/http.js';
 
 /**
@@ -47,7 +47,7 @@ export async function onRequestGet({ request, env }) {
       .prepare(`SELECT * FROM hotel_worker_status WHERE worker = ?`)
       .bind(WORKER)
       .first();
-    const counts = await queueCounts(db);
+    const counts = await activeQueueCounts(db);
 
     if (!row) {
       return json({

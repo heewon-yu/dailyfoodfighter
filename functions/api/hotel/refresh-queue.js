@@ -1,6 +1,6 @@
 import {
   MAX_RETRY,
-  activeRequest,
+  activeQueueCounts,
   adultsValue,
   authorized,
   ensureSchema,
@@ -25,10 +25,11 @@ import { sinceIso } from '../../_shared/time.js';
  *   응답: { ok:true,
  *           item:{id, hotelCode, month, adults, status, retryCount, requestedAt, …} | null,
  *           fresh:{rows, collected_at, hours, fresh},   ← 12시간 안에 확인됐으면 수집 없이 done 보고
- *           counts:{pending, processing, done_24h, failed_24h},
+ *           counts:{pending, processing},
  *           stale_recovered }
  *
  * GET /api/hotel/refresh-queue?peek=1&limit=5      — 가져가지 않고 대기 목록만 본다(점검용).
+ *   전체 24시간 집계가 필요한 인증 작업만 stats=24h 를 추가한다.
  *
  * POST /api/hotel/refresh-queue                    (같은 토큰)
  *   body: { id:12, status:"done"|"failed", reason?:"…", note?:"…" }
@@ -104,6 +105,7 @@ export async function onRequestGet({ request, env }) {
 
   const url = new URL(request.url);
   const peek = ['1', 'true', 'yes'].includes(String(url.searchParams.get('peek') || '').toLowerCase());
+  const historicalStats = peek && url.searchParams.get('stats') === '24h';
   let limit = Number.parseInt(url.searchParams.get('limit'), 10);
   if (!Number.isFinite(limit) || limit < 1) limit = 5;
   if (limit > 50) limit = 50;
@@ -126,7 +128,7 @@ export async function onRequestGet({ request, env }) {
         mode: 'peek',
         item: null,
         pending: (results || []).map(itemOf),
-        counts: await queueCounts(db)
+        counts: historicalStats ? await queueCounts(db) : await activeQueueCounts(db)
       });
     }
 
@@ -144,7 +146,7 @@ export async function onRequestGet({ request, env }) {
         .first();
 
       if (!candidate) {
-        return json({ ok: true, item: null, fresh: null, counts: await queueCounts(db),
+        return json({ ok: true, item: null, fresh: null, counts: await activeQueueCounts(db),
                       stale_recovered: staleRecovered });
       }
 
@@ -187,11 +189,11 @@ export async function onRequestGet({ request, env }) {
         continue;
       }
 
-      return json({ ok: true, item: itemOf(row), fresh, counts: await queueCounts(db),
+      return json({ ok: true, item: itemOf(row), fresh, counts: await activeQueueCounts(db),
                     stale_recovered: staleRecovered });
     }
 
-    return json({ ok: true, item: null, fresh: null, counts: await queueCounts(db),
+    return json({ ok: true, item: null, fresh: null, counts: await activeQueueCounts(db),
                   stale_recovered: staleRecovered });
   } catch (err) {
     return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);
@@ -256,7 +258,7 @@ export async function onRequestPost({ request, env }) {
                 (note ? `${note} ` : '') + `(auto_retry #${attempts + 1})`, id)
           .run();
         const saved = await db.prepare(`SELECT * FROM hotel_refresh_queue WHERE id = ?`).bind(id).first();
-        return json({ ok: true, requeued: true, item: itemOf(saved), counts: await queueCounts(db) });
+        return json({ ok: true, requeued: true, item: itemOf(saved), counts: await activeQueueCounts(db) });
       }
     }
 
@@ -270,7 +272,7 @@ export async function onRequestPost({ request, env }) {
       .run();
 
     const saved = await db.prepare(`SELECT * FROM hotel_refresh_queue WHERE id = ?`).bind(id).first();
-    return json({ ok: true, requeued: false, item: itemOf(saved), counts: await queueCounts(db) });
+    return json({ ok: true, requeued: false, item: itemOf(saved), counts: await activeQueueCounts(db) });
   } catch (err) {
     return json({ ok: false, error: 'report_failed', detail: String(err).slice(0, 200) }, 500);
   }

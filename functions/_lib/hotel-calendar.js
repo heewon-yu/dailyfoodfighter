@@ -223,7 +223,20 @@ async function count(db, where, args = []) {
   return row && Number.isFinite(row.n) ? row.n : 0;
 }
 
-/** 큐 요약 — 프론트가 '대기 몇 건'을 표시하는 데 쓴다. */
+/** 평소 폴링은 기존 status 인덱스로 대기·처리 중 건만 읽는다. */
+export async function activeQueueCounts(db) {
+  const { results } = await db.prepare(`SELECT status, COUNT(*) AS n FROM hotel_refresh_queue
+    WHERE status IN ('pending', 'processing') GROUP BY status`).all();
+  const counts = { pending: 0, processing: 0 };
+  for (const row of results || []) {
+    if ((row.status === 'pending' || row.status === 'processing') && Number.isFinite(row.n)) {
+      counts[row.status] = row.n;
+    }
+  }
+  return counts;
+}
+
+/** 최근 24시간 집계는 인증된 명시적 운영 진단에서만 사용한다. */
 export async function queueCounts(db) {
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const [pending, processing, requested, done24, failed24] = await Promise.all([
