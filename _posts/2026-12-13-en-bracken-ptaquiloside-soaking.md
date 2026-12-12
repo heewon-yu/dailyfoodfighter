@@ -78,7 +78,6 @@ The database keeps three separate entries for the same plant because of water. F
 | Potassium | 305 mg | not listed | 2,879 mg |
 | Iron | 0.88 mg | not listed | 6.4 mg |
 {: .cmp}
-{: .cmp}
 
 Source: Korea National Food Composition Database 10.4, entries 'bracken, raw', 'bracken, blanched' and 'bracken, dried' (entry 752, analysed by the Korean food authority, 1996). Cells the database does not list are marked 'not listed' rather than filled with zero.
 
@@ -142,6 +141,7 @@ Blanched bracken is 21 kcal per 100 g. Sesame oil, soy sauce and garlic decide t
 | Sesame oil | 1 tsp (about 4 g) | about 35 kcal |
 | Soy sauce, garlic, sesame | small amounts | about 15 kcal |
 | Total | one plate of namul | about 70 kcal |
+{: .cmp}
 
 Sesame oil is 884 kcal per 100 g, so 4 g gives about 35 kcal. Bracken namul is a light side dish, but stir-frying it in oil pushes a plate past 120 kcal; the seasoned, tossed version is the lighter one.
 
