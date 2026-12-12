@@ -10,10 +10,16 @@ assert(entry>0);
 const ready=[];
 const place={innerHTML:""};
 const root={querySelector:()=>({querySelector:()=>place})};
-let queries=[],queue=[];
+let queries=[],queue=[],polls=[],reloads=[];
+let requestStatus="pending";
 const context={document:{querySelector:s=>s.endsWith("-cards")?root:null},
-  HotelApi:{pad:n=>String(n).padStart(2,"0"),loadCalendar:async p=>{queries.push(p.month);return fixtures[p.month];},
-    requestCalendar:async p=>{queue.push(p.month);return {status:"queued"};}
+  HotelApi:{pad:n=>String(n).padStart(2,"0"),loadCalendar:async p=>{
+      queries.push(p.month);
+      if (p.refreshKey) reloads.push(p.refreshKey);
+      return fixtures[p.month];
+    },
+    calendarStatus:async p=>{polls.push([p.month,p.requestId]);return {status:requestStatus,item:{id:42}};},
+    requestCalendar:async p=>{queue.push(p.month);return {status:"queued",item:{id:42}};}
   },Promise,Date,Set,Number,Math,Array,Object};
 vm.createContext(context);
 vm.runInContext(original.slice(0,entry)+'globalThis.checks={stayDates,stayRows,stayRowsHtml,initialStayRows,syncStayHotel,D1SYNC,state};})();',context);
@@ -63,9 +69,21 @@ const fixtures={"2027-06":{freshness:{fresh:true},days:[{date:"2027-06-30",rewar
 Object.assign(D1SYNC,{ctx:"points",token:1,adults:"2",month:"2027-06",checkIn:"2027-06-30",checkOut:"2027-07-02",
  dates:stayDates("2027-06-30","2027-07-02"),months:["2027-06","2027-07"],item:{MFMCSCI:{months:{}}}});
 (async()=>{await syncStayHotel("MFMCSCI",1);await syncStayHotel("MFMCSCI",1);
-assert.deepEqual(queries,["2027-06","2027-07","2027-07"]);
+assert.deepEqual(queries,["2027-06","2027-07"]);
 assert.deepEqual(queue,["2027-07"]);
+assert.deepEqual(polls,[["2027-07",42]]);
+requestStatus = "processing";
+await syncStayHotel("MFMCSCI",1);
+assert.equal(queries.length,2,"processing does not fetch another calendar");
 assert.match(place.innerHTML,/6\.30.*스탠다드 객실.*46,000P.*₩200,000/);
 assert.match(place.innerHTML,/7\.1.*프리미엄만.*이전 조회.*98,000P/);
-console.log("PASS: Macau 3 nights, cross-month, dedupe, missing, leap day, no misleading total");})()
+requestStatus = "done";
+fixtures["2027-07"].freshness.fresh = true;
+await syncStayHotel("MFMCSCI",1);
+await syncStayHotel("MFMCSCI",1);
+assert.deepEqual(queries,["2027-06","2027-07","2027-07"]);
+assert.deepEqual(reloads,[42]);
+assert.deepEqual(queue,["2027-07"]);
+assert.doesNotMatch(place.innerHTML,/이전 조회/);
+console.log("PASS: cross-month dates retained while queued; only state is polled; completed calendar reloads exactly once");})()
 .catch(err=>{console.error(err);process.exitCode=1;});

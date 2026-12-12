@@ -859,6 +859,26 @@
     }
   }
 
+  // While queued, poll one request state and keep the displayed cached dates.
+  // Reload the full calendar once after the terminal state; the job id avoids stale browser cache.
+  function calendarForSync(params, progress, isCurrent) {
+    if (!progress.queued) return HotelApi.loadCalendar(params);
+    var statusParams = Object.assign({}, params, { requestId: progress.requestId });
+    return HotelApi.calendarStatus(statusParams).then(function (res) {
+      if (!isCurrent() || res.status === "pending" || res.status === "processing") return null;
+      if (res.status === "failed") {
+        progress.error = true;
+        progress.done = true;
+        return null;
+      }
+      var terminalParams = Object.assign({}, params, { refreshKey: (res.item && res.item.id) || Date.now() });
+      return HotelApi.loadCalendar(terminalParams).then(function (data) {
+        if (isCurrent()) progress.done = true;
+        return data;
+      });
+    });
+  }
+
   function syncStayHotel(code, run) {
     var ctx = D1SYNC.ctx;
     var stateForHotel = D1SYNC.item[code];
@@ -867,18 +887,20 @@
       var bucket = stateForHotel.months[month] || (stateForHotel.months[month] = {});
       if (bucket.done) return Promise.resolve();
       var params = { hotelCode: code, month: month, adults: D1SYNC.adults };
-      return HotelApi.loadCalendar(params).then(function (data) {
-        if (!d1Alive(ctx, run)) return;
+      return calendarForSync(params, bucket, function () { return d1Alive(ctx, run); }).then(function (data) {
+        if (!d1Alive(ctx, run) || !data) return;
         bucket.days = Object.create(null);
         ((data && data.days) || []).forEach(function (day) { bucket.days[day.date] = day; });
         bucket.fresh = !!(data && data.freshness && data.freshness.fresh === true);
         if (data && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
         if (bucket.fresh) { bucket.done = true; return; }
-        if (bucket.queued) return;
+        if (bucket.queued || bucket.done) return;
         return HotelApi.requestCalendar(params).then(function (res) {
           if (!d1Alive(ctx, run)) return;
           if (res.status === "queued" || res.status === "deduped" || res.status === "fresh_enough") {
-            bucket.queued = true; return;
+            bucket.queued = true;
+            bucket.requestId = res.item && res.item.id;
+            return;
           }
           bucket.error = true; bucket.done = true;
         });
@@ -903,8 +925,11 @@
     var st = D1SYNC.item[code];
     if (!st || !d1Alive(ctx, run)) return Promise.resolve();
     var args = { hotelCode: code, month: D1SYNC.month, adults: D1SYNC.adults };
-    return HotelApi.loadCalendar(args).then(function (data) {
+    return calendarForSync(args, st, function () { return d1Alive(ctx, run); }).then(function (data) {
       if (!d1Alive(ctx, run)) return;
+      if (st.error) { st.failed = true; st.settled = true; }
+      if (!data) return;
+      if (st.done) st.settled = true;
       var days = (data && data.days) || [];
       var day = null;
       for (var i = 0; i < days.length; i += 1) {
@@ -932,12 +957,15 @@
       /* 여기까지 왔으면 달 자체가 아직 수집 전(days 없음)이거나 12시간이 지난 상태다.
          카드는 그대로 두고(기존 30일 스냅샷 유지) 그 호텔-월만 웹큐에 등록한다. */
       markD1Waiting(ctx, code);
-      if (st.queued) return;  // 이미 웹큐에 있음 — 다음 폴링에서 다시 읽는다
+      if (st.queued) return;  // 같은 요청을 다시 넣지 않는다.
       return HotelApi.requestCalendar(args).then(function (res) {
         if (!d1Alive(ctx, run)) return;
         var status = res && res.status;
-        if (status === "queued" || status === "deduped") { st.queued = true; return; }
-        if (status === "fresh_enough") { st.settled = true; return; }
+        if (status === "queued" || status === "deduped" || status === "fresh_enough") {
+          st.queued = true;
+          st.requestId = res.item && res.item.id;
+          return;
+        }
         if (status === "failed_cooldown") { st.cooldown = true; return; }
         st.failed = true;
       }).catch(function () {
@@ -1333,11 +1361,12 @@
     CAL.opener = null;
   }
 
-  function loadCalendarMonth() {
+  function loadCalendarMonth(refreshKey) {
     calStopPolling();
     CAL.token += 1;
     CAL.records = {};
     var ctx = calContext();
+    if (Number.isSafeInteger(refreshKey)) ctx.refreshKey = refreshKey;
     calRefreshButton(false);
     calStatus("저장된 달력을 불러오는 중…");
     $("#hcal-grid").innerHTML = "";
@@ -1357,6 +1386,7 @@
       HotelApi.calendarStatus(ctx).then(function (status) {
         if (!calIsCurrent(ctx)) return;
         if (status.status === "pending" || status.status === "processing") {
+          ctx.requestId = status.item && status.item.id;
           calQueued();
           pollCalendar(ctx);
         } else {
@@ -1377,6 +1407,7 @@
       if (!calIsCurrent(ctx)) return;
       if (res.status === "fresh_enough") { loadCalendarMonth(); return; }
       if (res.status === "queued" || res.status === "deduped") {
+        ctx.requestId = res.item && res.item.id;
         calQueued();
         pollCalendar(ctx);
         return;
@@ -1411,7 +1442,7 @@
       HotelApi.calendarStatus(ctx).then(function (status) {
         if (!calIsCurrent(ctx)) return;
         if (status.status === "done" || status.status === "none") {
-          loadCalendarMonth();
+          loadCalendarMonth(status.item && status.item.id);
         } else if (status.status === "failed") {
           calStatus("조회에 실패했어요. 잠시 뒤 다시 시도해 주세요.", "err");
           calRefreshButton(true);

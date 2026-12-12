@@ -7,8 +7,7 @@ import {
   json,
   kstDate,
   monthFreshness,
-  monthWindowProblem,
-  queueCounts
+  monthWindowProblem
 } from '../../_lib/hotel-calendar.js';
 import { routeHandler } from '../../_shared/http.js';
 
@@ -21,7 +20,6 @@ import { routeHandler } from '../../_shared/http.js';
  *                   currency, taxIncluded }],
  *           counts:{ days, standard, premium, soldOut, unknown, withCash, minPoints },
  *           freshness:{ rows, collected_at, hours, fresh, fresh_policy, fresh_hours },
- *           queue:{ pending, processing, requested_24h },
  *           empty:true|false }
  *
  *   · 저장된 달력이 없으면 `days: []`, `empty: true`, `freshness.fresh: false`.
@@ -99,7 +97,6 @@ export async function onRequestGet({ request, env }) {
         days,
         counts,
         freshness,
-        queue: await queueCounts(db),
         empty: days.length === 0,
         fresh_policy: FRESH_POLICY
       },

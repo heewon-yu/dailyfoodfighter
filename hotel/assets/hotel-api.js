@@ -188,11 +188,14 @@
      응답: { ok, hotelCode, month, adults,
              days:[{ date, points, cashKrw, valuePerPoint, rewardType, currency, taxIncluded, observedAt }],
              counts:{ days, standard, premium, soldOut, unknown, withCash, minPoints },
-             freshness:{ rows, collected_at, hours, fresh, fresh_policy }, queue:{pending,…}, empty } */
+             freshness:{ rows, collected_at, hours, fresh, fresh_policy }, empty } */
   function loadCalendar(params) {
     var qs = ["hotelCode=" + encodeURIComponent(params.hotelCode),
               "month=" + encodeURIComponent(params.month),
               "adults=" + encodeURIComponent(params.adults || 2)];
+    if (Number.isSafeInteger(params.refreshKey) && params.refreshKey > 0) {
+      qs.push("refreshKey=" + params.refreshKey);
+    }
     var url = HOTEL_API_CONFIG.calendarEndpoint + "?" + qs.join("&");
     return withTimeout(url, HOTEL_API_CONFIG.calendarTimeoutMs)
       .then(function (res) { return res.json(); })
@@ -254,6 +257,8 @@
     var qs = ["hotelCode=" + encodeURIComponent(params.hotelCode),
               "month=" + encodeURIComponent(params.month),
               "adults=" + encodeURIComponent(params.adults || 2)];
+    qs.push("statusOnly=1");
+    if (Number.isSafeInteger(params.requestId) && params.requestId > 0) qs.push("requestId=" + params.requestId);
     var url = HOTEL_API_CONFIG.calendarRequestEndpoint + "?" + qs.join("&");
     return withTimeout(url, HOTEL_API_CONFIG.calendarTimeoutMs)
       .then(function (res) { return res.json(); })

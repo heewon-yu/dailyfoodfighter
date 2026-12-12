@@ -85,7 +85,7 @@ const env = { HOTEL_DB: db };
   eq(body.observedAtKst, '2026-12-03 10:20 KST', '상단 표기 KST');
   eq(body.observedDate, '2026-12-03', 'KST 날짜');
   ok(Number.isFinite(body.ageSeconds) && body.ageSeconds >= 0, 'ageSeconds 계산', body.ageSeconds);
-  eq(body.freshHours, 24, '신선도 기준 24시간');
+  eq(body.freshHours, 12, '신선도 기준 12시간');
   eq(res.headers.get('Cache-Control'), 'no-store, must-revalidate', '실시간 값은 캐시 금지');
   eq(db.stats.rowsReturned, 1, '한 번에 1행만 반환');
 

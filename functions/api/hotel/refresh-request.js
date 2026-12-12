@@ -1,5 +1,6 @@
 import {
   FRESH_POLICY,
+  activeQueueCounts,
   activeRequest,
   adultsValue,
   authorized,
@@ -12,7 +13,6 @@ import {
   latestRequest,
   monthFreshness,
   monthWindowProblem,
-  queueCounts,
   requesterId
 } from '../../_lib/hotel-calendar.js';
 import { routeHandler } from '../../_shared/http.js';
@@ -25,12 +25,12 @@ import { routeHandler } from '../../_shared/http.js';
  *   응답: { ok:true, status:"queued" | "deduped" | "fresh_enough" | "failed_cooldown",
  *           item:{id, hotelCode, month, adults, status, requestedAt, …} | null,
  *           fresh:{rows, collected_at, hours, fresh, fresh_policy, fresh_hours},
- *           queue:{pending, processing, requested_24h},
+ *           queue:{pending, processing},
  *           retry_after_seconds? }
  *
  * GET /api/hotel/refresh-request?hotelCode=SELCICI&month=2027-01&adults=2   (공개)
- *   프론트가 진행 상태를 갱신할 때 쓰는 상태 조회. 같은 모양을 돌려주되 최근 요청이 없으면
- *   status 는 "none".
+ *   프론트 상태 조회: 해당 요청이 없으면 "none". requestId 로 자신의 요청을
+ *   지정하면 기본키로 찾고, statusOnly=1 이거나 처리 중에는 신선도 계산을 생략한다.
  *
  * 재조회 기준 (rolling 12시간)
  *   · 그 호텔-월의 관측(observed_at) 또는 성공한 조회(finished_at)가 12시간 안이면 큐에 넣지 않고
@@ -112,7 +112,7 @@ export async function onRequestPost({ request, env }) {
       const current = await activeRequest(db, code, month, adults);
       return json({
         ok: true, status: 'fresh_enough', item: itemOf(current), fresh,
-        queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+        queue: await activeQueueCounts(db), fresh_policy: FRESH_POLICY
       });
     }
 
@@ -121,7 +121,7 @@ export async function onRequestPost({ request, env }) {
     if (active) {
       return json({
         ok: true, status: 'deduped', item: itemOf(active), fresh,
-        queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+        queue: await activeQueueCounts(db), fresh_policy: FRESH_POLICY
       });
     }
 
@@ -131,7 +131,7 @@ export async function onRequestPost({ request, env }) {
     if (retryAfter !== null) {
       return json({
         ok: true, status: 'failed_cooldown', item: itemOf(latest), fresh,
-        queue: await queueCounts(db), retry_after_seconds: retryAfter,
+        queue: await activeQueueCounts(db), retry_after_seconds: retryAfter,
         fresh_policy: FRESH_POLICY
       });
     }
@@ -155,7 +155,7 @@ export async function onRequestPost({ request, env }) {
         const current = await activeRequest(db, code, month, adults);
         return json({
           ok: true, status: 'deduped', item: itemOf(current), fresh,
-          queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+          queue: await activeQueueCounts(db), fresh_policy: FRESH_POLICY
         });
       }
       throw err;
@@ -166,7 +166,7 @@ export async function onRequestPost({ request, env }) {
 
     return json({
       ok: true, status: force ? 'queued_force' : 'queued', item: itemOf(saved), fresh,
-      queue: await queueCounts(db), fresh_policy: FRESH_POLICY
+      queue: await activeQueueCounts(db), fresh_policy: FRESH_POLICY
     });
   } catch (err) {
     return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);
@@ -188,16 +188,20 @@ export async function onRequestGet({ request, env }) {
 
   try {
     await ensureSchema(db);
-    const fresh = await monthFreshness(db, code, month, adults);
-    const latest = await latestRequest(db, code, month, adults);
-    return json({
-      ok: true,
-      status: latest ? latest.status : 'none',
-      item: itemOf(latest),
-      fresh,
-      queue: await queueCounts(db),
-      fresh_policy: FRESH_POLICY
-    });
+    const idText = url.searchParams.get('requestId') || '';
+    const requestId = /^\d+$/.test(idText) ? Number(idText) : 0;
+    const specified = Number.isSafeInteger(requestId) && requestId > 0
+      ? await db.prepare(`SELECT * FROM hotel_refresh_queue
+          WHERE id = ? AND hotel_code = ? AND month = ? AND adults = ?`)
+          .bind(requestId, code, month, adults).first()
+      : null;
+    const item = specified || await activeRequest(db, code, month, adults)
+      || await latestRequest(db, code, month, adults);
+    const status = item?.status || 'none';
+    const statusOnly = url.searchParams.get('statusOnly') === '1';
+    const fresh = statusOnly || status === 'pending' || status === 'processing'
+      ? null : await monthFreshness(db, code, month, adults);
+    return json({ ok: true, status, item: itemOf(item), fresh, fresh_policy: FRESH_POLICY });
   } catch (err) {
     return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);
   }
