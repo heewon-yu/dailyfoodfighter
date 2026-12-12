@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Everyday.zip</title>
+  <path fill="#fff" d="M0 0h512v512H0z"/>
+  <rect x="139" y="119" width="234" height="274" rx="39" fill="none" stroke="#161619" stroke-width="16"/>
+  <path d="M249 128h22v25h-22zm-15 25h23v25h-23zm15 25h22v25h-22zm-15 25h23v25h-23zm15 25h22v25h-22zm-15 25h23v23h-23z" fill="#161619"/>
+  <rect x="232" y="276" width="48" height="66" rx="13" fill="#161619"/>
+  <rect x="248" y="305" width="16" height="20" rx="5" fill="#fff"/>
+</svg>

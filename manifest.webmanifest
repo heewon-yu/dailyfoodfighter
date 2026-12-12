@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "쓸모있는 모음.zip",
-  "short_name": "쓸모있는 모음.zip",
+  "name": "Everyday.zip",
+  "short_name": "Everyday.zip",
   "description": "생활 계산기 12종, 맛집·숙소·해외 지도, 대한항공 마일리지 보너스 좌석, 이달의 카드지도, 힐튼 포인트 숙박, 정책·복지 매칭, 경제지표, 웹게임을 한곳에 모은 생활 도구 모음.",
   "lang": "ko",
   "dir": "ltr",
@@ -14,49 +14,27 @@
   "background_color": "#042362",
   "categories": ["productivity", "utilities", "lifestyle"],
   "icons": [
-    {
-      "src": "/assets/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/icons/icon-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/assets/icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "/assets/icons/everyday-zip-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/assets/icons/everyday-zip-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ],
   "shortcuts": [
     {
       "name": "생활 계산기",
       "short_name": "계산기",
       "url": "/cal/",
-      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "/assets/icons/everyday-zip-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "맛집·숙소 지도",
       "short_name": "지도",
       "url": "/map/",
-      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "/assets/icons/everyday-zip-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "마일지도",
       "short_name": "마일지도",
       "url": "/air/",
-      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "/assets/icons/everyday-zip-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

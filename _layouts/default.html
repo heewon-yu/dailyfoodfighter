@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/icons/icon-192.png' | relative_url }}">
+  {% if page.portal_editorial %}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icons/everyday-zip-180.png' | relative_url }}">
+  <meta name="apple-mobile-web-app-title" content="Everyday.zip">
+  {% else %}
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
+  {% endif %}
   <title>{% if page.title %}{{ page.title | escape }}{% if page.brand_suffix == false %}{% elsif page.layout == 'post' %} | DFF{% else %} | 쓸모있는 모음.zip{% endif %}{% else %}{{ site.title | escape }}{% endif %}</title>
   <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description | escape }}{% endif %}">
   {% if page.layout == 'post' and page.image %}
@@ -275,7 +280,7 @@
   <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#042362">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  {% unless page.portal_editorial %}<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">{% endunless %}
 </head>
 <body{% if page.portal %} class="living-guide-site{% if page.portal_editorial %} editorial-home-site{% endif %}"{% endif %}>
 
