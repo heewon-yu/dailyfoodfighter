@@ -232,6 +232,9 @@ def build_block() -> str:
                 + '</tr>\n'
             )
         parts.append('      </tbody>\n    </table>\n  </div>\n')
+        parts.append(
+            '  <p class="air-summary__mobile-note">휴대폰 화면에서는 최근 2개월만 보입니다. 세 번째 달과 일등석은 노선 상세에서 확인하세요.</p>\n'
+        )
 
     parts.append(
         '  <p class="air-summary__note">표 읽는 법 — <b>11일</b>은 그 달 가운데 프레스티지 보너스 좌석 표식이 확인된 날짜 수이고, <b>조회 N일</b>은 달력이 응답한 날짜 수입니다. '
@@ -278,8 +281,9 @@ STYLE = """<style>
 .air-summary__note{font-size:12.5px;line-height:1.75;color:#475569;margin:14px 0 0}
 .air-summary__more{font-size:13px;line-height:1.8;margin:8px 0 0}
 .air-summary__more a{color:#1d4ed8;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.air-summary__mobile-note{display:none;font-size:11.5px;color:#94a3b8;margin:6px 0 0}
 @media(max-width:760px){.air-summary__facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.air-summary__table{min-width:0;font-size:11.5px}.air-summary__table th,.air-summary__table td{padding:7px 6px}.air-summary__table thead th{white-space:normal;font-size:11px}.air-summary__table thead th br{display:none}.air-summary__table tbody th{white-space:normal;font-size:11.5px}.air-summary__table tbody th a{border-bottom:0}.air-summary__table td small{font-size:10px}.air-summary__table td.cell-miles{font-size:11px}}
+@media(max-width:640px){.air-summary__table{min-width:0;font-size:12px}.air-summary__table th,.air-summary__table td{padding:8px 7px}.air-summary__table thead th{white-space:normal;font-size:11px;line-height:1.35}.air-summary__table tbody th{white-space:normal;font-size:12px}.air-summary__table tbody th a{border-bottom:0}.air-summary__table td small{font-size:10.5px}.air-summary__table td.cell-miles{font-size:11.5px}.air-summary__table thead th:nth-child(5),.air-summary__table tbody td:nth-child(5),.air-summary__table thead th:nth-child(6),.air-summary__table tbody td:nth-child(6){display:none}.air-summary__mobile-note{display:block}}
 </style>"""
 
 
