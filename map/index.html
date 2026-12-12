@@ -1341,6 +1341,7 @@ const abroadPlaces = abroadCatalogue.places.map(({name,category,region,area,kind
 const views = {
   food: {
     name:'한입지도', type:'맛집', title:'유튜브 맛집 지도,', end:'영상 속 그 맛집 어디였지?',
+    tabTitle:'유튜브 맛집 지도·미슐랭 맛집 | 한입지도',
     description:'가게 이름이나 지역으로 찾아보고, 맛집 리뷰와 위치를 확인하세요.',
     placeholder:'예: 제주, 국밥, 이재모피자', searchLabel:'가게, 지역 또는 메뉴 검색',
     filterLabel:'음식 종류', filterDefault:'모든 음식', listTitle:'장소 둘러보기', reviewLabel:'맛집 리뷰',
@@ -1349,6 +1350,7 @@ const views = {
   },
   stay: {
     name:'한밤지도', type:'숙소', title:'호캉스 숙소 지도,', end:'영상 속 그 숙소 어디였지?',
+    tabTitle:'호캉스 숙소 지도·국내 숙소 추천 | 한밤지도',
     description:'여행·숙소 리뷰 영상에서 확인한 국내 숙소를 찾아보세요.',
     placeholder:'예: 제주, 글램핑, 아트빌라스', searchLabel:'숙소, 지역 또는 숙소 특징 검색',
     filterLabel:'숙소 종류', filterDefault:'모든 숙소 유형', listTitle:'숙소 둘러보기', reviewLabel:'숙소 리뷰',
@@ -1366,7 +1368,7 @@ const views = {
     kindLabel:{'':'구분 · 테마',hotel:'체인 · 브랜드',michelin:'음식 테마'},
     kindDefault:{'':'모든 구분',hotel:'모든 체인',michelin:'모든 음식 테마'},
     listTitleByType:{'':'호텔 · 미쉐린 둘러보기',hotel:'호텔 둘러보기',michelin:'미쉐린 식당 둘러보기'},
-    tabTitle:'해외지도 | 영상 속 해외 호텔·미쉐린 찾기', places:abroadPlaces,
+    tabTitle:'해외 호텔·미쉐린 레스토랑 지도 | 해외지도', places:abroadPlaces,
     dataUpdated:'2026-12-09 06:30 KST',
     channels:abroadCatalogue.channels, storage:'abroad-guide:saved:v1',
     regions:['일본','동남아','미주','유럽','중화권','오세아니아','중동·기타'],
