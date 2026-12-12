@@ -89,6 +89,14 @@ def project(card):
                                        "unit": model.get("unit") or mile["unit"], "value":value,
                                        "rounding":"floor" if model.get("rounding") == "complete_units" or rule["id"] == "woori-all-premium-103188" else "half_up"}]
                 card["componentExcluded"] = []
+                if rule["id"] == "ibk-i-mileage-skypass":
+                    # Eligible foreign spend stacks with the base pool and is already
+                    # identifiable by input category. Domestic duty-free cannot be inferred.
+                    card["components"].append({
+                        "label": "적격 해외 추가 마일리지 · 국내면세와 공유",
+                        "keys": ["overseas"], "unit": 1000, "value": MILE_WON,
+                        "rounding": "half_up", "capUnits": 2000,
+                    })
         else:
             common = tier(rule.get("capTiers"), minimum)
             for g in groups:

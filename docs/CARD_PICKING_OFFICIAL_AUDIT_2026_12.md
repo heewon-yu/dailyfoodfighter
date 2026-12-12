@@ -9,12 +9,12 @@
 | BC카드 | BC 바로 On&Off 카드 | [대조 출발점](https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=1020400000) | 미착수 |
 | BC카드 | BC 바로 케이뱅크 히든카드 | [대조 출발점](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000) | 미착수 |
 | IBK기업은행 | I-ALL | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000) | 공식 혜택 대조 · 집계 산식 보강 |
-| IBK기업은행 | I-Mileage (대한항공) | [대조 출발점](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail) | 미착수 |
+| IBK기업은행 | I-Mileage (대한항공) | [대조 출발점](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail) | 공식 적립 기준 대조 · 해외 추가 확정층, 국내면세·스타벅스 미산정 |
 | IBK기업은행 | IBK포인트(신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY) | 미착수 |
 | IBK기업은행 | IBK포인트3.8 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=cashback) | 미착수 |
 | IBK기업은행 | K-패스 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258&WHBN_VCD=%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A&pageId=CA01020000) | 미착수 |
-| KB국민카드 | BeV V카드(스카이패스형) | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306) | 미착수 |
-| KB국민카드 | HERITAGE Smart [대한항공 마일리지형] | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126) | 미착수 |
+| KB국민카드 | BeV V카드(스카이패스형) | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306) | 공식 요일 적립 및 통합 한도 대조 · 월 합계 추정, 특별 가맹점 미산정 |
+| KB국민카드 | HERITAGE Smart [대한항공 마일리지형] | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126) | 공식 기본·KB Pay 대조 · 중복 추가와 한도 반영 |
 | KB국민카드 | K-패스카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09321) | 미착수 |
 | KB국민카드 | KB NEED Pay 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09800&mainCC=a) | 공식 전월 2구간·공유 한도·중복 대조 · 해외 기본 및 KB Pay 정정 |
 | KB국민카드 | KB YOU Prime 카드 | [대조 출발점](https://card.kbcard.com/cards/products/credit-cards/kb-you-prime-card) | 미착수 |
@@ -261,3 +261,11 @@
 - 비교 산식은 기존 16개 월 합계 계약을 유지한다. 1P=5.4원 비교 가정, 국내 일반·해외 각 18만원이고 모두 적격 완성 단위일 때 일반 3,888원, 프리미엄 6,480원. 일반 카드의 건별 1,500원 미만 거래 또는 우대 거래 절사액은 월 합계만으로 재현할 수 없으므로 실제 명세서의 확정 포인트가 아니다. 국내 힐튼·항공·면세 소비를 일반 항목에서 추정하지 않고, 연회비·바우처·이벤트는 월 비교에 넣지 않는다.
 
 공식 자료 부분 대조 누적 **60/118장**, 금액 산식 수정 누적 **47장**. 이번 변경은 검수 문서와 검산 테스트만 포함하며 운영 미반영.
+
+### 2026-12-13 06:00 KST: 대한항공 마일리지 3종 — IBK·KB
+
+- [기업은행 I-Mileage 대한항공 103401](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=344&ad_cd=cashback) 및 [BC 세부](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail): Mastercard 42,000원/국내전용 41,000원. 전월 50만원(사용등록~익월 말 마일·스타벅스 유예). 적격 국내외 결제월 합계 천원당 1마일 무한도, 해외·국내면세 추가 천원당 1마일 공유 월 2천. 각 합계를 따로 반올림, 유이자할부 원금은 첫 회차. 세금·공과금·4대보험·공공기관·학교·관리비·상품권/충전·후불교통·대출·수수료·무이자·취소 제외, 할인 받은 결제는 추가로 적립 제외. 적격 해외 300만원은 확정·최대 모두 5천마일. 국내면세는 일반 소비로 추측하지 않음. 스타벅스 국내 적격 1만원 이상 4천원(월 1·연 12회)은 가맹점·거래 및 할인 적용액과 마일 배제가 분리되지 않아 월 비교 미산정.
+- [KB HERITAGE Smart 대한항공 09126](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126): 국내전용/Mastercard 20만원. 적격 국내 1천원당 1마일·해외 2마일, 기본 무실적·무한도. 적격 국내 KB Pay는 전월 50만원부터 2천원당 1마일 추가, 기본과 중복, 월 2천마일, 신규 등록~익월 말 유예. 세금·공과금·관리비·교육·4대보험·현금성·수수료·무이자·취소 등 적격 제외 및 KB Pay 해외/무승인 추가 제외. 월 비교는 건별 반올림을 재현하지 않음. KB Pay 추가는 명확히 가정 가능한 국내 업종만 조건부 최대에 넣고 자동납부·교통은 제외. 연 1회 택1 쿠폰은 제외. 공식 5만원 국내 KB Pay 예시: 50마일 기본, 25마일 추가.
+- [KB BeV V 스카이패스 09306](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306&mainCC=a): Mastercard 30만원/K-World 29만5천원, 전월 50만원·최초 등록~익월 유예, 납부 순서 기준 월 3만마일 공유(이월 없음). 1,500원당 월~목 기본 1.2마일·대상 커피/편의점/자동납부 1.5, 금~일 일반 1.5·국내 골프장/호텔/면세 3(기내·PG·입점 제외). 일시불/할부 적격, 무이자·세금/공과금·학비·수수료·상품권/충전·취소 제외. 기존 확정층은 평일 기본, 최대는 우대가 식별되지 않는 소비에 주말 일반만 가정. 전용 업종의 3마일·가맹점/순서·건별 반올림은 월 입력으로 분리 못 하며 바우처·분기·연간 혜택은 미산정.
+
+공식 자료 부분 대조 누적 **63/118장**, 금액 산식 수정 누적 **50장**. 감사 브랜치 전용, 운영 미반영.

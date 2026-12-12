@@ -919,8 +919,22 @@ LAYERS.update({
                         for key in ("online", "delivery", "subscription")},
     },
     "I-Mileage (대한항공)": {
-        "summary": "해외·국내 면세점 1천원당 1마일 추가 · 추가 통합 월 2천 마일",
-        "maximumMileage": {"keys": ["overseas", "general"], "capMiles": 2_000},
+        "checkedOn": "2026-12-13",
+        "summary": "전월 50만원 · 적격 해외 1천원당 추가 1마일(월 2천 마일 공유) · 국내면세·스타벅스 별도 미산정",
+    },
+    "HERITAGE Smart [대한항공 마일리지형]": {
+        "checkedOn": "2026-12-13",
+        "summary": "국내 1천원당 1마일·해외 2마일 · 전월 50만원이면 적격 국내 KB Pay 추가, 월 2천 마일",
+        "conditional": {key: cat(0.5, group="heritage-kbpay", group_cap=20_000, stacking=True,
+                                 basis="적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정")
+                        for key in KB_PAY_KEYS},
+    },
+    "BeV V카드(스카이패스형)": {
+        "checkedOn": "2026-12-13",
+        "summary": "전월 50만원 · 1,500원당 평일 1.2·주말 1.5마일 · 월 3만 마일(호텔·골프·면세 특별분 미산정)",
+        "maximumCap": 300_000,
+        "conditional": {key: cat(1, unlimited=True, basis="금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정")
+                        for key in [*KB_PAY_KEYS, "overseas", "rent", "telecom", "subscription"]},
     },
     "삼성카드 & MILEAGE PLATINUM (스카이패스)": {
         "summary": "지정 백화점·주유·커피·편의점·택시 1천원당 2마일 · 특별 월 2천 마일",

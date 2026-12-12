@@ -12816,131 +12816,104 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_base",
    "condCats": {
-    "telecom": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 통신·인터넷",
-     "group": null
-    },
-    "transit": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 대중교통",
-     "group": null
-    },
     "cafe": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 카페",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "cvs": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 구독(OTT·멤버십)",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "dining": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 외식",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "delivery": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 배달앱",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "online": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 온라인쇼핑",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "mart": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 마트",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "dept": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 백화점",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "fuel": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 2.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 해외결제",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     },
     "general": {
-     "rate": 1.0,
+     "rate": 0.5,
      "cap": null,
      "assumedCap": null,
+     "basis": "적격 국내 KB Pay 2천원당 1마일 추가 · 결제 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 납부한 적립 대상 기타 일반결제",
-     "group": null
+     "group": "heritage-kbpay",
+     "stacking": true,
+     "groupCap": 20000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "해외결제 2% · 통신·인터넷 1% · 대중교통 1% 외 10개 업종 (조건 충족 시)",
+   "conditionSummary": "국내 1천원당 1마일·해외 2마일 · 전월 50만원이면 적격 국내 KB Pay 추가, 월 2천 마일",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -12949,17 +12922,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 17000.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "해외결제 2% · 통신·인터넷 1% · 대중교통 1% 외 10개 업종 (조건 충족 시)",
-    "conditionGap": 600.0
+    "conditionalRate": 1.1258278145695364,
+    "conditionSummary": "국내 1천원당 1마일·해외 2마일 · 전월 50만원이면 적격 국내 KB Pay 추가, 월 2천 마일",
+    "conditionGap": 5300.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 17000.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 600.0
+   "conditionalRate": 1.1258278145695364,
+   "conditionGap": 5300.0
   },
   {
    "discoveryRank": 61,
@@ -16137,140 +16110,132 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_base",
    "condCats": {
-    "rent": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 아파트관리비",
-     "group": null
-    },
-    "telecom": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 통신·인터넷",
-     "group": null
-    },
-    "transit": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 대중교통",
-     "group": null
-    },
     "cafe": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 카페",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "cvs": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 구독(OTT·멤버십)",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "dining": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 외식",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "delivery": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 배달앱",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "online": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 온라인쇼핑",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "mart": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 마트",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "dept": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 백화점",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "fuel": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 해외결제",
-     "group": null
+     "group": null,
+     "unlimited": true
     },
     "general": {
-     "rate": 1.0,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 기타 일반결제",
-     "group": null
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "rent": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "telecom": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "금~일 적격 일반 사용 1,500원당 1.5마일 · 월 소비 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "아파트관리비 1% · 통신·인터넷 1% · 대중교통 1% 외 11개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 1,500원당 평일 1.2·주말 1.5마일 · 월 3만 마일(호텔·골프·면세 특별분 미산정)",
+   "maximumCap": 300000,
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -16279,17 +16244,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 10960.0,
-    "conditionalMaxMonthly": 14300.0,
+    "conditionalMaxMonthly": 13700.0,
     "confirmedRate": 0.7258278145695365,
-    "conditionalRate": 0.9470198675496689,
-    "conditionSummary": "아파트관리비 1% · 통신·인터넷 1% · 대중교통 1% 외 11개 업종 (조건 충족 시)",
-    "conditionGap": 3340.0
+    "conditionalRate": 0.9072847682119205,
+    "conditionSummary": "전월 50만원 · 1,500원당 평일 1.2·주말 1.5마일 · 월 3만 마일(호텔·골프·면세 특별분 미산정)",
+    "conditionGap": 2740.0
    },
    "confirmedMonthly": 10960.0,
-   "conditionalMaxMonthly": 14300.0,
+   "conditionalMaxMonthly": 13700.0,
    "confirmedRate": 0.7258278145695365,
-   "conditionalRate": 0.9470198675496689,
-   "conditionGap": 3340.0
+   "conditionalRate": 0.9072847682119205,
+   "conditionGap": 2740.0
   },
   {
    "discoveryRank": 83,
@@ -16972,20 +16937,13 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_conditional",
    "condCats": {},
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "해외·국내 면세점 1천원당 1마일 추가 · 추가 통합 월 2천 마일",
-   "maximumMileage": {
-    "keys": [
-     "overseas",
-     "general"
-    ],
-    "capMiles": 2000
-   },
+   "conditionSummary": "전월 50만원 · 적격 해외 1천원당 추가 1마일(월 2천 마일 공유) · 국내면세·스타벅스 별도 미산정",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [
@@ -17008,6 +16966,16 @@
      "unit": 1000,
      "value": 10,
      "rounding": "half_up"
+    },
+    {
+     "label": "적격 해외 추가 마일리지 · 국내면세와 공유",
+     "keys": [
+      "overseas"
+     ],
+     "unit": 1000,
+     "value": 10,
+     "rounding": "half_up",
+     "capUnits": 2000
     }
    ],
    "componentExcluded": [],
@@ -17016,17 +16984,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700,
-    "conditionalMaxMonthly": 14700,
+    "conditionalMaxMonthly": 11700,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.9735099337748344,
-    "conditionSummary": "해외·국내 면세점 1천원당 1마일 추가 · 추가 통합 월 2천 마일",
-    "conditionGap": 3000
+    "conditionalRate": 0.7748344370860927,
+    "conditionSummary": "전월 50만원 · 적격 해외 1천원당 추가 1마일(월 2천 마일 공유) · 국내면세·스타벅스 별도 미산정",
+    "conditionGap": 0
    },
    "confirmedMonthly": 11700,
-   "conditionalMaxMonthly": 14700,
+   "conditionalMaxMonthly": 11700,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.9735099337748344,
-   "conditionGap": 3000
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0
   },
   {
    "discoveryRank": 89,
