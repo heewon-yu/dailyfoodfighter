@@ -534,6 +534,7 @@
   var sortMode = "confirmed";
 
   function render() {
+    if (!cfg) return;
     var spends = {}, ov = {}, cb = {};
     document.querySelectorAll("input[data-cat]").forEach(function (i) { spends[i.getAttribute("data-cat")] = n(i.value); });
     var total = 0;
@@ -651,6 +652,14 @@
     renderStatic();
   }
 
+  function setRankControls(enabled) {
+    ["pick-calc", "pick-preset"].forEach(function (id) {
+      var button = q(id);
+      if (button) button.disabled = !enabled;
+    });
+    document.querySelectorAll(".pick-sort").forEach(function (button) { button.disabled = !enabled; });
+  }
+
   function bind() {
     ["m-spend", "m-benefit", "m-fee", "m-voucher", "m-cashback", "m-bonus"].forEach(function (id) {
       var el = q(id);
@@ -671,11 +680,11 @@
     var calcBtn = q("pick-calc");
     if (calcBtn) calcBtn.addEventListener("click", function (e) { e.preventDefault(); render(); });
     document.querySelectorAll(".pick-sort").forEach(function (btn) {
-      btn.addEventListener("click", function () { setSort(btn.getAttribute("data-sort")); });
+      btn.addEventListener("click", function () { if (cfg) setSort(btn.getAttribute("data-sort")); });
     });
-    setSort("confirmed");
     var presetBtn = q("pick-preset");
     if (presetBtn) presetBtn.addEventListener("click", function () {
+      if (!cfg) return;
       document.querySelectorAll("input[data-cat]").forEach(function (i) {
         var v = cfg.preset[i.getAttribute("data-cat")] || 0;
         i.value = v ? Number(v).toLocaleString("ko-KR") : "";
@@ -684,14 +693,25 @@
     });
   }
 
+  bind();
+  setRankControls(false);
+  var status = q("pick-load-status");
   fetch("/card/picking/picking-data.json?v=18", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (data) { cfg = data; bind(); })
-    .catch(function () {
-      var out = q("pick-live");
-      if (out) {
-        out.hidden = false;
-        out.innerHTML = '<p class="pick-note">계산 데이터를 불러오지 못했습니다. 아래 예시 결과 표를 참고하세요.</p>';
+    .then(function (data) {
+      if (!data || !Array.isArray(data.cards) || !data.cards.length ||
+          !Array.isArray(data.categories) || !data.categories.length ||
+          !data.preset || typeof data.preset !== "object" || Array.isArray(data.preset)) {
+        throw new Error("Invalid ranking data");
       }
+      cfg = data;
+      setSort("confirmed");
+      setRankControls(true);
+      if (status) status.textContent = "";
+    })
+    .catch(function () {
+      cfg = null;
+      setRankControls(false);
+      if (status) status.textContent = "카드 데이터를 불러오지 못했습니다. 아래는 예시 소비 기준이며, 내 소비로 다시 계산하려면 새로고침하세요.";
     });
 })();

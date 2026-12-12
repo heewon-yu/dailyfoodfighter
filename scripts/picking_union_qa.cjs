@@ -3,7 +3,7 @@ const vm = require('vm');
 const assert = require('node:assert/strict');
 const vectors = JSON.parse(fs.readFileSync(0, "utf8"));
 function calculator(jsPath, jsonPath) {
-  const source = fs.readFileSync(jsPath, "utf8").split("  fetch(")[0];
+  const source = fs.readFileSync(jsPath, "utf8").split(/\n  (?:bind\(\);|fetch\()/)[0];
   assert(source.includes("function calc("));
   const ctx = {cfgFixture: JSON.parse(fs.readFileSync(jsonPath, "utf8"))};
   vm.createContext(ctx);

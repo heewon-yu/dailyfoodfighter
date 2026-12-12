@@ -35,7 +35,40 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
   document: { getElementById: id => els[id] ||= make(), querySelectorAll: () => inputs },
   fetch: async url => { assert(String(url).startsWith("/card/picking/picking-data.json")); return { ok: true, json: async () => cfg }; },
 });
+async function checkFallback(fetch, label) {
+  const fallback = {"pick-live": Object.assign(make(), { hidden: true })};
+  const sortButtons = [make(), make()];
+  vm.runInNewContext(source, {
+    document: {
+      getElementById: id => fallback[id] ||= make(),
+      querySelectorAll: sel => sel === ".pick-sort" ? sortButtons : [],
+    },
+    fetch,
+  });
+  // Even before fetching completes, manual input and both tabs work.
+  fallback["m-spend"].value = "12000000";
+  fallback["m-benefit"].value = "240000";
+  fallback["m-benefit"].events.input();
+  assert.equal(fallback["m-r2"].textContent, "2.00%", label);
+  assert.equal(fallback["m-r4"].textContent, "20,000원", label);
+  fallback["mtab-top5"].events.click();
+  assert.equal(fallback["mpanel-top5"].hidden, false, label);
+  for (let i = 0; i < 10; i++) await Promise.resolve();
+  assert.match(fallback["pick-load-status"].textContent, /불러오지 못했습니다.*예시 소비/, label);
+  assert(fallback["pick-calc"].disabled && fallback["pick-preset"].disabled, label);
+  assert(sortButtons.every(btn => btn.disabled), label);
+  fallback["pick-calc"].events.click({ preventDefault() {} });
+  assert.equal(fallback["pick-live"].hidden, true, label);
+  fallback["mtab-manual"].events.click();
+  fallback["m-benefit"].value = "360000";
+  fallback["m-benefit"].events.input();
+  assert.equal(fallback["m-r2"].textContent, "3.00%", label);
+}
+
 (async () => {
+  await checkFallback(async () => { throw new Error("request blocked"); }, "network rejection");
+  await checkFallback(async () => ({ ok: true, json() { return JSON.parse("{"); } }), "malformed JSON");
+  await checkFallback(async () => ({ ok: true, json: async () => ({ cards: [] }) }), "invalid schema");
   for (let i = 0; i < 100; i++) await Promise.resolve();
   const almost = (a, b, label) => assert(Math.abs(a - b) < 1e-6, label + ": " + a + " vs " + b);
   for (const [i, s] of scenarios.entries()) {
@@ -59,6 +92,8 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
       assert(!("condWeight" in shown) && !("conservativeMonthly" in shown.layers));
     }
   }
+  assert.equal(els["pick-calc"].disabled, false);
+  assert.equal(els["pick-load-status"].textContent, "");
   els["mtab-top5"].events.click();
   assert(!els["mpanel-top5"].hidden);
   els["pick-calc"].events.click({ preventDefault() {} });
@@ -68,9 +103,9 @@ vm.runInNewContext(instrumented, { expose(fn, lf) { calc = fn; layerCalc = lf; }
   assert(els["pick-live"].innerHTML.includes("확정 월 혜택") && els["pick-live"].innerHTML.includes("최대 월 혜택"));
   els["pick-sort"] = els["pick-sort"] || make();
   const html = fs.readFileSync("card/picking/index.html", "utf8");
-  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=21'));
+  assert(html.includes('card-topics.css?v=8') && html.includes('picking.js?v=22'));
   assert.equal((html.match(/>검증 기준<\/a>/g) || []).length, 1);
   assert(html.includes("확정 혜택순") && !html.includes("보수적 기대값") && html.includes("최대 혜택순"));
   assert.equal((html.match(/<tr data-card="/g) || []).length, cfg.cards.length);
-  console.log(cfg.cards.length + " cards × " + scenarios.length + " scenarios: browser/Python parity; layer parity; TOP 5/empty/HTML checks passed");
+  console.log(cfg.cards.length + " cards × " + scenarios.length + " scenarios: browser/Python parity; layer parity; TOP 5/empty/HTML and three data-failure checks passed");
 })().catch(e => { console.error(e); process.exitCode = 1; });

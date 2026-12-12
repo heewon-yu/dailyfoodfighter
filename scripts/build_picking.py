@@ -827,7 +827,7 @@ def render(data: dict) -> str:
             "@type": "WebApplication", "@id": f"{URL}#app", "name": "신용카드 피킹률 계산기",
             "url": URL, "applicationCategory": "FinanceApplication", "operatingSystem": "Web",
             "inLanguage": "ko-KR",
-            "description": "월 소비 항목을 입력하면 전월실적을 충족했다고 가정해 신용카드 실질 피킹률과 연간 순혜택 순위를 계산합니다.",
+            "description": "월 소비 항목을 입력하면 전월실적을 충족했다고 가정해 신용카드의 확정·최대 월 혜택과 피킹률 순위를 비교합니다.",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isAccessibleForFree": True,
             "publisher": {"@type": "Organization", "name": "쓸모있는 모음.zip", "url": f"{SITE}/"},
         },
@@ -900,18 +900,19 @@ def render(data: dict) -> str:
 <form class="pick-form" id="pick-form" onsubmit="return false">
 <div class="pick-grid">{inputs}</div>
 <div class="pick-actions">
-<button type="button" id="pick-calc" class="pick-btn">계산하기</button>
-<button type="button" id="pick-preset" class="pick-btn pick-btn--ghost">예시 소비 채우기</button>
+<button type="button" id="pick-calc" disabled class="pick-btn">계산하기</button>
+<button type="button" id="pick-preset" disabled class="pick-btn pick-btn--ghost">예시 소비 채우기</button>
 <span class="pick-total" id="pick-total">월 총사용액 0원</span>
 </div>
 <p class="pick-note">입력값은 서버로 보내지 않고 브라우저에서만 계산합니다. 빈칸·0원·음수는 0원으로 처리합니다. 처음에는 모든 항목이 비어 있으니, ‘예시 소비 채우기’로 한 번에 채우거나 쓰는 항목만 입력하세요.</p>
 </form>
 
 <div class="pick-sortbar" role="group" aria-label="정렬 기준">
-<button type="button" class="pick-sort is-on" data-sort="confirmed" aria-pressed="true">확정 혜택순</button>
-<button type="button" class="pick-sort" data-sort="max" aria-pressed="false">최대 혜택순</button>
+<button type="button" class="pick-sort is-on" disabled data-sort="confirmed" aria-pressed="true">확정 혜택순</button>
+<button type="button" class="pick-sort" disabled data-sort="max" aria-pressed="false">최대 혜택순</button>
 <span class="pick-note">전환하면 전체 표 순서와 TOP 5가 바뀝니다.</span>
 </div>
+<p id="pick-load-status" class="pick-note" role="status">카드 데이터를 불러오는 중입니다.</p>
 <div id="pick-live" class="pick-live" hidden></div></section>
 
 <section class="topic-guide"><div id="pick-static"><h2>기본 시나리오 결과 — 확정 혜택 TOP 5</h2>
@@ -944,7 +945,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=21" defer></script>
+<script src="/card/assets/picking.js?v=22" defer></script>
 </body></html>
 """
     return page
