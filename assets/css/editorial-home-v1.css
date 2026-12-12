@@ -173,3 +173,14 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   .editorial-home__mast { grid-template-columns:minmax(0,1fr) auto 48px; column-gap:8px; }
   .editorial-home__wordmark span { display:block; }
 }
+/* Match the key and card's visible areas while retaining their contrasting proportions. */
+@media (min-width:761px) {
+  .editorial-home__payment { width:clamp(203px,30.5%,306px); }
+}
+@media (min-width:541px) and (max-width:760px) {
+  .editorial-home__stay { top:41%; }
+  .editorial-home__payment { left:16%; width:clamp(142px,32%,181px); }
+}
+@media (max-width:540px) {
+  .editorial-home__payment { width:clamp(123px,51%,195px); left:8%; }
+}

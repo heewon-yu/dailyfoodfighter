@@ -158,7 +158,11 @@
     {% else %}
     {% unless page.site_name %}"alternateName": "데일리푸드파이터",{% endunless %}
     "inLanguage": ["ko", "en"],
+    {% if page.portal_editorial %}
+    "@id": "https://dailyfoodfighter.com/#website",
+    {% else %}
     "isPartOf": { "@id": "https://dailyfoodfighter.com/#website" },
+    {% endif %}
     "publisher": { "@id": "https://dailyfoodfighter.com/#organization" }
     {% endif %}
   }
@@ -200,8 +204,8 @@
     "@type": "WebSite",
     "@id": "https://dailyfoodfighter.com/#website",
     "url": "https://dailyfoodfighter.com/",
-    "name": "쓸모있는 모음.zip",
-    "alternateName": "데일리푸드파이터",
+    "name": "Everyday.zip",
+    "alternateName": ["쓸모있는 모음.zip", "데일리푸드파이터"],
     "inLanguage": "ko",
     "isAccessibleForFree": true,
     "publisher": { "@id": "https://dailyfoodfighter.com/#organization" }
@@ -267,7 +271,7 @@
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=3">{% endif %}
+  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=4">{% endif %}
   
   <!-- Google Analytics 4 (GA4) + 네이버 애널리틱스 — 실서버 도메인에서만 로드·전송 -->
   {% include analytics.html %}
