@@ -791,7 +791,7 @@ def render(data: dict) -> str:
             "inLanguage": "ko-KR",
             "description": "월 소비 항목을 입력하면 전월실적을 충족했다고 가정해 신용카드 실질 피킹률과 연간 순혜택 순위를 계산합니다.",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isAccessibleForFree": True,
-            "publisher": {"@type": "Organization", "name": "Everyday.zip", "url": f"{SITE}/"},
+            "publisher": {"@type": "Organization", "@id": "https://dailyfoodfighter.com/#organization", "name": "Everyday.zip", "url": f"{SITE}/"},
         },
         {
             "@type": "BreadcrumbList", "@id": f"{URL}#breadcrumb",
