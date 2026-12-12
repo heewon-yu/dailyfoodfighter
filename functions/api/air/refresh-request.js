@@ -1,7 +1,7 @@
 import { routeMonthFreshness, FRESH_POLICY } from '../../_lib/air-refresh-freshness.js';
 import { json, routeHandler } from '../../_shared/http.js';
 import { anonymizedRequester } from '../../_shared/requester.js';
-import { isoToMs, sinceIso } from '../../_shared/time.js';
+import { isoToMs } from '../../_shared/time.js';
 import { iata, isoMonth } from '../../_shared/validation.js';
 
 /**
@@ -14,12 +14,13 @@ import { iata, isoMonth } from '../../_shared/validation.js';
  *                 started_at, finished_at, error_msg, attempts},
  *           fresh:{rows, collected_at, hours, fresh, fresh_policy, fresh_date, today},
  *           fresh_policy:"rolling_12h", fresh_hours:null, ← fresh_hours 는 호환용 null
- *           queue:{pending, processing, requested_24h, daily_limit, requester_limit},
+ *           queue:{daily_limit:null, requester_limit:null, fresh_policy}, ← 큐 개수는 워커 전용 API 에서만
  *           retry_after_seconds? }
  *
  * GET /api/air/refresh-request?origin=ICN&destination=ORD&month=2026-12   (공개)
  *   프론트가 상태 배지를 갱신할 때 쓰는 상태 조회. 같은 모양(ok/status/item/fresh/queue)을
  *   돌려주되, 큐에 아무 요청도 없으면 status 는 "none" 이다.
+ *   최근 요청이 pending/processing 이면 fresh 는 null 이다(신선도는 워커가 인출 때 판정).
  *
  * 재조회 기준 (rolling 12시간)
  *   · 그 노선-월의 좌석 수집(collected_at) 또는 실제 성공 조회(finished_at)가
@@ -70,27 +71,19 @@ async function freshness(db, origin, destination, month) {
   return routeMonthFreshness(db, PROGRAM, origin, destination, month);
 }
 
-async function queueSummary(db) {
-  const windowStart = sinceIso(24 * 60);
-  const [pending, processing, requested] = await Promise.all([
-    db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'pending'`).first(),
-    db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'processing'`).first(),
-    db
-      .prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE requested_at >= ?`)
-      .bind(windowStart)
-      .first()
-  ]);
+/**
+ * 응답의 queue 필드 — 호환용 정책 값만 돌려준다(D1 질의 없음).
+ * 2026-12-13: pending·processing·24시간 요청 수 COUNT 3개를 뺐다. 프론트(air/assets/app.js)와
+ * 워커 모두 이 숫자를 쓰지 않는데, 상태 폴링(20초 간격)마다 대기 행 전체와 24시간 요청 행을 읽었다.
+ * 큐 현황은 워커 전용 GET /api/air/refresh-queue 의 counts 로 본다.
+ */
+const QUEUE_POLICY = Object.freeze({ daily_limit: null, requester_limit: null, fresh_policy: FRESH_POLICY });
 
-  return {
-    pending: pending && Number.isFinite(pending.n) ? pending.n : 0,
-    processing: processing && Number.isFinite(processing.n) ? processing.n : 0,
-    requested_24h: requested && Number.isFinite(requested.n) ? requested.n : 0,
-    // 일일 상한은 폐지(rolling 12시간 정책이 대신한다). 필드는 호환용으로 남긴다.
-    daily_limit: null,
-    requester_limit: null,
-    fresh_policy: FRESH_POLICY
-  };
+function queueSummary() {
+  return { ...QUEUE_POLICY };
 }
+
+const ACTIVE_STATUSES = new Set(['pending', 'processing']);
 
 /** 같은 노선-월의 가장 최근 요청 1건(상태 무관). */
 async function latestRequest(db, origin, destination, month) {
@@ -158,7 +151,7 @@ export async function onRequestPost({ request, env }) {
         status: 'fresh_enough',
         item: itemOf(current),
         fresh,
-        queue: await queueSummary(db),
+        queue: queueSummary(),
         fresh_policy: FRESH_POLICY,
         fresh_hours: null
       });
@@ -172,7 +165,7 @@ export async function onRequestPost({ request, env }) {
         status: 'deduped',
         item: itemOf(active),
         fresh,
-        queue: await queueSummary(db),
+        queue: queueSummary(),
         fresh_policy: FRESH_POLICY,
         fresh_hours: null
       });
@@ -191,7 +184,7 @@ export async function onRequestPost({ request, env }) {
         status: 'failed_cooldown',
         item: itemOf(latest),
         fresh,
-        queue: await queueSummary(db),
+        queue: queueSummary(),
         retry_after_seconds: retryAfter,
         fresh_policy: FRESH_POLICY,
         fresh_hours: null
@@ -220,7 +213,7 @@ export async function onRequestPost({ request, env }) {
           status: 'deduped',
           item: itemOf(current),
           fresh,
-          queue: await queueSummary(db),
+          queue: queueSummary(),
           fresh_policy: FRESH_POLICY,
           fresh_hours: null
         });
@@ -238,7 +231,7 @@ export async function onRequestPost({ request, env }) {
       status: 'queued',
       item: itemOf(saved),
       fresh,
-      queue: await queueSummary(db),
+      queue: queueSummary(),
       fresh_policy: FRESH_POLICY,
       fresh_hours: null
     });
@@ -261,19 +254,18 @@ export async function onRequestGet({ request, env }) {
   const { origin, destination, month } = scope;
 
   try {
-    const fresh = await freshness(db, origin, destination, month);
+    // 대기·처리 중이면 신선도를 다시 재지 않는다 — 워커가 인출할 때 같은 12시간 규칙으로 판정하고,
+    // 프론트는 done 이 되면 finished_at 으로 표시를 갱신한다(폴링마다 신선도 질의 3개 절약).
     const latest = await latestRequest(db, origin, destination, month);
-    const queue = await queueSummary(db);
-
-    let status = 'none';
-    if (latest) status = latest.status;
+    const active = Boolean(latest && ACTIVE_STATUSES.has(latest.status));
+    const fresh = active ? null : await freshness(db, origin, destination, month);
 
     return json({
       ok: true,
-      status,
+      status: latest ? latest.status : 'none',
       item: itemOf(latest),
       fresh,
-      queue,
+      queue: queueSummary(),
       fresh_policy: FRESH_POLICY,
       fresh_hours: null
     });

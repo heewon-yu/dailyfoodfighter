@@ -1,4 +1,4 @@
-import { routeMonthFreshness, FRESH_HOURS } from '../../_lib/air-refresh-freshness.js';
+import { routeMonthFreshness } from '../../_lib/air-refresh-freshness.js';
 import { authorizeBearer } from '../../_shared/auth.js';
 import { json, routeHandler } from '../../_shared/http.js';
 import { isoToMs, sinceIso } from '../../_shared/time.js';
@@ -11,11 +11,11 @@ import { isoToMs, sinceIso } from '../../_shared/time.js';
  *   응답: { ok:true,
  *           item:{id, origin, destination, month, requested_at, attempts} | null,
  *           fresh:{rows, collected_at, hours, fresh},   ← 이미 최신이면 수집 없이 done 보고
- *           counts:{pending, processing, done_24h, failed_24h},
+ *           counts:{pending, processing},   ← done_24h·failed_24h 는 peek 에서만
  *           stale_recovered }
  *
  * GET /api/air/refresh-queue?peek=1&limit=5
- *   가져가지 않고 대기 목록만 본다(점검·모니터링용).
+ *   가져가지 않고 대기 목록만 본다(점검·모니터링용). counts 에 done_24h·failed_24h 도 담는다.
  *
  * POST /api/air/refresh-queue           (Authorization: Bearer $AIR_INGEST_TOKEN)
  *   body: { id:12, status:"done"|"failed", error_msg?:"…", collected_at?:"…", note?:"…" }
@@ -54,7 +54,12 @@ const STARVATION_MINUTES = 30;
  * 코드 안의 상수이며 사용자 입력이 아니므로 SQL 리터럴로 넣는다(바인딩 순서 어긋남 없음).
  */
 const FIRST_CLASS_DESTINATIONS = ['LAX', 'ORD', 'LHR', 'CDG', 'BOS'];
-const CLAIM_ATTEMPTS = 3;
+/**
+ * 한 번의 GET 에서 최신(12시간 내)·범위 밖 후보를 건너뛰며 시도할 최대 건수.
+ * 시도 1건 ≈ D1 질의 7개라, 5건이어도 recoverStale·정리·counts 를 합쳐 41개로
+ * D1 무료 플랜의 호출당 질의 상한(50) 안이다.
+ */
+const CLAIM_ATTEMPTS = 5;
 const MAX_RETRY_ATTEMPTS = 3;
 const REPORT_STATUSES = new Set(['done', 'failed']);
 const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
@@ -97,28 +102,30 @@ function itemOf(row) {
   };
 }
 
-async function counts(db) {
-  const windowStart = sinceIso(24 * 60);
-  const [pending, processing, done, failed] = await Promise.all([
-    db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'pending'`).first(),
-    db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'processing'`).first(),
-    db
-      .prepare(
-        `SELECT COUNT(*) AS n FROM air_refresh_queue
-          WHERE status = 'done' AND finished_at >= ?`
-      )
-      .bind(windowStart)
-      .first(),
-    db
-      .prepare(
-        `SELECT COUNT(*) AS n FROM air_refresh_queue
-          WHERE status = 'failed' AND finished_at >= ?`
-      )
-      .bind(windowStart)
-      .first()
-  ]);
-
+/**
+ * 큐 현황. 워커는 pending·processing 만 쓴다(heartbeat 보고·IDLE 로그).
+ * 끝난 행 24시간 집계(done_24h·failed_24h)는 그 구간 행을 전부 읽는데 쓰는 곳이 없어
+ * 점검용 peek 에서만 센다(2026-12-13 — 워커가 90초마다 폴링하며 하루 960번 읽던 값).
+ * @param {{ recent?: boolean }} [options]
+ */
+async function counts(db, { recent = false } = {}) {
   const number = row => (row && Number.isFinite(row.n) ? row.n : 0);
+  const active = [
+    db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'pending'`).first(),
+    db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'processing'`).first()
+  ];
+  if (!recent) {
+    const [pending, processing] = await Promise.all(active);
+    return { pending: number(pending), processing: number(processing) };
+  }
+  const windowStart = sinceIso(24 * 60);
+  const finishedSince = status => db
+    .prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = ? AND finished_at >= ?`)
+    .bind(status, windowStart)
+    .first();
+  const [pending, processing, done, failed] = await Promise.all([
+    ...active, finishedSince('done'), finishedSince('failed')
+  ]);
   return {
     pending: number(pending),
     processing: number(processing),
@@ -152,11 +159,17 @@ async function recoverStale(db) {
   }
 }
 
-/** 과거 월·제외 공항·최근 신선도 창 내 기조회 pending 건을 개수 제한 없이 일괄 패스 처리한다. */
+/**
+ * 과거 월·제외 공항 pending 건을 일괄 패스 처리한다(pending 인덱스만 읽는다).
+ *
+ * 2026-12-13: '이미 최신인 pending 건' 일괄 정리는 뺐다. 그 UPDATE 는 폴링마다 pending 행마다
+ * 좌석 행·큐 이력을 다시 훑어 하루 103만 행을 읽었다. 같은 12시간 판정은 인출 직후
+ * routeMonthFreshness 로 한 건씩 하고(아래 claim 루프), 워커도 fresh 면 브라우저를 열지 않는다.
+ * pending 은 웹이 '12시간 안에 확인 안 된 노선-월'만 넣으므로 인출 시점에 최신인 건은 드물다.
+ */
 async function prunePendingQueue(db) {
   const nowIso = new Date().toISOString();
   const todayMonth = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 7);
-  const freshnessCutoff = sinceIso(FRESH_HOURS * 60);
   try {
     await db
       .prepare(
@@ -167,32 +180,8 @@ async function prunePendingQueue(db) {
       )
       .bind(nowIso, todayMonth)
       .run();
-
-    await db
-      .prepare(
-        `UPDATE air_refresh_queue
-            SET status = 'done', finished_at = ?, error_msg = NULL, note = 'skipped_fresh_server'
-          WHERE status = 'pending'
-            AND (
-              EXISTS (
-                SELECT 1 FROM air_award_dates d
-                 WHERE d.program = ? AND d.origin = air_refresh_queue.origin
-                   AND d.destination = air_refresh_queue.destination AND d.month = air_refresh_queue.month
-                   AND d.collected_at >= ?
-              )
-              OR EXISTS (
-                SELECT 1 FROM air_refresh_queue q
-                 WHERE q.origin = air_refresh_queue.origin AND q.destination = air_refresh_queue.destination
-                   AND q.month = air_refresh_queue.month AND q.status = 'done'
-                   AND COALESCE(q.note, '') NOT LIKE 'skipped_fresh%'
-                   AND q.finished_at >= ?
-              )
-            )`
-      )
-      .bind(nowIso, PROGRAM, freshnessCutoff, freshnessCutoff)
-      .run();
   } catch (err) {
-    /* 일괄 정리 실패 시 아래 루프로 폴백 */
+    /* 일괄 정리 실패 시 아래 claim 루프가 한 건씩 같은 규칙으로 건너뛴다 */
   }
 }
 
@@ -226,7 +215,7 @@ export async function onRequestGet({ request, env }) {
         mode: 'peek',
         item: null,
         pending: (results || []).map(itemOf),
-        counts: await counts(db)
+        counts: await counts(db, { recent: true })
       });
     }
 
