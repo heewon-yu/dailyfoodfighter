@@ -50,9 +50,14 @@ body {
   font-size: 16px;
   line-height: 1.6;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  /* anywhere 는 좁은 칸에서 한글 단어를 글자 단위로 쪼갠다. 넘칠 때만 끊는 break-word 로 둔다. */
+  overflow-wrap: break-word;
   overflow-x: hidden;
 }
+
+/* 문단 끝 한 단어가 홀로 남지 않게, 제목은 줄 길이를 고르게 */
+p, li, dd, td, th, caption, small, figcaption, summary { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
 
 a { color: var(--p700); }
 a:hover { color: var(--p600); }
@@ -178,7 +183,7 @@ img { max-width: 100%; }
 .hotel-main {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 26px 20px 60px;
+  padding: 26px 20px 36px;
 }
 
 /* -------------------------------------------------------------------- hero */
@@ -289,10 +294,10 @@ img { max-width: 100%; }
   box-shadow: var(--shadow);
 }
 
+.panel__title > span { margin-left: 4px; }
 .panel__title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  /* flex 로 두면 제목 글자와 개수 표시(span)가 따로 칸을 차지해 어긋난다 — 한 줄 글로 흐르게 */
+  display: block;
   font-size: 1.05rem;
   font-weight: 900;
   letter-spacing: -.03em;
@@ -754,7 +759,7 @@ img { max-width: 100%; }
 /* ---------------------------------------------------------------- footer */
 
 .hotel-footer {
-  margin-top: 40px;
+  margin-top: 24px;
   border-top: 1px solid var(--line);
   background: #fff;
 }
@@ -790,7 +795,7 @@ img { max-width: 100%; }
   .hotel-tab { font-size: .84rem; padding: 8px 10px; }
   .hotel-tab .t-long { display: none; }
   .hotel-tab .t-short { display: inline; }
-  .hotel-main { padding: 16px 14px 44px; }
+  .hotel-main { padding: 16px 14px 28px; }
   .hotel-hero { padding: 26px 20px 24px; border-radius: 20px; }
   .hotel-hero__desc { font-size: .9rem; }
   .hero-stats { margin-top: 16px; gap: 6px; }
@@ -939,7 +944,7 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 @media(max-width:490px){
   .hcal-layer{padding:6px}
   .hcal{padding:12px 9px 10px;border-radius:14px}
-  .hcal__title{font-size:1.02rem;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+  .hcal__title{font-size:1.02rem;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
   .hcal__bar{gap:6px;margin:10px 0 8px;padding:8px}
   .hcal__bar .select{min-width:0;width:auto;flex:1;font-size:.8rem}
   .hcal__bar .hcal__refresh{padding-inline:7px;font-size:.72rem;white-space:nowrap}
@@ -991,7 +996,7 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 /* 오늘의 호텔: 기존 결과 카드와 버튼을 그대로 사용. */
 .hotel-today-group + .hotel-today-group { margin-top: clamp(28px, 4vw, 44px); }
 .hotel-today-group .hcard__main { flex-wrap: wrap; }
-.hotel-today-group .hcard__name { overflow-wrap: anywhere; }
+.hotel-today-group .hcard__name { overflow-wrap: break-word; }
 .hotel-today-group .hotel-today-more { justify-content: center; }
 .hotel-today-group .hotel-today-more .btn { flex: 0 1 auto; }
 .hotel-today-group .hotel-today-more[hidden] { display: none; }

@@ -68,12 +68,12 @@ POPULAR = [
 ]
 
 REGION_LEAD = {
-    "일본": "가장 짧은 구간으로 편도 프레스티지 22,500마일(성수기 32,500마일)입니다. 주말 출발과 평일 출발의 표식 차이가 커서 날짜를 하루만 옮겨도 결과가 달라집니다.",
-    "중국·동북아시아": "일본과 같은 15,000마일 구간입니다. 홍콩·타이베이·상하이는 출장 수요가 꾸준해 성수기와 무관하게 좌석이 일찍 닫히는 편입니다.",
-    "동남아시아·괌": "편도 프레스티지 35,000마일(성수기 52,500마일) 구간입니다. 연휴와 겹치면 17,500마일이 더 들기 때문에 날짜를 먼저 확정하지 않는 편이 좋습니다.",
-    "북미": "편도 프레스티지 62,500마일(성수기 92,500마일) 구간입니다. 귀국편에는 '미주 출발' 성수기가 따로 적용되어 가는 편과 오는 편의 시즌이 다를 수 있습니다.",
-    "유럽·중동": "편도 프레스티지 62,500마일(성수기 92,500마일) 구간입니다. 장거리라 성수기·평수기 차이가 30,000마일로 커서 출발일 조정 여지가 가장 큰 구간입니다.",
-    "대양주": "편도 프레스티지 62,500마일(성수기 92,500마일) 구간입니다. 남반구 현지 휴가철과 대한민국 출발 성수기가 겹치는 달이 있어 같은 달 안에서도 날짜별 차이를 봐야 합니다.",
+    "일본": "가장 짧은 구간입니다. 주말 출발과 평일 출발의 표식 차이가 커서 날짜를 하루만 옮겨도 결과가 달라집니다.",
+    "중국·동북아시아": "홍콩·타이베이·상하이는 출장 수요가 꾸준해 성수기와 무관하게 좌석이 일찍 닫히는 편입니다.",
+    "동남아시아·괌": "연휴와 겹치면 17,500마일이 더 들기 때문에 날짜를 먼저 확정하지 않는 편이 좋습니다.",
+    "북미": "귀국편에는 '미주 출발' 성수기가 따로 적용되어 가는 편과 오는 편의 시즌이 다를 수 있습니다.",
+    "유럽·중동": "장거리라 성수기·평수기 차이가 30,000마일로 커서 출발일 조정 여지가 가장 큰 구간입니다.",
+    "대양주": "남반구 현지 휴가철과 대한민국 출발 성수기가 겹치는 달이 있어 같은 달 안에서도 날짜별 차이를 봐야 합니다.",
 }
 
 
@@ -232,10 +232,11 @@ def build_block() -> str:
                 + '</tr>\n'
             )
         parts.append('      </tbody>\n    </table>\n  </div>\n')
-        parts.append(
-            '  <p class="air-summary__mobile-note">휴대폰 화면에서는 최근 2개월만 보입니다. 세 번째 달과 일등석은 노선 상세에서 확인하세요.</p>\n'
-        )
 
+    # 휴대폰 안내는 표마다 반복하지 않고 한 번만 둔다.
+    parts.append(
+        '  <p class="air-summary__mobile-note">휴대폰 화면에서는 최근 2개월만 보입니다. 세 번째 달과 일등석은 노선 상세에서 확인하세요.</p>\n'
+    )
     parts.append(
         '  <p class="air-summary__note">표 읽는 법 — <b>11일</b>은 그 달 가운데 프레스티지 보너스 좌석 표식이 확인된 날짜 수이고, <b>조회 N일</b>은 달력이 응답한 날짜 수입니다. '
         '<b>표식 없음</b>은 조회했지만 해당 등급 표식이 없었다는 뜻이며 <b>미조회</b>는 아직 달력에 열리지 않았다는 뜻입니다. '
@@ -266,7 +267,9 @@ STYLE = """<style>
 .air-summary h3{font-size:16px;margin:22px 0 6px;color:#0f2340}
 .air-summary__region-lead{margin:0 0 8px;font-size:13px;line-height:1.7;color:#475569}
 .air-summary__tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
-.air-summary__table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.air-summary__table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;table-layout:fixed}
+.air-summary__table thead th:first-child{width:24%}
+.air-summary__table thead th:nth-child(2){width:18%}
 .air-summary__table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .air-summary__table th,.air-summary__table td{padding:9px 11px;text-align:left;border-bottom:1px solid #edf2f7;vertical-align:top}
 .air-summary__table thead th{background:#f7fafc;font-size:12px;color:#475569;font-weight:700;white-space:nowrap}
@@ -281,9 +284,9 @@ STYLE = """<style>
 .air-summary__note{font-size:12.5px;line-height:1.75;color:#475569;margin:14px 0 0}
 .air-summary__more{font-size:13px;line-height:1.8;margin:8px 0 0}
 .air-summary__more a{color:#1d4ed8;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.air-summary__mobile-note{display:none;font-size:11.5px;color:#94a3b8;margin:6px 0 0}
+.air-summary__mobile-note{display:none;font-size:12px;color:#64748b;margin:12px 0 0}
 @media(max-width:760px){.air-summary__facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.air-summary__table{min-width:0;font-size:12px}.air-summary__table th,.air-summary__table td{padding:8px 7px}.air-summary__table thead th{white-space:normal;font-size:11px;line-height:1.35}.air-summary__table tbody th{white-space:normal;font-size:12px}.air-summary__table tbody th a{border-bottom:0}.air-summary__table td small{font-size:10.5px}.air-summary__table td.cell-miles{font-size:11.5px}.air-summary__table thead th:nth-child(5),.air-summary__table tbody td:nth-child(5),.air-summary__table thead th:nth-child(6),.air-summary__table tbody td:nth-child(6){display:none}.air-summary__mobile-note{display:block}}
+@media(max-width:640px){.air-summary__table{min-width:0;font-size:12px}.air-summary__table th,.air-summary__table td{padding:8px 7px}.air-summary__table thead th{white-space:normal;font-size:11px;line-height:1.35}.air-summary__table tbody th{white-space:normal;font-size:12px}.air-summary__table thead th:first-child{width:30%}.air-summary__table thead th:nth-child(2){width:26%}.air-summary__table tbody th a{border-bottom:0}.air-summary__table td small{font-size:10.5px}.air-summary__table td.cell-miles{font-size:11.5px;white-space:normal}.air-summary__table thead th:nth-child(5),.air-summary__table tbody td:nth-child(5),.air-summary__table thead th:nth-child(6),.air-summary__table tbody td:nth-child(6){display:none}.air-summary__mobile-note{display:block}}
 </style>"""
 
 
