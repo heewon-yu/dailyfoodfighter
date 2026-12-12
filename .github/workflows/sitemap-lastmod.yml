@@ -1,0 +1,60 @@
+name: Sitemap lastmod daily refresh
+
+# 사이트맵 lastmod(_data/sitemap_lastmod.yml)를 하루 한 번 자동으로 맞춘다 (2026-12-12).
+#
+# 배경: lastmod 값은 scripts/sitemap_lastmod.py 가 "각 HTML 파일을 마지막으로 고친 커밋 시각"으로 만든다.
+# 그런데 이 스크립트를 손으로만 돌려, 마일지도 노선 페이지는 매일 새 스냅샷으로 커밋되는데도
+# 사이트맵에는 12월 6일 날짜가 그대로 남아 있었다.
+#
+# 하루 한 번만 돌리는 이유: 노선 페이지는 수집 파이프라인이 몇 분 간격으로 커밋한다.
+# 커밋마다 lastmod 를 바꾸면 하루에 수십 번 바뀌어 검색엔진이 이 신호를 믿지 않게 된다.
+#
+# 이 워크플로는 _data/sitemap_lastmod.yml 한 파일만 고친다. 수집·검색 코드와 페이지 본문은 건드리지 않는다.
+
+on:
+  schedule:
+    - cron: '30 18 * * *' # 매일 03:30 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sitemap-lastmod
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # 파일별 마지막 커밋 시각을 읽으려면 전체 이력이 필요하다. 파일 내용(blob)은 받지 않아 가볍다.
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Rebuild sitemap lastmod
+        run: python3 scripts/sitemap_lastmod.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- _data/sitemap_lastmod.yml; then
+            echo "lastmod 변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/sitemap_lastmod.yml
+          git commit -m "chore(seo): daily sitemap lastmod refresh"
+          # 수집 파이프라인이 몇 분 간격으로 main 에 커밋하므로, 밀리면 최신 main 위로 다시 올려 재시도한다.
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push 거절됨 (시도 $attempt) — 최신 main 으로 rebase 후 재시도"
+            sleep $((attempt * 10))
+            git pull --rebase origin main
+          done
+          echo "push 실패" >&2
+          exit 1

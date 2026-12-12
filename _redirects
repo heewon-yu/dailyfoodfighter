@@ -5,6 +5,15 @@
 /hotel/assets/hotel-app.js /hotel/assets/hotel-stay-v31.js 302
 # 마일지도 공용 스타일 파일 이름 변경(2026-12-09) — 캐시된 HTML이 옛 경로를 불러도 화면이 깨지지 않게 이동
 /air/assets/milemap-app.css /air/assets/air-app.css 301
+# 마일지도 옛 탭 주소(2026-12-12): 본문 40자 안팎의 이동 안내 페이지(noindex + 다른 주소 canonical)였던 것을
+# 301 영구 이동으로 바꿔 검색엔진에 엇갈린 신호를 주지 않게 한다. 페이지 파일은 남겨 두지만 Cloudflare Pages는
+# 같은 경로에 파일이 있어도 _redirects를 먼저 따른다.
+/air/status      /air/            301
+/air/status/     /air/            301
+/air/journey     /air/            301
+/air/journey/    /air/            301
+/air/map         /air/calendar/   301
+/air/map/        /air/calendar/   301
 # ── 카테고리 통합(2026-11-27) ─────────────────────────────────────
 # 기존 4개 카테고리를 '식재료 백과'(KO) / 'Food Guide'(EN) 한 페이지로 통합하고
 # 페이지 안에서 과일·채소 / 육류·수산 필터로 나눈다.
