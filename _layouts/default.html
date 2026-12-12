@@ -262,6 +262,7 @@
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css">{% endif %}
   
   <!-- Google Analytics 4 (GA4) + 네이버 애널리틱스 — 실서버 도메인에서만 로드·전송 -->
   {% include analytics.html %}
@@ -276,8 +277,11 @@
   <meta name="theme-color" content="#042362">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 </head>
-<body{% if page.portal %} class="living-guide-site"{% endif %}>
+<body{% if page.portal %} class="living-guide-site{% if page.portal_editorial %} editorial-home-site{% endif %}"{% endif %}>
 
+  {% if page.portal_editorial %}
+    {{ content }}
+  {% else %}
   <!-- Header -->
   <header class="site-header">
     <div class="wrapper header-inner">
@@ -348,6 +352,7 @@
       </p>
     </div>
   </footer>
+  {% endif %}
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
