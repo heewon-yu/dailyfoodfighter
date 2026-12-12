@@ -41,8 +41,8 @@
 | 롯데카드 | 디지로카 Las Vegas | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584) | 공식 건별 국내외 할인 대조 · 해외 확정 하한 보강 |
 | 롯데카드 | 디지로카 London | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718) | 공식 기본·추가 캐시백 대조 · 적격 국내외 최대 보강 |
 | 롯데카드 | 디지로카 Paris | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14728-A14728) | 공식 월 할인 대조 · 지정몰·멤버십 최대 보강 |
-| 롯데카드 | 힐튼 아너스 아멕스 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14733-A14733) | 미착수 |
-| 롯데카드 | 힐튼 아너스 아멕스 프리미엄 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735) | 미착수 |
+| 롯데카드 | 힐튼 아너스 아멕스 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14733-A14733) | 카드사 공식 적립률·건별 이월·제외 대조 · 월 추정 산식 유지 |
+| 롯데카드 | 힐튼 아너스 아멕스 프리미엄 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735) | 카드사 비교표·힐튼 제휴 안내로 적립률 대조 · 적립 약관 일부 미확인 |
 | 삼성카드 | THE 1 (스카이패스) | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1450) | 미착수 |
 | 삼성카드 | THE iD. 1st | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1886) | 미착수 |
 | 삼성카드 | THE iD. PLATINUM(포인트) | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1874) | 미착수 |
@@ -253,3 +253,11 @@
 - 하나머니 1=1원, 세금·공과금·관리비·사회보험·학교 납입/등록금·상품권/선불 충전·임대료·무이자 등 적립 제외. 실적 제외와 적립 제외는 별개. 기본/특별 동일 거래 중복 금지, 최대층은 적격 가맹점 배분 가정. 16개 월 입력으로 따로 식별할 수 없는 직접 항공·면세·여행, 다른 모든 한도 소진 후의 기본 적립, 신규 유예, 승인·매입 순서와 건별 반올림, 연 바우처·라운지는 미합산. 수치가 확인돼도 해당 입력만으로 계산할 수 없는 항목은 별도 검증 대상으로 둔다.
 
 공식 자료 부분 대조 누적 **58/118장**, 금액 산식 수정 누적 **47장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-13 02:00 KST: 롯데 힐튼 아너스 아멕스 2종
+
+- [일반 P14733-A14733](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14733-A14733), 심의필 2026-C1a-12745: 국내전용 247,000원, AMEX 250,000원. 적격 국내 일반은 1,500원당 2P, 적격 해외·국내외 힐튼·오프라인 면세·대한항공/아시아나 직접 예매는 4P. 적립에 전월실적·한도 없음. 국내전용의 해외는 적용 안 됨. 타 결제일 할인과 비교해 큰 혜택만 적용. 세금·사회보험·공과금·관리비·임대료·교육 납입금·상품권/충전·택시·대중교통·통행료·무이자할부 등은 적립 제외. 1,500원 이상 결제의 건별 완성 단위를 먼저 적립하고 절사 잔액은 국내외를 합산해 다음 달 기본율 2P로 올림 적립. 항공은 여행사/대행·패키지·간편결제 제외. 숙박권·등급·라운지는 월 적립과 별도.
+- [프리미엄 P14735-A14735](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735): [롯데카드 비교표](https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14733-A14733) 및 [힐튼 한국 제휴 페이지](https://www.hilton.com/ko/hilton-honors/credit-cards/)에서 국내전용 497,000원, AMEX 500,000원, 적격 일반 국내 2P·오프라인 면세와 지정 항공 6P·힐튼과 해외 8P(1,500원당) 대조. [롯데 공식 해외 적립 예시](https://m.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11107)는 해외 기본 8P와 기간제 보너스를 따로 기재한다. 정확한 SKU의 상세 상품 본문을 가져오지 못했으므로 프리미엄의 건별 처리·한도·제외·중복을 일반형과 동일하다고 확정하지 않음.
+- 비교 산식은 기존 16개 월 합계 계약을 유지한다. 1P=5.4원 비교 가정, 국내 일반·해외 각 18만원이고 모두 적격 완성 단위일 때 일반 3,888원, 프리미엄 6,480원. 일반 카드의 건별 1,500원 미만 거래 또는 우대 거래 절사액은 월 합계만으로 재현할 수 없으므로 실제 명세서의 확정 포인트가 아니다. 국내 힐튼·항공·면세 소비를 일반 항목에서 추정하지 않고, 연회비·바우처·이벤트는 월 비교에 넣지 않는다.
+
+공식 자료 부분 대조 누적 **60/118장**, 금액 산식 수정 누적 **47장**. 이번 변경은 검수 문서와 검산 테스트만 포함하며 운영 미반영.

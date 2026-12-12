@@ -42,6 +42,11 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# Hilton: eligible complete units only; no annual fee, vouchers, or transit accrual.
+hilton_spend = {"general":180_000,"overseas":180_000,"rent":180_000,
+                "tax":180_000,"utility":180_000,"transit":180_000}
+for hilton_name, expected in (("힐튼 아너스 아멕스", 3_888), ("힐튼 아너스 아멕스 프리미엄", 6_480)):
+    check(hilton_name, hilton_spend, expected, expected)
 # JADE: preserve the ordinary tier, separate the shared special cap, and replace
 # rather than stack preferential purchases.
 check("JADE Classic", {"overseas":100_000,"general":200_000}, 3_000, 3_500)
