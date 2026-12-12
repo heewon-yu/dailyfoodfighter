@@ -679,6 +679,34 @@
     return { rows, stats };
   }
 
+  // Open a saved month without loading the whole map or registering a refresh.
+  async function savedMonth({ origin, destination, month }) {
+    if (![origin, destination].every(code => /^[A-Z]{3}$/.test(code)) ||
+        origin === destination || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+      throw new Error("INVALID_SAVED_SCOPE");
+    }
+
+    const match = row => row.origin === origin && row.destination === destination && row.month === month;
+    if (sourceOverride() !== "static") {
+      try {
+        const key = `${origin}-${destination}-${month}`;
+        const result = await fetchJson(API_ROOT + "routes?" + new URLSearchParams({ scopes: key }), "default");
+        if (result.ok !== true || !Array.isArray(result.items) || !result.scopes?.includes(key)) {
+          throw new Error("SAVED_SCOPE_UNAVAILABLE");
+        }
+        const stats = { raw: 0, newUnproven: 0 };
+        const rows = result.items.map(item => normalize(item, stats, "").row).filter(row => row && match(row));
+        if (rows.length || sourceOverride() === "d1") return { rows, source: "d1" };
+      } catch (error) {
+        if (sourceOverride() === "d1") throw error;
+      }
+    }
+
+    const manifest = await staticManifest();
+    const payload = await assembleRows(manifest, { month }, null);
+    return { rows: payload.rows.filter(match), source: "static" };
+  }
+
   function normalize(raw, stats, region) {
     stats.raw++;
 
@@ -1855,7 +1883,7 @@
     KE_AWARD_URL, KE_HOTPICK_URL, liveSeatUrl, liveSeatLink,
     CABINS, CABIN_BY_KEY, CABIN_BY_LETTER, NAV, REGION_LABEL,
     el, fmtMiles, fmtDate, fmtMonth, fmtDateTime, fmtAge, hoursSince, todayKst,
-    getManifest, loadRows, data, allData, manifestMeta, isStaleRow, safePath,
+    getManifest, loadRows, data, allData, savedMonth, manifestMeta, isStaleRow, safePath,
     priceOf, payableMiles, statusBadge, cabinChip, priceNode, emptyState,
     seasonBadge, milesText, hotpickBadge, hotpickNote,
     airports, routeCatalog, airportLabel, airportShort, searchText, airport, routeHref, routeHead,

@@ -8,6 +8,79 @@
       text: `${label} · ${date ? (combined ? "좌석·승급 통합 표식" : "좌석 표식 있음") : seen ? "좌석 표식 없음" : "미확인"}`
     });
 
+  let monthDialog;
+  let openRequest = 0;
+
+  function calendarDialog() {
+    if (monthDialog) return monthDialog;
+    const title = Air.el("h2", { id: "today-month-title" });
+    const route = Air.el("p", { class: "air-results-summary" });
+    const close = Air.el("button", { type: "button", class: "air-btn air-btn--ghost air-btn--sm", text: "닫기", autofocus: true });
+    const body = Air.el("div", { class: "air-today-month__body" });
+    const dialog = Air.el("dialog", { class: "air-today-month", "aria-labelledby": title.id }, [
+      Air.el("div", { class: "air-today-month__head" }, [Air.el("div", null, [title, route]), close]),
+      body
+    ]);
+    close.addEventListener("click", () => dialog.close());
+    document.body.append(dialog);
+    monthDialog = { dialog, title, route, body };
+    return monthDialog;
+  }
+
+  async function openMonth(row) {
+    const { dialog, title, route, body } = calendarDialog();
+    const request = ++openRequest;
+    title.textContent = Air.fmtMonth(row.month) + " 좌석 달력";
+    route.textContent = `${airport(row.origin)} → ${airport(row.destination)}`;
+    body.replaceChildren(Air.el("p", { class: "air-loading", role: "status", text: "저장된 월별 좌석을 불러오는 중입니다." }));
+    body.setAttribute("aria-busy", "true");
+    if (!dialog.open) dialog.showModal();
+    body.scrollTop = 0;
+
+    try {
+      const [{ rows, source }] = await Promise.all([Air.savedMonth(row), Air.award?.ready()]);
+      if (request !== openRequest || !dialog.open) return;
+
+      const observed = rows.filter(seat => seat.status !== "unknown");
+      const generatedAt = rows.flatMap(seat => [seat.collectedAt, seat.sourceUpdatedAt])
+        .filter(stamp => Number.isFinite(Date.parse(stamp))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+      const summary = Air.el("p", { class: "air-inline-note", text: generatedAt
+        ? `${source === "static" ? "공개 스냅샷 · " : ""}마지막 기록 ${Air.fmtDateTime(generatedAt)}`
+        : "확인된 좌석 기록이 없는 날짜는 빈칸으로 표시합니다." });
+      let selectedDate = "";
+      function render() {
+        const options = {
+          month: row.month, origin: row.origin, rows: observed, meta: { generatedAt }, selectedDate,
+          onSelect(date) {
+            const active = document.activeElement;
+            const gridcell = active?.getAttribute("role") === "gridcell";
+            const label = gridcell ? active.getAttribute("aria-label") : null;
+            renderDate(date, label);
+          }
+        };
+        body.replaceChildren(summary, Air.monthCalendar.grid(options),
+          ...(selectedDate ? [Air.monthCalendar.detail(selectedDate, observed, options)] : []));
+      }
+      function renderDate(date, focusLabel) {
+        selectedDate = date;
+        const scrollTop = body.scrollTop;
+        render();
+        body.scrollTop = scrollTop;
+        const target = Array.from(body.querySelectorAll('[role="gridcell"]')).find(cell =>
+          focusLabel ? cell.getAttribute("aria-label") === focusLabel : cell.getAttribute("aria-pressed") === "true");
+        target?.focus({ preventScroll: true });
+      }
+      render();
+    } catch {
+      if (request !== openRequest || !dialog.open) return;
+      const retry = Air.el("button", { class: "air-btn air-btn--ghost", type: "button", text: "다시 불러오기" });
+      retry.addEventListener("click", () => openMonth(row));
+      body.replaceChildren(Air.el("p", { role: "status", text: "저장된 월별 좌석을 불러오지 못했어요." }), retry);
+    } finally {
+      if (request === openRequest) body.setAttribute("aria-busy", "false");
+    }
+  }
+
   function card(row) {
     const today = Air.todayKst();
     const observed = [row.business_date, row.first_date].filter(value => value && value >= today).sort()[0];
@@ -16,6 +89,11 @@
     const firstOfMonth = row.month + "-01";
     const date = observed || (row.month === today.slice(0, 7) ? today : firstOfMonth > today ? firstOfMonth : null);
     const scope = { origin: row.origin, destination: row.destination, month: row.month };
+    const month = Air.el("button", {
+      class: "flight-card__link air-today-month-trigger", type: "button", text: "월 전체 보기",
+      "aria-haspopup": "dialog"
+    });
+    month.addEventListener("click", () => openMonth(row));
     return Air.el("article", { class: "flight-card" }, [
       Air.el("div", { class: "flight-card__top" }, [
         Air.el("strong", { text: `${airport(row.origin)} → ${airport(row.destination)}` })
@@ -29,7 +107,7 @@
         cabin("일등석", row.first_date, row.first_seen, row.first_combined)
       ]),
       Air.el("div", { class: "flight-card__meta" }, [
-        Air.el("a", { class: "flight-card__link", href: "/air/calendar/?" + new URLSearchParams(scope) + "#air-calendar-slot", text: "월 전체 보기" }),
+        month,
         Air.liveSeatLink({ ...scope, date }) || Air.el("a", {
           class: "flight-card__link", href: "https://www.koreanair.com/booking/search?bookingType=A",
           target: "_blank", rel: "noopener noreferrer", text: "실시간 좌석 보기 ↗"

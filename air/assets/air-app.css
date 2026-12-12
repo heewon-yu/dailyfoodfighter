@@ -2161,3 +2161,42 @@ img { max-width: 100%; }
 @media print {
   .air-header__links { display: none; }
 }
+
+/* Saved month dialog, shared grid styles above. */
+.air-today-month-trigger { cursor: pointer; font-family: inherit; border: 0; padding: 0; background: transparent; }
+.air-today-month {
+  width: min(760px, calc(100% - 20px));
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink, #0f2340);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 80px rgb(15 35 64 / .24);
+}
+.air-today-month[open] { display: flex; flex-direction: column; }
+.air-today-month::backdrop { background: rgb(15 35 64 / .56); }
+body:has(.air-today-month[open]) { overflow: hidden; }
+.air-today-month__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+  padding: 12px clamp(8px, 3vw, 20px);
+  border-bottom: 1px solid var(--line);
+}
+.air-today-month__head h2 { font-size: clamp(17px, 5vw, 23px); margin: 0 0 4px; }
+.air-today-month__head p { margin: 0; }
+.air-today-month__head button { flex: none; }
+.air-today-month__body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px clamp(6px, 2vw, 20px) 16px;
+}
+.air-today-month__body > .air-inline-note { margin: 0 0 10px; }
+.air-today-month .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
