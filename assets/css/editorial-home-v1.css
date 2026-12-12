@@ -223,3 +223,17 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   }
   .editorial-home__gallery--shuffled .editorial-home__flight { width:88%; --scatter-x:clamp(5px,2vw,10px); }
 }
+
+/* 2026-12-13 홈 소개 영역: 갤러리 아래 보이는 H1·사이트 소개·최근 글 */
+.editorial-home__intro{width:min(720px,100%);margin:0 auto 64px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink);font-size:15px;line-height:1.75;word-break:keep-all}
+.editorial-home__intro h1{margin:0 0 10px;font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.01em}
+.editorial-home__intro h2{margin:30px 0 8px;font-size:16px;font-weight:700}
+.editorial-home__intro p{margin:0 0 12px}
+.editorial-home__intro .editorial-home__lede{font-size:16px}
+.editorial-home__intro a{color:inherit;text-decoration:underline;text-decoration-color:#bdb5c9;text-underline-offset:3px}
+.editorial-home__intro a:hover{color:#5f4584}
+.editorial-home__latest{margin:0 0 14px;padding:0;list-style:none}
+.editorial-home__latest li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.editorial-home__latest time{flex:none;color:#6f6a78;font-size:13px}
+.editorial-home__more{font-size:13px;color:#6f6a78}
+@media(max-width:540px){.editorial-home__intro{margin-bottom:40px;font-size:14.5px}.editorial-home__latest li{flex-direction:column;gap:2px}}
