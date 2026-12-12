@@ -267,7 +267,7 @@
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=2">{% endif %}
+  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=3">{% endif %}
   
   <!-- Google Analytics 4 (GA4) + 네이버 애널리틱스 — 실서버 도메인에서만 로드·전송 -->
   {% include analytics.html %}
@@ -279,7 +279,61 @@
   {% endif %}
   <!-- PWA: 홈 화면에 설치·실행 (manifest · 아이콘 · 테마색) -->
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#042362">
+  <meta name="theme-color" content="{% if page.portal_editorial %}#ffffff{% else %}#042362{% endif %}">
+  {% if page.portal_editorial %}
+  <script>
+  (function () {
+    var promptEvent;
+    var standalone = navigator.standalone === true || ['standalone', 'minimal-ui', 'fullscreen'].some(function (mode) {
+      return window.matchMedia('(display-mode: ' + mode + ')').matches;
+    });
+    if (standalone) {
+      document.documentElement.classList.add('pwa-standalone');
+      try {
+        if (!sessionStorage.getItem('everyday-launch-seen')) {
+          sessionStorage.setItem('everyday-launch-seen', '1');
+          document.documentElement.classList.add('pwa-launching');
+        }
+      } catch (_) {}
+    }
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      promptEvent = event;
+    });
+    window.addEventListener('appinstalled', function () {
+      promptEvent = null;
+      var button = document.getElementById('home-install');
+      var dialog = document.getElementById('home-install-help');
+      if (button) button.hidden = true;
+      if (dialog && dialog.open) dialog.close();
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.getElementById('home-install');
+      var dialog = document.getElementById('home-install-help');
+      if (standalone || !button || !dialog || !dialog.showModal) return;
+      button.hidden = false;
+      var isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isAppleMobile) {
+        dialog.querySelector('[data-install-other]').hidden = true;
+        dialog.querySelector('[data-install-ios]').hidden = false;
+      }
+      button.addEventListener('click', async function () {
+        if (promptEvent) {
+          var pending = promptEvent;
+          promptEvent = null;
+          try {
+            var result = await pending.prompt();
+            if (result && result.outcome === 'accepted') button.hidden = true;
+            return;
+          } catch (_) {}
+        }
+        dialog.showModal();
+      });
+    });
+  })();
+  </script>
+  {% endif %}
   {% unless page.portal_editorial %}<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">{% endunless %}
 </head>
 <body{% if page.portal %} class="living-guide-site{% if page.portal_editorial %} editorial-home-site{% endif %}"{% endif %}>
