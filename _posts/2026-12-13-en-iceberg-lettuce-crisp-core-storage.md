@@ -2,7 +2,7 @@
 layout: post
 title: "Iceberg Lettuce: The Ice-Water Soak, the Core, and Two Weeks in the Fridge"
 date: 2026-12-13 05:34:00 +0900
-last_modified_at: 2026-12-13 06:25:00 +0900
+last_modified_at: 2026-12-13 06:40:00 +0900
 lang: en
 category: "Vegetables"
 tags: [Cooking & Storage, Food Safety]
@@ -98,6 +98,7 @@ USDA's FoodKeeper guidance for iceberg and romaine gives **1–2 weeks** refrige
 | Leaves separated into a container with a towel | 0–2 °C | 3–5 days | Cut edges brown, softening by day 3 |
 | Washed and bagged while still wet | 0–2 °C | 1–2 days | Limp, sour smell |
 | Room temperature | about 20 °C | half a day to a day | Leaves yellow and collapse |
+{: .cmp}
 
 Values are practical estimates for a home fridge at 0–2 °C. Cultivar and time since harvest change them.
 
@@ -117,6 +118,7 @@ At 14 kcal per 100 g, iceberg looks like free food. What gets poured on top chan
 | Mayonnaise, 1 tbsp (15 g) | about 102 kcal | 7.3× |
 | Cooking oil, 1 tbsp (13.5 g) | about 119 kcal | 8.5× |
 | 70 g iceberg + 1 tbsp mayonnaise | about 112 kcal | lettuce share is 10 kcal |
+{: .cmp}
 
 A whole head — roughly 500 g — is about 70 kcal. Two tablespoons of mayonnaise on top add 200 kcal. That is why salads often fail as weight-loss meals: **the lettuce fills the plate, and the sauce brings the calories.** Bottled dressings vary widely in fat content, so the per-serving figure on the label is the only reliable number.
 

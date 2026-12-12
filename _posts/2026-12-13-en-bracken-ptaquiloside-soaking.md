@@ -2,7 +2,7 @@
 layout: post
 title: "Bracken Fern (Gosari): Why 5 Minutes of Boiling and 12 Hours of Soaking"
 date: 2026-12-13 05:36:00 +0900
-last_modified_at: 2026-12-13 06:25:00 +0900
+last_modified_at: 2026-12-13 06:40:00 +0900
 lang: en
 category: "Vegetables"
 tags: [Korean Food, Food Safety]
@@ -77,6 +77,7 @@ The database keeps three separate entries for the same plant because of water. F
 | Water | 92.3 g | not listed | 12.2 g |
 | Potassium | 305 mg | not listed | 2,879 mg |
 | Iron | 0.88 mg | not listed | 6.4 mg |
+{: .cmp}
 {: .cmp}
 
 Source: Korea National Food Composition Database 10.4, entries 'bracken, raw', 'bracken, blanched' and 'bracken, dried' (entry 752, analysed by the Korean food authority, 1996). Cells the database does not list are marked 'not listed' rather than filled with zero.

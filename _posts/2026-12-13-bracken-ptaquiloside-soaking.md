@@ -2,7 +2,7 @@
 layout: post
 title: "고사리 5분 삶고 12시간 우려야 하는 이유, 말린 고사리 불리는 법"
 date: 2026-12-13 05:32:00 +0900
-last_modified_at: 2026-12-13 06:25:00 +0900
+last_modified_at: 2026-12-13 06:40:00 +0900
 lang: ko
 category: "채소"
 tags: [한식, 식품안전]
