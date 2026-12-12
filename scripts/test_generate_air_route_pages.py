@@ -21,7 +21,7 @@ class RouteGeneratorTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.scripts = self.root / "scripts"
         self.scripts.mkdir()
-        for name in ("generate_air_route_pages.py", "air_route_notes.py"):
+        for name in ("generate_air_route_pages.py", "air_route_notes.py", "air_page_parts.py"):
             shutil.copyfile(SOURCE / name, self.scripts / name)
         self.preview = self.root / "air/data/preview"
         self.preview.mkdir(parents=True)

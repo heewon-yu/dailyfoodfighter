@@ -30,6 +30,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from air_route_notes import NOTES  # noqa: E402  노선별 해설(공항·도시 성격)
+from air_page_parts import FOOTER  # noqa: E402  교차 카드 + 사이트 푸터(공통)
 
 ROOT = Path(__file__).resolve().parent.parent
 AIR = ROOT / "air"
@@ -239,57 +240,6 @@ ANALYTICS = """<!-- ANALYTICS-START: 네이버 애널리틱스 + GA4 (실서버 
 <script src="/assets/analytics.js?v=1"></script>
 <!-- ANALYTICS-END -->"""
 
-CROSS_LINKS = """<section aria-labelledby="air-cross-tools" style="max-width:1120px;margin:34px auto 0;padding:0 20px">
-  <h2 id="air-cross-tools" style="margin:0 0 4px;font-size:17px;color:#0f2340">좌석을 찾았다면, 다음에 볼 것</h2>
-  <p style="margin:0 0 14px;font-size:13px;line-height:1.65;color:#64748b">마일지도를 쓰는 사람이 함께 보는 도구입니다. 모두 회원가입·로그인 없이 무료로 씁니다.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px">
-    <a href="/card/mileage/" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0f2340;font-size:14px;font-weight:700;line-height:1.45">대한항공 마일리지 카드<small style="display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:#64748b;line-height:1.5">적립률·연회비·전월실적 비교 TOP 5</small></a>
-    <a href="/card/lounge/" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0f2340;font-size:14px;font-weight:700;line-height:1.45">공항라운지 무료 카드<small style="display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:#64748b;line-height:1.5">이용 횟수·동반자·실적 조건</small></a>
-    <a href="/cal/miles/" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0f2340;font-size:14px;font-weight:700;line-height:1.45">마일리지 가치 계산기<small style="display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:#64748b;line-height:1.5">1마일이 현금 얼마인지 계산</small></a>
-    <a href="/hotel/" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0f2340;font-size:14px;font-weight:700;line-height:1.45">힐튼포숙지도<small style="display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:#64748b;line-height:1.5">포인트 숙박 vs 세금 포함 현금가</small></a>
-    <a href="/map/overseas/" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0f2340;font-size:14px;font-weight:700;line-height:1.45">해외지도<small style="display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:#64748b;line-height:1.5">도착지 호텔·미슐랭 식당 지도</small></a>
-    <a href="/card/picking/" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0f2340;font-size:14px;font-weight:700;line-height:1.45">내 소비 피킹률 계산기<small style="display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:#64748b;line-height:1.5">연회비 빼고 실제 혜택 순위</small></a>
-  </div>
-  <div class="dff-share" data-dff-share="이 노선·달력 결과, 같이 갈 사람에게 보내세요" data-dff-share-note="링크를 복사해 보내면 같은 조건의 화면이 그대로 열립니다. 좌석은 수집 시점 기준이라 예약 전 재확인이 필요합니다." style="--dff-share-accent:#0f766e"></div>
-  <script src="/assets/dff-share.js" defer></script>
-</section>"""
-
-FOOTER = CROSS_LINKS + """<footer style="max-width:1120px;margin:36px auto 0;padding:20px 20px 32px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.85">
-  <p style="margin:0 0 6px">마일지도: <a href="/air/">보너스 좌석 검색</a> · <a href="/air/calendar/">달력·노선 지도</a> · <a href="/air/route/">노선 상세·전체 노선</a> · <a href="/air/new/">신규 좌석</a> · <a href="/air/first/">일등석</a> · <a href="/air/mileage/">공제표</a> · <a href="/air/guide/">이용안내</a> · <a href="/air/award-seat-opening/">좌석 오픈일</a> · <a href="/cal/miles/">마일 가치 계산기</a></p>
-  <p style="margin:0 0 4px"><strong style="color:#0f2340">쓸모있는 모음.zip</strong> · <a href="/about/">사이트 소개</a> · <a href="/editorial-policy/">콘텐츠 작성 원칙</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>
-  <p style="margin:0">표시되는 보너스 좌석은 수집 시점 기준이며 실제 예약 가능 여부를 보장하지 않습니다. 마일리지·좌석 최종 확인과 예약은 대한항공 공식 사이트에서 하세요.</p>
-</footer>"""
-
-ROUTE_CSS = """<style>
-.route-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
-@media(max-width:900px){.route-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.route-facts{grid-template-columns:1fr}}
-.route-fact{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px}
-.route-fact b{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-bottom:4px}
-.route-fact span{font-size:15px;font-weight:700;color:#0f2340}
-.route-fact small{display:block;margin-top:3px;font-size:12px;color:#64748b;line-height:1.55}
-.air-table td.cell-ok{font-weight:700;color:#0f5132}
-.air-table td.cell-zero{color:#94a3b8}
-.cell-sub{display:block;font-size:11.5px;font-weight:400;color:#94a3b8}
-.route-breadcrumb{font-size:12.5px;color:#64748b;margin:0 0 10px}
-.route-breadcrumb a{color:#2563eb;text-decoration:none}
-.route-note{font-size:13px;color:#475569;line-height:1.75;margin:10px 0 0}
-.route-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.route-links a{display:inline-block;border:1px solid #cdd9ea;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:#1d4ed8;text-decoration:none;background:#f7fafe}
-.route-links a:hover{background:#eef4ff}
-.route-prose{font-size:15px;line-height:1.85;color:#1e293b}
-.route-prose h2{font-size:19px;margin:30px 0 10px;color:#0f2340}
-.route-prose h3{font-size:16px;margin:20px 0 6px;color:#1e293b}
-.route-prose ul{margin:6px 0 12px;padding-left:20px}
-.route-prose li{margin:4px 0}
-.route-faq summary{font-size:15.5px;font-weight:700;cursor:pointer;margin:12px 0 6px;color:#0f2340;overflow-wrap:anywhere}
-.route-faq p{margin:0 0 10px;font-size:14.5px;line-height:1.8;color:#334155}
-.route-siblings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
-.route-siblings a{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;font-size:13.5px;font-weight:700;color:#0f2340;text-decoration:none}
-.route-siblings a small{display:block;font-weight:400;color:#64748b;font-size:11.5px;margin-top:2px}
-@media(max-width:600px){.air-table{font-size:12px}.route-prose{font-size:14.5px}
-.route-seat-table th:nth-child(2),.route-seat-table td:nth-child(2){display:none}}
-</style>"""
 
 
 def jsonld(payload) -> str:
@@ -332,8 +282,7 @@ def route_head(*, title, description, url, jsonld_payload, index) -> str:
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{ORIGIN}/air/og-air-illustrated.jpg">
-<link rel="stylesheet" href="/air/assets/air-app.css?v=23">
-{ROUTE_CSS}
+<link rel="stylesheet" href="/air/assets/air-app.css?v=28">
 {jsonld_html}
 {ANALYTICS}
   <link rel="manifest" href="/manifest.webmanifest">
@@ -473,12 +422,12 @@ def availability_cell(available: int, unavailable: int, unknown: int, days: int,
 
 
 REGION_TIPS = {
-    "일본": "일본 노선은 대한항공 공제표에서 가장 낮은 구간입니다. 편도 프레스티지 22,500마일, 성수기 32,500마일로 단거리 여행에 마일을 쓰기 좋고, 같은 마일로 갈 수 있는 다른 일본 노선과 좌석 상황을 비교해 보는 편이 낫습니다.",
-    "중국/동북아시아": "중국·동북아시아 노선은 일본과 같은 15,000마일 구간입니다. 홍콩·타이베이·상하이처럼 출장 수요가 꾸준한 도시가 포함되어 있어, 주중 출발과 주말 출발의 좌석 차이를 함께 보는 편이 좋습니다.",
-    "동남아시아/괌": "동남아시아·괌 노선은 편도 프레스티지 35,000마일, 성수기 52,500마일 구간입니다. 연휴 성수기와 겹치면 17,500마일이 더 들기 때문에, 날짜를 하루라도 옮길 수 있다면 성수기 기간을 먼저 확인하는 편이 좋습니다.",
-    "유럽/중동": "유럽·중동 노선은 편도 프레스티지 62,500마일, 성수기 92,500마일 구간입니다. 장거리라 성수기와 평수기 차이가 30,000마일로 커서, 출발일을 조정할 여지가 있다면 성수기 날짜를 먼저 피하는 것이 유리합니다.",
-    "북미": "북미 노선은 편도 프레스티지 62,500마일, 성수기 92,500마일 구간입니다. 대한항공 성수기 기준은 출발 지역에 따라 달라서, 미국·캐나다에서 출발하는 귀국편에는 '미주 출발' 성수기가 따로 적용됩니다.",
-    "대양주": "대양주 노선은 편도 프레스티지 62,500마일, 성수기 92,500마일 구간입니다. 남반구 노선이라 대한민국 출발 기준 성수기와 현지 휴가철이 겹치는 달이 있어, 같은 달 안에서도 날짜별 좌석 차이를 함께 확인하는 편이 좋습니다.",
+    "일본": "일본 노선은 대한항공 공제표에서 가장 낮은 구간이라 단거리 여행에 마일을 쓰기 좋고, 같은 마일로 갈 수 있는 다른 일본 노선과 좌석 상황을 비교해 보는 편이 낫습니다.",
+    "중국/동북아시아": "중국·동북아시아 노선에는 홍콩·타이베이·상하이처럼 출장 수요가 꾸준한 도시가 포함되어 있어, 주중 출발과 주말 출발의 좌석 차이를 함께 보는 편이 좋습니다.",
+    "동남아시아/괌": "동남아시아·괌 노선은 연휴 성수기와 겹치면 17,500마일이 더 들기 때문에, 날짜를 하루라도 옮길 수 있다면 성수기 기간을 먼저 확인하는 편이 좋습니다.",
+    "유럽/중동": "유럽·중동 노선은 장거리라 성수기와 평수기 차이가 30,000마일로 커서, 출발일을 조정할 여지가 있다면 성수기 날짜를 먼저 피하는 것이 유리합니다.",
+    "북미": "북미 노선은 대한항공 성수기 기준은 출발 지역에 따라 달라서, 미국·캐나다에서 출발하는 귀국편에는 '미주 출발' 성수기가 따로 적용됩니다.",
+    "대양주": "대양주 노선은 남반구 노선이라 대한민국 출발 기준 성수기와 현지 휴가철이 겹치는 달이 있어, 같은 달 안에서도 날짜별 좌석 차이를 함께 확인하는 편이 좋습니다.",
 }
 
 
@@ -639,7 +588,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         <tbody>{''.join(rows)}</tbody>
       </table>
     </div>
-    <p class="route-note"><strong>13일 / 조회 31일</strong>처럼 읽습니다. 앞 숫자는 그 달 가운데 프레스티지 좌석 표식이 확인된 날 수, '조회'는 달력이 응답한 날 수입니다. <strong>미조회</strong>는 좌석이 없다는 뜻이 아니라 아직 그 날짜가 달력에 열리지 않았다는 뜻이고, <strong>자료 없음</strong>은 해당 노선·월의 스냅샷이 없다는 뜻입니다. 좌석 수는 항공사가 공개하지 않아 표시하지 않습니다.</p>{first_partial}{fallback_note}"""
+    <p class="route-note"><strong>13일 / 조회 31일</strong>처럼 읽습니다. 앞 숫자는 그 달 가운데 프레스티지 좌석 표식이 확인된 날 수, '조회'는 달력이 응답한 날 수입니다. <strong>미조회</strong>는 좌석이 없다는 뜻이 아니라 아직 그 날짜가 달력에 열리지 않았다는 뜻이고, <strong>자료 없음</strong>은 해당 노선·월의 스냅샷이 없다는 뜻입니다.</p>{first_partial}{fallback_note}"""
 
     # --- 성수기 ----------------------------------------------------------
     peak_out_text = peak_sentence(peak, rec["peak_key_out"], months)
