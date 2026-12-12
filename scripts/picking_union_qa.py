@@ -49,7 +49,7 @@ cases = [
     (HYUN_ALPHA_T, {"general":100000,"online":100000,"overseas":100000,"rent":100000}, 0, None, 3400),
     (HYUN_ALPHA_T, {"transit":100000,"utility":100000,"tax":100000}, 500000, None, 0),
     (HYUN_ALPHA_T, {"overseas":3000000,"general":4000000}, 0, None, 88000),
-    (SHIN_CLASSIC_Y, {"general":100000,"overseas":200000,"tax":100000}, 300000, None, 2100),
+    (SHIN_CLASSIC_Y, {"general":100000,"overseas":200000,"tax":100000}, 300000, None, 10700),
     (SHIN_CLASSIC_Y, {"tax":150000,"utility":200000}, 800000, None, 0),
     (SHIN_CLASSIC_Y, {"general":9000000}, 300000, None, 63000),
     (HANA_AMEX_SKY, {"general":1501,"overseas":1501,"rent":200000}, 0, None, 40),

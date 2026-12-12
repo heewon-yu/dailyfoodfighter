@@ -676,7 +676,7 @@
     });
   }
 
-  fetch("/card/picking/picking-data.json?v=17", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=18", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) { cfg = data; bind(); })
     .catch(function () {

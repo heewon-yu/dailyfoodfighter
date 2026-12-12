@@ -36,6 +36,14 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# Shinhan official terms: avoid generic spend proxies and test independent/shared caps.
+check("신한카드 처음(ANNIVERSE)", {"overseas":1_000_000,"dining":1_000_000,"telecom":100_000,"subscription":100_000}, 0, 58_000)
+check("신한카드 처음(ANNIVERSE)", {"general":1_000_000,"transit":100_000}, 0, 0)
+check("신한카드 처음(ANNIVERSE)", {"telecom":100_000,"subscription":200_000}, 0, 20_000)
+check("신한카드 The CLASSIC-Y", {"overseas":2_000_000,"general":200_000,"cafe":100_000}, 66_100, 70_400)
+check("신한카드 The CLASSIC-Y", {"dept":100_000,"transit":100_000,"dining":100_000,"general":100_000}, 2_800, 2_800)
+check("티머니 Pay & GO 신한카드", {"transit":90_000,"dept":250_000,"cafe":100_000,"cvs":80_000,"telecom":100_000}, 0, 33_000)
+check("티머니 Pay & GO 신한카드", {"general":1_000_000,"cafe":100_000,"cvs":100_000}, 0, 6_500)
 # Hana MOVING: official mode benefits and the amounts separable in the 16 inputs.
 check("MOVING카드 ALLDAY모드", {"transit": 2_000_000}, 0, 50_000)
 check("MOVING카드 ALLDAY모드", {"online": 100_000}, 500, 2_000)

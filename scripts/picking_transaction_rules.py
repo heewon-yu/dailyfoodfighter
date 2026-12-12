@@ -432,7 +432,7 @@ TX_CARDS = {
         groups=[group("foreign","overseas","Mastercard 해외 적격 일시불의 최종 원화 청구액 (국내 PG·할부전환 제외)",5,maxAmount=50000,capTiers=ANNI_TRAVEL)],
         notes="ANNIVERSE Mastercard 1만8천원. 국내 일반 공통 적립 없음. 1차는 대상 해외 일시불 5%만: 건별 인정금액 최대 5만원, 생활·여행·패션 공유 월 5천/1만/2만P(전월 30만/50만/100만원). "
               "최초 등록월과 익월 최저 구간 유예(인정실적에 따라 상향). 다른 생활·여행·패션 적립이 있는 달에는 공유 한도의 해외 실제 배정액이 줄 수 있습니다. "
-              "일반 거래 중 신한 할인 적용 건·포인트 금액·무이자할부·세금·공과금 등 공식 적립 제외. 지정 국내 혜택, 소비관리 보너스는 2차 대상."),
+              "신한 할인 적용 건·포인트 사용액·무이자할부·세금·공과금 등 적립 제외. 월 합계의 지정 국내 혜택은 조건부로 계산하고, 멤버십과 소비관리 보너스는 별도 조건입니다."),
     WOORI_SHOPPER:dict(id="woori-the-shopper-500102",issuer="우리카드",fee=200000,minPrior=0,noPriorInput=True,priorText="없음",
         url="https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=SHOPPER",
         benefitStatus="verified_base",noLegacyVoucher=True,

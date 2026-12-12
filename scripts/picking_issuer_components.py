@@ -123,8 +123,9 @@ ISSUER_COMPONENT_RULES = {
     SHIN_CLASSIC_Y: dict(
         issuer="신한카드", url="https://www.shinhancard.com/pconts/html/card/apply/premium/1187940_2205.html?empSeq=12",
         fee=105000, previous=0, excluded=("utility","tax"), state="verified_base",
-        note="Visa/Mastercard 기준 연 10만5천원(UPI 10만원). 전월실적 없이 대상 국내외 일시불·할부 0.7% 마이신한포인트 기본 적립. 무이자할부·다른 할인 적용액·포인트 사용액·상품권·선불충전·공과금은 입력에서 제외. 지정 할인·특별 적립과 연간 기프트는 기본 적립에 합산하지 않습니다.",
-        parts=[{"unit":1000,"value":7,"label":"국내외 기본 마이신한포인트"}]),
+        note="Visa/Mastercard 기준 연 10만5천원(UPI 10만원). 전월실적 없이 대상 국내외 일시불·할부 0.7% 마이신한포인트 기본 적립. 무이자할부·다른 할인 적용액·포인트 사용액·상품권·선불충전·공과금은 입력에서 제외. 적격 해외는 별도 4.3% 특별적립 월 최대 5만P(본인+가족 합산). 지정 오프라인 아울렛·면세·골프가 함께 특별한도를 쓰는 경우 해외 실제 배정액이 줄 수 있습니다. 연간 기프트는 합산하지 않습니다.",
+        parts=[{"unit":1000,"value":7,"label":"국내외 기본 마이신한포인트"},
+               {"unit":1000,"value":43,"label":"해외 이용 추가 마이신한포인트","keys":["overseas"],"capWon":50000}]),
 
     HANA_AMEX_SKY: dict(
         issuer="하나카드", url="https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912",
