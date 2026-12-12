@@ -1208,7 +1208,7 @@
           el("span", { class: "air-logo__badge", "aria-hidden": "true", text: "✈" }),
           el("span", null, [
             el("b", { text: "마일지도" }),
-            el("small", { text: key === "search" ? "대한항공 보너스 좌석" : "대한항공 SKYPASS 국제선" })
+            el("small", { text: "대한항공 보너스 좌석" })
           ])
         ]),
         el("div", { class: "air-header__links" }, [
