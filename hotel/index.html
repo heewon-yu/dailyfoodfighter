@@ -8,8 +8,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="힐튼포숙지도">
 <meta property="og:url" content="https://dailyfoodfighter.com/hotel/">
-<meta property="og:title" content="힐튼포숙지도 — 힐튼 포인트 숙박·무료숙박권(FNC)·주말숙박권 사용 호텔">
-<meta property="og:description" content="힐튼 아너스(Hilton Honors) 포인트로 콘래드·월도프 아스토리아·LXR 119곳의 포인트 숙박가를 세금 포함 현금가와 비교하고 1포인트 가치를 계산하세요. 힐튼 무료숙박권(FNC)·주말숙박권(롯데 힐튼 아멕스 등 국내 제휴카드) 사용 가능 호텔을 도시·날짜별로 확인합니다. (공식 주소 https://dailyfoodfighter.com/hotel/)">
+<meta property="og:title" content="힐튼 포인트 숙박 조회·주말숙박권 사용처 | 콘래드·월도프 119곳">
+<meta property="og:description" content="힐튼 포인트 숙박 조회 — 콘래드·월도프 아스토리아·LXR 119곳의 필요 포인트를 세금 포함 현금가와 비교해 1포인트 가치를 계산합니다. 힐튼 주말숙박권·무료숙박권(FNC)을 쓸 수 있는 호텔을 도시·날짜별로 확인하세요. (공식 주소 https://dailyfoodfighter.com/hotel/)">
 <meta property="og:image" content="https://dailyfoodfighter.com/hotel/og-hotel-illustrated.jpg">
 <meta property="og:image:secure_url" content="https://dailyfoodfighter.com/hotel/og-hotel-illustrated.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -17,11 +17,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="보라색 배경에 호텔과 포인트 카드, 금·토·일 달력 표식이 놓인 힐튼포숙지도 일러스트">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="힐튼포숙지도 — 힐튼 포인트 숙박·무료숙박권(FNC)·주말숙박권 사용 호텔">
-<meta name="twitter:description" content="힐튼 아너스(Hilton Honors) 포인트로 콘래드·월도프 아스토리아·LXR 119곳의 포인트 숙박가를 세금 포함 현금가와 비교하고 1포인트 가치를 계산하세요. 힐튼 무료숙박권(FNC)·주말숙박권(롯데 힐튼 아멕스 등 국내 제휴카드) 사용 가능 호텔을 도시·날짜별로 확인합니다. (공식 주소 https://dailyfoodfighter.com/hotel/)">
+<meta name="twitter:title" content="힐튼 포인트 숙박 조회·주말숙박권 사용처 | 콘래드·월도프 119곳">
+<meta name="twitter:description" content="힐튼 포인트 숙박 조회 — 콘래드·월도프 아스토리아·LXR 119곳의 필요 포인트를 세금 포함 현금가와 비교해 1포인트 가치를 계산합니다. 힐튼 주말숙박권·무료숙박권(FNC)을 쓸 수 있는 호텔을 도시·날짜별로 확인하세요. (공식 주소 https://dailyfoodfighter.com/hotel/)">
 <meta name="twitter:image" content="https://dailyfoodfighter.com/hotel/og-hotel-illustrated.jpg">
-<title>힐튼포숙지도 — 힐튼 포인트 숙박·무료숙박권(FNC)·주말숙박권 사용 호텔</title>
-<meta name="description" content="힐튼 아너스 포인트로 콘래드·월도프 아스토리아·LXR 119곳의 포인트 숙박가를 현금가와 비교하고 1포인트 가치를 계산하세요. 힐튼 무료숙박권(FNC)·주말숙박권(롯데 힐튼 아멕스 등) 사용 가능 호텔을 도시·날짜별로. 공식 주소 dailyfoodfighter.com/hotel/">
+<title>힐튼 포인트 숙박 조회·주말숙박권 사용처 | 콘래드·월도프 119곳</title>
+<meta name="description" content="힐튼 포인트 숙박 조회 — 콘래드·월도프 아스토리아·LXR 119곳의 필요 포인트와 세금 포함 현금가를 비교해 1포인트 가치를 계산합니다. 힐튼 주말숙박권·무료숙박권(FNC)을 쓸 수 있는 호텔을 도시·날짜별로 확인하세요. 공식 주소 dailyfoodfighter.com/hotel/">
 <meta name="theme-color" content="#6d28d9">
 <link rel="canonical" href="https://dailyfoodfighter.com/hotel/">
 <link rel="stylesheet" href="/hotel/assets/hotel-layout-v12.css?v=3">
@@ -29,6 +29,22 @@
 /* 힐튼포숙지도 — 큰 제목 아래 검색용 한 줄 부제 (2026-11-30) */
 .hotel-hero p.hotel-hero__kw{margin:0 0 12px;color:#e4d8ff;font-size:.9rem;font-weight:700;letter-spacing:.01em;line-height:1.55;word-break:keep-all}
 @media(max-width:600px){.hotel-hero p.hotel-hero__kw{font-size:.84rem;line-height:1.6}}
+/* 초기 HTML 요약 표 — JS 없이도 대표 호텔·기준 시각이 읽히게 (2026-12-12 SEO) */
+.hero-summary{max-width:var(--max,1120px);margin:20px auto 0;padding:0 20px}
+.hero-summary__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:9px}
+.hero-summary h2{font-size:1.04rem;color:var(--p800,#5b21b6)}
+.hero-summary__stamp{margin:0;color:var(--ink-3,#6f6889);font-size:.79rem;line-height:1.5}
+.hero-summary__stamp b{color:var(--p700,#6d28d9);font-variant-numeric:tabular-nums}
+.hero-summary__scroll{overflow-x:auto;background:var(--card,#fff);border:1px solid var(--line,#e8e3f5);border-radius:var(--radius,16px);box-shadow:var(--shadow-sm,0 1px 2px rgba(76,29,149,.05))}
+.hero-summary__table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}
+.hero-summary__table caption{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hero-summary__table th,.hero-summary__table td{padding:9px 12px;border-bottom:1px solid var(--line-2,#f1eefb);text-align:left;white-space:nowrap}
+.hero-summary__table thead th{background:var(--p50,#f5f3ff);color:var(--p800,#5b21b6);font-size:.78rem;font-weight:800}
+.hero-summary__table tbody th{font-weight:700;color:var(--ink,#1d1730)}
+.hero-summary__table tbody tr:last-child th,.hero-summary__table tbody tr:last-child td{border-bottom:0}
+.hero-summary__table td[data-cell]{font-variant-numeric:tabular-nums}
+.hero-summary__note{margin:8px 0 0;color:var(--ink-3,#6f6889);font-size:.8rem;line-height:1.6}
+@media(max-width:600px){.hero-summary{padding:0 14px}.hero-summary h2{font-size:.98rem}.hero-summary__table{font-size:.8rem}.hero-summary__table th,.hero-summary__table td{padding:8px 10px}}
 </style>
 <!-- ANALYTICS-START: 네이버 애널리틱스 + GA4 (실서버 도메인에서만 로드·전송) -->
 <script src="/assets/analytics.js?v=1"></script>
@@ -71,7 +87,7 @@
 
   <section class="hotel-hero">
     <p class="hotel-hero__eyebrow">Waldorf Astoria · Conrad · LXR</p>
-    <h1><span class="sr-only">힐튼포숙지도 — </span>힐튼 포인트 숙박,<br>어디가 좋을까</h1>
+    <h1><span class="sr-only">힐튼포숙지도 — </span>힐튼 포인트 숙박 조회,<br>주말숙박권 쓸 호텔까지</h1>
     <p class="hotel-hero__kw">힐튼 아너스 포인트 숙박 · 무료숙박권(FNC)·주말숙박권 사용 호텔</p>
     <p class="hotel-hero__desc">
       힐튼 하이엔드 119곳의 포인트 숙박가를 현금가와 비교하고,
@@ -84,12 +100,42 @@
     </ul>
   </section>
 
+  <!-- HOTEL-STATIC-SUMMARY:START (scripts/hotel_static_summary.py 로 갱신) -->
+  <section class="hero-summary" aria-labelledby="hero-summary-title">
+    <div class="hero-summary__head">
+      <h2 id="hero-summary-title">힐튼 포인트 숙박 조회 — 대표 호텔 요약</h2>
+      <p class="hero-summary__stamp">데이터 기준 <b data-summary-stamp>2026-12-12 06:00 KST</b> · 영업 중 119곳 중 Standard 보상 108곳 · 향후 30일 최저가 스냅샷</p>
+    </div>
+    <div class="hero-summary__scroll">
+      <table class="hero-summary__table">
+        <caption>콘래드·월도프 아스토리아·LXR 대표 호텔의 Standard 필요 포인트, 세금 포함 현금가, 1포인트 가치(원/P). 주말숙박권(금·토·일) 사용 가능 여부는 Standard Room Reward가 열려 있는지로 판단합니다.</caption>
+        <thead><tr><th scope="col">호텔</th><th scope="col">도시</th><th scope="col">Standard 포인트</th><th scope="col">세금 포함 현금가</th><th scope="col">1포인트 가치</th><th scope="col">주말숙박권</th></tr></thead>
+        <tbody>
+      <tr data-hotel="SELCICI"><th scope="row">콘래드 서울</th><td>서울</td><td data-cell="points">80,000P</td><td data-cell="cash">498,716원</td><td data-cell="vpp">6.23원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="TYOCICI"><th scope="row">콘래드 도쿄</th><td>도쿄</td><td data-cell="points">130,000P</td><td data-cell="cash">646,945원</td><td data-cell="vpp">4.98원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="OSAWAWA"><th scope="row">월도프 아스토리아 오사카</th><td>오사카</td><td data-cell="points">117,000P</td><td data-cell="cash">565,449원</td><td data-cell="vpp">4.83원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="OSACICI"><th scope="row">콘래드 오사카</th><td>오사카</td><td data-cell="points">95,000P</td><td data-cell="cash">473,564원</td><td data-cell="vpp">4.98원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="BKKCICI"><th scope="row">콘래드 방콕</th><td>방콕</td><td data-cell="points">45,000P</td><td data-cell="cash">225,072원</td><td data-cell="vpp">5.00원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="SINCICI"><th scope="row">콘래드 싱가포르 마리나베이</th><td>싱가포르</td><td data-cell="points">70,000P</td><td data-cell="cash">423,234원</td><td data-cell="vpp">6.05원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="HKGHCCI"><th scope="row">콘래드 홍콩</th><td>홍콩</td><td data-cell="points">85,000P</td><td data-cell="cash">539,675원</td><td data-cell="vpp">6.35원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="DXBWAWA"><th scope="row">월도프 아스토리아 두바이 DIFC</th><td>두바이</td><td data-cell="points">100,000P</td><td data-cell="cash">403,131원</td><td data-cell="vpp">4.03원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="PARETOL"><th scope="row">사우 파리 (LXR)</th><td>파리</td><td data-cell="points">120,000P</td><td data-cell="cash">750,434원</td><td data-cell="vpp">6.25원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="NYCCICI"><th scope="row">콘래드 뉴욕 다운타운</th><td>뉴욕</td><td data-cell="points">90,000P</td><td data-cell="cash">625,877원</td><td data-cell="vpp">6.95원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="DPSOLOL"><th scope="row">우마나 발리 (LXR)</th><td>발리</td><td data-cell="points">95,000P</td><td data-cell="cash">766,585원</td><td data-cell="vpp">8.07원/P</td><td data-cell="voucher">가능</td></tr>
+      <tr data-hotel="JHMGWWA"><th scope="row">그랜드 와일레아 (월도프 아스토리아)</th><td>와일레아</td><td data-cell="points">130,000P</td><td data-cell="cash">1,120,562원</td><td data-cell="vpp">8.62원/P</td><td data-cell="voucher">가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hero-summary__note">같은 1박이라도 필요 포인트는 호텔·시즌에 따라 달라집니다. 아래 <b>포인트 숙박 조회</b> 탭에서 도시·체크인 날짜를 고르면 그 날짜의 값으로 다시 비교하고, <b>주말숙박권 조회</b> 탭에서는 금·토·일 사용 가능 호텔만 골라 볼 수 있습니다.</p>
+  </section>
+  <!-- HOTEL-STATIC-SUMMARY:END -->
+
   <div class="notice">
     <span class="notice__icon" aria-hidden="true">i</span>
     <div>
       <strong>힐튼 공식 서비스가 아닌 개인 제작 참고용 비교 도구입니다.</strong>
       최종 확인·예약은 <a href="https://www.hilton.com/en/locations/waldorf-astoria/" target="_blank" rel="noopener noreferrer">hilton.com</a>에서 하세요.
-      <span id="data-status" style="display:block;margin-top:4px;color:#6f6889;font-size:.8rem">불러오는 중…</span>
+      <span id="data-status" style="display:block;margin-top:4px;color:#6f6889;font-size:.8rem">2026-12-12 06:00 KST 기준 · 콘래드·월도프 아스토리아·LXR 119곳</span>
     </div>
   </div>
   <div class="inline-error" id="load-error" hidden></div>
@@ -345,18 +391,20 @@
 
     <div class="panel" id="city-guide">
       <h2 class="panel__title">도시별 포인트 숙박 — 도쿄·오사카·서울·방콕</h2>
-      <p class="panel__sub">2026년 11월 30일 관측값으로 같은 조건(향후 30일 최저 Standard 보상, 세금 포함 현금가)을 비교했습니다.</p>
+      <p class="panel__sub">가장 최근 관측값으로 같은 조건(향후 30일 최저 Standard 보상, 세금 포함 현금가)을 비교했습니다. 도시마다 Standard 보상이 열린 호텔 가운데 필요 포인트가 가장 낮은 곳을 예시로 적었습니다.</p>
       <table class="grade-table">
         <thead><tr><th>도시</th><th>수록</th><th>관측 예시</th><th>1포인트 가치</th></tr></thead>
+      <!-- HOTEL-CITY-GUIDE:START (scripts/hotel_static_summary.py 로 갱신) -->
         <tbody>
-          <tr><td>도쿄</td><td>2곳</td><td>콘래드 도쿄 130,000P · 723,439원</td><td>5.56원/P</td></tr>
-          <tr><td>오사카</td><td>2곳</td><td>월도프 아스토리아 오사카 120,000P · 673,274원</td><td>5.61원/P</td></tr>
-          <tr><td>서울</td><td>1곳</td><td>콘래드 서울 80,000P · 476,890원</td><td>5.96원/P</td></tr>
-          <tr><td>방콕</td><td>4곳</td><td>콘래드 방콕 45,000P · 241,328원</td><td>5.36원/P</td></tr>
-          <tr><td>싱가포르</td><td>2곳</td><td>콘래드 마리나베이 70,000P · 448,707원</td><td>6.41원/P</td></tr>
-          <tr><td>두바이</td><td>3곳</td><td>월도프 아스토리아 두바이 DIFC 등 3곳</td><td>도시별 차이 큼</td></tr>
-          <tr><td>도하</td><td>4곳</td><td>카타라 힐즈 LXR 등 4곳</td><td>도시별 차이 큼</td></tr>
+          <tr><td>서울</td><td>1곳</td><td>콘래드 서울 80,000P · 498,716원</td><td>6.23원/P</td></tr>
+          <tr><td>도쿄</td><td>2곳</td><td>콘래드 도쿄 130,000P · 646,945원</td><td>4.98원/P</td></tr>
+          <tr><td>오사카</td><td>2곳</td><td>콘래드 오사카 95,000P · 473,564원</td><td>4.98원/P</td></tr>
+          <tr><td>방콕</td><td>3곳</td><td>콘래드 방콕 45,000P · 225,072원</td><td>5.00원/P</td></tr>
+          <tr><td>싱가포르</td><td>2곳</td><td>콘래드 싱가포르 마리나베이 70,000P · 423,234원</td><td>6.05원/P</td></tr>
+          <tr><td>두바이</td><td>3곳</td><td>콘래드 두바이 54,000P · 201,559원</td><td>3.73원/P</td></tr>
+          <tr><td>도하</td><td>4곳</td><td>더 플라자 도하 (LXR) 47,000P · 212,410원</td><td>3.55~7.42원/P</td></tr>
         </tbody>
+      <!-- HOTEL-CITY-GUIDE:END -->
       </table>
       <p class="hint" style="margin-top:12px">도시별 특징: <b>도쿄·오사카</b>는 주말 Standard 보상이 빨리 닫히므로 두 날짜를 함께 조회하는 편이 좋습니다. <b>서울</b>은 콘래드 1곳이라 선택지가 좁은 대신 접근성이 좋습니다. <b>방콕</b>은 4곳 중 3곳이 10만 포인트 이하라 짧은 여행에 쓰기 쉬운 편입니다. <b>싱가포르</b>는 같은 브랜드 2곳의 현금가 차이가 커서 원/P 상위 호텔을 골라 비교하는 것이 유리합니다.</p>
       <p class="hint">브랜드 구성: 콘래드 58곳·월도프 아스토리아 45곳·LXR 21곳(영업 중 119곳). 같은 도시라도 LXR이 Premium 보상만 열어 둔 경우가 있으니 예약 화면에서 Standard 라벨을 확인하세요.</p>
@@ -436,7 +484,7 @@
     <div>
       <h2>데이터</h2>
       <ul>
-        <li>기준 <span data-observed-at>2026-12-02 06:00 KST</span></li>
+        <li>기준 <span data-observed-at>2026-12-12 06:00 KST</span></li>
         <li>브랜드별 공식 디렉터리 · 비로그인</li>
         <li><span data-obs-window>향후 30일</span> 최저 포인트·현금가</li>
       </ul>
@@ -539,5 +587,34 @@
 <script src="/hotel/assets/hotel-today.js?v=3" defer></script>
 <script src="/hotel/assets/hotel-stay-v31.js?v=3" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+<script>
+/* 초기 HTML 요약 표를 최신 hotels.json 스냅샷으로 맞춘다. 실패하면 정적으로 심어 둔 값을 그대로 둔다. */
+(function () {
+  try {
+    fetch('/hotel/data/hotels.json', { cache: 'no-cache' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      if (!d || !d.hotels) return;
+      var by = {};
+      d.hotels.forEach(function (h) { by[h.code] = h; });
+      var stamp = document.querySelector('[data-summary-stamp]');
+      if (stamp && d.meta && d.meta.observedAt) stamp.textContent = d.meta.observedAt;
+      var rows = document.querySelectorAll('tr[data-hotel]');
+      Array.prototype.forEach.call(rows, function (tr) {
+        var h = by[tr.getAttribute('data-hotel')];
+        if (!h) return;
+        var p = tr.querySelector('[data-cell="points"]'),
+            c = tr.querySelector('[data-cell="cash"]'),
+            v = tr.querySelector('[data-cell="vpp"]'),
+            o = tr.querySelector('[data-cell="voucher"]');
+        if (p && h.points != null) p.textContent = h.points.toLocaleString('ko-KR') + 'P';
+        if (c && h.cashKrw != null) c.textContent = h.cashKrw.toLocaleString('ko-KR') + '원';
+        if (v && h.valuePerPoint != null) v.textContent = Number(h.valuePerPoint).toFixed(2) + '원/P';
+        if (o) o.textContent = (h.standardAvailable && !h.excluded) ? '가능' : '확인 필요';
+      });
+    }).catch(function () {});
+  } catch (e) { /* 정적 값 유지 */ }
+})();
+</script>
 </body>
 </html>
