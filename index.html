@@ -186,7 +186,35 @@ permalink: /
 <a class="editorial-home__piece editorial-home__flight" href="/air/" aria-label="마일지도: 대한항공 보너스 좌석 조회"><img class="editorial-home__art" alt="" src="/assets/images/editorial-home/boarding-v1.webp" width="900" height="293" fetchpriority="high"></a>
 <a class="editorial-home__piece editorial-home__stay" href="/hotel/" aria-label="힐튼포숙지도: 포인트 숙박 비교"><img class="editorial-home__art" alt="" src="/assets/images/editorial-home/guest-key-upright-v2.webp" width="448" height="548" decoding="async"></a>
 <a class="editorial-home__piece editorial-home__payment" href="/card/" aria-label="이달의 카드지도: 카드 혜택 비교"><img class="editorial-home__art" alt="" src="/assets/images/editorial-home/metal-card-engraved-v2.webp" width="660" height="440" decoding="async"></a>
-</div></main>
+</div>
+<script>
+(() => {
+  const gallery = document.querySelector('.editorial-home__gallery');
+  const flight = gallery.querySelector('.editorial-home__flight');
+  const stay = gallery.querySelector('.editorial-home__stay');
+  const card = gallery.querySelector('.editorial-home__payment');
+  const variants = [
+    [flight, stay, card], [flight, card, stay],
+    [stay, card, flight], [card, stay, flight]
+  ];
+  const storageKey = 'everyday.home.gallery';
+  let previous = -1;
+  try { previous = Number(sessionStorage.getItem(storageKey) ?? -1); } catch {}
+  const candidates = Array.from(variants.keys()).filter(index => index !== previous);
+  const index = candidates[Math.floor(Math.random() * candidates.length)];
+  const random = (min, max) => min + Math.random() * (max - min);
+  for (const piece of variants[index]) {
+    const limit = piece === stay ? 10 : piece === flight ? 7 : 15;
+    piece.style.setProperty('--piece-turn', random(-limit, limit).toFixed(2) + 'deg');
+    piece.style.setProperty('--piece-x', random(-1, 1).toFixed(3));
+    piece.style.setProperty('--piece-y', random(-1, 1).toFixed(3));
+    gallery.append(piece);
+  }
+  gallery.classList.add('editorial-home__gallery--shuffled');
+  try { sessionStorage.setItem(storageKey, String(index)); } catch {}
+})();
+</script>
+</main>
 </div><script>
 const menu=document.getElementById('menu'), toggle=menu.querySelector('summary');
 function openAnchor() {

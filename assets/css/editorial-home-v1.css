@@ -169,3 +169,55 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
     background:#fff url("/assets/icons/everyday-zip-relief-192.png") center / 146% no-repeat;
   }
 }
+
+/* Compose in rows to reserve whitespace even at the widest rotation. */
+.editorial-home__gallery--shuffled {
+  --scatter-x:clamp(5px,2.5vw,32px);
+  --scatter-y:clamp(4px,1.5vw,15px);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;
+  justify-items:center;
+  column-gap:clamp(10px,5vw,76px);
+  row-gap:clamp(81px,13vw,115px);
+  box-sizing:border-box;
+  height:auto;
+  min-height:min(760px,calc(100svh - 125px));
+  align-content:space-around;
+  padding:clamp(43px,5.4vw,64px) clamp(8px,3vw,36px) clamp(27px,4.4vw,54px);
+}
+.editorial-home__gallery--shuffled .editorial-home__piece {
+  position:relative;
+  inset:auto;
+  min-width:0;
+  transform:translate(calc(var(--piece-x) * var(--scatter-x)),calc(var(--piece-y) * var(--scatter-y)));
+}
+.editorial-home__gallery--shuffled .editorial-home__flight {
+  grid-column:1 / -1;
+  width:min(77%,620px);
+  --scatter-x:clamp(7px,7vw,86px);
+}
+.editorial-home__gallery--shuffled .editorial-home__stay { width:min(73%,180px); }
+.editorial-home__gallery--shuffled .editorial-home__payment { width:min(86%,265px); }
+.editorial-home__gallery--shuffled .editorial-home__piece .editorial-home__art {
+  width:100%; transform:rotate(var(--piece-turn));
+}
+@media (hover:hover) {
+  .editorial-home__gallery--shuffled .editorial-home__piece:hover {
+    transform:translate(calc(var(--piece-x) * var(--scatter-x)),calc(var(--piece-y) * var(--scatter-y) - 4px));
+  }
+}
+@media (max-width:540px) {
+  .editorial-home__gallery--shuffled {
+    --scatter-x:clamp(4px,1.2vw,6px);
+    --scatter-y:clamp(4px,1.5vw,8px);
+    column-gap:clamp(25px,7.3vw,39px);
+    row-gap:clamp(70px,calc(45px + 7.5vw + 2svh),100px);
+    align-content:center;
+    min-height:min(660px,calc(100svh - 124px));
+    padding:36px clamp(5px,2.2vw,12px) 33px;
+  }
+  .editorial-home__gallery--shuffled .editorial-home__flight { width:88%; --scatter-x:clamp(5px,2vw,10px); }
+  .editorial-home__gallery--shuffled .editorial-home__stay { width:min(77%,128px); }
+  .editorial-home__gallery--shuffled .editorial-home__payment { width:min(94%,188px); }
+}
