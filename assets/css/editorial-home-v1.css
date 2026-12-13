@@ -232,8 +232,5 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
 .editorial-home__intro .editorial-home__lede{font-size:16px}
 .editorial-home__intro a{color:inherit;text-decoration:underline;text-decoration-color:#bdb5c9;text-underline-offset:3px}
 .editorial-home__intro a:hover{color:#5f4584}
-.editorial-home__latest{margin:0 0 14px;padding:0;list-style:none}
-.editorial-home__latest li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
-.editorial-home__latest time{flex:none;color:#6f6a78;font-size:13px}
 .editorial-home__more{font-size:13px;color:#6f6a78}
-@media(max-width:540px){.editorial-home__intro{margin-bottom:40px;font-size:14.5px}.editorial-home__latest li{flex-direction:column;gap:2px}}
+@media(max-width:540px){.editorial-home__intro{margin-bottom:40px;font-size:14.5px}}

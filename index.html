@@ -41,26 +41,6 @@ permalink: /
 <a href="/blog/">영양학 블로그 <b aria-hidden="true">↗</b></a>
 <a href="/en/" lang="en">English <b aria-hidden="true">↗</b></a>
 <details class="editorial-home__sub" id="home-recent"><summary>최근 글</summary>
-{% assign recent_ko_posts = site.posts | where: "lang", "ko" %}
-  <section class="living-guide__section living-guide__recent" aria-labelledby="recent-title">
-    <div class="living-guide__section-heading">
-      <div>
-        <p class="living-guide__eyebrow">FROM THE BLOG</p>
-        <h2 id="recent-title">영양학 블로그 새 글</h2>
-      </div>
-      <a class="living-guide__text-link" href="/blog/">블로그 전체 보기 <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="living-guide__recent-list">
-      {% for post in recent_ko_posts limit:3 %}
-      <a class="living-guide__recent-link" href="{{ post.url | relative_url }}">
-        <span class="living-guide__recent-category">{{ post.category | default: "영양 정보" | escape }}</span>
-        <span class="living-guide__recent-title">{{ post.title | escape }}</span>
-        <span class="living-guide__recent-date">{{ post.date | date: "%Y.%m.%d" }}</span>
-      </a>
-      {% endfor %}
-    </div>
-  </section>
-
   <section class="living-guide__section living-guide__recent living-guide__backpackers" aria-labelledby="backpackers-recent-title">
     <div class="living-guide__section-heading">
       <div>
@@ -214,21 +194,10 @@ permalink: /
   try { sessionStorage.setItem(storageKey, String(index)); } catch {}
 })();
 </script>
-{%- comment -%}
-  2026-12-13 애드센스 재검토 준비: 홈 본문이 이미지 링크 3개뿐이라 검토자와 검색엔진이 사이트가 무엇인지 알 수 없었다.
-  화면에 보이는 H1과 사이트 소개, 최근 글을 갤러리 아래에 둔다(메뉴 안 내용은 그대로).
-{%- endcomment -%}
-{% assign home_recent_posts = site.posts | where: "lang", "ko" %}
 <section class="editorial-home__intro" aria-labelledby="home-title">
 <h1 id="home-title">Everyday.zip</h1>
-<p class="editorial-home__lede">항공 마일리지·호텔 포인트·카드 혜택 비교, 생활 계산기, 맛집·숙소 지도, 정부지원금 검색, 식재료 영양학 블로그를 한곳에 모은 생활 정보 사이트입니다.</p>
-<p>모든 서비스는 회원가입 없이 무료로 쓸 수 있습니다. 수치는 항공사 공제표, 카드사 공지, 정부24·기업마당 공고, 농촌진흥청 국가표준식품성분표·USDA FoodData Central 같은 1차 자료와 대조해 적고, 바뀌는 값에는 기준일을 붙입니다. 작성 기준은 <a href="/editorial-policy/">콘텐츠 작성 원칙</a>에 있습니다.</p>
-<h2 id="home-recent-title">영양학 블로그 새 글</h2>
-<ul class="editorial-home__latest" aria-labelledby="home-recent-title">
-{%- for post in home_recent_posts limit:5 %}
-<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></li>
-{%- endfor %}
-</ul>
+<p class="editorial-home__lede">항공 마일리지·호텔 포인트·카드 혜택을 비교하고, 생활 계산기·맛집 지도·복지 검색·영양학 블로그를 한곳에서 이용하세요.</p>
+<p>회원가입 없이 무료로 이용할 수 있습니다. <a href="/editorial-policy/">콘텐츠 작성 원칙</a></p>
 <p class="editorial-home__more"><a href="/blog/">블로그 전체 보기</a> · <a href="/about/">사이트 소개</a> · <a href="/contact/">문의·오류 제보</a> · <a href="/privacy/">개인정보처리방침</a></p>
 </section>
 </main>
