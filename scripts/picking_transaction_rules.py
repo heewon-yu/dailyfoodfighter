@@ -512,7 +512,7 @@ TX_CARDS = {
         ]),
     BC_ALL: dict(id="bc-baro-all-kpass", issuer="BC 바로카드", fee=6000, minPrior=300000,
         gracePrior=300000, priorText="30만원 이상 · 최초 사용 등록 유예",
-        url="https://www.bccard.com/down/individual/customer/103112.pdf#page=2",
+        url="https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=103112",
         capTiers=[[300000,10000],[600000,20000],[1000000,30000]],
         notes="Mastercard 신용형 6천원(Visa 7천원), 국내전용 해외 결제 없음. 해외는 건당 USD 10 이상인 승인 건의 적격 원화 금액만 3% 적용; 합계가 10달러를 넘더라도 개별 미달 건과 별도 해외수수료는 넣지 마세요. "
              "모든 혜택의 통합 한도 1만/2만/3만원, 그 안에서 시내버스·지하철 7천/1만2천/1만5천원, 각 구간 직전 월 카드사 인정 실적 30/60/100만원. 최초 사용 등록일부터 다음 달 말일까지 최저 구간 유예. "
@@ -721,7 +721,7 @@ TX_CARDS = {
 
     BC_ONOFF: dict(id="bc-baro-onoff", fee=5000, issuer="BC카드", minPrior=300000,
         gracePrior=300000, graceActualPrior=True, priorText="30만원 이상 · 최초 사용 등록 유예",
-        url="https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=1020400000",
+        url="https://www.bccard.com/app/card/CreditCardMain.do?gdsno=102040",
         notes="Mastercard 신용형. 국내 온라인·지정 간편결제, 식당·커피, 시내버스·지하철·카카오T 자동결제 각각 10%. 국내 건당 1천원 한도(대중교통 제외), 시내버스·지하철 각각 월 2천원 이내. 전월 인정액 30/60/90만원별 국내 영역 5천/1만/1만5천원, 국내 통합 1만/2만/3만5천원. 해외 10% 별도 월 5천원. 지정 페이는 페이북·삼성페이·카카오페이·네이버페이·페이코·토스페이·쿠페이·스마일페이·SSG PAY·11pay. 지정 페이로 결제한 식당·교통은 온라인/페이 영역으로, 카카오T 앱 자동 결제에서 생긴 카카오페이는 교통 영역으로. 무이자·부분무이자·상품권·선불 충전 제외. 실적은 대출·연회비·수수료·이자·관리비·전기·가스·수도·상품권/선불 제외 후 이 카드 인정액. 최초 사용등록일부터 다음달 말일까지 첫 구간, 최초 등록월 실적이 60/90만원 이상이면 다음 달에 해당 구간.",
         pools={k:{"gainTiers":BC_ONOFF_AREA} for k in ("pay","food","transit")},
         combinedCaps=[{"pools":["pay","food","transit"],"gainTiers":BC_ONOFF_TOTAL}],

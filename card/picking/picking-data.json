@@ -2916,109 +2916,100 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
    "officialNote": "Mastercard 신용형 2만원, Visa 신규발급 중단. 지정 5개 영역 7%, 전월 30/60/90/120만원에서 월 통합 1/2/3/5만원. 60만원 미만 영역별 1만원, 이상은 PAY 1만5천원·그 외 2만원. 최초 사용등록월~다음 달은 첫 구간. 전월 카드사 인정 실적에는 FLEX 거래·관리비·세금·공과금·학비·상품권/충전 등 제외. 무이자할부·상품권·충전은 할인 제외. 중복 적격 거래는 카드사에서 더 큰 할인 하나만 적용하므로 실제 적용되는 영역에 한 번만 넣으세요. 거래별 배분은 매입순·잔여한도에 따르며 월 합계만 표시합니다.",
    "condCats": {
     "dept": {
      "rate": 7,
-     "cap": null,
+     "cap": 20000,
      "assumedCap": null,
-     "basis": "신세계백화점·아울렛·면세점 7%",
+     "basis": "지정 신세계백화점·아울렛 직결제만, 임대매장 제외",
      "capAssumed": false,
-     "group": "seven-flex",
-     "groupCap": 10000
+     "group": null
     },
     "online": {
      "rate": 7,
-     "cap": null,
+     "cap": 15000,
      "assumedCap": null,
-     "basis": "지정 온라인·간편결제 7%",
+     "basis": "지정 PAY 온라인 결제 가정, FLEX의 W Concept은 별도 합산하지 않음",
      "capAssumed": false,
-     "group": "seven-pay",
-     "groupCap": 10000
-    },
-    "general": {
-     "rate": 7,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "헬스·병의원·약국 7%",
-     "capAssumed": false,
-     "group": "seven-health",
-     "groupCap": 10000
+     "group": null
     },
     "cafe": {
      "rate": 7,
      "cap": null,
      "assumedCap": null,
-     "basis": "지정 커피·편의점·제과 7%",
+     "basis": "지정 커피전문점 직접 결제",
      "capAssumed": false,
      "group": "seven-yummy",
-     "groupCap": 10000
+     "groupCap": 20000
     },
     "cvs": {
      "rate": 7,
      "cap": null,
      "assumedCap": null,
-     "basis": "CU·GS25 등 7%",
+     "basis": "지정 편의점 직접 결제",
      "capAssumed": false,
      "group": "seven-yummy",
-     "groupCap": 10000
+     "groupCap": 20000
     },
     "telecom": {
      "rate": 7,
      "cap": null,
      "assumedCap": null,
-     "basis": "통신 자동납부 7%(월 1회)",
+     "basis": "3사 휴대폰 자동납부 첫 적격 건",
      "capAssumed": false,
      "group": "seven-daily",
-     "groupCap": 10000
+     "groupCap": 20000
     },
     "transit": {
      "rate": 7,
      "cap": null,
      "assumedCap": null,
-     "basis": "버스·지하철·카카오T 7%",
+     "basis": "적격 후불 버스·지하철(택시 미산정)",
      "capAssumed": false,
      "group": "seven-daily",
-     "groupCap": 10000
+     "groupCap": 20000
     },
     "subscription": {
      "rate": 7,
      "cap": null,
      "assumedCap": null,
-     "basis": "넷플릭스·유튜브 정기결제 7%",
+     "basis": "넷플릭스·유튜브 프리미엄 직접 정기결제",
      "capAssumed": false,
      "group": "seven-daily",
-     "groupCap": 10000
+     "groupCap": 20000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "5영역 분산",
+    "지정 가맹점 7%",
     "전월 30/60/90/120만",
-    "영역별 1만"
+    "통합 최대 5만"
    ],
-   "conditionSummary": "5개 영역 7% · 통합 1만~5만",
+   "conditionSummary": "전월 120만원 가정 · 지정 7%, PAY 월 1.5만·다른 영역 각 2만·합계 월 5만(중복 제외)",
+   "maximumCap": 50000,
+   "maximumPrior": 1200000,
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 34200.0,
+    "conditionalMaxMonthly": 26600.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.2649006622516556,
-    "conditionSummary": "5개 영역 7% · 통합 1만~5만",
-    "conditionGap": 34200.0
+    "conditionalRate": 1.76158940397351,
+    "conditionSummary": "전월 120만원 가정 · 지정 7%, PAY 월 1.5만·다른 영역 각 2만·합계 월 5만(중복 제외)",
+    "conditionGap": 26600.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 34200.0,
+   "conditionalMaxMonthly": 26600.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.2649006622516556,
-   "conditionGap": 34200.0
+   "conditionalRate": 1.76158940397351,
+   "conditionGap": 26600.0
   },
   {
    "name": "신한카드 Deep Store",
@@ -7701,35 +7692,38 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_conditional",
    "condCats": {
     "online": {
      "rate": 6,
-     "cap": 10000,
+     "cap": 40000,
      "assumedCap": null,
-     "basis": "네이버·카카오·쿠팡페이 온라인 6%(건당 1만↑, 최대 3천)",
+     "basis": "네이버·카카오·쿠팡페이 국내 온라인, 건당 1만↑·할인 3천원 이내 분산 가정",
      "capAssumed": false,
-     "group": null
-    },
+     "group": null,
+     "minimumSpend": 10000
+    }
+   },
+   "confCats": {
     "overseas": {
      "rate": 2,
      "cap": null,
      "assumedCap": null,
-     "basis": "해외 Mastercard 2%(실적 무관·한도 없음)",
+     "basis": "Mastercard 해외 적격 원화 거래원금 2% · 무실적·무한도",
      "capAssumed": false,
      "group": null,
      "unlimited": true
     }
    },
-   "confCats": {},
    "condExcluded": [],
    "conditionTags": [
     "케이뱅크 계좌 필요",
-    "건당 1만↑",
-    "월 1만~4만"
+    "국내 건당 1만원 이상",
+    "해외 무실적·무한도"
    ],
-   "conditionSummary": "간편결제 6%·해외 2% · 월 1만~4만",
+   "conditionSummary": "해외 Mastercard 2% 무실적·무한도 · 국내 지정 온라인 페이 6%, 전월 150만원 가정으로 월 4만원",
+   "maximumPrior": 1500000,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -7739,7 +7733,7 @@
     "conditionalMaxMonthly": 9000.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.5960264900662252,
-    "conditionSummary": "간편결제 6%·해외 2% · 월 1만~4만",
+    "conditionSummary": "해외 Mastercard 2% 무실적·무한도 · 국내 지정 온라인 페이 6%, 전월 150만원 가정으로 월 4만원",
     "conditionGap": 9000.0
    },
    "confirmedMonthly": 0.0,
@@ -11623,17 +11617,17 @@
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15000.000000000002,
+    "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.9933774834437087,
     "conditionSummary": "버스·지하철 10%·대상 Pay/생활 5% · 전월 60만 가정 공유 1.5만",
-    "conditionGap": 15000.000000000002
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15000.000000000002,
+   "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
    "conditionalRate": 0.9933774834437087,
-   "conditionGap": 15000.000000000002
+   "conditionGap": 15000.0
   },
   {
    "discoveryRank": 48,
@@ -14960,17 +14954,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 13000.0,
+    "conditionalMaxMonthly": 12999.999999999998,
     "confirmedRate": 0.0,
     "conditionalRate": 0.8609271523178808,
     "conditionSummary": "등록 음식점·지정 배달앱·커피·멤버십 60% · 월 1.3만 공유",
-    "conditionGap": 13000.0
+    "conditionGap": 12999.999999999998
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 13000.0,
+   "conditionalMaxMonthly": 12999.999999999998,
    "confirmedRate": 0.0,
    "conditionalRate": 0.8609271523178808,
-   "conditionGap": 13000.0
+   "conditionGap": 12999.999999999998
   },
   {
    "discoveryRank": 73,
@@ -15432,7 +15426,7 @@
    "issuer": "BC카드",
    "type": "unclassified",
    "reviewOnly": false,
-   "detailUrl": "https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=1020400000",
+   "detailUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=102040",
    "officialNote": "Mastercard 신용형. 국내 온라인·지정 간편결제, 식당·커피, 시내버스·지하철·카카오T 자동결제 각각 10%. 국내 건당 1천원 한도(대중교통 제외), 시내버스·지하철 각각 월 2천원 이내. 전월 인정액 30/60/90만원별 국내 영역 5천/1만/1만5천원, 국내 통합 1만/2만/3만5천원. 해외 10% 별도 월 5천원. 지정 페이는 페이북·삼성페이·카카오페이·네이버페이·페이코·토스페이·쿠페이·스마일페이·SSG PAY·11pay. 지정 페이로 결제한 식당·교통은 온라인/페이 영역으로, 카카오T 앱 자동 결제에서 생긴 카카오페이는 교통 영역으로. 무이자·부분무이자·상품권·선불 충전 제외. 실적은 대출·연회비·수수료·이자·관리비·전기·가스·수도·상품권/선불 제외 후 이 카드 인정액. 최초 사용등록일부터 다음달 말일까지 첫 구간, 최초 등록월 실적이 60/90만원 이상이면 다음 달에 해당 구간.",
    "annualFee": 5000,
    "feeText": "5,000원",
@@ -15464,71 +15458,71 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_conditional",
    "condCats": {
     "online": {
      "rate": 10,
-     "cap": null,
+     "cap": 15000,
      "assumedCap": null,
-     "basis": "국내 온라인·지정 페이 10%(건당 1천)",
+     "basis": "대상 국내 온라인/지정 페이, 건당 할인 1천원 내 분산 가정",
      "capAssumed": false,
-     "group": "onoff-pay",
-     "groupCap": 10000
+     "group": null
     },
     "dining": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "식당 직접 결제 10%(건당 1천)",
+     "basis": "식당 직접 결제, 건당 할인 1천원 내 분산 가정",
      "capAssumed": false,
      "group": "onoff-food",
-     "groupCap": 10000
+     "groupCap": 15000
     },
     "cafe": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "커피전문점 10%",
+     "basis": "커피전문점 직접 결제, 건당 할인 1천원 내 분산 가정",
      "capAssumed": false,
      "group": "onoff-food",
-     "groupCap": 10000
+     "groupCap": 15000
     },
     "transit": {
      "rate": 10,
-     "cap": null,
+     "cap": 4000,
      "assumedCap": null,
-     "basis": "버스·지하철·카카오T 10%",
+     "basis": "적격 시내버스·지하철 각각 월 2천원, 택시 미산정",
      "capAssumed": false,
-     "group": "onoff-transit",
-     "groupCap": 7000
+     "group": null
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "국내 온라인·지정 페이",
-    "건당 1천 한도",
-    "영역 통합 1~3.5만"
+    "전월 30/60/90만",
+    "국내 건당 1천원",
+    "해외 월 5천원 별도"
    ],
-   "conditionSummary": "온라인·페이·식당·교통 10% · 통합 1~3.5만",
+   "conditionSummary": "해외 10% 별도 월 5천원 · 국내 전월 90만원 가정, 영역별 1.5만·합계 3.5만(택시 미산정)",
+   "maximumPrior": 900000,
+   "maximumDomesticCap": 35000,
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 26000.0,
+    "conditionalMaxMonthly": 34000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.7218543046357615,
-    "conditionSummary": "온라인·페이·식당·교통 10% · 통합 1~3.5만",
-    "conditionGap": 26000.0
+    "conditionalRate": 2.251655629139073,
+    "conditionSummary": "해외 10% 별도 월 5천원 · 국내 전월 90만원 가정, 영역별 1.5만·합계 3.5만(택시 미산정)",
+    "conditionGap": 34000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 26000.0,
+   "conditionalMaxMonthly": 34000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.7218543046357615,
-   "conditionGap": 26000.0
+   "conditionalRate": 2.251655629139073,
+   "conditionGap": 34000.0
   },
   {
    "discoveryRank": 78,
@@ -17480,7 +17474,7 @@
    "issuer": "BC 바로카드",
    "type": "unclassified",
    "reviewOnly": false,
-   "detailUrl": "https://www.bccard.com/down/individual/customer/103112.pdf#page=2",
+   "detailUrl": "https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=103112",
    "officialNote": "Mastercard 신용형 6천원(Visa 7천원), 국내전용 해외 결제 없음. 해외는 건당 USD 10 이상인 승인 건의 적격 원화 금액만 3% 적용; 합계가 10달러를 넘더라도 개별 미달 건과 별도 해외수수료는 넣지 마세요. 모든 혜택의 통합 한도 1만/2만/3만원, 그 안에서 시내버스·지하철 7천/1만2천/1만5천원, 각 구간 직전 월 카드사 인정 실적 30/60/100만원. 최초 사용 등록일부터 다음 달 말일까지 최저 구간 유예. 상품권·선불 구매/충전은 할인 제외. 과거 실적은 연회비·수수료·공과금·관리비·납입금·등록금·상품권·충전 등 제외 후 카드사 인정액. 정부 K-패스 환급과 별도. 한도 적용 후 건별 명세서 지급액은 카드사 처리순에 따라 다르므로 월 합계만 비교합니다.",
    "annualFee": 6000,
    "feeText": "6,000원",
@@ -17502,61 +17496,55 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_conditional",
    "condCats": {
     "transit": {
      "rate": 15,
-     "cap": null,
+     "cap": 15000,
      "assumedCap": null,
-     "basis": "대중교통 후불 15%(통합 한도 내 7천)",
+     "basis": "적격 시내버스·지하철, 통합 내 월 1.5만원",
      "capAssumed": false,
      "group": "bc-modu",
-     "groupCap": 7000
+     "groupCap": 30000
     },
     "subscription": {
-     "rate": 10,
+     "rate": 15,
      "cap": null,
      "assumedCap": null,
-     "basis": "OTT 8종 10%",
+     "basis": "지정 OTT·음악 서비스의 직접 정기결제",
      "capAssumed": false,
      "group": "bc-modu",
-     "groupCap": 10000
+     "groupCap": 30000
     },
     "cafe": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "카페 6종 5%(건당 3천↑)",
+     "basis": "지정 카페 직접 결제, 건당 3천원 이상",
      "capAssumed": false,
      "group": "bc-modu",
-     "groupCap": 10000
+     "minimumSpend": 3000,
+     "groupCap": 30000
     },
     "cvs": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "편의점 4종 5%(건당 5천↑)",
+     "basis": "지정 편의점 현장 결제, 건당 5천원 이상",
      "capAssumed": false,
      "group": "bc-modu",
-     "groupCap": 10000
+     "minimumSpend": 5000,
+     "groupCap": 30000
     },
     "telecom": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "통신 3사 5%",
+     "basis": "3사 적격 카드 자동이체",
      "capAssumed": false,
      "group": "bc-modu",
-     "groupCap": 10000
-    },
-    "overseas": {
-     "rate": 3,
-     "cap": 10000,
-     "assumedCap": null,
-     "basis": "해외 3%(건당 USD 10↑)",
-     "capAssumed": false,
-     "group": null
+     "groupCap": 30000
     }
    },
    "confCats": {},
@@ -17564,26 +17552,27 @@
    "conditionTags": [
     "전월 30/60/100만",
     "통합 1~3만",
-    "교통 7천"
+    "교통 하위한도 7천~1.5만"
    ],
-   "conditionSummary": "교통 15%·OTT 10%·카페/편의점/통신 5% · 통합 1만",
+   "conditionSummary": "전월 100만원 가정 · 교통·OTT 15%, 지정 카페/편의점/통신 5% · 월 통합 3만원(해외 미산정)",
+   "maximumPrior": 1000000,
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 6999.999999999999,
+    "conditionalMaxMonthly": 20500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.46357615894039733,
-    "conditionSummary": "교통 15%·OTT 10%·카페/편의점/통신 5% · 통합 1만",
-    "conditionGap": 6999.999999999999
+    "conditionalRate": 1.3576158940397351,
+    "conditionSummary": "전월 100만원 가정 · 교통·OTT 15%, 지정 카페/편의점/통신 5% · 월 통합 3만원(해외 미산정)",
+    "conditionGap": 20500.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 6999.999999999999,
+   "conditionalMaxMonthly": 20500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.46357615894039733,
-   "conditionGap": 6999.999999999999
+   "conditionalRate": 1.3576158940397351,
+   "conditionGap": 20500.0
   },
   {
    "discoveryRank": 93,

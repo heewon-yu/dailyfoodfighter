@@ -42,6 +42,18 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# BC official tiers: shared ceilings, per-merchant qualification, overseas baseline.
+check("BC 바로 케이뱅크 히든카드", {"online":9_999,"overseas":100_000}, 2_000, 2_000)
+check("BC 바로 케이뱅크 히든카드", {"online":10_000,"overseas":100_000}, 2_000, 2_600)
+check("BC 바로 케이뱅크 히든카드", {"online":1_000_000,"overseas":200_000}, 4_000, 44_000)
+check("BC 바로 On&Off 카드", {"overseas":100_000,"transit":1_000_000}, 5_000, 9_000)
+check("BC 바로 On&Off 카드", {"online":500_000,"cafe":500_000,"dining":500_000,"transit":500_000,"overseas":100_000}, 5_000, 39_000)
+check("모두의카드", {"subscription":40_000,"cafe":2_999,"cvs":4_999}, 0, 6_000)
+check("모두의카드", {"transit":1_000_000,"subscription":1_000_000,"overseas":1_000_000}, 0, 30_000)
+check("모두의카드", {"transit":1_000_000,"overseas":1_000_000}, 0, 15_000)
+check("신세계 BC 바로 SEVEN FLEX", {"general":1_000_000,"overseas":1_000_000}, 0, 0)
+check("신세계 BC 바로 SEVEN FLEX", {"online":1_000_000,"dept":1_000_000,"cafe":1_000_000,"transit":1_000_000}, 0, 50_000)
+check("신세계 BC 바로 SEVEN FLEX", {"cvs":1_000_000,"cafe":1_000_000}, 0, 20_000)
 # Hilton: eligible complete units only; no annual fee, vouchers, or transit accrual.
 hilton_spend = {"general":180_000,"overseas":180_000,"rent":180_000,
                 "tax":180_000,"utility":180_000,"transit":180_000}

@@ -4,10 +4,10 @@
 
 | 카드사 | 카드 | 기존 공식 자료 후보 | 약관 및 산식 대조 |
 |---|---|---|---|
-| BC 바로카드 | 모두의카드 | [대조 출발점](https://www.bccard.com/down/individual/customer/103112.pdf#page=2) | 미착수 |
-| BC 바로카드 | 신세계 BC 바로 SEVEN FLEX | [대조 출발점](https://www.bccard.com/down/individual/customer/101883.pdf#page=2) | 미착수 |
-| BC카드 | BC 바로 On&Off 카드 | [대조 출발점](https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=1020400000) | 미착수 |
-| BC카드 | BC 바로 케이뱅크 히든카드 | [대조 출발점](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000) | 미착수 |
+| BC 바로카드 | 모두의카드 | [대조 출발점](https://www.bccard.com/down/individual/customer/103112.pdf#page=2) | 부분 대조 (2026-12-13, 아래 회차 기록) |
+| BC 바로카드 | 신세계 BC 바로 SEVEN FLEX | [대조 출발점](https://www.bccard.com/down/individual/customer/101883.pdf#page=2) | 부분 대조 (2026-12-13, 아래 회차 기록) |
+| BC카드 | BC 바로 On&Off 카드 | [대조 출발점](https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=1020400000) | 부분 대조 (2026-12-13, 아래 회차 기록) |
+| BC카드 | BC 바로 케이뱅크 히든카드 | [대조 출발점](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000) | 부분 대조 (2026-12-13, 아래 회차 기록) |
 | IBK기업은행 | I-ALL | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000) | 공식 혜택 대조 · 집계 산식 보강 |
 | IBK기업은행 | I-Mileage (대한항공) | [대조 출발점](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail) | 공식 적립 기준 대조 · 해외 추가 확정층, 국내면세·스타벅스 미산정 |
 | IBK기업은행 | IBK포인트(신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY) | 미착수 |
@@ -277,3 +277,12 @@
 - [올바른 FLEX 90010051/F10043](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043), 2025-C1a-14352: 국내 실물 1만원/Visa 1만2천원, 모바일 국내 4천/Visa 6천원. 전월 30만원(등록~익월 말 유예, 라운지 제외), 할인받은 결제 전액과 지정 세금·관리비·공과금·교육비·현금성 거래는 실적 제외. 스타벅스 50%(일 1회·월 2회, 일 5천/월 1만), 영화 30%(건당 1만↑, 월 5천). 스트리밍 20%(건당 7천↑·가맹점 월 1회)/배달 10%(건당 1.5만↑·통합 일 1회), 실물 후불교통/통신 3사 자동납부(월 1회) 7%, 온라인몰(건당 2만↑)/편의점(건당 5천↑) 5%는 세 짝 각각 월 5천원 공유로 정정. NH pay 건당 2만원 이상 1천원(일 1·월 2, 다른 혜택과 중복 가능)은 결제수단 분리가 없으므로 월 비교 제외. 라운지 연 1회 미합산. 카드사 대상 가맹점·직접 결제·승인순·인앱/충전 제외를 명시하고 월 합계가 최소 건당 금액보다 작으면 0으로 계산.
 
 공식 자료 부분 대조 누적 **66/118장**, 금액 산식 수정 누적 **52장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-13 14:00 KST: BC 바로카드 4장
+
+- [모두의카드 103112](https://www.bccard.com/app/card/contents/CreditCardMain.do?gdsno=103112) · [리플릿](https://bccard.com/down/individual/customer/103112.pdf#page=2): 국내/Mastercard 6천원, Visa 7천원. 전월 30/60/100만원 통합 1만/2만/3만원, 교통 하위 월 7천/1만2천/1만5천원. 적격 버스·지하철 및 지정 직접 정기결제 OTT·음악 15%, 지정 현장 편의점 건당 5천원·카페 3천원 및 통신 3사 자동이체 5%. 해외겸용 건당 USD10 이상 3%도 통합 한도를 쓰지만 통화·건별 최소조건을 월 원화 합계로 검증할 수 없어 별도 계산하지 않음. 공과금·세금·사회보험·관리비·학교납입·상품권/충전 등 실적 제외; 환급과 상품권·충전 할인 제외를 구분. 신규 유예·처리순·정부 환급 미합산.
+- [신세계 SEVEN FLEX 101883](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=101883&exec=cardDetail) · [2026-07-24 리플릿](https://www.bccard.com/down/individual/customer/101883.pdf#page=2), 2026-C1a-10980: 국내·Mastercard 2만원, Visa 신규 중단. 지정 5영역 각 7%; 전월 30/60/90/120만원 통합 1만/2만/3만/5만원. 60만원 미만 각 영역 1만원, 이상은 PAY 1만5천원 및 나머지 각 2만원. PAY는 지정 온라인 간편결제, YUMMY(지정 커피·편의점)와 DAILY(3사 첫 자동납부·대중교통·지정 구독)의 공유한도를 분리. FLEX는 지정 신세계 직접 결제 기준, 일반 소비를 운동/의료/골프/미용으로 간주하지 않음. W Concept과 PAY, 택시 및 미식별 가맹점을 중복 가산하지 않음. FLEX 사용액·세금/공과금·관리비·상품권/충전 등 실적 제외, 무이자·상품권/충전 등 할인 제외, 신규 유예 및 접수 순서 미재현.
+- [On&Off 102040](https://www.bccard.com/app/card/CreditCardMain.do?gdsno=102040): 국내/Mastercard 5천원. 전월 30/60/90만원 국내 각 영역 5천/1만/1만5천원·통합 1만/2만/3만5천원, 적격 해외 10% 월 5천원 별도. 국내 온라인/지정 페이·음식점/커피·교통 10%. 국내 결제 건당 할인 1천원(시내버스·지하철은 각각 월 2천원), 지정 페이 거래는 해당 영역에 한 번 귀속하고 카카오T 등록 자동결제는 교통으로 예외 처리. 월 입력에서는 직결제 분산, 시내버스·지하철 조합만 가정하고 택시 및 다른 업종의 결제수단 변경은 미산정. 관리비·공과금·금융수수료·상품권/충전 등 실적 제외, 무이자·상품권/충전 할인 제외.
+- [케이뱅크 히든 105000](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000): 국내/Mastercard 2만5천원. 적격 해외 Mastercard 2%는 무실적·무한도이며 국내 할인한도와 별도. 지정 국내 온라인 네이버·카카오·쿠팡페이 6%는 건당 1만원 이상·할인 3천원까지, 전월 40/100/150만원의 월 1만/3만/4만원. 케이뱅크 계좌 전용, 오프라인·국내 PG로 결제한 해외·해외수수료 등 적격 제외, 세금·공과금·임대료·관리비·교육비·교통·상품권/충전·무이자 등 실적 제외. 국내 온라인 월액이 건당 기준 미만이면 최대층 0, 기준 이상은 적격 거래 분산을 가정. 최초 등록 유예·브랜드 부가서비스 미합산.
+
+공식 자료 부분 대조 누적 **70/118장**, 금액 산식 수정 누적 **56장**. 감사 브랜치 전용, 운영 미반영.

@@ -524,12 +524,14 @@
         cap: miles.capMiles * cfg.mileWon, basis: "월 합계 천원 단위 반올림"}]);
     }
     if (card.maximumDomesticCap != null) {
-      var foreign = maxRows.reduce(function(sum, row) { return sum + (row.scope === "overseas" ? row.gain : 0); }, 0);
+      // Both component rows (scope) and ordinary category rows (key) can be overseas.
+      var isForeign = function(row) { return row.scope === "overseas" || row.key === "overseas"; };
+      var foreign = maxRows.reduce(function(sum, row) { return sum + (isForeign(row) ? row.gain : 0); }, 0);
       var domestic = maximum - foreign;
       if (domestic > card.maximumDomesticCap) {
         var domesticScale = card.maximumDomesticCap / domestic;
         maxRows = maxRows.map(function(row) {
-          return row.scope === "overseas" ? row : Object.assign({}, row, {gain: row.gain * domesticScale, groupCap: card.maximumDomesticCap});
+          return isForeign(row) ? row : Object.assign({}, row, {gain: row.gain * domesticScale, groupCap: card.maximumDomesticCap});
         });
         maximum = foreign + card.maximumDomesticCap;
       }
@@ -714,7 +716,7 @@
   bind();
   setRankControls(false);
   var status = q("pick-load-status");
-  fetch("/card/picking/picking-data.json?v=19", { cache: "no-cache" })
+  fetch("/card/picking/picking-data.json?v=20", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) {
       if (!data || !Array.isArray(data.cards) || !data.cards.length ||
