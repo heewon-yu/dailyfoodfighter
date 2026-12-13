@@ -165,11 +165,13 @@ async function main() {
 
     d1.resetStats();
     const payload = await Air.loadRows({});
-    const d1Rows = d1.stats.rowsReturned;
+    const d1Rows = d1.stats.rowsScanned;
 
     eq(payload.rows.length, seeded.rowCount, '정적 스냅숏 전체 행 수 유지');
     eq(Air.dataSource(), 'static', '기본 데이터 출처는 정적 스냅숏');
-    ok(d1Rows < 200, 'D1 읽기 수백 행 이하(변경분 확인만)', d1Rows);
+    /* D1 읽기(과금 단위=읽은 행)는 변경 로그 스캔 창(기본 800행) + 몇 행이다. 노선-월 행은 읽지 않는다. */
+    ok(d1Rows <= 810, 'D1 읽기는 변경 로그 창 이하(변경분 확인만)', d1Rows);
+    ok(!calls.some(url => url.startsWith('/api/air/routes')), '파일이 최신이면 노선-월 행(routes)을 읽지 않는다', calls.filter(u => u.includes('routes')));
     ok(!calls.some(url => url.startsWith('/api/air/manifest')), 'D1 매니페스트는 호출하지 않는다', calls.filter(u => u.includes('manifest')));
     ok(calls.some(url => url.startsWith('/api/air/changes')), 'changes 는 호출한다');
 
@@ -204,7 +206,7 @@ async function main() {
 
     d1.resetStats();
     const payload = await Air.loadRows({});
-    const d1Rows = d1.stats.rowsReturned;
+    const d1Rows = d1.stats.rowsScanned;
 
     const scoped = payload.rows.filter(row =>
       row.origin === target.origin && row.destination === target.destination && row.month === target.month);
@@ -221,7 +223,7 @@ async function main() {
       staticOther, '대상 밖의 미래 스냅숏 행은 유지');
     eq(payload.rows.length, staticOther + expectedScoped,
       `다른 노선-월은 스냅숏 그대로(교체 ${staticScoped} → ${expectedScoped}행)`);
-    ok(d1Rows < 400, '오버레이 포함 D1 읽기 수백 행 이하', d1Rows);
+    ok(d1Rows <= 810 + 70, '오버레이 포함 D1 읽기는 창 + 그 노선-월 행(62행)', d1Rows);
 
     console.log(`[2] 오버레이: ${target.origin}-${target.destination}-${target.month} ${expectedScoped}행 교체 · 총 ${payload.rows.length.toLocaleString()}행 · D1 ${d1Rows}행`);
   }

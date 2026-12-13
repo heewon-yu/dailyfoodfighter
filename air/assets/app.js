@@ -29,8 +29,10 @@
   const STATIC_MAX_AGE_HOURS = 48;
   /* 스냅숏 이후 D1 변경분을 다시 확인하는 간격(같은 페이지 안에서). */
   const OVERLAY_TTL_MS = 5 * 60 * 1000;
-  /* 한 번에 겹쳐 그릴 변경 노선-월 상한 — 넘으면 D1 전체 조회로 되돌린다(정확성 우선). */
+  /* 파일 버전보다 새로운(=겹쳐 그릴) 노선-월 상한 — 넘으면 D1 전체 조회로 되돌린다(정확성 우선). */
   const OVERLAY_MAX_SCOPES = 200;
+  /* changes(all=1) 1회에 받는 후보 노선-월 상한(스캔 창 크기 수준). */
+  const OVERLAY_CANDIDATE_LIMIT = 1500;
   /* scopes= 요청 1회에 넣는 노선-월 수. */
   const OVERLAY_SCOPE_CHUNK = 25;
   /* 변경분이 상한을 넘었을 때 한 번 더 넓혀 보는 스캔 행 수. */
@@ -233,6 +235,8 @@
     overlay: null,
     overlaySince: null,
     overlayPromise: null,
+    /* 노선-월별 D1 행 캐시 { collectedMs, items } — 같은 수집 시각이면 다시 읽지 않는다 */
+    scopeItems: new Map(),
     /* 상단 기준 시각용 D1 조회(/api/air/manifest) 응답 1회 캐시 */
     d1StampPromise: null
   };
@@ -446,9 +450,18 @@
     return scopeKeyOf(raw && raw.origin, raw && raw.destination, month);
   }
 
+  /* 노선-월의 '데이터 버전' = 그 노선-월 행의 collected_at 최댓값(ms).
+     스냅숏 generated_at 은 파일 전체를 다시 쓴 시각이라 다른 노선만 배포돼도 바뀐다.
+     최신 여부는 배포 파일에 실제 들어 있는 그 노선-월의 버전으로 판단한다. */
+  function stampMs(value) {
+    const t = Date.parse(String(value || ""));
+    return Number.isFinite(t) ? t : null;
+  }
+
   async function fetchChanges(since, span) {
-    const query = `${API_ROOT}changes?since=${encodeURIComponent(since)}` +
-      `&limit=${OVERLAY_MAX_SCOPES + 1}` + (span ? `&span=${span}` : "");
+    /* all=1: 스캔 창 안의 모든 노선-월과 최신 collected_at (D1 읽기 행 수는 since 필터와 같다). */
+    const query = `${API_ROOT}changes?since=${encodeURIComponent(since)}&all=1` +
+      `&limit=${OVERLAY_CANDIDATE_LIMIT}` + (span ? `&span=${span}` : "");
     return fetchJson(query, "default");
   }
 
@@ -470,10 +483,16 @@
     return items;
   }
 
+  function overlayTooMany() {
+    const error = new Error("D1_OVERLAY_TOO_MANY");
+    error.code = "OVERLAY_TOO_MANY";
+    return error;
+  }
+
   /**
-   * 스냅숏 이후 바뀐 노선-월 목록 → 각 노선-월의 D1 행.
-   * 실패하면 null(오버레이 없이 스냅숏만), 스냅숏보다 많은 변경이면 OVERLAY_TOO_MANY.
-   * @returns {Promise<{since:string, at:number, scopes:Map<string,{origin,destination,month,items:Array}>}|null>}
+   * D1 변경 로그의 최근 창에 있는 노선-월과 그 최신 수집 시각(후보).
+   * 행은 읽지 않는다 — 실제로 겹쳐 그릴지는 resolveOverlay 가 파일 버전과 비교해 정한다.
+   * @returns {Promise<{since:string, at:number, candidates:Map<string,{origin,destination,month,collectedMs}>}|null>}
    */
   function getOverlay(manifest) {
     const since = manifest && (manifest.generated_at || manifest.last_success_at);
@@ -491,7 +510,7 @@
       let payload = await fetchChanges(since, 0);
 
       if (payload && payload.ok === true && payload.truncated) {
-        /* 변경이 한 번에 담기지 않았다 — 스캔 범위를 넓혀 한 번만 더 시도한다. */
+        /* 창이 스냅숏 이후를 다 덮지 못했다 — 스캔 범위를 넓혀 한 번만 더 시도한다. */
         payload = await fetchChanges(since, OVERLAY_RETRY_SPAN);
       }
 
@@ -499,49 +518,20 @@
         throw new Error("D1_CHANGES_UNAVAILABLE");
       }
 
-      if (payload.truncated || payload.scopes.length > OVERLAY_MAX_SCOPES) {
-        const error = new Error("D1_OVERLAY_TOO_MANY");
-        error.code = "OVERLAY_TOO_MANY";
-        throw error;
+      if (payload.truncated) throw overlayTooMany();
+
+      const candidates = new Map();
+      for (const scope of payload.scopes) {
+        const origin = String(scope.origin || "");
+        const destination = String(scope.destination || "");
+        const month = String(scope.month || "");
+        const collectedMs = stampMs(scope.collected_at);
+        if (!/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(destination) ||
+            !/^\d{4}-\d{2}$/.test(month) || collectedMs === null) continue;
+        candidates.set(scopeKeyOf(origin, destination, month), { origin, destination, month, collectedMs });
       }
 
-      const entries = payload.scopes.filter(scope =>
-        /^[A-Z]{3}$/.test(String(scope.origin || "")) &&
-        /^[A-Z]{3}$/.test(String(scope.destination || "")) &&
-        /^\d{4}-\d{2}$/.test(String(scope.month || ""))
-      );
-
-      const scopes = new Map();
-      for (const entry of entries) {
-        scopes.set(scopeKeyOf(entry.origin, entry.destination, entry.month), {
-          origin: entry.origin,
-          destination: entry.destination,
-          month: entry.month,
-          items: []
-        });
-      }
-
-      if (entries.length) {
-        const items = await fetchScopeItems(
-          [...scopes.values()].map(entry => ({
-            origin: entry.origin, destination: entry.destination, month: entry.month
-          }))
-        );
-
-        for (const raw of items) {
-          const key = rawScopeKey(raw);
-          const entry = scopes.get(key);
-          if (entry) entry.items.push(raw);
-          else scopes.set(key, {
-            origin: raw.origin,
-            destination: raw.destination,
-            month: String(raw.month || raw.departure_date || "").slice(0, 7),
-            items: [raw]
-          });
-        }
-      }
-
-      const overlay = { since, at: Date.now(), scopes };
+      const overlay = { since, at: Date.now(), candidates };
       state.overlay = overlay;
       return overlay;
     })().catch(error => {
@@ -550,6 +540,75 @@
     });
 
     return state.overlayPromise;
+  }
+
+  /**
+   * 읽어 온 정적 파일의 노선-월 버전과 D1 후보를 비교해, D1 이 더 새로운 노선-월만
+   * D1 행으로 갈아 끼울 목록을 만든다.
+   *  · 파일에 있는 노선-월: D1 collected_at > 파일 버전일 때만(다른 노선 배포로 generated_at 이
+   *    늦어져도 빠지지 않는다. 파일이 같거나 더 새로우면 D1 을 읽지 않는다).
+   *  · 파일에 없는 노선-월: 예전처럼 스냅숏 생성 이후 올라온 것만.
+   * @returns {Promise<{scopes:Map<string,{origin,destination,month,items:Array}>}|null>}
+   */
+  async function resolveOverlay(overlay, parts, filter) {
+    if (!overlay || !overlay.candidates || !overlay.candidates.size) return null;
+
+    const versions = new Map();
+    const regions = new Map();
+    for (const { file, items } of parts) {
+      for (const raw of items) {
+        const key = rawScopeKey(raw);
+        if (file && file.region && !regions.has(key)) regions.set(key, file.region);
+        const t = stampMs(raw && raw.collected_at);
+        const current = versions.get(key);
+        if (current === undefined) versions.set(key, t);
+        else if (t !== null && (current === null || t > current)) versions.set(key, t);
+      }
+    }
+
+    const sinceMs = stampMs(overlay.since);
+    const stale = [];
+    for (const [key, entry] of overlay.candidates) {
+      if (filter.month && entry.month !== filter.month) continue;
+      if (versions.has(key)) {
+        const fileMs = versions.get(key);
+        if (fileMs !== null && entry.collectedMs <= fileMs) continue;
+      } else if (sinceMs !== null && entry.collectedMs <= sinceMs) {
+        continue;
+      }
+      stale.push([key, entry]);
+    }
+
+    if (stale.length > OVERLAY_MAX_SCOPES) throw overlayTooMany();
+    if (!stale.length) return null;
+
+    /* 같은 수집 시각의 노선-월 행은 한 번만 읽는다. */
+    const missing = stale.filter(([key, entry]) => {
+      const hit = state.scopeItems.get(key);
+      return !hit || hit.collectedMs !== entry.collectedMs;
+    });
+
+    if (missing.length) {
+      const items = await fetchScopeItems(missing.map(([, entry]) => entry));
+      const fetched = new Map(missing.map(([key, entry]) => [key, { collectedMs: entry.collectedMs, items: [] }]));
+      for (const raw of items) {
+        const hit = fetched.get(rawScopeKey(raw));
+        if (hit) hit.items.push(raw);
+      }
+      for (const [key, value] of fetched) state.scopeItems.set(key, value);
+    }
+
+    const scopes = new Map();
+    for (const [key, entry] of stale) {
+      scopes.set(key, {
+        origin: entry.origin,
+        destination: entry.destination,
+        month: entry.month,
+        region: regions.get(key) || "",
+        items: state.scopeItems.get(key).items
+      });
+    }
+    return { scopes };
   }
 
   /**
@@ -578,6 +637,23 @@
       }
     }
 
+    /* 바뀐 노선-월이 너무 많다 — D1 에서 그 달만 다시 읽어 정확성을 지킨다. */
+    const useD1 = async () => {
+      try {
+        const d1 = await d1Manifest();
+        state.manifest = d1;
+        state.manifestPromise = Promise.resolve(d1);
+        state.parts.clear();
+        state.source = "d1";
+        return await assembleRows(d1, filter, null);
+      } catch (d1Error) {
+        state.manifest = manifest;
+        state.manifestPromise = Promise.resolve(manifest);
+        state.source = "static";
+        return null;
+      }
+    };
+
     /* 정적 스냅숏 + D1 변경분 오버레이 */
     let overlay = null;
 
@@ -585,19 +661,8 @@
       overlay = await getOverlay(manifest);
     } catch (error) {
       if (error && error.code === "OVERLAY_TOO_MANY") {
-        /* 스냅숏 이후 바뀐 노선-월이 너무 많다 — D1 에서 그 달만 다시 읽어 정확성을 지킨다. */
-        try {
-          const d1 = await d1Manifest();
-          state.manifest = d1;
-          state.manifestPromise = Promise.resolve(d1);
-          state.parts.clear();
-          state.source = "d1";
-          return await assembleRows(d1, filter, null);
-        } catch (d1Error) {
-          state.manifest = manifest;
-          state.manifestPromise = Promise.resolve(manifest);
-          state.source = "static";
-        }
+        const viaD1 = await useD1();
+        if (viaD1) return viaD1;
       }
       overlay = null;
     }
@@ -605,6 +670,11 @@
     try {
       return await assembleRows(manifest, filter, overlay);
     } catch (error) {
+      if (error && error.code === "OVERLAY_TOO_MANY") {
+        const viaD1 = await useD1();
+        if (viaD1) return viaD1;
+        return assembleRows(manifest, filter, null);
+      }
       if (sourceOverride() === "static") throw error;
 
       /* 정적 파일 일부가 비었거나 CDN 오류 — D1 으로 한 번 더 시도한다. */
@@ -617,13 +687,25 @@
     }
   }
 
-  async function assembleRows(manifest, filter, overlay) {
+  async function assembleRows(manifest, filter, overlayCandidates) {
     const files = manifest.files.filter(file => fileMatches(file, filter));
 
     const parts = await Promise.all(files.map(async file => ({
       file,
       items: await loadPart(file)
     })));
+
+    /* 파일 버전보다 새로운 노선-월만 D1 행으로 갈아 끼운다.
+       D1 조회 실패는 스냅숏만으로 보여 주고, 너무 많으면 호출자가 D1 전체로 전환한다. */
+    let overlay = null;
+    if (overlayCandidates) {
+      try {
+        overlay = await resolveOverlay(overlayCandidates, parts, filter);
+      } catch (error) {
+        if (error && error.code === "OVERLAY_TOO_MANY") throw error;
+        overlay = null;
+      }
+    }
 
     /* 겹쳐 그릴 노선-월 — 정적 행을 빼고 D1 행으로 갈아 끼운다. */
     const replaceScopes = new Set();
@@ -659,13 +741,13 @@
       }
     }
 
-    /* 스냅숏보다 새로운 노선-월은 D1 행으로 갈아 끼운다(지역 정보가 없어 빈 값). */
+    /* 파일보다 새로운 노선-월은 D1 행으로 갈아 끼운다(파일에 있던 노선-월은 그 권역, 없으면 빈 값). */
     if (replaceScopes.size) {
       for (const key of replaceScopes) {
         const entry = overlay.scopes.get(key);
         if (!entry) continue;
         for (const raw of entry.items) {
-          const { row, reason } = normalize(raw, stats, "");
+          const { row, reason } = normalize(raw, stats, entry.region || "");
           if (row) rows.push(row);
           else if (reason) {
             if (reason === "program") stats.excludedProgram++;

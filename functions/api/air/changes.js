@@ -24,6 +24,15 @@
  *     프론트는 그때만 D1 전체 조회로 되돌아간다(정확성 우선).
  *   · 엣지 캐시 TTL 120초(데이터 세대별 키). 장애 시 D1 을 그대로 읽는다.
  *
+ * 노선-월 데이터 버전 모드 (all=1, 2026-12-13)
+ *   · 스냅숏 generated_at 은 '전체 파일을 다시 쓴 시각'이라, 다른 노선만 배포돼도 바뀐다.
+ *     그러면 아직 파일에 반영되지 않은 노선-월 업로드가 since 보다 이르게 보여 빠진다.
+ *   · all=1 이면 collected_at > since 필터 없이 스캔 창 안의 '모든' 노선-월과 그 최신
+ *     collected_at 을 돌려준다. 프론트는 이것을 배포 파일에 실제 들어 있는 그 노선-월의
+ *     데이터 버전(행 collected_at 최댓값)과 비교해 더 새로운 노선-월만 겹쳐 그린다.
+ *   · D1 이 읽는 행은 같다(같은 id 창을 PK 범위로 훑는다). since 는 창이 스냅숏 이후를
+ *     모두 덮는지 확인(truncated)하는 데만 쓴다. 응답 limit 상한만 창 크기에 맞춰 넓힌다.
+ *
  * D1 바인딩(AIR_DB)이 없으면 503 database_unavailable.
  */
 
@@ -33,6 +42,8 @@ import { iata, isoMonth } from '../../_shared/validation.js';
 
 const DEFAULT_LIMIT = 60;
 const MAX_LIMIT = 400;
+/* all=1 은 창 안의 노선-월을 모두 돌려주므로 상한을 창 크기 수준으로 둔다(행 읽기와 무관). */
+const MAX_ALL_LIMIT = 2000;
 /* 2026-12-10: 기본 스캔 폭 2000 → 800. 업로드는 하루 230건 남짓이라 800건이면 3일치를 덮고,
    스냅숏(생성 후 최대 48시간)보다 새로운 변경은 모두 들어온다. */
 const DEFAULT_SPAN = 800;
@@ -60,7 +71,8 @@ export async function onRequestGet({ request, env }) {
   const since = isoStamp(url.searchParams.get('since'));
   if (!since) return json({ ok: false, error: 'invalid_since' }, 400);
 
-  const limit = clampInt(url.searchParams.get('limit'), DEFAULT_LIMIT, 1, MAX_LIMIT);
+  const all = url.searchParams.get('all') === '1';
+  const limit = clampInt(url.searchParams.get('limit'), DEFAULT_LIMIT, 1, all ? MAX_ALL_LIMIT : MAX_LIMIT);
   const span = clampInt(url.searchParams.get('span'), DEFAULT_SPAN, 50, MAX_SPAN);
 
   const monthParam = url.searchParams.get('month');
@@ -81,7 +93,7 @@ export async function onRequestGet({ request, env }) {
   return withEdgeCache(request, env, {
     name: 'changes',
     ttl: 120,
-    params: { since, limit, span, month, origin, destination },
+    params: { since, limit, span, month, origin, destination, all: all ? 1 : 0 },
     produce: async () => {
       try {
         /* MAX(id) 만 읽으면 rowid 인덱스로 1행이면 끝난다. MIN(id) 를 같이 물으면 전체
@@ -92,8 +104,12 @@ export async function onRequestGet({ request, env }) {
 
         /* id 상한(maxId)을 함께 주면 갱신 이력 표 전체를 훑지 않고 PK 범위(창)만 읽는다.
            상한이 없으면 SQLite 가 GROUP BY 인덱스를 골라 표 전체(수천 행)를 스캔했다. */
-        const where = ['id > ?', 'id <= ?', 'datetime(collected_at) > datetime(?)'];
-        const args = [windowStart, maxId, since];
+        const where = ['id > ?', 'id <= ?'];
+        const args = [windowStart, maxId];
+        if (!all) {
+          where.push('datetime(collected_at) > datetime(?)');
+          args.push(since);
+        }
         if (origin) {
           where.push('origin = ?');
           args.push(origin);
@@ -156,6 +172,7 @@ export async function onRequestGet({ request, env }) {
             ok: true,
             source: 'd1',
             since,
+            mode: all ? 'all' : 'since',
             count: scopes.length,
             truncated,
             scanned: { from: windowStart, max: maxId, span },
