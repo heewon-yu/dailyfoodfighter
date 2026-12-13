@@ -4622,7 +4622,7 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 666,
    "discoveryRank": 13,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
    "officialNote": "Visa 실물 기준. 전월 인정액 30만원(최초 사용등록일부터 다음 달 말까지 유예). 할인 적용 거래 전액, 세금·공과금·관리비·임대료·학비·상품권·충전 등 제외. 건별 날짜가 필요한 칸은 실제 승인 순서대로 입력하세요. NH pay는 다른 할인과 중복 가능하므로 대상 건을 NH pay 칸에도 따로 적되 해당 월 총소비에는 한 번만 넣으세요. 공식 직접 결제만 넣고 무이자할부, 상품권, 제외 PG·간편결제·인앱은 빼세요. 라운지는 별도입니다.",
@@ -4637,59 +4637,70 @@
     },
     "subscription": {
      "rate": 20,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "유튜브·넷플릭스·멜론 정기결제 20%",
+     "basis": "유튜브·넷플릭스·멜론 정기결제 20%, 건당 7천↑",
      "capAssumed": false,
-     "group": null
+     "group": "flex-stream-food",
+     "minimumSpend": 7000,
+     "groupCap": 5000
     },
     "delivery": {
      "rate": 10,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "배달앱 10%(건당 1.5만↑)",
+     "basis": "지정 배달앱 10%, 건당 1.5만↑",
      "capAssumed": false,
-     "group": null
+     "group": "flex-stream-food",
+     "minimumSpend": 15000,
+     "groupCap": 5000
     },
     "general": {
      "rate": 30,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "영화 30%(건당 1만↑, 월 2회)",
+     "basis": "CGV·롯데시네마 30%, 건당 1만↑",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 10000
     },
     "transit": {
      "rate": 7,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "지하철·버스 7%",
+     "basis": "실물 후불 지하철·버스 7%",
      "capAssumed": false,
-     "group": null
+     "group": "flex-transit-tel",
+     "groupCap": 5000
     },
     "telecom": {
      "rate": 7,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "통신 자동납부 7%",
+     "basis": "통신 3사 자동납부 7%, 월 1회",
      "capAssumed": false,
-     "group": null
+     "group": "flex-transit-tel",
+     "groupCap": 5000
     },
     "online": {
      "rate": 5,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "쿠팡·G마켓 등 5%",
+     "basis": "지정 온라인몰 5%, 건당 2만↑",
      "capAssumed": false,
-     "group": null
+     "group": "flex-shopping",
+     "minimumSpend": 20000,
+     "groupCap": 5000
     },
     "cvs": {
      "rate": 5,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "CU·GS25 5%",
+     "basis": "CU·GS25 5%, 건당 5천↑",
      "capAssumed": false,
-     "group": null
+     "group": "flex-shopping",
+     "minimumSpend": 5000,
+     "groupCap": 5000
     }
    },
    "confCats": {},
@@ -4697,26 +4708,26 @@
    "conditionTags": [
     "전월 30만↑",
     "일·월 횟수 제한",
-    "영역별 5천"
+    "짝별 공유 한도"
    ],
-   "conditionSummary": "커피 50%·스트리밍 20%·배달·영화·교통 5~30% · 영역 5천",
+   "conditionSummary": "커피 월 1만·영화 월 5천 · 스트리밍/배달, 교통/통신, 쇼핑/편의점은 짝별 월 5천 공유 · NH pay 별도 미산정",
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 40200.0,
+    "conditionalMaxMonthly": 30000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 2.662251655629139,
-    "conditionSummary": "커피 50%·스트리밍 20%·배달·영화·교통 5~30% · 영역 5천",
-    "conditionGap": 40200.0
+    "conditionalRate": 1.9867549668874174,
+    "conditionSummary": "커피 월 1만·영화 월 5천 · 스트리밍/배달, 교통/통신, 쇼핑/편의점은 짝별 월 5천 공유 · NH pay 별도 미산정",
+    "conditionGap": 30000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 40200.0,
+   "conditionalMaxMonthly": 30000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 2.662251655629139,
-   "conditionGap": 40200.0
+   "conditionalRate": 1.9867549668874174,
+   "conditionGap": 30000.0
   },
   {
    "name": "신한카드 처음(ANNIVERSE)",
@@ -11612,17 +11623,17 @@
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15000.0,
+    "conditionalMaxMonthly": 15000.000000000002,
     "confirmedRate": 0.0,
     "conditionalRate": 0.9933774834437087,
     "conditionSummary": "버스·지하철 10%·대상 Pay/생활 5% · 전월 60만 가정 공유 1.5만",
-    "conditionGap": 15000.0
+    "conditionGap": 15000.000000000002
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15000.0,
+   "conditionalMaxMonthly": 15000.000000000002,
    "confirmedRate": 0.0,
    "conditionalRate": 0.9933774834437087,
-   "conditionGap": 15000.0
+   "conditionGap": 15000.000000000002
   },
   {
    "discoveryRank": 48,
@@ -13992,14 +14003,14 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_conditional",
    "condCats": {
     "subscription": {
      "rate": 50,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "넷플릭스·웨이브·티빙 등 50%(건당 1만↑, 가맹점별 월 1회)",
+     "basis": "지정 스트리밍 공식 결제 50%(건별 1만원 이상이면 5천원까지, 가맹점별 월 1회)",
      "capAssumed": false,
      "group": null
     },
@@ -14023,9 +14034,10 @@
      "rate": 5,
      "cap": 3000,
      "assumedCap": null,
-     "basis": "온라인 간편결제 5%(건당 2만↑, 일 1회)",
+     "basis": "지정 간편결제의 국내 온라인 결제 5%(건당 2만↑, 일 1회, 중복 제외)",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 20000
     }
    },
    "confCats": {},
@@ -14948,17 +14960,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 12999.999999999998,
+    "conditionalMaxMonthly": 13000.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.8609271523178808,
     "conditionSummary": "등록 음식점·지정 배달앱·커피·멤버십 60% · 월 1.3만 공유",
-    "conditionGap": 12999.999999999998
+    "conditionGap": 13000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 12999.999999999998,
+   "conditionalMaxMonthly": 13000.0,
    "confirmedRate": 0.0,
    "conditionalRate": 0.8609271523178808,
-   "conditionGap": 12999.999999999998
+   "conditionGap": 13000.0
   },
   {
    "discoveryRank": 73,
@@ -17561,17 +17573,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 7000.0,
+    "conditionalMaxMonthly": 6999.999999999999,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.4635761589403974,
+    "conditionalRate": 0.46357615894039733,
     "conditionSummary": "교통 15%·OTT 10%·카페/편의점/통신 5% · 통합 1만",
-    "conditionGap": 7000.0
+    "conditionGap": 6999.999999999999
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 7000.0,
+   "conditionalMaxMonthly": 6999.999999999999,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.4635761589403974,
-   "conditionGap": 7000.0
+   "conditionalRate": 0.46357615894039733,
+   "conditionGap": 6999.999999999999
   },
   {
    "discoveryRank": 93,

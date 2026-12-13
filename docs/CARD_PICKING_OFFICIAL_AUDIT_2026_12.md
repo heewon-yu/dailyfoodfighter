@@ -24,14 +24,14 @@
 | KB국민카드 | 굿데이카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061) | 미착수 |
 | KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 공식 월 2개 한도·적립 제외 대조 · 상시 산식 유지 |
 | NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 미착수 |
-| NH농협카드 | zgm Easy | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635) | 미착수 |
+| NH농협카드 | zgm Easy | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635) | 부분 대조 (2026-12-13, 아래 회차 기록) |
 | NH농협카드 | zgm 할인카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) | 공식 안내 대조 · 집계 산식 보강(온라인 NH페이 중복 선택 미산정) |
 | NH농협카드 | zgm.play카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467) | 미착수 |
-| NH농협카드 | zgm.streaming카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179) | 미착수 |
+| NH농협카드 | zgm.streaming카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179) | 부분 대조 (2026-12-13, 아래 회차 기록) |
 | NH농협카드 | zgm.the pay | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085) | 공식 월 할인 대조 · 온라인 NH페이 최대 보강 |
 | NH농협카드 | zgm.일본여행중 카드 | [대조 출발점](https://card.nonghyup.com/file/ebank/product/info/F10730.pdf#page=2) | 미착수 |
 | NH농협카드 | 별다줄카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010137) | 미착수 |
-| NH농협카드 | 올바른 FLEX 카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043) | 미착수 |
+| NH농협카드 | 올바른 FLEX 카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043) | 부분 대조 (2026-12-13, 아래 회차 기록) |
 | NH농협카드 | 클래시 트래블카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544&IMG_UYN=1&WRS_TUP_C=F10794&menu_id=IPCC010101) | 미착수 |
 | 롯데카드 | LOCA 365 카드 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?bId=69957&vtCdKndC=P14028-A14028) | 공식 월 할인·건당 최소·정액 대조 · 집계 보강 |
 | 롯데카드 | LOCA LIKIT 1.5 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
@@ -269,3 +269,11 @@
 - [KB BeV V 스카이패스 09306](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306&mainCC=a): Mastercard 30만원/K-World 29만5천원, 전월 50만원·최초 등록~익월 유예, 납부 순서 기준 월 3만마일 공유(이월 없음). 1,500원당 월~목 기본 1.2마일·대상 커피/편의점/자동납부 1.5, 금~일 일반 1.5·국내 골프장/호텔/면세 3(기내·PG·입점 제외). 일시불/할부 적격, 무이자·세금/공과금·학비·수수료·상품권/충전·취소 제외. 기존 확정층은 평일 기본, 최대는 우대가 식별되지 않는 소비에 주말 일반만 가정. 전용 업종의 3마일·가맹점/순서·건별 반올림은 월 입력으로 분리 못 하며 바우처·분기·연간 혜택은 미산정.
 
 공식 자료 부분 대조 누적 **63/118장**, 금액 산식 수정 누적 **50장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-13 10:00 KST: NH농협카드 3장
+
+- [zgm Easy 99910635](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635), 2026-C1h-15649: 실물 국내/Mastercard 2만4천원, 모바일 1만8천원. 무실적, 적격 국내 온라인 2%·국내 오프라인과 해외 1%에 월 10만 NH포인트 공유. 1P=1원. 승인 가맹점 업종코드가 기준이며 앱 이용만으로 2%가 보장되지는 않는다. 후불 버스·지하철 및 택시, 세금·사회보험·공과금·관리비·임대료·교육비·상품권/충전·무이자·취소·수수료 등 적립 제외. 타 NH 혜택과 동일 거래 중복 불가. 국내전용 해외 미적용, 발레 등 브랜드 선택 서비스는 미합산. 기존 기본과 최대 산식 유지, 교통 제외·공유 한도 검산.
+- [zgm.streaming 90010179](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179), 2025-C1a-14371: 실물 국내/Mastercard 1만2천원(모바일 6천원), 전월 40만원/등록일부터 익월 말 유예. 지정 정기 멤버십 결제액 월 7천원, 지정 스트리밍 50% 월 5천원(각 지정 가맹점 월 1회, 공식 1만원 결제에 5천원까지), 스타벅스 앱 사이렌오더 50% 월 5천원(일 1·월 2), 지정 국내 온라인 간편결제 5% 월 3천원(건당 2만원 이상·일 1회). 멤버십과 스트리밍을 월 구독 합계에서 나누거나 중복 가산하지 않는다. 건당 2만원 미만 온라인 총액은 조건부층에서도 0. 승인순·동일 결제 최대 한 혜택·인앱/제외 PG·무이자·상품권/충전 제외, 실적에서 할인된 결제 전액 차감. 스트리밍의 1만원 문구를 미만 거래 일률 제외로 해석할 별도 근거는 확인하지 못했다.
+- [올바른 FLEX 90010051/F10043](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043), 2025-C1a-14352: 국내 실물 1만원/Visa 1만2천원, 모바일 국내 4천/Visa 6천원. 전월 30만원(등록~익월 말 유예, 라운지 제외), 할인받은 결제 전액과 지정 세금·관리비·공과금·교육비·현금성 거래는 실적 제외. 스타벅스 50%(일 1회·월 2회, 일 5천/월 1만), 영화 30%(건당 1만↑, 월 5천). 스트리밍 20%(건당 7천↑·가맹점 월 1회)/배달 10%(건당 1.5만↑·통합 일 1회), 실물 후불교통/통신 3사 자동납부(월 1회) 7%, 온라인몰(건당 2만↑)/편의점(건당 5천↑) 5%는 세 짝 각각 월 5천원 공유로 정정. NH pay 건당 2만원 이상 1천원(일 1·월 2, 다른 혜택과 중복 가능)은 결제수단 분리가 없으므로 월 비교 제외. 라운지 연 1회 미합산. 카드사 대상 가맹점·직접 결제·승인순·인앱/충전 제외를 명시하고 월 합계가 최소 건당 금액보다 작으면 0으로 계산.
+
+공식 자료 부분 대조 누적 **66/118장**, 금액 산식 수정 누적 **52장**. 감사 브랜치 전용, 운영 미반영.

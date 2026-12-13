@@ -692,27 +692,29 @@ LAYERS = {
         },
     },
     "zgm.streaming카드": {
+        "checkedOn": "2026-12-13",
         "tags": ["구독 정기결제", "가맹점별 월 1회", "월 2만"],
         "summary": "스트리밍 50%·멤버십 7천·스타벅스 50% · 월 2만",
         "conditional": {
-            "subscription": cat(50, cap=5000, basis="넷플릭스·웨이브·티빙 등 50%(건당 1만↑, 가맹점별 월 1회)"),
+            "subscription": cat(50, cap=5000, basis="지정 스트리밍 공식 결제 50%(건별 1만원 이상이면 5천원까지, 가맹점별 월 1회)"),
             "general": cat(0, cap=7000, basis="네이버플러스·쿠팡와우 등 멤버십 7,000원"),
             "cafe": cat(50, cap=5000, basis="스타벅스 사이렌오더 50%(월 2회)"),
-            "online": cat(5, cap=3000, basis="온라인 간편결제 5%(건당 2만↑, 일 1회)"),
+            "online": cat(5, cap=3000, minimum_spend=20000, basis="지정 간편결제의 국내 온라인 결제 5%(건당 2만↑, 일 1회, 중복 제외)"),
         },
     },
     "올바른 FLEX 카드": {
-        "tags": ["전월 30만↑", "일·월 횟수 제한", "영역별 5천"],
-        "summary": "커피 50%·스트리밍 20%·배달·영화·교통 5~30% · 영역 5천",
+        "checkedOn": "2026-12-13",
+        "tags": ["전월 30만↑", "일·월 횟수 제한", "짝별 공유 한도"],
+        "summary": "커피 월 1만·영화 월 5천 · 스트리밍/배달, 교통/통신, 쇼핑/편의점은 짝별 월 5천 공유 · NH pay 별도 미산정",
         "conditional": {
             "cafe": cat(50, cap=10000, basis="스타벅스 50%(일 1회·월 2회, 일 5천/월 1만)"),
-            "subscription": cat(20, cap=5000, basis="유튜브·넷플릭스·멜론 정기결제 20%"),
-            "delivery": cat(10, cap=5000, basis="배달앱 10%(건당 1.5만↑)"),
-            "general": cat(30, cap=5000, basis="영화 30%(건당 1만↑, 월 2회)"),
-            "transit": cat(7, cap=5000, basis="지하철·버스 7%"),
-            "telecom": cat(7, cap=5000, basis="통신 자동납부 7%"),
-            "online": cat(5, cap=5000, basis="쿠팡·G마켓 등 5%"),
-            "cvs": cat(5, cap=5000, basis="CU·GS25 5%"),
+            "subscription": cat(20, group="flex-stream-food", group_cap=5000, minimum_spend=7000, basis="유튜브·넷플릭스·멜론 정기결제 20%, 건당 7천↑"),
+            "delivery": cat(10, group="flex-stream-food", group_cap=5000, minimum_spend=15000, basis="지정 배달앱 10%, 건당 1.5만↑"),
+            "general": cat(30, cap=5000, minimum_spend=10000, basis="CGV·롯데시네마 30%, 건당 1만↑"),
+            "transit": cat(7, group="flex-transit-tel", group_cap=5000, basis="실물 후불 지하철·버스 7%"),
+            "telecom": cat(7, group="flex-transit-tel", group_cap=5000, basis="통신 3사 자동납부 7%, 월 1회"),
+            "online": cat(5, group="flex-shopping", group_cap=5000, minimum_spend=20000, basis="지정 온라인몰 5%, 건당 2만↑"),
+            "cvs": cat(5, group="flex-shopping", group_cap=5000, minimum_spend=5000, basis="CU·GS25 5%, 건당 5천↑"),
         },
     },
     "K-패스카드(신용)": {
@@ -751,6 +753,7 @@ LAYERS = {
         },
     },
     "zgm Easy": {
+        "checkedOn": "2026-12-13",
         "tags": ["무실적", "온라인 2%·오프라인 1%"],
         "summary": "온라인 2%·오프라인 1%·해외 1% · 무실적",
         "confirmed": {
