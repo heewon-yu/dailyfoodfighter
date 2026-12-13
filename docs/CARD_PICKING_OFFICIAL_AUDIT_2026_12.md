@@ -19,9 +19,9 @@
 | KB국민카드 | KB NEED Pay 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09800&mainCC=a) | 공식 전월 2구간·공유 한도·중복 대조 · 해외 기본 및 KB Pay 정정 |
 | KB국민카드 | KB YOU Prime 카드 | [대조 출발점](https://card.kbcard.com/cards/products/credit-cards/kb-you-prime-card) | 미착수 |
 | KB국민카드 | KB YOU Wish 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09780) | 공식 베이직·택1·중복 대조 · 월 KB Pay와 배달팩 보강 |
-| KB국민카드 | KB국민 My WE:SH 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09923) | 미착수 |
+| KB국민카드 | KB국민 My WE:SH 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09923) | 공식 기본·공유한도·택1 및 KB Pay 중복 대조 · 월 최대 보강 |
 | KB국민카드 | WE:SH Travel | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561) | 공식 혜택 대조 · 집계 산식 보강 |
-| KB국민카드 | 굿데이카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061) | 미착수 |
+| KB국민카드 | 굿데이카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061) | 공식 결제회수 3구간·주유·외식 공유한도 대조 · 월 최대 정정 |
 | KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 공식 월 2개 한도·적립 제외 대조 · 상시 산식 유지 |
 | NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 미착수 |
 | NH농협카드 | zgm Easy | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635) | 부분 대조 (2026-12-13, 아래 회차 기록) |
@@ -308,3 +308,10 @@
 - 두 카드 [IBK 포인트 공식 안내](https://ibk.co.kr/common/navigation.ibk?linkUrl=%2Fmall%2Fcard%2Fbenefit%2Fibk_benefit.jsp&pageId=CA05100000) 기준 1P=1원. 기간제 캐시백은 미합산.
 
 공식 자료 부분 대조 누적 **76/118장**, 금액 산식 수정 누적 **61장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-14 06:00 KST: KB 굿데이·My WE:SH
+
+- [굿데이 09061](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061&mainCC=a), 올림·플래티늄 제외. 실물 국내 5천원/해외겸용 1만원. 결제회수 기준 30/60/120만원; 주유·충전 L당 60원, 월 이용액 20/40/40만원 및 일 10만원. 기준유가 1,700원 예시 3.5%라 월 최대층은 적격 일별 분산을 가정한 1.4만원(실제 유가에 따라 다름). 대상 통신 10% 월 3천원, 후불교통 선택 시 시내버스·지하철·택시 10% 월 5천원(비교통은 택시만, 시외·고속버스 제외). 전월 60만원부터 적격 음식점·커피·편의점·약국 10% 한도 월 5천원 공유. 120만원부터 학원·종합스포츠센터 10% 월 3만원이지만 일반 소비로 추정하지 않으며 약국도 별도 합산하지 않음. 지정 업종 코드·PG/입점/상품권·패스트푸드 등 제외, 신규 90일 1구간 유예 및 결제 회수 시점은 월 합계에서 재현하지 않음.
+- [My WE:SH 09923](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09923&mainCC=a), YOU Wish·Wish up 제외. 실물 국내·Mastercard·AMEX 1.5만원, 모바일 9천원. 전월 40만원; 적격 KB Pay 국내 10%와 음식점/GS25·CU 오프라인 10%는 각각 월 5천원, 적격 통신 자동납부 10%+지정 OTT 공식 정기결제 30%는 월 5천원 공유. 세 영역 모두 건당 2,500원. 공식 안내의 KB Pay 음식점 중복을 최대층에 반영하되 OTT 간편결제 제외와 자동납부 방식을 존중하고 여러 건으로 분산 결제한 상한임을 명시. 선택팩은 3개 중 1개, 월 입력으로 식별 가능한 먹는데 진심(지정 배달·커피 5% 공유 월 5천원)만 반영. 노는데(택시·커피 5% 및 영화 30%, 공유 월 5천원·영화 연 4회/2만원), 관리에(지정 미용·스포츠·온라인 서점·올리브영 5% 공유 월 1만원)와 생일 달 2배 상향·실적 채워드림은 일반 소비에 임의 합산하지 않음. 공식 승인 가맹점/경로·무이자·상품권/충전·세금/공과금·관리비 등 할인 제외, 할인 이용건 전체 및 각종 납입금·교통 무승인은 전월실적 제외. 첫 등록 유예는 상시 비교에서 제외.
+
+공식 자료 부분 대조 누적 **78/118장**, 금액 산식 수정 누적 **63장**. 감사 브랜치 전용, 운영 미반영.

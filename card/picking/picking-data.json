@@ -2334,16 +2334,16 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 106,
    "discoveryRank": 6,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "reviewOnly": false,
    "benefitStatus": "verified_no_base",
    "officialNote": "굿데이올림이 아닌 굿데이 실물 해외겸용 1만원(국내전용 5천원). 일반 공통 할인·적립 없음. 지정 주유·통신·교통이 기본 지정 혜택이며, 예를 들어 대상 통신은 월 인정액 3만원에 10%(최대 3천원). 교통 기능 선택에 따라 버스·지하철/택시 범위가 달라지고, 첫 90일 최저 구간 유예가 있습니다. 지정 상세 계산은 2차 대상.",
    "condCats": {
     "fuel": {
      "rate": 3.5,
-     "cap": 7000,
+     "cap": 14000,
      "assumedCap": null,
-     "basis": "주유 리터당 60원(1,700원/L, 월 이용액 20만/40만)",
+     "basis": "리터당 60원 · 기준유가 1,700원 예시(3.5%), 월 이용액 40만원, 일 이용액 10만원 분산 가정",
      "capAssumed": false,
      "group": null
     },
@@ -2351,7 +2351,7 @@
      "rate": 10,
      "cap": 3000,
      "assumedCap": null,
-     "basis": "통신 10%(월 이용액 3만)",
+     "basis": "대상 전화·인터넷·케이블TV 10% · 월 이용액 3만원",
      "capAssumed": false,
      "group": null
     },
@@ -2359,68 +2359,63 @@
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "버스·지하철·택시 10%(월 이용액 5만)",
+     "basis": "후불교통 선택 시 대상 시내버스·지하철 및 택시 · 월 이용액 5만원",
      "capAssumed": false,
      "group": null
     },
     "dining": {
      "rate": 10,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "음식점·커피·편의점·약국 10%(2구간↑)",
+     "basis": "대상 음식점 10% · 커피·편의점·약국과 한도 공유",
      "capAssumed": false,
-     "group": null
+     "group": "goodday-food",
+     "groupCap": 5000
     },
     "cafe": {
      "rate": 10,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "커피전문점 10%",
+     "basis": "대상 커피 업종 10% · 음식점·편의점·약국과 한도 공유",
      "capAssumed": false,
-     "group": null
+     "group": "goodday-food",
+     "groupCap": 5000
     },
     "cvs": {
      "rate": 10,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "편의점 10%",
+     "basis": "대상 편의점 10% · 음식점·커피·약국과 한도 공유",
      "capAssumed": false,
-     "group": null
-    },
-    "general": {
-     "rate": 10,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "학원·스포츠센터 10%(2구간 기준, 5천)",
-     "capAssumed": false,
-     "group": null
+     "group": "goodday-food",
+     "groupCap": 5000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "전월 30/60/120만",
-    "영역별 이용액 한도",
+    "전월 결제회수 30/60/120만원",
+    "외식·커피·편의점 한도 공유",
     "주유 리터당 60원"
    ],
-   "conditionSummary": "주유 3.5%·통신·교통 10%·음식·커피 10% · 영역 한도",
+   "conditionSummary": "전월 결제회수 60만원 가정 · 주유 리터당 60원, 통신·교통 10%, 지정 외식·커피·편의점 10% 공유 월 5천원",
    "basicAssumedPrior": 300000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 29250.0,
+    "conditionalMaxMonthly": 18250.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.9370860927152318,
-    "conditionSummary": "주유 3.5%·통신·교통 10%·음식·커피 10% · 영역 한도",
-    "conditionGap": 29250.0
+    "conditionalRate": 1.2086092715231789,
+    "conditionSummary": "전월 결제회수 60만원 가정 · 주유 리터당 60원, 통신·교통 10%, 지정 외식·커피·편의점 10% 공유 월 5천원",
+    "conditionGap": 18250.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 29250.0,
+   "conditionalMaxMonthly": 18250.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.9370860927152318,
-   "conditionGap": 29250.0
+   "conditionalRate": 1.2086092715231789,
+   "conditionGap": 18250.0
   },
   {
    "name": "K-패스 (신용)",
@@ -7828,23 +7823,14 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "benefitStatus": "verified_no_base",
    "condCats": {
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "KB Pay 국내 가맹점 10%(건당 2,500)",
-     "capAssumed": false,
-     "group": "wesh-pay",
-     "groupCap": 5000
-    },
     "dining": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "음식점 10%(건당 2,500)",
+     "basis": "대상 음식점 10% · GS25·CU와 공유, 건당 2,500원",
      "capAssumed": false,
      "group": "wesh-food",
      "groupCap": 5000
@@ -7853,7 +7839,7 @@
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "GS25·CU 오프라인 10%",
+     "basis": "GS25·CU 오프라인 10% · 대상 음식점과 공유, 건당 2,500원",
      "capAssumed": false,
      "group": "wesh-food",
      "groupCap": 5000
@@ -7862,7 +7848,7 @@
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "통신 자동납부 10%+OTT 30% 통합",
+     "basis": "지정 이동통신 자동납부 10% · OTT와 공유, 건당 2,500원",
      "capAssumed": false,
      "group": "wesh-tel",
      "groupCap": 5000
@@ -7871,7 +7857,7 @@
      "rate": 30,
      "cap": null,
      "assumedCap": null,
-     "basis": "OTT 공식 정기결제 30%",
+     "basis": "지정 OTT 공식 정기결제 30% · 통신과 공유, 건당 2,500원",
      "capAssumed": false,
      "group": "wesh-tel",
      "groupCap": 5000
@@ -7880,7 +7866,16 @@
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "선택팩: 배달·커피 5%",
+     "basis": "먹는데 진심 선택 · 지정 배달앱 5%, 커피와 공유",
+     "capAssumed": false,
+     "group": "wesh-pick",
+     "groupCap": 5000
+    },
+    "cafe": {
+     "rate": 5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "먹는데 진심 선택 · 적격 커피·음료 5%, 배달과 공유",
      "capAssumed": false,
      "group": "wesh-pick",
      "groupCap": 5000
@@ -7889,28 +7884,47 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "전월 40만↑",
-    "KB Pay 결제만",
-    "영역별 5천"
+    "전월 40만원",
+    "국내 KB Pay 추가",
+    "먹는데 진심 선택 가정"
    ],
-   "conditionSummary": "KB Pay·음식점·편의점 10%·통신/OTT 30% · 영역별 5천",
+   "conditionSummary": "국내 KB Pay·대상 음식점/편의점·통신/OTT 각 월 최대 5천원, 먹는데 진심 선택 시 지정 배달·커피 별도 5천원",
+   "maximumAddons": [
+    {
+     "keys": [
+      "cafe",
+      "cvs",
+      "dining",
+      "delivery",
+      "online",
+      "mart",
+      "dept",
+      "fuel",
+      "general"
+     ],
+     "rate": 10,
+     "cap": 5000,
+     "label": "국내 KB Pay 할인",
+     "basis": "적격 KB Pay 국내 10% · 건당 2,500원, 여러 건 분산 가정 · 음식점 할인과 중복 가능, 공식 OTT·자동납부 제외"
+    }
+   ],
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 17500.0,
+    "conditionalMaxMonthly": 19500.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.1589403973509933,
-    "conditionSummary": "KB Pay·음식점·편의점 10%·통신/OTT 30% · 영역별 5천",
-    "conditionGap": 17500.0
+    "conditionalRate": 1.2913907284768211,
+    "conditionSummary": "국내 KB Pay·대상 음식점/편의점·통신/OTT 각 월 최대 5천원, 먹는데 진심 선택 시 지정 배달·커피 별도 5천원",
+    "conditionGap": 19500.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 17500.0,
+   "conditionalMaxMonthly": 19500.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.1589403973509933,
-   "conditionGap": 17500.0
+   "conditionalRate": 1.2913907284768211,
+   "conditionGap": 19500.0
   },
   {
    "discoveryRank": 14,

@@ -45,6 +45,15 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# KB Good Day and My WE:SH: shared limits, qualifying channel and unmodeled categories.
+check("굿데이카드", {"fuel":500_000,"telecom":50_000,"transit":50_000,"dining":50_000,"cafe":50_000,"cvs":50_000,"general":300_000}, 0, 27_000)
+check("굿데이카드", {"dining":30_000,"cafe":30_000,"cvs":30_000}, 0, 5_000)
+check("굿데이카드", {"general":300_000,"tax":300_000}, 0, 0)
+check("KB국민 My WE:SH 카드", {"dining":50_000}, 0, 10_000)
+check("KB국민 My WE:SH 카드", {"telecom":50_000,"subscription":50_000}, 0, 5_000)
+check("KB국민 My WE:SH 카드", {"delivery":100_000,"cafe":100_000}, 0, 10_000)
+check("KB국민 My WE:SH 카드", {"dining":100_000,"cvs":100_000,"delivery":100_000,"cafe":100_000,"telecom":50_000,"subscription":50_000}, 0, 20_000)
+check("KB국민 My WE:SH 카드", {"overseas":100_000,"tax":100_000,"rent":100_000}, 0, 0)
 # NH daily spend: online rates replace each other; play types never stack.
 check("별다줄카드", {"online":100_000}, 7_000, 14_000)
 check("별다줄카드", {k:200_000 for k in ("online","transit","cafe","cvs","telecom","delivery","subscription")}, 7_000, 32_000)
