@@ -5,13 +5,13 @@
  *  3) 데이터(/air/data/, /hotel/data/, *.json)와 /api/ 는 캐시하지 않고 네트워크 직통 → 좌석·시세는 늘 실시간
  *  4) GET 이외 요청·다른 도메인(지도·분석·폰트)은 건드리지 않는다
  */
-const CACHE_VERSION = 'zip-pwa-v1';
+const CACHE_VERSION = 'zip-pwa-v2';
 // Cloudflare Pages는 *.html 을 확장자 없는 주소로 308 이동시키므로 최종 주소를 쓴다
 const OFFLINE_URL = '/offline';
 const PRECACHE_URLS = [
   OFFLINE_URL,
-  '/assets/icons/icon-192.png',
-  '/assets/icons/apple-touch-icon.png'
+  '/assets/icons/everyday-zip-relief-192.png',
+  '/assets/icons/everyday-zip-relief-180.png'
 ];
 const STATIC_CACHE_LIMIT = 80;
 

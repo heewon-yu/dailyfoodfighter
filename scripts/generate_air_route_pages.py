@@ -286,7 +286,8 @@ def route_head(*, title, description, url, jsonld_payload, index) -> str:
 {jsonld_html}
 {ANALYTICS}
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/everyday-zip-relief-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/everyday-zip-relief-180.png">
 </head>"""
 
 
