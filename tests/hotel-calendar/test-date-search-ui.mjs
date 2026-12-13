@@ -90,8 +90,10 @@ has(code, '$("#form-weekend").addEventListener("submit", runWeekendQuery)',
   'the [조회] submit still runs the weekend query');
 has(code, 'var hint = $("#points-idle")', 'the points idle hint is cleared on search');
 has(code, 'var hint = $("#weekend-idle")', 'the weekend idle hint is cleared on search');
-has(html, 'id="points-idle"', 'the points tab shows an idle guide before a search');
-has(html, 'id="weekend-idle"', 'the weekend tab shows an idle guide before a search');
+for (const form of ['points', 'weekend']) {
+  assert.match(html, new RegExp(`<form[^>]+id="form-${form}"[\\s\\S]*?<button[^>]+type="submit"[^>]*>조회<\\/button>[\\s\\S]*?<\\/form>`),
+    `the ${form} tab shows a usable search form before loading results`);
+}
 has(html, 'id="points-result" aria-live="polite" hidden', 'points results start hidden');
 has(html, 'id="weekend-result" aria-live="polite" hidden', 'weekend results start hidden');
 

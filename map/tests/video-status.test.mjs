@@ -4,9 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const code = await readFile(new URL("../../functions/api/map/video-status.js", import.meta.url), "utf8");
-const moduleUrl = "data:text/javascript;base64," + Buffer.from(code).toString("base64");
-const { onRequestGet } = await import(moduleUrl);
+// Import the test target from its file so its shared relative dependencies resolve.
+const { onRequestGet } = await import("../../functions/api/map/video-status.js");
 
 const PUBLIC = "jNQXAC9IVRw";
 const PRIVATE = "AAAAAAAAAAA";

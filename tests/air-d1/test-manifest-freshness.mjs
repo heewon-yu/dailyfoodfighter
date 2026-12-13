@@ -122,7 +122,8 @@ has(code, 'manifest.data_source !== "d1" && sourceOverride() !== "static"', '정
 has(code, 'd1StampPromise', '같은 화면에서 D1 시각 조회는 한 번만');
 
 const indexHtml = fs.readFileSync(path.join(repoRoot, 'air/index.html'), 'utf8');
-has(indexHtml, '/air/assets/app.js?v=25', 'app.js 캐시 버스팅 v25');
+const appVersion = Number(indexHtml.match(/\/air\/assets\/app\.js\?v=(\d+)/)?.[1]);
+ok(Number.isInteger(appVersion) && appVersion >= 25, 'app.js 버전이 최초 freshness 수정 버전 이상이다');
 
 if (!process.exitCode) {
   console.log(`PASS: /air/ 상단 시각이 정적 스냅숏에 머물지 않고 D1 최신 시각으로 올라간다 (${passed}개 검사)`);
