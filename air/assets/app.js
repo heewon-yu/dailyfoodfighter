@@ -1912,7 +1912,7 @@
       if (!payload || payload.ok !== true) throw new Error("REFRESH_FAILED");
       refreshMemory.set(key, {status: payload.status, item: payload.item || null, fresh: payload.fresh || null});
       if (payload.fresh && payload.fresh.fresh) refreshChecked(scope, payload.fresh.collected_at);
-      if (payload.status === "done" && payload.item) refreshChecked(scope, payload.item.finished_at);
+      // A done item can be a cache skip. Only the server observation advances freshness.
       if (["queued", "deduped", "pending", "processing"].includes(payload.status)) refreshStore("air-requested:" + key, Date.now());
       paint();
       return payload;

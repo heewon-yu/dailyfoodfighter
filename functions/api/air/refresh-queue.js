@@ -334,7 +334,7 @@ export async function onRequestPost({ request, env }) {
     if (status === 'failed') {
       const fresh = await freshness(db, row.origin, row.destination, row.month);
       if (fresh && fresh.fresh === true) {
-        const passNote = note || 'already_fresh_today';
+        const passNote = 'skipped_fresh_after_failure';
         await db
           .prepare(
             `UPDATE air_refresh_queue

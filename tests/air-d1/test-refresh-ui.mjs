@@ -92,7 +92,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  const second=b.Air.refreshBar({...scope,rows:[row(old)]});await tick();
  assert.equal(b.calls.filter(c=>c.method==='POST').length,1,'search/calendar duplicate renders enqueue once');
  assert.deepEqual(JSON.parse(b.calls[0].body),scope,'request identifies full route-month, never a departure day');
- assert.match(first.children[1].textContent,/最新|최신 좌석 확인 대기 중/);
+ assert.match(first.children[1].textContent,/조회 요청이 접수됐어요/);
  assert.equal(first.children.length,2);assert.equal(second.children.length,2);
 }
 {
@@ -115,5 +115,12 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
    {ok:true,status:'done',item:{id:8,status:'done',finished_at:todayStamp},fresh:{fresh:true,collected_at:todayStamp}}));
  b.Air.refreshBar({...scope,rows:[row(old)]});await tick();await b.timers[0]();
  assert.equal(b.box.reloads,1,'completed month automatically updates the displayed results');
+}
+{
+ const checked = new Date(Date.now()-3600000).toISOString();
+ const b=browser((url,init)=>response(init.method==='POST'?{ok:true,status:'queued'}:
+   {ok:true,status:'done',item:{finished_at:new Date().toISOString()},fresh:{fresh:true,collected_at:checked}}));
+ b.Air.refreshBar({...scope,rows:[row(old)]});await tick();await b.timers[0]();
+ assert.equal(Number(b.storage.get('air-checked:'+scope.origin+'-'+scope.destination+'-'+scope.month)),Date.parse(checked));
 }
 console.log('PASS: rolling 12h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');

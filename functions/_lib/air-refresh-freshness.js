@@ -42,7 +42,8 @@ const INGESTED_SQL = `SELECT MAX(collected_at) AS latest FROM air_ingest_runs
 
 const CHECKED_SQL = `SELECT MAX(finished_at) AS latest FROM air_refresh_queue
   WHERE origin = ? AND destination = ? AND month = ? AND +status = 'done'
-    AND finished_at >= ? AND COALESCE(note, '') NOT LIKE 'skipped_fresh%'`;
+    AND finished_at >= ? AND COALESCE(note, '') NOT LIKE 'skipped_fresh%'
+    AND COALESCE(note, '') NOT IN ('already_fresh_today', 'pruned_invalid_scope')`;
 
 function latestOf(values) {
   let latest = null;

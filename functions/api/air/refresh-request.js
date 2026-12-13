@@ -255,7 +255,7 @@ export async function onRequestGet({ request, env }) {
 
   try {
     // 대기·처리 중이면 신선도를 다시 재지 않는다 — 워커가 인출할 때 같은 12시간 규칙으로 판정하고,
-    // 프론트는 done 이 되면 finished_at 으로 표시를 갱신한다(폴링마다 신선도 질의 3개 절약).
+    // 프론트는 done 이 되면 fresh.collected_at 으로 표시를 갱신한다(폴링마다 신선도 질의 3개 절약).
     const latest = await latestRequest(db, origin, destination, month);
     const active = Boolean(latest && ACTIVE_STATUSES.has(latest.status));
     const fresh = active ? null : await freshness(db, origin, destination, month);

@@ -86,6 +86,28 @@ console.log(`· 신선도 큐 확인 1회 읽는 범위: 예전 ${done.toLocaleS
   assert.equal((await routeMonthFreshness(db, 'KE_SKYPASS', 'ICN', destinations[5], futureMonth, now)).fresh, false, 'partial ingest never counts');
 }
 
+// A failed report covered by another valid observation is not a new check.
+{
+  const observed = now - 12 * HOUR + 60000;
+  const put = raw.prepare(`INSERT INTO air_refresh_queue
+    (origin,destination,month,status,requested_at,finished_at,attempts,note)
+    VALUES ('ICN',?,?,?,?,?,1,?)`);
+  const dest = destinations[7];
+  put.run(dest, futureMonth, 'done', iso(observed), iso(observed), 'ok');
+  const row = put.run(dest, futureMonth, 'processing', iso(now), null, null);
+  const report = await queue.onRequestPost({env, request:new Request('https://example.test/', {
+    method:'POST',headers:{Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},
+    body:JSON.stringify({id:Number(row.lastInsertRowid),status:'failed',note:'temporary failure'})
+  })});
+  assert.equal(report.status,200);
+  const check = t => routeMonthFreshness(db,'KE_SKYPASS','ICN',dest,futureMonth,t);
+  assert.equal((await check(now)).collected_at,iso(observed));
+  for (const note of ['already_fresh_today','pruned_invalid_scope']) {
+    put.run(dest, futureMonth, 'done', iso(now), iso(now), note);
+  }
+  assert.equal((await check(now+60000)).fresh,false);
+}
+
 /* 3) 공개 상태 조회: 대기 중이면 신선도를 다시 재지 않고, 큐 개수 COUNT 도 하지 않는다 */
 {
   const scope = { origin: 'ICN', destination: destinations[10], month: futureMonth };
