@@ -102,13 +102,13 @@ def build_summary(meta: dict, by_code: dict) -> str:
         elif h.get("points") and h.get("premiumOnly"):
             point_label += " · 프리미엄"
         rows.append(
-            '      <tr data-hotel="%s">'
-            '<th scope="row">%s</th>'
-            "<td>%s</td>"
-            '<td data-cell="points">%s</td>'
-            '<td data-cell="cash">%s</td>'
-            '<td data-cell="vpp">%s</td>'
-            '<td data-cell="voucher">%s</td>'
+            '      <tr role="row" data-hotel="%s">'
+            '<th scope="row" role="rowheader">%s</th>'
+            '<td role="cell" data-label="도시">%s</td>'
+            '<td role="cell" data-label="최저 포인트" data-cell="points">%s</td>'
+            '<td role="cell" data-label="세금 포함 현금가" data-cell="cash">%s</td>'
+            '<td role="cell" data-label="1포인트 가치" data-cell="vpp">%s</td>'
+            '<td role="cell" data-label="주말숙박권" data-cell="voucher">%s</td>'
             "</tr>"
             % (
                 h["code"],
@@ -129,15 +129,15 @@ def build_summary(meta: dict, by_code: dict) -> str:
         f'    <summary>전체 호텔 <span data-summary-count>{len(rows)}</span>곳 요약</summary>\n'
         f'    <p class="hero-summary__stamp">데이터 기준 <b data-summary-stamp>{esc(stamp)}</b> · '
         f'Standard 보상 <span data-summary-standard>{counts.get("standard", 0)}</span>곳 · 향후 30일 최저가 · 1포인트 가치 높은 순 (미확인 맨 아래)</p>\n'
-        '    <div class="hero-summary__scroll" role="region" aria-label="전체 호텔 요약 표, 상하좌우로 스크롤" tabindex="0">\n'
-        '      <table class="hero-summary__table">\n'
+        '    <div class="hero-summary__scroll" role="region" aria-label="전체 호텔 요약 목록, 스크롤하여 더 보기" tabindex="0">\n'
+        '      <table class="hero-summary__table" role="table">\n'
         "        <caption>영업 중인 콘래드·월도프 아스토리아·LXR 호텔 전체의 최저 포인트와 세금 포함 현금가 요약. 두 최저값이 같은 숙박일이라는 뜻은 아닙니다.</caption>\n"
-        "        <thead><tr>"
-        '<th scope="col">호텔</th><th scope="col">도시</th>'
-        '<th scope="col">최저 포인트</th><th scope="col">세금 포함 현금가</th>'
-        '<th scope="col">1포인트 가치</th><th scope="col">주말숙박권</th>'
+        '        <thead role="rowgroup"><tr role="row">'
+        '<th scope="col" role="columnheader">호텔</th><th scope="col" role="columnheader">도시</th>'
+        '<th scope="col" role="columnheader">최저 포인트</th><th scope="col" role="columnheader">세금 포함 현금가</th>'
+        '<th scope="col" role="columnheader">1포인트 가치</th><th scope="col" role="columnheader">주말숙박권</th>'
         "</tr></thead>\n"
-        "        <tbody>\n"
+        '        <tbody role="rowgroup">\n'
         + "\n".join(rows)
         + "\n        </tbody>\n"
         "      </table>\n"
