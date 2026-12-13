@@ -649,11 +649,19 @@ LAYERS = {
     },
     # ── NH농협카드 ─────────────────────────────────────────────────────────
     "별다줄카드": {
-        "removeConfirmed": ["online"],
-        "tags": ["지정 온라인몰만", "월 7천 한도"],
-        "summary": "지정 온라인몰 7% · 월 7천 한도",
+        "checkedOn": "2026-12-13",
+        "tags": ["온라인 기본·더블 공유", "생활 6개 한도 분리"],
+        "summary": "전월 30만 기준 적격 온라인 7% 월 7천 · 최대는 전월 150만, 지정 온라인 14% 월 2만 및 생활 5% 각 2천",
         "conditional": {
-            "online": cat(7, cap=7000, basis="쿠팡·SSG·컬리 등 지정 온라인몰 7%"),
+            "online": dict(cat(14, cap=20000, basis="지정 더블 온라인 14%(일반 온라인 7%와 월 2만 공유)"), noResidual=True),
+            **{key: cat(5, cap=2000, basis=basis) for key, basis in {
+                "transit": "실물 후불 버스·지하철 5%",
+                "cafe": "지정 커피 직접 결제 5%",
+                "cvs": "지정 편의점 현장 5%",
+                "telecom": "지정 3사 통신 자동납부 5%",
+                "delivery": "지정 배달 앱 직접 카드결제 5%",
+                "subscription": "지정 공식 정기결제 5%",
+            }.items()},
         },
     },
     "zgm 할인카드": {
@@ -681,14 +689,16 @@ LAYERS = {
         },
     },
     "zgm.play카드": {
-        "tags": ["선택형(온라인/오프라인)", "일 1회·월 2회", "월 3만"],
-        "summary": "선택 영역 10%·커피 30%·외식 20% · 월 3만",
+        "checkedOn": "2026-12-13",
+        "removeConfirmed": ["general"],
+        "tags": ["오프라인 타입 예시", "가맹점·거래 문턱 적용"],
+        "summary": "오프라인 타입 대중교통 월 5천 + 적격 공통 할인 · 온라인 타입·영화 등 식별 불가 혜택 미합산",
         "conditional": {
-            "general": cat(10, group="play-select", group_cap=5000, basis="선택형: 인앱결제·PC게임·피트니스·교통 10%"),
-            "cafe": cat(30, cap=5000, basis="커피 30%(건당 5천↑, 월 2회)"),
-            "dining": cat(20, cap=5000, basis="외식 20%(건당 5천↑, 월 2회)"),
-            "cvs": cat(5, cap=5000, basis="CU·GS25 5%"),
-            "online": cat(5, cap=5000, basis="쿠팡·티몬·서점 5%"),
+            "transit": cat(10, cap=5000, basis="오프라인 타입: 시내버스·지하철 10%"),
+            "cafe": cat(30, cap=5000, minimum_spend=5000, basis="대상 커피 30%(건당 5천↑, 월 2회)"),
+            "dining": cat(20, cap=5000, minimum_spend=5000, basis="오프라인 패스트푸드 20%(건당 5천↑, 월 2회)"),
+            "cvs": cat(5, cap=5000, minimum_spend=5000, basis="CU·GS25 현장 5%(건당 5천↑, H&B 공유)"),
+            "online": cat(5, cap=5000, minimum_spend=20000, basis="지정 온라인 쇼핑·서점 5%(건당 2만↑, 일 1회)"),
         },
     },
     "zgm.streaming카드": {

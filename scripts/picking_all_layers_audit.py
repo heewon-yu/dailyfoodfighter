@@ -45,6 +45,12 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# NH daily spend: online rates replace each other; play types never stack.
+check("별다줄카드", {"online":100_000}, 7_000, 14_000)
+check("별다줄카드", {k:200_000 for k in ("online","transit","cafe","cvs","telecom","delivery","subscription")}, 7_000, 32_000)
+check("별다줄카드", {"mart":500_000,"dept":500_000,"overseas":500_000}, 0, 0)
+check("zgm.play카드", {"general":100_000,"cafe":4_999,"dining":4_999,"cvs":4_999,"online":19_999}, 0, 0)
+check("zgm.play카드", {"transit":50_000,"telecom":50_000,"cafe":5_000,"dining":5_000,"cvs":5_000,"online":20_000}, 0, 8_750)
 # NH travel: minimum-size purchase and no double-counting across the shared cap.
 check("zgm.일본여행중 카드", {"general":9_999,"overseas":9_999,"transit":100_000}, 0, 0)
 check("zgm.일본여행중 카드", {"general":10_000,"online":10_000,"overseas":10_000}, 0, 300)
