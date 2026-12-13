@@ -12,7 +12,17 @@
   };
   const day = () => new Date(Date.now() + KST_MS).toISOString().slice(0, 10);
   const yMonth = (v) => Number(v.slice(0, 4)) + "년 " + Number(v.slice(5, 7)) + "월";
-  const plusDay = (v) => new Date(Date.parse(v + "T00:00:00Z") + DAY_MS).toISOString().slice(0, 10);
+  const addDays = (v, days = 1) => new Date(Date.parse(v + "T00:00:00Z") + days * DAY_MS).toISOString().slice(0, 10);
+  const dottedDate = (v) => v.replace(/-/g, ".");
+  // Match the directory's observation window; these are not the dates of the individual minima.
+  const dailyScope = (observedDay) => "향후 30일 최저 · " + dottedDate(observedDay) + " ~ " + dottedDate(addDays(observedDay, 30));
+
+  function cashInKrw(hotel) {
+    const converted = Number(hotel.cashKrw);
+    if (Number.isFinite(converted) && converted > 0) return converted;
+    const amount = Number(hotel.cashAmount);
+    return hotel.cashCurrency === "KRW" && Number.isFinite(amount) && amount > 0 ? amount : null;
+  }
   function node(tag, cls, text) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -34,10 +44,20 @@
     card.append(details);
     const label = row.rewardType === "standard" ? "스탠다드 객실" :
       row.rewardType === "premium" ? "프리미엄 객실" : "";
-    if (label || row.points) {
+    const daily = !row.month;
+    if (daily || label || row.points) {
       const summary = node("div", "hcard__main");
-      if (row.points) summary.append(node("div", "hcard__points", num.format(row.points) + "P"));
-      if (label) summary.append(node("span", "sum-chip", label));
+      if (daily) {
+        const pointSummary = node("div");
+        if (row.points) pointSummary.append(node("div", "hcard__points", num.format(row.points) + "P"));
+        else pointSummary.append(node("div", "hcard__points hcard__points--none", "최저 포인트 미확인"));
+        if (label) pointSummary.append(node("span", "sum-chip", label));
+        const cash = row.cashKrw == null ? "최저 현금가 미확인" : "최저 현금가 ₩" + num.format(row.cashKrw);
+        summary.append(pointSummary, node("div", "hcard__cash hcard__side", cash));
+      } else {
+        if (row.points) summary.append(node("div", "hcard__points", num.format(row.points) + "P"));
+        if (label) summary.append(node("span", "sum-chip", label));
+      }
       card.append(summary);
     }
     const actions = node("div", "hcard__actions");
@@ -54,7 +74,7 @@
     actions.append(month);
     const link = node("a", "btn btn--sm", "힐튼에서 보기 ↗");
     link.href = row.checkIn && row.checkIn >= day()
-      ? HotelApi.officialUrl(h.code, row.checkIn, plusDay(row.checkIn), row.adults)
+      ? HotelApi.officialUrl(h.code, row.checkIn, addDays(row.checkIn), row.adults)
       : "https://www.hilton.com/en/hotels/" + h.code.toLowerCase() + "/";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -112,10 +132,11 @@
       const daily = [];
       for (const h of hotels.values()) {
         // The directory is a rolling 30-day snapshot, not a month calendar.
-        if (kst(h.observedAt).slice(0, 10) !== today ||
+        const observedDay = kst(h.observedAt).slice(0, 10);
+        if (observedDay !== today ||
           !(Number(h.points) > 0 || Number(h.cashAmount) > 0 || h.soldOut === true)) continue;
-        daily.push({ hotel: h, observedAt: h.observedAt, scope: "향후 30일 요약",
-          points: Number(h.points) > 0 ? Number(h.points) : null,
+        daily.push({ hotel: h, observedAt: h.observedAt, scope: dailyScope(observedDay),
+          cashKrw: cashInKrw(h), points: Number(h.points) > 0 ? Number(h.points) : null,
           rewardType: String(h.rewardType || "").toLowerCase() });
       }
       const queued = (queue?.items || []).flatMap(v => {
