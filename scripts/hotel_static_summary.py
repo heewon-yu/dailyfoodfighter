@@ -87,9 +87,13 @@ def label(h: dict) -> str:
 
 def build_summary(meta: dict, by_code: dict) -> str:
     rows = []
-    for h in by_code.values():
-        if h.get("status") != "open":
-            continue
+
+    def order(h):
+        value = h.get("valuePerPoint")
+        # Same ordering as the live list; use code as the stable tie-breaker.
+        return (-(value if isinstance(value, (int, float)) and value > 0 else 0), h["code"])
+
+    for h in sorted((h for h in by_code.values() if h.get("status") == "open"), key=order):
         voucher = ("대상 제외" if h.get("excluded") else "가능"
                    if h.get("standardAvailable") else "확인 필요")
         point_label = pts(h["points"]) if h.get("points") else "—"
@@ -124,7 +128,7 @@ def build_summary(meta: dict, by_code: dict) -> str:
         '  <details class="hero-summary__details">\n'
         f'    <summary>전체 호텔 <span data-summary-count>{len(rows)}</span>곳 요약</summary>\n'
         f'    <p class="hero-summary__stamp">데이터 기준 <b data-summary-stamp>{esc(stamp)}</b> · '
-        f'Standard 보상 <span data-summary-standard>{counts.get("standard", 0)}</span>곳 · 향후 30일 최저가</p>\n'
+        f'Standard 보상 <span data-summary-standard>{counts.get("standard", 0)}</span>곳 · 향후 30일 최저가 · 1포인트 가치 높은 순 (미확인 맨 아래)</p>\n'
         '    <div class="hero-summary__scroll" role="region" aria-label="전체 호텔 요약 표, 상하좌우로 스크롤" tabindex="0">\n'
         '      <table class="hero-summary__table">\n'
         "        <caption>영업 중인 콘래드·월도프 아스토리아·LXR 호텔 전체의 최저 포인트와 세금 포함 현금가 요약. 두 최저값이 같은 숙박일이라는 뜻은 아닙니다.</caption>\n"
