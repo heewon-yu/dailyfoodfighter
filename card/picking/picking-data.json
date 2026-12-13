@@ -1897,7 +1897,7 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2778,
    "discoveryRank": 76,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
    "officialNote": "해외겸용 Mastercard 신용형. 전월 인정액 50만원, 대상 국내외 기본 1.5% 한도 없음. 해외 추가 5% 월 1만5천P, 지정 쿠팡·G마켓·옥션·11번가 추가 0.5% 월 1만P, 별도 한도. 유류·LPG 합산 월 100만원까지만 적립 대상. 1P=1원. 카드사 제외 항목인 세금·공과금·4대보험·공공기관·학비·관리비·상품권·선불충전·대출·이자·수수료·무이자할부·취소는 적립 및 실적 제외. 지정 쇼핑 거래는 추가 적립 칸에만 넣으세요.",
@@ -1921,13 +1921,23 @@
      "stacking": true
     }
    },
-   "confCats": {},
+   "confCats": {
+    "fuel": {
+     "rate": 1.5,
+     "cap": 15000,
+     "assumedCap": null,
+     "basis": "유류·LPG 합산 이용액 월 100만원까지 기본 1.5%",
+     "capAssumed": false,
+     "group": null
+    }
+   },
    "condExcluded": [],
    "conditionTags": [
-    "해외 5%",
-    "월 1.5만 한도"
+    "전월 50만원",
+    "해외·지정 온라인 별도 한도",
+    "유류·LPG 이용액 월 100만"
    ],
-   "conditionSummary": "국내외 1.5% + 해외 5%·온라인 2%(월 한도)",
+   "conditionSummary": "기본 1.5% + 해외 5%·지정 온라인 0.5% 추가(각 월 1.5만/1만P) · 유류·LPG 이용액 월 100만원까지",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -1935,17 +1945,17 @@
    "pointConversion": "IBK포인트 1P=1원 · 카드사 사용가",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 15300.0,
-    "conditionalMaxMonthly": 16050.0,
-    "confirmedRate": 1.0132450331125828,
-    "conditionalRate": 1.0629139072847682,
-    "conditionSummary": "국내외 1.5% + 해외 5%·온라인 2%(월 한도)",
+    "confirmedMonthly": 17550.0,
+    "conditionalMaxMonthly": 18300.0,
+    "confirmedRate": 1.1622516556291391,
+    "conditionalRate": 1.2119205298013245,
+    "conditionSummary": "기본 1.5% + 해외 5%·지정 온라인 0.5% 추가(각 월 1.5만/1만P) · 유류·LPG 이용액 월 100만원까지",
     "conditionGap": 750.0
    },
-   "confirmedMonthly": 15300.0,
-   "conditionalMaxMonthly": 16050.0,
-   "confirmedRate": 1.0132450331125828,
-   "conditionalRate": 1.0629139072847682,
+   "confirmedMonthly": 17550.0,
+   "conditionalMaxMonthly": 18300.0,
+   "confirmedRate": 1.1622516556291391,
+   "conditionalRate": 1.2119205298013245,
    "conditionGap": 750.0
   },
   {
@@ -13327,7 +13337,7 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "benefitStatus": "verified_conditional",
    "condCats": {
     "telecom": {
@@ -13705,7 +13715,11 @@
    },
    "confCats": {},
    "condExcluded": [],
-   "conditionTags": [],
+   "conditionTags": [
+    "전월 50만원",
+    "건당 0.6~3.3%",
+    "국내외 통합 월 5만P"
+   ],
    "conditionSummary": "국내외 건당 0.6~3.3% · 10/30/70/100만원 구간 · 월 통합 5만P",
    "maximumCap": 50000,
    "basicAssumedPrior": 500000,

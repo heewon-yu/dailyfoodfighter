@@ -842,17 +842,14 @@ LAYERS = {
         },
     },
     "IBK포인트3.8 (신용)": {
-        "tags": ["해외 5%", "월 1.5만 한도"],
-        "summary": "국내외 1.5% + 해외 5%·온라인 2%(월 한도)",
+        "checkedOn": "2026-12-14",
+        "tags": ["전월 50만원", "해외·지정 온라인 별도 한도", "유류·LPG 이용액 월 100만"],
+        "summary": "기본 1.5% + 해외 5%·지정 온라인 0.5% 추가(각 월 1.5만/1만P) · 유류·LPG 이용액 월 100만원까지",
+        "confirmed": {"fuel": cat(1.5, cap=15000, basis="유류·LPG 합산 이용액 월 100만원까지 기본 1.5%")},
         "conditional": {
             "overseas": cat(5, cap=15000, stacking=True, basis="해외 기본 외 5% 추가 적립(추가 월 1.5만 한도)"),
             "online": cat(0.5, cap=10000, stacking=True, basis="쿠팡·G마켓 등 기본 외 0.5% 추가 적립"),
         },
-    },
-    "IBK포인트(신용)": {
-        "tags": ["건당 구간 0.7~1%", "월 5만 한도"],
-        "summary": "건당 금액 구간 0.7~1% 적립 · 월 5만",
-        "conditional": {},
     },
     "I-ALL": {
         # Special merchants are not eligible for ALL, including above the cap.
@@ -945,6 +942,8 @@ LAYERS.update({
                                                   [500_000, 2]], "국내외 적격 결제 건당 할인율"),
     },
     "IBK포인트(신용)": {
+        "checkedOn": "2026-12-14",
+        "tags": ["전월 50만원", "건당 0.6~3.3%", "국내외 통합 월 5만P"],
         "summary": "국내외 건당 0.6~3.3% · 10/30/70/100만원 구간 · 월 통합 5만P",
         "maximumCap": 50_000,
         "conditional": whole_transaction_tiers([[0, .6], [100_000, .8], [300_000, 1.1],

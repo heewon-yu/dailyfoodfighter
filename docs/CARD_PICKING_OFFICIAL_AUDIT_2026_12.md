@@ -10,8 +10,8 @@
 | BC카드 | BC 바로 케이뱅크 히든카드 | [대조 출발점](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000) | 부분 대조 (2026-12-13, 아래 회차 기록) |
 | IBK기업은행 | I-ALL | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=338&pageId=CA01020000) | 공식 혜택 대조 · 집계 산식 보강 |
 | IBK기업은행 | I-Mileage (대한항공) | [대조 출발점](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail) | 공식 적립 기준 대조 · 해외 추가 확정층, 국내면세·스타벅스 미산정 |
-| IBK기업은행 | IBK포인트(신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY) | 미착수 |
-| IBK기업은행 | IBK포인트3.8 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=cashback) | 미착수 |
+| IBK기업은행 | IBK포인트(신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY) | 공식 부분 대조 · 건당 구간 유지 및 조건 라벨 정정 |
+| IBK기업은행 | IBK포인트3.8 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=cashback) | 공식 부분 대조 · 유류 월 이용액 한도 정정 |
 | IBK기업은행 | K-패스 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258&WHBN_VCD=%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A&pageId=CA01020000) | 미착수 |
 | KB국민카드 | BeV V카드(스카이패스형) | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306) | 공식 요일 적립 및 통합 한도 대조 · 월 합계 추정, 특별 가맹점 미산정 |
 | KB국민카드 | HERITAGE Smart [대한항공 마일리지형] | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126) | 공식 기본·KB Pay 대조 · 중복 추가와 한도 반영 |
@@ -300,3 +300,11 @@
 - [zgm.play 90010467](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467), 심의필 2026-C1a-10018: 국내/Mastercard 실물 1.2만원·모바일 6천원, play++와 별개. 전월 30/70만원에서 온·오프라인 **택1** 공통 선택한도 5천/1만원. 온라인 지정 인앱·게임충전·PC방·자동납부, 오프라인 지정 교통·피트니스 10% 및 별도 놀이공원. 공통 영화 5천/1만원, 커피·외식·H&B/편의점·쇼핑/서점 각 5천원, 등급 총 3만/4만원. 영화는 1만원 이상 건당 5천원·연 12회. 월 비교는 오프라인 타입의 실물 대중교통과 현행 입력으로 표현 가능한 공통 업종만 적용. 커피/패스트푸드/편의점 5천원, 지정 온라인 2만원 문턱 적용하고 일반 소비를 게임·영화·운동으로 간주하지 않음. 택시·철도·PC방·온라인 타입·영화 잔여 횟수 및 거래 순서는 월 합계에서 추정하지 않음. 할인 적용 전액과 세금·관리비·교육비·상품권/충전 등 실적 제외. 승인 업종과 직접 결제, 횟수 제한·등록 유예·중복 제외는 별도.
 
 공식 자료 부분 대조 누적 **74/118장**, 금액 산식 수정 누적 **60장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-14 02:00 KST: IBK포인트 신용 2종
+
+- [IBK포인트 신용 347/0001](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY): 실물 BC 국내전용 21,000원, Visa/Mastercard 22,000원. 적격 국내외 건당 전체에 0.6/0.8/1.1/2.2/3.3%, 경계 10/30/70/100만원. 전월 50만원, 국내외 합산 월 5만P, 이월 없음. 등록일부터 다음 달 말까지 실적 유예. 기본 비교는 0.6% 하한, 최대는 업종 합계 안에서 해당 금액의 단일 적격 거래가 가능한 경우; 실제 건별 결제라면 거래 크기에 따라 달라짐. 약관의 해외 적립액에는 국제브랜드 수수료를 포함하되 IBK 해외이용수수료는 제외, 유이자할부의 원금은 1회차에 적립. 상품권·충전·세금·공과금·관리비·학비·사회보험·공공기관·대출·수수료·무이자·취소는 실적 및 적립 제외. 기존 산식의 경계 회귀를 추가하고 잘못 남아 있던 요약 태그 정정.
+- [IBK포인트3.8 신용 347/0003](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=cashback) 및 [상품설명서](https://cardapplication.ibk.co.kr/card/img/pdf/202503061122216431085564551437.pdf#page=2): 실물 BC 국내전용 37,000원, Visa/Mastercard 38,000원. 전월 50만원 충족 시 일반 국내외 1.5% 무한도, 해외 5% 추가 월 1.5만P, 지정 쿠팡·G마켓·옥션·11번가 0.5% 추가 월 1만P. 각 우대는 기본과 중복하되 한도 별도, 소진 후 기본만. 유류·LPG는 월 합산 이용액 100만원까지 기본율(월 1.5만P)로 월 비교 보강. 세금·공과금·관리비·교육·사회보험·공공기관·상품권/충전·대출·수수료·무이자·취소 제외. 국내전용 해외 제외, 미식별 업종·거래 경로에 특별률을 임의 가산하지 않음. 별도 유예는 이번 확인 범위에서 확정하지 않음.
+- 두 카드 [IBK 포인트 공식 안내](https://ibk.co.kr/common/navigation.ibk?linkUrl=%2Fmall%2Fcard%2Fbenefit%2Fibk_benefit.jsp&pageId=CA05100000) 기준 1P=1원. 기간제 캐시백은 미합산.
+
+공식 자료 부분 대조 누적 **76/118장**, 금액 산식 수정 누적 **61장**. 감사 브랜치 전용, 운영 미반영.
