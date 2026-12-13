@@ -1819,6 +1819,7 @@
       state.fx = Object.assign({ KRW: 1 }, (state.meta.fx && state.meta.fx.rates) || {});
       state.hotels = (data.hotels || []).filter(function (h) { return h.status === "open"; });
       state.cities = data.cities || [];
+      if (window.HotelSummary) window.HotelSummary.update(data);
 
       state.asOf = asOfStamp(obsStamp(state.meta));
       state.asOfLive = false;

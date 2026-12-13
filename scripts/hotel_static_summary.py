@@ -2,8 +2,8 @@
 """힐튼포숙지도(/hotel/) 초기 HTML 요약 블록 생성기.
 
 `hotel/data/hotels.json`(매일 06:00 갱신 스냅샷)을 읽어 hotel/index.html 안의
-아래 두 블록을 다시 쓴다. JS가 없는 크롤러·초기 렌더에서도 대표 호텔의
-Standard 포인트·세금 포함 현금가·1포인트 가치와 기준 시각이 바로 읽히게 한다.
+아래 두 블록을 다시 쓴다. JS가 없는 크롤러·초기 렌더에서도 영업 중인 전체 호텔의
+최저 포인트·세금 포함 현금가·1포인트 가치와 기준 시각이 바로 읽히게 한다.
 
   <!-- HOTEL-STATIC-SUMMARY:START --> ... <!-- HOTEL-STATIC-SUMMARY:END -->
   <!-- HOTEL-CITY-GUIDE:START --> ... <!-- HOTEL-CITY-GUIDE:END -->
@@ -26,22 +26,6 @@ SUMMARY_START = "<!-- HOTEL-STATIC-SUMMARY:START"
 SUMMARY_END = "<!-- HOTEL-STATIC-SUMMARY:END -->"
 CITY_START = "<!-- HOTEL-CITY-GUIDE:START"
 CITY_END = "<!-- HOTEL-CITY-GUIDE:END -->"
-
-# 대표 호텔: 한국 사용자가 실제로 찾는 도시 + 1포인트 가치가 높은 곳을 섞는다.
-REPRESENTATIVE = [
-    "SELCICI",   # 콘래드 서울
-    "TYOCICI",   # 콘래드 도쿄
-    "OSAWAWA",   # 월도프 아스토리아 오사카
-    "OSACICI",   # 콘래드 오사카
-    "BKKCICI",   # 콘래드 방콕
-    "SINCICI",   # 콘래드 싱가포르 마리나베이
-    "HKGHCCI",   # 콘래드 홍콩
-    "DXBWAWA",   # 월도프 아스토리아 두바이 DIFC
-    "PARETOL",   # 사우 파리 LXR
-    "NYCCICI",   # 콘래드 뉴욕 다운타운
-    "DPSOLOL",   # 우마나 발리 LXR
-    "JHMGWWA",   # 그랜드 와일레아
-]
 
 LABELS = {
     "SELCICI": "콘래드 서울",
@@ -103,11 +87,16 @@ def label(h: dict) -> str:
 
 def build_summary(meta: dict, by_code: dict) -> str:
     rows = []
-    for code in REPRESENTATIVE:
-        h = by_code.get(code)
-        if not h or h.get("status") != "open" or not h.get("points"):
+    for h in by_code.values():
+        if h.get("status") != "open":
             continue
-        voucher = "가능" if (h.get("standardAvailable") and not h.get("excluded")) else "확인 필요"
+        voucher = ("대상 제외" if h.get("excluded") else "가능"
+                   if h.get("standardAvailable") else "확인 필요")
+        point_label = pts(h["points"]) if h.get("points") else "—"
+        if h.get("points") and h.get("standardAvailable"):
+            point_label += " · 스탠다드"
+        elif h.get("points") and h.get("premiumOnly"):
+            point_label += " · 프리미엄"
         rows.append(
             '      <tr data-hotel="%s">'
             '<th scope="row">%s</th>'
@@ -121,9 +110,9 @@ def build_summary(meta: dict, by_code: dict) -> str:
                 h["code"],
                 esc(label(h)),
                 esc(h.get("cityKo") or h.get("city") or ""),
-                pts(h["points"]),
-                won(h["cashKrw"] or 0),
-                vpp(h["valuePerPoint"] or 0),
+                point_label,
+                won(h["cashKrw"]) if h.get("cashKrw") else "—",
+                vpp(h["valuePerPoint"]) if h.get("valuePerPoint") else "—",
                 voucher,
             )
         )
@@ -131,18 +120,17 @@ def build_summary(meta: dict, by_code: dict) -> str:
     stamp = meta.get("observedAt") or ""
     return (
         f'  {SUMMARY_START} (scripts/hotel_static_summary.py 로 갱신) -->\n'
-        '  <section class="hero-summary" aria-labelledby="hero-summary-title">\n'
-        '    <div class="hero-summary__head">\n'
-        '      <h2 id="hero-summary-title">힐튼 포인트 숙박 조회 — 대표 호텔 요약</h2>\n'
-        f'      <p class="hero-summary__stamp">데이터 기준 <b data-summary-stamp>{esc(stamp)}</b> · '
-        f'영업 중 {counts.get("open", 0)}곳 중 Standard 보상 {counts.get("standard", 0)}곳 · 향후 30일 최저가 스냅샷</p>\n'
-        "    </div>\n"
-        '    <div class="hero-summary__scroll">\n'
+        '  <div class="hero-summary">\n'
+        '  <details class="hero-summary__details">\n'
+        f'    <summary>전체 호텔 <span data-summary-count>{len(rows)}</span>곳 요약</summary>\n'
+        f'    <p class="hero-summary__stamp">데이터 기준 <b data-summary-stamp>{esc(stamp)}</b> · '
+        f'Standard 보상 <span data-summary-standard>{counts.get("standard", 0)}</span>곳 · 향후 30일 최저가</p>\n'
+        '    <div class="hero-summary__scroll" role="region" aria-label="전체 호텔 요약 표, 상하좌우로 스크롤" tabindex="0">\n'
         '      <table class="hero-summary__table">\n'
-        "        <caption>콘래드·월도프 아스토리아·LXR 대표 호텔의 Standard 필요 포인트, 세금 포함 현금가, 1포인트 가치(원/P). 주말숙박권(금·토·일) 사용 가능 여부는 Standard Room Reward가 열려 있는지로 판단합니다.</caption>\n"
+        "        <caption>영업 중인 콘래드·월도프 아스토리아·LXR 호텔 전체의 최저 포인트와 세금 포함 현금가 요약. 두 최저값이 같은 숙박일이라는 뜻은 아닙니다.</caption>\n"
         "        <thead><tr>"
         '<th scope="col">호텔</th><th scope="col">도시</th>'
-        '<th scope="col">Standard 포인트</th><th scope="col">세금 포함 현금가</th>'
+        '<th scope="col">최저 포인트</th><th scope="col">세금 포함 현금가</th>'
         '<th scope="col">1포인트 가치</th><th scope="col">주말숙박권</th>'
         "</tr></thead>\n"
         "        <tbody>\n"
@@ -153,7 +141,8 @@ def build_summary(meta: dict, by_code: dict) -> str:
         '    <p class="hero-summary__note">같은 1박이라도 필요 포인트는 호텔·시즌에 따라 달라집니다. 아래 '
         '<b>포인트 숙박 조회</b> 탭에서 도시·체크인 날짜를 고르면 그 날짜의 값으로 다시 비교하고, '
         "<b>주말숙박권 조회</b> 탭에서는 금·토·일 사용 가능 호텔만 골라 볼 수 있습니다.</p>\n"
-        "  </section>\n"
+        "  </details>\n"
+        "  </div>\n"
         f"  {SUMMARY_END}"
     )
 
