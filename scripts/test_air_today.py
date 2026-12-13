@@ -51,7 +51,7 @@ class TodaySeats(unittest.TestCase):
         view = (ROOT / "air/assets/view-today.js").read_text()
         self.assertIn('row.source === "near_term_first"', view)
         self.assertIn('href: "#near-term-first"', view)
-        self.assertIn("한 달 이내 인천 출발 일등석 운항 노선", view)
+        self.assertIn('section("near-term-first", "일등석 운항 노선 · 30일 이내 좌석"', view)
 
 
 if __name__ == "__main__":

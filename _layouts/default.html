@@ -11,20 +11,13 @@
   {% endif %}
   <title>{% if page.title %}{{ page.title | escape }}{% if page.brand_suffix == false %}{% elsif page.layout == 'post' %} | DFF{% else %} | Everyday.zip{% endif %}{% else %}{{ site.title | escape }}{% endif %}</title>
   <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description | escape }}{% endif %}">
-  {% if page.layout == 'post' and page.image %}
-  <link rel="preload" as="image" href="{{ page.image | relative_url }}" fetchpriority="high">
-  {% endif %}
+  {% include seo-post-image-preload.html %}
   
   <meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
   <meta name="author" content="{% if page.site_name %}{{ page.site_name | escape }}{% else %}Everyday.zip{% endif %}">
 
   <!-- RSS/Atom autodiscovery: feed readers and portal crawlers (Naver, Daum) find the feed from the page itself -->
-  {% if page.lang == 'en' %}
-  <link rel="alternate" type="application/rss+xml" title="Everyday.zip English RSS" href="{{ '/feed.xml' | absolute_url }}">
-  {% else %}
-  <link rel="alternate" type="application/rss+xml" title="Everyday.zip RSS" href="{{ '/feed-ko.xml' | absolute_url }}">
-  <link rel="alternate" type="application/rss+xml" title="Everyday.zip English RSS" href="{{ '/feed.xml' | absolute_url }}">
-  {% endif %}
+  {% include seo-rss-links.html %}
 
   {% assign canonical_path = page.url | remove: 'index.html' %}
   <link rel="canonical" href="{{ canonical_path | absolute_url }}">
@@ -272,7 +265,7 @@
   {% endif %}
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.data.seo_shared_css_version }}">
   {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=9">{% endif %}
   
   <!-- Google Analytics 4 (GA4) + 네이버 애널리틱스 — 실서버 도메인에서만 로드·전송 -->

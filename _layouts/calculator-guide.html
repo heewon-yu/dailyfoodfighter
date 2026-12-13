@@ -7,20 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if page.title %}{{ page.title | escape }}{% if page.brand_suffix == false %}{% elsif page.layout == 'post' %} | DFF{% else %} | Everyday.zip{% endif %}{% else %}{{ site.title | escape }}{% endif %}</title>
   <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description | escape }}{% endif %}">
-  {% if page.layout == 'post' and page.image %}
-  <link rel="preload" as="image" href="{{ page.image | relative_url }}" fetchpriority="high">
-  {% endif %}
+  {% include seo-post-image-preload.html %}
   
   <meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
   <meta name="author" content="{% if page.site_name %}{{ page.site_name | escape }}{% else %}Everyday.zip{% endif %}">
 
   <!-- RSS/Atom autodiscovery: feed readers and portal crawlers (Naver, Daum) find the feed from the page itself -->
-  {% if page.lang == 'en' %}
-  <link rel="alternate" type="application/rss+xml" title="Everyday.zip English RSS" href="{{ '/feed.xml' | absolute_url }}">
-  {% else %}
-  <link rel="alternate" type="application/rss+xml" title="Everyday.zip RSS" href="{{ '/feed-ko.xml' | absolute_url }}">
-  <link rel="alternate" type="application/rss+xml" title="Everyday.zip English RSS" href="{{ '/feed.xml' | absolute_url }}">
-  {% endif %}
+  {% include seo-rss-links.html %}
 
   {% assign canonical_path = page.url | remove: 'index.html' %}
   <link rel="canonical" href="{{ canonical_path | absolute_url }}">

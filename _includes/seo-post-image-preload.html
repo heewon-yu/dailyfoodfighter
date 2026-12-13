@@ -1,0 +1,8 @@
+{%- if page.layout == 'post' and page.image -%}
+  {%- assign hero_variant = page.image | responsive_post_variant: site.data.responsive_images, site.baseurl -%}
+  {%- if hero_variant -%}
+  <link rel="preload" as="image" type="image/webp" imagesrcset="{{ hero_variant.srcset | escape }}" imagesizes="{{ hero_variant.sizes | escape }}" fetchpriority="high">
+  {%- else -%}
+  <link rel="preload" as="image" href="{{ page.image | relative_url }}" fetchpriority="high">
+  {%- endif -%}
+{%- endif -%}
