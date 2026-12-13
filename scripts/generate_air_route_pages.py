@@ -10,7 +10,7 @@
 
 하는 일
   1) 운영 제외 공항(CNX·MEL)을 뺀 노선 각각에 air/route/{o}-{d}/index.html 생성
-     - 노선 고유 제목·설명·H1·공제표·13개월 월별 잔여석 표·성수기 기간·노선 팁·접이식 FAQ 4문항
+     - 노선 고유 제목·설명·H1·공제표·13개월 월별 보너스 좌석 표식 확인표·성수기 기간·노선 팁·접이식 FAQ 4문항
      - WebPage + BreadcrumbList + FAQPage JSON-LD (본문 문구와 동일)
   2) air/route/index.html 안의 <!-- ROUTE-INDEX-START/END --> 블록에 전체 노선 목차 재생성
 
@@ -447,7 +447,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     window_text = f"{month_label(first_month)}~{month_label(last_month)}"
 
     # --- 제목/설명 ---------------------------------------------------------
-    title = f"대한항공 {route_name} 마일리지 좌석·마일리지 예매 | 공제표·잔여석"
+    title = f"대한항공 {route_name} 마일리지 좌석 | 공제표·보너스 좌석 표식 확인"
     if rec["p_out_obs"] == 0:
         description = (
             f"{route_name} 대한항공 직항 노선의 마일리지 공제표(비즈니스 편도 {won(miles['P'][0])}마일)와 "
@@ -462,13 +462,13 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         p_months = len(rec["months_with_p"])
         description = (
             f"{route_name} 대한항공 마일리지 좌석(보너스 항공권·비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 정리했습니다. "
-            f"비즈니스(프레스티지) 편도 {won(miles['P'][0])}마일부터, 좌석이 확인된 달 {p_months}개월과 월별 확인일수·성수기 공제표를 표로 비교하세요."
+            f"비즈니스(프레스티지) 편도 {won(miles['P'][0])}마일부터, 좌석 표식이 확인된 달 {p_months}개월과 월별 확인일수·성수기 공제표를 표로 비교하세요."
         )
 
     h1 = f"대한항공 {route_name} 마일리지 좌석 조회"
     lead = (
         f"마일리지 예매 전 비즈니스·퍼스트 예약 가능 날짜 확인 · "
-        f"공제표와 {window_text} 13개월 잔여석 · {rec['region_label']} 노선"
+        f"공제표와 {window_text} 보너스 좌석 표식 확인 · {rec['region_label']} 노선"
     )
 
     # --- 사실 카드 ---------------------------------------------------------
@@ -876,7 +876,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
   </section>
 
   <section class="air-section" aria-labelledby="seats">
-    <h2 id="seats">13개월 월별 잔여 보너스 좌석</h2>
+    <h2 id="seats">13개월 월별 보너스 좌석 표식 확인</h2>
     {seats_table}
   </section>
 
@@ -979,7 +979,7 @@ def render_index_block(records: list[dict], airports: dict) -> str:
 <section class="air-section" id="air-route-list" aria-labelledby="air-route-list-title">
   <style>#air-route-list .cell-sub{{display:block;font-size:11.5px;font-weight:400;color:#94a3b8;margin-top:2px}}</style>
   <h2 id="air-route-list-title">대한항공 직항 노선 전체 {total}개 — 노선별 보너스 좌석</h2>
-  <p style="font-size:14.5px;color:#475569;line-height:1.8;margin:0 0 6px">대한항공 직항 국제선 도시 노선 {total}곳을 한 목록에 모았습니다. 마일리지 예매·비즈니스 예약·퍼스트 예약 전에 노선을 눌러 그 노선의 공제표(일반석·프레스티지·일등석 편도/왕복), 성수기 기간, 13개월 월별 잔여석 표를 확인하세요. '13개월 중 좌석 확인'은 프레스티지 보너스 좌석 표식이 하루 이상 확인된 달과 날짜 수입니다.</p>
+  <p style="font-size:14.5px;color:#475569;line-height:1.8;margin:0 0 6px">대한항공 직항 국제선 도시 노선 {total}곳을 한 목록에 모았습니다. 마일리지 예매·비즈니스 예약·퍼스트 예약 전에 노선을 눌러 그 노선의 공제표(일반석·프레스티지·일등석 편도/왕복), 성수기 기간, 13개월 월별 보너스 좌석 표식 확인표를 확인하세요. '13개월 중 좌석 확인'은 프레스티지 보너스 좌석 표식이 하루 이상 확인된 달과 날짜 수입니다.</p>
   {''.join(blocks)}
 </section>
 {ROUTE_INDEX_END}"""
