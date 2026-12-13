@@ -6,6 +6,10 @@ on:
       - '_posts/**'
       - '_config.yml'
       - '_layouts/**'
+      - '_includes/seo-*.html'
+      - '_plugins/**'
+      - 'feed*.xml'
+      - 'scripts/check_seo_assets.py'
       - 'assets/css/**'
       - 'tags.html'
       - 'en/tags.html'
@@ -19,6 +23,10 @@ on:
       - '_posts/**'
       - '_config.yml'
       - '_layouts/**'
+      - '_includes/seo-*.html'
+      - '_plugins/**'
+      - 'feed*.xml'
+      - 'scripts/check_seo_assets.py'
       - 'assets/css/**'
       - 'tags.html'
       - 'en/tags.html'
@@ -44,6 +52,7 @@ jobs:
           sudo gem install jekyll -v '~> 4.3' --no-document
           jekyll build
           bash -n scripts/ping-indexnow.sh
+          python3 scripts/check_seo_assets.py _site
           python3 - <<'PY'
           import json
           from html.parser import HTMLParser
