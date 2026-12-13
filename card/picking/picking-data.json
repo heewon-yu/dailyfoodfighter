@@ -12416,158 +12416,179 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_base",
    "condCats": {
-    "rent": {
+    "general": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 아파트관리비",
-     "group": null
-    },
-    "utility": {
-     "rate": 1.2,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 공과금(전기·가스·수도)",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "telecom": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 통신·인터넷",
-     "group": null
-    },
-    "tax": {
-     "rate": 1.2,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 세금·4대보험",
-     "group": null
-    },
-    "transit": {
-     "rate": 1.2,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 대중교통",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "cafe": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 카페",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "cvs": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 편의점",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "subscription": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 구독(OTT·멤버십)",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "dining": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 외식",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "delivery": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 1.2,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 1.2,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 1.2,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 백화점",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "fuel": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 주유",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
-    "general": {
+    "online": {
      "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 국내 결제 · 기타 일반결제",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
-    "overseas": {
-     "rate": 3,
+    "dept": {
+     "rate": 1.2,
      "cap": null,
      "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 적격 해외 가맹점 결제 (ATM·무이자할부 제외)",
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "rent": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "utility": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "tax": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 4,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 전월 인정액 100만원 초과인 적격 해외 결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
     }
    },
    "confCats": {},
    "condExcluded": [],
-   "conditionTags": [],
-   "conditionSummary": "해외결제 3% · 아파트관리비 1.2% · 공과금(전기·가스·수도) 1.2% 외 13개 업종 (조건 충족 시)",
+   "conditionTags": [
+    "해외 3~4%",
+    "국내 건당 1만원↑ 1.2%",
+    "통합 월 10만P"
+   ],
+   "conditionSummary": "적격 해외 기본 3%·국내 전월 인정액 100만원 초과 4% · 국내 건당 1만원↑ 1.2% · 통합 월 10만P",
+   "maximumCap": 100000,
+   "maximumPrior": 1000001,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -12579,7 +12600,7 @@
     "conditionalMaxMonthly": 18120.0,
     "confirmedRate": 0.0,
     "conditionalRate": 1.2,
-    "conditionSummary": "해외결제 3% · 아파트관리비 1.2% · 공과금(전기·가스·수도) 1.2% 외 13개 업종 (조건 충족 시)",
+    "conditionSummary": "적격 해외 기본 3%·국내 전월 인정액 100만원 초과 4% · 국내 건당 1만원↑ 1.2% · 통합 월 10만P",
     "conditionGap": 18120.0
    },
    "confirmedMonthly": 0.0,
@@ -12968,58 +12989,139 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-13",
    "benefitStatus": "verified_conditional",
    "condCats": {
-    "overseas": {
-     "rate": 10,
-     "cap": 100000,
-     "assumedCap": null,
-     "basis": "일본 오프라인 10%(연 10만P)·그 외 해외 1.5%",
-     "capAssumed": false,
-     "group": null
-    },
     "general": {
-     "rate": 1,
-     "cap": 30000,
+     "rate": 0.5,
+     "cap": null,
      "assumedCap": null,
-     "basis": "국내 지정 항공·면세·백화점·마트 1%",
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "telecom": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 0.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "건당 1만원 이상 적격 일반 국내 결제",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "online": {
      "rate": 1,
-     "cap": 30000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "국내 지정 온라인쇼핑 1%",
+     "basis": "건당 1만원 이상 지정 가맹점·공식 채널",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "dept": {
      "rate": 1,
-     "cap": 30000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "국내 지정 백화점·면세 1%",
+     "basis": "건당 1만원 이상 지정 가맹점·공식 채널",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     },
     "mart": {
      "rate": 1,
-     "cap": 30000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "국내 지정 마트 1%",
+     "basis": "건당 1만원 이상 지정 가맹점·공식 채널",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "JCB 적격 해외 건당 1만원 이상, 일본 오프라인 제외",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 10000,
+     "unlimited": true
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "일본 오프라인 10%",
-    "전월 30만↑",
-    "연 10만P"
+    "건당 1만원↑",
+    "일반 적립 월 3만P",
+    "일본 현장 10% 별도"
    ],
-   "conditionSummary": "일본 오프라인 10%·해외 1.5%·국내 지정 1%",
+   "conditionSummary": "건당 1만원↑ · 적격 국내 0.5~1%·일본 현장 외 해외 1.5% 월 3만P · 일본 현장 10%(전월 30만·연 10만P)는 미산정",
+   "maximumCap": 30000,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
@@ -13028,17 +13130,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 6000.0,
+    "conditionalMaxMonthly": 7350.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.3973509933774834,
-    "conditionSummary": "일본 오프라인 10%·해외 1.5%·국내 지정 1%",
-    "conditionGap": 6000.0
+    "conditionalRate": 0.4867549668874172,
+    "conditionSummary": "건당 1만원↑ · 적격 국내 0.5~1%·일본 현장 외 해외 1.5% 월 3만P · 일본 현장 10%(전월 30만·연 10만P)는 미산정",
+    "conditionGap": 7350.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 6000.0,
+   "conditionalMaxMonthly": 7350.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.3973509933774834,
-   "conditionGap": 6000.0
+   "conditionalRate": 0.4867549668874172,
+   "conditionGap": 7350.0
   },
   {
    "discoveryRank": 62,

@@ -742,14 +742,29 @@ LAYERS = {
         },
     },
     "zgm.일본여행중 카드": {
-        "tags": ["일본 오프라인 10%", "전월 30만↑", "연 10만P"],
-        "summary": "일본 오프라인 10%·해외 1.5%·국내 지정 1%",
+        "checkedOn": "2026-12-13",
+        "tags": ["건당 1만원↑", "일반 적립 월 3만P", "일본 현장 10% 별도"],
+        "summary": "건당 1만원↑ · 적격 국내 0.5~1%·일본 현장 외 해외 1.5% 월 3만P · 일본 현장 10%(전월 30만·연 10만P)는 미산정",
+        "maximumCap": 30_000,
         "conditional": {
-            "overseas": cat(10, cap=100000, basis="일본 오프라인 10%(연 10만P)·그 외 해외 1.5%"),
-            "general": cat(1, cap=30000, basis="국내 지정 항공·면세·백화점·마트 1%"),
-            "online": cat(1, cap=30000, basis="국내 지정 온라인쇼핑 1%"),
-            "dept": cat(1, cap=30000, basis="국내 지정 백화점·면세 1%"),
-            "mart": cat(1, cap=30000, basis="국내 지정 마트 1%"),
+            **{key: cat(0.5, minimum_spend=10_000, unlimited=True, basis="건당 1만원 이상 적격 일반 국내 결제")
+               for key in ("general", "telecom", "cafe", "cvs", "subscription", "dining", "delivery", "fuel")},
+            **{key: cat(1, minimum_spend=10_000, unlimited=True, basis="건당 1만원 이상 지정 가맹점·공식 채널")
+               for key in ("online", "dept", "mart")},
+            "overseas": cat(1.5, minimum_spend=10_000, unlimited=True, basis="JCB 적격 해외 건당 1만원 이상, 일본 오프라인 제외"),
+        },
+    },
+    "클래시 트래블카드": {
+        "checkedOn": "2026-12-13",
+        "tags": ["해외 3~4%", "국내 건당 1만원↑ 1.2%", "통합 월 10만P"],
+        "summary": "적격 해외 기본 3%·국내 전월 인정액 100만원 초과 4% · 국내 건당 1만원↑ 1.2% · 통합 월 10만P",
+        "maximumPrior": 1_000_001,
+        "maximumCap": 100_000,
+        "conditional": {
+            **{key: cat(1.2, minimum_spend=10_000, unlimited=True, basis="건당 1만원 이상 적격 국내 결제")
+               for key in ("general", "telecom", "cafe", "cvs", "subscription", "dining", "delivery", "fuel",
+                           "online", "dept", "mart", "transit", "rent", "utility", "tax")},
+            "overseas": cat(4, unlimited=True, basis="국내 전월 인정액 100만원 초과인 적격 해외 결제"),
         },
     },
     "zgm Easy": {

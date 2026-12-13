@@ -22,6 +22,9 @@ scenarios += [{c["key"]:v for c in b.CATEGORIES} for v in (150_000, 1_000_000)]
 scenarios += [{"general": a} for a in (299_999, 300_000, 499_999, 500_000, 699_999, 700_000, 999_999, 1_000_000)]
 scenarios += [
     {"overseas":19_999}, {"overseas":20_000},
+    {"general":9_999,"overseas":9_999,"transit":100_000},
+    {"general":10_000,"tax":10_000,"overseas":100_000},
+    {"general":4_000_000,"overseas":3_000_000},
     {"overseas":100_000,"general":200_000,"online":100_000,"subscription":20_000},
     {"dining":50_000},
     {"dining":100_000,"delivery":100_000,"cafe":100_000,"telecom":50_000,"subscription":30_000},
@@ -42,6 +45,13 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# NH travel: minimum-size purchase and no double-counting across the shared cap.
+check("zgm.일본여행중 카드", {"general":9_999,"overseas":9_999,"transit":100_000}, 0, 0)
+check("zgm.일본여행중 카드", {"general":10_000,"online":10_000,"overseas":10_000}, 0, 300)
+check("zgm.일본여행중 카드", {"online":3_000_000,"overseas":1_000_000}, 0, 30_000)
+check("클래시 트래블카드", {"general":9_999,"overseas":100_000}, 3_000, 4_000)
+check("클래시 트래블카드", {"general":10_000,"tax":10_000,"overseas":100_000}, 3_000, 4_240)
+check("클래시 트래블카드", {"general":4_000_000,"overseas":3_000_000}, 90_000, 100_000)
 # BC official tiers: shared ceilings, per-merchant qualification, overseas baseline.
 check("BC 바로 케이뱅크 히든카드", {"online":9_999,"overseas":100_000}, 2_000, 2_000)
 check("BC 바로 케이뱅크 히든카드", {"online":10_000,"overseas":100_000}, 2_000, 2_600)

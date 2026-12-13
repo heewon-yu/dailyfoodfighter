@@ -680,7 +680,7 @@ TX_CARDS = {
         notes="해외겸용 JCB 신용형. 일반 적립은 실적 없이 건당 1만원 이상: 일본 오프라인 제외 해외 1.5%, 항공·면세·쇼핑 지정 가맹점 1%, 그 외 국내 0.5%, 합산 월 3만P. 일본 오프라인 10%는 사용등록 다음 달부터 전월 인정액 30만원 이상, 매년 1~12월 합산 연 10만P 잔여 한도를 입력(등록월은 전월 칸 0). 미충족·한도 소진 때 일본 오프라인을 일반 해외 적립으로 바꾸지 않습니다. 1P=1원. 정부·공과금·등록금·임대료·관리비·상품권·선불충전·후불교통/택시·가상자산·무이자할부·취소·포인트 사용분 등 제외. 전용 링크 익스피디아 쿠폰과 해외 수수료 면제는 월 포인트 순위와 별도로 확인하세요.",
         extraField={"key":"japanRemaining","label":"일본 오프라인: 이번 달 사용 전 올해 남은 10% 적립 한도(P)","max":100000},
         pools={"normal":{"gainTiers":[[0,30000]]}},
-        groups=[group("base_"+c["key"],c["key"],"지정 가맹점 이외 국내 적립 대상 · "+c["label"],0.5,minAmount=10000,pool="normal") for c in NH_STANDARD_CATS]
+        groups=[group("base_"+c["key"],c["key"],"지정 가맹점 이외 국내 적립 대상 · "+c["label"],0.5,minAmount=10000,pool="normal") for c in NH_STANDARD_CATS if c["key"] != "transit"]
              +[group(k,c,l,1,minAmount=10000,pool="normal") for k,c,l in NH_JAPAN_SPECIAL]
              +[group("foreign","overseas","해외 적립 대상(일본 오프라인 제외)",1.5,minAmount=10000,pool="normal"),
                 group("japan","overseas","일본 오프라인 대상 결제",10,requiresPrior=True,minPrior=300000,extraCap="japanRemaining")]),

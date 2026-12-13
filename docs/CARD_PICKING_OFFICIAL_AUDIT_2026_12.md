@@ -29,10 +29,10 @@
 | NH농협카드 | zgm.play카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467) | 미착수 |
 | NH농협카드 | zgm.streaming카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179) | 부분 대조 (2026-12-13, 아래 회차 기록) |
 | NH농협카드 | zgm.the pay | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085) | 공식 월 할인 대조 · 온라인 NH페이 최대 보강 |
-| NH농협카드 | zgm.일본여행중 카드 | [대조 출발점](https://card.nonghyup.com/file/ebank/product/info/F10730.pdf#page=2) | 미착수 |
+| NH농협카드 | zgm.일본여행중 카드 | [대조 출발점](https://card.nonghyup.com/file/ebank/product/info/F10730.pdf#page=2) | 부분 대조 · 월 3만P·건당 기준 보강, 일본 현장 연 한도 분리 |
 | NH농협카드 | 별다줄카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010137) | 미착수 |
 | NH농협카드 | 올바른 FLEX 카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010051&WRS_TUP_C=F10043) | 부분 대조 (2026-12-13, 아래 회차 기록) |
-| NH농협카드 | 클래시 트래블카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544&IMG_UYN=1&WRS_TUP_C=F10794&menu_id=IPCC010101) | 미착수 |
+| NH농협카드 | 클래시 트래블카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544&IMG_UYN=1&WRS_TUP_C=F10794&menu_id=IPCC010101) | 부분 대조 · 해외 구간 및 국내외 월 공유 한도 보강 |
 | 롯데카드 | LOCA 365 카드 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?bId=69957&vtCdKndC=P14028-A14028) | 공식 월 할인·건당 최소·정액 대조 · 집계 보강 |
 | 롯데카드 | LOCA LIKIT 1.5 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
 | 롯데카드 | LOCA LIKIT 2.0 | [대조 출발점](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835) | 공식 월 할인·제외군 대조 · 기존 산식 유지 |
@@ -286,3 +286,10 @@
 - [케이뱅크 히든 105000](https://bccard.com/app/card/view/membc/customer/join/CardIntdMain.do?gdsno=105000): 국내/Mastercard 2만5천원. 적격 해외 Mastercard 2%는 무실적·무한도이며 국내 할인한도와 별도. 지정 국내 온라인 네이버·카카오·쿠팡페이 6%는 건당 1만원 이상·할인 3천원까지, 전월 40/100/150만원의 월 1만/3만/4만원. 케이뱅크 계좌 전용, 오프라인·국내 PG로 결제한 해외·해외수수료 등 적격 제외, 세금·공과금·임대료·관리비·교육비·교통·상품권/충전·무이자 등 실적 제외. 국내 온라인 월액이 건당 기준 미만이면 최대층 0, 기준 이상은 적격 거래 분산을 가정. 최초 등록 유예·브랜드 부가서비스 미합산.
 
 공식 자료 부분 대조 누적 **70/118장**, 금액 산식 수정 누적 **56장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-13 18:00 KST: NH 여행 특화 2장
+
+- [zgm.일본여행중 90010476](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010476) · [상품설명서 F10730](https://card.nonghyup.com/file/ebank/product/info/F10730.pdf#page=2), 심의필 2026-C1a-11410: 국내 23,000원/JCB 25,000원. 국내 적격 일반 0.5%, 지정 항공·면세·온라인쇼핑·백화점·마트 1%, 일본 현장 외 해외 1.5%. 일반 적립은 무실적·건당 1만원 이상·합산 월 3만P. 일본 현장 10%는 등록 다음 달부터 전월 30만원 이상, 1~12월 합산 10만P, 일반 적립과 중복 불가. 16개 월 입력으로 일본 현장 여부와 연 잔여 한도를 모르므로 월 비교에 더하지 않음. 특정 항공/면세 지출도 일반 합계에서 추정하지 않음. 세금·공과금·임대료·관리비·교육·상품권·충전·후불교통/택시·무이자·취소·포인트 사용분 등 적립 제외. 지정 가맹점·직접 결제 요건, 월 이용순서 적용. 익스피디아 전용 할인·해외수수료 면제·라운지는 월 적립 미합산.
+- [클래시 트래블 90010544](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544), 심의필 2025-C1a-05273: Mastercard 120,000원. 적격 해외 3%, 국내 전월 인정액이 100만원을 **초과**하면 4%로 대체. 국내 1.2%는 한 건 1만원 이상이며 세금·공과금·사회보험·교육비도 적격 조건 충족 시 포함. 국내·해외 공유 한도 월 10만P, 이용순서 기준. 상품권/충전·가상자산·대출·수수료·취소·포인트 사용분 및 적립 시 무이자 제외. 해외 ATM과 미식별 PG/임대매장 제외. 국내 건별 문턱은 최대층에만 반영하고, 월 합계 자체가 1만원 미만이면 0. 최대층 해외 4%는 국내 전월 인정액 조건 충족을 가정. 수수료 면제·연간 보너스·라운지는 별도.
+
+공식 자료 부분 대조 누적 **72/118장**, 금액 산식 수정 누적 **58장**. 감사 브랜치 전용, 운영 미반영.
