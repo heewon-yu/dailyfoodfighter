@@ -79,7 +79,9 @@ function dataRow(origin, destination, month, day, cabin, status) {
       await buttons.last().waitFor();
       assert.deepEqual(requests, [], "rendering the list must not fetch seat rows");
       for (const [i, [, origin, destination, month]] of cases.entries()) {
-        const button = buttons.nth(i);
+        const group = ["near-term-first", "queue-refresh", "daily-collection"][i];
+        await page.locator(`.air-today-subnav a[href="#${group}"]`).click();
+        const button = page.locator("#" + group).getByRole("button", { name: "월 전체 보기", exact: true });
         await button.click();
         const dialog = page.getByRole("dialog");
         await dialog.getByRole("grid").waitFor();
@@ -103,7 +105,8 @@ function dataRow(origin, destination, month, day, cabin, status) {
       assert.equal(requests.length, 3);
       if (width === 390) {
         scopeOffline = true;
-        await buttons.first().click();
+        await page.locator('.air-today-subnav a[href="#near-term-first"]').click();
+        await page.locator("#near-term-first").getByRole("button", { name: "월 전체 보기", exact: true }).click();
         const dialog = page.getByRole("dialog");
         await dialog.getByRole("grid").waitFor();
         assert.match(await dialog.locator(".air-inline-note").first().textContent(), /공개 스냅샷/);

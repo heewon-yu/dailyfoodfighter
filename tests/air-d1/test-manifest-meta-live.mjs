@@ -17,7 +17,16 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
 const appPath = path.join(repoRoot, 'air/assets/app.js');
+// Keep the manifest shape, but fix timestamps so the scenario never expires.
+const NOW = new Date('2026-12-03T01:24:00Z');
+const nativeDate = Date;
+class FixtureDate extends nativeDate {
+  constructor(...args) { super(...(args.length ? args : [NOW.getTime()])); }
+  static now() { return NOW.getTime(); }
+}
 const staticIndex = JSON.parse(fs.readFileSync(path.join(repoRoot, 'air/data/preview/index.json'), 'utf8'));
+staticIndex.generated_at = '2026-12-03T00:46:00.000Z';
+staticIndex.updated_at = staticIndex.generated_at;
 
 /* D1 이 웹큐로 방금 올린 값 (2026-12-03 10:23 KST) */
 const D1_GENERATED = '2026-12-03T01:23:02.527Z';
@@ -60,6 +69,7 @@ function makeFetch() {
 
 function installBrowserGlobals(fetchImpl, search = '') {
   globalThis.window = globalThis;
+  globalThis.Date = FixtureDate;
   globalThis.location = {
     origin: 'https://dailyfoodfighter.test',
     href: `https://dailyfoodfighter.test/air/${search}`,

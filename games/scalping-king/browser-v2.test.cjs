@@ -83,7 +83,8 @@ async function run() {
     const dots = desktop.locator('#watchlist .stock-news-dot');
     assert.equal(await dots.count(), 10);
     assert.ok((await dots.evaluateAll(items => items.map(item => item.title))).every(title => title.startsWith('장전')));
-    await desktop.locator('#start').click();
+    // No official service is present in the offline test. Use practice for local UI replay.
+    await desktop.locator('#practiceStart').click();
     await desktop.locator('#quantity').fill('2');
     await desktop.locator('#buy').click();
     assert.match(await desktop.locator('#feedback').innerText(), /체결/);
@@ -178,7 +179,7 @@ async function run() {
       assert.ok(size[3] >= 0, String(size));
     }
     await mobile.setViewportSize({width: 390, height: 844});
-    await mobile.locator('#start').tap();
+    await mobile.locator('#practiceStart').tap();
     await mobile.locator('#creditTool').tap();
     assert.equal(await mobile.locator('#creditDialog').isVisible(), true);
     await mobile.locator('#creditPercent').fill('0');

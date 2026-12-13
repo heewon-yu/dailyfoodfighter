@@ -31,7 +31,7 @@ for (const row of [
   { origin: "ICN", destination: "JFK&", date: "2027-12-04" }
 ]) assert.equal(liveSeatLink(row), null);
 for (const [page, view, count] of [
-  ["air/index.html", "search", 3], ["air/calendar/index.html", "calendar", 2],
+  ["air/index.html", "search", 3], ["air/calendar/index.html", "calendar", 0],
   ["air/first/index.html", "first", 1], ["air/new/index.html", "new", 1],
   ["air/route/index.html", "route", 1]
 ]) {
@@ -39,4 +39,9 @@ for (const [page, view, count] of [
   assert(app && Number(app[1]) >= 28);
   assert.equal((read("air/assets/view-" + view + ".js").match(/Air\.liveSeatLink\(/g) || []).length, count);
 }
+const calendarHtml = read("air/calendar/index.html");
+assert.match(calendarHtml, /src="\/air\/assets\/month-calendar\.js\?v=\d+"/);
+assert.match(read("air/assets/view-calendar.js"), /Air\.monthCalendar\.detail\(/);
+assert.match(read("air/assets/view-calendar.js"), /Air\.monthCalendar\.monthTicketList\(/);
+assert.equal((read("air/assets/month-calendar.js").match(/Air\.liveSeatLink\(/g) || []).length, 2);
 console.log("PASS: booking URL, labels, valid dates, reverse legs, and five connected views");

@@ -53,7 +53,11 @@ has(app, 'function noteD1Stamp(iso)', '달력 freshness 시각도 상단에 반�
 has(app, 'state.asOf || obsStamp(state.meta)', 'hero-stats 가 state.asOf 를 우선 쓴다');
 has(app, 'data-asof>', 'hero-stats 의 기준 시각에 data-asof 표식');
 
-const initBlock = app.slice(app.indexOf('HotelApi.loadHotels().then(function (data) {'));
+const init = app.indexOf('function init()');
+const load = app.indexOf('hotelsPromise = HotelApi.loadHotels();', init);
+const consume = app.indexOf('hotelsPromise.then(function (data) {', load);
+assert.ok(init >= 0 && load > init && consume > load, 'init loads and consumes the hotel snapshot');
+const initBlock = app.slice(consume, app.indexOf('if (document.readyState', consume));
 has(initBlock, 'state.asOf = asOfStamp(obsStamp(state.meta));', 'init 에서 스냅숏 시각으로 시작');
 has(initBlock, 'refreshLiveAsOf();', 'init 에서 D1 최신 시각을 확인');
 has(initBlock, 'visibilitychange', '탭 복귀 때도 다시 확인');
@@ -71,7 +75,8 @@ assert.equal(count(app, 'kstStamp(day.observedAt, true)'), 1, '카드 하단 표
 
 /* ---------------------------------------------------------- index.html */
 has(html, '/hotel/assets/hotel-stay-v31.js', '호텔 연박 UI는 새 경로로 캐시 버스팅');
-has(html, '/hotel/assets/hotel-api.js?v=7', '호텔 데이터 JS 버전 지정');
+const apiVersion = Number(html.match(/\/hotel\/assets\/hotel-api\.js\?v=(\d+)/)?.[1]);
+assert.ok(Number.isInteger(apiVersion) && apiVersion >= 7, '호텔 데이터 JS는 기준 시각 기능 버전 이상');
 has(html, 'id="data-status"', '주의 문구의 기준 시각 자리');
 has(html, 'data-observed-at', '가이드 데이터 칸의 기준 시각 자리');
 
