@@ -61,7 +61,7 @@
 - [x] 피망 (Pimento) - 2026-12-12 한/영 발행완료
 - [x] 양상추 (Iceberg Lettuce) - 2026-12-13 한/영 발행완료
 - [x] 콜리플라워 (Cauliflower) - 2026-11-25 한/영 발행완료
-- [ ] 죽순 (Bamboo Shoot)
+- [x] 죽순 (Bamboo Shoot) - 2026-12-14 한/영 발행완료
 - [x] 고사리 (Bracken) - 2026-12-13 한/영 발행완료
 - [x] 도라지 (Bellflower Root) - 2026-12-07 한/영 발행완료
 
