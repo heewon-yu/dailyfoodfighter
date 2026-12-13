@@ -34,7 +34,7 @@ class HomeSummaryTest(unittest.TestCase):
 
     def test_big_keywords_present(self):
         self.assertIn("대한항공 보너스좌석 조회", self.block)
-        self.assertIn("대한항공 마일리지좌석 조회", self.block)
+        self.assertIn("대한항공 국제선 직항의 마일리지 좌석 현황", self.block)
 
     def test_no_empty_loading_text(self):
         for banned in ("불러오는 중", "데이터 불러오는 중"):

@@ -15,19 +15,39 @@ module ResponsivePostImages
 
   module_function
 
-  def wrap(html, manifest)
+  def variant_set(path, manifest, baseurl)
+    match = %r{\A/assets/images/([a-z0-9-]+)\.jpg\z}.match(path.to_s)
+    return unless match && manifest
+
+    widths = manifest[match[1]]
+    return unless widths.is_a?(Array) && !widths.empty?
+
+    {
+      "srcset" => widths.map { |w| "#{baseurl}#{VARIANT_DIR}/#{match[1]}-#{w}.webp #{w}w" }.join(", "),
+      "sizes" => SIZES
+    }
+  end
+
+  def wrap(html, manifest, baseurl)
     return html if manifest.nil? || manifest.empty?
 
     html.gsub(IMG_TAG) do |tag|
-      widths = manifest[Regexp.last_match(1)]
-      next tag unless widths.is_a?(Array) && !widths.empty?
+      variant = variant_set("/assets/images/#{Regexp.last_match(1)}.jpg", manifest, baseurl)
+      next tag unless variant
 
-      srcset = widths.map { |w| "#{VARIANT_DIR}/#{Regexp.last_match(1)}-#{w}.webp #{w}w" }.join(", ")
-      %(<picture><source type="image/webp" srcset="#{srcset}" sizes="#{SIZES}">#{tag}</picture>)
+      %(<picture><source type="image/webp" srcset="#{variant.fetch("srcset")}" sizes="#{variant.fetch("sizes")}">#{tag}</picture>)
     end
   end
 end
 
+module ResponsivePostImageFilters
+  def responsive_post_variant(path, manifest, baseurl = "")
+    ResponsivePostImages.variant_set(path, manifest, baseurl)
+  end
+end
+
+Liquid::Template.register_filter(ResponsivePostImageFilters)
+
 Jekyll::Hooks.register :posts, :post_render do |post|
-  post.output = ResponsivePostImages.wrap(post.output, post.site.data["responsive_images"])
+  post.output = ResponsivePostImages.wrap(post.output, post.site.data["responsive_images"], post.site.baseurl)
 end
