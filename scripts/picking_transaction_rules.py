@@ -310,14 +310,15 @@ AMEX_GREEN = "American Express® Green Card Edition2"
 AMEX_GOLD = "American Express® Gold Card Edition2"
 AMEX_PLATINUM = "American Express The Platinum Card® Edition2"
 
-def hyundai_mr_base(id, fee, url, name):
+def hyundai_mr_base(id, fee, url, name, *, overseas_in_max=False):
     return dict(id=id,issuer="현대카드",fee=fee,url=url,minPrior=500000,gracePrior=500000,
         benefitStatus="verified_base",noLegacyVoucher=True,
         groups=[group("mr_"+c["key"],c["key"],"기본 MR 적격 매입 "+c["label"],.1,pointBasis=10,pointValue=[10,1])
                 for c in CATEGORIES if c["key"] not in {"tax","utility","rent"}],
         notes=f"{name} Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. "
              "카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. "
-             "우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다.")
+             + ("월 비교의 최대층에는 외화 직접 결제 해외 우대만 반영합니다. 국내 특급호텔·여행/항공·골프·면세와 바우처는 미산정합니다."
+              if overseas_in_max else "우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다."))
 
 WOORI_SHOPPER = "THE SHOPPER"
 WOORI_MILEPOINT = "카드의정석2 MILE&POINT"
@@ -449,8 +450,8 @@ TX_CARDS = {
              "기본 결제월 총액을 1,500원으로 나눈 뒤 반올림, 1마일=10원은 비교 기준. 정부지원금·세금·공과금·관리비·임대료·학비·상품권/충전·고속버스·수수료·무이자할부 등 공식 제외건은 넣지 마세요. "
              "해외 추가 월 2,000마일과 마일 연동 추가 포인트, 라운지는 후속 보강에 남겨둡니다."),
 
-    AMEX_GREEN:hyundai_mr_base("hyundai-amex-green-ed2",150000,"https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3","Green Card"),
-    AMEX_GOLD:hyundai_mr_base("hyundai-amex-gold-ed2",300000,"https://www.hyundaicard.com/upload/card/AMEX_Ed2_Gold_2603.pdf#page=5","Gold Card"),
+    AMEX_GREEN:hyundai_mr_base("hyundai-amex-green-ed2",150000,"https://www.hyundaicard.com/docfiles/resources/pc/html/carDtl/AMGRE2_PC.html","Green",overseas_in_max=True),
+    AMEX_GOLD:hyundai_mr_base("hyundai-amex-gold-ed2",300000,"https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2","Gold",overseas_in_max=True),
     AMEX_PLATINUM:hyundai_mr_base("hyundai-amex-platinum-ed2",1000000,"https://www.hyundaicard.com/upload/card/Amex_The%20Platinum%20Ed2_2409.pdf#page=8","The Platinum Card"),
     SAMSUNG_TAP_NAVER:samsung_basic("samsung-naver-taptap-aap1544","AAP1544",15000,
         "해외겸용. 양 패키지 공통 적격 국내외 0.5% 네이버페이포인트, 1P=1원. 다른 네이버페이 적립 적용 건에 중복 적립하지 않으며 지급은 매입월 다음 달 20일입니다. 패키지 추가 혜택 별도.",domestic=.5,foreign=.5),

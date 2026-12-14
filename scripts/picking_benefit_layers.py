@@ -17,7 +17,7 @@
 from math import inf
 
 
-from picking_point_values import ALL_WON
+from picking_point_values import ALL_WON, VALUES
 
 def cat(rate, cap=None, group=None, group_cap=None, basis="", unlimited=None, stacking=False, minimum_spend=0):
     """업종 규칙 한 줄. cap=None + unlimited=True면 한도 없음, 둘 다 없으면 미확인(가정)이다."""
@@ -1121,6 +1121,28 @@ for _hilton_name, _overseas, _travel in (
         ),
     }
 
+
+# Our overseas input does not distinguish foreign-currency direct purchases
+# from domestic-currency billing or wallet purchases. The official higher
+# rate therefore replaces the base on eligible overseas spend in the max
+# layer only; above each product's overseas cap, the base stays in place.
+for _amex_name, _points, _cap in (
+    ("American Express® Green Card Edition2", 2, 2_000),
+    ("American Express® Gold Card Edition2", 3, 4_500),
+):
+    LAYERS[_amex_name] = {
+        "checkedOn": "2026-12-14",
+        "summary": f"전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 {_points} MR(해외 영역 월 {_cap:,} MR)",
+        "conditional": {
+            "overseas": cat(
+                _points * VALUES["mr"][1] / 10,
+                cap=_cap * VALUES["mr"][1],
+                basis="해외 가맹점 외화 직접 결제 가정 · 기본과 중복 없음 · 한도 이후 기본율",
+            ),
+            "transit": cat(VALUES["mr"][1] / 10, unlimited=True,
+                           basis="적립 대상 시내버스·지하철 기본율 · 고속버스·하이패스 제외"),
+        },
+    }
 
 # 이름 변경: 2026-12-10 공식 페이지 기준 상품명
 RENAMES = {

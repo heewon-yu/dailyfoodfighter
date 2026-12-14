@@ -46,6 +46,17 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# Hyundai Amex Green/Gold: eligible foreign-currency spending replaces
+# rather than stacks, then the ordinary rate resumes above the overseas cap.
+for name, cap_spend, low, high, overflow in (
+    ("American Express® Green Card Edition2", 1_000_000, 10_000, 20_000, 42_000),
+    ("American Express® Gold Card Edition2", 1_500_000, 15_000, 45_000, 62_000),
+):
+    check(name, {"overseas":cap_spend}, low, high)
+    check(name, {"general":200_000, "overseas":3_000_000}, 32_000, overflow)
+    check(name, {"general":200_000, "rent":200_000, "tax":50_000, "utility":20_000}, 2_000, 2_000)
+    check(name, {"general":200_000, "transit":50_000}, 2_000, 2_500)
+
 # The two separate Travlog SKUs share the same verified monthly earn table.
 for travel in ("트래블로그 신용카드", "트래블로그+(플러스) 신용카드"):
     check(travel, {"general":200_000,"online":100_000,"overseas":700_000,"tax":100_000}, 24_000, 24_900)

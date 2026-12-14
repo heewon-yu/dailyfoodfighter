@@ -100,8 +100,8 @@
 | 하나카드 | 트래블로그+(플러스) 신용카드 | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18908) | 공식 모집 상품 혜택·한도 대조 · 하나Pay 최대 보강 |
 | 하나카드 | 하나 스카이패스 아멕스 플래티늄 카드 | [대조 출발점](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912) | 공식 기본·특별 부분 대조 · 해외 무한도와 합산 올림 정정 |
 | 현대카드 | American Express The Platinum Card® Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/Amex_The%20Platinum%20Ed2_2409.pdf#page=8) | 미착수 |
-| 현대카드 | American Express® Gold Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX_Ed2_Gold_2603.pdf#page=5) | 미착수 |
-| 현대카드 | American Express® Green Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3) | 미착수 |
+| 현대카드 | American Express® Gold Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX_Ed2_Gold_2603.pdf#page=5) | 공식 기본·영역별 MR 한도 부분 대조 · 해외 조건부 최대 보강 |
+| 현대카드 | American Express® Green Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3) | 공식 기본·영역별 MR 한도 부분 대조 · 해외 조건부 최대 보강 |
 | 현대카드 | Hyundai Mobility(모빌리티) Platinum | [대조 출발점](https://www.hyundaicard.com/docfiles/cms/bnft/bnftInfo/hyundaikia/MOBEN029200_02.html) | 미착수 |
 | 현대카드 | NOL 카드 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZG-20260323-1455-28_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_NOL_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4) | 미착수 |
 | 현대카드 | the Green Edition4 | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=BRSCQ) | 미착수 |
@@ -338,3 +338,12 @@
 - [원더카드 2.0 FREE 16780](https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780&_frame=no), 심의필 2026-C1h-10465. FREE+는 별개. 국내/Visa/Mastercard 연 12,000원. 적격 국내외 신용 0.7%와 하나Pay·지정 온라인 간편결제 1.2%는 무실적·무한도. 쿠팡 직접 온라인·지정 오프라인 마트·지정 오프라인 베이커리 2%, 버스·지하철 3%는 무실적·공유 월 5만원. 최대층은 결제액을 겹치지 않게 배분, 통합 한도에 사용하지 않는 적격 소비는 별도 기본율로 추정. 베이커리·온라인 간편결제와 쿠팡의 거래별 우선순위·초과 거래의 실제 처리 방식은 월 합계에서 재현하지 않음. 쿠팡의 상품권·여행·항공권·공연 등 및 외부 경로, 해당 특별 서비스의 임대·입점·시외/고속버스·철도는 제외. 공과금·세금·사회보험/학교 납입·임대료·상품권/충전·무이자 및 부분무이자 등은 서비스 제외. 가족 결합·맞춤 유료 옵션·외화 하나머니·해외수수료·발급 캐시백은 미합산.
 
 공식 자료 부분 대조 누적 **84/118장**, 금액 산식 수정 누적 **69장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-14 22:00 KST: 현대 Amex Green·Gold Edition2
+
+- **Green (AMGRE2)**: [공식 상품 혜택](https://www.hyundaicard.com/docfiles/resources/pc/html/carDtl/AMGRE2_PC.html), [연회비](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGRE2&eventCode=AMFEE), [공식 해외이용 안내](https://card.hyundaicard.com/magazine/%ED%95%B4%EC%99%B8%EC%9D%BC%EC%8B%9C%EB%B6%88-%EA%B2%B0%EC%A0%9C%ED%95%A0%EB%B6%80-%EC%9D%B4%EC%9A%A9-%EB%B0%A9%EB%B2%95.hdc?eventCode=SES5X). 본인 Amex 15만원. 전월 50만원 이상 기본 1천원당 1 MR(한도 없음), 적격 우대는 2 MR, 영역별 월 **2,000 MR**(영역당 이용금액 100만원 상당을 우대로 먼저 배치한 월 비교). 초과분은 기본만.
+- **Gold (AMGLE2)**: [현대카드 공식 상품·서비스](https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2). 본인 Amex 30만원. 전월 50만원 이상 기본 1천원당 1 MR(한도 없음), 적격 우대는 3 MR, 영역별 월 **4,500 MR**(영역당 이용금액 150만원 상당). 초과분은 기본만.
+- 공통: 해외와 국내 특급호텔·여행/항공·골프·면세 5개 영역의 한도는 각자 별도이며 본인·가족 합산. 국내 4영역은 국내 가맹점 원화 직접 결제만 우대. 해외 원화 또는 간편결제는 기본 취급, 우대와 기본 중복 없음. 해외 결제 수수료는 전월 실적·적립에 포함하지 않음. 세금·공과금·관리비·교육비·보험료·상품권/충전·통행료/하이패스·고속버스·할인서비스·무이자 등을 제외. 신규 발급월~익월 유예와 실제 건별 반올림·취소 반영 시점은 월 비교에서 재현하지 않음.
+- 공개 16개 입력에는 국내 우대 4영역이나 해외 결제수단·통화 식별란이 없으므로, 우대는 해외 외화 직접 결제만 조건부 최대에 반영. 적격 시내버스·지하철은 기존 조건부 기본율 유지. 확정층·직접 계산기의 기존 건별 기본 적립은 유지. 1 MR=10원은 내부 비교 기준이며 연회비·바우처·신규 프로모션 제외. 공식 웹 상품 혜택표와 제외 목록을 봤으며 기존 PDF 원문은 이 회차에서 확인하지 못함. Platinum 별개 SKU는 이번 회차 제외.
+
+공식 자료 부분 대조 누적 **86/118장**, 금액 산식 수정 누적 **71장**. 감사 브랜치 전용, 운영 미반영.

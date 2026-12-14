@@ -8211,8 +8211,8 @@
    "issuer": "현대카드",
    "type": "unclassified",
    "reviewOnly": false,
-   "detailUrl": "https://www.hyundaicard.com/upload/card/AMEX_Ed2_Gold_2603.pdf#page=5",
-   "officialNote": "Gold Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다.",
+   "detailUrl": "https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2",
+   "officialNote": "Gold Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 월 비교의 최대층에는 외화 직접 결제 해외 우대만 반영합니다. 국내 특급호텔·여행/항공·골프·면세와 바우처는 미산정합니다.",
    "annualFee": 300000,
    "feeText": "300,000원",
    "preMonth": 500000,
@@ -8328,7 +8328,7 @@
     }
    },
    "benefits": [
-    "Gold Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다."
+    "Gold Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 월 비교의 최대층에는 외화 직접 결제 해외 우대만 반영합니다. 국내 특급호텔·여행/항공·골프·면세와 바우처는 미산정합니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -8342,131 +8342,31 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "benefitStatus": "verified_base",
    "condCats": {
-    "telecom": {
-     "rate": 0.1,
-     "cap": null,
+    "overseas": {
+     "rate": 3.0,
+     "cap": 45000,
      "assumedCap": null,
+     "basis": "해외 가맹점 외화 직접 결제 가정 · 기본과 중복 없음 · 한도 이후 기본율",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 통신·인터넷",
      "group": null
     },
     "transit": {
-     "rate": 0.1,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
+     "basis": "적립 대상 시내버스·지하철 기본율 · 고속버스·하이패스 제외",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 대중교통",
-     "group": null
-    },
-    "cafe": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 기타 일반결제",
-     "group": null
+     "group": null,
+     "unlimited": true
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 3 MR(해외 영역 월 4,500 MR)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -8475,17 +8375,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
+    "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
-    "conditionGap": 0.0
+    "conditionalRate": 0.814569536423841,
+    "conditionSummary": "전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 3 MR(해외 영역 월 4,500 MR)",
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
+   "conditionalMaxMonthly": 12300.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
-   "conditionGap": 0.0
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "discoveryRank": 22,
@@ -14693,8 +14593,8 @@
    "issuer": "현대카드",
    "type": "unclassified",
    "reviewOnly": false,
-   "detailUrl": "https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3",
-   "officialNote": "Green Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다.",
+   "detailUrl": "https://www.hyundaicard.com/docfiles/resources/pc/html/carDtl/AMGRE2_PC.html",
+   "officialNote": "Green Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 월 비교의 최대층에는 외화 직접 결제 해외 우대만 반영합니다. 국내 특급호텔·여행/항공·골프·면세와 바우처는 미산정합니다.",
    "annualFee": 150000,
    "feeText": "150,000원",
    "preMonth": 500000,
@@ -14810,7 +14710,7 @@
     }
    },
    "benefits": [
-    "Green Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다."
+    "Green Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 월 비교의 최대층에는 외화 직접 결제 해외 우대만 반영합니다. 국내 특급호텔·여행/항공·골프·면세와 바우처는 미산정합니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -14824,131 +14724,31 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "benefitStatus": "verified_base",
    "condCats": {
-    "telecom": {
-     "rate": 0.1,
-     "cap": null,
+    "overseas": {
+     "rate": 2.0,
+     "cap": 20000,
      "assumedCap": null,
+     "basis": "해외 가맹점 외화 직접 결제 가정 · 기본과 중복 없음 · 한도 이후 기본율",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 통신·인터넷",
      "group": null
     },
     "transit": {
-     "rate": 0.1,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
+     "basis": "적립 대상 시내버스·지하철 기본율 · 고속버스·하이패스 제외",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 대중교통",
-     "group": null
-    },
-    "cafe": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 기타 일반결제",
-     "group": null
+     "group": null,
+     "unlimited": true
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 2 MR(해외 영역 월 2,000 MR)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -14957,17 +14757,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
+    "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
-    "conditionGap": 0.0
+    "conditionalRate": 0.814569536423841,
+    "conditionSummary": "전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 2 MR(해외 영역 월 2,000 MR)",
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
+   "conditionalMaxMonthly": 12300.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
-   "conditionGap": 0.0
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "discoveryRank": 70,
