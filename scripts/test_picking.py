@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import card_data  # noqa: E402
 from card_picking_verified import GORILLA_PRODUCT_IDS
-from build_picking import DEFAULT_SCENARIO, EXAMPLE, build_cards, evaluate, manual  # noqa: E402
+from build_picking import DEFAULT_SCENARIO, EXAMPLE, build_cards, evaluate, layer_eval, manual  # noqa: E402
 
 FAILED = []
 
@@ -41,6 +41,14 @@ def main() -> int:
     cards = build_cards(data)
     print(f"cards={len(cards)}")
     check("발굴 순위 100개 중복 없음", len(GORILLA_PRODUCT_IDS) == len(set(GORILLA_PRODUCT_IDS)) == 100)
+    sky = card(cards, "하나 스카이패스 아멕스 플래티늄 카드")
+    sky_round = layer_eval(sky, {"general": 1_001, "overseas": 1_001})
+    check("하나 SKYPASS 국내외 합산 올림을 따로 적용", (sky_round["confirmedMonthly"], sky_round["conditionalMaxMonthly"]) == (40, 50))
+    check("하나 SKYPASS 해외 우대 월 2천마일 제한 없음", layer_eval(sky, {"overseas": 2_000_000})["conditionalMaxMonthly"] == 40_000)
+    wonder = card(cards, "원더카드 2.0 FREE")
+    wonder_example = layer_eval(wonder, {"general": 100_000, "online": 100_000, "mart": 100_000, "transit": 100_000})
+    check("원더 FREE 지정 쿠팡·마트 2%, 교통 3%, 하나Pay 1.2% 중복 없음", (wonder_example["confirmedMonthly"], wonder_example["conditionalMaxMonthly"]) == (2_800, 8_200))
+    check("원더 FREE 쿠팡·마트 공유 월 5만원 한도와 나머지 기본율", layer_eval(wonder, {"online": 2_000_000, "mart": 2_000_000})["conditionalMaxMonthly"] == 60_500)
     super_card = card(cards, "카드의정석2 SUPER")
     super_ex = evaluate(super_card, EXAMPLE, True, eligible_transit=EXAMPLE["transit"])
     check("SUPER 예시 할인 24,600원", super_ex["monthly"] == 24600)
@@ -210,7 +218,6 @@ def main() -> int:
     check("전체 후보 × 3시나리오 오류 0건", not bad, str(bad[:3]))
 
     print("\n[8] 확정/조건부 2층 구조·정렬 기준")
-    from build_picking import layer_eval
     from picking_basic_projection import project
     projected = [project(c) for c in cards]
     layers = {c["name"]: layer_eval(c, EXAMPLE) for c in projected}
