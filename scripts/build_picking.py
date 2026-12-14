@@ -39,6 +39,8 @@ from picking_corrections_2026_12_10 import (
 )
 
 ROOT = card_data.ROOT
+# 사이트 공통 애널리틱스(정본 _includes/analytics.html). 재생성 때 빠지지 않게 생성기가 직접 낸다.
+ANALYTICS = (ROOT / "_includes" / "analytics.html").read_text(encoding="utf-8").rstrip("\n")
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
 CSS_VERSION = "8"
@@ -853,6 +855,7 @@ def render(data: dict) -> str:
 @media(max-width:640px){{.pick-sortbar{{gap:6px}}.pick-sort{{padding:7px 11px;font-size:.85rem}}}}
 </style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))}</script>
+{ANALYTICS}
 </head>
 <body><main class="card-main">
 <a class="dff-home-back" href="/card/">← 이달의 카드지도</a>

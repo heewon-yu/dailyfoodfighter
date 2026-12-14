@@ -50,12 +50,25 @@ for slug in TOPICS:
 for rel in ["card/picking/index.html", "scripts/build_picking.py"]:
     check("milemap-app.css" not in read(rel), f"{rel}: 옛 milemap-app.css 경로 없음")
 
+# 5-1) 피킹 계산기도 사이트 공통 애널리틱스·파비콘을 유지한다(118장 릴리스 재생성 때 빠졌던 회귀).
+picking = read("card/picking/index.html")
+check("/assets/analytics.js" in picking and "everyday-zip-relief-192.png" in picking, "picking: 파비콘·애널리틱스 유지")
+check("ANALYTICS" in read("scripts/build_picking.py"), "build_picking.py: 애널리틱스를 직접 출력")
+check(not (ROOT / "card" / "topic-data.js").exists(), "참조 없는 card/topic-data.js 제거")
+
 # 6) 기본 적립은 무실적이고 특정 혜택만 실적이 필요한 호텔 카드는 무실적 페이지에 남고 조건을 함께 적는다.
 nospend = read("card/no-spending/index.html")
 for name, cond in [("힐튼 아너스 아멕스 프리미엄", "공항라운지만 50만원 이상"),
                    ("메리어트 본보이™ 더 베스트 신한카드", "특별 적립은 국내 30만원 이상"),
                    ("메리어트 본보이 더 프레스티지™ 삼성카드", "추가 적립 100만원")]:
     check(name in nospend and cond in nospend, f"무실적 페이지: {name} + '{cond}'")
+
+# 7) 허브 TOP5 45장: 공식 대조 결과와 어긋났던 표기
+hub = read("card/index.html")
+check("모두의카드 삼성카드" in hub and "<h4>K-패스 삼성카드</h4>" not in hub, "허브: K-패스 삼성카드 → 모두의카드 삼성카드")
+check("국내 49,000원 / 해외 51,000원" in hub, "허브: Air One 해외겸용 연회비 51,000원")
+for name in ["하나 스카이패스 아멕스 플래티늄 카드", "THE 1 (스카이패스)", "신한카드 The ACE BLUE LABEL", "JADE Classic", "삼성 iD GLOBAL 카드"]:
+    check(name in nospend, f"무실적 페이지: 핵심 혜택 무실적 {name}")
 
 print()
 if failures:

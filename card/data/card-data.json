@@ -58,7 +58,7 @@
      "rank": 2,
      "name": "신한카드 Air One",
      "issuer": "신한카드 · 마일리지형",
-     "annualFee": "해외겸용 49,000원",
+     "annualFee": "국내 49,000원 / 해외 51,000원",
      "preMonth": "50만원 이상",
      "perf": [
       {
@@ -113,7 +113,7 @@
      "name": "하나 스카이패스 아멕스 플래티늄 카드",
      "issuer": "하나카드 · 마일리지형",
      "annualFee": "해외겸용 45,000원",
-     "preMonth": "50만원 이상",
+     "preMonth": "없음 (기본 1천원당 1마일 기준 · 부가·특별 혜택 실적은 카드사 확인)",
      "perf": [
       {
        "kind": "in",
@@ -142,7 +142,7 @@
      "detailUrl": "https://www.card-gorilla.com/card/detail/2237",
      "type": "mileage",
      "perfFlags": {
-      "noSpending": false,
+      "noSpending": true,
       "apartment": "out",
       "tax": "out",
       "voucher": "out",
@@ -206,7 +206,7 @@
      "name": "THE 1 (스카이패스)",
      "issuer": "삼성카드 · 프리미엄 마일리지",
      "annualFee": "국내 245,000원 / 해외 250,000원",
-     "preMonth": "30만원 이상",
+     "preMonth": "없음 (기본 1천원당 1마일 기준 · 부가·특별 혜택 실적은 카드사 확인)",
      "perf": [
       {
        "kind": "in",
@@ -235,7 +235,7 @@
      "detailUrl": "https://www.card-gorilla.com/card/detail/1909",
      "type": "mileage",
      "perfFlags": {
-      "noSpending": false,
+      "noSpending": true,
       "apartment": "out",
       "tax": "out",
       "voucher": "out",
@@ -445,7 +445,7 @@
      "name": "JADE Classic",
      "issuer": "하나카드 · 호텔 다이닝·라운지",
      "annualFee": "국내 115,000원 / 해외 120,000원",
-     "preMonth": "50만원 이상",
+     "preMonth": "없음 (기본 1% 적립 기준 · 부가·특별 혜택 실적은 카드사 확인)",
      "perf": [
       {
        "kind": "in",
@@ -475,7 +475,7 @@
      "detailUrl": "https://www.card-gorilla.com/card/detail/2657",
      "type": "hotel",
      "perfFlags": {
-      "noSpending": false,
+      "noSpending": true,
       "apartment": "out",
       "tax": "out",
       "voucher": "out",
@@ -504,7 +504,7 @@
      "name": "삼성 iD GLOBAL 카드",
      "issuer": "삼성카드 · 해외결제 할인",
      "annualFee": "국내 20,000원 / 해외 20,000원",
-     "preMonth": "50만원 이상",
+     "preMonth": "없음 (해외 2%·국내 0.5% 기본 할인 기준 · 부가·특별 혜택 실적은 카드사 확인)",
      "perf": [
       {
        "kind": "in",
@@ -533,7 +533,7 @@
      "detailUrl": "https://www.card-gorilla.com/card/detail/2676",
      "type": "travel",
      "perfFlags": {
-      "noSpending": false,
+      "noSpending": true,
       "apartment": "out",
       "tax": "out",
       "voucher": "out",
@@ -693,7 +693,7 @@
      "name": "신한카드 SOL트래블",
      "issuer": "신한카드 · 트래블 특화",
      "annualFee": "국내 27,000원 / 해외 30,000원",
-     "preMonth": "40만원 이상",
+     "preMonth": "40만원 이상 (국내 추가 1.5% 기준 · 기본 0.5% 적립은 실적 무관)",
      "perf": [
       {
        "kind": "in",
@@ -1483,7 +1483,7 @@
      "name": "삼성카드 taptap O",
      "issuer": "삼성카드 · 카페·교통",
      "annualFee": "국내 10,000원 / 해외 10,000원",
-     "preMonth": "30만원 이상",
+     "preMonth": "30만원 이상 (선택 패키지 할인 기준 · 해외 1.3% 적립은 실적 무관)",
      "perf": [
       {
        "kind": "in",
@@ -1574,8 +1574,8 @@
     },
     {
      "rank": 3,
-     "name": "K-패스 삼성카드",
-     "issuer": "삼성카드 · K-패스",
+     "name": "모두의카드 삼성카드",
+     "issuer": "삼성카드 · 구 K-패스 삼성카드",
      "annualFee": "국내 10,000원 / 해외 10,000원",
      "preMonth": "40만원 이상",
      "perf": [
@@ -1944,7 +1944,7 @@
      "name": "신한카드 The ACE BLUE LABEL",
      "issuer": "신한카드 · 마일리지·호텔 프리미엄",
      "annualFee": "VISA 705,000원 / UPI 700,000원",
-     "preMonth": "50만원 이상",
+     "preMonth": "없음 (기본 1,500원당 1마일 기준 · 부가·특별 혜택 실적은 카드사 확인)",
      "perf": [
       {
        "kind": "in",
@@ -1975,7 +1975,7 @@
      "detailUrl": null,
      "type": "premium",
      "perfFlags": {
-      "noSpending": false,
+      "noSpending": true,
       "apartment": "unknown",
       "tax": "out",
       "voucher": "out",
@@ -2003,7 +2003,7 @@
      "rank": 1,
      "name": "신한카드 Mr.Life",
      "issuer": "신한카드 · 생활요금 특화",
-     "annualFee": "해외겸용 15,000원",
+     "annualFee": "S& 15,000원 / Visa 18,000원",
      "preMonth": "30만원 이상",
      "perf": [
       {
