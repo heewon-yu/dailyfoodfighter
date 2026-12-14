@@ -220,6 +220,8 @@ def related_nav(current: str) -> str:
         if slug == current:
             continue
         links.append(f'<a href="/card/{slug}/">{esc(cfg["nav"])}</a>')
+    # 손으로 관리하는 주제 페이지(생성 대상 아님)도 다른 주제에서 들어올 수 있게 둔다.
+    links.append('<a href="/card/network-benefits/">국제브랜드 등급 혜택</a>')
     links.append('<a href="/card/">이달의 카드지도 전체</a>')
     return f'<nav class="src-list" aria-label="카드 혜택 주제별 비교">{"".join(links)}</nav>'
 
