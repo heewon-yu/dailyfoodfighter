@@ -811,6 +811,8 @@ def render(data: dict) -> str:
 
     page = f"""<!doctype html>
 <html lang="ko"><head>
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/everyday-zip-relief-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/everyday-zip-relief-180.png">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#b45309">
@@ -825,7 +827,7 @@ def render(data: dict) -> str:
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="https://dailyfoodfighter.com/card/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/air/assets/milemap-app.css?v=22">
+<link rel="stylesheet" href="/air/assets/air-app.css?v=22">
 <link rel="stylesheet" href="/card/assets/card-topics.css?v={CSS_VERSION}">
 <style>
 .pick-sortbar{{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}}
