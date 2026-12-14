@@ -217,8 +217,8 @@ nutrition:
 - [USDA FoodData Central, FDC 169242 'Mushrooms, shiitake, raw'](https://fdc.nal.usda.gov/) — 100g당 34kcal·단백질 2.24g·식이섬유 2.5g·칼륨 304mg·비타민D 0.4µg(18 IU)
 - [USDA FoodData Central, FDC 168436 'Mushrooms, shiitake, dried'](https://fdc.nal.usda.gov/) — 100g당 296kcal·식이섬유 11.5g·칼륨 1,534mg·비타민D 3.9µg(154 IU), 수분 9.5g
 - [Won DJ et al., Optimization of UV irradiation conditions for vitamin D2-fortified shiitake mushroom, Food Sci Biotechnol 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6049636/) — 최적 40.56℃·36.27 kJ/m²·수분 80.46%, 건조중량 1g당 29.87µg, 자외선 조사량이 최대 변수
-- [Ko JA et al., Effect of UV-B exposure on vitamin D2 in sliced shiitake and white button mushroom, J Agric Food Chem 2008](https://doi.org/10.1021/jf073398s) — 25 kJ/m²에서 갓 36.7·중간 68.6·갓 뒤 106.4µg/g, 통버섯 갓 뒤 조사 시 2.8→13.8→40.7→61.9µg/g
-- [Nguyen AH et al., Clinical features of shiitake dermatitis: a systematic review, Int J Dermatol 2017](https://doi.org/10.1111/ijd.13433) — 50증례, 선상 발진 98%·가려움 78%, 날것 및 덜 익힌 것 22%, 평균 12.5일 회복
+- [Ko JA et al., Effect of UV-B exposure on vitamin D2 in sliced shiitake and white button mushroom, J Agric Food Chem 2008](https://pubmed.ncbi.nlm.nih.gov/18442245/) — 25 kJ/m²에서 갓 36.7·중간 68.6·갓 뒤 106.4µg/g, 통버섯 갓 뒤 조사 시 2.8→13.8→40.7→61.9µg/g
+- [Nguyen AH et al., Clinical features of shiitake dermatitis: a systematic review, Int J Dermatol 2017](https://pubmed.ncbi.nlm.nih.gov/28054338/) — 50증례, 선상 발진 98%·가려움 78%, 날것 및 덜 익힌 것 22%, 평균 12.5일 회복
 - [Tripkovic L et al., Comparison of vitamin D2 and vitamin D3 supplementation, Am J Clin Nutr 2012](https://pubmed.ncbi.nlm.nih.gov/22552031/) — 같은 용량에서 D3가 25(OH)D 유지에 더 효과적
 - [보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준](https://www.mohw.go.kr/) — 비타민D 충분섭취량 12~64세 10µg, 65세 이상 15µg, 상한섭취량 100µg
 - [농촌진흥청 농식품올바로 — 국가표준식품성분 DB 10.4](https://www.nics.go.kr/food/kfi/fct/fctFoodSrch/list?menuId=PS03563) — 국내 표고버섯 항목은 배지재배·원목재배, 생것·건조로 나뉘어 값이 다름
