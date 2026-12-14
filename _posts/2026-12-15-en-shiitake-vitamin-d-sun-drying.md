@@ -119,7 +119,6 @@ The Korean dietary reference intakes (2020) set vitamin D adequate intake at **1
 - Raw shiitake, 300 g (18–20 medium caps) = 1.2 µg → 12%
 - Lab conditions, 25 kJ/m² on the gills, 100 g fresh equivalent = about 142 µg → 1,400%
 - Lab conditions, 75 kJ/m² = about 635 µg → 6,350%
-{: .cmp}
 
 So **untreated shiitake cannot cover vitamin D intake**, while heavily irradiated mushrooms can overshoot the adult upper limit of 100 µg in a single 100 g serving. Commercial UV-treated products sit somewhere in between and print their content on the pack, which makes the label more reliable than a home drying rack.
 
