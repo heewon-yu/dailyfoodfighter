@@ -31,7 +31,7 @@ TRAVLOG = "트래블로그 신용카드"
 TRAVLOG_PLUS = "트래블로그+(플러스) 신용카드"
 TRAVLOG_PARTS = [
     {"unit":100, "value":1, "label":"신용 결제 기본 적립"},
-    {"unit":100, "value":2, "label":"해외 우대분", "keys":["overseas"], "capSpend":50000/0.03},
+    {"unit":100, "value":2, "label":"해외 우대분", "keys":["overseas"], "capSpend":50000/0.03, "eligibleInConfirmed":True},
 ]
 KB_MY_WESH = "KB국민 My WE:SH 카드"
 KB_YOU_WISH = "KB YOU Wish 카드"
@@ -231,12 +231,12 @@ ISSUER_COMPONENT_RULES = {
     TRAVLOG: dict(
         issuer="하나카드", url="https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16640",
         fee=20000, previous=0, excluded=EXCLUDED_PUBLIC, state="verified_base",
-        note="Mastercard 신용결제 설정 기준. 외화 하나머니 선불 결제는 적립 제외. 해외 우대 3% 통합 5만 하나머니에 도달하면 일반 1%로 돌아옵니다. 해외 신용결제 수수료 1.2%는 별도이며 지정 여행·하나Pay 및 건별 포인트 반올림은 미반영합니다.",
+        note="Mastercard 신용결제 기준. 외화 하나머니 선불은 적립 제외. 해외 3%는 지정 항공·면세·여행과 월 5만 하나머니를 공유하며 초과분은 일반 1%(해외 수수료 별도). 최대층은 적격 국내 소비를 하나Pay 1.3%로 대체. 지정 가맹점·해외 초과분의 하나Pay 여부·건별 반올림은 별도 계산하지 않습니다.",
         parts=TRAVLOG_PARTS),
     TRAVLOG_PLUS: dict(
         issuer="하나카드", url="https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18908",
         fee=20000, previous=0, excluded=EXCLUDED_PUBLIC, state="verified_base",
-        note="플러스 Mastercard 신용결제 설정 기준. 외화 하나머니 선불 결제는 적립 제외. 해외 우대 3% 통합 5만 하나머니 초과분은 기본 1%. 지정 여행·하나Pay 및 건별 포인트 반올림은 미반영합니다.",
+        note="Mastercard 신용결제 기준. 외화 하나머니 선불은 적립 제외. 해외 3%는 지정 항공·면세·여행과 월 5만 하나머니를 공유하며 초과분은 일반 1%(해외 수수료 별도). 최대층은 적격 국내 소비를 하나Pay 1.3%로 대체. 지정 가맹점·해외 초과분의 하나Pay 여부·건별 반올림은 별도 계산하지 않습니다.",
         parts=TRAVLOG_PARTS),
     VEGAS: dict(
         issuer="롯데카드", url="https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15584-A15584",

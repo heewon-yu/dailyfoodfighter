@@ -46,6 +46,12 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# The two separate Travlog SKUs share the same verified monthly earn table.
+for travel in ("트래블로그 신용카드", "트래블로그+(플러스) 신용카드"):
+    check(travel, {"general":200_000,"online":100_000,"overseas":700_000,"tax":100_000}, 24_000, 24_900)
+    check(travel, {"overseas":2_000_000}, 50_000 + (2_000_000 - 50_000/.03)*.01, 50_000 + (2_000_000 - 50_000/.03)*.01)
+    check(travel, {"rent":200_000,"utility":50_000,"tax":100_000}, 0, 0)
+
 # The two K-pass credit products have different eligibility rules and caps.
 check("K-패스 (신용)", {"general":300_000,"transit":100_000}, 0, 0)
 check("K-패스 (신용)", {"fuel":500_000,"telecom":50_000,"dining":150_000}, 0, 20_600)

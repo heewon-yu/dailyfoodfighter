@@ -1089,6 +1089,19 @@ LAYERS.update({
 })
 
 
+# Monthly inputs do not identify airline/OTA merchants or payment method.
+# Model the selectable Hana Pay uplift only on eligible domestic shopping
+# categories, never on overseas spend already assigned the 3% tier.
+for _travlog in ("트래블로그 신용카드", "트래블로그+(플러스) 신용카드"):
+    LAYERS[_travlog] = {
+        "checkedOn": "2026-12-14",
+        "summary": "전월실적 없음 · 적격 해외 3%(월 5만P 공유) · 지정 하나Pay 1.3%",
+        "conditional": {
+            key: cat(1.3, unlimited=True, basis="적격 국내 하나Pay 사용 가정 · 1%와 중복 없음")
+            for key in KB_PAY_KEYS
+        },
+    }
+
 # 기존 기본 산식은 Hilton 비교 단가를 적용한다. 건별 계산기 내부의
 # 포인트 배율을 원화 적립률로 읽던 일반 조건부 표시 대신 공식 단위를 표시한다.
 for _hilton_name, _overseas, _travel in (

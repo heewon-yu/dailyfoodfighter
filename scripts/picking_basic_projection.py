@@ -63,7 +63,7 @@ def project(card):
                     if v.get("cap") is not None or v.get("unlimited")}
     component_rules = card.get("components", [])
     card["components"] = [p for p in component_rules if not p.get("subset") and "추가 마일리지" not in p["label"]
-                          and "해외 우대분" not in p["label"]]
+                          and ("해외 우대분" not in p["label"] or p.get("eligibleInConfirmed"))]
     for p in card["components"]:
         if "마일" in p["label"]:
             p["value"] = MILE_WON

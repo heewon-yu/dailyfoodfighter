@@ -2045,7 +2045,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "Mastercard 신용결제 설정 기준. 외화 하나머니 선불 결제는 적립 제외. 해외 우대 3% 통합 5만 하나머니에 도달하면 일반 1%로 돌아옵니다. 해외 신용결제 수수료 1.2%는 별도이며 지정 여행·하나Pay 및 건별 포인트 반올림은 미반영합니다."
+    "Mastercard 신용결제 기준. 외화 하나머니 선불은 적립 제외. 해외 3%는 지정 항공·면세·여행과 월 5만 하나머니를 공유하며 초과분은 일반 1%(해외 수수료 별도). 최대층은 적격 국내 소비를 하나Pay 1.3%로 대체. 지정 가맹점·해외 초과분의 하나Pay 여부·건별 반올림은 별도 계산하지 않습니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -2059,14 +2059,24 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "officialNote": "Mastercard 신용결제 설정 기준. 외화 하나머니 선불 결제는 적립 제외. 해외 우대 3% 통합 5만 하나머니에 도달하면 일반 1%로 돌아옵니다. 해외 신용결제 수수료 1.2%는 별도이며 지정 여행·하나Pay 및 건별 포인트 반올림은 미반영합니다.",
+   "verifiedOn": "2026-12-14",
+   "officialNote": "Mastercard 신용결제 기준. 외화 하나머니 선불은 적립 제외. 해외 3%는 지정 항공·면세·여행과 월 5만 하나머니를 공유하며 초과분은 일반 1%(해외 수수료 별도). 최대층은 적격 국내 소비를 하나Pay 1.3%로 대체. 지정 가맹점·해외 초과분의 하나Pay 여부·건별 반올림은 별도 계산하지 않습니다.",
    "reviewOnly": false,
    "components": [
     {
      "unit": 100,
      "value": 1,
      "label": "신용 결제 기본 적립"
+    },
+    {
+     "unit": 100,
+     "value": 2,
+     "label": "해외 우대분",
+     "keys": [
+      "overseas"
+     ],
+     "capSpend": 1666666.6666666667,
+     "eligibleInConfirmed": true
     }
    ],
    "componentExcluded": [
@@ -2077,11 +2087,93 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "cafe": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월실적 없음 · 적격 해외 3%(월 5만P 공유) · 지정 하나Pay 1.3%",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "hanamoney",
@@ -2089,17 +2181,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 12300.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 15480.0,
     "confirmedRate": 0.814569536423841,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 1.0251655629139074,
+    "conditionSummary": "전월실적 없음 · 적격 해외 3%(월 5만P 공유) · 지정 하나Pay 1.3%",
+    "conditionGap": 3180.0
    },
    "confirmedMonthly": 12300.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 15480.0,
    "confirmedRate": 0.814569536423841,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 0.0
+   "conditionalRate": 1.0251655629139074,
+   "conditionGap": 3180.0
   },
   {
    "name": "신한카드 SOL트래블",
@@ -12199,14 +12291,14 @@
    "type": "simple",
    "reviewOnly": false,
    "detailUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18908",
-   "officialNote": "플러스 Mastercard 신용결제 설정 기준. 외화 하나머니 선불 결제는 적립 제외. 해외 우대 3% 통합 5만 하나머니 초과분은 기본 1%. 지정 여행·하나Pay 및 건별 포인트 반올림은 미반영합니다.",
+   "officialNote": "Mastercard 신용결제 기준. 외화 하나머니 선불은 적립 제외. 해외 3%는 지정 항공·면세·여행과 월 5만 하나머니를 공유하며 초과분은 일반 1%(해외 수수료 별도). 최대층은 적격 국내 소비를 하나Pay 1.3%로 대체. 지정 가맹점·해외 초과분의 하나Pay 여부·건별 반올림은 별도 계산하지 않습니다.",
    "annualFee": 20000,
    "feeText": "20,000원",
    "preMonth": 0,
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "플러스 Mastercard 신용결제 설정 기준. 외화 하나머니 선불 결제는 적립 제외. 해외 우대 3% 통합 5만 하나머니 초과분은 기본 1%. 지정 여행·하나Pay 및 건별 포인트 반올림은 미반영합니다."
+    "Mastercard 신용결제 기준. 외화 하나머니 선불은 적립 제외. 해외 3%는 지정 항공·면세·여행과 월 5만 하나머니를 공유하며 초과분은 일반 1%(해외 수수료 별도). 최대층은 적격 국내 소비를 하나Pay 1.3%로 대체. 지정 가맹점·해외 초과분의 하나Pay 여부·건별 반올림은 별도 계산하지 않습니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -12220,12 +12312,22 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "components": [
     {
      "unit": 100,
      "value": 1,
      "label": "신용 결제 기본 적립"
+    },
+    {
+     "unit": 100,
+     "value": 2,
+     "label": "해외 우대분",
+     "keys": [
+      "overseas"
+     ],
+     "capSpend": 1666666.6666666667,
+     "eligibleInConfirmed": true
     }
    ],
    "componentExcluded": [
@@ -12236,11 +12338,93 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {},
+   "condCats": {
+    "cafe": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 국내 하나Pay 사용 가정 · 1%와 중복 없음",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
+   "conditionSummary": "전월실적 없음 · 적격 해외 3%(월 5만P 공유) · 지정 하나Pay 1.3%",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "hanamoney",
@@ -12248,17 +12432,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 12300.0,
-    "conditionalMaxMonthly": 12300.0,
+    "conditionalMaxMonthly": 15480.0,
     "confirmedRate": 0.814569536423841,
-    "conditionalRate": 0.814569536423841,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
+    "conditionalRate": 1.0251655629139074,
+    "conditionSummary": "전월실적 없음 · 적격 해외 3%(월 5만P 공유) · 지정 하나Pay 1.3%",
+    "conditionGap": 3180.0
    },
    "confirmedMonthly": 12300.0,
-   "conditionalMaxMonthly": 12300.0,
+   "conditionalMaxMonthly": 15480.0,
    "confirmedRate": 0.814569536423841,
-   "conditionalRate": 0.814569536423841,
-   "conditionGap": 0.0
+   "conditionalRate": 1.0251655629139074,
+   "conditionGap": 3180.0
   },
   {
    "discoveryRank": 54,
