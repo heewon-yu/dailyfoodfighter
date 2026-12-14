@@ -74,6 +74,11 @@ for name in ["하나 스카이패스 아멕스 플래티늄 카드", "THE 1 (스
 check("실질 피킹률로 비교" not in hub, "허브: TOP5를 '실질 피킹률로 비교'라고 소개하지 않음")
 check("플랫폼 인기순·금액순 아님" in hub, "허브: TOP5 순서 기준(편집 선정) 표기")
 
+# 9) 공식 페이지 대조로 고친 TOP5 표기
+check("정기결제·구독 10%" in hub and "생활 요금·이동통신 요금 10%" not in hub, "허브: 알파벳카드R 10% 영역 공식 표기")
+check("소비관리 보너스 매월 최대 1만 포인트" not in hub, "허브: 신한 처음 보너스 구간별 한도")
+check("특별 적립 2~3P는 50만원 이상" in hub, "허브: ALL Premium 특별 적립 실적 조건")
+
 print()
 if failures:
     print(f"{len(failures)} FAILED")
