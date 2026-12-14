@@ -996,10 +996,11 @@ LAYERS.update({
                         for key in [*KB_PAY_KEYS, "overseas", "rent", "telecom", "subscription"]},
     },
     "삼성카드 & MILEAGE PLATINUM (스카이패스)": {
-        "summary": "지정 백화점·주유·커피·편의점·택시 1천원당 2마일 · 특별 월 2천 마일",
-        "conditional": {key: cat(2, group="samsung-skypass", group_cap=20_000,
-                                 basis="삼성카드 지정 특별적립 가맹점")
-                        for key in ("dept", "fuel", "cafe", "cvs", "general")},
+        "checkedOn": "2026-12-15",
+        "summary": "무실적 · 기본 1천원당 1마일 · 지정 영역 추가 1마일(추가 월 2천 마일 공유, 택시 미산정)",
+        "conditional": {key: cat(1, group="samsung-skypass", group_cap=20_000, stacking=True,
+                                 basis="기본 적립과 별도로 지정 특별적립 가맹점 이용 가정")
+                        for key in ("dept", "fuel", "cafe", "cvs")},
     },
     "대한항공카드 the First Edition2": {
         "summary": "외화 해외·국내 지정 업종 1천원당 3마일 · 각각 월 6천 마일",
@@ -1129,9 +1130,10 @@ for _hilton_name, _overseas, _travel in (
 for _amex_name, _points, _cap in (
     ("American Express® Green Card Edition2", 2, 2_000),
     ("American Express® Gold Card Edition2", 3, 4_500),
+    ("American Express The Platinum Card® Edition2", 5, 15_000),
 ):
     LAYERS[_amex_name] = {
-        "checkedOn": "2026-12-14",
+        "checkedOn": "2026-12-15" if _points == 5 else "2026-12-14",
         "summary": f"전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 {_points} MR(해외 영역 월 {_cap:,} MR)",
         "conditional": {
             "overseas": cat(

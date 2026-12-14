@@ -452,7 +452,7 @@ TX_CARDS = {
 
     AMEX_GREEN:hyundai_mr_base("hyundai-amex-green-ed2",150000,"https://www.hyundaicard.com/docfiles/resources/pc/html/carDtl/AMGRE2_PC.html","Green",overseas_in_max=True),
     AMEX_GOLD:hyundai_mr_base("hyundai-amex-gold-ed2",300000,"https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2","Gold",overseas_in_max=True),
-    AMEX_PLATINUM:hyundai_mr_base("hyundai-amex-platinum-ed2",1000000,"https://www.hyundaicard.com/upload/card/Amex_The%20Platinum%20Ed2_2409.pdf#page=8","The Platinum Card"),
+    AMEX_PLATINUM:hyundai_mr_base("hyundai-amex-platinum-ed2",1000000,"https://www.hyundaicard.com/upload/card/AMEX%20Ed2_The%20Platinum_2505.pdf#page=3","The Platinum Card",overseas_in_max=True),
     SAMSUNG_TAP_NAVER:samsung_basic("samsung-naver-taptap-aap1544","AAP1544",15000,
         "해외겸용. 양 패키지 공통 적격 국내외 0.5% 네이버페이포인트, 1P=1원. 다른 네이버페이 적립 적용 건에 중복 적립하지 않으며 지급은 매입월 다음 달 20일입니다. 패키지 추가 혜택 별도.",domestic=.5,foreign=.5),
     SAMSUNG_THE_ONE:dict(samsung_basic("samsung-the-one-skypass-aap1450","AAP1450",250000,

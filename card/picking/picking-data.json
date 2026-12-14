@@ -275,7 +275,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "해외겸용 AMEX 기준. 국내외 적립 대상 결제의 기본 마일리지만 계산합니다. 별도 선택 추가 적립은 미반영합니다."
+    "해외겸용 AMEX 기준. 국내외 적격 결제 기본 마일과 별도로 최대층에 지정 백화점·주유·커피·편의점 추가 마일을 반영합니다. 택시는 월 합계에서 구분할 수 없어 추가 적립에 포함하지 않습니다."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -291,8 +291,8 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 49,
    "discoveryRank": 3,
-   "verifiedOn": "2026-12-08",
-   "officialNote": "해외겸용 AMEX 기준. 국내외 적립 대상 결제의 기본 마일리지만 계산합니다. 별도 선택 추가 적립은 미반영합니다.",
+   "verifiedOn": "2026-12-15",
+   "officialNote": "해외겸용 AMEX 기준. 국내외 적격 결제 기본 마일과 별도로 최대층에 지정 백화점·주유·커피·편의점 추가 마일을 반영합니다. 택시는 월 합계에서 구분할 수 없어 추가 적립에 포함하지 않습니다.",
    "reviewOnly": false,
    "components": [
     {
@@ -312,55 +312,50 @@
    "benefitStatus": "verified_base",
    "condCats": {
     "dept": {
-     "rate": 2,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
-     "basis": "삼성카드 지정 특별적립 가맹점",
+     "basis": "기본 적립과 별도로 지정 특별적립 가맹점 이용 가정",
      "capAssumed": false,
      "group": "samsung-skypass",
+     "stacking": true,
      "groupCap": 20000
     },
     "fuel": {
-     "rate": 2,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
-     "basis": "삼성카드 지정 특별적립 가맹점",
+     "basis": "기본 적립과 별도로 지정 특별적립 가맹점 이용 가정",
      "capAssumed": false,
      "group": "samsung-skypass",
+     "stacking": true,
      "groupCap": 20000
     },
     "cafe": {
-     "rate": 2,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
-     "basis": "삼성카드 지정 특별적립 가맹점",
+     "basis": "기본 적립과 별도로 지정 특별적립 가맹점 이용 가정",
      "capAssumed": false,
      "group": "samsung-skypass",
+     "stacking": true,
      "groupCap": 20000
     },
     "cvs": {
-     "rate": 2,
+     "rate": 1,
      "cap": null,
      "assumedCap": null,
-     "basis": "삼성카드 지정 특별적립 가맹점",
+     "basis": "기본 적립과 별도로 지정 특별적립 가맹점 이용 가정",
      "capAssumed": false,
      "group": "samsung-skypass",
-     "groupCap": 20000
-    },
-    "general": {
-     "rate": 2,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "삼성카드 지정 특별적립 가맹점",
-     "capAssumed": false,
-     "group": "samsung-skypass",
+     "stacking": true,
      "groupCap": 20000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "지정 백화점·주유·커피·편의점·택시 1천원당 2마일 · 특별 월 2천 마일",
+   "conditionSummary": "무실적 · 기본 1천원당 1마일 · 지정 영역 추가 1마일(추가 월 2천 마일 공유, 택시 미산정)",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -368,17 +363,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 16800.0,
+    "conditionalMaxMonthly": 13800.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 1.1125827814569536,
-    "conditionSummary": "지정 백화점·주유·커피·편의점·택시 1천원당 2마일 · 특별 월 2천 마일",
-    "conditionGap": 5100.0
+    "conditionalRate": 0.9139072847682119,
+    "conditionSummary": "무실적 · 기본 1천원당 1마일 · 지정 영역 추가 1마일(추가 월 2천 마일 공유, 택시 미산정)",
+    "conditionGap": 2100.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 16800.0,
+   "conditionalMaxMonthly": 13800.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 1.1125827814569536,
-   "conditionGap": 5100.0
+   "conditionalRate": 0.9139072847682119,
+   "conditionGap": 2100.0
   },
   {
    "name": "신한카드 Air One",
@@ -4956,7 +4951,7 @@
    "name": "American Express The Platinum Card® Edition2",
    "issuer": "현대카드",
    "type": "premium",
-   "detailUrl": "https://www.hyundaicard.com/upload/card/Amex_The%20Platinum%20Ed2_2409.pdf#page=8",
+   "detailUrl": "https://www.hyundaicard.com/upload/card/AMEX%20Ed2_The%20Platinum_2505.pdf#page=3",
    "annualFee": 1000000,
    "feeText": "1,000,000원",
    "preMonth": 500000,
@@ -5072,7 +5067,7 @@
     }
    },
    "benefits": [
-    "The Platinum Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다."
+    "The Platinum Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 월 비교의 최대층에는 외화 직접 결제 해외 우대만 반영합니다. 국내 특급호텔·여행/항공·골프·면세와 바우처는 미산정합니다."
    ],
    "perfOut": [
     "국세·관세·지방세, 전기·도시가스·TV수신료, 아파트관리비, 4대보험, 등록금, 상품권·선불충전, 고속도로·고속버스, 무이자할부"
@@ -5092,133 +5087,33 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2664,
    "discoveryRank": 58,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-15",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "The Platinum Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 우대 영역은 기본 하한 1 MR만 보여주며 우대와 바우처는 별도입니다.",
+   "officialNote": "The Platinum Card Edition2. 직전 월 인정 50만원 이상 또는 최초 발급월과 다음 달, 건별 1천원당 1 MR을 소수점 반올림, 한도 없음. 카드사의 연회비 환불 정산에 쓰는 1 MR=10원은 비교 기준일 뿐 현금화가나 사용처별 가치가 아닙니다. 국세·공과금·관리비·전기·가스·교육비·4대보험·상품권·충전·통행료·하이패스·고속버스·카드사 할인·무이자할부 및 해외 수수료 제외. 월 비교의 최대층에는 외화 직접 결제 해외 우대만 반영합니다. 국내 특급호텔·여행/항공·골프·면세와 바우처는 미산정합니다.",
    "condCats": {
-    "telecom": {
-     "rate": 0.1,
-     "cap": null,
+    "overseas": {
+     "rate": 5.0,
+     "cap": 150000,
      "assumedCap": null,
+     "basis": "해외 가맹점 외화 직접 결제 가정 · 기본과 중복 없음 · 한도 이후 기본율",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 통신·인터넷",
      "group": null
     },
     "transit": {
-     "rate": 0.1,
+     "rate": 1.0,
      "cap": null,
      "assumedCap": null,
+     "basis": "적립 대상 시내버스·지하철 기본율 · 고속버스·하이패스 제외",
      "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 대중교통",
-     "group": null
-    },
-    "cafe": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 0.1,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 기본 MR 적격 매입 기타 일반결제",
-     "group": null
+     "group": null,
+     "unlimited": true
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [],
-   "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
+   "conditionSummary": "전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 5 MR(해외 영역 월 15,000 MR)",
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -5227,17 +5122,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
+    "conditionalMaxMonthly": 12300.0,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "통신·인터넷 0.1% · 대중교통 0.1% · 카페 0.1% 외 10개 업종 (조건 충족 시)",
-    "conditionGap": 0.0
+    "conditionalRate": 0.814569536423841,
+    "conditionSummary": "전월 50만원 · 기본 1천원당 1 MR · 적격 해외 외화 결제 5 MR(해외 영역 월 15,000 MR)",
+    "conditionGap": 600.0
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
+   "conditionalMaxMonthly": 12300.0,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
-   "conditionGap": 0.0
+   "conditionalRate": 0.814569536423841,
+   "conditionGap": 600.0
   },
   {
    "name": "JADE First",
@@ -11686,17 +11581,17 @@
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 15000.0,
+    "conditionalMaxMonthly": 15000.000000000002,
     "confirmedRate": 0.0,
     "conditionalRate": 0.9933774834437087,
     "conditionSummary": "버스·지하철 10%·대상 Pay/생활 5% · 전월 60만 가정 공유 1.5만",
-    "conditionGap": 15000.0
+    "conditionGap": 15000.000000000002
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 15000.0,
+   "conditionalMaxMonthly": 15000.000000000002,
    "confirmedRate": 0.0,
    "conditionalRate": 0.9933774834437087,
-   "conditionGap": 15000.0
+   "conditionGap": 15000.000000000002
   },
   {
    "discoveryRank": 48,
@@ -15125,17 +15020,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 12999.999999999998,
+    "conditionalMaxMonthly": 13000.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.8609271523178808,
     "conditionSummary": "등록 음식점·지정 배달앱·커피·멤버십 60% · 월 1.3만 공유",
-    "conditionGap": 12999.999999999998
+    "conditionGap": 13000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 12999.999999999998,
+   "conditionalMaxMonthly": 13000.0,
    "confirmedRate": 0.0,
    "conditionalRate": 0.8609271523178808,
-   "conditionGap": 12999.999999999998
+   "conditionGap": 13000.0
   },
   {
    "discoveryRank": 73,

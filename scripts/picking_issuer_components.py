@@ -203,7 +203,7 @@ ISSUER_COMPONENT_RULES = {
     SAMSUNG_MILEAGE: dict(
         issuer="삼성카드", url="https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452",
         fee=49000, previous=0, excluded=EXCLUDED_PUBLIC, knownTransit=False, state="verified_base",
-        note="해외겸용 AMEX 기준. 국내외 적립 대상 결제의 기본 마일리지만 계산합니다. 별도 선택 추가 적립은 미반영합니다.",
+        note="해외겸용 AMEX 기준. 국내외 적격 결제 기본 마일과 별도로 최대층에 지정 백화점·주유·커피·편의점 추가 마일을 반영합니다. 택시는 월 합계에서 구분할 수 없어 추가 적립에 포함하지 않습니다.",
         parts=[{"unit": 1000, "value": MILE_WON, "label": "국내외 기본 마일리지", "rounding": "estimate"}]),
     AIR_ONE: dict(
         issuer="신한카드", url="https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html",

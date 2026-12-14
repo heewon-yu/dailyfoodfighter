@@ -56,7 +56,7 @@
 | 삼성카드 | 삼성 iD SELECT ON 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1877) | 미착수 |
 | 삼성카드 | 삼성 iD SELECT UP 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1913) | 미착수 |
 | 삼성카드 | 삼성 iD SIMPLE 카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1767) | 미착수 |
-| 삼성카드 | 삼성카드 & MILEAGE PLATINUM (스카이패스) | [대조 출발점](https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452) | 미착수 |
+| 삼성카드 | 삼성카드 & MILEAGE PLATINUM (스카이패스) | [대조 출발점](https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452) | 공식 기본·추가 한도 부분 대조 · 택시 오분류 및 추가 한도 정정 |
 | 삼성카드 | 삼성카드 taptap O | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483) | 미착수 |
 | 삼성카드 | 카카오페이 신용카드 | [대조 출발점](https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1712) | 미착수 |
 | 신한카드 | 네이버페이 라인프렌즈 신한카드 | [대조 출발점](https://www.shinhancard.com/pconts/html/card/apply/credit/1196945_2207.html) | 신한 공식 2% 무한도 반영 · Npay 별도 0.5% 조건·기간 미확인 |
@@ -99,7 +99,7 @@
 | 하나카드 | 트래블로그 신용카드 | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16640) | 공식 모집 상품 혜택·한도 대조 · 하나Pay 최대 보강 |
 | 하나카드 | 트래블로그+(플러스) 신용카드 | [대조 출발점](https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18908) | 공식 모집 상품 혜택·한도 대조 · 하나Pay 최대 보강 |
 | 하나카드 | 하나 스카이패스 아멕스 플래티늄 카드 | [대조 출발점](https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912) | 공식 기본·특별 부분 대조 · 해외 무한도와 합산 올림 정정 |
-| 현대카드 | American Express The Platinum Card® Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/Amex_The%20Platinum%20Ed2_2409.pdf#page=8) | 미착수 |
+| 현대카드 | American Express The Platinum Card® Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/Amex_The%20Platinum%20Ed2_2409.pdf#page=8) | 공식 상품설명서 기본·한도 대조 · 해외 최대층 추가 |
 | 현대카드 | American Express® Gold Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX_Ed2_Gold_2603.pdf#page=5) | 공식 기본·영역별 MR 한도 부분 대조 · 해외 조건부 최대 보강 |
 | 현대카드 | American Express® Green Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3) | 공식 기본·영역별 MR 한도 부분 대조 · 해외 조건부 최대 보강 |
 | 현대카드 | Hyundai Mobility(모빌리티) Platinum | [대조 출발점](https://www.hyundaicard.com/docfiles/cms/bnft/bnftInfo/hyundaikia/MOBEN029200_02.html) | 미착수 |
@@ -347,3 +347,12 @@
 - 공개 16개 입력에는 국내 우대 4영역이나 해외 결제수단·통화 식별란이 없으므로, 우대는 해외 외화 직접 결제만 조건부 최대에 반영. 적격 시내버스·지하철은 기존 조건부 기본율 유지. 확정층·직접 계산기의 기존 건별 기본 적립은 유지. 1 MR=10원은 내부 비교 기준이며 연회비·바우처·신규 프로모션 제외. 공식 웹 상품 혜택표와 제외 목록을 봤으며 기존 PDF 원문은 이 회차에서 확인하지 못함. Platinum 별개 SKU는 이번 회차 제외.
 
 공식 자료 부분 대조 누적 **86/118장**, 금액 산식 수정 누적 **71장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-15 02:00 KST: 현대 Amex Platinum Edition2·삼성 & MILEAGE PLATINUM
+
+- [현대 AMPTE2 공식 상품](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMPTE2) · [상품설명서](https://www.hyundaicard.com/upload/card/AMEX%20Ed2_The%20Platinum_2505.pdf#page=3): 본인 Amex 100만원, 전월 50만원(최초 발급월과 다음 달 유예). 적격 1천원당 기본 1 MR 무한도, 해외와 국내 특급호텔·여행/항공·골프·면세 각 5 MR 및 각 월 15,000 MR(우대 이용액 300만원 상당), 초과는 기본만. 해외 원화·간편결제는 기본, 국내 우대는 원화 직접 결제. 공과금·관리비·상품권/충전·보험료·통행료·무이자 등은 제외. 매출전표 접수순과 건별 반올림은 월 비교에서 재현하지 않음. 해외 외화 직접 결제만 조건부 최대에 반영하고, 국내 우대 4영역·바우처는 월 입력에서 추정하지 않음. 기존 기본층 유지.
+- [삼성 AAP1452 공식 상품](https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452) · [공식 마일리지 비교](https://www.samsungcard.com/home/card/cardinfo/PGHPPMCCardCardinfoGlobalCardRecommendation001?site=QQMNMABRD): 해외겸용 AMEX 4.9만원(국내전용 4.7만원). 적격 국내외 1천원당 기본 1마일 무한도, 지정 업종에서 추가 1마일 통합 월 2천마일(추가분만 한도). 월 최대 모델은 기존 백화점·주유·커피·편의점 영역에 추가분을 한 번만 적용. 택시는 별도 입력이 없어 일반 소비 전체에 가산하던 처리를 제거. 추가 가맹점 세부 범위·매입 순서·정확한 건별 절사와 전체 제외 원문은 추가 확인이 필요하여 기존 기본층의 제외 정책을 유지. 발급 이벤트·라운지·등급 서비스는 미합산.
+
+공식 자료 부분 대조 누적 **88/118장**, 금액 산식 수정 누적 **73장**. 감사 브랜치 전용, 운영 미반영.
+
+검증: 계산기 생성, Python·Node 회귀(층별 10,738 시나리오와 카드사 383 단정), Chromium 375·1440px 통과. Jekyll은 사용 가능한 실행 파일이 없어 이 회차 미검증.

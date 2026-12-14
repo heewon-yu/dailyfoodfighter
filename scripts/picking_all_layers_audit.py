@@ -46,16 +46,19 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
-# Hyundai Amex Green/Gold: eligible foreign-currency spending replaces
+# Hyundai Amex Edition2: eligible foreign-currency spending replaces
 # rather than stacks, then the ordinary rate resumes above the overseas cap.
 for name, cap_spend, low, high, overflow in (
     ("American Express® Green Card Edition2", 1_000_000, 10_000, 20_000, 42_000),
     ("American Express® Gold Card Edition2", 1_500_000, 15_000, 45_000, 62_000),
+    ("American Express The Platinum Card® Edition2", 3_000_000, 30_000, 150_000, 152_000),
 ):
     check(name, {"overseas":cap_spend}, low, high)
     check(name, {"general":200_000, "overseas":3_000_000}, 32_000, overflow)
     check(name, {"general":200_000, "rent":200_000, "tax":50_000, "utility":20_000}, 2_000, 2_000)
     check(name, {"general":200_000, "transit":50_000}, 2_000, 2_500)
+
+check("American Express The Platinum Card® Edition2", {"overseas":3_500_000}, 35_000, 155_000)
 
 # The two separate Travlog SKUs share the same verified monthly earn table.
 for travel in ("트래블로그 신용카드", "트래블로그+(플러스) 신용카드"):
@@ -214,6 +217,8 @@ check("BeV V카드(스카이패스형)", {"general":150_000,"overseas":150_000,"
 check("BeV V카드(스카이패스형)", {"general":40_000_000,"overseas":10_000_000}, 300_000, 300_000)
 check("BeV V카드(스카이패스형)", {"transit":100_000,"tax":350_000,"utility":100_000}, 0, 0)
 check("삼성카드 & MILEAGE PLATINUM (스카이패스)", {"fuel":100_000,"cafe":100_000}, 2000, 4000)
+check("삼성카드 & MILEAGE PLATINUM (스카이패스)", {"fuel":1_500_000,"dept":1_500_000,"general":500_000,"tax":100_000}, 35_000, 55_000)
+check("삼성카드 & MILEAGE PLATINUM (스카이패스)", {"general":500_000,"overseas":500_000}, 10_000, 10_000)
 check("대한항공카드 060", {"overseas":3_000_000}, 30000, 50000)
 check("대한항공카드 120", {"overseas":100_000}, 1000, 2000)
 check("대한항공카드 the First Edition2", {"overseas":100_000,"dept":100_000}, 2000, 6000)
