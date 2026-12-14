@@ -1,12 +1,12 @@
 {
  "meta": {
-  "collectedAt": "2026-12-14T06:00:06+09:00",
-  "collectedAtLabel": "2026-12-14 06:00 KST",
+  "collectedAt": "2026-12-15T06:00:06+09:00",
+  "collectedAtLabel": "2026-12-15 06:00 KST",
   "method": "실제 Chrome(CDP/headed) · /en/locations/ 브랜드 디렉터리 · Select currency=KRW · Use Points 토글 판독",
   "currency": "KRW",
   "targetCount": 8,
-  "observedAt": "2026-12-14T06:00:06+09:00",
-  "observedAtLabel": "2026-12-14 06:00 KST",
+  "observedAt": "2026-12-15T06:00:06+09:00",
+  "observedAtLabel": "2026-12-15 06:00 KST",
   "observedScope": "브랜드 디렉터리 8페이지 자동 순회로 영업 중 119곳 전수 관측",
   "sources": [
    "https://www.hilton.com/en/locations/waldorf-astoria/ (1~3페이지)",
@@ -120,9 +120,9 @@
    "code": "SHAWAWA",
    "points": 90000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 487251,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 461085,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -132,9 +132,9 @@
    "code": "OSAWAWA",
    "points": 117000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 566219,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 566193,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -144,9 +144,9 @@
    "code": "SHAQTWA",
    "points": 80000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 440371,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 440360,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -156,9 +156,9 @@
    "code": "BJSWAWA",
    "points": 100000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 448118,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 422747,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -168,9 +168,9 @@
    "code": "XMNWAWA",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 313012,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 313005,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -178,11 +178,11 @@
    "name": "1 of 12",
    "brand": "wa",
    "code": "CTUWAWA",
-   "points": 46000,
+   "points": 49000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 233342,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 236210,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -192,9 +192,9 @@
    "code": "BKKWAWA",
    "points": 85000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 437709,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 451590,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -204,9 +204,9 @@
    "code": "KULWAWA",
    "points": 100000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 833292,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 771548,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -216,9 +216,9 @@
    "code": "MLEONWA",
    "points": 250000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 4183611,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 3408679,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -228,9 +228,9 @@
    "code": "MCTAHWA",
    "points": 90000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 373056,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 373021,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -240,9 +240,9 @@
    "code": "RKTWAWA",
    "points": 85000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 317316,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 317309,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -252,9 +252,9 @@
    "code": "DXBWAWA",
    "points": 100000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 403846,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 403850,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -262,11 +262,11 @@
    "name": "1 of 12",
    "brand": "wa",
    "code": "DXBPDWA",
-   "points": 100000,
+   "points": 91000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 323077,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 323069,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -274,11 +274,11 @@
    "name": "1 of 12",
    "brand": "wa",
    "code": "HELWCWA",
-   "points": 109000,
+   "points": 101000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 496985,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 496999,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -288,9 +288,9 @@
    "code": "DOHQTWA",
    "points": 80000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 414255,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 414139,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -298,11 +298,11 @@
    "name": "1 of 12",
    "brand": "wa",
    "code": "DOHNZWA",
-   "points": 67000,
+   "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 242639,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 236647,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -312,9 +312,9 @@
    "code": "KWIWAWA",
    "points": 95000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 587514,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 587659,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -324,9 +324,9 @@
    "code": "MSQWAWA",
    "points": 60000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 426240,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 426230,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -336,9 +336,9 @@
    "code": "JHMGWWA",
    "points": 130000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1122772,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1122745,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -346,11 +346,11 @@
    "name": "1 of 12",
    "brand": "wa",
    "code": "OGGHOWA",
-   "points": 614000,
+   "points": 624000,
    "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 2754448,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 2696048,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -360,9 +360,9 @@
    "code": "JRSWAWA",
    "points": 293000,
    "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 879656,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 879635,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -372,9 +372,9 @@
    "code": "BERWAWA",
    "points": 80000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 399158,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 371312,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -384,9 +384,9 @@
    "code": "JEDWAWA",
    "points": 106000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 401635,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 485346,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -396,9 +396,9 @@
    "code": "CAIWEWA",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 275455,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 275448,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -408,9 +408,9 @@
    "code": "AMSWAWA",
    "points": 150000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1039672,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1039686,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -420,9 +420,9 @@
    "code": "SEZPIWA",
    "points": 150000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1885108,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1770897,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -432,9 +432,9 @@
    "code": "ROMHIWA",
    "points": 105000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 467850,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 439870,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -444,9 +444,9 @@
    "code": "CDGTPWA",
    "points": 53000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 302325,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 285632,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -456,9 +456,9 @@
    "code": "SLCDMWA",
    "points": 110000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 796966,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 811858,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -468,9 +468,9 @@
    "code": "LAXWAWA",
    "points": 120000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1308585,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1308554,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -480,9 +480,9 @@
    "code": "LASWDWA",
    "points": 71000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 402787,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 402777,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -492,9 +492,9 @@
    "code": "SNAMOWA",
    "points": 95000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 946878,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 946855,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -504,9 +504,9 @@
    "code": "CHIWAWA",
    "points": 95000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 535019,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 535006,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -516,9 +516,9 @@
    "code": "RBARTWA",
    "points": 150000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 997598,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1003958,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -528,9 +528,9 @@
    "code": "NYCWAWA",
    "points": 357000,
    "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1371979,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1371947,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -540,9 +540,9 @@
    "code": "SJDWAWA",
    "points": 250000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 2533607,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 2654863,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -552,9 +552,9 @@
    "code": "DCAWAWA",
    "points": 110000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 752205,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 752187,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -564,9 +564,9 @@
    "code": "ATLWAWA",
    "points": 95000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 506546,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 506534,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -576,9 +576,9 @@
    "code": "MSYRHWA",
    "points": 55000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 259577,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 259570,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -588,9 +588,9 @@
    "code": "ORLBCWA",
    "points": 84000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 467744,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 467733,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -598,11 +598,11 @@
    "name": "1 of 8",
    "brand": "wa",
    "code": "CUNWAWA",
-   "points": 160000,
+   "points": 140000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 974688,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 896268,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -612,9 +612,9 @@
    "code": "LIRGUWA",
    "points": 120000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1287846,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1235493,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -624,9 +624,9 @@
    "code": "PTYTPWA",
    "points": 45000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 295982,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 295975,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -636,9 +636,9 @@
    "code": "SELCICI",
    "points": 80000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 419881,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 405080,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -648,9 +648,9 @@
    "code": "DLCZDCI",
    "points": 31000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 135807,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 135804,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -660,9 +660,9 @@
    "code": "SHEYACI",
    "points": 43000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 185124,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 190231,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -670,11 +670,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "SHAWSCI",
-   "points": 57000,
+   "points": 60000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 221569,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 220200,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -684,9 +684,9 @@
    "code": "OSACICI",
    "points": 95000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 460050,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 460039,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -694,11 +694,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "TSNTNCI",
-   "points": 35000,
+   "points": 33000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 177933,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 166699,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -708,9 +708,9 @@
    "code": "BJSCICI",
    "points": 52000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 267628,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 252472,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -720,9 +720,9 @@
    "code": "NGOCICI",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 460050,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 460039,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -732,9 +732,9 @@
    "code": "HGHFRCI",
    "points": 52000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 225290,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 225285,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -744,9 +744,9 @@
    "code": "HGHYFCI",
    "points": 73000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 317065,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 317057,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -756,9 +756,9 @@
    "code": "TYOCICI",
    "points": 130000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 559148,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 559121,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -768,9 +768,9 @@
    "code": "XMNCICI",
    "points": 59000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 282911,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 282904,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -780,9 +780,9 @@
    "code": "CANXWCI",
    "points": 60000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 284116,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 284109,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -792,9 +792,9 @@
    "code": "CKGCICI",
    "points": 43000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 215451,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 230820,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -804,9 +804,9 @@
    "code": "SZXCICI",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 375718,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 389587,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -816,9 +816,9 @@
    "code": "HKGHCCI",
    "points": 85000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 540859,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 569305,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -828,9 +828,9 @@
    "code": "MFMCSCI",
    "points": 43000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 198923,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 198919,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -840,9 +840,9 @@
    "code": "JZHCICI",
    "points": 56000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 270012,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 267052,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -852,9 +852,9 @@
    "code": "MNLMBCI",
    "points": 46000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 210935,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 186735,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -862,11 +862,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "SYXSACI",
-   "points": 40000,
+   "points": 44000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 151129,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 151126,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -876,9 +876,9 @@
    "code": "URCCICI",
    "points": 36000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 167855,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 158356,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -888,9 +888,9 @@
    "code": "AATCICI",
    "points": 184000,
    "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 486298,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 486286,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -898,11 +898,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "BKKRECI",
-   "points": 45000,
+   "points": 44000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 212948,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 211804,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -912,9 +912,9 @@
    "code": "BKKCICI",
    "points": 45000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 225794,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 225775,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -924,9 +924,9 @@
    "code": "USMKSCI",
    "points": 110000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1000472,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1000329,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -936,9 +936,9 @@
    "code": "SINCICI",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 381148,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 430269,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -948,9 +948,9 @@
    "code": "SINODCI",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 372076,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 405545,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -958,11 +958,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "BPNCICI",
-   "points": 53000,
+   "points": 55000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 265589,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 274919,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -972,9 +972,9 @@
    "code": "PNQCICI",
    "points": 39000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 177893,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 177690,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -982,11 +982,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "BLRKRCI",
-   "points": 37000,
+   "points": 38000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 151963,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 145709,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -996,9 +996,9 @@
    "code": "MLEHICI",
    "points": 180000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1503814,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1271699,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1008,9 +1008,9 @@
    "code": "DXBCDCI",
    "points": 58000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 216351,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 216346,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1020,9 +1020,9 @@
    "code": "AUHETCI",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 217795,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 230767,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1032,9 +1032,9 @@
    "code": "BAHFHCI",
    "points": 74000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 257789,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 257743,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1044,9 +1044,9 @@
    "code": "RUHSTCI",
    "points": 90000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 408759,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 409067,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1056,9 +1056,9 @@
    "code": "ISTHCCI",
    "points": 53000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 217066,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 217074,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1068,9 +1068,9 @@
    "code": "HAMSHCI",
    "points": 75000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 359879,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 365605,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1080,9 +1080,9 @@
    "code": "MAKCICI",
    "points": 84000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 262503,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 308635,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1090,11 +1090,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "ATHGRCI",
-   "points": 96000,
+   "points": 101000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 459282,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 459284,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1102,11 +1102,11 @@
    "name": "1 of 10",
    "brand": "co",
    "code": "LONCOCI",
-   "points": 121000,
+   "points": 125000,
    "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 450356,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 431196,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1116,9 +1116,9 @@
    "code": "DUBHCCI",
    "points": 64000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 364448,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 364466,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1128,8 +1128,8 @@
    "code": "OLBCLCI",
    "points": null,
    "rewardType": "SOLD_OUT",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST"
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST"
   },
   {
    "name": "1 of 12",
@@ -1137,9 +1137,9 @@
    "code": "LAXAVCI",
    "points": 94000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 461599,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 461588,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1149,9 +1149,9 @@
    "code": "LASCDCI",
    "points": 47000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 131106,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 131103,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1161,9 +1161,9 @@
    "code": "PPTBNCI",
    "points": 200000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1857509,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1847983,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1171,11 +1171,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "FAOAPCI",
-   "points": 59000,
+   "points": 64000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 289056,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 289062,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1185,9 +1185,9 @@
    "code": "RBACICI",
    "points": 62000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 277534,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 277488,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1197,9 +1197,9 @@
    "code": "INDCICI",
    "points": 58000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 276263,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 280745,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1209,9 +1209,9 @@
    "code": "NYCCICI",
    "points": 120000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 627111,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 627096,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1221,9 +1221,9 @@
    "code": "BNALECI",
    "points": 73000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 362859,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 362850,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1233,9 +1233,9 @@
    "code": "WASCICI",
    "points": 85000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 444754,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 445750,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1245,9 +1245,9 @@
    "code": "PVRPMCI",
    "points": 95000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 720289,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 720272,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1257,9 +1257,9 @@
    "code": "ORLCICI",
    "points": 105000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 573688,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 573675,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1267,11 +1267,11 @@
    "name": "1 of 12",
    "brand": "co",
    "code": "FLLCICI",
-   "points": 100000,
+   "points": 101000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 495925,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 491305,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1281,9 +1281,9 @@
    "code": "CUNCICI",
    "points": 135000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 808991,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 808972,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1293,9 +1293,9 @@
    "code": "ITMOLOL",
    "points": 140000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 849329,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 849296,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1305,9 +1305,9 @@
    "code": "TYOOLOL",
    "points": null,
    "rewardType": "NO_POINTS",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 741041,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 709876,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1317,9 +1317,9 @@
    "code": "DPSOLOL",
    "points": 95000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 767249,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 767217,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1327,11 +1327,11 @@
    "name": "1 of 12",
    "brand": "lx",
    "code": "BLROLOL",
-   "points": 42000,
+   "points": 41000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 182793,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 176062,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1341,9 +1341,9 @@
    "code": "AUHPTOL",
    "points": 70000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 288460,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 288466,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1353,9 +1353,9 @@
    "code": "DOHQKOL",
    "points": 150000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1124401,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1124082,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1365,9 +1365,9 @@
    "code": "DOHTPOL",
    "points": 47000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 214524,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 214466,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1377,9 +1377,9 @@
    "code": "DOHPAOL",
    "points": 140000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 650975,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 650787,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1389,9 +1389,9 @@
    "code": "HNLWIOL",
    "points": 100000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 700345,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 700328,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1399,11 +1399,11 @@
    "name": "1 of 12",
    "brand": "lx",
    "code": "OOLOLOL",
-   "points": 45000,
-   "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 199347,
+   "points": 43000,
+   "rewardType": "STANDARD",
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 199130,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1413,8 +1413,8 @@
    "code": "BJVLXOL",
    "points": null,
    "rewardType": "SOLD_OUT",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST"
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST"
   },
   {
    "name": "1 of 12",
@@ -1422,8 +1422,8 @@
    "code": "JTRBLOL",
    "points": null,
    "rewardType": "SOLD_OUT",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST"
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST"
   },
   {
    "name": "1 of 12",
@@ -1431,9 +1431,9 @@
    "code": "SEZITOL",
    "points": 120000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 693498,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 714074,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1443,9 +1443,9 @@
    "code": "PARETOL",
    "points": 120000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 765037,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 748346,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1455,9 +1455,9 @@
    "code": "SMOOLOL",
    "points": 105000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 840933,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 915072,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1467,9 +1467,9 @@
    "code": "LAXMCOL",
    "points": 90000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 389107,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 388051,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1479,9 +1479,9 @@
    "code": "LASCFOL",
    "points": 96000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 402323,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 402314,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1491,9 +1491,9 @@
    "code": "SANCNOL",
    "points": 446000,
    "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1019714,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1019690,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1503,9 +1503,9 @@
    "code": "SANRHOL",
    "points": 320000,
    "rewardType": "PREMIUM",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 926602,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 926580,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1515,9 +1515,9 @@
    "code": "PHXBMOL",
    "points": 90000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 599380,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 599366,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   },
@@ -1527,9 +1527,9 @@
    "code": "AXAZBOL",
    "points": 110000,
    "rewardType": "STANDARD",
-   "observedAt": "2026-12-14T06:00:06+09:00",
-   "observedAtLabel": "2026-12-14 06:00 KST",
-   "cashAmount": 1241112,
+   "observedAt": "2026-12-15T06:00:06+09:00",
+   "observedAtLabel": "2026-12-15 06:00 KST",
+   "cashAmount": 1260999,
    "cashCurrency": "KRW",
    "cashBasis": "디렉터리 최저 현금가(향후 30일, Honors 할인 등 최저 요금 · KRW 표시로 판독)"
   }
@@ -1542,9 +1542,9 @@
    "slug": "/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/",
    "points": 90000,
    "rewardType": "STANDARD",
-   "cashAmount": 487251,
+   "cashAmount": 461085,
    "cashCurrency": "KRW",
-   "cashText": "₩487,251"
+   "cashText": "₩461,085"
   },
   {
    "code": "OSAWAWA",
@@ -1553,9 +1553,9 @@
    "slug": "/en/hotels/osawawa-waldorf-astoria-osaka/",
    "points": 117000,
    "rewardType": "STANDARD",
-   "cashAmount": 566219,
+   "cashAmount": 566193,
    "cashCurrency": "KRW",
-   "cashText": "₩566,219"
+   "cashText": "₩566,193"
   },
   {
    "code": "SHAQTWA",
@@ -1564,9 +1564,9 @@
    "slug": "/en/hotels/shaqtwa-waldorf-astoria-shanghai-qiantan/",
    "points": 80000,
    "rewardType": "STANDARD",
-   "cashAmount": 440371,
+   "cashAmount": 440360,
    "cashCurrency": "KRW",
-   "cashText": "₩440,371"
+   "cashText": "₩440,360"
   },
   {
    "code": "BJSWAWA",
@@ -1575,9 +1575,9 @@
    "slug": "/en/hotels/bjswawa-waldorf-astoria-beijing/",
    "points": 100000,
    "rewardType": "STANDARD",
-   "cashAmount": 448118,
+   "cashAmount": 422747,
    "cashCurrency": "KRW",
-   "cashText": "₩448,118"
+   "cashText": "₩422,747"
   },
   {
    "code": "XMNWAWA",
@@ -1586,20 +1586,20 @@
    "slug": "/en/hotels/xmnwawa-waldorf-astoria-xiamen/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 313012,
+   "cashAmount": 313005,
    "cashCurrency": "KRW",
-   "cashText": "₩313,012"
+   "cashText": "₩313,005"
   },
   {
    "code": "CTUWAWA",
    "name": "1 of 12",
    "brand": "wa",
    "slug": "/en/hotels/ctuwawa-waldorf-astoria-chengdu/",
-   "points": 46000,
+   "points": 49000,
    "rewardType": "STANDARD",
-   "cashAmount": 233342,
+   "cashAmount": 236210,
    "cashCurrency": "KRW",
-   "cashText": "₩233,342"
+   "cashText": "₩236,210"
   },
   {
    "code": "BKKWAWA",
@@ -1608,9 +1608,9 @@
    "slug": "/en/hotels/bkkwawa-waldorf-astoria-bangkok/",
    "points": 85000,
    "rewardType": "STANDARD",
-   "cashAmount": 437709,
+   "cashAmount": 451590,
    "cashCurrency": "KRW",
-   "cashText": "₩437,709"
+   "cashText": "₩451,590"
   },
   {
    "code": "KULWAWA",
@@ -1619,9 +1619,9 @@
    "slug": "/en/hotels/kulwawa-waldorf-astoria-kuala-lumpur/",
    "points": 100000,
    "rewardType": "STANDARD",
-   "cashAmount": 833292,
+   "cashAmount": 771548,
    "cashCurrency": "KRW",
-   "cashText": "₩833,292"
+   "cashText": "₩771,548"
   },
   {
    "code": "MLEONWA",
@@ -1630,9 +1630,9 @@
    "slug": "/en/hotels/mleonwa-waldorf-astoria-maldives-ithaafushi/",
    "points": 250000,
    "rewardType": "STANDARD",
-   "cashAmount": 4183611,
+   "cashAmount": 3408679,
    "cashCurrency": "KRW",
-   "cashText": "₩4,183,611"
+   "cashText": "₩3,408,679"
   },
   {
    "code": "MCTAHWA",
@@ -1641,9 +1641,9 @@
    "slug": "/en/hotels/mctahwa-al-husn-hotel-muscat/",
    "points": 90000,
    "rewardType": "STANDARD",
-   "cashAmount": 373056,
+   "cashAmount": 373021,
    "cashCurrency": "KRW",
-   "cashText": "₩373,056"
+   "cashText": "₩373,021"
   },
   {
    "code": "RKTWAWA",
@@ -1652,9 +1652,9 @@
    "slug": "/en/hotels/rktwawa-waldorf-astoria-ras-al-khaimah/",
    "points": 85000,
    "rewardType": "STANDARD",
-   "cashAmount": 317316,
+   "cashAmount": 317309,
    "cashCurrency": "KRW",
-   "cashText": "₩317,316"
+   "cashText": "₩317,309"
   },
   {
    "code": "DXBWAWA",
@@ -1663,31 +1663,31 @@
    "slug": "/en/hotels/dxbwawa-waldorf-astoria-dubai-international-financial-centre/",
    "points": 100000,
    "rewardType": "STANDARD",
-   "cashAmount": 403846,
+   "cashAmount": 403850,
    "cashCurrency": "KRW",
-   "cashText": "₩403,846"
+   "cashText": "₩403,850"
   },
   {
    "code": "DXBPDWA",
    "name": "1 of 12",
    "brand": "wa",
    "slug": "/en/hotels/dxbpdwa-waldorf-astoria-dubai-palm-jumeirah/",
-   "points": 100000,
+   "points": 91000,
    "rewardType": "STANDARD",
-   "cashAmount": 323077,
+   "cashAmount": 323069,
    "cashCurrency": "KRW",
-   "cashText": "₩323,077"
+   "cashText": "₩323,069"
   },
   {
    "code": "HELWCWA",
    "name": "1 of 12",
    "brand": "wa",
    "slug": "/en/hotels/helwcwa-waldorf-astoria-helsinki/",
-   "points": 109000,
+   "points": 101000,
    "rewardType": "STANDARD",
-   "cashAmount": 496985,
+   "cashAmount": 496999,
    "cashCurrency": "KRW",
-   "cashText": "₩496,985"
+   "cashText": "₩496,999"
   },
   {
    "code": "DOHQTWA",
@@ -1696,20 +1696,20 @@
    "slug": "/en/hotels/dohqtwa-waldorf-astoria-doha-lusail/",
    "points": 80000,
    "rewardType": "STANDARD",
-   "cashAmount": 414255,
+   "cashAmount": 414139,
    "cashCurrency": "KRW",
-   "cashText": "₩414,255"
+   "cashText": "₩414,139"
   },
   {
    "code": "DOHNZWA",
    "name": "1 of 12",
    "brand": "wa",
    "slug": "/en/hotels/dohnzwa-waldorf-astoria-doha-west-bay/",
-   "points": 67000,
+   "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 242639,
+   "cashAmount": 236647,
    "cashCurrency": "KRW",
-   "cashText": "₩242,639"
+   "cashText": "₩236,647"
   },
   {
    "code": "KWIWAWA",
@@ -1718,9 +1718,9 @@
    "slug": "/en/hotels/kwiwawa-waldorf-astoria-kuwait/",
    "points": 95000,
    "rewardType": "STANDARD",
-   "cashAmount": 587514,
+   "cashAmount": 587659,
    "cashCurrency": "KRW",
-   "cashText": "₩587,514"
+   "cashText": "₩587,659"
   },
   {
    "code": "MSQWAWA",
@@ -1729,9 +1729,9 @@
    "slug": "/en/hotels/msqwawa-waldorf-astoria-minsk/",
    "points": 60000,
    "rewardType": "STANDARD",
-   "cashAmount": 426240,
+   "cashAmount": 426230,
    "cashCurrency": "KRW",
-   "cashText": "₩426,240"
+   "cashText": "₩426,230"
   },
   {
    "code": "JHMGWWA",
@@ -1740,20 +1740,20 @@
    "slug": "/en/hotels/jhmgwwa-grand-wailea/",
    "points": 130000,
    "rewardType": "STANDARD",
-   "cashAmount": 1122772,
+   "cashAmount": 1122745,
    "cashCurrency": "KRW",
-   "cashText": "₩1,122,772"
+   "cashText": "₩1,122,745"
   },
   {
    "code": "OGGHOWA",
    "name": "1 of 12",
    "brand": "wa",
    "slug": "/en/hotels/ogghowa-ho-olei-at-grand-wailea/",
-   "points": 614000,
+   "points": 624000,
    "rewardType": "PREMIUM",
-   "cashAmount": 2754448,
+   "cashAmount": 2696048,
    "cashCurrency": "KRW",
-   "cashText": "₩2,754,448"
+   "cashText": "₩2,696,048"
   },
   {
    "code": "JRSWAWA",
@@ -1762,9 +1762,9 @@
    "slug": "/en/hotels/jrswawa-waldorf-astoria-jerusalem/",
    "points": 293000,
    "rewardType": "PREMIUM",
-   "cashAmount": 879656,
+   "cashAmount": 879635,
    "cashCurrency": "KRW",
-   "cashText": "₩879,656"
+   "cashText": "₩879,635"
   },
   {
    "code": "BERWAWA",
@@ -1773,9 +1773,9 @@
    "slug": "/en/hotels/berwawa-waldorf-astoria-berlin/",
    "points": 80000,
    "rewardType": "STANDARD",
-   "cashAmount": 399158,
+   "cashAmount": 371312,
    "cashCurrency": "KRW",
-   "cashText": "₩399,158"
+   "cashText": "₩371,312"
   },
   {
    "code": "JEDWAWA",
@@ -1784,9 +1784,9 @@
    "slug": "/en/hotels/jedwawa-waldorf-astoria-jeddah-qasr-al-sharq/",
    "points": 106000,
    "rewardType": "STANDARD",
-   "cashAmount": 401635,
+   "cashAmount": 485346,
    "cashCurrency": "KRW",
-   "cashText": "₩401,635"
+   "cashText": "₩485,346"
   },
   {
    "code": "CAIWEWA",
@@ -1795,9 +1795,9 @@
    "slug": "/en/hotels/caiwewa-waldorf-astoria-cairo-heliopolis/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 275455,
+   "cashAmount": 275448,
    "cashCurrency": "KRW",
-   "cashText": "₩275,455"
+   "cashText": "₩275,448"
   },
   {
    "code": "AMSWAWA",
@@ -1806,9 +1806,9 @@
    "slug": "/en/hotels/amswawa-waldorf-astoria-amsterdam/",
    "points": 150000,
    "rewardType": "STANDARD",
-   "cashAmount": 1039672,
+   "cashAmount": 1039686,
    "cashCurrency": "KRW",
-   "cashText": "₩1,039,672"
+   "cashText": "₩1,039,686"
   },
   {
    "code": "SEZPIWA",
@@ -1817,9 +1817,9 @@
    "slug": "/en/hotels/sezpiwa-waldorf-astoria-seychelles-platte-island/",
    "points": 150000,
    "rewardType": "STANDARD",
-   "cashAmount": 1885108,
+   "cashAmount": 1770897,
    "cashCurrency": "KRW",
-   "cashText": "₩1,885,108"
+   "cashText": "₩1,770,897"
   },
   {
    "code": "LONENWA",
@@ -1839,9 +1839,9 @@
    "slug": "/en/hotels/romhiwa-rome-cavalieri/",
    "points": 105000,
    "rewardType": "STANDARD",
-   "cashAmount": 467850,
+   "cashAmount": 439870,
    "cashCurrency": "KRW",
-   "cashText": "₩467,850"
+   "cashText": "₩439,870"
   },
   {
    "code": "CDGTPWA",
@@ -1850,9 +1850,9 @@
    "slug": "/en/hotels/cdgtpwa-waldorf-astoria-versailles-trianon-palace/",
    "points": 53000,
    "rewardType": "STANDARD",
-   "cashAmount": 302325,
+   "cashAmount": 285632,
    "cashCurrency": "KRW",
-   "cashText": "₩302,325"
+   "cashText": "₩285,632"
   },
   {
    "code": "SLCDMWA",
@@ -1861,9 +1861,9 @@
    "slug": "/en/hotels/slcdmwa-waldorf-astoria-park-city/",
    "points": 110000,
    "rewardType": "STANDARD",
-   "cashAmount": 796966,
+   "cashAmount": 811858,
    "cashCurrency": "KRW",
-   "cashText": "₩796,966"
+   "cashText": "₩811,858"
   },
   {
    "code": "LAXWAWA",
@@ -1872,9 +1872,9 @@
    "slug": "/en/hotels/laxwawa-waldorf-astoria-beverly-hills/",
    "points": 120000,
    "rewardType": "STANDARD",
-   "cashAmount": 1308585,
+   "cashAmount": 1308554,
    "cashCurrency": "KRW",
-   "cashText": "₩1,308,585"
+   "cashText": "₩1,308,554"
   },
   {
    "code": "LASWDWA",
@@ -1883,9 +1883,9 @@
    "slug": "/en/hotels/laswdwa-waldorf-astoria-las-vegas/",
    "points": 71000,
    "rewardType": "STANDARD",
-   "cashAmount": 402787,
+   "cashAmount": 402777,
    "cashCurrency": "KRW",
-   "cashText": "₩402,787"
+   "cashText": "₩402,777"
   },
   {
    "code": "SNAMOWA",
@@ -1894,9 +1894,9 @@
    "slug": "/en/hotels/snamowa-waldorf-astoria-monarch-beach/",
    "points": 95000,
    "rewardType": "STANDARD",
-   "cashAmount": 946878,
+   "cashAmount": 946855,
    "cashCurrency": "KRW",
-   "cashText": "₩946,878"
+   "cashText": "₩946,855"
   },
   {
    "code": "CHIWAWA",
@@ -1905,9 +1905,9 @@
    "slug": "/en/hotels/chiwawa-waldorf-astoria-chicago/",
    "points": 95000,
    "rewardType": "STANDARD",
-   "cashAmount": 535019,
+   "cashAmount": 535006,
    "cashCurrency": "KRW",
-   "cashText": "₩535,019"
+   "cashText": "₩535,006"
   },
   {
    "code": "RBARTWA",
@@ -1916,9 +1916,9 @@
    "slug": "/en/hotels/rbartwa-waldorf-astoria-rabat-sale/",
    "points": 150000,
    "rewardType": "STANDARD",
-   "cashAmount": 997598,
+   "cashAmount": 1003958,
    "cashCurrency": "KRW",
-   "cashText": "₩997,598"
+   "cashText": "₩1,003,958"
   },
   {
    "code": "NYCWAWA",
@@ -1927,9 +1927,9 @@
    "slug": "/en/hotels/nycwawa-waldorf-astoria-new-york/",
    "points": 357000,
    "rewardType": "PREMIUM",
-   "cashAmount": 1371979,
+   "cashAmount": 1371947,
    "cashCurrency": "KRW",
-   "cashText": "₩1,371,979"
+   "cashText": "₩1,371,947"
   },
   {
    "code": "SJDWAWA",
@@ -1938,9 +1938,9 @@
    "slug": "/en/hotels/sjdwawa-waldorf-astoria-los-cabos-pedregal/",
    "points": 250000,
    "rewardType": "STANDARD",
-   "cashAmount": 2533607,
+   "cashAmount": 2654863,
    "cashCurrency": "KRW",
-   "cashText": "₩2,533,607"
+   "cashText": "₩2,654,863"
   },
   {
    "code": "DCAWAWA",
@@ -1949,9 +1949,9 @@
    "slug": "/en/hotels/dcawawa-waldorf-astoria-washington-dc/",
    "points": 110000,
    "rewardType": "STANDARD",
-   "cashAmount": 752205,
+   "cashAmount": 752187,
    "cashCurrency": "KRW",
-   "cashText": "₩752,205"
+   "cashText": "₩752,187"
   },
   {
    "code": "ATLWAWA",
@@ -1960,9 +1960,9 @@
    "slug": "/en/hotels/atlwawa-waldorf-astoria-atlanta-buckhead/",
    "points": 95000,
    "rewardType": "STANDARD",
-   "cashAmount": 506546,
+   "cashAmount": 506534,
    "cashCurrency": "KRW",
-   "cashText": "₩506,546"
+   "cashText": "₩506,534"
   },
   {
    "code": "MSYRHWA",
@@ -1971,9 +1971,9 @@
    "slug": "/en/hotels/msyrhwa-the-roosevelt-new-orleans/",
    "points": 55000,
    "rewardType": "STANDARD",
-   "cashAmount": 259577,
+   "cashAmount": 259570,
    "cashCurrency": "KRW",
-   "cashText": "₩259,577"
+   "cashText": "₩259,570"
   },
   {
    "code": "ORLBCWA",
@@ -1982,20 +1982,20 @@
    "slug": "/en/hotels/orlbcwa-waldorf-astoria-orlando/",
    "points": 84000,
    "rewardType": "STANDARD",
-   "cashAmount": 467744,
+   "cashAmount": 467733,
    "cashCurrency": "KRW",
-   "cashText": "₩467,744"
+   "cashText": "₩467,733"
   },
   {
    "code": "CUNWAWA",
    "name": "1 of 8",
    "brand": "wa",
    "slug": "/en/hotels/cunwawa-waldorf-astoria-riviera-maya/",
-   "points": 160000,
+   "points": 140000,
    "rewardType": "STANDARD",
-   "cashAmount": 974688,
+   "cashAmount": 896268,
    "cashCurrency": "KRW",
-   "cashText": "₩974,688"
+   "cashText": "₩896,268"
   },
   {
    "code": "LIRGUWA",
@@ -2004,9 +2004,9 @@
    "slug": "/en/hotels/lirguwa-waldorf-astoria-costa-rica-punta-cacique/",
    "points": 120000,
    "rewardType": "STANDARD",
-   "cashAmount": 1287846,
+   "cashAmount": 1235493,
    "cashCurrency": "KRW",
-   "cashText": "₩1,287,846"
+   "cashText": "₩1,235,493"
   },
   {
    "code": "LIRRSWA",
@@ -2015,9 +2015,9 @@
    "slug": "/en/hotels/lirrswa-waldorf-astoria-residences-costa-rica-punta-cacique/",
    "points": 1183000,
    "rewardType": "PREMIUM",
-   "cashAmount": 6250295,
+   "cashAmount": 6250145,
    "cashCurrency": "KRW",
-   "cashText": "₩6,250,295"
+   "cashText": "₩6,250,145"
   },
   {
    "code": "PTYTPWA",
@@ -2026,9 +2026,9 @@
    "slug": "/en/hotels/ptytpwa-waldorf-astoria-panama/",
    "points": 45000,
    "rewardType": "STANDARD",
-   "cashAmount": 295982,
+   "cashAmount": 295975,
    "cashCurrency": "KRW",
-   "cashText": "₩295,982"
+   "cashText": "₩295,975"
   },
   {
    "code": "SELCICI",
@@ -2037,9 +2037,9 @@
    "slug": "/en/hotels/selcici-conrad-seoul/",
    "points": 80000,
    "rewardType": "STANDARD",
-   "cashAmount": 419881,
+   "cashAmount": 405080,
    "cashCurrency": "KRW",
-   "cashText": "₩419,881"
+   "cashText": "₩405,080"
   },
   {
    "code": "DLCZDCI",
@@ -2048,9 +2048,9 @@
    "slug": "/en/hotels/dlczdci-conrad-dalian/",
    "points": 31000,
    "rewardType": "STANDARD",
-   "cashAmount": 135807,
+   "cashAmount": 135804,
    "cashCurrency": "KRW",
-   "cashText": "₩135,807"
+   "cashText": "₩135,804"
   },
   {
    "code": "SHEYACI",
@@ -2059,20 +2059,20 @@
    "slug": "/en/hotels/sheyaci-conrad-shenyang/",
    "points": 43000,
    "rewardType": "STANDARD",
-   "cashAmount": 185124,
+   "cashAmount": 190231,
    "cashCurrency": "KRW",
-   "cashText": "₩185,124"
+   "cashText": "₩190,231"
   },
   {
    "code": "SHAWSCI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/shawsci-conrad-shanghai/",
-   "points": 57000,
+   "points": 60000,
    "rewardType": "STANDARD",
-   "cashAmount": 221569,
+   "cashAmount": 220200,
    "cashCurrency": "KRW",
-   "cashText": "₩221,569"
+   "cashText": "₩220,200"
   },
   {
    "code": "OSACICI",
@@ -2081,20 +2081,20 @@
    "slug": "/en/hotels/osacici-conrad-osaka/",
    "points": 95000,
    "rewardType": "STANDARD",
-   "cashAmount": 460050,
+   "cashAmount": 460039,
    "cashCurrency": "KRW",
-   "cashText": "₩460,050"
+   "cashText": "₩460,039"
   },
   {
    "code": "TSNTNCI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/tsntnci-conrad-tianjin/",
-   "points": 35000,
+   "points": 33000,
    "rewardType": "STANDARD",
-   "cashAmount": 177933,
+   "cashAmount": 166699,
    "cashCurrency": "KRW",
-   "cashText": "₩177,933"
+   "cashText": "₩166,699"
   },
   {
    "code": "SHACACI",
@@ -2114,9 +2114,9 @@
    "slug": "/en/hotels/bjscici-conrad-beijing/",
    "points": 52000,
    "rewardType": "STANDARD",
-   "cashAmount": 267628,
+   "cashAmount": 252472,
    "cashCurrency": "KRW",
-   "cashText": "₩267,628"
+   "cashText": "₩252,472"
   },
   {
    "code": "NGOCICI",
@@ -2125,9 +2125,9 @@
    "slug": "/en/hotels/ngocici-conrad-nagoya/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 460050,
+   "cashAmount": 460039,
    "cashCurrency": "KRW",
-   "cashText": "₩460,050"
+   "cashText": "₩460,039"
   },
   {
    "code": "HGHFRCI",
@@ -2136,9 +2136,9 @@
    "slug": "/en/hotels/hghfrci-conrad-hangzhou/",
    "points": 52000,
    "rewardType": "STANDARD",
-   "cashAmount": 225290,
+   "cashAmount": 225285,
    "cashCurrency": "KRW",
-   "cashText": "₩225,290"
+   "cashText": "₩225,285"
   },
   {
    "code": "HGHYFCI",
@@ -2147,9 +2147,9 @@
    "slug": "/en/hotels/hghyfci-conrad-hangzhou-tonglu/",
    "points": 73000,
    "rewardType": "STANDARD",
-   "cashAmount": 317065,
+   "cashAmount": 317057,
    "cashCurrency": "KRW",
-   "cashText": "₩317,065"
+   "cashText": "₩317,057"
   },
   {
    "code": "TYOCICI",
@@ -2158,9 +2158,9 @@
    "slug": "/en/hotels/tyocici-conrad-tokyo/",
    "points": 130000,
    "rewardType": "STANDARD",
-   "cashAmount": 559148,
+   "cashAmount": 559121,
    "cashCurrency": "KRW",
-   "cashText": "₩559,148"
+   "cashText": "₩559,121"
   },
   {
    "code": "XMNCICI",
@@ -2169,9 +2169,9 @@
    "slug": "/en/hotels/xmncici-conrad-xiamen/",
    "points": 59000,
    "rewardType": "STANDARD",
-   "cashAmount": 282911,
+   "cashAmount": 282904,
    "cashCurrency": "KRW",
-   "cashText": "₩282,911"
+   "cashText": "₩282,904"
   },
   {
    "code": "CANXWCI",
@@ -2180,9 +2180,9 @@
    "slug": "/en/hotels/canxwci-conrad-guangzhou/",
    "points": 60000,
    "rewardType": "STANDARD",
-   "cashAmount": 284116,
+   "cashAmount": 284109,
    "cashCurrency": "KRW",
-   "cashText": "₩284,116"
+   "cashText": "₩284,109"
   },
   {
    "code": "CKGCICI",
@@ -2191,9 +2191,9 @@
    "slug": "/en/hotels/ckgcici-conrad-chongqing/",
    "points": 43000,
    "rewardType": "STANDARD",
-   "cashAmount": 215451,
+   "cashAmount": 230820,
    "cashCurrency": "KRW",
-   "cashText": "₩215,451"
+   "cashText": "₩230,820"
   },
   {
    "code": "SZXCICI",
@@ -2202,9 +2202,9 @@
    "slug": "/en/hotels/szxcici-conrad-shenzhen/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 375718,
+   "cashAmount": 389587,
    "cashCurrency": "KRW",
-   "cashText": "₩375,718"
+   "cashText": "₩389,587"
   },
   {
    "code": "HKGHCCI",
@@ -2213,9 +2213,9 @@
    "slug": "/en/hotels/hkghcci-conrad-hong-kong/",
    "points": 85000,
    "rewardType": "STANDARD",
-   "cashAmount": 540859,
+   "cashAmount": 569305,
    "cashCurrency": "KRW",
-   "cashText": "₩540,859"
+   "cashText": "₩569,305"
   },
   {
    "code": "MFMCSCI",
@@ -2224,9 +2224,9 @@
    "slug": "/en/hotels/mfmcsci-conrad-macao/",
    "points": 43000,
    "rewardType": "STANDARD",
-   "cashAmount": 198923,
+   "cashAmount": 198919,
    "cashCurrency": "KRW",
-   "cashText": "₩198,923"
+   "cashText": "₩198,919"
   },
   {
    "code": "JZHCICI",
@@ -2235,9 +2235,9 @@
    "slug": "/en/hotels/jzhcici-conrad-jiuzhaigou/",
    "points": 56000,
    "rewardType": "STANDARD",
-   "cashAmount": 270012,
+   "cashAmount": 267052,
    "cashCurrency": "KRW",
-   "cashText": "₩270,012"
+   "cashText": "₩267,052"
   },
   {
    "code": "MNLMBCI",
@@ -2246,20 +2246,20 @@
    "slug": "/en/hotels/mnlmbci-conrad-manila/",
    "points": 46000,
    "rewardType": "STANDARD",
-   "cashAmount": 210935,
+   "cashAmount": 186735,
    "cashCurrency": "KRW",
-   "cashText": "₩210,935"
+   "cashText": "₩186,735"
   },
   {
    "code": "SYXSACI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/syxsaci-sunshine-yi-hotel-haitang-bay-sanya/",
-   "points": 40000,
+   "points": 44000,
    "rewardType": "STANDARD",
-   "cashAmount": 151129,
+   "cashAmount": 151126,
    "cashCurrency": "KRW",
-   "cashText": "₩151,129"
+   "cashText": "₩151,126"
   },
   {
    "code": "URCCICI",
@@ -2268,9 +2268,9 @@
    "slug": "/en/hotels/urccici-conrad-urumqi/",
    "points": 36000,
    "rewardType": "STANDARD",
-   "cashAmount": 167855,
+   "cashAmount": 158356,
    "cashCurrency": "KRW",
-   "cashText": "₩167,855"
+   "cashText": "₩158,356"
   },
   {
    "code": "AATCICI",
@@ -2279,9 +2279,9 @@
    "slug": "/en/hotels/aatcici-conrad-altay-hemu/",
    "points": 184000,
    "rewardType": "PREMIUM",
-   "cashAmount": 486298,
+   "cashAmount": 486286,
    "cashCurrency": "KRW",
-   "cashText": "₩486,298"
+   "cashText": "₩486,286"
   },
   {
    "code": "BKKQPCI",
@@ -2299,11 +2299,11 @@
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/bkkreci-conrad-bangkok-residences/",
-   "points": 45000,
+   "points": 44000,
    "rewardType": "STANDARD",
-   "cashAmount": 212948,
+   "cashAmount": 211804,
    "cashCurrency": "KRW",
-   "cashText": "₩212,948"
+   "cashText": "₩211,804"
   },
   {
    "code": "BKKCICI",
@@ -2312,9 +2312,9 @@
    "slug": "/en/hotels/bkkcici-conrad-bangkok/",
    "points": 45000,
    "rewardType": "STANDARD",
-   "cashAmount": 225794,
+   "cashAmount": 225775,
    "cashCurrency": "KRW",
-   "cashText": "₩225,794"
+   "cashText": "₩225,775"
   },
   {
    "code": "USMKSCI",
@@ -2323,9 +2323,9 @@
    "slug": "/en/hotels/usmksci-conrad-koh-samui/",
    "points": 110000,
    "rewardType": "STANDARD",
-   "cashAmount": 1000472,
+   "cashAmount": 1000329,
    "cashCurrency": "KRW",
-   "cashText": "₩1,000,472"
+   "cashText": "₩1,000,329"
   },
   {
    "code": "KULSKCI",
@@ -2345,9 +2345,9 @@
    "slug": "/en/hotels/sincici-conrad-singapore-marina-bay/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 381148,
+   "cashAmount": 430269,
    "cashCurrency": "KRW",
-   "cashText": "₩381,148"
+   "cashText": "₩430,269"
   },
   {
    "code": "SINODCI",
@@ -2356,20 +2356,20 @@
    "slug": "/en/hotels/sinodci-conrad-singapore-orchard/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 372076,
+   "cashAmount": 405545,
    "cashCurrency": "KRW",
-   "cashText": "₩372,076"
+   "cashText": "₩405,545"
   },
   {
    "code": "BPNCICI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/bpncici-conrad-bali/",
-   "points": 53000,
+   "points": 55000,
    "rewardType": "STANDARD",
-   "cashAmount": 265589,
+   "cashAmount": 274919,
    "cashCurrency": "KRW",
-   "cashText": "₩265,589"
+   "cashText": "₩274,919"
   },
   {
    "code": "PNQCICI",
@@ -2378,20 +2378,20 @@
    "slug": "/en/hotels/pnqcici-conrad-pune/",
    "points": 39000,
    "rewardType": "STANDARD",
-   "cashAmount": 177893,
+   "cashAmount": 177690,
    "cashCurrency": "KRW",
-   "cashText": "₩177,893"
+   "cashText": "₩177,690"
   },
   {
    "code": "BLRKRCI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/blrkrci-conrad-bengaluru/",
-   "points": 37000,
+   "points": 38000,
    "rewardType": "STANDARD",
-   "cashAmount": 151963,
+   "cashAmount": 145709,
    "cashCurrency": "KRW",
-   "cashText": "₩151,963"
+   "cashText": "₩145,709"
   },
   {
    "code": "MLEHICI",
@@ -2400,9 +2400,9 @@
    "slug": "/en/hotels/mlehici-conrad-maldives-rangali-island/",
    "points": 180000,
    "rewardType": "STANDARD",
-   "cashAmount": 1503814,
+   "cashAmount": 1271699,
    "cashCurrency": "KRW",
-   "cashText": "₩1,503,814"
+   "cashText": "₩1,271,699"
   },
   {
    "code": "DXBCDCI",
@@ -2411,9 +2411,9 @@
    "slug": "/en/hotels/dxbcdci-conrad-dubai/",
    "points": 58000,
    "rewardType": "STANDARD",
-   "cashAmount": 216351,
+   "cashAmount": 216346,
    "cashCurrency": "KRW",
-   "cashText": "₩216,351"
+   "cashText": "₩216,346"
   },
   {
    "code": "AUHETCI",
@@ -2422,9 +2422,9 @@
    "slug": "/en/hotels/auhetci-conrad-abu-dhabi-etihad-towers/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 217795,
+   "cashAmount": 230767,
    "cashCurrency": "KRW",
-   "cashText": "₩217,795"
+   "cashText": "₩230,767"
   },
   {
    "code": "BAHFHCI",
@@ -2433,9 +2433,9 @@
    "slug": "/en/hotels/bahfhci-conrad-bahrain-financial-harbour/",
    "points": 74000,
    "rewardType": "STANDARD",
-   "cashAmount": 257789,
+   "cashAmount": 257743,
    "cashCurrency": "KRW",
-   "cashText": "₩257,789"
+   "cashText": "₩257,743"
   },
   {
    "code": "RUHSTCI",
@@ -2444,9 +2444,9 @@
    "slug": "/en/hotels/ruhstci-conrad-riyadh-laysen-valley/",
    "points": 90000,
    "rewardType": "STANDARD",
-   "cashAmount": 408759,
+   "cashAmount": 409067,
    "cashCurrency": "KRW",
-   "cashText": "₩408,759"
+   "cashText": "₩409,067"
   },
   {
    "code": "ISTHCCI",
@@ -2455,9 +2455,9 @@
    "slug": "/en/hotels/isthcci-conrad-istanbul-bosphorus/",
    "points": 53000,
    "rewardType": "STANDARD",
-   "cashAmount": 217066,
+   "cashAmount": 217074,
    "cashCurrency": "KRW",
-   "cashText": "₩217,066"
+   "cashText": "₩217,074"
   },
   {
    "code": "HAMSHCI",
@@ -2466,9 +2466,9 @@
    "slug": "/en/hotels/hamshci-conrad-hamburg/",
    "points": 75000,
    "rewardType": "STANDARD",
-   "cashAmount": 359879,
+   "cashAmount": 365605,
    "cashCurrency": "KRW",
-   "cashText": "₩359,879"
+   "cashText": "₩365,605"
   },
   {
    "code": "MAKCICI",
@@ -2477,20 +2477,20 @@
    "slug": "/en/hotels/makcici-conrad-jabal-omar-makkah/",
    "points": 84000,
    "rewardType": "STANDARD",
-   "cashAmount": 262503,
+   "cashAmount": 308635,
    "cashCurrency": "KRW",
-   "cashText": "₩262,503"
+   "cashText": "₩308,635"
   },
   {
    "code": "ATHGRCI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/athgrci-conrad-athens-the-ilisian/",
-   "points": 96000,
+   "points": 101000,
    "rewardType": "STANDARD",
-   "cashAmount": 459282,
+   "cashAmount": 459284,
    "cashCurrency": "KRW",
-   "cashText": "₩459,282"
+   "cashText": "₩459,284"
   },
   {
    "code": "CFUMOCI",
@@ -2508,11 +2508,11 @@
    "name": "1 of 10",
    "brand": "co",
    "slug": "/en/hotels/loncoci-conrad-london-st-james/",
-   "points": 121000,
+   "points": 125000,
    "rewardType": "PREMIUM",
-   "cashAmount": 450356,
+   "cashAmount": 431196,
    "cashCurrency": "KRW",
-   "cashText": "₩450,356"
+   "cashText": "₩431,196"
   },
   {
    "code": "DUBHCCI",
@@ -2521,9 +2521,9 @@
    "slug": "/en/hotels/dubhcci-conrad-dublin/",
    "points": 64000,
    "rewardType": "STANDARD",
-   "cashAmount": 364448,
+   "cashAmount": 364466,
    "cashCurrency": "KRW",
-   "cashText": "₩364,448"
+   "cashText": "₩364,466"
   },
   {
    "code": "OLBCLCI",
@@ -2543,9 +2543,9 @@
    "slug": "/en/hotels/laxavci-conrad-los-angeles/",
    "points": 94000,
    "rewardType": "STANDARD",
-   "cashAmount": 461599,
+   "cashAmount": 461588,
    "cashCurrency": "KRW",
-   "cashText": "₩461,599"
+   "cashText": "₩461,588"
   },
   {
    "code": "LASCDCI",
@@ -2554,9 +2554,9 @@
    "slug": "/en/hotels/lascdci-conrad-las-vegas-at-resorts-world/",
    "points": 47000,
    "rewardType": "STANDARD",
-   "cashAmount": 131106,
+   "cashAmount": 131103,
    "cashCurrency": "KRW",
-   "cashText": "₩131,106"
+   "cashText": "₩131,103"
   },
   {
    "code": "PPTBNCI",
@@ -2565,20 +2565,20 @@
    "slug": "/en/hotels/pptbnci-conrad-bora-bora-nui/",
    "points": 200000,
    "rewardType": "STANDARD",
-   "cashAmount": 1857509,
+   "cashAmount": 1847983,
    "cashCurrency": "KRW",
-   "cashText": "₩1,857,509"
+   "cashText": "₩1,847,983"
   },
   {
    "code": "FAOAPCI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/faoapci-conrad-algarve/",
-   "points": 59000,
+   "points": 64000,
    "rewardType": "STANDARD",
-   "cashAmount": 289056,
+   "cashAmount": 289062,
    "cashCurrency": "KRW",
-   "cashText": "₩289,056"
+   "cashText": "₩289,062"
   },
   {
    "code": "RBACICI",
@@ -2587,9 +2587,9 @@
    "slug": "/en/hotels/rbacici-conrad-rabat-arzana/",
    "points": 62000,
    "rewardType": "STANDARD",
-   "cashAmount": 277534,
+   "cashAmount": 277488,
    "cashCurrency": "KRW",
-   "cashText": "₩277,534"
+   "cashText": "₩277,488"
   },
   {
    "code": "INDCICI",
@@ -2598,9 +2598,9 @@
    "slug": "/en/hotels/indcici-conrad-indianapolis/",
    "points": 58000,
    "rewardType": "STANDARD",
-   "cashAmount": 276263,
+   "cashAmount": 280745,
    "cashCurrency": "KRW",
-   "cashText": "₩276,263"
+   "cashText": "₩280,745"
   },
   {
    "code": "NYCCICI",
@@ -2609,9 +2609,9 @@
    "slug": "/en/hotels/nyccici-conrad-new-york-downtown/",
    "points": 120000,
    "rewardType": "STANDARD",
-   "cashAmount": 627111,
+   "cashAmount": 627096,
    "cashCurrency": "KRW",
-   "cashText": "₩627,111"
+   "cashText": "₩627,096"
   },
   {
    "code": "BNALECI",
@@ -2620,9 +2620,9 @@
    "slug": "/en/hotels/bnaleci-conrad-nashville/",
    "points": 73000,
    "rewardType": "STANDARD",
-   "cashAmount": 362859,
+   "cashAmount": 362850,
    "cashCurrency": "KRW",
-   "cashText": "₩362,859"
+   "cashText": "₩362,850"
   },
   {
    "code": "WASCICI",
@@ -2631,9 +2631,9 @@
    "slug": "/en/hotels/wascici-conrad-washington-dc/",
    "points": 85000,
    "rewardType": "STANDARD",
-   "cashAmount": 444754,
+   "cashAmount": 445750,
    "cashCurrency": "KRW",
-   "cashText": "₩444,754"
+   "cashText": "₩445,750"
   },
   {
    "code": "PVRPMCI",
@@ -2642,9 +2642,9 @@
    "slug": "/en/hotels/pvrpmci-conrad-punta-de-mita/",
    "points": 95000,
    "rewardType": "STANDARD",
-   "cashAmount": 720289,
+   "cashAmount": 720272,
    "cashCurrency": "KRW",
-   "cashText": "₩720,289"
+   "cashText": "₩720,272"
   },
   {
    "code": "ORLCICI",
@@ -2653,20 +2653,20 @@
    "slug": "/en/hotels/orlcici-conrad-orlando/",
    "points": 105000,
    "rewardType": "STANDARD",
-   "cashAmount": 573688,
+   "cashAmount": 573675,
    "cashCurrency": "KRW",
-   "cashText": "₩573,688"
+   "cashText": "₩573,675"
   },
   {
    "code": "FLLCICI",
    "name": "1 of 12",
    "brand": "co",
    "slug": "/en/hotels/fllcici-conrad-fort-lauderdale-beach/",
-   "points": 100000,
+   "points": 101000,
    "rewardType": "STANDARD",
-   "cashAmount": 495925,
+   "cashAmount": 491305,
    "cashCurrency": "KRW",
-   "cashText": "₩495,925"
+   "cashText": "₩491,305"
   },
   {
    "code": "CUNCICI",
@@ -2675,9 +2675,9 @@
    "slug": "/en/hotels/cuncici-conrad-tulum-riviera-maya/",
    "points": 135000,
    "rewardType": "STANDARD",
-   "cashAmount": 808991,
+   "cashAmount": 808972,
    "cashCurrency": "KRW",
-   "cashText": "₩808,991"
+   "cashText": "₩808,972"
   },
   {
    "code": "ITMOLOL",
@@ -2686,9 +2686,9 @@
    "slug": "/en/hotels/itmolol-roku-kyoto/",
    "points": 140000,
    "rewardType": "STANDARD",
-   "cashAmount": 849329,
+   "cashAmount": 849296,
    "cashCurrency": "KRW",
-   "cashText": "₩849,329"
+   "cashText": "₩849,296"
   },
   {
    "code": "TYOOLOL",
@@ -2697,9 +2697,9 @@
    "slug": "/en/hotels/tyoolol-gajoen-tokyo/",
    "points": null,
    "rewardType": "NO_POINTS",
-   "cashAmount": 741041,
+   "cashAmount": 709876,
    "cashCurrency": "KRW",
-   "cashText": "₩741,041"
+   "cashText": "₩709,876"
   },
   {
    "code": "DPSOLOL",
@@ -2708,20 +2708,20 @@
    "slug": "/en/hotels/dpsolol-umana-bali-resort/",
    "points": 95000,
    "rewardType": "STANDARD",
-   "cashAmount": 767249,
+   "cashAmount": 767217,
    "cashCurrency": "KRW",
-   "cashText": "₩767,249"
+   "cashText": "₩767,217"
   },
   {
    "code": "BLROLOL",
    "name": "1 of 12",
    "brand": "lx",
    "slug": "/en/hotels/blrolol-the-den-bengaluru/",
-   "points": 42000,
+   "points": 41000,
    "rewardType": "STANDARD",
-   "cashAmount": 182793,
+   "cashAmount": 176062,
    "cashCurrency": "KRW",
-   "cashText": "₩182,793"
+   "cashText": "₩176,062"
   },
   {
    "code": "AUHPTOL",
@@ -2730,9 +2730,9 @@
    "slug": "/en/hotels/auhptol-the-mangroves-abu-dhabi/",
    "points": 70000,
    "rewardType": "STANDARD",
-   "cashAmount": 288460,
+   "cashAmount": 288466,
    "cashCurrency": "KRW",
-   "cashText": "₩288,460"
+   "cashText": "₩288,466"
   },
   {
    "code": "DOHQKOL",
@@ -2741,9 +2741,9 @@
    "slug": "/en/hotels/dohqkol-katara-hills-doha/",
    "points": 150000,
    "rewardType": "STANDARD",
-   "cashAmount": 1124401,
+   "cashAmount": 1124082,
    "cashCurrency": "KRW",
-   "cashText": "₩1,124,401"
+   "cashText": "₩1,124,082"
   },
   {
    "code": "DOHTPOL",
@@ -2752,9 +2752,9 @@
    "slug": "/en/hotels/dohtpol-the-plaza-doha/",
    "points": 47000,
    "rewardType": "STANDARD",
-   "cashAmount": 214524,
+   "cashAmount": 214466,
    "cashCurrency": "KRW",
-   "cashText": "₩214,524"
+   "cashText": "₩214,466"
   },
   {
    "code": "DOHPAOL",
@@ -2763,9 +2763,9 @@
    "slug": "/en/hotels/dohpaol-maysan-doha/",
    "points": 140000,
    "rewardType": "STANDARD",
-   "cashAmount": 650975,
+   "cashAmount": 650787,
    "cashCurrency": "KRW",
-   "cashText": "₩650,975"
+   "cashText": "₩650,787"
   },
   {
    "code": "HNLWIOL",
@@ -2774,20 +2774,20 @@
    "slug": "/en/hotels/hnlwiol-ka-lai-waikiki-beach/",
    "points": 100000,
    "rewardType": "STANDARD",
-   "cashAmount": 700345,
+   "cashAmount": 700328,
    "cashCurrency": "KRW",
-   "cashText": "₩700,345"
+   "cashText": "₩700,328"
   },
   {
    "code": "OOLOLOL",
    "name": "1 of 12",
    "brand": "lx",
    "slug": "/en/hotels/oololol-imperial-hotel-gold-coast/",
-   "points": 45000,
-   "rewardType": "PREMIUM",
-   "cashAmount": 199347,
+   "points": 43000,
+   "rewardType": "STANDARD",
+   "cashAmount": 199130,
    "cashCurrency": "KRW",
-   "cashText": "₩199,347"
+   "cashText": "₩199,130"
   },
   {
    "code": "BJVLXOL",
@@ -2818,9 +2818,9 @@
    "slug": "/en/hotels/sezitol-mango-house-seychelles/",
    "points": 120000,
    "rewardType": "STANDARD",
-   "cashAmount": 693498,
+   "cashAmount": 714074,
    "cashCurrency": "KRW",
-   "cashText": "₩693,498"
+   "cashText": "₩714,074"
   },
   {
    "code": "PARETOL",
@@ -2829,9 +2829,9 @@
    "slug": "/en/hotels/paretol-sax-paris/",
    "points": 120000,
    "rewardType": "STANDARD",
-   "cashAmount": 765037,
+   "cashAmount": 748346,
    "cashCurrency": "KRW",
-   "cashText": "₩765,037"
+   "cashText": "₩748,346"
   },
   {
    "code": "SMOOLOL",
@@ -2840,9 +2840,9 @@
    "slug": "/en/hotels/smoolol-oceana-santa-monica/",
    "points": 105000,
    "rewardType": "STANDARD",
-   "cashAmount": 840933,
+   "cashAmount": 915072,
    "cashCurrency": "KRW",
-   "cashText": "₩840,933"
+   "cashText": "₩915,072"
   },
   {
    "code": "LAXMCOL",
@@ -2851,9 +2851,9 @@
    "slug": "/en/hotels/laxmcol-cameo-beverly-hills/",
    "points": 90000,
    "rewardType": "STANDARD",
-   "cashAmount": 389107,
+   "cashAmount": 388051,
    "cashCurrency": "KRW",
-   "cashText": "₩389,107"
+   "cashText": "₩388,051"
   },
   {
    "code": "LASCFOL",
@@ -2862,9 +2862,9 @@
    "slug": "/en/hotels/lascfol-crockfords-las-vegas/",
    "points": 96000,
    "rewardType": "STANDARD",
-   "cashAmount": 402323,
+   "cashAmount": 402314,
    "cashCurrency": "KRW",
-   "cashText": "₩402,323"
+   "cashText": "₩402,314"
   },
   {
    "code": "SANCNOL",
@@ -2873,9 +2873,9 @@
    "slug": "/en/hotels/sancnol-beach-village-at-the-del/",
    "points": 446000,
    "rewardType": "PREMIUM",
-   "cashAmount": 1019714,
+   "cashAmount": 1019690,
    "cashCurrency": "KRW",
-   "cashText": "₩1,019,714"
+   "cashText": "₩1,019,690"
   },
   {
    "code": "SANRHOL",
@@ -2884,9 +2884,9 @@
    "slug": "/en/hotels/sanrhol-shore-house-at-the-del/",
    "points": 320000,
    "rewardType": "PREMIUM",
-   "cashAmount": 926602,
+   "cashAmount": 926580,
    "cashCurrency": "KRW",
-   "cashText": "₩926,602"
+   "cashText": "₩926,580"
   },
   {
    "code": "PHXBMOL",
@@ -2895,9 +2895,9 @@
    "slug": "/en/hotels/phxbmol-arizona-biltmore/",
    "points": 90000,
    "rewardType": "STANDARD",
-   "cashAmount": 599380,
+   "cashAmount": 599366,
    "cashCurrency": "KRW",
-   "cashText": "₩599,380"
+   "cashText": "₩599,366"
   },
   {
    "code": "AXAZBOL",
@@ -2906,9 +2906,9 @@
    "slug": "/en/hotels/axazbol-zemi-beach-house/",
    "points": 110000,
    "rewardType": "STANDARD",
-   "cashAmount": 1241112,
+   "cashAmount": 1260999,
    "cashCurrency": "KRW",
-   "cashText": "₩1,241,112"
+   "cashText": "₩1,260,999"
   }
  ]
 }
