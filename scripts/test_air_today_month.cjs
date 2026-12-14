@@ -76,10 +76,13 @@ function dataRow(origin, destination, month, day, cabin, status) {
       });
       await page.goto(app + "/air/today/");
       const buttons = page.getByRole("button", { name: "월 전체 보기", exact: true });
-      await buttons.last().waitFor();
+      await buttons.first().waitFor();
+      assert.equal(await page.locator(".air-today-subnav a").count(), 2);
+      assert.equal(await page.locator("#daily-collection").count(), 0);
+      assert.equal(await page.getByText("일일 증분 등 수집").count(), 0);
       assert.deepEqual(requests, [], "rendering the list must not fetch seat rows");
-      for (const [i, [, origin, destination, month]] of cases.entries()) {
-        const group = ["near-term-first", "queue-refresh", "daily-collection"][i];
+      for (const [i, [, origin, destination, month]] of cases.filter(([source]) => source !== "collection").entries()) {
+        const group = ["near-term-first", "queue-refresh"][i];
         await page.locator(`.air-today-subnav a[href="#${group}"]`).click();
         const button = page.locator("#" + group).getByRole("button", { name: "월 전체 보기", exact: true });
         await button.click();
@@ -102,7 +105,12 @@ function dataRow(origin, destination, month, day, cabin, status) {
         await dialog.waitFor({ state: "hidden" });
         assert.ok(await button.evaluate(e => e === document.activeElement));
       }
-      assert.equal(requests.length, 3);
+      assert.equal(requests.length, 2);
+      await page.goto(app + "/air/today/#queue-refresh");
+      await page.locator("#queue-refresh[open]").waitFor();
+      await page.goto(app + "/air/today/#daily-collection");
+      await page.locator("#near-term-first[open]").waitFor();
+      assert.equal(await page.locator("#daily-collection").count(), 0);
       if (width === 390) {
         scopeOffline = true;
         await page.locator('.air-today-subnav a[href="#near-term-first"]').click();
@@ -119,7 +127,7 @@ function dataRow(origin, destination, month, day, cabin, status) {
       }
       assert.deepEqual(writes, []);
       assert.deepEqual(errors, []);
-      console.log(`${width}px: all three lists, P/F, empty vs unavailable, close/focus, no navigation/POST/overflow`);
+      console.log(`${width}px: two active lists, legacy links, P/F, empty vs unavailable, close/focus, no navigation/POST/overflow`);
       await page.close();
     }
   } finally { await browser.close(); }
