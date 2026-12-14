@@ -376,6 +376,10 @@ def data_faqs(cards: list[dict], label: str) -> list[tuple[str, str]]:
 # ---------------------------------------------------------------- page render
 def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
     cards = cfg["cards"](data)
+    # 카드 수가 바뀌어도 제목·설명·FAQ의 "N장"이 표와 어긋나지 않게 실제 개수로 채운다.
+    count = str(len(cards))
+    cfg = {k: (v.replace("{n}", count) if isinstance(v, str) else v) for k, v in cfg.items()}
+    cfg["faq"] = [(q.replace("{n}", count), a.replace("{n}", count)) for q, a in cfg["faq"]]
     url = f"{SITE}/card/{slug}/"
     title = cfg["title"]
     desc = cfg["description"]
