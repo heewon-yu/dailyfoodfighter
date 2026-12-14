@@ -26,7 +26,8 @@ scenarios += [
     {"general":10_000,"tax":10_000,"overseas":100_000},
     {"general":4_000_000,"overseas":3_000_000},
     {"overseas":100_000,"general":200_000,"online":100_000,"subscription":20_000},
-    {"dining":50_000},
+    {"dining":50_000}, {"cafe":9_999,"cvs":9_999,"dining":9_999,"telecom":9_999},
+    {"cafe":10_000,"telecom":10_000},
     {"dining":100_000,"delivery":100_000,"cafe":100_000,"telecom":50_000,"subscription":30_000},
 ]
 vectors = []
@@ -45,6 +46,13 @@ for c in cards:
 def check(name, spend, low, high):
     a = b.layer_eval(by_name[name],spend)
     assert isclose(a["confirmedMonthly"],low,abs_tol=1e-7) and isclose(a["conditionalMaxMonthly"],high,abs_tol=1e-7), (name,spend,a)
+# The two K-pass credit products have different eligibility rules and caps.
+check("K-패스 (신용)", {"general":300_000,"transit":100_000}, 0, 0)
+check("K-패스 (신용)", {"fuel":500_000,"telecom":50_000,"dining":150_000}, 0, 20_600)
+check("K-패스카드", {"cafe":9_999,"cvs":9_999,"dining":9_999,"telecom":9_999}, 0, 0)
+check("K-패스카드", {"cafe":10_000,"telecom":10_000}, 0, 1_500)
+check("K-패스카드", {"transit":50_000,"telecom":100_000,"cafe":100_000,"dining":100_000}, 0, 15_000)
+check("K-패스카드", {"general":300_000,"overseas":300_000}, 0, 0)
 # KB Good Day and My WE:SH: shared limits, qualifying channel and unmodeled categories.
 check("굿데이카드", {"fuel":500_000,"telecom":50_000,"transit":50_000,"dining":50_000,"cafe":50_000,"cvs":50_000,"general":300_000}, 0, 27_000)
 check("굿데이카드", {"dining":30_000,"cafe":30_000,"cvs":30_000}, 0, 5_000)

@@ -12,10 +12,10 @@
 | IBK기업은행 | I-Mileage (대한항공) | [대조 출발점](https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=1034010000&exec=cardDetail) | 공식 적립 기준 대조 · 해외 추가 확정층, 국내면세·스타벅스 미산정 |
 | IBK기업은행 | IBK포인트(신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=naverpaypf&lmsEnryYn=N&mz_cd=INAVPAY) | 공식 부분 대조 · 건당 구간 유지 및 조건 라벨 정정 |
 | IBK기업은행 | IBK포인트3.8 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0003&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347&ad_cd=cashback) | 공식 부분 대조 · 유류 월 이용액 한도 정정 |
-| IBK기업은행 | K-패스 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258&WHBN_VCD=%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A&pageId=CA01020000) | 미착수 |
+| IBK기업은행 | K-패스 (신용) | [대조 출발점](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258&WHBN_VCD=%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A&pageId=CA01020000) | 공식 상품 혜택 부분 대조 · 월 집계 산식 정정 |
 | KB국민카드 | BeV V카드(스카이패스형) | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306) | 공식 요일 적립 및 통합 한도 대조 · 월 합계 추정, 특별 가맹점 미산정 |
 | KB국민카드 | HERITAGE Smart [대한항공 마일리지형] | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126) | 공식 기본·KB Pay 대조 · 중복 추가와 한도 반영 |
-| KB국민카드 | K-패스카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09321) | 미착수 |
+| KB국민카드 | K-패스카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09321) | 공식 상품 혜택 부분 대조 · 월 집계 산식 정정 |
 | KB국민카드 | KB NEED Pay 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09800&mainCC=a) | 공식 전월 2구간·공유 한도·중복 대조 · 해외 기본 및 KB Pay 정정 |
 | KB국민카드 | KB YOU Prime 카드 | [대조 출발점](https://card.kbcard.com/cards/products/credit-cards/kb-you-prime-card) | 미착수 |
 | KB국민카드 | KB YOU Wish 카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09780) | 공식 베이직·택1·중복 대조 · 월 KB Pay와 배달팩 보강 |
@@ -315,3 +315,10 @@
 - [My WE:SH 09923](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09923&mainCC=a), YOU Wish·Wish up 제외. 실물 국내·Mastercard·AMEX 1.5만원, 모바일 9천원. 전월 40만원; 적격 KB Pay 국내 10%와 음식점/GS25·CU 오프라인 10%는 각각 월 5천원, 적격 통신 자동납부 10%+지정 OTT 공식 정기결제 30%는 월 5천원 공유. 세 영역 모두 건당 2,500원. 공식 안내의 KB Pay 음식점 중복을 최대층에 반영하되 OTT 간편결제 제외와 자동납부 방식을 존중하고 여러 건으로 분산 결제한 상한임을 명시. 선택팩은 3개 중 1개, 월 입력으로 식별 가능한 먹는데 진심(지정 배달·커피 5% 공유 월 5천원)만 반영. 노는데(택시·커피 5% 및 영화 30%, 공유 월 5천원·영화 연 4회/2만원), 관리에(지정 미용·스포츠·온라인 서점·올리브영 5% 공유 월 1만원)와 생일 달 2배 상향·실적 채워드림은 일반 소비에 임의 합산하지 않음. 공식 승인 가맹점/경로·무이자·상품권/충전·세금/공과금·관리비 등 할인 제외, 할인 이용건 전체 및 각종 납입금·교통 무승인은 전월실적 제외. 첫 등록 유예는 상시 비교에서 제외.
 
 공식 자료 부분 대조 누적 **78/118장**, 금액 산식 수정 누적 **63장**. 감사 브랜치 전용, 운영 미반영.
+
+### 2026-12-14 10:00 KST: IBK·KB 교통 특화 신용 2종
+
+- [IBK K-패스 신용 258/0004](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258&ad_cd=cashback), Mastercard 연 4천원, 국내 BC 2천원(연 국내 240만원 조건으로 차년도 면제). 전월 국내 20만/50만원, 교통특화 이용액과 아파트관리비 제외. 후불 버스·지하철·지정 유료도로 평일 100/200원, 주말·공휴일 200/300원(일 3회·월 1만원, 환승 제외). 일반교통 지정 철도·고속버스·택시 5%(일 1회·월 2회·월 5천원, 택시 앱 결제 제외). 탑승 횟수/요일/운송 수단을 모르는 월 입력에서 대중교통을 10%, 일반 소비를 철도·택시 5%로 처리하던 계산을 제거했다. GS칼텍스(LPG 포함) 40원/L, 고시 휘발유가 기준으로 다른 날 월 4회·회당 10만원까지(1,700원/L 예시 2.35%, 월 약 9,400원), 지정 이동통신 최초 자동납부 3% 월 1,200원, 아웃백·빕스 통합 월 1회 10%(인정액 10만원)만 조건부 계산에 반영. 영화 월 1회·연 6회 2천원, 놀이공원·무이자·환전·보험, 정부 환급은 월 비교에서 제외. 신규 유예와 개별 유가·건수는 재현하지 않음. 공식 상품 페이지 기준이며 별첨 상품 PDF는 이번에 본문 대조하지 못함.
+- [KB 모두의카드 신용 09321](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09321), 기존 K-패스카드와 동일 코드. 국내/Visa 연 8천원, 전월 30만원 가정. 버스·지하철 10% 월 5천원(택시·시외/고속/공항버스 제외), 생활 5% 월 5천원 공유(건당 1만원 이상), 적격 KB Pay 결제 생활 추가 5% 월 5천원 별도. SKT·KT·LG U+·Liiv M 자동납부, 등록 커피·편의점·패스트푸드만 계산; 자동납부는 KB Pay 추가에 합산하지 않고 약국·지정 영화·일반 소비는 식별 불가로 미산정. 전월실적 할인 거래 전체·대중교통 무승인·관리비·공과금/세금·교육 납입·상품권/충전 등 제외. 무이자·상품권/충전·취소 등은 할인 제외. 건별 승인 순서·신규 유예·정부 환급은 월 계산에서 제외.
+
+공식 자료 부분 대조 누적 **80/118장**, 금액 산식 수정 누적 **65장**. 감사 브랜치 전용, 운영 미반영.

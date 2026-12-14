@@ -622,15 +622,26 @@ LAYERS = {
         ],
     },
     "K-패스카드": {
-        "tags": ["모두의카드 표기", "교통 10%", "월 1.5만"],
-        "summary": "교통 10%·생활서비스 5%+KB Pay 5% · 월 1.5만",
+        "checkedOn": "2026-12-14",
+        "tags": ["모두의카드 표기", "전월 30만↑", "생활 건당 1만↑"],
+        "summary": "버스·지하철 10% · 적격 생활 5%+KB Pay 5% · 생활 건당 1만원(약국·영화 미산정)",
         "conditional": {
-            "transit": cat(10, cap=5000, basis="버스·지하철 10%(월 5천)"),
-            "telecom": cat(5, cap=5000, basis="생활서비스 5%(건당 1만↑)"),
-            "cafe": cat(5, cap=5000, basis="커피 업종 5%"),
-            "cvs": cat(5, cap=5000, basis="편의점 업종 5%"),
-            "general": cat(5, cap=5000, basis="약국·영화·패스트푸드 5%"),
+            "transit": cat(10, cap=5000, basis="적격 버스·지하철 10% · 월 5천원"),
+            **{
+                key: cat(5, group="kb-kpass-life", group_cap=5000, minimum_spend=10000, basis=basis)
+                for key, basis in {
+                    "telecom": "SKT·KT·LG U+·Liiv M 이동통신 자동납부",
+                    "cafe": "등록 커피 업종",
+                    "cvs": "등록 편의점 업종",
+                    "dining": "등록 패스트푸드 업종만",
+                }.items()
+            },
         },
+        "maximumAddons": [
+            dict(keys=["cafe", "cvs", "dining"], rate=5, cap=5000, minimumSpend=10000,
+                 label="생활서비스 KB Pay 추가 5%",
+                 basis="대상 커피·편의점·패스트푸드 KB Pay 건당 1만원↑ · 추가 월 5천원"),
+        ],
     },
     "WE:SH Travel": {
         "tags": ["지정 가맹점·KB Pay", "건당 1만원", "전월 국내 120만원 가정"],
@@ -879,12 +890,13 @@ LAYERS = {
         },
     },
     "K-패스 (신용)": {
-        "tags": ["건당 100/200원", "일·월 횟수", "교통 1만"],
-        "summary": "교통 건당 100~200원·일반교통 5%·통신 3%",
+        "checkedOn": "2026-12-14",
+        "tags": ["전월 20만↑", "지정 주유·통신·외식", "건별 교통 미산정"],
+        "summary": "대중교통 건당 100~300원·일반교통 5%는 월 합계에서 미산정 · 지정 주유·통신·외식만 계산",
         "conditional": {
-            "transit": cat(10, cap=10000, basis="대중교통 평일 100원·주말 200원(월 1만)"),
-            "general": cat(5, cap=5000, basis="일반교통(철도·고속·택시) 5%(월 5천)"),
-            "telecom": cat(3, cap=1200, basis="통신 3%(월 1,200원)"),
+            "fuel": cat(2.35, cap=9400, basis="GS칼텍스 40원/L · 1,700원/L 예시, 1회 10만원·서로 다른 날 월 4회 가정"),
+            "telecom": cat(3, cap=1200, basis="SKT·KT·LG U+ 자동납부 최초 승인건 기준(월 1회)"),
+            "dining": cat(10, cap=10000, basis="아웃백·빕스 통합 월 1회 · 1회 인정액 10만원"),
         },
     },
     "LOCA 365 카드": {

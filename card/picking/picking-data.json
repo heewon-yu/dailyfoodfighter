@@ -2448,24 +2448,16 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2559,
    "discoveryRank": 30,
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "reviewOnly": false,
    "benefitStatus": "verified_no_base",
    "officialNote": "Mastercard 4천원(BC 국내전용 2천원). 지정 후불교통·일반교통과 GS칼텍스·휴대폰 자동이체·외식·영화 등 특화 할인만 제공. 일반 가맹점 공통 할인·적립은 없습니다. 정부 환급과 연회비 면제는 별도이며 월 피킹률에 합산하지 않습니다.",
    "condCats": {
-    "transit": {
-     "rate": 10,
-     "cap": 10000,
+    "fuel": {
+     "rate": 2.35,
+     "cap": 9400,
      "assumedCap": null,
-     "basis": "대중교통 평일 100원·주말 200원(월 1만)",
-     "capAssumed": false,
-     "group": null
-    },
-    "general": {
-     "rate": 5,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "일반교통(철도·고속·택시) 5%(월 5천)",
+     "basis": "GS칼텍스 40원/L · 1,700원/L 예시, 1회 10만원·서로 다른 날 월 4회 가정",
      "capAssumed": false,
      "group": null
     },
@@ -2473,7 +2465,15 @@
      "rate": 3,
      "cap": 1200,
      "assumedCap": null,
-     "basis": "통신 3%(월 1,200원)",
+     "basis": "SKT·KT·LG U+ 자동납부 최초 승인건 기준(월 1회)",
+     "capAssumed": false,
+     "group": null
+    },
+    "dining": {
+     "rate": 10,
+     "cap": 10000,
+     "assumedCap": null,
+     "basis": "아웃백·빕스 통합 월 1회 · 1회 인정액 10만원",
      "capAssumed": false,
      "group": null
     }
@@ -2481,28 +2481,28 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "건당 100/200원",
-    "일·월 횟수",
-    "교통 1만"
+    "전월 20만↑",
+    "지정 주유·통신·외식",
+    "건별 교통 미산정"
    ],
-   "conditionSummary": "교통 건당 100~200원·일반교통 5%·통신 3%",
+   "conditionSummary": "대중교통 건당 100~300원·일반교통 5%는 월 합계에서 미산정 · 지정 주유·통신·외식만 계산",
    "basicAssumedPrior": 200000,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 12200.0,
+    "conditionalMaxMonthly": 14725.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.8079470198675496,
-    "conditionSummary": "교통 건당 100~200원·일반교통 5%·통신 3%",
-    "conditionGap": 12200.0
+    "conditionalRate": 0.9751655629139072,
+    "conditionSummary": "대중교통 건당 100~300원·일반교통 5%는 월 합계에서 미산정 · 지정 주유·통신·외식만 계산",
+    "conditionGap": 14725.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 12200.0,
+   "conditionalMaxMonthly": 14725.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.8079470198675496,
-   "conditionGap": 12200.0
+   "conditionalRate": 0.9751655629139072,
+   "conditionGap": 14725.0
   },
   {
    "name": "에너지플러스 현대카드",
@@ -18159,75 +18159,97 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "benefitStatus": "verified_no_base",
    "condCats": {
     "transit": {
      "rate": 10,
      "cap": 5000,
      "assumedCap": null,
-     "basis": "버스·지하철 10%(월 5천)",
+     "basis": "적격 버스·지하철 10% · 월 5천원",
      "capAssumed": false,
      "group": null
     },
     "telecom": {
      "rate": 5,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "생활서비스 5%(건당 1만↑)",
+     "basis": "SKT·KT·LG U+·Liiv M 이동통신 자동납부",
      "capAssumed": false,
-     "group": null
+     "group": "kb-kpass-life",
+     "minimumSpend": 10000,
+     "groupCap": 5000
     },
     "cafe": {
      "rate": 5,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "커피 업종 5%",
+     "basis": "등록 커피 업종",
      "capAssumed": false,
-     "group": null
+     "group": "kb-kpass-life",
+     "minimumSpend": 10000,
+     "groupCap": 5000
     },
     "cvs": {
      "rate": 5,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "편의점 업종 5%",
+     "basis": "등록 편의점 업종",
      "capAssumed": false,
-     "group": null
+     "group": "kb-kpass-life",
+     "minimumSpend": 10000,
+     "groupCap": 5000
     },
-    "general": {
+    "dining": {
      "rate": 5,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "약국·영화·패스트푸드 5%",
+     "basis": "등록 패스트푸드 업종만",
      "capAssumed": false,
-     "group": null
+     "group": "kb-kpass-life",
+     "minimumSpend": 10000,
+     "groupCap": 5000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
     "모두의카드 표기",
-    "교통 10%",
-    "월 1.5만"
+    "전월 30만↑",
+    "생활 건당 1만↑"
    ],
-   "conditionSummary": "교통 10%·생활서비스 5%+KB Pay 5% · 월 1.5만",
+   "conditionSummary": "버스·지하철 10% · 적격 생활 5%+KB Pay 5% · 생활 건당 1만원(약국·영화 미산정)",
+   "maximumAddons": [
+    {
+     "keys": [
+      "cafe",
+      "cvs",
+      "dining"
+     ],
+     "rate": 5,
+     "cap": 5000,
+     "minimumSpend": 10000,
+     "label": "생활서비스 KB Pay 추가 5%",
+     "basis": "대상 커피·편의점·패스트푸드 KB Pay 건당 1만원↑ · 추가 월 5천원"
+    }
+   ],
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 17000.0,
+    "conditionalMaxMonthly": 15000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.1258278145695364,
-    "conditionSummary": "교통 10%·생활서비스 5%+KB Pay 5% · 월 1.5만",
-    "conditionGap": 17000.0
+    "conditionalRate": 0.9933774834437087,
+    "conditionSummary": "버스·지하철 10% · 적격 생활 5%+KB Pay 5% · 생활 건당 1만원(약국·영화 미산정)",
+    "conditionGap": 15000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 17000.0,
+   "conditionalMaxMonthly": 15000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.1258278145695364,
-   "conditionGap": 17000.0
+   "conditionalRate": 0.9933774834437087,
+   "conditionGap": 15000.0
   },
   {
    "discoveryRank": 99,

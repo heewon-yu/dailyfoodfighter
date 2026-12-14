@@ -508,7 +508,11 @@
       }
     }
     (card.maximumAddons || []).forEach(function (addon) {
-      var spend = addon.keys.reduce(function (sum, k) { return sum + n(spends[k]); }, 0);
+      var min = n(addon.minimumSpend);
+      var spend = addon.keys.reduce(function (sum, k) {
+        var amount = n(spends[k]);
+        return amount >= min ? sum + amount : sum;
+      }, 0);
       if (!spend) return;
       var gain = Math.min(addon.cap, spend * addon.rate / 100);
       maximum += gain;
