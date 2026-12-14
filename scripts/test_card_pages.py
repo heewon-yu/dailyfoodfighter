@@ -70,6 +70,10 @@ check("국내 49,000원 / 해외 51,000원" in hub, "허브: Air One 해외겸�
 for name in ["하나 스카이패스 아멕스 플래티늄 카드", "THE 1 (스카이패스)", "신한카드 The ACE BLUE LABEL", "JADE Classic", "삼성 iD GLOBAL 카드"]:
     check(name in nospend, f"무실적 페이지: 핵심 혜택 무실적 {name}")
 
+# 8) 유형별 TOP5는 편집 선정이다. 금액(피킹률) 순위나 플랫폼 인기순처럼 소개하지 않는다.
+check("실질 피킹률로 비교" not in hub, "허브: TOP5를 '실질 피킹률로 비교'라고 소개하지 않음")
+check("플랫폼 인기순·금액순 아님" in hub, "허브: TOP5 순서 기준(편집 선정) 표기")
+
 print()
 if failures:
     print(f"{len(failures)} FAILED")
