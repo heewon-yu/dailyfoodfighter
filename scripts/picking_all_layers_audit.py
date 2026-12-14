@@ -82,6 +82,11 @@ check("KB국민 My WE:SH 카드", {"telecom":50_000,"subscription":50_000}, 0, 5
 check("KB국민 My WE:SH 카드", {"delivery":100_000,"cafe":100_000}, 0, 10_000)
 check("KB국민 My WE:SH 카드", {"dining":100_000,"cvs":100_000,"delivery":100_000,"cafe":100_000,"telecom":50_000,"subscription":50_000}, 0, 20_000)
 check("KB국민 My WE:SH 카드", {"overseas":100_000,"tax":100_000,"rent":100_000}, 0, 0)
+# NH and Hyundai: shared and separate caps; do not infer unclassified spending.
+check("NH 모두의카드(신용)", {"transit":250_000,"online":100_000,"delivery":100_000,"telecom":100_000,"cafe":20_000,"cvs":10_000}, 0, 33_000)
+check("NH 모두의카드(신용)", {"general":500_000,"cafe":9_999,"cvs":9_999,"delivery":50_000}, 0, 2_500)
+check("the Green Edition4", {"general":500_000,"dept":500_000}, 10_000, 10_000)
+check("the Green Edition4", {"overseas":1_000_000,"dining":300_000}, 13_000, 36_333.3333333333)
 # NH daily spend: online rates replace each other; play types never stack.
 check("별다줄카드", {"online":100_000}, 7_000, 14_000)
 check("별다줄카드", {k:200_000 for k in ("online","transit","cafe","cvs","telecom","delivery","subscription")}, 7_000, 32_000)

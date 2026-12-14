@@ -15804,32 +15804,14 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-15",
    "benefitStatus": "verified_base",
    "condCats": {
-    "general": {
-     "rate": 3.3333333333333335,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "국내 항공·여행사·특급호텔·면세 5%(월 5만 M)",
-     "capAssumed": false,
-     "group": "green-travel",
-     "groupCap": 33333.333333333336
-    },
-    "dept": {
-     "rate": 3.3333333333333335,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "면세점 업종 5%",
-     "capAssumed": false,
-     "group": "green-travel",
-     "groupCap": 33333.333333333336
-    },
     "overseas": {
      "rate": 3.3333333333333335,
      "cap": 26666.666666666668,
      "assumedCap": null,
-     "basis": "해외 온·오프라인 5%(월 4만 M)",
+     "basis": "적격 해외 외화 직접 결제 · 월 4만 M, 초과 기본율",
      "capAssumed": false,
      "group": null
     },
@@ -15837,7 +15819,7 @@
      "rate": 3.3333333333333335,
      "cap": 6666.666666666667,
      "assumedCap": null,
-     "basis": "국내 일반음식점 5%(월 1만 M)",
+     "basis": "국내 등록 일반음식점 직접 결제 · 월 1만 M, 초과 기본율",
      "capAssumed": false,
      "group": null
     }
@@ -15845,11 +15827,12 @@
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "전월 100만↑",
-    "여행·해외·다이닝 5%",
-    "영역별 5만/4만/1만"
+    "기본 전월 50만",
+    "우대 전월 100만",
+    "해외·다이닝 한도 별도"
    ],
-   "conditionSummary": "기본 1.5% + 여행 5%·해외 5%·다이닝 5%",
+   "conditionSummary": "기본 1.5% M · 적격 해외·일반음식점 5% M(월 4만·1만 M 별도) · 여행 우대 미산정",
+   "maximumPrior": 1000000,
    "basicAssumedPrior": 500000,
    "basicNoManualTransit": true,
    "components": [],
@@ -15858,17 +15841,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 23366.666666666668,
+    "conditionalMaxMonthly": 16366.666666666668,
     "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 1.5474613686534218,
-    "conditionSummary": "기본 1.5% + 여행 5%·해외 5%·다이닝 5%",
-    "conditionGap": 11666.666666666668
+    "conditionalRate": 1.0838852097130245,
+    "conditionSummary": "기본 1.5% M · 적격 해외·일반음식점 5% M(월 4만·1만 M 별도) · 여행 우대 미산정",
+    "conditionGap": 4666.666666666668
    },
    "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 23366.666666666668,
+   "conditionalMaxMonthly": 16366.666666666668,
    "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 1.5474613686534218,
-   "conditionGap": 11666.666666666668
+   "conditionalRate": 1.0838852097130245,
+   "conditionGap": 4666.666666666668
   },
   {
    "discoveryRank": 81,
@@ -18495,87 +18478,90 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-15",
    "benefitStatus": "verified_no_base",
    "condCats": {
     "transit": {
      "rate": 10,
      "cap": null,
      "assumedCap": null,
-     "basis": "버스·지하철·택시·철도 10%",
+     "basis": "후불 버스·지하철 · 미식별 택시·철도·렌터카·충전은 미산정",
      "capAssumed": false,
-     "group": "nh-modu2-mob",
-     "groupCap": 10000
-    },
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "렌터카·전기차충전 10%",
-     "capAssumed": false,
-     "group": "nh-modu2-mob",
-     "groupCap": 10000
+     "group": "nh-modu-mob",
+     "groupCap": 20000
     },
     "online": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "오픈마켓·배달앱 5%",
+     "basis": "지정 오픈마켓 직접 결제",
      "capAssumed": false,
-     "group": "nh-modu2-life",
-     "groupCap": 5000
+     "group": "nh-modu-life",
+     "groupCap": 10000
+    },
+    "delivery": {
+     "rate": 5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "배달의민족·요기요 직접 결제",
+     "capAssumed": false,
+     "group": "nh-modu-life",
+     "groupCap": 10000
     },
     "telecom": {
      "rate": 5,
      "cap": null,
      "assumedCap": null,
-     "basis": "통신 자동납부 5%(월 1회)",
+     "basis": "통신 3사 자동납부 · 월 1회",
      "capAssumed": false,
-     "group": "nh-modu2-life",
-     "groupCap": 5000
+     "group": "nh-modu-life",
+     "groupCap": 10000
     },
     "cafe": {
      "rate": 10,
      "cap": 2000,
      "assumedCap": null,
-     "basis": "커피 10%(건당 1만↑, 월 2회·2천)",
+     "basis": "지정 커피점 · 건당 1만원↑, 월 2회·2천원",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 10000
     },
     "cvs": {
      "rate": 10,
      "cap": 1000,
      "assumedCap": null,
-     "basis": "편의점 10%(월 1천)",
+     "basis": "지정 편의점 현장 결제 · 건당 1만원↑, 월 1천원",
      "capAssumed": false,
-     "group": null
+     "group": null,
+     "minimumSpend": 10000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "NH 모두의카드(신용)",
-    "모빌리티 10%",
-    "월 최대 3.3만"
+    "전월 80만 가정",
+    "모빌리티 2만·라이프① 1만",
+    "커피·편의점 별도"
    ],
-   "conditionSummary": "모빌리티 10%·라이프① 5%·라이프② 10% · 월 3.3만",
+   "conditionSummary": "전월 80만 가정 · 대중교통 10% 월 2만원 · 지정 생활 5% 월 1만원 공유 · 커피·편의점 별도",
+   "maximumPrior": 800000,
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "components": [],
    "basicStatus": "no_base",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 18000.0,
+    "conditionalMaxMonthly": 19000.0,
     "confirmedRate": 0.0,
-    "conditionalRate": 1.1920529801324504,
-    "conditionSummary": "모빌리티 10%·라이프① 5%·라이프② 10% · 월 3.3만",
-    "conditionGap": 18000.0
+    "conditionalRate": 1.2582781456953642,
+    "conditionSummary": "전월 80만 가정 · 대중교통 10% 월 2만원 · 지정 생활 5% 월 1만원 공유 · 커피·편의점 별도",
+    "conditionGap": 19000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 18000.0,
+   "conditionalMaxMonthly": 19000.0,
    "confirmedRate": 0.0,
-   "conditionalRate": 1.1920529801324504,
-   "conditionGap": 18000.0
+   "conditionalRate": 1.2582781456953642,
+   "conditionGap": 19000.0
   }
  ],
  "discoverySources": [

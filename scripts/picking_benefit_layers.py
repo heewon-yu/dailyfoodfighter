@@ -148,13 +148,13 @@ LAYERS = {
         },
     },
     "the Green Edition4": {
-        "tags": ["전월 100만↑", "여행·해외·다이닝 5%", "영역별 5만/4만/1만"],
-        "summary": "기본 1.5% + 여행 5%·해외 5%·다이닝 5%",
+        "checkedOn": "2026-12-15",
+        "maximumPrior": 1000000,
+        "tags": ["기본 전월 50만", "우대 전월 100만", "해외·다이닝 한도 별도"],
+        "summary": "기본 1.5% M · 적격 해외·일반음식점 5% M(월 4만·1만 M 별도) · 여행 우대 미산정",
         "conditional": {
-            "general": cat(5 * 2 / 3, group="green-travel", group_cap=50000 * 2 / 3, basis="국내 항공·여행사·특급호텔·면세 5%(월 5만 M)"),
-            "dept": cat(5 * 2 / 3, group="green-travel", group_cap=50000 * 2 / 3, basis="면세점 업종 5%"),
-            "overseas": cat(5 * 2 / 3, cap=40000 * 2 / 3, basis="해외 온·오프라인 5%(월 4만 M)"),
-            "dining": cat(5 * 2 / 3, cap=10000 * 2 / 3, basis="국내 일반음식점 5%(월 1만 M)"),
+            "overseas": cat(5 * 2 / 3, cap=40000 * 2 / 3, basis="적격 해외 외화 직접 결제 · 월 4만 M, 초과 기본율"),
+            "dining": cat(5 * 2 / 3, cap=10000 * 2 / 3, basis="국내 등록 일반음식점 직접 결제 · 월 1만 M, 초과 기본율"),
         },
     },
     "현대카드 the Purple": {
@@ -748,28 +748,18 @@ LAYERS = {
             "cvs": cat(5, group="flex-shopping", group_cap=5000, minimum_spend=5000, basis="CU·GS25 5%, 건당 5천↑"),
         },
     },
-    "K-패스카드(신용)": {
-        "tags": ["NH 모두의카드(신용)", "모빌리티 10%", "월 최대 3.3만"],
-        "summary": "모빌리티 10%·라이프① 5%·라이프② 10% · 월 3.3만",
-        "conditional": {
-            "transit": cat(10, group="nh-modu-mob", group_cap=10000, basis="버스·지하철·택시·철도 10%"),
-            "general": cat(10, group="nh-modu-mob", group_cap=10000, basis="렌터카·전기차충전 10%"),
-            "online": cat(5, group="nh-modu-life", group_cap=5000, basis="오픈마켓·배달앱 5%"),
-            "telecom": cat(5, group="nh-modu-life", group_cap=5000, basis="통신 자동납부 5%(월 1회)"),
-            "cafe": cat(10, cap=2000, basis="커피 10%(건당 1만↑, 월 2회·2천)"),
-            "cvs": cat(10, cap=1000, basis="편의점 10%(월 1천)"),
-        },
-    },
     "NH 모두의카드(신용)": {
-        "tags": ["NH 모두의카드(신용)", "모빌리티 10%", "월 최대 3.3만"],
-        "summary": "모빌리티 10%·라이프① 5%·라이프② 10% · 월 3.3만",
+        "checkedOn": "2026-12-15",
+        "maximumPrior": 800000,
+        "tags": ["전월 80만 가정", "모빌리티 2만·라이프① 1만", "커피·편의점 별도"],
+        "summary": "전월 80만 가정 · 대중교통 10% 월 2만원 · 지정 생활 5% 월 1만원 공유 · 커피·편의점 별도",
         "conditional": {
-            "transit": cat(10, group="nh-modu2-mob", group_cap=10000, basis="버스·지하철·택시·철도 10%"),
-            "general": cat(10, group="nh-modu2-mob", group_cap=10000, basis="렌터카·전기차충전 10%"),
-            "online": cat(5, group="nh-modu2-life", group_cap=5000, basis="오픈마켓·배달앱 5%"),
-            "telecom": cat(5, group="nh-modu2-life", group_cap=5000, basis="통신 자동납부 5%(월 1회)"),
-            "cafe": cat(10, cap=2000, basis="커피 10%(건당 1만↑, 월 2회·2천)"),
-            "cvs": cat(10, cap=1000, basis="편의점 10%(월 1천)"),
+            "transit": cat(10, group="nh-modu-mob", group_cap=20000, basis="후불 버스·지하철 · 미식별 택시·철도·렌터카·충전은 미산정"),
+            "online": cat(5, group="nh-modu-life", group_cap=10000, basis="지정 오픈마켓 직접 결제"),
+            "delivery": cat(5, group="nh-modu-life", group_cap=10000, basis="배달의민족·요기요 직접 결제"),
+            "telecom": cat(5, group="nh-modu-life", group_cap=10000, basis="통신 3사 자동납부 · 월 1회"),
+            "cafe": cat(10, cap=2000, minimum_spend=10000, basis="지정 커피점 · 건당 1만원↑, 월 2회·2천원"),
+            "cvs": cat(10, cap=1000, minimum_spend=10000, basis="지정 편의점 현장 결제 · 건당 1만원↑, 월 1천원"),
         },
     },
     "zgm.일본여행중 카드": {
@@ -1150,6 +1140,9 @@ for _amex_name, _points, _cap in (
 RENAMES = {
     "K-패스 삼성카드": ("모두의카드 삼성카드", "AAP1830"),
 }
+
+
+LAYERS["K-패스카드(신용)"] = LAYERS["NH 모두의카드(신용)"]
 
 
 def layer_for(name):

@@ -23,7 +23,7 @@
 | KB국민카드 | WE:SH Travel | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561) | 공식 혜택 대조 · 집계 산식 보강 |
 | KB국민카드 | 굿데이카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061) | 공식 결제회수 3구간·주유·외식 공유한도 대조 · 월 최대 정정 |
 | KB국민카드 | 쿠팡 와우카드 | [대조 출발점](https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09293&mainCC=a) | 공식 월 2개 한도·적립 제외 대조 · 상시 산식 유지 |
-| NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 미착수 |
+| NH농협카드 | NH 모두의카드(신용) | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471) | 공식 혜택 부분 대조 · 월 최대 산식 정정 |
 | NH농협카드 | zgm Easy | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635) | 부분 대조 (2026-12-13, 아래 회차 기록) |
 | NH농협카드 | zgm 할인카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515) | 공식 안내 대조 · 집계 산식 보강(온라인 NH페이 중복 선택 미산정) |
 | NH농협카드 | zgm.play카드 | [대조 출발점](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467) | 부분 대조 (2026-12-13, 아래 회차 기록) |
@@ -104,7 +104,7 @@
 | 현대카드 | American Express® Green Card Edition2 | [대조 출발점](https://www.hyundaicard.com/upload/card/AMEX%20Ed2_Green_2505.pdf#page=3) | 공식 기본·영역별 MR 한도 부분 대조 · 해외 조건부 최대 보강 |
 | 현대카드 | Hyundai Mobility(모빌리티) Platinum | [대조 출발점](https://www.hyundaicard.com/docfiles/cms/bnft/bnftInfo/hyundaikia/MOBEN029200_02.html) | 미착수 |
 | 현대카드 | NOL 카드 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZG-20260323-1455-28_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_NOL_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4) | 미착수 |
-| 현대카드 | the Green Edition4 | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=BRSCQ) | 미착수 |
+| 현대카드 | the Green Edition4 | [대조 출발점](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=BRSCQ) | 공식 혜택 부분 대조 · 월 최대 산식 정정 |
 | 현대카드 | 네이버 현대카드 Edition3 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZA-20260617-1710-05_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%84%A4%EC%9D%B4%EB%B2%84%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20Ed3_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf#page=4) | 미착수 |
 | 현대카드 | 대한항공카드 060 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_060_V1.pdf#page=3) | 공식 월 마일·한도 대조 · 교통 및 업종 산식 검산 |
 | 현대카드 | 대한항공카드 120 | [대조 출발점](https://www.hyundaicard.com/upload/card/T_AZW-20260320-1106-30_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_Ed2_120_V1.pdf#page=2) | 공식 월 마일·한도 대조 · 교통 및 업종 산식 검산 |
@@ -356,3 +356,12 @@
 공식 자료 부분 대조 누적 **88/118장**, 금액 산식 수정 누적 **73장**. 감사 브랜치 전용, 운영 미반영.
 
 검증: 계산기 생성, Python·Node 회귀(층별 10,738 시나리오와 카드사 383 단정), Chromium 375·1440px 통과. Jekyll은 사용 가능한 실행 파일이 없어 이 회차 미검증.
+
+### 2026-12-15 06:00 KST: 현대 the Green Edition4·NH 모두의카드 신용
+
+- [현대 TGE4](https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=TGE4&eventCode=XCUCH): 국내/Visa Signature 본인 20만원. 전월 50만원 시 적격 국내외 기본 1.5% M 무한도, 전월 100만원 시 지정 여행·해외·일반음식점 5% M, 본인·가족 합산 영역별 월 5만·4만·1만 M. 기본과 중복하지 않고 소진 후 기본으로 복귀. 국내 여행 우대는 일반 소비·백화점에 잘못 배정되어 제거. 해외·국내 음식점은 적격 결제를 최대층에서만 가정. PG/간편결제 식별, 공과금·세금·관리비·상품권/충전·통행료·무이자 제외, 전표순서·건별 반올림은 월 집계에서 별도. 현행 1 M=2/3원과 발급 혜택·바우처 미합산 유지. 신규 유예와 별첨 원문은 추가 대조 대상.
+- [NH 90010471 신용](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471): 실물 국내 1만3천/Visa 1만5천원, 체크 90010470과 별도. 모빌리티 10% 월 1만/2만원, 지정 오픈마켓·배달 및 통신 3사 자동납부 5% 공유 월 5천/1만원(전월 40/80만원). 라이프②는 건당 1만원 이상, 커피 월 2회·2천원, 편의점 월 1천원 한도 각각 적용. 최대층 전월 80만원, 배달을 라이프①에 포함, 일반 소비를 렌터카·전기충전으로 가정하지 않음. 스포츠/H&B·택시/철도는 독립 입력이 없어 미산정. 세금·공과금·관리비·학비·상품권/충전 등 제외. 주문 경로·승인 순서·신규 유예·무이자/PG 예외와 별도 K-패스 환급은 월 모형에서 재현하지 않음.
+
+공식 자료 부분 대조 누적 **90/118장**, 금액 산식 수정 누적 **75장**. 감사 브랜치 전용, 운영 미반영.
+
+검증: 계산기 생성, Python/Node 회귀 및 10,738개 시나리오, Chromium 375·1440px 통과. Jekyll은 현재 설치된 실행 파일이 없어 이번 회차 미검증.
