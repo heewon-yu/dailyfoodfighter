@@ -422,18 +422,23 @@ LAYERS = {
     },
     # ── 하나카드 ────────────────────────────────────────────────────────────
     "하나 스카이패스 아멕스 플래티늄 카드": {
-        "tags": ["해외 2마일", "월 2천 마일"],
-        "summary": "해외 2마일(1마일 10원) · 기본 1마일",
-        "conditional": {
-            "overseas": cat(2, cap=20000, basis="해외 결제 1천원당 2마일(월 2천 마일, 1마일 10원)"),
+        "verifiedOn": "2026-12-14",
+        "tags": ["해외 2마일", "해외 우대 무한도"],
+        "summary": "기본 1마일 · 전월 인정액 50만원↑ 해외 2마일 무한도(중복 없음)",
+        "maximumPointGroups": {
+            "pointUnit": "skypass", "unit": 1000, "replaceBase": True, "rounding": "ceil",
+            "groups": [{"keys": ["overseas"], "points": 2, "label": "적격 해외 2마일(전월 50만원 가정)"}],
         },
     },
     "원더카드 2.0 FREE": {
-        "tags": ["간편결제·지정점 우대", "교통 우대"],
-        "summary": "간편결제·지정 가맹점·교통 우대(기본 0.7%)",
+        "verifiedOn": "2026-12-14",
+        "tags": ["기본 0.7%", "지정 할인 통합 5만원"],
+        "summary": "기본 0.7% 무제한 · 지정 결제 1.2% 또는 쿠팡·마트 2%·버스/지하철 3% 통합 월 5만원",
         "conditional": {
-            "online": cat(2, cap=5000, basis="간편결제·지정 온라인 우대"),
-            "transit": cat(5, cap=5000, basis="버스·지하철 우대"),
+            "general": cat(1.2, unlimited=True, basis="국내 적격 일반 소비를 하나Pay 결제로 가정"),
+            "online": cat(2, group="hana-wonder-free", group_cap=50_000, basis="적격 쿠팡 직접 온라인 구매 가정"),
+            "mart": cat(2, group="hana-wonder-free", group_cap=50_000, basis="공식 지정 마트 직영점 오프라인 가정"),
+            "transit": cat(3, group="hana-wonder-free", group_cap=50_000, basis="적격 시내버스·지하철만 가정"),
         },
     },
     "MOVING카드 ALLDAY모드": {
