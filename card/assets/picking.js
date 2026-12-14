@@ -490,7 +490,8 @@
         var subtotal = g.keys.reduce(function(total, k) { return total + n(spends[k]); }, 0);
         var pts;
         if (pt.replaceBase) {
-          pts = Math.floor(subtotal * g.points / pt.unit + .5);
+          var rawPoints = subtotal * g.points / pt.unit;
+          pts = pt.rounding === "ceil" ? Math.ceil(rawPoints) : Math.floor(rawPoints + .5);
           g.keys.forEach(function(k) { pointRemaining[k] = 0; });
         } else {
           var used = Math.min(budget, subtotal * g.points / pt.unit);
@@ -498,7 +499,7 @@
           pts = used * (g.points - pt.basicPoints) / g.points;
         }
         pointRows.push({label:g.label, spend:subtotal, cap:null, gain:pts * cfg.pointValuations[pt.pointUnit].won,
-          basis:pt.replaceBase ? "월 청구액 합산 후 포인트 반올림" : "월 소비 합계 추정 · 우대 한도 후 기본 적립"});
+          basis:pt.replaceBase ? (pt.rounding === "ceil" ? "월 청구액 합산 후 마일 올림" : "월 청구액 합산 후 포인트 반올림") : "월 소비 합계 추정 · 우대 한도 후 기본 적립"});
       });
       var pointResidual = calc(base, pointRemaining, {}, {});
       var pointMaximum = pointResidual.monthly + pointRows.reduce(function(total, row) { return total + row.gain; }, 0);
