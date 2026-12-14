@@ -256,6 +256,17 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   .editorial-home__quick a { font-size:18px; padding-inline:12px; }
   .editorial-home__menu > summary { min-width:52px; min-height:52px; }
   .editorial-home__hamb { width:30px; height:9px; }
+  .editorial-home__gallery--shuffled {
+    width:min(1240px,100%);
+    --key-size:min(74%,clamp(200px,14.5vw,240px));
+    min-height:max(650px,calc(100svh - 148px));
+    align-content:start;
+    row-gap:clamp(94px,10vh,145px);
+    padding-top:clamp(30px,4.6vh,64px);
+  }
+  .editorial-home__gallery--shuffled .editorial-home__flight {
+    width:min(86%,clamp(700px,52vw,800px));
+  }
   .editorial-home__panel { width:min(390px,calc(100vw - 32px)); }
   .editorial-home__panel a, .editorial-home__panel summary:not(.editorial-home__menu > summary) { font-size:14px; }
 }
