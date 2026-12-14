@@ -246,7 +246,7 @@
 
 ### 10.5 검증
 
-- `test_card_pages.py`(이번 회귀 검사 16건 추가), `build_card_pages.py --check`, `build_picking.py --base-release-check`, `test_picking.py`, `picking_union_qa.py`, `picking_all_layers_audit.py`, `picking_basic_qa.py`, `test_picking_ties.js`, `test_picking_parity.js` 모두 통과.
+- `test_card_pages.py`(이번 회귀 검사 15건 추가), `build_card_pages.py --check`, `build_picking.py --base-release-check`, `test_picking.py`, `picking_union_qa.py`, `picking_all_layers_audit.py`, `picking_basic_qa.py`, `test_picking_ties.js`, `test_picking_parity.js` 모두 통과.
 - 허브 수정 후 `build_picking.py`를 다시 돌려 picking-data.json 118장 중 바뀐 카드 0장을 확인하고 원래 파일로 되돌렸다.
 - 수동 검산: 알파벳카드T, 해외 100만원 + 온라인 30만원 → 20,000 + 2,100 = 22,100원, 22,100 ÷ 1,300,000 = 1.70%. 계산기 결과와 같다.
 
