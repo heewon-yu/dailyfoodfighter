@@ -130,13 +130,13 @@ ISSUER_COMPONENT_RULES = {
     HANA_AMEX_SKY: dict(
         issuer="하나카드", url="https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912",
         fee=45000, previous=0, excluded=EXCLUDED_PUBLIC, state="verified_base",
-        note="실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 특별 적립은 이번 기본 비교에서 제외. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요.",
+        note="실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 2마일은 전월 인정액 50만원 이상일 때 기본을 대신하고 최대층에만 반영. 월 한도 없음. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요.",
         parts=[{"unit":1000,"value":MILE_WON,"label":"국내 일반 결제 기본 마일","domesticOnly":True,"rounding":"ceil"},
                {"unit":1000,"value":MILE_WON,"label":"해외 일반 결제 기본 마일","keys":["overseas"],"rounding":"ceil"}]),
     HANA_WONDER: dict(
         issuer="하나카드", url="https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780",
         fee=12000, previous=0, excluded=EXCLUDED_PUBLIC, state="verified_base",
-        note="원더카드 2.0 FREE 기본 제공 기준. 국내외 일반 신용 결제 0.7% 청구할인, 실적·한도 없음. 간편결제·지정 가맹점 및 버스·지하철 우대율은 이번 기본 비교에 미합산. 외화 하나머니·무이자할부·공과금·임대료·상품권·상품권식 충전 등 제외.",
+        note="원더카드 2.0 FREE 기본 제공 기준. 국내외 일반 신용 결제 0.7% 청구할인, 실적·한도 없음. 간편결제·지정 쿠팡·마트·시내교통은 조건부. 베이커리는 별도 입력 부재로 미합산. 해외 수수료 및 온가족·혜택플러스는 비교에서 제외. 외화 하나머니·무이자할부·공과금·임대료·상품권·상품권식 충전 등 제외.",
         parts=[{"unit":1000,"value":7,"label":"국내외 일반 신용 결제 기본 할인"}]),
     KA300: dict(
         issuer="현대카드", url="https://www.hyundaicard.com/upload/card/T_AZW-20240930-1342-70_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%EC%B9%B4%EB%93%9C_300_V2.pdf#page=3",
