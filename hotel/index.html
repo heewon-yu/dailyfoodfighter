@@ -257,7 +257,7 @@
       <span id="data-status" style="display:block;margin-top:4px;color:#6f6889;font-size:.8rem">2026-12-12 06:00 KST 기준 · 콘래드·월도프 아스토리아·LXR 119곳</span>
       <small class="queue-notice-copy" style="display:block;margin-top:4px;font-size:.8rem;line-height:1.55">
         조회는 순차적으로 진행되며, 일시적으로 제한되면 늦어질 수 있어요.<br>
-        최신 결과는 <a href="/hotel/#today">‘오늘의 호텔’의 ‘웹큐 갱신’</a>에서 확인해 주세요.
+        최신 결과는 <a href="#hotel-today-results">‘오늘의 호텔’의 ‘웹큐 갱신’</a>에서 확인해 주세요.
       </small>
     </div>
   </div>
@@ -434,7 +434,7 @@
     <div class="panel">
       <h2 class="result__title">오늘의 호텔</h2>
       <p class="result__meta">한국시간 기준으로 오늘 확인한 숙박 기록입니다. 일일 갱신은 향후 30일 요약입니다. 월 전체 보기에는 저장된 날짜별 기록만 표시합니다. 실제 요금과 객실은 힐튼에서 확인하세요.</p>
-      <div id="hotel-today-results" aria-busy="false"></div>
+      <div id="hotel-today-results" aria-busy="false" style="scroll-margin-top:5rem"></div>
     </div>
   </section>
 
@@ -708,7 +708,7 @@
 }
 </script>
 <script src="/hotel/assets/hotel-today.js?v=4" defer></script>
-<script src="/hotel/assets/hotel-stay-v31.js?v=5" defer></script>
+<script src="/hotel/assets/hotel-stay-v31.js?v=6-queue-link" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>
 /* Use the catalog already loaded by the hotel app; no separate fetch. */
