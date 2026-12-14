@@ -370,9 +370,36 @@
     });
   }
 
+  /* TOP 5 선정: 같은 계열 중복 제거 뒤 5장을 고르고, 5위와 월 혜택(원 단위)이 같은 카드는
+     이름 순으로 잘라내지 않고 공동 순위로 함께 보여 준다(최대 TIE_LIMIT장). 순위는 1,2,2,4 방식. */
+  var TIE_LIMIT = 10;
+  function pickTop(res) {
+    var families = {}, eligible = [];
+    res.forEach(function (r) {
+      var score = Math.round(sortMode === "max" ? r.layers.max : r.layers.confirmed);
+      if (score <= 0 || (r.rankFamily && families[r.rankFamily])) return;
+      if (r.rankFamily) families[r.rankFamily] = true;
+      eligible.push({ r: r, score: score });
+    });
+    if (!eligible.length) return { rows: [], hidden: 0 };
+    var cut = eligible.length > 5 ? eligible[4].score : -1, rows = [], hidden = 0;
+    eligible.forEach(function (e, i) {
+      if (i < 5) rows.push(e);
+      else if (e.score === cut) { if (rows.length < TIE_LIMIT) rows.push(e); else hidden++; }
+    });
+    rows.forEach(function (e) {
+      var above = 0, same = 0;
+      rows.forEach(function (o) { if (o.score > e.score) above++; else if (o.score === e.score) same++; });
+      e.r.rank = above + 1;
+      e.r.tied = same > 1 || (hidden > 0 && e.score === cut);
+    });
+    return { rows: rows.map(function (e) { return e.r; }), hidden: hidden };
+  }
+
   /* 카드 1장당 1개 통합 장표 — 정적 페이지(scripts/build_picking.py)와 같은 구성 */
-  function sheetHtml(rows) {
-    var html = '<h3>계산 결과 — ' + (sortMode === 'max' ? '최대 혜택' : '확정 혜택') + ' TOP 5</h3>';
+  function sheetHtml(rows, hidden) {
+    var html = '<h3>계산 결과 — ' + (sortMode === 'max' ? '최대 혜택' : '확정 혜택') + ' TOP 5'
+      + (rows.length > 5 ? ' <small>(5위 동점 포함 ' + rows.length + '장)</small>' : '') + '</h3>';
     rows.forEach(function (r, i) {
       var pros = (r.benefits || []).filter(function(b) { return !/바우처|숙박권|기프트|상품권 제공/.test(b); }).slice(0, 2).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") || '<li>공식 조건 참고</li>';
       var outs = (r.perfOut || [])[0] || "카드사 상품설명서 확인 필요";
@@ -391,8 +418,8 @@
       }).join("") || '<li>이 조건에서 확인된 할인·적립 항목이 없습니다.</li>';
       var shownRate = sortMode === "max" ? r.layers.maxRate : r.layers.confirmedRate;
       html += '<article class="pick-sheet"><header class="pick-sheet__head">'
-        + '<span class="pick-sheet__rank">' + (i + 1) + '</span>'
-        + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + '</p></div>'
+        + '<span class="pick-sheet__rank">' + (r.rank || i + 1) + '</span>'
+        + '<div class="pick-sheet__title"><h3>' + esc(r.name) + '</h3><p>' + (r.tied ? '<b class="pick-tie">공동 ' + r.rank + '위</b> · ' : '') + esc(r.issuer) + ' · 전월실적 ' + esc(r.preText || "무실적") + '</p></div>'
         + '<div class="pick-sheet__rate"><b>' + shownRate.toFixed(2) + '%</b><small>' + (sortMode === "max" ? "최대 혜택 피킹률" : "확정 혜택 피킹률") + '</small></div>'
         + '</header><dl class="pick-sheet__grid">'
         + '<div><dt>확정 월 혜택</dt><dd><b>' + won(r.layers.confirmed) + '</b> · ' + r.layers.confirmedRate.toFixed(2) + '%</dd></div>'
@@ -411,6 +438,7 @@
         + '<details class="pick-sheet__ev"><summary>항목별 산출 근거 보기</summary><ul class="pick-evidence">' + gainRows + '</ul></details>'
         + '</article>';
     });
+    if (hidden) html += '<p class="pick-note">5위와 월 혜택이 같은 카드 ' + hidden + '장이 더 있습니다. 아래 전체 표에서 확인하세요.</p>';
     return html;
   }
 
@@ -501,14 +529,8 @@
     });
     var out = q("pick-live");
     if (out) {
-      var pickedFamilies = new Set();
-      var eligible = res.filter(function (r) {
-        var score = sortMode === "max" ? r.layers.max : r.layers.confirmed;
-        if (score <= 0 || (r.rankFamily && pickedFamilies.has(r.rankFamily))) return false;
-        if (r.rankFamily) pickedFamilies.add(r.rankFamily);
-        return true;
-      });
-      out.innerHTML = eligible.length ? sheetHtml(eligible.slice(0, 5)) : '<p class="pick-note">' + (total ? '현재 입력에서 확인된 월 혜택이 없습니다.' : '월 소비금액을 입력하거나 예시 소비를 채워주세요.') + '</p>';
+      var top = pickTop(res);
+      out.innerHTML = top.rows.length ? sheetHtml(top.rows, top.hidden) : '<p class="pick-note">' + (total ? '현재 입력에서 확인된 월 혜택이 없습니다.' : '월 소비금액을 입력하거나 예시 소비를 채워주세요.') + '</p>';
       out.hidden = false;
       var st = q("pick-static");
       if (st) st.hidden = true;
@@ -578,14 +600,8 @@
     });
     var title = document.querySelector ? document.querySelector("#pick-static h2") : null;
     if (title) title.textContent = sortMode === "max" ? "기본 시나리오 결과 — 최대 혜택 TOP 5" : "기본 시나리오 결과 — 확정 혜택 TOP 5";
-    var families = {};
-    var picked = res.filter(function (r) {
-      var score = sortMode === "max" ? r.layers.max : r.layers.confirmed;
-      if (score <= 0 || (r.rankFamily && families[r.rankFamily])) return false;
-      if (r.rankFamily) families[r.rankFamily] = true;
-      return true;
-    }).slice(0, 5);
-    box.innerHTML = sheetHtml(picked);
+    var top = pickTop(res);
+    box.innerHTML = sheetHtml(top.rows, top.hidden);
   }
 
   function setSort(mode) {

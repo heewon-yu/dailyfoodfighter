@@ -39,6 +39,8 @@ from picking_corrections_2026_12_10 import (
 )
 
 ROOT = card_data.ROOT
+# 사이트 공통 애널리틱스(정본 _includes/analytics.html). 재생성 때 빠지지 않게 생성기가 직접 낸다.
+ANALYTICS = (ROOT / "_includes" / "analytics.html").read_text(encoding="utf-8").rstrip("\n")
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
 CSS_VERSION = "8"
@@ -566,24 +568,35 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
     )
 
 
+TIE_LIMIT = 10
+
+
 def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
     """카드 1장당 1개 통합 장표 — 피킹률·연회비·월/연 혜택·전월실적·장단점·유의사항."""
     ranked = sorted((c for c in cards if c["layers"]["confirmedMonthly"] > 0),
                     key=lambda c: (-c["layers"]["confirmedRate"], -c["layers"]["confirmedMonthly"], c["name"]))
-    selected, families = [], set()
+    eligible, families = [], set()
     for c in ranked:
         family = c.get("rankFamily")
         if family and family in families:
             continue
         if family:
             families.add(family)
-        selected.append(c)
-        if len(selected) == top:
-            break
+        eligible.append(c)
+    # 5위와 확정 월 혜택(원 단위)이 같은 카드는 이름 순으로 자르지 않고 공동 순위로 함께 싣는다(picking.js pickTop과 같은 규칙).
+    score = lambda c: round(c["layers"]["confirmedMonthly"])
+    cut = score(eligible[top - 1]) if len(eligible) > top else None
+    tail = [c for c in eligible[top:] if score(c) == cut]
+    selected = eligible[:top] + tail[: TIE_LIMIT - top]
+    hidden = len(tail) - len(tail[: TIE_LIMIT - top])
+    ranks = {c["name"]: 1 + sum(score(o) > score(c) for o in selected) for c in selected}
+    tied = {c["name"]: sum(score(o) == score(c) for o in selected) > 1 or (hidden > 0 and score(c) == cut) for c in selected}
     ranked = selected
     label = {c["key"]: c["label"] for c in CATEGORIES}
     blocks = []
-    for i, c in enumerate(ranked, 1):
+    for c in ranked:
+        i = ranks[c["name"]]
+        tie_label = f'<b class="pick-tie">공동 {i}위</b> · ' if tied[c["name"]] else ""
         r = results[c["name"]]
         lay = c["layers"]
         features = [b for b in c["benefits"] if not any(word in b for word in ("바우처", "숙박권", "기프트", "상품권 제공"))]
@@ -620,7 +633,7 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             f'<article class="pick-sheet" data-card="{esc(c["name"])}">'
             '<header class="pick-sheet__head">'
             f'<span class="pick-sheet__rank">{i}</span>'
-            f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])}</p></div>'
+            f'<div class="pick-sheet__title"><h3>{esc(c["name"])}</h3><p>{tie_label}{esc(c["issuer"])} · 전월실적 {esc(c["preMonthText"])}</p></div>'
             f'<div class="pick-sheet__rate"><b>{lay["confirmedRate"]:.2f}%</b><small>확정 혜택 피킹률</small></div>'
             "</header>"
             '<dl class="pick-sheet__grid">'
@@ -642,6 +655,8 @@ def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
             f'<details class="pick-sheet__ev"><summary>항목별 산출 근거 보기</summary><ul class="pick-evidence">{gain_rows}</ul></details>'
             "</article>"
         )
+    if hidden:
+        blocks.append(f'<p class="pick-note">5위와 월 혜택이 같은 카드 {hidden}장이 더 있습니다. 아래 전체 표에서 확인하세요.</p>')
     return "\n".join(blocks)
 
 def type_leaders(cards: list[dict], results: dict) -> str:
@@ -811,6 +826,8 @@ def render(data: dict) -> str:
 
     page = f"""<!doctype html>
 <html lang="ko"><head>
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/everyday-zip-relief-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/everyday-zip-relief-180.png">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#b45309">
@@ -825,9 +842,10 @@ def render(data: dict) -> str:
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="https://dailyfoodfighter.com/card/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/air/assets/milemap-app.css?v=22">
+<link rel="stylesheet" href="/air/assets/air-app.css?v=22">
 <link rel="stylesheet" href="/card/assets/card-topics.css?v={CSS_VERSION}">
 <style>
+.pick-tie{{color:#92400e;font-weight:700}}
 .pick-sortbar{{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}}
 .pick-sort{{appearance:none;border:1px solid #d6c3a1;background:#fff;color:#7c4a03;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem;cursor:pointer}}
 .pick-sort.is-on{{background:#b45309;border-color:#b45309;color:#fff}}
@@ -837,6 +855,7 @@ def render(data: dict) -> str:
 @media(max-width:640px){{.pick-sortbar{{gap:6px}}.pick-sort{{padding:7px 11px;font-size:.85rem}}}}
 </style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))}</script>
+{ANALYTICS}
 </head>
 <body><main class="card-main">
 <a class="dff-home-back" href="/card/">← 이달의 카드지도</a>
@@ -906,7 +925,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=16" defer></script>
+<script src="/card/assets/picking.js?v=17" defer></script>
 </body></html>
 """
     return page

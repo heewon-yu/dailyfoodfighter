@@ -26,6 +26,12 @@ from card_topics import TOPICS  # noqa: E402
 ROOT = card_data.ROOT
 SITE = card_data.SITE
 CSS_VERSION = "8"
+# 사이트 공통 head 삽입물. 생성기가 직접 내야 재생성 때 사라지지 않는다.
+HEAD_ICONS = (
+    '  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/everyday-zip-relief-192.png">\n'
+    '  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/everyday-zip-relief-180.png">\n'
+)
+ANALYTICS = (ROOT / "_includes" / "analytics.html").read_text(encoding="utf-8").rstrip("\n") + "\n"
 
 
 
@@ -214,6 +220,8 @@ def related_nav(current: str) -> str:
         if slug == current:
             continue
         links.append(f'<a href="/card/{slug}/">{esc(cfg["nav"])}</a>')
+    # 손으로 관리하는 주제 페이지(생성 대상 아님)도 다른 주제에서 들어올 수 있게 둔다.
+    links.append('<a href="/card/network-benefits/">국제브랜드 등급 혜택</a>')
     links.append('<a href="/card/">이달의 카드지도 전체</a>')
     return f'<nav class="src-list" aria-label="카드 혜택 주제별 비교">{"".join(links)}</nav>'
 
@@ -368,6 +376,10 @@ def data_faqs(cards: list[dict], label: str) -> list[tuple[str, str]]:
 # ---------------------------------------------------------------- page render
 def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
     cards = cfg["cards"](data)
+    # 카드 수가 바뀌어도 제목·설명·FAQ의 "N장"이 표와 어긋나지 않게 실제 개수로 채운다.
+    count = str(len(cards))
+    cfg = {k: (v.replace("{n}", count) if isinstance(v, str) else v) for k, v in cfg.items()}
+    cfg["faq"] = [(q.replace("{n}", count), a.replace("{n}", count)) for q, a in cfg["faq"]]
     url = f"{SITE}/card/{slug}/"
     title = cfg["title"]
     desc = cfg["description"]
@@ -450,7 +462,7 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
 
     page = f"""<!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{HEAD_ICONS}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#b45309">
 <title>{esc(title)}</title>
@@ -470,7 +482,7 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
 <link rel="stylesheet" href="/air/assets/air-app.css?v=22">
 <link rel="stylesheet" href="/card/assets/card-topics.css?v={CSS_VERSION}">
 {schema_block(graph)}
-</head>
+{ANALYTICS}</head>
 <body><main class="card-main">
 <a class="dff-home-back" href="/card/">← 이달의 카드지도</a>
 {"".join(body_parts)}
