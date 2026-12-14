@@ -493,7 +493,8 @@ def layer_eval(card: dict, spends: dict) -> dict:
             subtotal = sum(spends.get(key, 0) for key in group["keys"])
             tier = group["points"]
             if point_rule.get("replaceBase"):
-                points += int(subtotal * tier / point_rule["unit"] + 0.5)
+                raw_points = subtotal * tier / point_rule["unit"]
+                points += -int(-raw_points // 1) if point_rule.get("rounding") == "ceil" else int(raw_points + 0.5)
                 for key in group["keys"]:
                     remaining[key] = 0
             else:
