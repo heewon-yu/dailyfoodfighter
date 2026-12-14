@@ -476,7 +476,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 특별 적립은 이번 기본 비교에서 제외. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요."
+    "실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 2마일은 전월 인정액 50만원 이상일 때 기본을 대신하고 최대층에만 반영. 월 한도 없음. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요."
    ],
    "perfOut": [],
    "perfIn": [
@@ -494,8 +494,8 @@
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2237,
    "discoveryRank": 80,
-   "verifiedOn": "2026-12-08",
-   "officialNote": "실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 특별 적립은 이번 기본 비교에서 제외. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요. 해외 2마일은 조건부 혜택으로 분리했습니다(1마일=10원).",
+   "verifiedOn": "2026-12-14",
+   "officialNote": "실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 2마일은 전월 인정액 50만원 이상일 때 기본을 대신하고 최대층에만 반영. 월 한도 없음. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요. 해외 2마일은 조건부 혜택으로 분리했습니다(1마일=10원).",
    "reviewOnly": false,
    "components": [
     {
@@ -523,23 +523,29 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
-   "condCats": {
-    "overseas": {
-     "rate": 2,
-     "cap": 20000,
-     "assumedCap": null,
-     "basis": "해외 결제 1천원당 2마일(월 2천 마일, 1마일 10원)",
-     "capAssumed": false,
-     "group": null
-    }
-   },
+   "condCats": {},
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
     "해외 2마일",
-    "월 2천 마일"
+    "해외 우대 무한도"
    ],
-   "conditionSummary": "해외 2마일(1마일 10원) · 기본 1마일",
+   "conditionSummary": "기본 1마일 · 전월 인정액 50만원↑ 해외 2마일 무한도(중복 없음)",
+   "maximumPointGroups": {
+    "pointUnit": "skypass",
+    "unit": 1000,
+    "replaceBase": true,
+    "rounding": "ceil",
+    "groups": [
+     {
+      "keys": [
+       "overseas"
+      ],
+      "points": 2,
+      "label": "적격 해외 2마일(전월 50만원 가정)"
+     }
+    ]
+   },
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "pointUnit": "skypass",
@@ -550,7 +556,7 @@
     "conditionalMaxMonthly": 12300,
     "confirmedRate": 0.814569536423841,
     "conditionalRate": 0.814569536423841,
-    "conditionSummary": "해외 2마일(1마일 10원) · 기본 1마일",
+    "conditionSummary": "기본 1마일 · 전월 인정액 50만원↑ 해외 2마일 무한도(중복 없음)",
     "conditionGap": 0
    },
    "confirmedMonthly": 12300,
@@ -16943,14 +16949,14 @@
    "type": "simple",
    "reviewOnly": false,
    "detailUrl": "https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780",
-   "officialNote": "원더카드 2.0 FREE 기본 제공 기준. 국내외 일반 신용 결제 0.7% 청구할인, 실적·한도 없음. 간편결제·지정 가맹점 및 버스·지하철 우대율은 이번 기본 비교에 미합산. 외화 하나머니·무이자할부·공과금·임대료·상품권·상품권식 충전 등 제외.",
+   "officialNote": "원더카드 2.0 FREE 기본 제공 기준. 국내외 일반 신용 결제 0.7% 청구할인, 실적·한도 없음. 간편결제·지정 쿠팡·마트·시내교통은 조건부. 베이커리는 별도 입력 부재로 미합산. 해외 수수료 및 온가족·혜택플러스는 비교에서 제외. 외화 하나머니·무이자할부·공과금·임대료·상품권·상품권식 충전 등 제외.",
    "annualFee": 12000,
    "feeText": "12,000원",
    "preMonth": 0,
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "원더카드 2.0 FREE 기본 제공 기준. 국내외 일반 신용 결제 0.7% 청구할인, 실적·한도 없음. 간편결제·지정 가맹점 및 버스·지하철 우대율은 이번 기본 비교에 미합산. 외화 하나머니·무이자할부·공과금·임대료·상품권·상품권식 충전 등 제외."
+    "원더카드 2.0 FREE 기본 제공 기준. 국내외 일반 신용 결제 0.7% 청구할인, 실적·한도 없음. 간편결제·지정 쿠팡·마트·시내교통은 조건부. 베이커리는 별도 입력 부재로 미합산. 해외 수수료 및 온가족·혜택플러스는 비교에서 제외. 외화 하나머니·무이자할부·공과금·임대료·상품권·상품권식 충전 등 제외."
    ],
    "perfOut": [],
    "perfIn": [],
@@ -16964,7 +16970,7 @@
    "voucherItems": [],
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
+   "verifiedOn": "2026-12-14",
    "components": [
     {
      "unit": 1000,
@@ -16981,46 +16987,66 @@
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
    "condCats": {
+    "general": {
+     "rate": 1.2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "국내 적격 일반 소비를 하나Pay 결제로 가정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
     "online": {
      "rate": 2,
-     "cap": 5000,
+     "cap": null,
      "assumedCap": null,
-     "basis": "간편결제·지정 온라인 우대",
+     "basis": "적격 쿠팡 직접 온라인 구매 가정",
      "capAssumed": false,
-     "group": null
+     "group": "hana-wonder-free",
+     "groupCap": 50000
+    },
+    "mart": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 지정 마트 직영점 오프라인 가정",
+     "capAssumed": false,
+     "group": "hana-wonder-free",
+     "groupCap": 50000
     },
     "transit": {
-     "rate": 5,
-     "cap": 5000,
+     "rate": 3,
+     "cap": null,
      "assumedCap": null,
-     "basis": "버스·지하철 우대",
+     "basis": "적격 시내버스·지하철만 가정",
      "capAssumed": false,
-     "group": null
+     "group": "hana-wonder-free",
+     "groupCap": 50000
     }
    },
    "confCats": {},
    "condExcluded": [],
    "conditionTags": [
-    "간편결제·지정점 우대",
-    "교통 우대"
+    "기본 0.7%",
+    "지정 할인 통합 5만원"
    ],
-   "conditionSummary": "간편결제·지정 가맹점·교통 우대(기본 0.7%)",
+   "conditionSummary": "기본 0.7% 무제한 · 지정 결제 1.2% 또는 쿠팡·마트 2%·버스/지하철 3% 통합 월 5만원",
    "basicAssumedPrior": 0,
    "basicNoManualTransit": true,
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 8610.0,
-    "conditionalMaxMonthly": 13140.0,
+    "conditionalMaxMonthly": 15390.0,
     "confirmedRate": 0.5701986754966888,
-    "conditionalRate": 0.8701986754966887,
-    "conditionSummary": "간편결제·지정 가맹점·교통 우대(기본 0.7%)",
-    "conditionGap": 4530.0
+    "conditionalRate": 1.019205298013245,
+    "conditionSummary": "기본 0.7% 무제한 · 지정 결제 1.2% 또는 쿠팡·마트 2%·버스/지하철 3% 통합 월 5만원",
+    "conditionGap": 6780.0
    },
    "confirmedMonthly": 8610.0,
-   "conditionalMaxMonthly": 13140.0,
+   "conditionalMaxMonthly": 15390.0,
    "confirmedRate": 0.5701986754966888,
-   "conditionalRate": 0.8701986754966887,
-   "conditionGap": 4530.0
+   "conditionalRate": 1.019205298013245,
+   "conditionGap": 6780.0
   },
   {
    "discoveryRank": 87,
