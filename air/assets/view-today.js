@@ -159,6 +159,8 @@
         else link.removeAttribute("aria-current");
       });
     }
+    // Existing bookmarks to the retired list now land on the default list.
+    const supportedHash = hash => hash === "#daily-collection" ? "#near-term-first" : hash;
     function reveal(hash) {
       const group = groups.find(panel => "#" + panel.id === hash) || groups[0];
       if (!group) return null;
@@ -171,11 +173,12 @@
     }));
     groups.forEach(panel => panel.addEventListener("toggle", syncSelection));
     window.addEventListener("hashchange", () => {
-      const hash = window.location.hash;
+      const hash = supportedHash(window.location.hash);
       if (!hash || groups.some(panel => "#" + panel.id === hash)) reveal(hash);
     });
-    const initial = reveal(window.location.hash);
-    if (initial && "#" + initial.id === window.location.hash) initial.scrollIntoView();
+    const hash = supportedHash(window.location.hash);
+    const initial = reveal(hash);
+    if (initial && "#" + initial.id === hash) initial.scrollIntoView();
   }
 
   async function init() {
@@ -186,19 +189,16 @@
       if (!response.ok || !data.ok || !Array.isArray(data.items)) throw new Error("unavailable");
       const queue = data.items.filter(row => row.source === "queue");
       const nearTermFirst = data.items.filter(row => row.source === "near_term_first");
-      const collection = data.items.filter(row => row.source === "collection");
       root.replaceChildren(
         Air.el("p", { class: "air-inline-note", text: `한국시간 ${data.date} · 오늘 확인 기록과 최신 공개 좌석 표식입니다. 실제 잔여 좌석 수가 아닙니다.` }),
         ...(data.partial ? [Air.el("p", { class: "air-inline-note", text: "기록이 많아 오늘의 최신 기록부터 표시합니다." })] : []),
         Air.el("nav", { class: "air-today-subnav", "aria-label": "오늘의 좌석 갱신 종류" }, [
           Air.el("a", { href: "#near-term-first", text: "일등석 운항 노선 · 30일 이내 좌석" }),
-          Air.el("a", { href: "#queue-refresh", text: "웹큐 갱신" }),
-          Air.el("a", { href: "#daily-collection", text: "일일 증분 등 수집" })
+          Air.el("a", { href: "#queue-refresh", text: "웹큐 갱신" })
         ]),
         section("near-term-first", "일등석 운항 노선 · 30일 이내 좌석",
           nearTermFirst, "오늘 확인한 30일 이내 일등석 운항 노선 좌석 기록이 없습니다."),
-        section("queue-refresh", "웹큐 갱신", queue, "오늘 완료된 웹큐 기록이 없습니다"),
-        section("daily-collection", "일일 증분 등 수집", collection, "오늘 완료된 수집 기록이 없습니다")
+        section("queue-refresh", "웹큐 갱신", queue, "오늘 완료된 웹큐 기록이 없습니다")
       );
       bindSectionNavigation(root);
     } catch {
