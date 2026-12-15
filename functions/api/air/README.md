@@ -79,6 +79,19 @@ POST /api/air/refresh-request
 - 새 행을 만드는 요청만 센다. `fresh_enough`·`deduped`·`failed_cooldown` 은 큐에 넣지 않으므로 상한에 걸리지 않는다.
 - 상한: `RATE_LIMIT.per_10m = 2`, `RATE_LIMIT.per_24h = 10` (`functions/api/air/refresh-request.js`).
   세는 기준은 같은 `requester`(IP 해시 앞 12자)의 `requested_at` 10분·24시간 창이다.
+- **한도 판정과 적재는 한 문장(원자적 `INSERT … SELECT`)** 이다. 아래 `WHERE` 절이 두 창을 직접 세므로, 같은 방문자가
+  서로 다른 노선을 동시에 요청해도 상한(2건/10건)을 넘지 못한다. 적재된 행이 0건이면 429 로 돌려준다.
+
+```sql
+INSERT INTO air_refresh_queue (origin, destination, month, status, requested_at, attempts, requester)
+SELECT ?, ?, ?, 'pending', ?, 0, ?
+ WHERE ? = 1   -- 우회: requester='anon'(IP 헤더 없는 로컬) 또는 AIR_ADMIN_TOKEN 일치
+    OR ((SELECT COUNT(*) FROM air_refresh_queue WHERE requester = ? AND requested_at >= ?) < 2
+        AND (SELECT COUNT(*) FROM air_refresh_queue WHERE requester = ? AND requested_at >= ?) < 10)
+```
+
+- `requested_at` 은 **최초 접수 시각**이며 재시도·stale 복구가 덮어쓰지 않는다. 그래서 같은 요청이 두 번 세어지지 않고,
+  10분·24시간 창도 최초 접수 시각 기준으로 풀린다(재시도한 행은 `started_at` 으로만 인출 순서가 뒤로 간다).
 - 초과 응답 (HTTP **429**, `Retry-After` 헤더 동봉):
 
 ```json
@@ -92,27 +105,33 @@ POST /api/air/refresh-request
 
 - `limit_window` 는 먼저 찬 창(`10m` → `24h`), `retry_after_seconds` 는 그 창에서 가장 오래된 요청이 만료될 때까지 남은 초(최소 1).
 - IP 헤더가 없는 로컬·프리뷰 요청(`requester="anon"`)은 서로를 막지 않도록 상한을 적용하지 않는다.
-- 인덱스: `idx_air_refresh_queue_requester (requester, requested_at)` — `schema.sql`·`tools/d1-indexes.sql` 에 있고, 코드도 isolate 당 한 번 `CREATE INDEX IF NOT EXISTS` 를 시도한다.
+- 인덱스: `idx_air_refresh_queue_requester (requester, requested_at)` — `schema.sql`·`tools/d1-indexes.sql` 에만 있다.
+  **요청 처리 중 `CREATE INDEX` 를 실행하지 않는다**(2026-12-15 리뷰 반영). 새 환경에서는 아래로 한 번 적용한다.
+
+```sh
+npx wrangler d1 execute air-db --remote --file=tools/d1-indexes.sql
+```
 
 #### 관리자(유희원 님) 예외
 
-사이트 주인의 요청은 상한을 받지 않는다. 헤더 값이 `AIR_ADMIN_TOKEN`(설정했을 때) 또는 `AIR_INGEST_TOKEN` 과 같으면 건너뛴다.
-**토큰은 URL 쿼리로 받지 않는다**(로그·리퍼러 노출 방지). 설정이 없으면 예외도 없다(fail-closed).
+사이트 주인의 요청은 상한을 받지 않는다. 헤더 값이 **`AIR_ADMIN_TOKEN`** 과 같을 때만 건너뛴다.
+**토큰은 URL 쿼리로 받지 않는다**(로그·리퍼러 노출 방지). `AIR_ADMIN_TOKEN` 이 없으면 예외도 없다(fail-closed).
+
+- **적재용 시크릿(`AIR_INGEST_TOKEN`)과 분리된 키다.** 적재 토큰은 큐 인출·보고·D1 쓰기 권한이므로
+  레이트 리밋 우회에 쓰지 않는다. `AIR_INGEST_TOKEN` 값으로는 우회되지 않는다(테스트로 고정).
+- **브라우저(`/air/`)에는 토큰을 두지 않는다.** `air/assets/app.js` 는 `localStorage` 를 읽지 않고
+  요청 헤더도 붙이지 않는다(공용 PC·XSS 로 토큰이 남는 경로 제거). 우회가 필요하면 아래처럼 서버로 직접 요청한다.
 
 ```sh
-# 터미널·curl
+# 터미널·curl — AIR_ADMIN_TOKEN 은 Cloudflare Pages > Settings > Variables and Secrets 에 넣은 그 값
+export AIR_ADMIN_TOKEN='…'
 curl -s -X POST https://dailyfoodfighter.com/api/air/refresh-request \
   -H 'Content-Type: application/json' \
-  -H "x-air-admin-token: $AIR_INGEST_TOKEN" \
+  -H "x-air-admin-token: $AIR_ADMIN_TOKEN" \
   -d '{"origin":"ICN","destination":"NRT","month":"2026-12"}'
-
-# 브라우저(/air/ 화면) — 개발자도구 콘솔에서 한 번만 넣으면 이후 자동 요청이 토큰을 함께 보낸다
-localStorage.setItem('air-admin-token', '<AIR_INGEST_TOKEN 값>');
-# 지울 때: localStorage.removeItem('air-admin-token');
 ```
 
-- 프론트(`air/assets/app.js`)는 `localStorage` 의 `air-admin-token`(`milemap_admin_token` 도 인정)을 읽어
-  POST 헤더 `x-air-admin-token` 으로만 보낸다. 토큰 값은 코드·저장소에 하드코딩하지 않는다.
+- 시크릿을 설정하지 않으면 관리자도 429 를 받는다(방문자와 동일).
 - 429 를 받은 화면은 `잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한)` 안내를 띄우고,
   `retry_after_seconds` 동안 자동 재요청을 멈춘다(`localStorage: air-refresh-rate-limited-until`).
 

@@ -1,6 +1,6 @@
 # 마일지도 웹 재조회 큐 — 운영 규칙 (인출 순서 · 신선도 · 스킵)
 
-- 최종 갱신: **2026-12-09** (변경 커밋 [`83c237e`](https://github.com/heewon-yu/dailyfoodfighter/commit/83c237e))
+- 최종 갱신: **2026-12-15** (레이트 리밋 4대 리뷰 반영 — 리뷰 대상 커밋 [`e1cfde401`](https://github.com/heewon-yu/dailyfoodfighter/commit/e1cfde401353b2fde5e5eebd67f7857a77153ab3), 앞선 인출 순서 규칙 [`83c237e`](https://github.com/heewon-yu/dailyfoodfighter/commit/83c237e))
 - 대상: `dailyfoodfighter` `main` — 마일지도 `/air/`
 - 코드
   - `functions/api/air/refresh-queue.js` — 워커용 인출(claim)·미리보기(peek)·결과 보고(POST)
@@ -91,9 +91,12 @@ ORDER BY CASE WHEN requested_at <= ? THEN 0 ELSE 1 END ASC,                     
 
 - **중복(dedupe)**: 부분 유니크 인덱스 `idx_air_refresh_queue_active (origin, destination, month) WHERE status IN ('pending','processing')` 가 같은 노선-월의 활성 행을 1건만 허용한다. 두 번째 요청은 `UNIQUE constraint failed` 를 잡아 `status:'deduped'` 로 응답한다(동시 요청도 이 인덱스가 막는다).
 - **실패 쿨타임**: 최근 30분 안에 실패한 요청이 있으면 등록을 거절하고 `failed_cooldown` + `retry_after_seconds` 를 준다(같은 403·캡차 반복 방지).
-- **실패 재시도**: 워커가 `failed` 로 보고하면 3회 미만·같은 노선-월의 활성 행이 없을 때 `pending` 으로 되돌리고 `requested_at` 을 지금으로 갱신한다 → 같은 그룹의 맨 뒤(FIFO)로 간다. `note='auto_requeue #n'`.
+- **실패 재시도**: 워커가 `failed` 로 보고하면 3회 미만·같은 노선-월의 활성 행이 없을 때 `pending` 으로 되돌린다. `requested_at`(최초 접수 시각)은 그대로 두고, 인출 순서가 `COALESCE(started_at, requested_at)` 이므로 마지막 시도 시각 기준으로 같은 그룹의 맨 뒤로 간다 → 같은 노선을 연속으로 치지 않는다. `note='auto_requeue #n'`.
 - **일일 전체 상한 없음**: 옛 일일 40건 상한은 없다. 먼저 조회한 결과가 반영되면 다른 사람의 같은 노선-월은 ①에서 `fresh_enough` 로 끝나므로 도배가 쌓이지 않는다.
-- **방문자별 상한(2026-12-15 추가)**: 새 행을 만드는 요청에 한해 같은 `requester`(IP 해시) 기준 **10분 2건·24시간 10건**을 세고, 넘으면 **HTTP 429** `status:'rate_limited'`·`limit_window`·`retry_after_seconds` 로 거절한다. `fresh_enough`·`deduped`·`failed_cooldown` 은 세지 않는다. 관리자(`AIR_INGEST_TOKEN`/`AIR_ADMIN_TOKEN` 헤더 일치)는 건너뛴다. 인덱스 `idx_air_refresh_queue_requester (requester, requested_at)`.
+- **방문자별 상한(2026-12-15 추가)**: 새 행을 만드는 요청에 한해 같은 `requester`(IP 해시) 기준 **10분 2건·24시간 10건**을 세고, 넘으면 **HTTP 429** `status:'rate_limited'`·`limit_window`·`retry_after_seconds` 로 거절한다. `fresh_enough`·`deduped`·`failed_cooldown` 은 세지 않는다.
+  - **한도 판정과 적재는 한 문장(원자적 `INSERT … SELECT`)** 이다. SELECT 로 세고 따로 INSERT 하면 같은 방문자의 동시 요청이 그 틈에 끼어들어 상한을 넘었다(2026-12-15 리뷰). 적재된 행이 0건이면 429 다.
+  - 관리자 우회는 **`AIR_ADMIN_TOKEN` 전용**이다 — 적재용 `AIR_INGEST_TOKEN` 과 분리했고, 미설정이면 fail-closed. **브라우저(`/air/`)에는 토큰을 두지 않는다**(`app.js` 는 `localStorage` 도 헤더도 쓰지 않는다).
+  - 인덱스 `idx_air_refresh_queue_requester (requester, requested_at)` 는 `schema.sql`·`tools/d1-indexes.sql` 에만 있고 **요청 처리 중 `CREATE INDEX` 를 실행하지 않는다**. 적용: `npx wrangler d1 execute air-db --remote --file=tools/d1-indexes.sql`.
 
 ## 5. 요청 횟수 카운터를 만들지 않은 이유
 
@@ -189,3 +192,17 @@ git commit -am "revert(air): 큐 인출 순서 원복" && git push origin main
 게시 후보는 임시 worktree에서 목록·상세를 재생성한 후 `python3 scripts/check_milemap_publication.py --local-routes`로 검사한다. 자동 Jekyll 훅은 Pages 첫 빌드가 실패하여 기본 게시 경로에서 제거했다. Cloudflare 빌드 런타임과 iMac 게시 단계에 통합하기 전까지 자동 생성이 활성화되었다고 간주하지 않는다. 배포 후 `python3 scripts/check_milemap_publication.py --public --all-routes --all-files`로 포인터·해시·노선 HTML 표시를 검사한다. 명령이 반환하는 1은 불일치, 2는 통신·파일 읽기 등 검증 불가다. 이 체크는 브라우저 렌더링/예약 가능 여부를 대신하지 않는다.
 
 일등석 모아보기의 카드 배지는 개별 행 마지막 수집 시각부터 12시간 이상 지난 경우에만 표시한다. 마지막 수집 시각이 없는 경우 원본 갱신 시각을 쓰고, 두 값 모두 없으면 배지를 붙이지 않는다. 웹큐 조회 접수, 403 쿨타임과 다른 화면의 기준은 변경하지 않는다.
+
+## 9. 2026-12-15 코드 리뷰 4건 반영 (레이트 리밋)
+
+리뷰 대상: `e1cfde401` (방문자 레이트 리밋 10분 2건·24시간 10건 최초 적용). 아래 4건을 모두 반영했다.
+
+| # | 지적 | 반영 |
+| --- | --- | --- |
+| ① | 적재 키(`AIR_INGEST_TOKEN`)가 레이트 리밋 우회 키로도 쓰임 + 브라우저 `localStorage` 토큰 | 우회는 **`AIR_ADMIN_TOKEN` 전용**(미설정 시 fail-closed). `refresh-request.js` 에서 `AIR_INGEST_TOKEN` fallback 삭제. `air/assets/app.js` 는 `localStorage` 를 읽지 않고 `x-air-admin-token` 헤더도 붙이지 않는다(테스트로 고정). |
+| ② | `SELECT` 로 건수 확인 후 별도 `INSERT` — 동시 요청이 상한을 넘을 수 있음 | 한도 판정과 적재를 **한 문장 원자적 `INSERT … SELECT`** 로 통합. 적재 0건이면 429. `tests/air-d1/test-refresh-policy.mjs` 가 같은 방문자의 동시 4건을 `Promise.all` 로 보내 **정확히 2건 queued / 2건 429** 를 고정한다(문장별 1ms 지연을 넣어 D1 왕복을 흉내 내는 `SlowD1` 사용 — 예전 구현은 같은 조건에서 4건 모두 들어간다). |
+| ③ | 재시도·stale 복구가 `requested_at` 을 지금으로 덮어씀 | `refresh-queue.js` 의 자동 재큐가 `requested_at`(최초 접수 시각)을 **덮어쓰지 않는다**. 인출 순서는 `COALESCE(started_at, requested_at)` — 재시도한 행은 마지막 인출 시각으로 정렬돼 맨 앞으로 돌아오지 않는다. 스키마 변경 없음. 테스트: 재시도 후 `requested_at` 불변 + 10분 창이 **최초 접수 시각** 기준으로 풀린다. |
+| ④ | 요청 처리 중 `CREATE INDEX IF NOT EXISTS` 실행 | 요청 경로에서 제거. 인덱스는 `functions/api/air/schema.sql` 과 `tools/d1-indexes.sql` 에만 둔다. 적용: `npx wrangler d1 execute air-db --remote --file=tools/d1-indexes.sql`. |
+
+- 워커 계약은 그대로다(`item`·`fresh`·`counts`·`stale_recovered`·`peek.pending`). `queue_worker.py` 수정 불필요.
+- 되돌리기: 이 커밋 하나를 `git revert` 하면 레이트 리밋 자체(`e1cfde401`)는 남고 위 4건만 원복된다.

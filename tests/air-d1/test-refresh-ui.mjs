@@ -143,15 +143,18 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  assert.equal(next.calls.length,0,'the pause survives a reload through localStorage');
 }
 
-/* 관리자 토큰: localStorage 의 토큰을 요청 헤더로만 보낸다(URL 미노출) */
+/* 관리자 토큰은 브라우저에 저장하지 않는다(2026-12-15 리뷰 반영) —
+   localStorage 에 남은 예전 토큰이 있어도 요청 헤더로 보내지 않고, app.js 는 그 키를 읽지 않는다. */
 {
- const storage=new Map([['air-admin-token','admin-token-value']]);
+ const storage=new Map([['air-admin-token','admin-token-value'],['milemap_admin_token','other-token-value']]);
  const b=browser(()=>response({ok:true,status:'queued',item:{id:9,status:'pending'},fresh:{fresh:false}}),storage);
  b.Air.refreshBar({...scope,rows:[row(old)]});await tick();
  assert.equal(b.calls.length,1);
- assert.equal(b.calls[0].headers['x-air-admin-token'],'admin-token-value','admin token travels as a request header');
- assert.doesNotMatch(b.calls[0].url,/admin-token-value/,'the token never appears in the URL');
- assert.doesNotMatch(JSON.stringify(b.calls[0].body),/admin-token-value/,'the token never appears in the body');
+ assert.equal(b.calls[0].headers['x-air-admin-token'],undefined,'browser requests carry no admin token header');
+ assert.equal(b.calls[0].headers.Authorization,undefined,'browser requests carry no Authorization header');
+ assert.doesNotMatch(code,/refreshAdminToken|ADMIN_TOKEN_KEYS/,'the storage token helpers are gone');
+ assert.doesNotMatch(code,/localStorage[^\n]*admin/i,'app.js never reads an admin token from storage');
+ assert.doesNotMatch(code,/headers\[\s*["']x-air-admin-token/i,'app.js never sets the admin token header');
 }
 
-console.log('PASS: rolling 12h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state, 429 rate-limit notice and admin token header');
+console.log('PASS: rolling 12h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state, 429 rate-limit notice, no browser admin token');

@@ -119,6 +119,11 @@ CREATE INDEX IF NOT EXISTS idx_air_ingest_runs_scope
 --
 --   · status      : pending | processing | done | failed
 --   · requested_at/started_at/finished_at : ISO8601 UTC(Z) — 문자열 비교로 정렬·만료 판정
+--       requested_at 은 **최초 접수 시각**이며 어느 경로에서도 덮어쓰지 않는다(2026-12-15).
+--       방문자 레이트 리밋이 `requester` + `requested_at` 으로 10분·24시간 건수를 세기 때문에,
+--       재시도가 이 값을 지금으로 바꾸면 같은 요청이 두 번 세어지고 한도가 늦게 풀린다.
+--       자동 재큐(failed 재시도)는 requested_at 을 두고 status만 pending 으로 돌리며, 인출 순서는
+--       `COALESCE(started_at, requested_at)` 을 쓰기 시작한 행만 맨 뒤로 간다(스키나 변경 없음).
 --   · requester   : 요청자 구분값(웹은 IP 해시 앞 12자, 워커는 'worker') — 원본 IP 는 저장하지 않는다
 --   · note        : 보고 시 함께 남기는 짧은 메모(수집 시각·행 수 등)
 --   활성(pending/processing) 행은 노선-월당 하나만 존재하도록 부분 유니크 인덱스로 막는다.
@@ -150,9 +155,11 @@ CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_key
 CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requested
   ON air_refresh_queue (requested_at);
 
--- 방문자별 레이트 리밋 (2026-12-15) — 재조회 요청 API 가 INSERT 직전에
---   `WHERE requester = ? AND requested_at >= ?` 로 10분·24시간 건수를 센다.
+-- 방문자별 레이트 리밋 (2026-12-15) — 재조회 요청 API 가 INSERT … SELECT 한 문장 안에서
+--   `WHERE requester = ? AND requested_at >= ?` 로 10분·24시간 건수를 센다(원자적 적재).
 --   이 인덱스가 없으면 요청 때마다 큐 전체를 훑는다(requester 는 INSERT 때만 기록되므로 NULL 행은 자연히 빠진다).
+--   인덱스는 이 파일과 tools/d1-indexes.sql 에서만 만든다 — 요청 처리 중 CREATE INDEX 를 실행하지 않는다
+--   (2026-12-15 리뷰 반영). 적용: npx wrangler d1 execute air-db --remote --file=tools/d1-indexes.sql
 CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requester
   ON air_refresh_queue (requester, requested_at);
 

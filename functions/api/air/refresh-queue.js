@@ -30,13 +30,21 @@ import { isoToMs, sinceIso } from '../../_shared/time.js';
  *
  * 인출 순서 (claim · peek 공통, 2026-12-09)
  *   1) 30분 이상 대기한 요청이 먼저 — 기아(starvation) 방지.
- *      requested_at 이 (지금 − 30분) 이하이면 0, 아니면 1.
- *      기준 시각은 UTC ISO 문자열로 바인딩한다. requested_at 은 모두 `toISOString()`(UTC·Z)으로
- *      저장되므로(등록·자동 재큐 모두) 같은 폭의 문자열 비교가 곧 시간 비교다.
+ *      정렬 기준 시각(`COALESCE(started_at, requested_at)`)이 (지금 − 30분) 이하이면 0, 아니면 1.
+ *      두 열 모두 `toISOString()`(UTC·Z)으로 저장되므로(등록·자동 재큐 모두) 같은 폭의 문자열 비교가 곧 시간 비교다.
  *   2) 그다음 일등석을 실제로 운영하는 노선 — LAX·ORD·LHR·CDG·BOS(양방향).
  *      2026-12-09 스냅숏(a18592173ef9c99e, 78개 파일)에서 cabin='first' & status='available'
  *      행이 있는 방향이 이 5개 목적지(양방향 9개 방향)뿐이고 나머지는 일등석이 전부 unknown 이다.
- *   3) 같은 그룹 안에서는 오래된 요청 순(FIFO) — requested_at ASC, id ASC.
+ *   3) 같은 그룹 안에서는 오래된 요청 순(FIFO) — 정렬 기준 시각 ASC, id ASC.
+ *
+ * 정렬 기준 시각을 `COALESCE(started_at, requested_at)` 로 두는 이유 (2026-12-15 리뷰 반영)
+ *   · `requested_at` 은 최초 접수 시각이다. 방문자 레이트 리밋(10분 2건·24시간 10건)이 이 값을
+ *     기준으로 건수를 세므로, 재시도나 stale 복구가 이 값을 지금으로 덮어쓰면 같은 요청이 두 번
+ *     세어지거나 창이 밀려 한도가 늦게 풀린다. 그래서 어느 경로에서도 덮어쓰지 않는다.
+ *   · 재시도한 행이 곧바로 맨 앞으로 돌아와 같은 노선을 연속으로 치지 않도록, 한 번이라도
+ *     인출된 행은 마지막 인출 시각(`started_at`)을 정렬 기준으로 쓴다. 한 번도 인출되지 않은 행은
+ *     `started_at` 이 NULL 이므로 자연히 접수 시각(`requested_at`) 순서가 된다.
+ *   · 스키나 변경은 없다. 인출 순서만 바뀌고 응답 형식은 그대로다(워커 의존).
  *   요청 횟수 카운터는 두지 않는다(스키마 변경 없음). 응답 형식은 바꾸지 않는다(워커 의존).
  *
  * 스키마: 같은 폴더 schema.sql (테이블 air_refresh_queue)
@@ -74,13 +82,16 @@ const FIRST_CLASS_SET_SQL = FIRST_CLASS_DESTINATIONS.filter(code => /^[A-Z]{3}$/
 
 /**
  * 인출·미리보기 공용 ORDER BY. 바인딩은 기준 시각 1개뿐이라 순서가 어긋날 수 없다.
+ * 정렬 기준 시각은 `COALESCE(started_at, requested_at)` — 재시도(자동 재큐)한 행이 맨 앞으로
+ * 되돌아오지 않도록 마지막 인출 시각을 쓰고, 한 번도 인출되지 않은 행은 접수 시각을 쓴다.
+ * `requested_at` 은 최초 접수 시각으로 불변이라 방문자 레이트 리밋 집계가 흔들리지 않는다.
  * @param {string} starvationCutoff (지금 − 30분) UTC ISO 문자열
  */
 function claimOrderSql(starvationCutoff) {
   return {
-    sql: `ORDER BY CASE WHEN requested_at <= ? THEN 0 ELSE 1 END ASC,
+    sql: `ORDER BY CASE WHEN COALESCE(started_at, requested_at) <= ? THEN 0 ELSE 1 END ASC,
               CASE WHEN destination IN (${FIRST_CLASS_SET_SQL}) OR origin IN (${FIRST_CLASS_SET_SQL}) THEN 0 ELSE 1 END ASC,
-              requested_at ASC, id ASC`,
+              COALESCE(started_at, requested_at) ASC, id ASC`,
     params: [starvationCutoff]
   };
 }
@@ -360,14 +371,16 @@ export async function onRequestPost({ request, env }) {
 
       if (attempts < MAX_RETRY_ATTEMPTS && !dup) {
         const requeueNote = (note ? `${note} (auto_requeue #${attempts})` : `auto_requeue #${attempts}`).slice(0, 300);
+        // requested_at(최초 접수 시각)은 건드리지 않는다 — 레이트 리밋 집계·기다린 시간의 기준이다.
+        // started_at(마지막 인출 시각)도 지우지 않는다 — 재시도한 행을 인출 순서상 맨 뒤로 보내는 기준.
         await db
           .prepare(
             `UPDATE air_refresh_queue
-                SET status = 'pending', requested_at = ?, started_at = NULL, finished_at = NULL,
+                SET status = 'pending', finished_at = NULL,
                     error_msg = ?, note = ?
               WHERE id = ? AND status = 'processing'`
           )
-          .bind(nowIso, errorMsg, requeueNote, id)
+          .bind(errorMsg, requeueNote, id)
           .run();
         const saved = await db.prepare(`SELECT * FROM air_refresh_queue WHERE id = ?`).bind(id).first();
         return json({ ok: true, requeued: true, item: itemOf(saved), counts: await counts(db) });

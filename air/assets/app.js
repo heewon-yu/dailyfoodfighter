@@ -1833,17 +1833,10 @@
   }
   const refreshMemory = new Map();
   const refreshKey = scope => `${scope.origin}-${scope.destination}-${scope.month}`;
-  /* 관리자(유희원 님) 예외 토큰 — 브라우저 localStorage 에 넣으면 요청 헤더로만 전달한다(URL 노출 없음). */
-  const ADMIN_TOKEN_KEYS = ["air-admin-token", "milemap_admin_token"];
-  function refreshAdminToken() {
-    for (const storageKey of ADMIN_TOKEN_KEYS) {
-      try {
-        const value = String(localStorage.getItem(storageKey) || "").trim();
-        if (value) return value;
-      } catch (error) { /* 시크릿 모드·저장소 차단 — 토큰 없이 요청한다. */ }
-    }
-    return "";
-  }
+  /* 관리자 예외 토큰은 브라우저에 두지 않는다(2026-12-15 리뷰 반영).
+     레이트 리밋 우회는 `x-air-admin-token` / `Authorization: Bearer $AIR_ADMIN_TOKEN` 으로
+     서버에 직접 요청할 때(터미널·스크립트)만 쓴다. 브라우저 localStorage 에 토큰을 넣지 않으므로
+     공용 PC·XSS 로 토큰이 새거나, 적재 토큰이 브라우저에 남는 일이 없다. */
   function refreshStored(key) {
     try { return Number(localStorage.getItem(key)) || 0; } catch (error) { return 0; }
   }
@@ -1906,8 +1899,6 @@
   }
   async function refreshPost(scope) {
     const headers = { "Content-Type": "application/json" };
-    const token = refreshAdminToken();
-    if (token) headers["x-air-admin-token"] = token;
     return refreshResponse(await fetch(API_ROOT + "refresh-request", { method: "POST",
       headers, body: JSON.stringify(scope), cache: "no-store" }));
   }
