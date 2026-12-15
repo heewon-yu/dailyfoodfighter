@@ -183,11 +183,19 @@
 
   async function init() {
     const root = document.getElementById("air-today-view");
+    const queueLastSuccess = document.getElementById("air-queue-last-success");
     try {
       const [response] = await Promise.all([fetch("/api/air/today"), Air.airports().catch(() => {})]);
       const data = await response.json();
       if (!response.ok || !data.ok || !Array.isArray(data.items)) throw new Error("unavailable");
       const queue = data.items.filter(row => row.source === "queue");
+      const latest = queue.reduce((max, row) => {
+        const time = Date.parse(row.checked_at);
+        return Number.isFinite(time) ? Math.max(max, time) : max;
+      }, -Infinity);
+      if (queueLastSuccess) queueLastSuccess.textContent = Number.isFinite(latest)
+        ? `오늘 마지막으로 확인된 웹큐 조회: ${Air.fmtDateTime(new Date(latest).toISOString())} (한국시간).`
+        : "오늘 성공한 웹큐 조회 기록이 아직 확인되지 않아요.";
       const nearTermFirst = data.items.filter(row => row.source === "near_term_first");
       root.replaceChildren(
         Air.el("p", { class: "air-inline-note", text: `한국시간 ${data.date} · 오늘 확인 기록과 최신 공개 좌석 표식입니다. 실제 잔여 좌석 수가 아닙니다.` }),
@@ -202,6 +210,7 @@
       );
       bindSectionNavigation(root);
     } catch {
+      if (queueLastSuccess) queueLastSuccess.textContent = "오늘 마지막 성공 조회 시각을 확인할 수 없어요.";
       root.replaceChildren(Air.emptyState("오늘의 갱신 내역을 불러오지 못했어요", "잠시 후 다시 열어 주세요. 기존 검색과 달력은 그대로 이용할 수 있습니다."));
     } finally {
       root.setAttribute("aria-busy", "false");

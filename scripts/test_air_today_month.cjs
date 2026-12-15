@@ -23,7 +23,7 @@ function dataRow(origin, destination, month, day, cabin, status) {
     for (const width of [320, 390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 844 } });
       const errors = [], requests = [], writes = [];
-      let scopeOffline = false;
+      let scopeOffline = false, todayMode = "normal";
       page.on("pageerror", error => errors.push(error.message));
       await page.clock.setFixedTime(new Date("2026-12-12T00:56:00Z"));
       await page.route("**/*", async route => {
@@ -35,8 +35,9 @@ function dataRow(origin, destination, month, day, cabin, status) {
         }
         let json;
         if (url.pathname === "/api/air/today") {
-          json = { ok: true, date: "2026-12-12", items: cases.map(([source, origin, destination, month]) => ({
-            source, origin, destination, month, checked_at: checkedAt, business_seen: true, first_seen: false
+          if (todayMode === "offline") return route.fulfill({ status: 503 });
+          json = { ok: true, date: "2026-12-12", items: cases.filter(([source]) => todayMode !== "empty" || source !== "queue").map(([source, origin, destination, month]) => ({
+            source, origin, destination, month, checked_at: source === "queue" ? checkedAt : "2026-12-12T10:56:00+09:00", business_seen: true, first_seen: false
           })) };
         } else if (url.pathname === "/api/air/routes") {
           const scope = url.searchParams.get("scopes");
@@ -77,6 +78,8 @@ function dataRow(origin, destination, month, day, cabin, status) {
       await page.goto(app + "/air/today/");
       const buttons = page.getByRole("button", { name: "월 전체 보기", exact: true });
       await buttons.first().waitFor();
+      assert.match(await page.locator("#air-queue-last-success").textContent(), /08:56/);
+      assert.match(await page.getByRole("link", { name: /대한항공 공식 보너스 좌석 조회/ }).getAttribute("href"), /^https:\/\/www\.koreanair\.com\/booking\/search\?bookingType=A$/);
       assert.equal(await page.locator(".air-today-subnav a").count(), 2);
       assert.equal(await page.locator("#daily-collection").count(), 0);
       assert.equal(await page.getByText("일일 증분 등 수집").count(), 0);
@@ -124,6 +127,12 @@ function dataRow(origin, destination, month, day, cabin, status) {
         await page.getByRole("grid").waitFor();
         assert.match(await page.locator(".calendar-head").textContent(), /ICN.*ATL/);
         assert.match(await page.locator(".calendar-grid [aria-label^='2026-12-14 ']").getAttribute("class"), /is-available/);
+      }
+      for (const [mode, label] of [["empty", /기록이 아직 확인되지/], ["offline", /시각을 확인할 수 없어요/]]) {
+        todayMode = mode;
+        await page.goto(app + "/air/today/");
+        await page.locator("#air-today-view[aria-busy=false]").waitFor();
+        assert.match(await page.locator("#air-queue-last-success").textContent(), label);
       }
       assert.deepEqual(writes, []);
       assert.deepEqual(errors, []);
