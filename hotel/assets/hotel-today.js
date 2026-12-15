@@ -40,7 +40,7 @@
     card.append(head, node("h4", "hcard__name", h.name),
       node("div", "hcard__loc", [h.cityKo || h.city, h.countryKo || h.country].filter(Boolean).join(" · ")));
     const details = node("div", "hcard__note");
-    details.append(node("div", "", row.scope), node("div", "", "확인 " + kst(row.observedAt).slice(11, 16) + " KST"));
+    details.append(node("div", "", row.scope), node("div", "", "확인 " + (kst(row.observedAt).slice(0, 10) === day() ? "오늘 " : "어제 ") + kst(row.observedAt).slice(11, 16) + " KST"));
     card.append(details);
     const label = row.rewardType === "standard" ? "스탠다드 객실" :
       row.rewardType === "premium" ? "프리미엄 객실" : "";
@@ -116,7 +116,7 @@
     if (!root || pending || (loadedDate === today && Date.now() - loadedAt < 300000)) return;
     pending = true;
     root.setAttribute("aria-busy", "true");
-    root.replaceChildren(node("p", "result__meta", "오늘 갱신 기록을 불러오는 중입니다."));
+    root.replaceChildren(node("p", "result__meta", "조회 기록을 불러오는 중입니다."));
     try {
       const [data, queue] = await Promise.all([hotelsPromise,
         fetch("/api/hotel/today", { signal: AbortSignal.timeout(8000) }).then(res => {
@@ -142,17 +142,17 @@
       const queued = (queue?.items || []).flatMap(v => {
         const hotel = hotels.get(v.hotelCode);
         if (!hotel || !/^\d{4}-(0[1-9]|1[0-2])$/.test(v.month) || v.month < today.slice(0, 7) ||
-            !Number.isInteger(v.adults) || v.adults < 1 || v.adults > 8 || kst(v.observedAt).slice(0, 10) !== today) return [];
+            !Number.isInteger(v.adults) || v.adults < 1 || v.adults > 8 || !kst(v.observedAt)) return [];
         return [{ ...v, hotel, scope: yMonth(v.month) + " · 성인 " + v.adults + "명" }];
       });
       root.replaceChildren(
-        group("오늘 조회 결과", queued, queue ? "오늘 조회 결과가 아직 없어요." : "오늘 조회 결과를 불러오지 못했어요."),
+        group("최근 12시간 조회 결과", queued, queue ? "최근 12시간 동안 확인한 결과가 없어요." : "최근 12시간 조회 결과를 불러오지 못했어요."),
         ...(queue?.partial ? [node("p", "result__meta", "기록이 많아 최근 확인분부터 표시합니다.")] : []),
         group("일일 갱신", daily, "오늘 확인한 포인트·객실 기록이 아직 없어요.")
       );
       if (queue) { loadedAt = Date.now(); loadedDate = today; }
       else {
-        const retry = node("button", "btn btn--sm", "오늘 조회 결과 다시 불러오기");
+        const retry = node("button", "btn btn--sm", "최근 12시간 조회 결과 다시 불러오기");
         retry.type = "button";
         retry.addEventListener("click", () => show(hotelsPromise));
         root.firstElementChild.append(retry);

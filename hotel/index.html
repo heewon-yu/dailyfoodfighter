@@ -257,7 +257,7 @@
       <span id="data-status" style="display:block;margin-top:4px;color:#6f6889;font-size:.8rem">2026-12-12 06:00 KST 기준 · 콘래드·월도프 아스토리아·LXR 119곳</span>
       <small class="queue-notice-copy" style="display:block;margin-top:4px;font-size:.8rem;line-height:1.55">
         조회는 순차적으로 진행되며, 일시적으로 제한되면 늦어질 수 있어요.<br>
-        최신 결과는 <a href="#hotel-today-results">‘오늘의 호텔’의 ‘오늘 조회 결과’</a>에서 확인해 주세요.
+        최신 결과는 <a href="#hotel-today-results">‘오늘의 호텔’의 ‘최근 12시간 조회 결과’</a>에서 확인해 주세요.
       </small>
       <button type="button" class="notice__popup" data-hotel-pop-open>이용 안내·요청 한도 보기</button>
     </div>
@@ -708,7 +708,7 @@
   ]
 }
 </script>
-<script src="/hotel/assets/hotel-today.js?v=5-today-results" defer></script>
+<script src="/hotel/assets/hotel-today.js?v=6-rolling-results" defer></script>
 <script src="/hotel/assets/hotel-stay-v31.js?v=8-asof-wording" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>
@@ -804,9 +804,9 @@ window.HotelSummary = {
         <li class="hotel-pop__item">
           <span class="hotel-pop__num" aria-hidden="true">4</span>
           <div>
-            <h3>오늘 조회 결과 안내</h3>
+            <h3>최근 12시간 조회 결과 안내</h3>
             <ul>
-              <li>다른 분들이 <strong>오늘 조회한 결과</strong>를 기준으로 보여 주고, <strong>12시간 이내</strong>에 확인된 호텔·월은 저장된 값을 그대로 씁니다.</li>
+              <li>다른 분들이 <strong>최근 12시간 내 조회한 결과</strong>를 기준으로 보여 주고, <strong>12시간 이내</strong>에 확인된 호텔·월은 저장된 값을 그대로 씁니다.</li>
               <li>월별 달력·날짜 조회 요청은 <strong>접수 순서대로 순차 처리</strong>되어 반영까지 다소 시간이 걸립니다(보통 1~2분).</li>
               <li>방문자별 요청 한도는 <strong>10분에 2건 · 24시간(하루) 10건</strong>입니다. 이미 12시간 안에 확인된 호텔·월은 한도에 세지 않습니다.</li>
             </ul>

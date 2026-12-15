@@ -1,5 +1,6 @@
 // Read-only activity list. No crawler, queue, writes, or deployment per refresh.
 import { cacheKeyUrl } from '../../_lib/air-cache.js';
+import { FRESH_HOURS } from '../../_lib/air-refresh-freshness.js';
 import { json } from '../../_shared/http.js';
 
 const DAY_MS = 86400000;
@@ -10,7 +11,9 @@ const TTL = 300;
 export function kstWindow(now) {
   const date = new Date(now + KST_MS).toISOString().slice(0, 10);
   const start = Date.parse(date + 'T00:00:00+09:00');
-  return { date, start: new Date(start).toISOString(), end: new Date(start + DAY_MS).toISOString(),
+  const cutoff = now - FRESH_HOURS * 3600000;
+  return { date, now, cutoff, queueStart: new Date(cutoff).toISOString(), dailyStart: new Date(start).toISOString(),
+    start: new Date(Math.min(start, cutoff)).toISOString(), end: new Date(start + DAY_MS).toISOString(),
     ttl: Math.max(1, Math.min(TTL, Math.floor((start + DAY_MS - now) / 1000))) };
 }
 
@@ -37,7 +40,8 @@ WITH recent AS (
                                   CASE WHEN queue_status = 'done' THEN 1 ELSE 0 END
                              ORDER BY received_at DESC, id DESC) AS rn
   FROM matched
-  WHERE queue_status IS NULL OR queue_status = 'done'
+  WHERE (queue_status = 'done' AND datetime(collected_at) >= datetime(?)) OR (queue_status IS NULL
+    AND received_at >= ? AND datetime(collected_at) >= datetime(?))
 ), scopes AS MATERIALIZED (
   SELECT DISTINCT origin, destination, month FROM ranked WHERE rn = 1
 ), seats AS MATERIALIZED (
@@ -67,7 +71,7 @@ export async function loadToday(db, window) {
   const max = Number(head?.id) || 0;
   const min = Math.max(0, max - RUN_WINDOW);
   const { results = [] } = await db.prepare(SQL)
-    .bind(min, max, window.start, window.end, window.start, window.end, window.date).all();
+    .bind(min, max, window.start, window.end, window.start, window.end, window.queueStart, window.dailyStart, window.dailyStart, window.date).all();
   let partial = false;
   if (min > 0) {
     const edge = await db.prepare('SELECT received_at FROM air_ingest_runs WHERE id <= ? ORDER BY id DESC LIMIT 1')
@@ -77,29 +81,35 @@ export async function loadToday(db, window) {
   return { ok: true, date: window.date, partial, items: results };
 }
 
+function respond(data, w) {
+  return json({ ...data, items: data.items.filter(row => {
+    if (row.source !== 'queue') return true;
+    const ms = Date.parse(row.checked_at);
+    return ms > w.cutoff && ms <= w.now;
+  }) }, 200, 'no-store');
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== 'GET' && request.method !== 'HEAD') return json({ ok: false }, 405);
   if (!env?.AIR_DB) return json({ ok: false, error: 'database_unavailable' }, 503);
   const window = kstWindow(Date.now());
   // Fixed day key; arbitrary params and collector updates do not bust this cache.
-  const key = new Request(cacheKeyUrl(request, 'today-seats-v2', window.date));
+  const key = new Request(cacheKeyUrl(request, 'today-seats-rolling-v1', window.date));
   const cache = globalThis.caches?.default;
   try {
     const hit = await cache?.match(key);
-    if (hit) return new Response(hit.body, { headers: { "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": `public, max-age=${Math.min(60, window.ttl)}` } });
+    if (hit) return respond(await hit.json(), window);
   } catch { /* cache unavailable: keep the D1 path */ }
   try {
     const data = await loadToday(env.AIR_DB, window);
-    const response = json(data, 200, `public, max-age=${Math.min(60, window.ttl)}`);
     if (cache) {
       const copy = json(data, 200, `public, max-age=${window.ttl}`);
       const write = cache.put(key, copy).catch(() => {});
       if (context.waitUntil) context.waitUntil(write);
       else await write;
     }
-    return response;
+    return respond(data, window);
   } catch {
     return json({ ok: false, error: 'updates_unavailable' }, 503);
   }

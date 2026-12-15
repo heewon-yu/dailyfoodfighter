@@ -33,7 +33,8 @@ class TodaySeats(unittest.TestCase):
             db.execute("""INSERT INTO air_award_dates(origin,destination,departure_date,month,cabin,status,collected_at,updated_at)
                         VALUES ('ICN','JFK',?,'2027-01',?,?,'t','t')""", (f"2027-01-{day}",cabin,status))
         args = (0, 100, "2026-12-10T15:00:00.000Z", "2026-12-11T15:00:00.000Z",
-                "2026-12-10T15:00:00.000Z", "2026-12-11T15:00:00.000Z", "2026-12-11")
+                "2026-12-10T15:00:00.000Z", "2026-12-11T15:00:00.000Z",
+                "2026-12-10T15:00:00.000Z", "2026-12-10T15:00:00.000Z", "2026-12-10T15:00:00.000Z", "2026-12-11")
         plan = " ".join(row[3] for row in db.execute("EXPLAIN QUERY PLAN " + SQL, args))
         self.assertIn("idx_air_award_route_month_order", plan)
         self.assertIn("INTEGER PRIMARY KEY", plan)

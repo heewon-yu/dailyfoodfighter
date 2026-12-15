@@ -193,24 +193,24 @@
         return Number.isFinite(time) ? Math.max(max, time) : max;
       }, -Infinity);
       if (queueLastSuccess) queueLastSuccess.textContent = Number.isFinite(latest)
-        ? `오늘 마지막 조회: ${Air.fmtDateTime(new Date(latest).toISOString())} (한국시간).`
-        : "오늘 조회 결과가 아직 확인되지 않아요.";
+        ? `최근 조회: ${Air.fmtDateTime(new Date(latest).toISOString())} (한국시간).`
+        : "최근 12시간 조회 결과가 아직 확인되지 않아요.";
       const nearTermFirst = data.items.filter(row => row.source === "near_term_first");
       root.replaceChildren(
-        Air.el("p", { class: "air-inline-note", text: `한국시간 ${data.date} · 오늘 확인 기록과 최신 공개 좌석 표식입니다. 실제 잔여 좌석 수가 아닙니다.` }),
-        ...(data.partial ? [Air.el("p", { class: "air-inline-note", text: "기록이 많아 오늘의 최신 기록부터 표시합니다." })] : []),
+        Air.el("p", { class: "air-inline-note", text: `한국시간 ${data.date} · 일등석은 오늘 확인한 기록, 조회 결과는 최근 12시간 기준입니다. 실제 잔여 좌석 수가 아닙니다.` }),
+        ...(data.partial ? [Air.el("p", { class: "air-inline-note", text: "기록이 많아 최신 확인분부터 표시합니다." })] : []),
         Air.el("nav", { class: "air-today-subnav", "aria-label": "오늘의 좌석 갱신 종류" }, [
           Air.el("a", { href: "#near-term-first", text: "일등석 운항 노선 · 30일 이내 좌석" }),
-          Air.el("a", { href: "#queue-refresh", text: "오늘 조회 결과" })
+          Air.el("a", { href: "#queue-refresh", text: "최근 12시간 조회 결과" })
         ]),
         section("near-term-first", "일등석 운항 노선 · 30일 이내 좌석",
           nearTermFirst, "오늘 확인한 30일 이내 일등석 운항 노선 좌석 기록이 없습니다."),
-        section("queue-refresh", "오늘 조회 결과", queue, "오늘 조회 결과가 아직 없어요.")
+        section("queue-refresh", "최근 12시간 조회 결과", queue, "최근 12시간 조회 결과가 아직 없어요.")
       );
       bindSectionNavigation(root);
     } catch {
-      if (queueLastSuccess) queueLastSuccess.textContent = "오늘 마지막 성공 조회 시각을 확인할 수 없어요.";
-      root.replaceChildren(Air.emptyState("오늘 조회 결과를 불러오지 못했어요", "잠시 후 다시 열어 주세요. 기존 검색과 달력은 그대로 이용할 수 있습니다."));
+      if (queueLastSuccess) queueLastSuccess.textContent = "마지막 성공 조회 시각을 확인할 수 없어요.";
+      root.replaceChildren(Air.emptyState("최근 12시간 조회 결과를 불러오지 못했어요", "잠시 후 다시 열어 주세요. 기존 검색과 달력은 그대로 이용할 수 있습니다."));
     } finally {
       root.setAttribute("aria-busy", "false");
     }
