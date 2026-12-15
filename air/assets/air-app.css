@@ -2278,11 +2278,14 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 .air-sitefoot p { margin: 0 0 6px; }
 .air-sitefoot strong { color: #0f2340; }
 /* ==========================================================================
-   이용·레이트 리밋 안내 팝업 (2026-12-15)
+   이용·레이트 리밋 안내 팝업 (2026-12-15 · 21:20 배경 정리)
    - /air/ 진입 시 1회. 마크업은 air/index.html 끝(#air-pop), 동작은 guide-popup.js.
-   - 배경: 대한항공/여정 톤(딥 네이비 + 스카이블루 + 골드 좌석 표식)의 OG 일러스트를
-     어둡게 덮고, 카드는 반투명 흰색 + backdrop-filter 로 본문 대비를 확보한다.
-   - 모바일은 하단 시트(88dvh), 데스크톱은 가운데 카드. 본문만 스크롤한다.
+   - 배경(scrim)은 그림 없이 가벼운 반투명 딤드만 둔다 → 실제 마일지도 화면이
+     뒤에 그대로 비쳐 보이고, 그 위에 팝업 카드만 떠 있는 모양이 된다.
+     (2026-12-15 유희원 님: 전체 화면 OG 일러스트는 새 페이지처럼 보인다 → 제거)
+   - 팔레트는 카드 머리(딥 네이비 + 스카이블루 그라데이션)에만 남기고,
+     본문은 흰 바탕 + 진한 글자로 대비를 지킨다.
+   - PC·모바일 모두 가운데 카드(min(92vw, 480px), max 76dvh), 본문만 스크롤한다.
    ========================================================================== */
 
 .air-pop {
@@ -2300,13 +2303,8 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 .air-pop__scrim {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(120% 88% at 50% 0%, rgba(15, 35, 64, .48) 0%, rgba(6, 18, 38, .9) 72%),
-    linear-gradient(180deg, rgba(7, 20, 40, .58) 0%, rgba(7, 20, 40, .78) 100%),
-    url("/air/og-air-illustrated.jpg") center / cover no-repeat,
-    #0b1e39;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  /* 그림·블러 없이 38% 딤드만 — 뒤의 실제 /air/ 화면이 선명하게 남는다. */
+  background: rgba(15, 23, 42, .38);
   animation: air-pop-fade .22s ease-out both;
 }
 
@@ -2314,8 +2312,8 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   position: relative;
   display: flex;
   flex-direction: column;
-  width: min(560px, 100%);
-  max-height: min(88dvh, 800px);
+  width: min(92vw, 480px);
+  max-height: min(76dvh, 640px);
   border-radius: 20px;
   overflow: hidden;
   color: var(--ink);
@@ -2330,11 +2328,12 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 /* --- 머리: 딥 네이비 → 스카이블루. 제목 대비를 위해 흰 글자 + 어두운 바탕 유지 --- */
 .air-pop__head {
   position: relative;
+  flex: 0 0 auto;   /* 본문이 길어도 머리·버튼은 줄어들지 않게(글자 잘림 방지) */
   padding: 20px 22px 18px;
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(120% 140% at 100% 0%, #235a9e 0%, #17325a 48%, #0f2340 100%);
+    linear-gradient(108deg, #0f2340 0%, #17325a 52%, #235a9e 100%);
 }
 .air-pop__arc {
   position: absolute;
@@ -2474,6 +2473,7 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 /* --- 버튼 --- */
 .air-pop__foot {
   display: flex;
+  flex: 0 0 auto;
   gap: 8px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid #e6ecf6;
@@ -2528,28 +2528,37 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 .air-notice__popup::after { content: "›"; font-size: 13px; line-height: 1; }
 
 @media (max-width: 640px) {
-  .air-pop { align-items: flex-end; padding: 0; }
+  /* 모바일도 하단 시트가 아니라 가운데 카드 — 위아래로 실제 화면이 보이게 한다. */
+  .air-pop { padding: 16px 14px; }
   .air-pop__sheet {
-    width: 100%;
-    max-width: none;
-    max-height: 88dvh;
-    border-radius: 18px 18px 0 0;
-    border-bottom: 0;
-    animation-name: air-pop-slide-up;
+    width: min(92vw, 480px);
+    max-height: min(76dvh, 640px);
+    border-radius: 18px;
   }
-  .air-pop__head { padding: 16px 18px 15px; }
-  .air-pop__title { font-size: 18px; }
+  .air-pop__head { padding: 15px 16px 14px; }
+  .air-pop__title { font-size: 17.5px; }
+  .air-pop__summary { font-size: 12px; }
   .air-pop__arc { width: 52%; top: 2px; }
-  .air-pop__body { padding: 14px 16px 2px; }
+  .air-pop__body { padding: 13px 15px 2px; }
   .air-pop__item { grid-template-columns: 22px minmax(0, 1fr); gap: 9px; }
   .air-pop__item p { font-size: 12.8px; }
   .air-pop__item li { font-size: 12.3px; }
-  .air-pop__foot { gap: 7px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
-  .air-pop__btn { min-height: 48px; font-size: 13.5px; }
+  .air-pop__foot { gap: 7px; padding: 10px 14px; }
+  .air-pop__btn { min-height: 46px; font-size: 13.5px; }
 }
 
 @media (max-width: 359px) {
   .air-pop__foot { flex-direction: column; }
+}
+
+/* 가로 모드·아주 낮은 화면: 머리를 졸여 본문에 최소 높이를 준다. */
+@media (max-height: 560px) {
+  .air-pop { padding: 8px 12px; }
+  .air-pop__sheet { max-height: 94dvh; }
+  .air-pop__head { padding: 11px 16px 10px; }
+  .air-pop__title { font-size: 15.5px; line-height: 1.3; }
+  .air-pop__summary { display: none; }
+  .air-pop__arc { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2564,9 +2573,5 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 }
 @keyframes air-pop-rise {
   from { opacity: 0; transform: translateY(14px) scale(.985); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes air-pop-slide-up {
-  from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: none; }
 }

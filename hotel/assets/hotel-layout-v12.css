@@ -1002,11 +1002,14 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 .hotel-today-group .hotel-today-more[hidden] { display: none; }
 
 /* ==========================================================================
-   이용·요청 한도 안내 팝업 (2026-12-15)
+   이용·요청 한도 안내 팝업 (2026-12-15 · 21:20 배경 정리)
    - /hotel/ 진입 시 1회. 마크업은 hotel/index.html 끝(#hotel-pop), 동작은 hotel-guide-popup.js.
-   - 배경: 힐튼 하이엔드 톤(딥 바이올렛 + 라벤더 + 골드 달력 표식)의 OG 일러스트를 어둡게 덮고,
-     카드는 반투명 흰색 + backdrop-filter 로 본문 대비를 확보한다.
-   - 모바일은 하단 시트(88dvh), 데스크톱은 가운데 카드. 본문만 스크롤한다.
+   - 배경(scrim)은 그림 없이 가벼운 반투명 딤드만 둔다 → 실제 힐튼포숙지도 화면이
+     뒤에 그대로 비쳐 보이고, 그 위에 팝업 카드만 떠 있는 모양이 된다.
+     (2026-12-15 유희원 님: 전체 화면 OG 일러스트는 새 페이지처럼 보인다 → 제거)
+   - 팔레트는 카드 머리(딥 바이올렛 + 라벤더 그라데이션)에만 남기고,
+     본문은 흰 바탕 + 진한 글자로 대비를 지킨다.
+   - PC·모바일 모두 가운데 카드(min(92vw, 480px), max 76dvh), 본문만 스크롤한다.
    ========================================================================== */
 
 .hotel-pop {
@@ -1024,13 +1027,8 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 .hotel-pop__scrim {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(120% 88% at 50% 0%, rgba(76, 29, 149, .46) 0%, rgba(23, 12, 46, .92) 72%),
-    linear-gradient(180deg, rgba(28, 14, 54, .58) 0%, rgba(20, 10, 40, .8) 100%),
-    url("/hotel/og-hotel-illustrated.jpg") center / cover no-repeat,
-    #1b0f33;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  /* 그림·블러 없이 38% 딤드만 — 뒤의 실제 /hotel/ 화면이 선명하게 남는다. */
+  background: rgba(15, 23, 42, .38);
   animation: hotel-pop-fade .22s ease-out both;
 }
 
@@ -1038,8 +1036,8 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
   position: relative;
   display: flex;
   flex-direction: column;
-  width: min(560px, 100%);
-  max-height: min(88dvh, 800px);
+  width: min(92vw, 480px);
+  max-height: min(76dvh, 640px);
   border-radius: 20px;
   overflow: hidden;
   color: var(--ink, #1d1730);
@@ -1053,11 +1051,12 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 
 .hotel-pop__head {
   position: relative;
+  flex: 0 0 auto;   /* 본문이 길어도 머리·버튼은 줄어들지 않게(글자 잘림 방지) */
   padding: 20px 22px 18px;
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(120% 140% at 100% 0%, #7c3aed 0%, #5b21b6 46%, #3b1180 100%);
+    linear-gradient(108deg, #3b1180 0%, #5b21b6 50%, #7c3aed 100%);
 }
 .hotel-pop__art {
   position: absolute;
@@ -1195,6 +1194,7 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 
 .hotel-pop__foot {
   display: flex;
+  flex: 0 0 auto;
   gap: 8px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid #eee7fa;
@@ -1249,28 +1249,37 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 .notice__popup::after { content: "›"; font-size: 13px; line-height: 1; }
 
 @media (max-width: 640px) {
-  .hotel-pop { align-items: flex-end; padding: 0; }
+  /* 모바일도 하단 시트가 아니라 가운데 카드 — 위아래로 실제 화면이 보이게 한다. */
+  .hotel-pop { padding: 16px 14px; }
   .hotel-pop__sheet {
-    width: 100%;
-    max-width: none;
-    max-height: 88dvh;
-    border-radius: 18px 18px 0 0;
-    border-bottom: 0;
-    animation-name: hotel-pop-slide-up;
+    width: min(92vw, 480px);
+    max-height: min(76dvh, 640px);
+    border-radius: 18px;
   }
-  .hotel-pop__head { padding: 16px 18px 15px; }
-  .hotel-pop__title { font-size: 18px; }
+  .hotel-pop__head { padding: 15px 16px 14px; }
+  .hotel-pop__title { font-size: 17.5px; }
+  .hotel-pop__summary { font-size: 12px; }
   .hotel-pop__art { width: 52%; top: 2px; }
-  .hotel-pop__body { padding: 14px 16px 2px; }
+  .hotel-pop__body { padding: 13px 15px 2px; }
   .hotel-pop__item { grid-template-columns: 22px minmax(0, 1fr); gap: 9px; }
   .hotel-pop__item p { font-size: 12.8px; }
   .hotel-pop__item li { font-size: 12.3px; }
-  .hotel-pop__foot { gap: 7px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
-  .hotel-pop__btn { min-height: 48px; font-size: 13.5px; }
+  .hotel-pop__foot { gap: 7px; padding: 10px 14px; }
+  .hotel-pop__btn { min-height: 46px; font-size: 13.5px; }
 }
 
 @media (max-width: 359px) {
   .hotel-pop__foot { flex-direction: column; }
+}
+
+/* 가로 모드·아주 낮은 화면: 머리를 졸여 본문에 최소 높이를 준다. */
+@media (max-height: 560px) {
+  .hotel-pop { padding: 8px 12px; }
+  .hotel-pop__sheet { max-height: 94dvh; }
+  .hotel-pop__head { padding: 11px 16px 10px; }
+  .hotel-pop__title { font-size: 15.5px; line-height: 1.3; }
+  .hotel-pop__summary { display: none; }
+  .hotel-pop__art { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1285,9 +1294,5 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
 }
 @keyframes hotel-pop-rise {
   from { opacity: 0; transform: translateY(14px) scale(.985); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes hotel-pop-slide-up {
-  from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: none; }
 }

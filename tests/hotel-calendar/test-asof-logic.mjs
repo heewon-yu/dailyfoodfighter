@@ -69,7 +69,7 @@ setAsOf(asOfStamp('2026-12-03T01:20:00.000Z'), true);
 assert.equal(asOfStamp('2026-12-03T01:20:00.000Z'), '2026-12-03 10:20 KST');
 assert.equal(sandbox.state.asOf, '2026-12-03 10:20 KST');
 assert.equal(asofEl.textContent, '2026-12-03 10:20 KST');
-assert.equal(statusEl.textContent, '2026-12-03 10:20 KST 기준 · 웹큐 D1 최신 적재 반영');
+assert.equal(statusEl.textContent, '2026-12-03 10:20 KST 기준 · 오늘 조회 결과 반영');
 assert.equal(sandbox.state.asOfLive, true);
 
 /* 3) 폴링 순서가 뒤바뀌어 예전 값이 늦게 와도 시각이 뒤로 가지 않는다 */

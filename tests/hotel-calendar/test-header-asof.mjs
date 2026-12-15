@@ -47,7 +47,7 @@ has(app, 'b <= a) return', '더 이른 시각으로는 내리지 않는다');
 has(app, '$$("[data-asof]")', '상단 기준 시각을 [data-asof] 에 한 번에 반영');
 has(app, '$$("[data-observed-at]")', '가이드 데이터 칸([data-observed-at])도 같은 시각으로');
 has(app, '"#data-status"', '#data-status 주의 문구도 같이 갱신');
-has(app, '웹큐 D1 최신 적재 반영', 'D1 값일 때 출처를 밝힌다');
+has(app, '오늘 조회 결과 반영', 'D1 값일 때 출처를 밝힌다');
 has(app, 'function refreshLiveAsOf()', '/api/hotel/latest 조회');
 has(app, 'function noteD1Stamp(iso)', '달력 freshness 시각도 상단에 반영');
 has(app, 'state.asOf || obsStamp(state.meta)', 'hero-stats 가 state.asOf 를 우선 쓴다');

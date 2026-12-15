@@ -185,7 +185,7 @@
     $$("[data-observed-at]").forEach(function (el) { el.textContent = stamp; });
     var status = $("#data-status");
     if (status) {
-      status.textContent = stamp + " 기준" + (state.asOfLive ? " · 웹큐 D1 최신 적재 반영" : "");
+      status.textContent = stamp + " 기준" + (state.asOfLive ? " · 오늘 조회 결과 반영" : "");
     }
   }
 

@@ -57,7 +57,7 @@ function popupLimitOf(html, label) {
   assert.match(html, /매일 새벽 1시 30분\(KST\)/, 'air popup states the 01:30 KST collection basis');
   assert.match(html, /일등석을 운영하는 <strong>9개 방향<\/strong>/, 'air popup states the nine first-class directions');
   assert.match(html, /guide-popup\.js\?v=/, 'air popup script is cache-busted');
-  assert.match(html, /air-app\.css\?v=29-guide-popup/, 'air css version bumped');
+  assert.match(html, /air-app\.css\?v=30-page-popup/, 'air css version bumped');
 
   assert.match(script, /air-guide-popup-dismissed/, 'air popup stores its dismissal under one localStorage key');
   assert.match(script, /9 \* 3600 \* 1000/, 'air popup decides "today" in KST');
@@ -89,10 +89,57 @@ function popupLimitOf(html, label) {
   assert.match(html, /향후 한 달\(<strong>30일<\/strong>\)/, 'hotel popup states the 30-day default window');
   assert.match(html, /매일 오전 6시\(KST\)/, 'hotel popup states the 06:00 KST observation');
   assert.match(html, /hotel-guide-popup\.js\?v=/, 'hotel popup script is cache-busted');
-  assert.match(html, /hotel-layout-v12\.css\?v=5-guide-popup/, 'hotel css version bumped');
+  assert.match(html, /hotel-layout-v12\.css\?v=6-page-popup/, 'hotel css version bumped');
 
   assert.match(script, /hotel-guide-popup-dismissed/, 'hotel popup stores its dismissal under one localStorage key');
   assert.match(script, /9 \* 3600 \* 1000/, 'hotel popup decides "today" in KST');
+
+  /* 상단 기준 시각의 부가 문구도 '웹큐' 없이 '오늘 조회 결과 반영'으로 — 화면에 그려지는 문자열 */
+  const stay = read('hotel/assets/hotel-stay-v31.js');
+  assert.match(stay, /" · 오늘 조회 결과 반영"/, 'hotel top stamp says 오늘 조회 결과 반영');
+  const stayCode = stay.split('\n').filter((l) => /(textContent|innerHTML|\.text\s*=|insertAdjacentHTML)/.test(l));
+  assert.ok(!stayCode.some((l) => l.includes('웹큐')), 'no DOM-writing line in hotel-stay-v31.js renders 웹큐');
+}
+
+/* ------------------------------------- 배경·크기: 팝업 카드만, 뒤에는 실제 화면 (2026-12-15) */
+{
+  const airCss = read('air/assets/air-app.css');
+  const hotelCss = read('hotel/assets/hotel-layout-v12.css');
+
+  /** CSS 파일에서 `.selector { ... }` 블록 하나를 잘라 낸다. */
+  function block(css, selector) {
+    const start = css.indexOf(`${selector} {`);
+    assert.ok(start >= 0, `${selector} rule exists`);
+    const end = css.indexOf('}', start);
+    return css.slice(start, end);
+  }
+
+  for (const [label, css, prefix, marker] of [
+    ['air', airCss, '.air-pop', '이용·레이트 리밋 안내 팝업'],
+    ['hotel', hotelCss, '.hotel-pop', '이용·요청 한도 안내 팝업']
+  ]) {
+    const section = css.slice(css.indexOf(marker));
+    assert.ok(section.length > 500, `${label} popup css section exists`);
+    const scrim = block(section, `${prefix}__scrim`);
+    const sheet = block(section, `${prefix}__sheet`);
+    const head = block(section, `${prefix}__head`);
+
+    assert.doesNotMatch(scrim, /url\(/, `${label} scrim paints no image — 뒤의 실제 페이지가 보여야 한다`);
+    assert.doesNotMatch(scrim, /backdrop-filter/, `${label} scrim has no blur`);
+    const dim = /rgba\(15, 23, 42, \.(3[5-9]|4[0-5])\)/.exec(scrim);
+    assert.ok(dim, `${label} scrim is a light dim only (rgba(15,23,42,.35~.45))`);
+
+    assert.match(sheet, /width: min\(92vw, 480px\)/, `${label} card is compact: min(92vw, 480px)`);
+    assert.match(sheet, /max-height: min\(76dvh, 640px\)/, `${label} card keeps 76dvh so the page shows above/below`);
+
+    /* 팔레트는 카드 머리에만 — 안내 팝업 CSS 어디에도 일러스트를 다시 깔지 않는다. */
+    assert.match(head, /background:[\s\S]*linear-gradient/, `${label} header keeps its palette gradient`);
+    assert.doesNotMatch(section, /illustrated\.jpg/, `${label} popup paints no illustration (scrim·header 모두)`);
+    assert.match(head, /flex: 0 0 auto/, `${label} header never shrinks (문구가 잘리지 않게)`);
+
+    assert.doesNotMatch(section, /align-items: flex-end/, `${label} mobile is a centered card, not a bottom sheet`);
+    assert.doesNotMatch(section, /88dvh/, `${label} no 88dvh sheet height remains`);
+  }
 }
 
 /* --------------------------------------------- 팝업 문구의 출처 일치(문서) */
@@ -102,4 +149,4 @@ function popupLimitOf(html, label) {
   assert.match(hotelMeta.observedBasis, /30일/, 'hotels.json basis is the next-30-day lowest (popup says 30일)');
 }
 
-console.log('PASS: /air/ · /hotel/ guide popups — two buttons, one localStorage key per service, KST day boundary, and every number (10분 2건 · 24시간 10건 · 12시간 · 01:30/06:00 KST · 9개 방향 · 30일) matches the code and snapshot it describes');
+console.log('PASS: /air/ · /hotel/ guide popups — light dim only (no full-screen illustration), compact centered card min(92vw, 480px)/76dvh on PC and mobile, palette kept in the card header (which never shrinks), two buttons, one localStorage key per service, KST day boundary, and every number (10분 2건 · 24시간 10건 · 12시간 · 01:30/06:00 KST · 9개 방향 · 30일) matches the code and snapshot it describes');
