@@ -169,8 +169,7 @@ def build_block() -> str:
         '  <div class="air-summary__facts">\n'
         f'    <div><b>수집 노선</b><span>{len(expected)}개 노선</span><small>인천·김포 출발 국제선 직항</small></div>\n'
         f'    <div><b>대상 기간</b><span>{esc(month_label(months[0]))}~{esc(month_label(months[-1]))}</span><small>{len(months)}개월 · 출발 360일 전까지</small></div>\n'
-        f'    <div><b>좌석 기준</b><span>매일 01:30 KST</span><small>최근 수집 {esc(collected_text)} KST</small></div>\n'
-        '    <div><b>예약 오픈</b><span>출발 360일 전 09:00 KST</span><small>대한항공 공식 예약 기준</small></div>\n'
+        '    <div class="air-summary__opening"><b>예약 오픈</b><div class="air-summary__opening-line"><span id="air-booking-open-departure" hidden></span><small>출발 360일 전 09:00 KST</small></div></div>\n'
         '  </div>\n'
     )
 
@@ -240,8 +239,7 @@ def build_block() -> str:
     parts.append(
         '  <p class="air-summary__note">표 읽는 법 — <b>11일</b>은 그 달 가운데 프레스티지 보너스 좌석 표식이 확인된 날짜 수이고, <b>조회 N일</b>은 달력이 응답한 날짜 수입니다. '
         '<b>표식 없음</b>은 조회했지만 해당 등급 표식이 없었다는 뜻이며 <b>미조회</b>는 아직 달력에 열리지 않았다는 뜻입니다. '
-        '어느 쪽도 실제 매진이나 예약 불가를 확정하지 않으므로, 예약 전에는 대한항공 공식 사이트에서 다시 확인하세요. '
-        '좌석은 출발 360일 전 오전 9시(한국 시간)에 열리고, 마일지도는 대한항공 공개 달력의 01:30 KST 기준 자료를 매일 수집합니다.</p>\n'
+        '어느 쪽도 실제 매진이나 예약 불가를 확정하지 않으므로, 예약 전에는 대한항공 공식 사이트에서 다시 확인하세요.</p>\n'
         '  <p class="air-summary__more">노선별 13개월 표와 공제표·FAQ는 '
         '<a href="/air/route/">대한항공 보너스좌석 조회 노선 목록</a>, '
         '<a href="/air/first/">일등석 보너스 좌석</a>, '
@@ -250,6 +248,7 @@ def build_block() -> str:
         '<a href="/air/award-seat-opening/">보너스 좌석 오픈일</a>에서 확인할 수 있습니다.</p>\n'
         '</section>'
     )
+    parts.append("<script>\n(() => {\n  const dateLabel = document.getElementById(\"air-booking-open-departure\");\n  if (!dateLabel) return;\n  const kstDate = new Intl.DateTimeFormat(\"en-CA\", {\n    timeZone: \"Asia/Seoul\", year: \"numeric\", month: \"2-digit\", day: \"2-digit\"\n  });\n  function update() {\n    const parts = kstDate.formatToParts(new Date());\n    const read = type => Number(parts.find(part => part.type === type).value);\n    const date = new Date(Date.UTC(read(\"year\"), read(\"month\") - 1, read(\"day\") + 360));\n    dateLabel.textContent = date.toISOString().slice(0, 10).replaceAll(\"-\", \".\") + \" 출발편\";\n    dateLabel.hidden = false;\n  }\n  update();\n  window.setInterval(update, 60000);\n  document.addEventListener(\"visibilitychange\", () => {\n    if (!document.hidden) update();\n  });\n})();\n</script>")
     parts.append(END)
     return "\n".join(parts)
 
@@ -259,7 +258,7 @@ STYLE = """<style>
 .air-summary__head{margin-bottom:10px}
 .air-summary__meta{margin:4px 0 0;font-size:12.5px;color:#64748b;line-height:1.6}
 .air-summary__lead{margin:0 0 14px;font-size:14px;line-height:1.75;color:#334155}
-.air-summary__facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.air-summary__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}
 .air-summary__facts>div{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 13px}
 .air-summary__facts b{display:block;font-size:11px;letter-spacing:.04em;color:#64748b;margin-bottom:3px}
 .air-summary__facts span{display:block;font-size:14px;font-weight:800;color:#0f2340}
@@ -285,7 +284,8 @@ STYLE = """<style>
 .air-summary__more{font-size:13px;line-height:1.8;margin:8px 0 0}
 .air-summary__more a{color:#1d4ed8;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .air-summary__mobile-note{display:none;font-size:12px;color:#64748b;margin:12px 0 0}
-@media(max-width:760px){.air-summary__facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.air-summary__opening-line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px}.air-summary__opening-line span[hidden]{display:none}.air-summary__opening-line small{color:#64748b}
+@media(max-width:760px){.air-summary__facts{grid-template-columns:repeat(2,minmax(0,1fr))}.air-summary__opening{grid-column:1/-1}}
 @media(max-width:640px){.air-summary__table{min-width:0;font-size:12px}.air-summary__table th,.air-summary__table td{padding:8px 7px}.air-summary__table thead th{white-space:normal;font-size:11px;line-height:1.35}.air-summary__table tbody th{white-space:normal;font-size:12px}.air-summary__table thead th:first-child{width:30%}.air-summary__table thead th:nth-child(2){width:26%}.air-summary__table tbody th a{border-bottom:0}.air-summary__table td small{font-size:10.5px}.air-summary__table td.cell-miles{font-size:11.5px;white-space:normal}.air-summary__table thead th:nth-child(5),.air-summary__table tbody td:nth-child(5),.air-summary__table thead th:nth-child(6),.air-summary__table tbody td:nth-child(6){display:none}.air-summary__mobile-note{display:block}}
 </style>"""
 
