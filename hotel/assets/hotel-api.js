@@ -49,6 +49,34 @@
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
+  /* 방문자 레이트 리밋(2026-12-15) — 429 를 받은 화면은 남은 시간 동안 자동 재요청을 멈춘다.
+     저장 키는 /air/ 의 air-refresh-rate-limited-until 과 짝을 이루는 hotel-refresh-rate-limited-until. */
+  var RATE_LIMIT_KEY = "hotel-refresh-rate-limited-until";
+  var RATE_LIMIT_DEFAULT_MS = 10 * 60 * 1000;
+
+  function rateLimitedUntil() {
+    try {
+      var until = Number(window.localStorage.getItem(RATE_LIMIT_KEY)) || 0;
+      return until > Date.now() ? until : 0;
+    } catch (err) { return 0; }
+  }
+
+  function rememberRateLimit(value) {
+    var seconds = Number(value && value.retry_after_seconds);
+    var until = Date.now() + (seconds > 0 ? seconds * 1000 : RATE_LIMIT_DEFAULT_MS);
+    try { window.localStorage.setItem(RATE_LIMIT_KEY, String(until)); } catch (err) { /* 저장소 없이도 화면은 계속 동작한다. */ }
+    return until;
+  }
+
+  function rateLimitError(value) {
+    var error = new Error("rate_limited");
+    error.code = "RATE_LIMITED";
+    error.retryAfterSeconds = Number(value && value.retry_after_seconds) || 0;
+    error.limits = (value && value.limits) || null;
+    error.until = rememberRateLimit(value);
+    return error;
+  }
+
   var BRAND_SLUG = { wa: "waldorf-astoria", co: "conrad-hotels", lx: "lxr-hotels" };
   var BRAND_CODE = { wa: "WA", co: "CO", lx: "LX" };
 
@@ -208,6 +236,14 @@
   /* 월별 달력 웹큐 등록 — 12시간 안에 확인된 건은 fresh_enough 로 바로 끝난다.
      POST /api/hotel/refresh-request  { hotelCode, month, adults } */
   function requestCalendar(params) {
+    /* 이미 한도에 걸려 있으면 네트워크를 부르지 않고 바로 멈춘다(같은 429 를 반복하지 않음). */
+    if (rateLimitedUntil()) {
+      var blocked = new Error("rate_limited");
+      blocked.code = "RATE_LIMITED";
+      blocked.until = rateLimitedUntil();
+      blocked.retryAfterSeconds = Math.max(1, Math.ceil((blocked.until - Date.now()) / 1000));
+      return Promise.reject(blocked);
+    }
     var url = HOTEL_API_CONFIG.calendarRequestEndpoint;
     var body = JSON.stringify({ hotelCode: params.hotelCode, month: params.month,
                                 adults: params.adults || 2 });
@@ -225,6 +261,8 @@
       clearTimeout(timer);
       throw err;
     }).then(function (json) {
+      /* 방문자 한도(10분 2건 · 24시간 10건) 초과 — HTTP 429. */
+      if (json && json.status === "rate_limited") throw rateLimitError(json);
       if (!json || json.ok !== true) throw new Error((json && json.error) || "request_failed");
       return json;
     });
@@ -279,6 +317,7 @@
     loadLatest: loadLatest,
     requestCalendar: requestCalendar,
     calendarStatus: calendarStatus,
+    rateLimitedUntil: rateLimitedUntil,
     normalizeRecord: normalizeRecord,
     officialUrl: officialUrl,
     searchUrl: searchUrl,

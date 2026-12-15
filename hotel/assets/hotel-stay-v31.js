@@ -621,7 +621,7 @@
     var c = d1Counts();
     if (D1SYNC.dates.length) { showStayStatus(ctx, c, false); return; }
     var bits = [];
-    if (c.waiting) bits.push("웹큐 대기열 <b>" + c.waiting + "</b>건 등록됨 · 완료 시 자동 반영");
+    if (c.waiting) bits.push("조회 요청 <b>" + c.waiting + "</b>건 등록됨 · 완료 시 자동 반영");
     if (c.applied) bits.push("D1 " + shortDate(D1SYNC.checkIn) + " 값 <b>" + c.applied + "</b>곳 반영");
     if (c.stale) bits.push("12시간 지난 값 <b>" + c.stale + "</b>곳");
     if (c.missing) bits.push("공식 달력 미오픈 <b>" + c.missing + "</b>곳 제외");
@@ -783,12 +783,12 @@
     if (c.applied) {
       setSyncBox(ctx, "D1 <b>" + D1SYNC.checkIn + "</b> 값을 <b>" + c.applied + "</b>곳에 반영했어요." +
         (c.missing ? " 공식 달력에 아직 열리지 않은 " + c.missing + "곳은 제외했습니다." : "") +
-        (c.waiting ? " 웹큐 대기열 " + c.waiting + "건은 완료 시 자동 반영됩니다." : "") +
+        (c.waiting ? " 조회 요청 " + c.waiting + "건은 완료 시 자동 반영됩니다." : "") +
         (c.cooldown || c.failed ? " (확인 못 한 " + (c.cooldown + c.failed) + "곳)" : ""), "ok");
     } else if (c.cooldown || c.failed) {
       setSyncBox(ctx, "D1 조회가 지금 막혀 있어 날짜별 값을 못 받았습니다. 잠시 뒤 [조회]를 다시 눌러 주세요.", "warn");
     } else if (c.waiting || c.queued) {
-      setSyncBox(ctx, D1SYNC.checkIn + " 달력은 아직 D1에 없어 웹큐 대기열에 <b>" + (c.waiting || c.queued) +
+      setSyncBox(ctx, D1SYNC.checkIn + " 달력은 아직 D1에 없어 조회 요청으로 <b>" + (c.waiting || c.queued) +
         "</b>건 등록했습니다. 수집이 끝나면 카드에 자동 반영됩니다.", "queued");
     } else {
       setSyncBox(ctx, D1SYNC.checkIn + " 날짜는 아직 D1 달력에 없습니다. [월별 달력]이나 공식 날짜 조회로 확인해 주세요.", "warn");
@@ -904,8 +904,11 @@
           }
           bucket.error = true; bucket.done = true;
         });
-      }).catch(function () {
-        if (d1Alive(ctx, run)) { bucket.error = true; bucket.done = true; }
+      }).catch(function (err) {
+        if (!d1Alive(ctx, run)) return;
+        /* 방문자 한도(10분 2건 · 24시간 10건) — 실패가 아니라 잠시 쉬는 상태로 둔다. */
+        if (err && err.code === "RATE_LIMITED") { stateForHotel.cooldown = true; bucket.done = true; return; }
+        bucket.error = true; bucket.done = true;
       });
     })).then(function () {
       if (!d1Alive(ctx, run)) return;
@@ -968,8 +971,10 @@
         }
         if (status === "failed_cooldown") { st.cooldown = true; return; }
         st.failed = true;
-      }).catch(function () {
-        if (d1Alive(ctx, run)) st.failed = true;
+      }).catch(function (err) {
+        if (!d1Alive(ctx, run)) return;
+        if (err && err.code === "RATE_LIMITED") { st.cooldown = true; st.settled = true; return; }
+        st.failed = true;
       });
     }).catch(function () {
       if (d1Alive(ctx, run)) st.failed = true;
@@ -1431,8 +1436,15 @@
         calStatus("조회 요청을 등록하지 못했어요.", "err");
       }
       calRefreshButton(true);
-    }).catch(function () {
+    }).catch(function (err) {
       if (!calIsCurrent(ctx)) return;
+      if (err && err.code === "RATE_LIMITED") {
+        /* 방문자 한도 — 남은 시간을 분 단위로 안내한다(화면은 오늘 조회 결과 기준). */
+        var wait = Math.max(1, Math.ceil((err.retryAfterSeconds || 600) / 60));
+        calStatus("조회 요청 한도(10분 2건 · 하루 10건)를 넘었어요. 약 " + wait + "분 뒤 다시 시도해 주세요.", "warn");
+        calRefreshButton(true);
+        return;
+      }
       calStatus("조회 요청을 등록하지 못했어요.", "err");
       calRefreshButton(true);
     });

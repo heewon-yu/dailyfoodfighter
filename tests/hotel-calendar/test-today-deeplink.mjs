@@ -24,14 +24,14 @@ try{
    return route.fulfill({status:404,body:''});
   });
   await page.goto('http://dff.test/hotel/#today',{waitUntil:'domcontentloaded'});
-  await page.getByRole('heading',{name:'웹큐 갱신',exact:true}).waitFor({timeout:12000});
+  await page.getByRole('heading',{name:'오늘 조회 결과',exact:true}).waitFor({timeout:12000});
   assert.equal(await page.locator('#tab-today').getAttribute('aria-selected'),'true');
   assert.equal(todayLoads,1,'direct today link loads results once');
   await page.goto('http://dff.test/hotel/');
   assert.equal(await page.locator('#tab-points').getAttribute('aria-selected'),'true');
   await page.locator('.queue-notice-copy a').click();
   await page.waitForURL('**/hotel/#hotel-today-results');
-  await page.getByRole('heading',{name:'웹큐 갱신',exact:true}).waitFor({timeout:12000});
+  await page.getByRole('heading',{name:'오늘 조회 결과',exact:true}).waitFor({timeout:12000});
   assert.equal(await page.locator('#tab-today').getAttribute('aria-selected'),'true');
   assert.equal(await page.locator('#panel-points').isVisible(),false);
   assert.equal(todayLoads,2,'clicking the notice starts exactly one load');
@@ -45,7 +45,7 @@ try{
   assert.equal(todayLoads,2,'going back does not start any extra today fetch');
   await page.goto('http://dff.test/hotel/');
   await page.goto('http://dff.test/hotel/#hotel-today-results');
-  await page.getByRole('heading',{name:'웹큐 갱신',exact:true}).waitFor({timeout:12000});
+  await page.getByRole('heading',{name:'오늘 조회 결과',exact:true}).waitFor({timeout:12000});
   assert.equal(todayLoads,3,'deep results link loads once');
   console.log(width,'direct links, notice click, viewport, back navigation and load counts: PASS');
   await context.close();

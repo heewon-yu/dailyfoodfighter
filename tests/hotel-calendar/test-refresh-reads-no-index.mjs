@@ -15,7 +15,9 @@ const env = { HOTEL_DB: db, HOTEL_INGEST_TOKEN: token };
 db.exec(fs.readFileSync(new URL('../../functions/api/hotel/schema.sql', import.meta.url), 'utf8'));
 await ensureSchema(db);
 const existingIndexes = raw.prepare("SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='hotel_refresh_queue' ORDER BY name").all();
-assert.deepEqual(existingIndexes.map(r => r.name), ['idx_hotel_refresh_queue_active','idx_hotel_refresh_queue_status']);
+/* 2026-12-15: 방문자 레이트 리밋용 (requester, requested_at) 인덱스가 DDL 에 함께 정의된다.
+   요청 처리 중에 CREATE INDEX 를 실행하지 않는다는 원칙은 그대로다(아래에서 확인). */
+assert.deepEqual(existingIndexes.map(r => r.name), ['idx_hotel_refresh_queue_active','idx_hotel_refresh_queue_requester','idx_hotel_refresh_queue_status']);
 const now = new Date().toISOString();
 const stale = new Date(Date.now() - 3 * 86400000).toISOString();
 const insert = raw.prepare("INSERT INTO hotel_refresh_queue (hotel_code,month,status,requested_at,finished_at,updated_at) VALUES (?,?,'done',?,?,?)");
@@ -103,4 +105,4 @@ assert.equal(legacyDone.fresh.fresh,true);
 const refreshed = await payload(await calendar.onRequestGet(access('/calendar?' + params + '&refreshKey='+id)));
 assert.equal(refreshed.freshness.fresh,true);
 assert.equal((await payload(await request.onRequestPost(access('/refresh-request',scope)))).status,'fresh_enough');
-console.log('PASS: 3,000 historical rows; no new indexes; empty poll no historical reads; waiting/processing/done by request id one indexed query; date API, worker retry/completion, diagnostics and freshness preserved.');
+console.log('PASS: 3,000 historical rows; fixed index set; no runtime index creation; empty poll no historical reads; waiting/processing/done by request id one indexed query; date API, worker retry/completion, diagnostics and freshness preserved.');

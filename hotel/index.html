@@ -26,7 +26,7 @@
 <meta name="description" content="힐튼 포인트 숙박 조회 — 콘래드·월도프 아스토리아·LXR 119곳의 필요 포인트와 세금 포함 현금가를 비교해 1포인트 가치를 계산합니다. 힐튼 주말숙박권·무료숙박권(FNC)을 쓸 수 있는 호텔을 도시·날짜별로 확인하세요. 공식 주소 dailyfoodfighter.com/hotel/">
 <meta name="theme-color" content="#6d28d9">
 <link rel="canonical" href="https://dailyfoodfighter.com/hotel/">
-<link rel="stylesheet" href="/hotel/assets/hotel-layout-v12.css?v=4">
+<link rel="stylesheet" href="/hotel/assets/hotel-layout-v12.css?v=5-guide-popup">
 <style>
 /* 힐튼포숙지도 — 큰 제목 아래 검색용 한 줄 부제 (2026-11-30) */
 .hotel-hero p.hotel-hero__kw{margin:0 0 12px;color:#e4d8ff;font-size:.9rem;font-weight:700;letter-spacing:.01em;line-height:1.55;word-break:keep-all}
@@ -259,6 +259,7 @@
         조회는 순차적으로 진행되며, 일시적으로 제한되면 늦어질 수 있어요.<br>
         최신 결과는 <a href="#hotel-today-results">‘오늘의 호텔’의 ‘오늘 조회 결과’</a>에서 확인해 주세요.
       </small>
+      <button type="button" class="notice__popup" data-hotel-pop-open>이용 안내·요청 한도 보기</button>
     </div>
   </div>
   <div class="inline-error" id="load-error" hidden></div>
@@ -445,7 +446,7 @@
       <p class="panel__sub">카드의 <b>월별 달력</b> 버튼을 누르면 힐튼 포인트 숙박 달력이 열려, 이번 달부터 24개월 중 한 달을 “날짜별 포인트·세금 포함 원화가·원/P·Standard/Premium/매진”으로 보여 줍니다.</p>
       <ul class="plain-list">
         <li class="hint" style="margin:0">· 같은 호텔·달을 12시간 안에 확인한 값이 있으면 저장된 달력을 바로 보여 줍니다.</li>
-        <li class="hint" style="margin:0">· 없으면 웹큐에 등록되고, 집 아이맥이 수집한 뒤 화면이 자동으로 채워집니다(보통 1~2분).</li>
+        <li class="hint" style="margin:0">· 없으면 조회 요청으로 등록되고, 집 아이맥이 수집한 뒤 화면이 자동으로 채워집니다(보통 1~2분).</li>
         <li class="hint" style="margin:0">· 수집은 마일지도(대한항공) 작업이 비었을 때만 1건씩 돌아가므로, 두 서비스가 서로를 막지 않습니다.</li>
         <li class="hint" style="margin:0">· 조회가 차단되면 30분 쉬었다가 다시 시도합니다.</li>
       </ul>
@@ -620,7 +621,7 @@
   </div>
 </footer>
 
-<script src="/hotel/assets/hotel-api.js?v=8" defer></script>
+<script src="/hotel/assets/hotel-api.js?v=9-rate-limit" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -708,7 +709,7 @@
 }
 </script>
 <script src="/hotel/assets/hotel-today.js?v=5-today-results" defer></script>
-<script src="/hotel/assets/hotel-stay-v31.js?v=6-queue-link" defer></script>
+<script src="/hotel/assets/hotel-stay-v31.js?v=7-rate-limit" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script>
 /* Use the catalog already loaded by the hotel app; no separate fetch. */
@@ -761,5 +762,65 @@ window.HotelSummary = {
 };
 
 </script>
+<!-- 이용·요청 한도 안내 팝업 (2026-12-15) — 표시·닫기는 hotel/assets/hotel-guide-popup.js 가 맡는다. -->
+<div class="hotel-pop" id="hotel-pop" role="dialog" aria-modal="true" aria-labelledby="hotel-pop-title" aria-describedby="hotel-pop-summary" hidden>
+  <div class="hotel-pop__scrim" data-hotel-pop-close></div>
+  <div class="hotel-pop__sheet">
+    <header class="hotel-pop__head">
+      <svg class="hotel-pop__art" viewBox="0 0 300 96" aria-hidden="true" focusable="false">
+        <path class="hotel-pop__art-line" d="M8 84C72 30 168 12 262 32"/>
+        <circle class="hotel-pop__art-dot" cx="8" cy="84" r="3.4"/>
+        <circle class="hotel-pop__art-night" cx="128" cy="36" r="2.4"/>
+        <circle class="hotel-pop__art-night" cx="196" cy="26" r="2.4"/>
+        <circle class="hotel-pop__art-night" cx="262" cy="32" r="3.2"/>
+      </svg>
+      <p class="hotel-pop__eyebrow">힐튼포숙지도 · 이용 안내</p>
+      <h2 class="hotel-pop__title" id="hotel-pop-title">힐튼 하이엔드 포인트 숙박,<br>한 화면에서 비교합니다</h2>
+      <p class="hotel-pop__summary" id="hotel-pop-summary">포인트와 세금 포함 현금가를 함께 보고, 주말숙박권을 쓸 수 있는 날짜를 확인합니다. 요청 한도 안내가 있습니다.</p>
+    </header>
+    <div class="hotel-pop__body">
+      <ol class="hotel-pop__list">
+        <li class="hotel-pop__item">
+          <span class="hotel-pop__num" aria-hidden="true">1</span>
+          <div>
+            <h3>서비스 개요</h3>
+            <p>월도프 아스토리아·콘래드·LXR 등 힐튼 하이엔드 <strong>119곳</strong>의 포인트 숙박과 세금 포함 현금가를 한 화면에서 비교하고, <strong>1포인트 가치(원/P)</strong>까지 계산해 보여 줍니다.</p>
+          </div>
+        </li>
+        <li class="hotel-pop__item">
+          <span class="hotel-pop__num" aria-hidden="true">2</span>
+          <div>
+            <h3>이용 방법</h3>
+            <p>도시·호텔과 월(또는 체크인 날짜)을 고르면 필요 포인트·현금가와 <strong>주말숙박권(금·토·일 체크인) 사용 가능 여부</strong>가 나옵니다. 아직 받지 않은 일정은 화면의 <strong>‘조회 요청’</strong>으로 확인합니다.</p>
+          </div>
+        </li>
+        <li class="hotel-pop__item">
+          <span class="hotel-pop__num" aria-hidden="true">3</span>
+          <div>
+            <h3>기본으로 바로 보이는 것</h3>
+            <p>향후 한 달(<strong>30일</strong>) 이내 최저 포인트·세금 포함 현금가는 힐튼 디렉터리 기준으로 <strong>매일 오전 6시(KST)</strong>에 관측해 두어, 따로 요청하지 않아도 바로 보입니다.</p>
+          </div>
+        </li>
+        <li class="hotel-pop__item">
+          <span class="hotel-pop__num" aria-hidden="true">4</span>
+          <div>
+            <h3>오늘 조회 결과 안내</h3>
+            <ul>
+              <li>다른 분들이 <strong>오늘 조회한 결과</strong>를 기준으로 보여 주고, <strong>12시간 이내</strong>에 확인된 호텔·월은 저장된 값을 그대로 씁니다.</li>
+              <li>월별 달력·날짜 조회 요청은 <strong>접수 순서대로 순차 처리</strong>되어 반영까지 다소 시간이 걸립니다(보통 1~2분).</li>
+              <li>방문자별 요청 한도는 <strong>10분에 2건 · 24시간(하루) 10건</strong>입니다. 이미 12시간 안에 확인된 호텔·월은 한도에 세지 않습니다.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <p class="hotel-pop__note">표시 값은 관측 시점 기준이며 힐튼 또는 카드사와 제휴하지 않은 독립 서비스입니다. 최종 확인·예약은 hilton.com에서 하세요.</p>
+    </div>
+    <div class="hotel-pop__foot">
+      <button type="button" class="hotel-pop__btn hotel-pop__btn--primary" data-hotel-pop-today>오늘 하루 보지 않기</button>
+      <button type="button" class="hotel-pop__btn hotel-pop__btn--ghost" data-hotel-pop-close>닫기</button>
+    </div>
+  </div>
+</div>
+<script src="/hotel/assets/hotel-guide-popup.js?v=1" defer></script>
 </body>
 </html>

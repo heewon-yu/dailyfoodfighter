@@ -79,6 +79,10 @@ const DDL = [
      WHERE status IN ('pending', 'processing')`,
   `CREATE INDEX IF NOT EXISTS idx_hotel_refresh_queue_status
      ON hotel_refresh_queue (status, requested_at)`,
+  /* 방문자 레이트 리밋(2026-12-15) — 같은 requester 의 10분·24시간 창을 센다.
+     /air/ 의 idx_air_refresh_queue_requester 와 같은 역할이다. */
+  `CREATE INDEX IF NOT EXISTS idx_hotel_refresh_queue_requester
+     ON hotel_refresh_queue (requester, requested_at)`,
   `CREATE TABLE IF NOT EXISTS hotel_worker_status (
      worker      TEXT PRIMARY KEY,
      state       TEXT NOT NULL,
