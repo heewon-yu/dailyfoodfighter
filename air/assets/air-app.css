@@ -2277,3 +2277,296 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 }
 .air-sitefoot p { margin: 0 0 6px; }
 .air-sitefoot strong { color: #0f2340; }
+/* ==========================================================================
+   이용·레이트 리밋 안내 팝업 (2026-12-15)
+   - /air/ 진입 시 1회. 마크업은 air/index.html 끝(#air-pop), 동작은 guide-popup.js.
+   - 배경: 대한항공/여정 톤(딥 네이비 + 스카이블루 + 골드 좌석 표식)의 OG 일러스트를
+     어둡게 덮고, 카드는 반투명 흰색 + backdrop-filter 로 본문 대비를 확보한다.
+   - 모바일은 하단 시트(88dvh), 데스크톱은 가운데 카드. 본문만 스크롤한다.
+   ========================================================================== */
+
+.air-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  font-family: inherit;
+}
+.air-pop[hidden] { display: none; }
+
+.air-pop__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 88% at 50% 0%, rgba(15, 35, 64, .48) 0%, rgba(6, 18, 38, .9) 72%),
+    linear-gradient(180deg, rgba(7, 20, 40, .58) 0%, rgba(7, 20, 40, .78) 100%),
+    url("/air/og-air-illustrated.jpg") center / cover no-repeat,
+    #0b1e39;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: air-pop-fade .22s ease-out both;
+}
+
+.air-pop__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: min(88dvh, 800px);
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .97) 0%, rgba(244, 249, 255, .95) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 32px 70px -26px rgba(3, 12, 28, .78), 0 2px 6px rgba(3, 12, 28, .3);
+  animation: air-pop-rise .28s cubic-bezier(.2, .9, .3, 1) both;
+}
+
+/* --- 머리: 딥 네이비 → 스카이블루. 제목 대비를 위해 흰 글자 + 어두운 바탕 유지 --- */
+.air-pop__head {
+  position: relative;
+  padding: 20px 22px 18px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 0%, #235a9e 0%, #17325a 48%, #0f2340 100%);
+}
+.air-pop__arc {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: min(62%, 268px);
+  height: auto;
+  opacity: .9;
+  pointer-events: none;
+}
+.air-pop__arc-line {
+  fill: none;
+  stroke: rgba(125, 211, 252, .72);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 6;
+  stroke-linecap: round;
+}
+.air-pop__arc-dot { fill: #7dd3fc; }
+.air-pop__arc-seat { fill: #f5c469; }
+
+.air-pop__eyebrow {
+  position: relative;
+  margin: 0 0 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  color: #a9d6ff;
+}
+.air-pop__title {
+  position: relative;
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.38;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(4, 14, 30, .45);
+}
+.air-pop__summary {
+  position: relative;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: rgba(226, 238, 252, .92);
+}
+
+/* --- 본문(스크롤 영역) --- */
+.air-pop__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px 4px;
+}
+.air-pop__list {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.air-pop__item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+}
+.air-pop__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #2563eb 0%, #0f2340 100%);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+.air-pop__item h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #0f2340;
+  letter-spacing: -.01em;
+}
+.air-pop__item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #33415a;
+}
+.air-pop__item ul {
+  display: grid;
+  gap: 5px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.air-pop__item li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: #33415a;
+}
+.air-pop__item li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #60a5fa;
+}
+/* 수치·핵심어는 형광펜처럼 한 번만 강조한다. */
+.air-pop__item strong {
+  font-weight: 800;
+  color: #0f2340;
+  background: linear-gradient(transparent 58%, #dbeafe 58%);
+  padding: 0 1px;
+  border-radius: 2px;
+}
+.air-pop__note {
+  margin: 14px 0 0;
+  padding-top: 11px;
+  border-top: 1px dashed #dbe4f1;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* --- 버튼 --- */
+.air-pop__foot {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #e6ecf6;
+  background: rgba(255, 255, 255, .96);
+}
+.air-pop__btn {
+  flex: 1 1 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, transform .06s ease;
+}
+.air-pop__btn:active { transform: translateY(1px); }
+.air-pop__btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.air-pop__btn--primary {
+  background: linear-gradient(180deg, #1d4ed8 0%, #16389c 100%);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(29, 78, 216, .85);
+}
+.air-pop__btn--primary:hover { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); }
+.air-pop__btn--ghost {
+  background: #fff;
+  border-color: #cdd9ea;
+  color: #33415a;
+}
+.air-pop__btn--ghost:hover { background: #f4f8ff; border-color: #9fb6d6; }
+
+/* 안내문 안의 '다시 보기' 버튼 — 안내를 닫았던 날에도 열 수 있게 둔다. */
+.air-notice__popup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border: 1px solid #e3c789;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .75);
+  color: #6b3f06;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.air-notice__popup:hover { background: #fff; }
+.air-notice__popup:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
+.air-notice__popup::after { content: "›"; font-size: 13px; line-height: 1; }
+
+@media (max-width: 640px) {
+  .air-pop { align-items: flex-end; padding: 0; }
+  .air-pop__sheet {
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+    animation-name: air-pop-slide-up;
+  }
+  .air-pop__head { padding: 16px 18px 15px; }
+  .air-pop__title { font-size: 18px; }
+  .air-pop__arc { width: 52%; top: 2px; }
+  .air-pop__body { padding: 14px 16px 2px; }
+  .air-pop__item { grid-template-columns: 22px minmax(0, 1fr); gap: 9px; }
+  .air-pop__item p { font-size: 12.8px; }
+  .air-pop__item li { font-size: 12.3px; }
+  .air-pop__foot { gap: 7px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .air-pop__btn { min-height: 48px; font-size: 13.5px; }
+}
+
+@media (max-width: 359px) {
+  .air-pop__foot { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .air-pop__scrim,
+  .air-pop__sheet { animation: none; }
+  .air-pop__btn { transition: none; }
+}
+
+@keyframes air-pop-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes air-pop-rise {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes air-pop-slide-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}

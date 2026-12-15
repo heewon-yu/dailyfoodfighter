@@ -26,8 +26,9 @@
 <meta name="description" content="대한항공 보너스 좌석을 로그인 없이 조회하세요. 인천·김포 출발 국제선 직항의 프레스티지·일등석 좌석 현황과 평수기·성수기 공제 마일을 노선·날짜별로 확인할 수 있습니다.">
 <meta name="theme-color" content="#0f2340">
 <style>.air-hero__h1kw{display:block;margin-top:5px;font-size:.44em;font-weight:700;letter-spacing:0;color:rgba(255,255,255,.8)}</style>
-<link rel="stylesheet" href="/air/assets/air-app.css?v=28">
+<link rel="stylesheet" href="/air/assets/air-app.css?v=29-guide-popup">
 <script src="/air/assets/app.js?v=39-refresh-retry" defer></script>
+<script src="/air/assets/guide-popup.js?v=1" defer></script>
 <script src="/air/assets/award.js?v=8" defer></script>
 <script src="/air/assets/view-search.js?v=17" defer></script>
 <link rel="canonical" href="https://dailyfoodfighter.com/air/">
@@ -127,6 +128,7 @@
         조회는 순차적으로 진행되며, 일시적으로 제한되면 늦어질 수 있어요.<br>
         최신 결과는 <a href="/air/today/#queue-refresh">‘오늘의 좌석’의 ‘오늘 조회 결과’</a>에서 확인해 주세요.
       </small>
+      <button type="button" class="air-notice__popup" data-air-pop-open>이용 안내·요청 한도 보기</button>
     </div>
   </div>
 
@@ -565,6 +567,65 @@
   <p>표시되는 보너스 좌석은 수집 시점 기준이며 실제 예약 가능 여부를 보장하지 않습니다. 마일리지·좌석 최종 확인과 예약은 대한항공 공식 사이트에서 하세요.</p>
 </footer>
 </main>
+<!-- 이용·레이트 리밋 안내 팝업 (2026-12-15) — 표시·닫기는 air/assets/guide-popup.js 가 맡는다. -->
+<div class="air-pop" id="air-pop" role="dialog" aria-modal="true" aria-labelledby="air-pop-title" aria-describedby="air-pop-summary" hidden>
+  <div class="air-pop__scrim" data-air-pop-close></div>
+  <div class="air-pop__sheet">
+    <header class="air-pop__head">
+      <svg class="air-pop__arc" viewBox="0 0 300 96" aria-hidden="true" focusable="false">
+        <path class="air-pop__arc-line" d="M6 82C74 24 170 8 264 34"/>
+        <circle class="air-pop__arc-dot" cx="6" cy="82" r="3.4"/>
+        <circle class="air-pop__arc-seat" cx="150" cy="30" r="2.4"/>
+        <circle class="air-pop__arc-seat" cx="208" cy="27" r="2.4"/>
+        <circle class="air-pop__arc-seat" cx="264" cy="34" r="3.2"/>
+      </svg>
+      <p class="air-pop__eyebrow">마일지도 · 이용 안내</p>
+      <h2 class="air-pop__title" id="air-pop-title">대한항공 보너스 좌석,<br>로그인 없이 조회합니다</h2>
+      <p class="air-pop__summary" id="air-pop-summary">조회는 무료이고, 갱신 요청은 접수 순서대로 처리됩니다. 방문자별 요청 한도가 있습니다.</p>
+    </header>
+    <div class="air-pop__body">
+      <ol class="air-pop__list">
+        <li class="air-pop__item">
+          <span class="air-pop__num" aria-hidden="true">1</span>
+          <div>
+            <h3>서비스 개요</h3>
+            <p>로그인 없이 대한항공 인천·김포 출발 국제선 <strong>직항</strong>의 프레스티지(P)·일등석(F) 보너스 좌석을 한눈에 조회합니다. 일반석과 환승 노선은 다루지 않습니다.</p>
+          </div>
+        </li>
+        <li class="air-pop__item">
+          <span class="air-pop__num" aria-hidden="true">2</span>
+          <div>
+            <h3>이용 방법</h3>
+            <p>노선·탑승월·좌석 등급을 고르고 <strong>‘좌석 검색’</strong>을 누르면 날짜별 잔여석이 나옵니다. 마지막 확인이 12시간을 넘긴 노선·월은 조회할 때 자동으로 다시 요청되고, 처리된 결과는 <strong>‘오늘 조회 결과’</strong>에서 확인합니다.</p>
+          </div>
+        </li>
+        <li class="air-pop__item">
+          <span class="air-pop__num" aria-hidden="true">3</span>
+          <div>
+            <h3>기본으로 바로 보이는 것 — 일등석 9개 방향</h3>
+            <p>일등석을 운영하는 <strong>9개 방향</strong>(로스앤젤레스·시카고·런던·파리·보스턴)의 향후 <strong>30일</strong> 구간은 따로 요청하지 않아도 됩니다. 대한항공 공개 좌석 정보를 <strong>매일 새벽 1시 30분(KST)</strong> 기준으로 수집해 두기 때문입니다.</p>
+          </div>
+        </li>
+        <li class="air-pop__item">
+          <span class="air-pop__num" aria-hidden="true">4</span>
+          <div>
+            <h3>오늘 조회 결과 안내</h3>
+            <ul>
+              <li>다른 분이 조회한 결과는 <strong>12시간 이내</strong> 기준이면 그대로 보여 줍니다. 같은 노선·월은 다시 요청되지 않습니다.</li>
+              <li>갱신 요청은 <strong>접수 순서대로 순차 조회</strong>되어 반영까지 다소 시간이 걸릴 수 있습니다.</li>
+              <li>방문자별 요청 한도는 <strong>10분에 2건 · 24시간(하루) 10건</strong>입니다. 이미 12시간 안에 조회된 노선·월은 한도에 세지 않습니다.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <p class="air-pop__note">표시되는 좌석은 수집 시점 기준입니다. 실제 예약 가능 여부는 대한항공 공식 사이트·앱에서 확인하세요.</p>
+    </div>
+    <div class="air-pop__foot">
+      <button type="button" class="air-pop__btn air-pop__btn--primary" data-air-pop-today>오늘 하루 보지 않기</button>
+      <button type="button" class="air-pop__btn air-pop__btn--ghost" data-air-pop-close>닫기</button>
+    </div>
+  </div>
+</div>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>
