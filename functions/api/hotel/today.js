@@ -1,5 +1,5 @@
 // Read only rows that the existing queue worker already stored; no schema changes.
-import { json } from '../../_lib/hotel-calendar.js';
+import { FRESH_HOURS, json } from '../../_lib/hotel-calendar.js';
 
 const DAY = 86400000;
 const KST_OFFSET = 32400000;
@@ -10,7 +10,8 @@ const TTL = 300;
 export function dayWindow(now) {
   const date = new Date(now + KST_OFFSET).toISOString().slice(0, 10);
   const startMs = Date.parse(date + 'T00:00:00+09:00');
-  return { date, start: new Date(startMs).toISOString(), end: new Date(startMs + DAY).toISOString(),
+  const cutoff = now - FRESH_HOURS * 3600000;
+  return { date, now, cutoff, start: new Date(cutoff).toISOString(), end: new Date(now + 1).toISOString(),
     ttl: Math.max(1, Math.min(TTL, Math.floor((startMs + DAY - now) / 1000))) };
 }
 
@@ -76,18 +77,24 @@ export async function loadToday(db, w) {
   return { ok: true, date: w.date, partial, items: summarize(rows.slice(0, ROW_LIMIT), queue.slice(0, QUEUE_LIMIT), w.date) };
 }
 
+function respond(data, w) {
+  return json({ ...data, items: data.items.filter(row => {
+    const ms = Date.parse(row.observedAt);
+    return ms > w.cutoff && ms <= w.now;
+  }) }, 200, 'no-store');
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405, 'no-store');
   if (!env?.HOTEL_DB) return json({ ok: false, error: 'database_unavailable' }, 503, 'no-store');
   const w = dayWindow(Date.now());
   const key = new URL(request.url);
-  key.search = 'hotel-today-v1=' + w.date;
+  key.search = 'hotel-today-rolling-v1=' + w.date;
   const cache = globalThis.caches?.default;
   try {
     const hit = await cache?.match(new Request(key));
-    if (hit) return new Response(hit.body, { headers: { 'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store' } });
+    if (hit) return respond(await hit.json(), w);
   } catch { /* Edge cache is optional. */ }
   try {
     const data = await loadToday(env.HOTEL_DB, w);
@@ -95,7 +102,7 @@ export async function onRequest(context) {
       const write = cache.put(new Request(key), json(data, 200, 'public, max-age=' + w.ttl)).catch(() => {});
       if (context.waitUntil) context.waitUntil(write); else await write;
     }
-    return json(data, 200, 'no-store');
+    return respond(data, w);
   } catch {
     return json({ ok: false, error: 'updates_unavailable' }, 503, 'no-store');
   }
