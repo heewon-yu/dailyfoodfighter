@@ -146,13 +146,13 @@
         return [{ ...v, hotel, scope: yMonth(v.month) + " · 성인 " + v.adults + "명" }];
       });
       root.replaceChildren(
-        group("웹큐 갱신", queued, queue ? "오늘 저장된 웹큐 기록이 없어요." : "웹큐 갱신 기록을 불러오지 못했어요."),
+        group("오늘 조회 결과", queued, queue ? "오늘 조회 결과가 아직 없어요." : "오늘 조회 결과를 불러오지 못했어요."),
         ...(queue?.partial ? [node("p", "result__meta", "기록이 많아 최근 확인분부터 표시합니다.")] : []),
         group("일일 갱신", daily, "오늘 확인한 포인트·객실 기록이 아직 없어요.")
       );
       if (queue) { loadedAt = Date.now(); loadedDate = today; }
       else {
-        const retry = node("button", "btn btn--sm", "웹큐 기록 다시 불러오기");
+        const retry = node("button", "btn btn--sm", "오늘 조회 결과 다시 불러오기");
         retry.type = "button";
         retry.addEventListener("click", () => show(hotelsPromise));
         root.firstElementChild.append(retry);
