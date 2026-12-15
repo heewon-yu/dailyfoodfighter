@@ -56,8 +56,8 @@ permalink: /en/category/ingredients/
 </div>
 
 {% assign en_posts = site.posts | where: "lang", "en" %}
-{% assign produce_categories = 'fruits|fruit|vegetables|vegetable|fruits & vegetables|fruits and vegetables' | split: '|' %}
-{% assign protein_categories = 'meat|protein|meat & protein|meat and protein|seafood|seaweed|seafood & seaweed|meat & seafood|meat and seafood' | split: '|' %}
+{% assign produce_categories = 'fruits|fruit|vegetables|vegetable|fruits & vegetables|fruits and vegetables|grains' | split: '|' %}
+{% assign protein_categories = 'meat|protein|meat & protein|meat and protein|seafood|seaweed|seafood & seaweed|meat & seafood|meat and seafood|dairy' | split: '|' %}
 {% assign n_all = 0 %}
 {% assign n_produce = 0 %}
 {% assign n_protein = 0 %}
@@ -85,7 +85,7 @@ permalink: /en/category/ingredients/
   {% if post_group != '' %}
   <a href="{{ post.url | relative_url }}" class="post-card" data-group="{{ post_group }}">
     <div class="post-card-footer" style="margin-bottom: 8px;">
-      <span style="color: #10b981; font-weight: 600;">{% if post_group == 'produce' %}Fruits &amp; Vegetables{% else %}Meat &amp; Seafood{% endif %} · {{ post.category }}</span>
+      <span style="color: #10b981; font-weight: 600;">{{ post.category }}</span>
       <span>·</span>
       <span>{{ post.date | date: "%B %d, %Y" }}</span>
     </div>

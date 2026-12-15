@@ -169,7 +169,7 @@
 
 ## 🌾 곡물 · 견과 · 씨앗 (Grains, Nuts & Seeds) - 20종
 - [ ] 현미 (Brown Rice)
-- [ ] 귀리/오트밀 (Oats)
+- [x] 귀리/오트밀 (Oats) - 2026-12-16 한/영 발행완료
 - [ ] 퀴노아 (Quinoa)
 - [ ] 보리 (Barley)
 - [ ] 기장 (Millet)
@@ -196,7 +196,7 @@
 - [ ] 돼지고기 앞다리살 (Pork Picnic)
 - [ ] 돼지고기 항정살 (Pork Jowl)
 - [ ] 닭날개/닭봉 (Chicken Wing)
-- [ ] 그릭요거트 (Greek Yogurt)
+- [x] 그릭요거트 (Greek Yogurt) - 2026-12-16 한/영 발행완료
 - [ ] 우유 (Milk)
 - [ ] 모짜렐라 치즈 (Mozzarella Cheese)
 - [ ] 리코타 치즈 (Ricotta Cheese)

@@ -56,8 +56,8 @@ permalink: /category/ingredients/
 </div>
 
 {% assign ko_posts = site.posts | where: "lang", "ko" %}
-{% assign produce_categories = '과일|채소|채소·야채|채소·채소류|과일·채소' | split: '|' %}
-{% assign protein_categories = '육류|육류·단백질|단백질|수산물|해조류|수산물·해조류|해산물|육류·수산' | split: '|' %}
+{% assign produce_categories = '과일|채소|채소·야채|채소·채소류|과일·채소|곡물' | split: '|' %}
+{% assign protein_categories = '육류|육류·단백질|단백질|수산물|해조류|수산물·해조류|해산물|육류·수산|유제품' | split: '|' %}
 {% assign n_all = 0 %}
 {% assign n_produce = 0 %}
 {% assign n_protein = 0 %}
@@ -85,7 +85,7 @@ permalink: /category/ingredients/
   {% if post_group != '' %}
   <a href="{{ post.url | relative_url }}" class="post-card" data-group="{{ post_group }}">
     <div class="post-card-footer" style="margin-bottom: 8px;">
-      <span style="color: #10b981; font-weight: 600;">{% if post_group == 'produce' %}과일·채소{% else %}육류·수산{% endif %} · {{ post.category }}</span>
+      <span style="color: #10b981; font-weight: 600;">{{ post.category }}</span>
       <span>·</span>
       <span>{{ post.date | date: "%Y년 %m월 %d일" }}</span>
     </div>
