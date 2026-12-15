@@ -123,7 +123,7 @@ CREATE INDEX IF NOT EXISTS idx_air_ingest_runs_scope
 --       방문자 레이트 리밋이 `requester` + `requested_at` 으로 10분·24시간 건수를 세기 때문에,
 --       재시도가 이 값을 지금으로 바꾸면 같은 요청이 두 번 세어지고 한도가 늦게 풀린다.
 --       자동 재큐(failed 재시도)는 requested_at 을 두고 status만 pending 으로 돌리며, 인출 순서는
---       `COALESCE(started_at, requested_at)` 을 쓰기 시작한 행만 맨 뒤로 간다(스키나 변경 없음).
+--       `COALESCE(started_at, requested_at)` 을 쓰기 시작한 행만 맨 뒤로 간다(스키마 변경 없음).
 --   · requester   : 요청자 구분값(웹은 IP 해시 앞 12자, 워커는 'worker') — 원본 IP 는 저장하지 않는다
 --   · note        : 보고 시 함께 남기는 짧은 메모(수집 시각·행 수 등)
 --   활성(pending/processing) 행은 노선-월당 하나만 존재하도록 부분 유니크 인덱스로 막는다.
