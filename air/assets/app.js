@@ -1833,6 +1833,17 @@
   }
   const refreshMemory = new Map();
   const refreshKey = scope => `${scope.origin}-${scope.destination}-${scope.month}`;
+  /* 관리자(유희원 님) 예외 토큰 — 브라우저 localStorage 에 넣으면 요청 헤더로만 전달한다(URL 노출 없음). */
+  const ADMIN_TOKEN_KEYS = ["air-admin-token", "milemap_admin_token"];
+  function refreshAdminToken() {
+    for (const storageKey of ADMIN_TOKEN_KEYS) {
+      try {
+        const value = String(localStorage.getItem(storageKey) || "").trim();
+        if (value) return value;
+      } catch (error) { /* 시크릿 모드·저장소 차단 — 토큰 없이 요청한다. */ }
+    }
+    return "";
+  }
   function refreshStored(key) {
     try { return Number(localStorage.getItem(key)) || 0; } catch (error) { return 0; }
   }
@@ -1846,6 +1857,15 @@
   function refreshQuotaUntil() {
     const at = refreshStored("air-refresh-quota-until");
     return at > Date.now() ? at : 0;
+  }
+  /* 방문자 레이트 리밋(10분 2건·하루 10건)에 걸린 뒤 서버가 알려 준 재요청 가능 시각. */
+  function refreshRateLimitedUntil() {
+    const at = refreshStored("air-refresh-rate-limited-until");
+    return at > Date.now() ? at : 0;
+  }
+  function refreshRateLimitedMessage(until) {
+    const minutes = Math.max(1, Math.ceil((until - Date.now()) / 60000));
+    return `잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한) · 약 ${minutes}분 후 다시 요청할 수 있습니다`;
   }
   function refreshFreshness(rows, origin, destination, month) {
     let latest = null; let count = 0;
@@ -1864,6 +1884,15 @@
   }
   async function refreshResponse(response) {
     const payload = await response.json().catch(() => ({}));
+    if (response.status === 429 || payload.status === "rate_limited") {
+      const error = new Error("HTTP 429");
+      error.code = "RATE_LIMITED";
+      const retryAfter = Number(payload.retry_after_seconds);
+      error.retryAfterSeconds = retryAfter > 0 ? retryAfter : 600;
+      error.limitWindow = payload.limit_window || "10m";
+      refreshStore("air-refresh-rate-limited-until", Date.now() + error.retryAfterSeconds * 1000);
+      throw error;
+    }
     if (!response.ok) {
       const error = new Error(`HTTP ${response.status}`);
       if (/daily row (read|write) limit/.test(String(payload.detail || payload.message || ""))) {
@@ -1876,8 +1905,11 @@
     return payload;
   }
   async function refreshPost(scope) {
+    const headers = { "Content-Type": "application/json" };
+    const token = refreshAdminToken();
+    if (token) headers["x-air-admin-token"] = token;
     return refreshResponse(await fetch(API_ROOT + "refresh-request", { method: "POST",
-      headers: { "Content-Type": "application/json" }, body: JSON.stringify(scope), cache: "no-store" }));
+      headers, body: JSON.stringify(scope), cache: "no-store" }));
   }
   async function refreshGet(scope) {
     return refreshResponse(await fetch(API_ROOT + "refresh-request?" + new URLSearchParams(scope), { cache: "no-store" }));
@@ -1899,6 +1931,8 @@
       let state = "stale"; let message;
       if (info.fresh) { state = "fresh"; message = "12시간 내 조회 완료"; }
       else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
+      else if (refreshRateLimitedUntil()) { state = "limited"; message = refreshRateLimitedMessage(refreshRateLimitedUntil()); }
+      else if (saved.status === "rate_limited") { state = "limited"; message = "잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한)"; }
       else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "최신 좌석 확인 중"; }
       else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "조회 요청이 접수됐어요. 다른 요청도 순차적으로 처리하고 있어 조회까지 시간이 걸릴 수 있어요."; }
       else if (saved.status === "done") { state = "done"; message = "월 전체 최신 좌석 확인이 완료되었습니다"; }
@@ -1918,7 +1952,9 @@
       return payload;
     }
     function failed(error) {
-      stop(); refreshMemory.set(key, {status: error.code === "DAILY_QUOTA" ? "quota" : "error"}); paint();
+      stop();
+      const status = error.code === "DAILY_QUOTA" ? "quota" : error.code === "RATE_LIMITED" ? "rate_limited" : "error";
+      refreshMemory.set(key, {status}); paint();
     }
     function poll() {
       if (timer) return;
@@ -1936,7 +1972,7 @@
       }, REFRESH.pollMs);
     }
     async function ask() {
-      if (refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh || refreshQuotaUntil()) { paint(); return; }
+      if (refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh || refreshQuotaUntil() || refreshRateLimitedUntil()) { paint(); return; }
       const saved = refreshMemory.get(key);
       if (saved && ["submitting", "queued", "deduped", "pending", "processing"].includes(saved.status)) return;
       refreshMemory.set(key, {status: "submitting"}); paint();
@@ -1946,9 +1982,9 @@
       } catch (error) { failed(error); }
     }
     paint();
-    if (!refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh && !refreshQuotaUntil()) {
+    if (!refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh && !refreshQuotaUntil() && !refreshRateLimitedUntil()) {
       let saved = refreshMemory.get(key);
-      if (saved && ["error", "quota"].includes(saved.status)) { refreshMemory.delete(key); saved = null; }
+      if (saved && ["error", "quota", "rate_limited"].includes(saved.status)) { refreshMemory.delete(key); saved = null; }
       if (saved && ["queued", "deduped", "pending", "processing"].includes(saved.status)) poll();
       else if (!saved && options.auto !== false) {
         if (Date.now() - refreshStored("air-requested:" + key) > REFRESH.sessionTtlMs) ask();

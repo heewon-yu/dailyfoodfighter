@@ -150,6 +150,12 @@ CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_key
 CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requested
   ON air_refresh_queue (requested_at);
 
+-- 방문자별 레이트 리밋 (2026-12-15) — 재조회 요청 API 가 INSERT 직전에
+--   `WHERE requester = ? AND requested_at >= ?` 로 10분·24시간 건수를 센다.
+--   이 인덱스가 없으면 요청 때마다 큐 전체를 훑는다(requester 는 INSERT 때만 기록되므로 NULL 행은 자연히 빠진다).
+CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requester
+  ON air_refresh_queue (requester, requested_at);
+
 -- 끝난 행 집계(status='done'/'failed' AND finished_at >= ?)가 끝난 행 전체(수백~수천)를
 -- 읽지 않게 한다(2026-12-10 — 워커 폴링마다 3~4회 돌던 COUNT).
 CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_status_finished

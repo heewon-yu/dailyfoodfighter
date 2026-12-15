@@ -1,7 +1,8 @@
 import { routeMonthFreshness, FRESH_POLICY } from '../../_lib/air-refresh-freshness.js';
+import { bearerToken, constantTimeEqual } from '../../_shared/auth.js';
 import { json, routeHandler } from '../../_shared/http.js';
 import { anonymizedRequester } from '../../_shared/requester.js';
-import { isoToMs } from '../../_shared/time.js';
+import { isoToMs, sinceIso } from '../../_shared/time.js';
 import { iata, isoMonth } from '../../_shared/validation.js';
 
 /**
@@ -14,8 +15,22 @@ import { iata, isoMonth } from '../../_shared/validation.js';
  *                 started_at, finished_at, error_msg, attempts},
  *           fresh:{rows, collected_at, hours, fresh, fresh_policy, fresh_date, today},
  *           fresh_policy:"rolling_12h", fresh_hours:null, ← fresh_hours 는 호환용 null
- *           queue:{daily_limit:null, requester_limit:null, fresh_policy}, ← 큐 개수는 워커 전용 API 에서만
+ *           queue:{daily_limit:null, requester_limit:{per_10m:2, per_24h:10}, fresh_policy},
+ *           ← 큐 개수는 워커 전용 API 에서만
  *           retry_after_seconds? }
+ *
+ *   레이트 리밋 (2026-12-15 — 방문자별 도배 방지)
+ *     위 세 가지로 끝나는 요청(fresh_enough·deduped·failed_cooldown)은 새 행을 만들지 않으므로
+ *     그대로 통과시키고, **실제 INSERT 직전**에 요청자 해시의 최근 10분 건수와 24시간 건수를 센다.
+ *     10분 2건(RATE_LIMIT.per_10m)·24시간 10건(RATE_LIMIT.per_24h)을 넘으면 HTTP 429 로
+ *     { ok:false, status:"rate_limited", error:"requester_rate_limited",
+ *       limit_window:"10m"|"24h", retry_after_seconds, limits:{per_10m:2, per_24h:10},
+ *       queue, fresh, fresh_policy } 를 돌려준다(Retry-After 헤더 동봉).
+ *     세는 대상은 새 행을 만든 요청뿐이고(requester 는 INSERT 때만 기록), IP 헤더가 없는
+ *     로컬·프리뷰 요청(requester="anon")은 서로를 막지 않도록 상한을 적용하지 않는다.
+ *     관리자(유희원 님) 예외: 헤더 `x-air-admin-token: <토큰>` 또는 `Authorization: Bearer <토큰>`
+ *     값이 AIR_ADMIN_TOKEN(있으면) 또는 AIR_INGEST_TOKEN 과 같으면 상한을 건너뛴다.
+ *     토큰이 설정돼 있지 않으면 예외도 없다(fail-closed). URL 쿼리로는 받지 않는다.
  *
  * GET /api/air/refresh-request?origin=ICN&destination=ORD&month=2026-12   (공개)
  *   프론트가 상태 배지를 갱신할 때 쓰는 상태 조회. 같은 모양(ok/status/item/fresh/queue)을
@@ -26,9 +41,9 @@ import { iata, isoMonth } from '../../_shared/validation.js';
  *   · 그 노선-월의 좌석 수집(collected_at) 또는 실제 성공 조회(finished_at)가
  *     12시간 이내면 큐에 넣지 않고 최근 조회 결과를 그대로 보여 준다(fresh_enough).
  *     성공한 조회 기록도 좌석 기록도 없으면 큐에 넣는다.
- *   · 전체 일일 상한(40건)·요청자별 상한(10건)은 없다 — 먼저 조회한 결과가 그날 반영되면
- *     다른 사람의 같은 노선-월은 fresh_enough 로 끝나므로 도배가 쌓이지 않는다.
- *     (요청자 해시는 문제 추적용으로만 남기고 차단에는 쓰지 않는다.)
+ *   · 같은 노선-월은 먼저 조회한 결과가 12시간 안에 반영되면 다른 사람의 요청도 fresh_enough
+ *     로 끝나므로 도배가 쌓이지 않는다.
+ *   · 요청자별 상한은 10분 2건·24시간 10건이다(위 레이트 리밋 — 2026-12-15).
  *
  * 안전장치 (Akamai 403 · D1 무료 한도 보호)
  *   · 최근 12시간 안에 조회된 노선-월은 다시 넣지 않는다(fresh_enough).
@@ -44,6 +59,78 @@ import { iata, isoMonth } from '../../_shared/validation.js';
 const PROGRAM = 'KE_SKYPASS';
 const FAILED_COOLDOWN_MINUTES = 30;
 const EXCLUDED_AIRPORTS = new Set(['CNX', 'MEL']);
+
+/** 방문자(요청자 해시)별 재조회 요청 상한 — 2026-12-15 유희원 님 지시. */
+const RATE_LIMIT = Object.freeze({ per_10m: 2, per_24h: 10 });
+const RATE_WINDOW_10M_MINUTES = 10;
+const RATE_WINDOW_24H_MINUTES = 24 * 60;
+const ADMIN_TOKEN_HEADER = 'x-air-admin-token';
+
+/**
+ * 관리자(유희원 님) 예외 — 요청 헤더의 토큰이 AIR_ADMIN_TOKEN 또는 AIR_INGEST_TOKEN 과 같으면
+ * 레이트 리밋을 건너뛴다. 토큰은 URL 쿼리로 받지 않고(로그·리퍼러 노출), 설정이 없으면 예외도 없다.
+ */
+function isAdminRequest(request, env) {
+  const expected = [env && env.AIR_ADMIN_TOKEN, env && env.AIR_INGEST_TOKEN].filter(Boolean);
+  if (!expected.length) return false;
+  const provided = String(request.headers.get(ADMIN_TOKEN_HEADER) || '').trim() || bearerToken(request);
+  if (!provided) return false;
+  return expected.some(token => constantTimeEqual(provided, token));
+}
+
+/**
+ * 요청자별 사용량 — 인덱스 (requester, requested_at) 한 번으로 두 윈도우를 같이 센다.
+ * 반환: { n10, n24, oldest10Ms, oldest24Ms } (ISO Z 문자열은 사전순 = 시간순).
+ */
+async function requesterUsage(db, requester, now = Date.now()) {
+  const since10 = sinceIso(RATE_WINDOW_10M_MINUTES, now);
+  const since24 = sinceIso(RATE_WINDOW_24H_MINUTES, now);
+  const row = await db
+    .prepare(
+      `SELECT COUNT(*) AS n24,
+              SUM(CASE WHEN requested_at >= ? THEN 1 ELSE 0 END) AS n10,
+              MIN(requested_at) AS oldest24,
+              MIN(CASE WHEN requested_at >= ? THEN requested_at END) AS oldest10
+         FROM air_refresh_queue
+        WHERE requester = ? AND requested_at >= ?`
+    )
+    .bind(since10, since10, requester, since24)
+    .first();
+  return {
+    n10: row && Number.isFinite(row.n10) ? row.n10 : 0,
+    n24: row && Number.isFinite(row.n24) ? row.n24 : 0,
+    oldest10Ms: row ? isoToMs(row.oldest10) : null,
+    oldest24Ms: row ? isoToMs(row.oldest24) : null
+  };
+}
+
+/**
+ * 인덱스가 아직 적용되지 않은 D1 에서도 레이트 리밋 조회가 전 표를 훑지 않도록
+ * isolate 당 한 번 CREATE INDEX IF NOT EXISTS 를 시도한다(이미 있으면 쓰기 0행).
+ * schema.sql·tools/d1-indexes.sql 에도 같은 인덱스가 있다.
+ */
+let requesterIndexReady = false;
+async function ensureRequesterIndex(db) {
+  if (requesterIndexReady) return;
+  requesterIndexReady = true;
+  try {
+    await db
+      .prepare(
+        `CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requester
+           ON air_refresh_queue (requester, requested_at)`
+      )
+      .run();
+  } catch (err) {
+    // D1 콘솔에서 schema.sql 을 적용하지 않은 경우에도 조회 자체는 동작한다(인덱스만 없음).
+  }
+}
+
+/** 윈도우에서 가장 오래된 요청이 만료될 때까지 남은 초(최소 1초). */
+function retryAfterSeconds(oldestMs, windowMinutes, now) {
+  if (oldestMs === null) return 1;
+  const until = oldestMs + windowMinutes * 60 * 1000;
+  return Math.max(1, Math.ceil((until - now) / 1000));
+}
 
 /** 요청자 구분값 — 원본 IP 는 저장하지 않고 해시 앞 12자만 쓴다. */
 async function requesterId(request) {
@@ -77,7 +164,11 @@ async function freshness(db, origin, destination, month) {
  * 워커 모두 이 숫자를 쓰지 않는데, 상태 폴링(20초 간격)마다 대기 행 전체와 24시간 요청 행을 읽었다.
  * 큐 현황은 워커 전용 GET /api/air/refresh-queue 의 counts 로 본다.
  */
-const QUEUE_POLICY = Object.freeze({ daily_limit: null, requester_limit: null, fresh_policy: FRESH_POLICY });
+const QUEUE_POLICY = Object.freeze({
+  daily_limit: null,
+  requester_limit: RATE_LIMIT,
+  fresh_policy: FRESH_POLICY
+});
 
 function queueSummary() {
   return { ...QUEUE_POLICY };
@@ -191,9 +282,47 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // 4) 등록 — 일일·요청자 상한 없음. 당일(KST) 이미 조회된 노선-월은 위 1)에서 끝난다.
-    //    부분 유니크 인덱스가 동시 요청의 중복을 막는다. 요청자 해시는 추적용으로만 남긴다.
+    // 4) 등록 — 실제 INSERT 직전에 요청자별 상한(10분 2건·24시간 10건)을 센다.
+    //    당일(KST) 이미 조회된 노선-월·중복·실패 직후 요청은 위 1)~3)에서 끝나므로 여기 오지 않는다.
+    //    부분 유니크 인덱스가 동시 요청의 중복을 막는다.
     const requester = await requesterId(request);
+    const now = Date.now();
+
+    if (requester !== 'anon' && !isAdminRequest(request, env)) {
+      await ensureRequesterIndex(db);
+      const usage = await requesterUsage(db, requester, now);
+      let limited = null;
+      if (usage.n10 >= RATE_LIMIT.per_10m) {
+        limited = {
+          window: '10m',
+          retry_after_seconds: retryAfterSeconds(usage.oldest10Ms, RATE_WINDOW_10M_MINUTES, now)
+        };
+      } else if (usage.n24 >= RATE_LIMIT.per_24h) {
+        limited = {
+          window: '24h',
+          retry_after_seconds: retryAfterSeconds(usage.oldest24Ms, RATE_WINDOW_24H_MINUTES, now)
+        };
+      }
+      if (limited) {
+        return json(
+          {
+            ok: false,
+            status: 'rate_limited',
+            error: 'requester_rate_limited',
+            limit_window: limited.window,
+            retry_after_seconds: limited.retry_after_seconds,
+            limits: { ...RATE_LIMIT },
+            queue: queueSummary(),
+            fresh,
+            fresh_policy: FRESH_POLICY
+          },
+          429,
+          'no-store',
+          { 'Retry-After': String(limited.retry_after_seconds) }
+        );
+      }
+    }
+
     const nowIso = new Date().toISOString();
     let inserted;
     try {

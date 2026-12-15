@@ -19,3 +19,8 @@ CREATE INDEX IF NOT EXISTS idx_air_award_route_month_order
 
 CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_status_finished
   ON air_refresh_queue (status, finished_at);
+
+-- 방문자(요청자 해시)별 레이트 리밋 조회 — 10분·24시간 건수를 한 번에 센다.
+-- /api/air/refresh-request 의 INSERT 직전 조회가 이 인덱스를 쓴다.
+CREATE INDEX IF NOT EXISTS idx_air_refresh_queue_requester
+  ON air_refresh_queue (requester, requested_at);

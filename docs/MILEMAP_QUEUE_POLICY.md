@@ -92,11 +92,13 @@ ORDER BY CASE WHEN requested_at <= ? THEN 0 ELSE 1 END ASC,                     
 - **중복(dedupe)**: 부분 유니크 인덱스 `idx_air_refresh_queue_active (origin, destination, month) WHERE status IN ('pending','processing')` 가 같은 노선-월의 활성 행을 1건만 허용한다. 두 번째 요청은 `UNIQUE constraint failed` 를 잡아 `status:'deduped'` 로 응답한다(동시 요청도 이 인덱스가 막는다).
 - **실패 쿨타임**: 최근 30분 안에 실패한 요청이 있으면 등록을 거절하고 `failed_cooldown` + `retry_after_seconds` 를 준다(같은 403·캡차 반복 방지).
 - **실패 재시도**: 워커가 `failed` 로 보고하면 3회 미만·같은 노선-월의 활성 행이 없을 때 `pending` 으로 되돌리고 `requested_at` 을 지금으로 갱신한다 → 같은 그룹의 맨 뒤(FIFO)로 간다. `note='auto_requeue #n'`.
-- **상한 없음**: 일일 전체 상한(옛 40건)·요청자별 상한(옛 10건)은 없다. 먼저 조회한 결과가 반영되면 다른 사람의 같은 노선-월은 ①에서 `fresh_enough` 로 끝나므로 도배가 쌓이지 않는다. 요청자 해시는 추적용으로만 남기고 차단에 쓰지 않는다.
+- **일일 전체 상한 없음**: 옛 일일 40건 상한은 없다. 먼저 조회한 결과가 반영되면 다른 사람의 같은 노선-월은 ①에서 `fresh_enough` 로 끝나므로 도배가 쌓이지 않는다.
+- **방문자별 상한(2026-12-15 추가)**: 새 행을 만드는 요청에 한해 같은 `requester`(IP 해시) 기준 **10분 2건·24시간 10건**을 세고, 넘으면 **HTTP 429** `status:'rate_limited'`·`limit_window`·`retry_after_seconds` 로 거절한다. `fresh_enough`·`deduped`·`failed_cooldown` 은 세지 않는다. 관리자(`AIR_INGEST_TOKEN`/`AIR_ADMIN_TOKEN` 헤더 일치)는 건너뛴다. 인덱스 `idx_air_refresh_queue_requester (requester, requested_at)`.
 
 ## 5. 요청 횟수 카운터를 만들지 않은 이유
 
-"많이 요청한 사람/노선"을 세는 카운터를 두지 않았다.
+"많이 요청한 사람/노선"을 세는 카운터를 두지 않았다. (2026-12-15 부터는 예외 하나 — 방문자별 레이트 리밋이
+`air_refresh_queue` 의 `requester`·`requested_at` 만으로 10분·24시간 건수를 세어 도배를 막는다. 별도 카운터 테이블은 여전히 없다.)
 
 - 같은 노선-월의 재요청은 **등록 단계에서 dedupe·fresh_enough로 버려진다.** 그래서 "요청 횟수"라는 값 자체가 실제 수요를 반영하지 못한다.
 - 횟수를 세려면 `air_refresh_queue` 에 카운터 컬럼이나 별도 집계 테이블이 필요하고, D1 쓰기가 늘어난다. 지금은 **D1 스키마 변경 없음(주석만 수정)** 이며, 인출 순서는 위 SQL만으로 결정된다.

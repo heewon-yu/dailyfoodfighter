@@ -49,7 +49,7 @@ for(let i=0;i<2;i++){
  assert.equal(payload.fresh.fresh_policy,'rolling_12h');
  assert.equal(payload.fresh_hours,null,'hour window is retired');
  assert.equal(payload.queue.daily_limit,null,'daily cap is retired');
- assert.equal(payload.queue.requester_limit,null,'requester cap is retired');
+ assert.deepEqual(payload.queue.requester_limit,{per_10m:2,per_24h:10},'requester limit is published');
 }
 assert.equal(db.db.prepare('SELECT COUNT(*) AS n FROM air_refresh_queue').get().n,before,'today-fresh searches create zero new queue rows');
 assert.equal(db.db.prepare(`SELECT collected_at FROM air_award_dates WHERE month='2027-05'`).get().collected_at,todayStamp,'freshness does not rewrite unchanged seat rows');
@@ -71,7 +71,7 @@ function browser(reply, storage=new Map()){
    document:{readyState:'loading',addEventListener(){},createElement:node,createTextNode:text=>({nodeType:3,textContent:text})},
    location:{origin:'https://example.test',href:'https://example.test/air/',search:'',reload(){box.reloads++;}},reloads:0,
    setInterval:fn=>{timers.push(fn);return timers.length;},clearInterval(){},
-   fetch:async(url,init={})=>{calls.push({url,method:init.method||'GET',body:init.body});return reply(url,init);}};
+   fetch:async(url,init={})=>{calls.push({url,method:init.method||'GET',body:init.body,headers:init.headers||{}});return reply(url,init);}};
  box.window=box;vm.runInNewContext(code,box);
  return {Air:box.Air,calls,timers,box,storage};
 }
@@ -123,4 +123,35 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  b.Air.refreshBar({...scope,rows:[row(old)]});await tick();await b.timers[0]();
  assert.equal(Number(b.storage.get('air-checked:'+scope.origin+'-'+scope.destination+'-'+scope.month)),Date.parse(checked));
 }
-console.log('PASS: rolling 12h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state and automatic display update');
+/* 429 방문자 레이트 리밋: 자연스러운 안내 문구를 띄우고, 같은 방문자의 자동 요청을 창이 끝날 때까지 멈춘다 */
+{
+ const storage=new Map();
+ const limited=()=>response({ok:false,status:'rate_limited',error:'requester_rate_limited',limit_window:'10m',
+   retry_after_seconds:600,limits:{per_10m:2,per_24h:10}},429);
+ const b=browser(limited,storage);
+ const bar=b.Air.refreshBar({...scope,rows:[row(old)]});await tick();
+ assert.equal(b.calls.filter(c=>c.method==='POST').length,1);
+ assert.equal(bar.dataset.state,'limited');
+ assert.match(bar.children[1].textContent,/잠시 후 다시 요청해 주세요 \(10분 2건 · 하루 10건 제한\)/);
+ assert.doesNotMatch(bar.children[1].textContent,/대기 중/,'a limited request is never displayed as accepted');
+ const other={origin:'ICN',destination:'NRT',month:'2027-03'};
+ const second=b.Air.refreshBar({...other,rows:[{...other,collectedAt:old}]});await tick();
+ assert.equal(b.calls.filter(c=>c.method==='POST').length,1,'the visitor pause stops further automatic requests');
+ assert.match(second.children[1].textContent,/잠시 후 다시 요청해 주세요/);
+ const next=browser(()=>{throw new Error('a limited visitor must not ask again inside the window');},storage);
+ next.Air.refreshBar({...scope,rows:[row(old)]});await tick();
+ assert.equal(next.calls.length,0,'the pause survives a reload through localStorage');
+}
+
+/* 관리자 토큰: localStorage 의 토큰을 요청 헤더로만 보낸다(URL 미노출) */
+{
+ const storage=new Map([['air-admin-token','admin-token-value']]);
+ const b=browser(()=>response({ok:true,status:'queued',item:{id:9,status:'pending'},fresh:{fresh:false}}),storage);
+ b.Air.refreshBar({...scope,rows:[row(old)]});await tick();
+ assert.equal(b.calls.length,1);
+ assert.equal(b.calls[0].headers['x-air-admin-token'],'admin-token-value','admin token travels as a request header');
+ assert.doesNotMatch(b.calls[0].url,/admin-token-value/,'the token never appears in the URL');
+ assert.doesNotMatch(JSON.stringify(b.calls[0].body),/admin-token-value/,'the token never appears in the body');
+}
+
+console.log('PASS: rolling 12h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state, 429 rate-limit notice and admin token header');
