@@ -159,11 +159,10 @@
         else link.removeAttribute("aria-current");
       });
     }
-    // Existing bookmarks to the retired list now land on the default list.
+    // Existing bookmarks to the retired list still open the near-term list.
     const supportedHash = hash => hash === "#daily-collection" ? "#near-term-first" : hash;
     function reveal(hash) {
-      const group = groups.find(panel => "#" + panel.id === hash) || groups[0];
-      if (!group) return null;
+      const group = groups.find(panel => "#" + panel.id === hash) || null;
       groups.forEach(panel => { panel.open = panel === group; });
       syncSelection();
       return group;
