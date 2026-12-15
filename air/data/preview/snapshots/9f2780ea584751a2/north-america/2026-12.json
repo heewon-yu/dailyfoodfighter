@@ -2558,13 +2558,13 @@
       "destination": "ATL",
       "departure_date": "2026-12-21",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-12T01:30:00+09:00",
-      "collected_at": "2026-12-11T23:56:30.898Z"
+      "source_updated_at": "2026-12-15T01:30:00+09:00",
+      "collected_at": "2026-12-15T01:25:36.373Z"
     },
     {
       "program": "KE_SKYPASS",
