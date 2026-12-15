@@ -9,7 +9,7 @@ import { MockD1 } from './fake-d1.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
 
-const handler = await import(path.join(repoRoot, 'functions/api/air/worker-status.js'));
+const handler = await import('../../functions/api/air/worker-status.js');
 
 let passed = 0;
 const failures = [];
@@ -143,11 +143,7 @@ async function callGet(target) {
     fs.readFileSync(path.join(repoRoot, 'functions/api/air/schema.sql'), 'utf8')
   );
   ok(/air_worker_status/.test(schema), 'schema.sql 에 air_worker_status 가 있다');
-  const statements = schema
-    .split(';')
-    .map(line => line.replace(/^\s*(--[^\n]*\n\s*)*/gm, '').trim())
-    .filter(line => /^CREATE (TABLE|INDEX|UNIQUE INDEX)/i.test(line));
-  for (const statement of statements) db.exec(`${statement};`);
+  db.exec(schema);
 
   const target = env(db);
   const saved = await callPost(target, { state: 'stopped', reason: 'VERIFICATION_FAILED' });

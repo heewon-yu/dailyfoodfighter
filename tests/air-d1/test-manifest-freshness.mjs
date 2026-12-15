@@ -23,7 +23,7 @@ import { MockD1 } from './fake-d1.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
-const manifestHandler = await import(path.join(repoRoot, 'functions/api/air/manifest.js'));
+const manifestHandler = await import('../../functions/api/air/manifest.js');
 
 const EXPECTED_CACHE = 'no-store, must-revalidate';
 

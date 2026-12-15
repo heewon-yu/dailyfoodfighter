@@ -13,9 +13,9 @@ import { seed, addRefreshUpload, loadIndex } from './seed.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
 
-const manifestHandler = await import(path.join(repoRoot, 'functions/api/air/manifest.js'));
-const routesHandler = await import(path.join(repoRoot, 'functions/api/air/routes.js'));
-const changesHandler = await import(path.join(repoRoot, 'functions/api/air/changes.js'));
+const manifestHandler = await import('../../functions/api/air/manifest.js');
+const routesHandler = await import('../../functions/api/air/routes.js');
+const changesHandler = await import('../../functions/api/air/changes.js');
 
 let passed = 0;
 const failures = [];

@@ -1852,8 +1852,9 @@
     return at > Date.now() ? at : 0;
   }
   /* 방문자 레이트 리밋(10분 2건·하루 10건)에 걸린 뒤 서버가 알려 준 재요청 가능 시각. */
+  let rateLimitDeadline = 0;
   function refreshRateLimitedUntil() {
-    const at = refreshStored("air-refresh-rate-limited-until");
+    const at = Math.max(rateLimitDeadline, refreshStored("air-refresh-rate-limited-until"));
     return at > Date.now() ? at : 0;
   }
   function refreshRateLimitedMessage(until) {
@@ -1876,14 +1877,15 @@
       fresh: hours !== null && hours < REFRESH.freshnessHours, freshDate: latest === null ? null : kstDateValue(latest), today };
   }
   async function refreshResponse(response) {
-    const payload = await response.json().catch(() => ({}));
+    const payload = (await response.json().catch(() => null)) || {};
     if (response.status === 429 || payload.status === "rate_limited") {
       const error = new Error("HTTP 429");
       error.code = "RATE_LIMITED";
-      const retryAfter = Number(payload.retry_after_seconds);
-      error.retryAfterSeconds = retryAfter > 0 ? retryAfter : 600;
+      const retryAfter = Number(payload.retry_after_seconds) || Number(response.headers?.get?.("Retry-After"));
+      error.retryAfterSeconds = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 600;
       error.limitWindow = payload.limit_window || "10m";
-      refreshStore("air-refresh-rate-limited-until", Date.now() + error.retryAfterSeconds * 1000);
+      rateLimitDeadline = Math.max(refreshRateLimitedUntil(), Date.now() + error.retryAfterSeconds * 1000);
+      refreshStore("air-refresh-rate-limited-until", rateLimitDeadline);
       throw error;
     }
     if (!response.ok) {
@@ -1922,11 +1924,11 @@
       let state = "stale"; let message;
       if (info.fresh) { state = "fresh"; message = "12시간 내 조회 완료"; }
       else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
-      else if (refreshRateLimitedUntil()) { state = "limited"; message = refreshRateLimitedMessage(refreshRateLimitedUntil()); }
-      else if (saved.status === "rate_limited") { state = "limited"; message = "잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한)"; }
       else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "최신 좌석 확인 중"; }
       else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "조회 요청이 접수됐어요. 다른 요청도 순차적으로 처리하고 있어 조회까지 시간이 걸릴 수 있어요."; }
       else if (saved.status === "done") { state = "done"; message = "월 전체 최신 좌석 확인이 완료되었습니다"; }
+      else if (refreshRateLimitedUntil()) { state = "limited"; message = refreshRateLimitedMessage(refreshRateLimitedUntil()); }
+      else if (saved.status === "rate_limited") { state = "limited"; message = "잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한)"; }
       else if (["failed", "failed_cooldown", "error", "daily_limit_reached", "rate_limited"].includes(saved.status)) { state = "failed"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
       else if (saved.status === "submitting") { state = "processing"; message = "최신 좌석 확인을 자동 요청하고 있습니다"; }
       else message = "조회 시 12시간 지난 노선만 자동 갱신";
@@ -1973,11 +1975,11 @@
       } catch (error) { failed(error); }
     }
     paint();
-    if (!refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh && !refreshQuotaUntil() && !refreshRateLimitedUntil()) {
+    if (!refreshFreshness(options.rows, scope.origin, scope.destination, scope.month).fresh && !refreshQuotaUntil()) {
       let saved = refreshMemory.get(key);
       if (saved && ["error", "quota", "rate_limited"].includes(saved.status)) { refreshMemory.delete(key); saved = null; }
       if (saved && ["queued", "deduped", "pending", "processing"].includes(saved.status)) poll();
-      else if (!saved && options.auto !== false) {
+      else if (!saved && options.auto !== false && !refreshRateLimitedUntil()) {
         if (Date.now() - refreshStored("air-requested:" + key) > REFRESH.sessionTtlMs) ask();
         else refreshGet(scope).then(remember).then(payload => {
           if (["pending", "processing"].includes(payload.status)) poll();

@@ -350,4 +350,42 @@ const gap = () => new Promise(resolve => setTimeout(resolve, 1));
   assert.ok(total > 0);
 }
 
+{
+  const original = Date.now;
+  let now = original();
+  Date.now = () => now;
+  try {
+    const ip = '198.51.100.201';
+    const ask = i => post({origin:'ICN', destination:iata(200+i), month:'2028-01'}, {ip});
+    for (let i=0; i<10; i++) {
+      if (i && i%2===0) now += 600000;
+      assert.equal((await ask(i)).payload.status, 'queued', 'exact ten minute boundary');
+    }
+    const blocked = await ask(10);
+    assert.equal(blocked.payload.limit_window, '24h');
+    assert.equal(blocked.payload.retry_after_seconds, 84000);
+    assert.equal(blocked.headers.get('retry-after'), '84000');
+    now += 84000000;
+    assert.equal((await ask(10)).payload.status, 'queued', 'exact daily boundary');
+    const pair = await Promise.all([ask(11),ask(11)]);
+    assert.deepEqual(pair.map(x=>x.payload.status).sort(), ['deduped','queued']);
+  } finally { Date.now = original; }
+}
+{
+  raw.exec('DELETE FROM air_refresh_queue');
+  const ago = m => new Date(Date.now() - m*60000).toISOString();
+  const started = ago(31);
+  const requested = ago(80);
+  raw.prepare(`INSERT INTO air_refresh_queue(origin,destination,month,status,requested_at,started_at)
+    VALUES ('ICN','LHR','2099-01','processing',?,?), ('ICN','CDG','2099-01','pending',?,NULL)`)
+    .run(requested,started,ago(50));
+  const result = await queue.onRequestGet({env, request:new Request('https://example.test/api/air/refresh-queue',
+    {headers:{Authorization:`Bearer ${INGEST_TOKEN}`}})});
+  assert.equal((await result.json()).item.destination, 'CDG');
+  const row = raw.prepare("SELECT * FROM air_refresh_queue WHERE destination='LHR'").get();
+  assert.equal(row.status, 'pending');
+  assert.equal(row.started_at, started);
+  assert.equal(row.requested_at, requested);
+}
+
 console.log('PASS: rolling 12h freshness, 10m/2 · 24h/10 requester rate limit (429), atomic insert under concurrency, immutable requested_at on retry, separated admin token, pass-through statuses, dedupe and 30-minute failure cooldown');

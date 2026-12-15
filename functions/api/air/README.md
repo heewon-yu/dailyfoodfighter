@@ -86,8 +86,8 @@ POST /api/air/refresh-request
 INSERT INTO air_refresh_queue (origin, destination, month, status, requested_at, attempts, requester)
 SELECT ?, ?, ?, 'pending', ?, 0, ?
  WHERE ? = 1   -- 우회: requester='anon'(IP 헤더 없는 로컬) 또는 AIR_ADMIN_TOKEN 일치
-    OR ((SELECT COUNT(*) FROM air_refresh_queue WHERE requester = ? AND requested_at >= ?) < 2
-        AND (SELECT COUNT(*) FROM air_refresh_queue WHERE requester = ? AND requested_at >= ?) < 10)
+    OR ((SELECT COUNT(*) FROM air_refresh_queue WHERE requester = ? AND requested_at > ?) < 2
+        AND (SELECT COUNT(*) FROM air_refresh_queue WHERE requester = ? AND requested_at > ?) < 10)
 ```
 
 - `requested_at` 은 **최초 접수 시각**이며 재시도·stale 복구가 덮어쓰지 않는다. 그래서 같은 요청이 두 번 세어지지 않고,
@@ -103,7 +103,7 @@ SELECT ?, ?, ?, 'pending', ?, 0, ?
   "fresh_policy": "rolling_12h" }
 ```
 
-- `limit_window` 는 먼저 찬 창(`10m` → `24h`), `retry_after_seconds` 는 그 창에서 가장 오래된 요청이 만료될 때까지 남은 초(최소 1).
+- `limit_window` 는 두 제한 중 더 늦게 풀리는 창이며 `retry_after_seconds` 는 다음 한 건을 접수할 수 있을 때까지 남은 초다. 정확히 10분 또는 24시간이 지난 건은 해당 창에서 제외한다.
 - IP 헤더가 없는 로컬·프리뷰 요청(`requester="anon"`)은 서로를 막지 않도록 상한을 적용하지 않는다.
 - 인덱스: `idx_air_refresh_queue_requester (requester, requested_at)` — `schema.sql`·`tools/d1-indexes.sql` 에만 있다.
   **요청 처리 중 `CREATE INDEX` 를 실행하지 않는다**(2026-12-15 리뷰 반영). 새 환경에서는 아래로 한 번 적용한다.

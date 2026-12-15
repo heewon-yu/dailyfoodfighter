@@ -16,7 +16,7 @@ import { seed } from './seed.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
-const routesHandler = await import(path.join(repoRoot, 'functions/api/air/routes.js'));
+const routesHandler = await import('../../functions/api/air/routes.js');
 
 let passed = 0;
 const failures = [];

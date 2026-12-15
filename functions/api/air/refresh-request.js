@@ -84,57 +84,26 @@ function isAdminRequest(request, env) {
   return constantTimeEqual(provided, expected);
 }
 
-/**
- * 요청자별 사용량 — 인덱스 (requester, requested_at) 한 번으로 두 윈도우를 같이 센다.
- * 반환: { n10, n24, oldest10Ms, oldest24Ms } (ISO Z 문자열은 사전순 = 시간순).
- */
-async function requesterUsage(db, requester, now = Date.now()) {
-  const since10 = sinceIso(RATE_WINDOW_10M_MINUTES, now);
-  const since24 = sinceIso(RATE_WINDOW_24H_MINUTES, now);
-  const row = await db
-    .prepare(
-      `SELECT COUNT(*) AS n24,
-              SUM(CASE WHEN requested_at >= ? THEN 1 ELSE 0 END) AS n10,
-              MIN(requested_at) AS oldest24,
-              MIN(CASE WHEN requested_at >= ? THEN requested_at END) AS oldest10
-         FROM air_refresh_queue
-        WHERE requester = ? AND requested_at >= ?`
-    )
-    .bind(since10, since10, requester, since24)
-    .first();
-  return {
-    n10: row && Number.isFinite(row.n10) ? row.n10 : 0,
-    n24: row && Number.isFinite(row.n24) ? row.n24 : 0,
-    oldest10Ms: row ? isoToMs(row.oldest10) : null,
-    oldest24Ms: row ? isoToMs(row.oldest24) : null
-  };
-}
-
-/** 윈도우에서 가장 오래된 요청이 만료될 때까지 남은 초(최소 1초). */
-function retryAfterSeconds(oldestMs, windowMinutes, now) {
-  if (oldestMs === null) return 1;
-  const until = oldestMs + windowMinutes * 60 * 1000;
-  return Math.max(1, Math.ceil((until - now) / 1000));
-}
-
-/**
- * 한도 판정 — 먼저 찬 창(10m → 24h)과 그 창이 풀릴 때까지 남은 초. 여유가 있으면 null.
- * @returns {{ window: '10m'|'24h', retry_after_seconds: number } | null}
- */
-function limitState(usage, now) {
-  if (usage.n10 >= RATE_LIMIT.per_10m) {
-    return {
-      window: '10m',
-      retry_after_seconds: retryAfterSeconds(usage.oldest10Ms, RATE_WINDOW_10M_MINUTES, now)
-    };
+// 가장 최근 N건 중 마지막 건이 만료돼야 새 요청 한 자리가 생긴다.
+// 관리자 요청 등으로 상한을 넘은 이력도 처리하고, 두 창 중 더 늦게 풀리는 시간을 안내한다.
+async function limitState(db, requester, now) {
+  const row = await db.prepare(
+    `SELECT (SELECT requested_at FROM air_refresh_queue
+               WHERE requester = ? ORDER BY requested_at DESC LIMIT 1 OFFSET ?) AS short_at,
+            (SELECT requested_at FROM air_refresh_queue
+               WHERE requester = ? ORDER BY requested_at DESC LIMIT 1 OFFSET ?) AS day_at`
+  ).bind(requester, RATE_LIMIT.per_10m - 1, requester, RATE_LIMIT.per_24h - 1).first();
+  let limit = null;
+  for (const [window, at, minutes] of [
+    ['10m', row?.short_at, RATE_WINDOW_10M_MINUTES],
+    ['24h', row?.day_at, RATE_WINDOW_24H_MINUTES]
+  ]) {
+    const time = isoToMs(at);
+    if (time === null) continue;
+    const seconds = Math.ceil((time + minutes * 60000 - now) / 1000);
+    if (seconds > (limit?.retry_after_seconds || 0)) limit = { window, retry_after_seconds: seconds };
   }
-  if (usage.n24 >= RATE_LIMIT.per_24h) {
-    return {
-      window: '24h',
-      retry_after_seconds: retryAfterSeconds(usage.oldest24Ms, RATE_WINDOW_24H_MINUTES, now)
-    }
-  }
-  return null;
+  return limit;
 }
 
 /**
@@ -156,9 +125,9 @@ async function insertRequest(db, { origin, destination, month, requester, nowIso
        SELECT ?, ?, ?, 'pending', ?, 0, ?
         WHERE ? = 1
            OR ((SELECT COUNT(*) FROM air_refresh_queue
-                 WHERE requester = ? AND requested_at >= ?) < ?
+                 WHERE requester = ? AND requested_at > ?) < ?
                AND (SELECT COUNT(*) FROM air_refresh_queue
-                 WHERE requester = ? AND requested_at >= ?) < ?)`
+                 WHERE requester = ? AND requested_at > ?) < ?)`
     )
     .bind(
       origin, destination, month, nowIso, requester,
@@ -362,7 +331,13 @@ export async function onRequestPost({ request, env }) {
       for (let attempt = 0; attempt < 2; attempt += 1) {
         inserted = await insertRequest(db, { origin, destination, month, requester, nowIso, since10, since24, bypass });
         if (inserted.changes > 0 || bypass) break;
-        limited = limitState(await requesterUsage(db, requester, now), now);
+        // 같은 노선의 경쟁 요청이 마지막 자리를 차지했다면 429 대신 접수 상태를 돌려준다.
+        const current = await activeRequest(db, origin, destination, month);
+        if (current) {
+          return json({ ok: true, status: 'deduped', item: itemOf(current), fresh,
+            queue: queueSummary(), fresh_policy: FRESH_POLICY, fresh_hours: null });
+        }
+        limited = await limitState(db, requester, now);
         if (limited) break;
       }
     } catch (err) {

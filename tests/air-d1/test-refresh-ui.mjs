@@ -157,4 +157,19 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  assert.doesNotMatch(code,/headers\[\s*["']x-air-admin-token/i,'app.js never sets the admin token header');
 }
 
+{
+ const b=browser(()=>new Response('busy',{status:429,headers:{'Retry-After':'3600'}}));
+ const start=Date.now();
+ b.Air.refreshBar({...scope,rows:[]});await tick();
+ assert.ok(Number(b.storage.get('air-refresh-rate-limited-until')) >= start+3600000);
+}
+{
+ const b=browser(()=>response({ok:true,status:'queued'}));
+ b.Air.refreshBar({...scope,rows:[]});await tick();
+ b.storage.set('air-refresh-rate-limited-until',String(Date.now()+60000));
+ const accepted=b.Air.refreshBar({...scope,rows:[]});
+ assert.equal(accepted.dataset.state,'queued');
+ assert.equal(b.timers.length,2,'reopened request resumes polling during POST cooldown');
+}
+
 console.log('PASS: rolling 12h freshness, KST display boundary, fresh enqueue block, full-month enqueue, duplicate prevention, no buttons, quota state, 429 rate-limit notice, no browser admin token');

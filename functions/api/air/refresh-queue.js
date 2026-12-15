@@ -158,7 +158,7 @@ async function recoverStale(db) {
     const result = await db
       .prepare(
         `UPDATE air_refresh_queue
-            SET status = 'pending', started_at = NULL,
+            SET status = 'pending',
                 error_msg = COALESCE(error_msg, 'STALE_PROCESSING_REQUEUED')
           WHERE status = 'processing' AND started_at IS NOT NULL AND started_at < ?`
       )
