@@ -112,6 +112,9 @@ SELECT ?, ?, ?, 'pending', ?, 0, ?
 npx wrangler d1 execute air-db --remote --file=tools/d1-indexes.sql
 ```
 
+- 429 를 받은 화면은 `잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한)` 안내를 띄우고,
+  `retry_after_seconds` 동안 자동 재요청을 멈춘다(`localStorage: air-refresh-rate-limited-until`).
+
 #### 관리자(유희원 님) 예외
 
 사이트 주인의 요청은 상한을 받지 않는다. 헤더 값이 **`AIR_ADMIN_TOKEN`** 과 같을 때만 건너뛴다.
@@ -132,8 +135,6 @@ curl -s -X POST https://dailyfoodfighter.com/api/air/refresh-request \
 ```
 
 - 시크릿을 설정하지 않으면 관리자도 429 를 받는다(방문자와 동일).
-- 429 를 받은 화면은 `잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한)` 안내를 띄우고,
-  `retry_after_seconds` 동안 자동 재요청을 멈춘다(`localStorage: air-refresh-rate-limited-until`).
 
 ```
 GET /api/air/refresh-request?origin=ICN&destination=ORD&month=2026-12
@@ -141,9 +142,8 @@ GET /api/air/refresh-request?origin=ICN&destination=ORD&month=2026-12
 
 프론트 상태 배지용 공개 조회. `{ ok, status:"none|pending|processing|done|failed", item, fresh, queue }`.
 `fresh` 는 `{ rows, collected_at, hours, fresh, fresh_policy:"rolling_12h", fresh_date, today }` 이고
-`fresh.fresh` 가 true 면 최근 12시간 안에 확인한 노선-월입니다. `queue.daily_limit` 는 `null`(일일 전체 상한 폐지),
-`queue.requester_limit` 는 방문자 상한 `{ per_10m: 2, per_24h: 10 }` 입니다(상한 폐지가 아니라 2026-12-15 부터 적용).
-`queue.requested_24h` 는 최근 24시간 동안 들어온 요청 수(상태 배지용 통계)이며 신선도 기준과는 별개입니다.
+`fresh.fresh` 가 true 면 최근 12시간 안에 확인한 노선-월입니다. `queue` 는 `daily_limit: null`(일일 전체 상한 폐지)과
+`requester_limit: { per_10m: 2, per_24h: 10 }`(방문자 상한 — 2026-12-15 부터 적용) 만 담습니다.
 
 ### 워커 (집 PC 전용 — `Authorization: Bearer $AIR_INGEST_TOKEN`)
 
