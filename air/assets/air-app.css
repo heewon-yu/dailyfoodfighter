@@ -2359,14 +2359,16 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   margin: 0 0 7px;
   font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: .1em;
+  letter-spacing: .02em;
   color: #a9d6ff;
 }
 .air-pop__title {
   position: relative;
   margin: 0 0 8px;
   font-size: 20px;
-  line-height: 1.38;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   font-weight: 800;
   letter-spacing: -.015em;
   color: #fff;
@@ -2376,7 +2378,9 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   position: relative;
   margin: 0;
   font-size: 12.5px;
-  line-height: 1.65;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   color: rgba(226, 238, 252, .92);
 }
 
@@ -2387,11 +2391,13 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 16px 20px 4px;
+  padding: 17px 20px 12px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .air-pop__list {
   display: grid;
-  gap: 13px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2416,7 +2422,7 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   line-height: 1;
 }
 .air-pop__item h3 {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   font-size: 14px;
   font-weight: 800;
   line-height: 1.45;
@@ -2426,12 +2432,12 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 .air-pop__item p {
   margin: 0;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
   color: #33415a;
 }
 .air-pop__item ul {
   display: grid;
-  gap: 5px;
+  gap: 7px;
   margin: 5px 0 0;
   padding: 0;
   list-style: none;
@@ -2440,7 +2446,7 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   position: relative;
   padding-left: 12px;
   font-size: 12.5px;
-  line-height: 1.68;
+  line-height: 1.78;
   color: #33415a;
 }
 .air-pop__item li::before {
@@ -2458,7 +2464,6 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   font-weight: 800;
   color: #0f2340;
   background: linear-gradient(transparent 58%, #dbeafe 58%);
-  padding: 0 1px;
   border-radius: 2px;
 }
 .air-pop__note {
@@ -2466,7 +2471,7 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   padding-top: 11px;
   border-top: 1px dashed #dbe4f1;
   font-size: 11.5px;
-  line-height: 1.6;
+  line-height: 1.75;
   color: #64748b;
 }
 
@@ -2539,10 +2544,10 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   .air-pop__title { font-size: 17.5px; }
   .air-pop__summary { font-size: 12px; }
   .air-pop__arc { width: 52%; top: 2px; }
-  .air-pop__body { padding: 13px 15px 2px; }
+  .air-pop__body { padding: 13px 15px 10px; }
   .air-pop__item { grid-template-columns: 22px minmax(0, 1fr); gap: 9px; }
-  .air-pop__item p { font-size: 12.8px; }
-  .air-pop__item li { font-size: 12.3px; }
+  .air-pop__item p { font-size: 13px; }
+  .air-pop__item li { font-size: 12.5px; }
   .air-pop__foot { gap: 7px; padding: 10px 14px; }
   .air-pop__btn { min-height: 46px; font-size: 13.5px; }
 }
