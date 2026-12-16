@@ -58,3 +58,24 @@ python3 scripts/check_internal_links.py _site    # 깨진 내부 링크 0건 확
 CI(`.github/workflows/search-indexing.yml`)가 위 세 검사를 모두 돌리고, 모든 공개 페이지의 canonical 1개·JSON-LD 문법·사이트맵 URL 실체도 함께 확인합니다.
 
 > 이 브랜치에는 워크플로 수정이 빠져 있습니다(위 3절). CI가 위 검사를 돌게 하려면 `search-indexing.yml.new`를 적용해야 합니다.
+
+## 6. 2026-12-17: 옛 주소 410 Gone 고정 (자산 보관본 우회)
+
+삭제 다음 날, 쿼리스트링 없는 `/posts/tomato-nutrition-benefits/`·`/en/posts/salmon-nutrition-benefits/`·`/category/ingredients/`가 여전히 `HTTP/2 200`으로 응답했습니다(`cache-control: public, s-maxage=604800`, `age: 68584`, `x-robots-tag: noindex`). `?nocache=…`를 붙이면 같은 주소가 404였습니다.
+
+**원인은 Cloudflare Pages의 자산 보관(asset retention)입니다.**
+- Pages는 배포에서 지운 파일의 사본을 데이터센터별로 최대 7일간 보관하고, 그 사본으로 응답할 때 `Cache-Control: public, s-maxage=604800`과 계속 커지는 `Age`를 붙여 200을 돌려줍니다
+  (developers.cloudflare.com/pages/configuration/serving-pages/ → Asset retention).
+- 이 보관본은 **존 캐시와 별개**로 저장됩니다. 그래서 Purge Everything·URL purge·Development Mode 어느 것으로도 지워지지 않습니다(직접 확인: 프리픽스 purge, URL purge, Development Mode ON 모두 `age`가 계속 증가하는 같은 200).
+- 같은 배포의 `dailyfoodfighter.pages.dev`에서는 같은 주소가 404였습니다. 즉 배포에는 없고, 데이터센터 보관본만 남은 상태입니다.
+- `_redirects`는 301/302 계열만 지원해 410을 낼 수 없습니다.
+
+**조치(`adfd6937`)**
+- `functions/_middleware.js`: 정적 자산 처리보다 먼저 실행되는 Functions 미들웨어가 옛 접두사(`/posts`, `/en`, `/category`, `/tags`, `/nutrition-calculator`, `/tags.html`, `/ingredients/`)를 **410 Gone + `Cache-Control: no-store` + `X-Robots-Tag: noindex, nofollow`**로 즉시 응답합니다. 나머지 경로는 `context.next()`로 그대로 통과시킵니다.
+- `_routes.json`(Jekyll `include`에 추가): Functions 호출 범위를 그 접두사와 기존 API(`/api/*`, `/benefits/api/*`)로만 좁혔습니다. 정적 자산과 `_redirects` 301 규칙이 Functions 경로로 넘어가지 않게 하기 위해서입니다.
+- `tests/test-legacy-gone-410.mjs`: 410 대상 경로와 살아 있는 경로(`/blog/`, `/air/`, `/enterprise/`, `/english/` 등)의 판정을 고정합니다.
+
+**검증(실서버)**
+- `removed-urls.txt`의 222개 주소 전부 → 410 (`checked=222 not410=0`), 쿼리스트링 유무와 무관
+- `/blog/`·`/air/`·`/hotel/`·`/card/`·`/cal/`·`/map/`·`/macro/`·`/benefits/`·`/games/`·`/about/`·`/privacy/`·`/contact/`·`/` → 200
+- `/api/macro`·`/api/hotel/today`·`/benefits/api/programs` → 200, `/air/status`·`/air/assets/milemap-app.css` → 301(`_redirects` 유지), `/assets/*` immutable 헤더 유지
