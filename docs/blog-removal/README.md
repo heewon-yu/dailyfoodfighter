@@ -12,7 +12,7 @@
 | 영문 블로그 | `en/index.html`, `en/tags.html`, `en/about/`, `en/contact/`, `en/privacy/`, `en/nutrition-calculator/`, `en/category/*.html` | 11 |
 | 글 이미지 | `assets/images/*.jpg` (글에서만 쓰던 것 110종) | 110 |
 | 반응형 이미지 | `assets/images/responsive/*.webp` (위 이미지의 축소본) | 206 |
-| 자동 발행·템플릿 | `scripts/generate_new_posts.py`, `publish_20261109/11/12.py`, `update_and_publish.py`, `retitle_compact_20261127.py`, `_templates/post-template-{ko,en}.md`, 루트 `ingredients.md` | 8 |
+| 자동 발행·템플릿 | `scripts/generate_new_posts.py`, `publish_20261109/11/12.py`, `update_and_publish.py`, `retitle_compact_20261127.py`, `_templates/post-template-{ko,en}.md`, 루트 `ingredients.md` | 9 |
 | 전용 include | `_includes/ingredient-search.html`(블로그 검색), `_includes/seo-category-path.html`(식재료 카테고리 경로) | 2 |
 | 검사 스크립트 | `scripts/check_internal_links.py` 추가(내부 링크 전수 점검) | +1 |
 
