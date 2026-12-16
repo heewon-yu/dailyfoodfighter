@@ -16,7 +16,7 @@ permalink: "/blog/tips/carry-on-or-checked-baggage/"
 category: "여행 TIP"
 tags: ["기내반입품", "위탁수하물", "기내수하물", "보조배터리기내반입", "국제선액체", "면세품봉인", "인천공항"]
 og_image: "/assets/images/travel/tip-luggage-airport-teddy-pexels.webp"
-og_image_type: "image/jpeg"
+og_image_type: "image/webp"
 og_image_width: 960
 og_image_height: 1200
 og_image_alt: "공항 터미널의 캐리어와 배낭, 캐리어 위에 앉은 곰 인형"
