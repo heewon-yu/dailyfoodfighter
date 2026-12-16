@@ -89,3 +89,18 @@
 .travel-article--tips .travel-learn{border-color:var(--guide-tips-border)}
 .travel-card--tips .travel-card-meta{color:var(--guide-tips-ink)}
 .travel-empty{margin:0;color:var(--guide-muted);padding:14px 16px;border:1px dashed var(--guide-tips-border);border-radius:8px}
+
+/* The three categories share title/link colors. The subtle card fills still distinguish them. */
+.travel-shell .travel-jump a{border-color:var(--line);color:var(--ink)}
+.travel-shell .travel-jump a:hover{background:#f0ecee}
+.travel-section-head h2,.travel-card h3,.travel-card--tips a{color:var(--ink)}
+.travel-shell .travel-card-meta{color:var(--guide-muted)}
+/* Editorial references are quiet, accessible end matter, never appended beneath photos. */
+.travel-credits{color:#625963;border-top:1px solid var(--line);padding:16px 0 0;margin-top:20px;font-size:.84rem;line-height:1.64;overflow-wrap:anywhere}
+.travel-credits h2{font-size:.93rem;font-weight:670;margin:0 0 5px;color:inherit}
+.travel-credits .travel-sources,.travel-credits .travel-photo-credits{margin:0;padding:0;border:0}
+.travel-credits .travel-photo-credits{margin-top:12px}
+.travel-credits ul{padding:0;margin:3px 0 0;list-style:none}
+.travel-credits li{display:inline;margin:0}
+.travel-credits li:not(:last-child)::after{content:" · "}
+.travel-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}

@@ -272,8 +272,6 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
 }
 
 /* Keep the Instagram link alongside the services, with a full touch area. */
-.editorial-home__quick .editorial-home__instagram{color:#733b63}
-.editorial-home__quick .editorial-home__instagram:hover{color:#471f3d}
 .editorial-home__instagram svg{display:block}
 @media(max-width:400px){
   .editorial-home__mast--social{grid-template-columns:minmax(0,1fr) 48px}

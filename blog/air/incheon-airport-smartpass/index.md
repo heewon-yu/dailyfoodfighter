@@ -22,16 +22,15 @@ og_image_alt: "인천공항 제1여객터미널 내부 전경"
 image: "/assets/images/travel/air-smartpass.jpg"
 official_sources: [{"name": "인천공항 스마트패스 공식 이용안내", "url": "https://airinfo.airport.kr/ap_ko/889/subview.do"}, {"name": "인천국제공항공사의 앱 등록 안내", "url": "https://www.airport.kr/co_ko/664/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGY29fa28lMkY4NCUyRjEzODU0MSUyRmFydGNsVmlldy5kbyUzRg%3D%3D"}, {"name": "인천공항 전용라인 안내", "url": "https://www.airport.kr/ap_en/1416/subview.do"}, {"name": "법무부 자동출입국심사", "url": "https://immigration.go.kr/moj/193/subview.do"}]
 last_modified_at: "2026-12-16 14:58:27 +0900"
+photo_credits: [{"author": "Sgroey / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Incheon_airport_departure_gate_access.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "AirportTerminalGuy / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:ICN_T1_Terminal.jpg", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "edits": "크기 조정"}]
 ---
 
 출국장 입구에서 아이들 여권과 탑승권을 찾느라 짐을 다시 열어본 적 있나요? **스마트패스는 인천국제공항공사가 운영하는 얼굴 인증 서비스**예요. 여권과 얼굴로 ID를 만든 뒤 이번 항공편 탑승권을 연결하면 스마트패스 출국장 전용 라인을 이용할 수 있습니다.
 
-핵심은 **얼굴 ID 등록과 탑승권 등록이 별개**라는 점입니다. 여권이 손에 있을 때 ID를 미리 만들고, 체크인 뒤에는 이번 항공편이 연결됐는지 따로 보세요. [인천공항 스마트패스 공식 이용안내](https://airinfo.airport.kr/ap_ko/889/subview.do)
+핵심은 **얼굴 ID 등록과 탑승권 등록이 별개**라는 점입니다. 여권이 손에 있을 때 ID를 미리 만들고, 체크인 뒤에는 이번 항공편이 연결됐는지 따로 보세요.
 
 ![인천공항 제1여객터미널 내부 전경](/assets/images/travel/air-smartpass.jpg)
 {: loading="lazy" decoding="async" width="1100" height="825" }
-
-*인천공항 제1여객터미널 내부 전경. 등록 장소나 신청 화면을 보여주는 사진은 아닙니다. 사진: [AirportTerminalGuy / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ICN_T1_Terminal.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 검토본은 크기만 조정했습니다.*
 
 ## 누가 등록할 수 있고, 얼마나 쓸 수 있나요?
 
@@ -65,11 +64,10 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 | 항공기 탑승구 | 참여 항공사의 일부 탑승구 |
 | 법무부 출국심사 | 스마트패스와 별개의 절차 |
 
-출국장에서 얼굴로 확인받았더라도 탑승구에서 여권과 탑승권을 보여줄 수 있어야 해요. 두 가지 모두 위탁 수하물에 넣지 말고 바로 꺼낼 수 있게 가지고 다니세요. 전용 라인은 공항의 출국장 배치도와 현장 표지를 확인하면 됩니다. [인천공항 전용 라인 안내](https://www.airport.kr/ap_en/1416/subview.do), [법무부 자동출입국심사](https://immigration.go.kr/moj/193/subview.do)
+출국장에서 얼굴로 확인받았더라도 탑승구에서 여권과 탑승권을 보여줄 수 있어야 해요. 두 가지 모두 위탁 수하물에 넣지 말고 바로 꺼낼 수 있게 가지고 다니세요. 전용 라인은 공항의 출국장 배치도와 현장 표지를 확인하면 됩니다. [인천공항 전용 라인 안내](https://www.airport.kr/ap_en/1416/subview.do),
 
 <figure class="travel-figure">
   <img src="/assets/images/travel/smartpass-extra.jpg" alt="인천공항 제1여객터미널 출국장 입구(2024년). 스마트패스 전용라인 위치는 최신 공항 안내를 확인하세요." width="1050" height="787" loading="lazy" decoding="async">
-  <figcaption>인천공항 제1여객터미널 출국장 입구(2024년). 스마트패스 전용라인 위치는 최신 공항 안내를 확인하세요. 사진: <a href="https://commons.wikimedia.org/wiki/File:Incheon_airport_departure_gate_access.jpg">Sgroey / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</figcaption>
 </figure>
 
 ## 가족 여행이라면 이렇게 확인하세요

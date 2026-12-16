@@ -22,6 +22,7 @@ og_image_alt: "흰색 소파와 검은 카펫이 놓인 현대적인 호텔 로�
 image: "/assets/images/travel/hotel-chains.jpg"
 official_sources: [{"name": "하얏트 일본 호텔", "url": "https://www.hyatt.com/en-US/promo/hotels-in-japan"}, {"name": "힐튼 몰디브 공식 목록", "url": "https://www.hilton.com/en/locations/maldives/resorts/"}, {"name": "인터컨티넨탈 다낭 공식 페이지", "url": "https://www.ihg.com/intercontinental/hotels/us/en/danang-city/dadha/hoteldetail"}, {"name": "아코르 파리 공식 목록", "url": "https://all.accor.com/a/en/destination/city/hotels-paris-v2996.html"}, {"name": "힐튼 호텔 목록", "url": "https://www.hilton.com/en/locations/"}, {"name": "메리어트 브랜드", "url": "https://www.marriott.com/brands.mi"}, {"name": "하얏트 브랜드·호텔 목록", "url": "https://www.hyatt.com/development/explore-hotels/"}, {"name": "IHG 브랜드", "url": "https://www.ihg.com/content/us/en/about/brands"}, {"name": "아코르 멤버십·브랜드", "url": "https://all.accor.com/loyalty-program/earn/stay/index.en.shtml"}]
 last_modified_at: "2026-12-16 14:58:27 +0900"
+photo_credits: [{"author": "Ranojit Chakraborty / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Conrad_Maldives_Rangali_Island_Resort_%E2%80%94_waterfront_and_terrace_(evening)_2016-06-23.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "Max Vakhtbovych / Pexels", "source": "https://www.pexels.com/photo/modern-spacious-lobby-of-luxury-hotel-6758532/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
 ---
 
 호텔을 검색하다 보면 콘래드와 힐튼은 같은 체인인지, 파크 하얏트와 그랜드 하얏트는 뭐가 다른지부터 헷갈립니다. **체인은 호텔 여러 브랜드를 묶는 그룹이고, 브랜드는 실제 숙소의 성격을 알려주는 이름**이에요. 예약할 때는 체인 이름보다 내가 가는 도시의 위치와 객실 조건을 먼저 보세요.
@@ -30,8 +31,6 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 
 ![흰색 소파와 검은 카펫이 놓인 현대적인 호텔 로비](/assets/images/travel/hotel-chains.jpg)
 {: loading="lazy" decoding="async" width="1100" height="734" }
-
-*호텔 로비 참고 이미지. 본문 속 특정 호텔이 아닙니다. 사진: [Max Vakhtbovych / Pexels](https://www.pexels.com/photo/modern-spacious-lobby-of-luxury-hotel-6758532/) · [Pexels License](https://www.pexels.com/license/).*
 
 ## 1. 5대 호텔 체인 비교: 럭셔리와 실속형을 나눠 보기
 
@@ -59,14 +58,13 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 
 ## 3. 지역별로 어느 체인부터 볼까요?
 
-- **일본 도심과 니세코:** 교토·도쿄·니세코에 있는 파크 하얏트처럼 목적이 뚜렷하면 하얏트부터 보세요. 관광 시간이나 예산이 더 중요하면 근처 다른 체인으로 범위를 넓히는 편이 낫습니다. [하얏트 일본 호텔](https://www.hyatt.com/en-US/promo/hotels-in-japan)
-- **몰디브:** 힐튼의 월도프 아스토리아와 콘래드가 대표 후보예요. 포인트 숙박에 성공하더라도 섬까지의 왕복 이동과 식사 비용을 객실 예약과 따로 비교하세요. [힐튼 몰디브 공식 목록](https://www.hilton.com/en/locations/maldives/resorts/)
-- **다낭:** 호텔에서 쉬는 시간이 길다면 IHG의 인터컨티넨탈 다낭 같은 리조트를, 식당과 시내 이동이 우선이면 도심 숙소를 먼저 지도에 올려보세요. [인터컨티넨탈 다낭 공식 페이지](https://www.ihg.com/intercontinental/hotels/us/en/danang-city/dadha/hoteldetail)
-- **파리:** 아코르의 래플스 파리와 시내 노보텔·이비스를 같은 날짜에 비교해 보세요. 밤늦게 도착한다면 고급 객실보다 역에서 돌아오는 길이 더 중요한 기준일 수 있어요. [아코르 파리 공식 목록](https://all.accor.com/a/en/destination/city/hotels-paris-v2996.html)
+- **일본 도심과 니세코:** 교토·도쿄·니세코에 있는 파크 하얏트처럼 목적이 뚜렷하면 하얏트부터 보세요. 관광 시간이나 예산이 더 중요하면 근처 다른 체인으로 범위를 넓히는 편이 낫습니다.
+- **몰디브:** 힐튼의 월도프 아스토리아와 콘래드가 대표 후보예요. 포인트 숙박에 성공하더라도 섬까지의 왕복 이동과 식사 비용을 객실 예약과 따로 비교하세요.
+- **다낭:** 호텔에서 쉬는 시간이 길다면 IHG의 인터컨티넨탈 다낭 같은 리조트를, 식당과 시내 이동이 우선이면 도심 숙소를 먼저 지도에 올려보세요.
+- **파리:** 아코르의 래플스 파리와 시내 노보텔·이비스를 같은 날짜에 비교해 보세요. 밤늦게 도착한다면 고급 객실보다 역에서 돌아오는 길이 더 중요한 기준일 수 있어요.
 
 <figure class="travel-figure">
   <img src="/assets/images/travel/chains-extra.jpg" alt="콘래드 몰디브 랑갈리 아일랜드 해안 테라스(2016년)." width="1050" height="656" loading="lazy" decoding="async">
-  <figcaption>콘래드 몰디브 랑갈리 아일랜드 해안 테라스(2016년). 사진: <a href="https://commons.wikimedia.org/wiki/File:Conrad_Maldives_Rangali_Island_Resort_%E2%80%94_waterfront_and_terrace_(evening)_2016-06-23.jpg">Ranojit Chakraborty / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</figcaption>
 </figure>
 
 ## 4. 예시: 더 싼 호텔이 실제로 더 쌀까요?
@@ -91,4 +89,4 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 
 현금가와 포인트 숙박을 비교한 뒤, 최종 객실과 인원 조건은 호텔 공식 예약 화면에서 확인하세요. 이번 여행에서는 숙소의 어느 쪽이 더 중요하세요? 밖에 나가기 편한 위치인가요, 호텔 안에서 보내는 시간인가요?
 
-**공식 자료 · 2026년 12월 16일 확인:** [힐튼 호텔 목록](https://www.hilton.com/en/locations/) · [메리어트 브랜드](https://www.marriott.com/brands.mi) · [하얏트 브랜드·호텔 목록](https://www.hyatt.com/development/explore-hotels/) · [IHG 브랜드](https://www.ihg.com/content/us/en/about/brands) · [아코르 멤버십·브랜드](https://all.accor.com/loyalty-program/earn/stay/index.en.shtml)
+**공식 자료 · 2026년 12월 16일 확인:**

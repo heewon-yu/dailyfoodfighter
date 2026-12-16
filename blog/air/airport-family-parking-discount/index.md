@@ -22,14 +22,13 @@ og_image_alt: "인천국제공항 제2여객터미널 주차장 측 전경"
 image: "/assets/images/travel/air-parking.jpg"
 official_sources: [{"name": "인천 주차요금 안내", "url": "https://www.airport.kr/ap_ko/969/subview.do"}, {"name": "김포 주차요금 안내", "url": "https://www.airport.co.kr/gimpo/cms/frCon/index.do?CONTENTS_NO=2&MENU_ID=1360"}, {"name": "인천공항 정기권 관리 시스템", "url": "https://parking.airport.kr/"}, {"name": "주차장 이용약관의 감면표", "url": "https://airport.kr/sites/ap_ko/down/ParkingLot_TOU.pdf#page=12"}, {"name": "인천 사후감면 안내", "url": "https://parking.airport.kr/wp/6110_01"}, {"name": "제주특별자치도가 안내하는 한국공항공사 통합 제도", "url": "https://www.jeju.go.kr/lifecycle/policy/list.htm?act=view&page=10&seq=116"}]
 last_modified_at: "2026-12-16 14:58:27 +0900"
+photo_credits: [{"author": "Dquai / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Outdoor_car_parks_in_Incheon_International_Airport_01.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "Narubaru7 / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:인천공항T2_주차장측_2024.jpg", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "edits": "크기 조정"}]
 ---
 
 아이들과 공항에 갈 때는 짐을 옮기기 편한 자차가 먼저 떠오르죠. 인천공항과 김포공항 모두 **자녀가 2명 이상이고 막내가 만 18세 이하인 가구**에 공항 공식 주차요금 50% 감면을 안내합니다. 다만 **신청 사이트가 달라 한곳에 등록한 차량이 다른 공항에서도 자동으로 할인되지는 않아요.**
 
 ![인천국제공항 제2여객터미널 주차장 측 전경](/assets/images/travel/air-parking.jpg)
 {: loading="lazy" decoding="async" width="1100" height="825" }
-
-*인천국제공항 제2여객터미널 주차장 측 전경. 등록 장소나 신청 화면을 보여주는 사진은 아닙니다. 사진: [Narubaru7 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:인천공항T2_주차장측_2024.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 검토본은 크기만 조정했습니다.*
 
 ## 인천공항과 김포공항, 무엇이 다를까요?
 
@@ -52,7 +51,6 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 
 <figure class="travel-figure">
   <img src="/assets/images/travel/parking-extra.jpg" alt="인천공항 야외 주차장 전경(2012년). 현재 주차 구역이나 요금 안내가 아닌 참고 사진입니다." width="1050" height="590" loading="lazy" decoding="async">
-  <figcaption>인천공항 야외 주차장 전경(2012년). 현재 주차 구역이나 요금 안내가 아닌 참고 사진입니다. 사진: <a href="https://commons.wikimedia.org/wiki/File:Outdoor_car_parks_in_Incheon_International_Airport_01.jpg">Dquai / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</figcaption>
 </figure>
 
 ## 김포공항 다자녀 등록: 가족 증빙 한 가지 준비
