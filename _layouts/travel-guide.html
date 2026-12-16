@@ -8,16 +8,12 @@ layout: default
       <img src="/assets/icons/everyday-zip-relief-192.png" alt="" width="36" height="36">
       <span class="editorial-home__wordmark" lang="en">Everyday.zip</span>
     </a>
-    <nav class="editorial-home__quick travel-top-nav" aria-label="여행 주요 메뉴">
-      <a href="/blog/"{% unless page.travel_group %} aria-current="page"{% endunless %} lang="en">Everyday Travel</a>
-      <a href="/air/">항공</a>
-      <a href="/hotel/">호텔</a>
-    </nav>
+    {% include travel-top-nav.html %}
   </header>
   <main id="guide-main">{{ content }}</main>
   <footer class="travel-footer">
-    <a href="/">Everyday.zip 홈</a>
-    <a href="/editorial-policy/">콘텐츠 검증 기준</a>
+    <a class="travel-footer-home" href="/">홈으로</a>
+    <a href="/editorial-policy/">콘텐츠 작성 원칙</a>
     <a href="/contact/">문의·오류 제보</a>
     <a href="/privacy/">개인정보처리방침</a>
   </footer>

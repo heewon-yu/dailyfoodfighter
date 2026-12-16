@@ -8,14 +8,11 @@ layout: default
       <img src="/assets/icons/everyday-zip-relief-192.png" alt="" width="36" height="36">
       <span class="editorial-home__wordmark" lang="en">Everyday.zip</span>
     </a>
-    <nav class="editorial-home__quick travel-top-nav" aria-label="대표 서비스 바로가기">
-      <a href="/air/">항공</a>
-      <a href="/hotel/">호텔</a>
-      <a href="/card/">카드</a>
-    </nav>
+    {% include travel-top-nav.html %}
   </header>
   <main id="site-info-main">{{ content }}</main>
   <footer class="travel-footer" aria-label="사이트 안내">
+    <a class="travel-footer-home" href="/">홈으로</a>
     <a href="/blog/" lang="en">Everyday Travel</a>
     {% unless page.url == '/about/' %}<a href="/about/">사이트 소개</a>{% endunless %}
     {% unless page.url == '/editorial-policy/' %}<a href="/editorial-policy/">콘텐츠 작성 원칙</a>{% endunless %}
