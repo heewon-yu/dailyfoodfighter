@@ -1,0 +1,230 @@
+# 삭제한 기존 영양 블로그 URL 전체 목록 (2026-12-16)
+
+- 국문 글 110편, 영문 글 110편, 합계 220편
+- 원본 파일: `_posts/*.md` 220개 (git rm)
+- 아래 주소는 모두 리다이렉트 없이 404가 됩니다(대체 콘텐츠 없음).
+
+## 국문 글 (/posts/{slug}/)
+/posts/abalone-nutrition-benefits/	전복 손질이 절반, 타우린 지키는 데치기
+/posts/anchovy-nutrition-benefits/	멸치 육수 내는 법, 칼슘은 국물로 안 나온다
+/posts/antioxidant-anti-aging-foods-guide/	노화 막는 음식, 항산화 성분 순위와 실제 근거
+/posts/apple-nutrition-benefits/	사과는 껍질째 먹어야 하는 이유와 세척법
+/posts/apricot-dried-vs-fresh/	살구 생것과 건살구, 칼륨 4.7배는 100g 기준일 때 이야기다
+/posts/asian-pear-nutrition-benefits/	배즙 하루 섭취량, 많이 마시면 생기는 일
+/posts/asparagus-nutrition-benefits/	아스파라거스 조리 손실, 영양 지키는 순서
+/posts/avocado-nutrition-benefits/	아보카도 후숙 판별, 언제 먹으면 좋을까
+/posts/bamboo-shoot-cyanide-boiling/	죽순 아린맛, 15분 삶기 전에 끝동부터 잘라야 하는 이유
+/posts/banana-nutrition-benefits/	바나나 초록색과 노란색, 언제 먹어야 GI가 낮을까
+/posts/beef-bone-broth-nutrition-benefits/	사골 12시간과 24시간, 국물이 달라지는 지점
+/posts/beef-liver-nutrition-benefits/	소간 비타민A, 100g 한 번이면 상한 초과
+/posts/beef-shank-nutrition-benefits/	사태 삶는 시간, 30분이 질긴 고기를 만든다
+/posts/beef-sirloin-nutrition-benefits/	소고기 등심 굽기 정도와 헴철 흡수 차이
+/posts/beetroot-nutrition-benefits/	비트 질산염이 혈압에 미치는 영향과 옥살산
+/posts/bell-pepper-nutrition-benefits/	파프리카 색깔별 비타민C, 고르는 기준
+/posts/bellflower-root-nutrition-benefits/	도라지 기침 효과, 어디까지 입증됐을까
+/posts/black-soybean-nutrition-benefits/	서리태 불리는 법과 검은콩 안토시아닌
+/posts/blueberry-nutrition-benefits/	블루베리 냉동 보관, 안토시아닌은 얼마나 남을까
+/posts/bok-choy-nutrition-benefits/	청경채 볶는 순서와 칼슘 105mg
+/posts/bracken-ptaquiloside-soaking/	고사리 5분 삶고 12시간 우려야 하는 이유, 말린 고사리 불리는 법
+/posts/broccoli-nutrition-benefits/	브로콜리 데치는 시간이 설포라판을 가른다
+/posts/burdock-nutrition-benefits/	우엉 갈변, 물과 식초물 중 무엇이 나을까
+/posts/cabbage-nutrition-benefits/	양배추 비타민U, 위 건강에 좋다는 근거
+/posts/carrot-nutrition-benefits/	당근 베타카로틴, 기름에 볶아야 하는 까닭
+/posts/cauliflower-nutrition-benefits/	콜리플라워는 삶는 시간에 따라 영양이 달라진다
+/posts/celery-sodium-storage/	셀러리 나트륨 80mg, 짜다는 말이 맞을까
+/posts/cherry-nutrition-benefits/	체리 수면 효과, 근거는 어디까지일까
+/posts/chicken-breast-nutrition-benefits/	닭가슴살은 몇 도에서 삶아야 부드러울까
+/posts/chicken-tender-nutrition-benefits/	닭안심이 닭가슴살보다 부드러운 까닭과 힘줄 빼기
+/posts/chicken-thigh-nutrition-benefits/	닭다리살 껍질, 벗기면 지방 얼마나 줄까
+/posts/chickpea-nutrition-benefits/	병아리콩 불리는 시간, 소화율 높이는 법
+/posts/crab-nutrition-benefits/	꽃게 게장, 짜지 않게 먹는 양과 주의
+/posts/cucumber-storage-temperature/	오이 냉장보관 온도, 물러지는 이유
+/posts/duck-meat-nutrition-benefits/	오리고기 껍질을 벗기면 지방이 얼마나 줄까
+/posts/egg-nutrition-benefits/	계란 반숙과 완숙, 삶는 시간별 흡수율
+/posts/eggplant-oil-absorption/	가지 기름 흡수, 튀기기 전에 물기를 빼야 하는 이유
+/posts/fig-nutrition-benefits/	무화과 변비에 좋은 이유와 보관 기간
+/posts/garlic-chives-raw-vs-cooked/	부추, 생즙으로 마실 때와 부침개로 부칠 때 위가 받는 차이
+/posts/garlic-nutrition-benefits/	마늘 으깨서 10분, 알리신이 생기는 원리
+/posts/grape-nutrition-benefits/	포도 씻어서 보관하면 안 되는 이유와 적당량
+/posts/grapefruit-juice-drug-interaction/	자몽주스 200mL가 약 농도를 3배로, 피해야 할 약
+/posts/greek-yogurt-straining-protein-calcium/	그릭요거트 단백질 9g, 일반 요거트와 칼슘이 반대인 이유
+/posts/green-onion-nutrition-benefits/	대파 향 살리는 법, 흰 줄기와 잎 쓰임
+/posts/gulbi-nutrition-benefits/	굴비 보관, 받은 날 소분하고 냉동하는 순서
+/posts/hairtail-nutrition-benefits/	은갈치와 먹갈치, 나트륨 20배 차이
+/posts/halibut-nutrition-benefits/	광어 회와 구이, 어느 쪽이 나을까
+/posts/heart-blood-pressure-cholesterol-foods/	혈압 내리는 음식, 칼륨과 나트륨 균형 정리
+/posts/high-protein-foods-ranking/	단백질 많은 음식 순위, 100g당 함량 TOP 10
+/posts/iceberg-lettuce-crisp-core-storage/	양상추 아삭함은 얼음물 10분, 보관은 심지 뽑고 2주
+/posts/kale-nutrition-benefits/	케일 생식과 익힘, 옥살산은 얼마나 줄까
+/posts/kelp-nutrition-benefits/	다시마 육수 우리는 시간과 요오드 상한
+/posts/kiwi-nutrition-benefits/	키위 껍질째 먹기, 세척법과 변비 주의
+/posts/lamb-nutrition-benefits/	양고기 냄새 잡는 순서, 재우기보다 먼저
+/posts/laver-nutrition-benefits/	김 요오드 과다 섭취, 피해야 하는 사람
+/posts/lemon-nutrition-benefits/	레몬 즙만 짜면 버리는 영양과 보관법
+/posts/lentil-nutrition-benefits/	렌틸콩 불려야 할까, 삶는 시간과 팽만감
+/posts/lettuce-washing-storage/	상추를 씻어서 보관하면 안 되는 이유
+/posts/liver-immunity-fatigue-recovery-foods/	피로 풀리는 음식, 면역력에 좋은 성분 순위
+/posts/lotus-root-nutrition-benefits/	연근 데치는 시간, 남은 연근은 어떻게 보관할까
+/posts/low-calorie-high-satiety-foods/	포만감 높은 음식, 저칼로리 순위 TOP 10
+/posts/low-gi-foods-blood-sugar-guide/	혈당 낮추는 음식, GI·GL 비교표
+/posts/mackerel-nutrition-benefits/	고등어는 굽기와 조림 중 오메가3가 남는 쪽
+/posts/maesil-cheong-sugar-and-seeds/	매실청 한 큰술의 설탕 5g, 씨를 빼야 하는 이유
+/posts/mango-nutrition-benefits/	망고는 색이 아니라 손으로 익었는지 본다
+/posts/manila-clam-nutrition-benefits/	바지락 해감이 안 되는 이유와 6단계
+/posts/minari-nutrition-benefits/	미나리 데치는 30초, 그 이상은 왜 안 될까
+/posts/mung-bean-sprout-blanch/	숙주나물 데치는 시간 30초, 콩나물과 뭐가 다른가
+/posts/mussel-nutrition-benefits/	홍합 철분, 많이 먹으면 안 되는 사람
+/posts/napa-cabbage-nutrition-benefits/	배추 하루 몇 장, 김치 나트륨까지 계산
+/posts/natto-nutrition-benefits/	낫토 먹는 양과 조합, 와파린 복용자는 주의
+/posts/oats-glycemic-index-processing/	오트밀 혈당지수 75와 55, 인스턴트와 굵은 귀리 차이
+/posts/octopus-nutrition-benefits/	문어 삶는 시간, 데치면 열량이 두 배
+/posts/onion-nutrition-benefits/	양파 생으로 먹을까 볶을까, 퀘르세틴 기준
+/posts/orange-nutrition-benefits/	오렌지 생과와 주스, 식이섬유와 당 차이
+/posts/oriental-melon-nutrition-benefits/	참외 껍질과 씨, 버려야 할까 남겨야 할까
+/posts/oyster-nutrition-benefits/	굴 생으로 먹어도 될까, 노로바이러스 기준
+/posts/peach-canned-vs-fresh/	생복숭아와 황도 통조림, 당은 2배 칼륨은 4분의 1
+/posts/perilla-leaf-calcium-vitamin-k/	깻잎 쌈 몇 장에 칼슘 얼마, 비타민K는 하루치 두 배
+/posts/persimmon-nutrition-benefits/	감 먹으면 변비? 떫은감과 단감의 차이
+/posts/pimento-bitterness-cooking/	피망 쓴맛의 정체, 굽는 것과 데치는 것이 다른 이유
+/posts/pineapple-nutrition-benefits/	파인애플 연육, 20분이면 충분한 까닭
+/posts/plum-nutrition-benefits/	건자두 하루 몇 알, 변비에 듣는 까닭
+/posts/pollock-nutrition-benefits/	황태 불리는 시간과 국물 맑게 내는 순서
+/posts/pomegranate-nutrition-benefits/	석류 즙과 알갱이, 어느 쪽이 흡수가 좋을까
+/posts/pork-belly-nutrition-benefits/	삼겹살 기름 빼는 순서, 굽기 온도와 시간
+/posts/pork-shoulder-nutrition-benefits/	목살과 삼겹살 같은 150g, 열량 차이
+/posts/pork-tenderloin-nutrition-benefits/	돼지고기 안심, 닭가슴살과 다른 점 4가지
+/posts/potato-nutrition-benefits/	감자를 식히면 저항전분이 늘어나는 이유
+/posts/pumpkin-nutrition-benefits/	애호박과 단호박, 무엇이 다르고 어떻게 보관할까
+/posts/quail-egg-nutrition-benefits/	메추리알 삶는 시간, 3분과 4분 사이
+/posts/quince-nutrition-benefits/	모과 생으로 못 먹는 이유와 차로 우리는 법
+/posts/radish-nutrition-benefits/	무즙 기침 효과의 근거와 하루 먹는 분량
+/posts/salmon-nutrition-benefits/	연어 훈제·생연어·통조림, 오메가3 비교
+/posts/seaweed-nutrition-benefits/	미역 불리는 시간, 5g이 50g 되는 원리
+/posts/shiitake-vitamin-d-sun-drying/	건표고 154IU는 물이 빠진 값, 표고버섯 비타민D 늘리는 법
+/posts/shrimp-nutrition-benefits/	새우 머리와 껍질, 콜레스테롤 걱정은 어디까지
+/posts/small-octopus-nutrition-benefits/	낙지 다리 20초, 머리 10초 데치는 순서
+/posts/soybean-nutrition-benefits/	콩물 만드는 법, 생콩을 갈면 안 되는 이유
+/posts/soybean-sprout-nutrition-benefits/	콩나물국 끓이는 법, 비린내 잡는 순서
+/posts/spanish-mackerel-nutrition-benefits/	삼치 비린내 잡는 손질과 굽는 온도
+/posts/spinach-nutrition-benefits/	시금치를 데치면 옥살산이 줄어드는 이유
+/posts/squid-nutrition-benefits/	오징어는 삶는 시간이 길수록 질겨진다
+/posts/strawberry-nutrition-benefits/	딸기 씻는 법, 비타민C 손실 줄이는 순서
+/posts/sweet-potato-nutrition-benefits/	고구마 삶기와 굽기, 저항전분 차이
+/posts/tangerine-nutrition-benefits/	귤 하루 몇 개, 당뇨 기준으로 계산
+/posts/tofu-nutrition-benefits/	두부 반 모와 한 모, 단백질 얼마나 될까
+/posts/tomato-nutrition-benefits/	토마토 생으로 먹기와 익혀 먹기, 라이코펜 차이
+/posts/watermelon-nutrition-benefits/	수박 고르는 법, 소리보다 꼭지와 반점
+/posts/yuzu-nutrition-benefits/	유자차 한 잔 당 함량, 줄여 마시는 법
+
+## 영문 글 (/en/posts/{slug}/)
+/en/posts/abalone-nutrition-benefits/	Abalone Cleaning and Blanching: What Happens to Taurine?
+/en/posts/anchovy-nutrition-benefits/	Anchovies in Broth: Where the Calcium Goes
+/en/posts/antioxidant-anti-aging-foods-guide/	Antioxidant Foods: Which Compounds Are in the Top 10?
+/en/posts/apple-nutrition-benefits/	Apples With the Peel On: What You Keep and How to Wash Them
+/en/posts/apricot-dried-vs-fresh/	Fresh vs Dried Apricots: The 4.7× Potassium Is Per 100 g, Not Per Bite
+/en/posts/asian-pear-nutrition-benefits/	Asian Pear Juice: How a Glass Compares With the Whole Pear
+/en/posts/asparagus-nutrition-benefits/	Asparagus Cooking: How to Limit Folate Loss and Keep It Crisp
+/en/posts/avocado-nutrition-benefits/	Avocado Ripeness: How to Check It and Slow Browning
+/en/posts/bamboo-shoot-cyanide-boiling/	Bamboo Shoots: The Tip Holds 100× the Cyanide, and 15 Minutes of Boiling Fixes It
+/en/posts/banana-nutrition-benefits/	Bananas Green or Yellow: How Ripeness Changes Starch and GI
+/en/posts/beef-bone-broth-nutrition-benefits/	Beef Bone Broth Simmering: What the Extra Hours Extract
+/en/posts/beef-liver-nutrition-benefits/	Beef Liver and Vitamin A: Why Serving Size Matters
+/en/posts/beef-shank-nutrition-benefits/	Beef Shank Simmering: How Long Until the Connective Tissue Softens?
+/en/posts/beef-sirloin-nutrition-benefits/	Beef Sirloin Doneness: What Is Known About Heme Iron?
+/en/posts/beetroot-nutrition-benefits/	Beetroot Nitrates and Blood Pressure: Where Oxalates Fit In
+/en/posts/bell-pepper-nutrition-benefits/	Bell Pepper Colors: Vitamin C and What Changes as They Ripen
+/en/posts/bellflower-root-nutrition-benefits/	Bellflower Root (Doraji) for a Cough: What the Evidence Can Say
+/en/posts/black-soybean-nutrition-benefits/	Black Soybean Soaking: How to Cook the Beans and Keep Their Dark Skins
+/en/posts/blueberry-nutrition-benefits/	Blueberries in the Freezer: How Well Do Anthocyanins Keep?
+/en/posts/bok-choy-nutrition-benefits/	Bok Choy Stir-Fry: Stem-First Cooking and the Calcium in a Serving
+/en/posts/bracken-ptaquiloside-soaking/	Bracken Fern (Gosari): Why 5 Minutes of Boiling and 12 Hours of Soaking
+/en/posts/broccoli-nutrition-benefits/	Broccoli Blanching or Steaming: Why Timing Matters for Sulforaphane
+/en/posts/burdock-nutrition-benefits/	Burdock Root Browning: Does Vinegar Water Work Better Than Plain Water?
+/en/posts/cabbage-nutrition-benefits/	Cabbage's ‘Vitamin U’: What the Stomach Health Studies Found
+/en/posts/carrot-nutrition-benefits/	Carrot Beta-Carotene: Why Cooking With a Little Oil Helps
+/en/posts/cauliflower-nutrition-benefits/	Cauliflower Boiled or Steamed: Keeping Texture and Vitamin C
+/en/posts/celery-sodium-storage/	Celery: 80 mg Sodium per 100 g — Salty or Not?
+/en/posts/cherry-nutrition-benefits/	Cherries and Sleep: Tart Juice Is Not the Same as Sweet Fruit
+/en/posts/chicken-breast-nutrition-benefits/	Chicken Breast Poaching: What Temperature Keeps It Juicy?
+/en/posts/chicken-tender-nutrition-benefits/	Chicken Tenderloin vs. Breast: What Makes It Tender and How to Remove the Tendon
+/en/posts/chicken-thigh-nutrition-benefits/	Chicken Thigh Skin On or Off: How It Changes Fat and Cooking
+/en/posts/chickpea-nutrition-benefits/	Chickpea Soaking: How Long to Soak for Easier Cooking and Digestion
+/en/posts/crab-nutrition-benefits/	Crab in Soy Marinade: Serving Size, Sodium and Raw Seafood Safety
+/en/posts/cucumber-storage-temperature/	Cucumber Storage: Why 10–12 °C Beats the Fridge Drawer
+/en/posts/duck-meat-nutrition-benefits/	Duck Skin On or Off: How Much Fat Does Removing It Save?
+/en/posts/egg-nutrition-benefits/	Eggs Soft- or Hard-Boiled: How Cooking Affects Protein Digestion
+/en/posts/eggplant-oil-absorption/	Eggplant and Oil: Why 200 g Goes from 50 to 230 Calories
+/en/posts/fig-nutrition-benefits/	Figs for Regularity: Fresh vs. Dried Portions and Storage
+/en/posts/garlic-chives-raw-vs-cooked/	Garlic Chives Raw vs Cooked: Where the Sulfur Goes and What Heat Keeps
+/en/posts/garlic-nutrition-benefits/	Garlic After Crushing: How Resting Affects Allicin
+/en/posts/grape-nutrition-benefits/	Grape Storage: When to Wash the Bunch and How Much to Serve
+/en/posts/grapefruit-juice-drug-interaction/	Grapefruit Juice and Medication: 200 mL Triples Some Drug Levels
+/en/posts/greek-yogurt-straining-protein-calcium/	Greek Yogurt Has 9 g Protein but Less Calcium: What Straining Removes
+/en/posts/green-onion-nutrition-benefits/	Green Onion White vs. Green: When to Add Each Part for Aroma
+/en/posts/gulbi-nutrition-benefits/	Gulbi (Dried Croaker): How to Portion and Freeze It on Arrival
+/en/posts/hairtail-nutrition-benefits/	Hairtail Fresh vs. Salted: How Much Sodium Does Salting Add?
+/en/posts/halibut-nutrition-benefits/	Halibut and Korean Flounder: What Changes From Sashimi to Grilled?
+/en/posts/heart-blood-pressure-cholesterol-foods/	Foods for Blood Pressure: 10 Picks, With Potassium and Sodium in Context
+/en/posts/high-protein-foods-ranking/	High-Protein Foods Ranked: Top 10 per 100 g, With Cooked Portions
+/en/posts/iceberg-lettuce-crisp-core-storage/	Iceberg Lettuce: The Ice-Water Soak, the Core, and Two Weeks in the Fridge
+/en/posts/kale-nutrition-benefits/	Kale Raw or Steamed: Does Cooking Reduce Oxalates?
+/en/posts/kelp-nutrition-benefits/	Kelp Broth Steeping: Why Timing Matters for Iodine
+/en/posts/kiwi-nutrition-benefits/	Kiwifruit Skin: How to Wash It and What the Fiber Studies Found
+/en/posts/lamb-nutrition-benefits/	Lamb’s Gamey Smell: What to Trim Before You Marinate
+/en/posts/laver-nutrition-benefits/	Laver (Nori) and Iodine: When Does a Serving Add Up?
+/en/posts/lemon-nutrition-benefits/	Lemon Zest vs. Juice: What Is Left Behind and How to Save It
+/en/posts/lentil-nutrition-benefits/	Lentils Red, Green or Brown: When to Soak and How Long to Cook
+/en/posts/lettuce-washing-storage/	Lettuce: Why Washing Before Storing Cuts Its Life in Half
+/en/posts/liver-immunity-fatigue-recovery-foods/	Foods for Fatigue and Immunity: Iron, Zinc and Liver in Context
+/en/posts/lotus-root-nutrition-benefits/	Lotus Root Blanching: When to Stop and How to Store Leftovers
+/en/posts/low-calorie-high-satiety-foods/	Low-Calorie Foods That Fill You Up: 10 Portions Compared
+/en/posts/low-gi-foods-blood-sugar-guide/	Low-GI Foods: 10 Choices Ranked by Glycemic Load Too
+/en/posts/mackerel-nutrition-benefits/	Mackerel Grilled or Braised: What Changes for Omega-3s?
+/en/posts/maesil-cheong-sugar-and-seeds/	Green Plum Syrup (Maesil Cheong): Sugar per Spoon and Why the Stones Come Out
+/en/posts/mango-nutrition-benefits/	Mango Ripeness: How to Tell by Touch and When to Refrigerate
+/en/posts/manila-clam-nutrition-benefits/	Manila Clam Purging: How to Clear Grit Without a Long Soak
+/en/posts/minari-nutrition-benefits/	Minari Blanching: What a 30-Second Dip Does to the Stems
+/en/posts/mung-bean-sprout-blanch/	Mung Bean Sprouts: Why 30 Seconds of Blanching Is Enough
+/en/posts/mussel-nutrition-benefits/	Mussels and Iron: How Much Is in a Serving and Who Should Take Care?
+/en/posts/napa-cabbage-nutrition-benefits/	Napa Cabbage Fresh or in Kimchi: How Salting Changes a Serving
+/en/posts/natto-nutrition-benefits/	Natto Portions and Pairings: Why Vitamin K2 Matters With Warfarin
+/en/posts/oats-glycemic-index-processing/	Instant Oatmeal GI 75 vs Steel-Cut 55: Why Processing Decides
+/en/posts/octopus-nutrition-benefits/	Octopus Boiling: Tenderness and Why Calories Rise per 100 g
+/en/posts/onion-nutrition-benefits/	Onion Raw vs. Cooked: What Happens to Quercetin?
+/en/posts/orange-nutrition-benefits/	Oranges Whole or Juiced: How Fiber and Sugar Compare
+/en/posts/oriental-melon-nutrition-benefits/	Oriental Melon (Chamoe): Can You Eat the Peel and Seeds?
+/en/posts/oyster-nutrition-benefits/	Oysters Raw or Cooked: What to Know About Norovirus and Vibrio
+/en/posts/peach-canned-vs-fresh/	Canned Peaches vs Fresh: Where the Sugar Doubles and the Potassium Goes
+/en/posts/perilla-leaf-calcium-vitamin-k/	Perilla Leaves: How Much Calcium in Five Leaves, and the Vitamin K Catch
+/en/posts/persimmon-nutrition-benefits/	Persimmons and Constipation: Do Sweet and Astringent Types Differ?
+/en/posts/pimento-bitterness-cooking/	Green Bell Pepper Bitterness: Why Frying Tames It and Boiling Brings It Back
+/en/posts/pineapple-nutrition-benefits/	Pineapple Marinade: What a Short Soak Does to Meat
+/en/posts/plum-nutrition-benefits/	Prunes and Regularity: Portions, Sorbitol and Water
+/en/posts/pollock-nutrition-benefits/	Dried Pollock Soup: How to Soak Hwangtae and Keep the Broth Clear
+/en/posts/pomegranate-nutrition-benefits/	Pomegranate Arils or Juice: Fiber and Absorption Compared
+/en/posts/pork-belly-nutrition-benefits/	Pork Belly Grilling: When to Render the Fat and How Hot to Cook
+/en/posts/pork-shoulder-nutrition-benefits/	Pork Shoulder vs. Belly: What a 150 g Swap Changes
+/en/posts/pork-tenderloin-nutrition-benefits/	Pork Tenderloin vs. Chicken Breast: Protein, Fat and Thiamine
+/en/posts/potato-nutrition-benefits/	Potatoes Cooked and Cooled: What Happens to Resistant Starch?
+/en/posts/pumpkin-nutrition-benefits/	Pumpkin vs. Zucchini: How to Store Three Korean Squashes
+/en/posts/quail-egg-nutrition-benefits/	Quail Eggs: What Changes Between 3 and 4 Minutes of Boiling
+/en/posts/quince-nutrition-benefits/	Quince Tea: Why the Fruit Is Usually Cooked First
+/en/posts/radish-nutrition-benefits/	Radish Juice for a Cough: What Does the Evidence Say?
+/en/posts/salmon-nutrition-benefits/	Salmon Fresh or Smoked: How Omega-3s and Sodium Compare
+/en/posts/seaweed-nutrition-benefits/	Dried Seaweed Soaking: How Five Grams Turn Into Fifty
+/en/posts/shiitake-vitamin-d-sun-drying/	Shiitake Vitamin D: The 154 IU Figure Is Mostly Water Loss
+/en/posts/shrimp-nutrition-benefits/	Shrimp Heads and Shells: What to Eat and How Cholesterol Fits In
+/en/posts/small-octopus-nutrition-benefits/	Small Octopus (Nakji) Blanching: Why the Legs Go In Before the Head
+/en/posts/soybean-nutrition-benefits/	Soy Milk at Home: Why Raw Soybeans Need to Be Boiled First
+/en/posts/soybean-sprout-nutrition-benefits/	Soybean Sprout Soup: When to Add the Sprouts to Avoid a Raw Smell
+/en/posts/spanish-mackerel-nutrition-benefits/	Spanish Mackerel Prep: How to Tame the Smell Before Grilling
+/en/posts/spinach-nutrition-benefits/	Spinach and Oxalates: Does Blanching Help More Than Sautéing?
+/en/posts/squid-nutrition-benefits/	Squid Cooking Time: Why It Turns Rubbery
+/en/posts/strawberry-nutrition-benefits/	Strawberry Washing: A Quick Rinse Instead of a Long Soak
+/en/posts/sweet-potato-nutrition-benefits/	Sweet Potatoes Boiled or Baked: What Changes for Resistant Starch?
+/en/posts/tangerine-nutrition-benefits/	Tangerine Portions: How Many Fit Into a Blood Sugar Plan?
+/en/posts/tofu-nutrition-benefits/	Tofu Protein: How Much Is in Half a Block?
+/en/posts/tomato-nutrition-benefits/	Tomatoes Raw or Cooked: Which Gives You More Absorbable Lycopene?
+/en/posts/watermelon-nutrition-benefits/	Watermelon Picking: Check the Stem and Field Spot Before Tapping
+/en/posts/yuzu-nutrition-benefits/	Yuzu Tea Sugar: What the Preserve Adds and How to Use Less
+

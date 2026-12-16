@@ -29,7 +29,8 @@ module ResponsivePostImages
   end
 
   def wrap(html, manifest, baseurl)
-    return html if manifest.nil? || manifest.empty?
+    # 빈 YAML 파일은 false로 파싱되므로 Hash 여부까지 확인한다(2026-12-16).
+    return html unless manifest.is_a?(Hash) && !manifest.empty?
 
     html.gsub(IMG_TAG) do |tag|
       variant = variant_set("/assets/images/#{Regexp.last_match(1)}.jpg", manifest, baseurl)

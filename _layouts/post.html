@@ -1,119 +1,72 @@
 ---
 layout: default
 ---
-
-{% capture category_path %}{% include seo-category-path.html category=page.category lang=page.lang %}{% endcapture %}
-{% assign category_path = category_path | strip %}
-{%- assign category_key = page.category | downcase | strip -%}
-{%- assign produce_keys = 'fruits|fruit|vegetables|vegetable|과일|채소|채소·야채|채소·채소류' | split: '|' -%}
-{%- assign protein_keys = 'meat|protein|meat & protein|meat and protein|seafood|seaweed|seafood & seaweed|육류|육류·단백질|단백질|수산물|해조류|수산물·해조류|해산물' | split: '|' -%}
-{%- assign category_query = '' -%}
-{%- if produce_keys contains category_key %}{% assign category_query = '?group=produce' %}{% elsif protein_keys contains category_key %}{% assign category_query = '?group=protein' %}{% endif -%}
+{%- comment -%}
+  2026-12-16: 영양 글 전용이던 글 상세 템플릿을 여행 가이드용 기본 골격으로 바꾼다.
+  - 식재료 카테고리·태그·영양 정보 블록과 영양 데이터베이스 인용 문단을 걷어냈다.
+  - 남긴 것: 글 제목·날짜·본문·광고 자리(AdSense 예약 높이)·서비스 크로스링크·목록 돌아가기.
+  - 같은 주제의 글 묶음은 front matter 의 `related`(URL 배열)로 지정한다. 없으면 아무것도 그리지 않는다.
+{%- endcomment -%}
 <article class="post-article">
-  <nav class="breadcrumb-nav" aria-label="{% if page.lang == 'en' %}Breadcrumb{% else %}현재 위치{% endif %}">
+  <nav class="breadcrumb-nav" aria-label="현재 위치">
     <ol>
-      <li><a href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}Home{% else %}홈{% endif %}</a></li>
-      {% if category_path != '' %}
-      <li><a href="{{ category_path | relative_url }}{{ category_query }}">{% if page.lang == 'en' %}Food Guide{% else %}식재료 백과{% endif %} · {{ page.category | escape }}</a></li>
-      {% endif %}
+      <li><a href="{{ '/' | relative_url }}">홈</a></li>
+      <li><a href="{{ '/blog/' | relative_url }}">여행 가이드</a></li>
       <li class="breadcrumb-current" aria-current="page">{{ page.title }}</li>
     </ol>
   </nav>
   <header class="post-header">
     <div class="post-meta">
-      <span class="post-category">🏷️ {{ page.category | escape }}</span>
-      <span class="post-date">📅 {% if page.lang == 'en' %}{{ page.date | date: "%B %d, %Y" }}{% else %}{{ page.date | date: "%Y년 %m월 %d일" }}{% endif %}</span>
-      <span class="post-author">✍️ {% if page.lang == 'en' %}DailyFoodFighter{% else %}데일리푸드파이터{% endif %}</span>
+      <span class="post-date">📅 {{ page.date | date: "%Y년 %m월 %d일" }}</span>
+      {% if page.last_modified_at %}<span class="post-review"><span class="review-item">🕒 최종 확인 {{ page.last_modified_at | date: "%Y년 %m월 %d일" }}</span></span>{% endif %}
     </div>
     <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-review">
-      {% if page.lang == 'en' %}
-      <span class="review-item">🔬 Reference databases: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="nofollow noopener" style="color:inherit;text-decoration:underline;">USDA FoodData Central</a> · <a href="https://various.foodsafetykorea.go.kr/" target="_blank" rel="nofollow noopener" style="color:inherit;text-decoration:underline;">Korean MFDS food composition table</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="nofollow noopener" style="color:inherit;text-decoration:underline;">PubMed</a> literature</span>
-      {% if page.last_modified_at %}<span class="review-item">🕒 Updated: {{ page.last_modified_at | date: "%B %d, %Y" }}</span>{% endif %}
-      {% else %}
-      <span class="review-item">🔬 참고 데이터베이스: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="nofollow noopener" style="color:inherit;text-decoration:underline;">USDA FoodData Central</a> · <a href="https://various.foodsafetykorea.go.kr/" target="_blank" rel="nofollow noopener" style="color:inherit;text-decoration:underline;">식약처 국가표준식품성분표</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="nofollow noopener" style="color:inherit;text-decoration:underline;">PubMed 문헌</a></span>
-      {% if page.last_modified_at %}<span class="review-item">🕒 수정일: {{ page.last_modified_at | date: "%Y년 %m월 %d일" }}</span>{% endif %}
-      {% endif %}
-      <span class="review-item"><a href="{% if page.lang == 'en' %}{{ '/en/about/' | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}Editorial standards & corrections{% else %}작성 기준 및 정정 안내{% endif %}</a></span>
-    </div>
   </header>
 
   {% capture ad_top %}{% include ad-slot.html id="4267233745" variant="top" %}{% endcapture %}
   {% capture ad_inarticle %}{% include ad-slot.html id="2918813859" variant="inarticle" %}{% endcapture %}
 
-  {%- comment -%} ① 상단: '한 줄 결론'(.answer-first) 박스 직후 — 모바일에서 첫 화면을 지나 처음 만나는 지점 {%- endcomment -%}
-  {% assign ad_top_repl = '</div>' | append: ad_top %}
-  {% assign content_1 = content | replace_first: '</div>', ad_top_repl %}
-
-  {%- comment -%} ② 본문 중단: 1장과 2장 사이 — 영양표와 '표 읽는 법' 해설이 끊기지 않는 섹션 경계(두 번째 H2 앞) {%- endcomment -%}
-  {% assign h2_chunks = content_1 | split: '<h2' %}
+  {%- comment -%} ② 본문 중단: 두 번째 H2 앞 {%- endcomment -%}
+  {% assign h2_chunks = content | split: '<h2' %}
   {% if h2_chunks.size > 2 %}
     {% assign ad_head = h2_chunks | slice: 0, 2 | join: '<h2' %}
     {% assign ad_tail = h2_chunks | slice: 2, 99 | join: '<h2' %}
     {% capture content_2 %}{{ ad_head }}{{ ad_inarticle }}<h2{{ ad_tail }}{% endcapture %}
   {% else %}
-    {%- comment -%} H2가 하나뿐인 예외 글은 첫 표 직후에 삽입 {%- endcomment -%}
-    {% assign ad_mid_repl = '</table>' | append: ad_inarticle %}
-    {% assign content_2 = content_1 | replace_first: '</table>', ad_mid_repl %}
+    {% assign content_2 = content %}
   {% endif %}
 
   <div class="post-content">
+    {{ ad_top }}
     {{ content_2 }}
-    {% if page.nutrition %}<p><a href="{% if page.lang == 'en' %}/en{% endif %}/nutrition-calculator/">{% if page.lang == 'en' %}Calculate and compare calories and protein by weight{% else %}중량별 칼로리·단백질 계산 및 비교{% endif %}</a></p>{% endif %}
   </div>
 
   <footer class="post-footer">
-    <div class="post-tags">
-      {% for tag in page.tags %}
-      <a class="tag" href="{% if page.lang == 'en' %}{{ '/en/tags/' | relative_url }}{% else %}{{ '/tags/' | relative_url }}{% endif %}#{{ tag | slugify }}">#{{ tag }}</a>
-      {% endfor %}
-      {% if category_path != '' %}
-        <a class="tag-archive-link" href="{{ category_path | relative_url }}{{ category_query }}">{% if page.lang == 'en' %}More nutrition guides →{% else %}식재료 백과에서 더 보기 →{% endif %}</a>
-      {% endif %}
-    </div>
+    {% if page.sources %}
+    <section class="post-sources">
+      <h2>공식 출처</h2>
+      <ul>
+        {% for s in page.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
 
-    {%- comment -%} ③ 본문 하단: 추천 아티클 위 — 글을 다 읽은 사용자의 이탈 직전 지점 {%- endcomment -%}
-    {% include ad-slot.html id="2040846455" variant="multiplex" %}
-
-    <!-- 추천 아티클 (같은 카테고리 우선 → 주제 클러스터 내부 링크 강화) -->
+    {% assign related_posts = site.posts | where_exp: 'p', 'page.related contains p.url' %}
+    {% if related_posts.size > 0 %}
     <div class="recommended-posts" style="margin: 2.5rem 0 1.5rem 0; padding: 1.5rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="margin-top: 0; margin-bottom: 1rem; font-size: 1.15rem; color: #1e293b; font-weight: bold;">
-        {% if page.lang == 'en' %}📖 Recommended Nutrition Guides{% else %}📖 함께 읽으면 유익한 영양 과학 가이드{% endif %}
-      </h3>
+      <h3 style="margin-top: 0; margin-bottom: 1rem; font-size: 1.15rem; color: #1e293b; font-weight: bold;">📖 함께 읽으면 좋은 가이드</h3>
       <ul style="list-style: none; padding-left: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
-        {% assign same_lang_posts = site.posts | where: "lang", page.lang %}
-        {% assign same_category_posts = same_lang_posts | where: "category", page.category %}
-        {% assign count = 0 %}
-        {% for p in same_category_posts %}
-          {% if p.url != page.url and count < 3 %}
-            <li style="display: flex; align-items: baseline; gap: 0.5rem;">
-              <span style="color: #10b981;">•</span>
-              <a href="{{ p.url | relative_url }}" style="color: #0f172a; text-decoration: none; font-weight: 500; font-size: 0.98rem; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#0f172a'">
-                {{ p.title }}
-              </a>
-            </li>
-            {% assign count = count | plus: 1 %}
-          {% endif %}
-        {% endfor %}
-        {% for p in same_lang_posts %}
-          {% if count < 3 and p.url != page.url and p.category != page.category %}
-            <li style="display: flex; align-items: baseline; gap: 0.5rem;">
-              <span style="color: #10b981;">•</span>
-              <a href="{{ p.url | relative_url }}" style="color: #0f172a; text-decoration: none; font-weight: 500; font-size: 0.98rem; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#0f172a'">
-                {{ p.title }}
-              </a>
-            </li>
-            {% assign count = count | plus: 1 %}
-          {% endif %}
+        {% for p in related_posts %}
+        <li><a href="{{ p.url | relative_url }}" style="color: #0f172a; text-decoration: none; font-weight: 500;">{{ p.title }}</a></li>
         {% endfor %}
       </ul>
     </div>
+    {% endif %}
 
-    {%- comment -%} Everyday.zip 도구 크로스링크 — 글을 다 읽은 지점에서 서비스 7종으로 내부 링크 {%- endcomment -%}
     {% include tool-links.html variant="post" lang=page.lang %}
 
     <div class="post-nav-share">
-      <a href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" class="btn-back">{% if page.lang == 'en' %}← Back to All Posts{% else %}← 목록으로 돌아가기{% endif %}</a>
+      <a href="{{ '/blog/' | relative_url }}" class="btn-back">← 여행 가이드 목록으로</a>
     </div>
   </footer>
 </article>

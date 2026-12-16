@@ -13,12 +13,6 @@
   reason: "문의·오류 제보 접수 안내"
 - url: /editorial-policy/
   reason: "콘텐츠 작성 원칙(신뢰 페이지)"
-- url: /tags/
-  reason: "태그 목록 허브"
-- url: /en/tags/
-  reason: "태그 목록 허브(영문)"
-- url: /en/contact/
-  reason: "문의 안내(영문)"
 - url: /games/300-seconds/privacy
   reason: "스토어 심사용 개인정보처리방침(정적 HTML, 확장자 없는 주소)"
 - url: /games/scalping-king/privacy/

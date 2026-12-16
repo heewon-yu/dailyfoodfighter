@@ -29,9 +29,9 @@ class Assets(HTMLParser):
 def check(site):
     css = "/assets/css/style.css"
     fingerprint = sha256((site / css.lstrip("/")).read_bytes()).hexdigest()[:16]
-    korean = list((site / "posts").glob("*/index.html"))
-    english = list((site / "en/posts").glob("*/index.html"))
-    assert korean and english, "Expected Korean and English posts in the build"
+    # 2026-12-16: 영양 블로그 글을 정리한 뒤로 글 수는 0일 수 있다. 글이 있을 때만 이미지·구조를 검사한다.
+    korean = list((site / "posts").glob("*/index.html")) if (site / "posts").is_dir() else []
+    english = list((site / "en/posts").glob("*/index.html")) if (site / "en/posts").is_dir() else []
     responsive = 0
     for file in korean + english:
         page = Assets(file)
@@ -49,16 +49,11 @@ def check(site):
                 stem = Path(urlsplit(link["href"]).path).stem
                 assert not any(f"/{stem}-" in (sources or "") for sources, _ in page.webp_sources), file
         assert page.select_links(rel="stylesheet", href=f"{css}?v={fingerprint}"), file
-    assert responsive, "Responsive image support was not rendered"
 
-    for file, expected in (("index.html", {"/feed.xml", "/feed-ko.xml"}),
-                           ("en/index.html", {"/feed.xml"})):
-        page = Assets(site / file)
-        feeds = page.select_links(rel="alternate", type="application/rss+xml")
-        assert {urlsplit(feed["href"]).path for feed in feeds} == expected, file
-        assert len(feeds) == len(expected), file
-        assert all("Korean & English" in feed["title"] for feed in feeds
-                   if urlsplit(feed["href"]).path == "/feed.xml"), file
+    home = Assets(site / "index.html")
+    feeds = home.select_links(rel="alternate", type="application/rss+xml")
+    assert {urlsplit(feed["href"]).path for feed in feeds} == {"/feed.xml", "/feed-ko.xml"}, "index.html"
+    assert all("title" in feed for feed in feeds), "index.html"
 
     for name in ("feed-ko.xml", "feed.xml"):
         file = site / name
@@ -70,8 +65,12 @@ def check(site):
         assert all(item.findtext("title") and item.findtext("description") for item in items), name
     ko = ET.parse(site / "feed-ko.xml").find("channel")
     assert ko.findtext("language") == "ko" and "Everyday.zip" in ko.findtext("title", "")
-    assert any((item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "").strip()
-               for item in ko.findall("item"))
+
+    # RSS·사이트맵에 영양 블로그 잔존물이 없어야 한다(2026-12-16 정리 기준).
+    for name in ("feed.xml", "feed-ko.xml", "sitemap.xml"):
+        text = (site / name).read_text(encoding="utf-8")
+        for banned in ("/posts/", "/en/posts/", "/category/", "/tags/", "/en/"):
+            assert banned not in text, f"{name} 에 {banned} 잔존"
     print(f"SEO asset checks passed: {len(korean + english)} posts, {responsive} responsive preloads, 2 feeds")
 
 
