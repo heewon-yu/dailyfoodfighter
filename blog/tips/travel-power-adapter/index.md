@@ -17,9 +17,9 @@ category: "여행 TIP"
 tags: ["국가별전압", "해외콘센트", "여행용어댑터", "변압기", "일본전압", "미국전압", "유럽콘센트"]
 og_image: "/assets/images/travel/tip-power-adapter-pexels.webp"
 og_image_type: "image/jpeg"
-og_image_width: 960
-og_image_height: 720
-og_image_alt: "서로 다른 플러그 규격을 연결하는 어댑터 외관. 모양만으로 변압 기능을 알 수 없습니다."
+og_image_width: 1200
+og_image_height: 800
+og_image_alt: "대리석 위에 놓인 여러 플러그와 흰색 충전기, USB-C 케이블"
 image: "/assets/images/travel/tip-power-adapter-pexels.webp"
 official_sources: [{"name": "Electrical Safety First 해외 전기 안전 안내", "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/travel-advice"}, {"name": "애플 20W USB-C 충전기 전원 사양", "url": "https://support.apple.com/guide/iphone/important-safety-information-iph301fc905/ios"}, {"name": "일반 슈퍼소닉 안내", "url": "https://www.dyson.com/hair-care/hair-dryers/supersonic"}, {"name": "슈퍼소닉 트래블 사용 안내", "url": "https://www.dyson.com/support/journey/guides/Hair-care/Hair-dryer/hd19"}, {"name": "IEC 가정용 플러그·콘센트 규격 안내", "url": "https://webstore.iec.ch/en/publication/23628"}, {"name": "일본정부관광국", "url": "https://www.japan.travel/en/plan/plug-and-electricity/"}, {"name": "대만 관광청", "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064"}, {"name": "홍콩관광청", "url": "https://www.discoverhongkong.com/eng/travel-guide/traveller-essentials/immigrations-and-customs.html"}, {"name": "싱가포르 관광청", "url": "https://www.visitsingapore.com/travel-tips/essential-travel-information/"}, {"name": "호주정부관광청", "url": "https://www.australia.com/en-us/facts-and-planning/about-australia/key-facts-about-australia.html"}]
 photo_credits: [{"author": "ready made / Pexels", "source": "https://www.pexels.com/ko-kr/photo/c-3921630/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}, {"author": "Jan van der Wolf / Pexels", "source": "https://www.pexels.com/photo/electric-socket-with-plug-on-grey-wall-36272732/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}]

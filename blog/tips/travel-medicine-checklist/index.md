@@ -17,9 +17,9 @@ category: "여행 TIP"
 tags: ["여행상비약", "해외여행준비물", "가족여행", "처방약반입", "기내의약품", "여행건강", "일본의약품반입"]
 og_image: "/assets/images/travel/tip-medicine-kit-pexels.webp"
 og_image_type: "image/jpeg"
-og_image_width: 960
-og_image_height: 720
-og_image_alt: "밴드와 붕대 등을 모아 둔 구급용품 예시"
+og_image_width: 1200
+og_image_height: 800
+og_image_alt: "밴드와 약을 넣은 작은 구급 파우치를 손으로 펼친 모습"
 image: "/assets/images/travel/tip-medicine-kit-pexels.webp"
 official_sources: [{"name": "CDC 여행 건강 키트 안내", "url": "https://wwwnc.cdc.gov/travel/page/pack-smart"}, {"name": "CDC 해외 의약품 운반 안내", "url": "https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine"}, {"name": "일본 후생노동성 개인용 의약품 안내", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html"}, {"name": "일본 관리 의약품 안내", "url": "https://www.ncd.mhlw.go.jp/en/application2.html"}, {"name": "CDC 여행자 설사 안내", "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travelers-diarrhea.html"}, {"name": "CDC 해외 진료 안내", "url": "https://www.cdc.gov/yellow-book/hcp/health-care-abroad/what-to-do-when-sick-abroad.html"}]
 photo_credits: [{"author": "Towfiqu barbhuiya / Pexels", "source": "https://www.pexels.com/photo/medicines-and-band-aids-in-a-kit-14624610/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}, {"author": "Polina Tankilevitch / Pexels", "source": "https://www.pexels.com/photo/photo-of-assorted-pills-3873165/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}]
