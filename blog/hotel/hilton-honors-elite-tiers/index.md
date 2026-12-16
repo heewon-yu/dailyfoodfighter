@@ -22,14 +22,13 @@ og_image_alt: "대형 계단과 샹들리에가 있는 호텔 로비"
 image: "/assets/images/travel/hilton-tiers.jpg"
 official_sources: [{"name": "힐튼 등급 개편 공식 안내", "url": "https://www.hilton.com/en/p/hilton-honors/tier-updates/"}, {"name": "힐튼 아너스 약관", "url": "https://www.hilton.com/en/hilton-honors/terms/"}, {"name": "롯데카드 상품 비교", "url": "https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14735-A14735"}, {"name": "힐튼 국내 제휴카드 안내", "url": "https://www.hilton.com/ko/hilton-honors/credit-cards/"}, {"name": "롯데 대상 행사", "url": "https://m.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=10849"}, {"name": "일반·완화 금액 비교 공지", "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8378"}, {"name": "아멕스 코리아 혜택 안내", "url": "https://www.americanexpress.com/ko-kr/network/benefits/offers/offer011.html"}]
 last_modified_at: "2026-12-16 14:58:27 +0900"
+photo_credits: [{"author": "cottonbro studio / Pexels", "source": "https://www.pexels.com/photo/breakfast-table-setting-in-a-hotel-room-6466281/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크기 조정"}, {"author": "Faheem Ahamad / Pexels", "source": "https://www.pexels.com/photo/elegant-hotel-interior-with-grand-staircase-40495065/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
 ---
 
 힐튼 아너스 등급을 고를 때는 무엇을 자주 쓰는지부터 생각해 보세요. **포인트 5박이 목표라면 실버, 조식이나 식음료 크레딧이 중요하다면 골드, 운영 중인 이그제큐티브 라운지를 자주 쓴다면 다이아몬드**부터 보는 게 실용적이에요. 2026년에는 골드·다이아몬드 기준이 바뀌고 새 최상위 등급도 생겼습니다.
 
 ![대형 계단과 샹들리에가 있는 호텔 로비](/assets/images/travel/hilton-tiers.jpg)
 {: loading="lazy" decoding="async" width="1100" height="1650" }
-
-*호텔 인테리어 참고 이미지이며 특정 힐튼 호텔이나 라운지 사진은 아닙니다. 사진: [Faheem Ahamad / Pexels](https://www.pexels.com/photo/elegant-hotel-interior-with-grand-staircase-40495065/) · [Pexels License](https://www.pexels.com/license/).*
 
 ## 1. 2026 힐튼 아너스 등급 조건 한눈에 보기
 
@@ -41,7 +40,7 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 | 다이아몬드 | 50박 또는 25회 또는 11,500달러 인정 지출 | 100% 보너스, 약관상 이그제큐티브 라운지 이용, 객실 여유 시 업그레이드 |
 | 다이아몬드 리저브 | **80박 또는 40회**, 그리고 **18,000달러 인정 지출** 모두 충족 | 120% 보너스, 오후 4시 체크아웃 보장, 프리미엄 클럽 이용, 확정형 업그레이드 리워드 |
 
-‘박’은 밤 수, ‘회’는 숙박 횟수입니다. 같은 호텔에서 3박 연속 묵으면 일반적으로 3박·1회예요. 예약을 쪼개도 같은 호텔의 연속 숙박이 여러 회로 바뀌진 않습니다. 포인트로 묵은 적격 리워드 숙박도 박수·횟수에 반영되지만, 카드로 결제한 금액은 힐튼의 인정 지출과 별개예요. [힐튼 등급 개편 공식 안내](https://www.hilton.com/en/p/hilton-honors/tier-updates/) · [힐튼 아너스 약관](https://www.hilton.com/en/hilton-honors/terms/)
+‘박’은 밤 수, ‘회’는 숙박 횟수입니다. 같은 호텔에서 3박 연속 묵으면 일반적으로 3박·1회예요. 예약을 쪼개도 같은 호텔의 연속 숙박이 여러 회로 바뀌진 않습니다. 포인트로 묵은 적격 리워드 숙박도 박수·횟수에 반영되지만, 카드로 결제한 금액은 힐튼의 인정 지출과 별개예요.
 
 ## 2. 골드와 다이아몬드가 실제로 갈리는 지점
 
@@ -55,7 +54,6 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 
 <figure class="travel-figure">
   <img src="/assets/images/travel/tiers-extra.jpg" alt="호텔 조식 참고 사진. 실제 힐튼 등급별 제공 메뉴가 아닙니다." width="1050" height="699" loading="lazy" decoding="async">
-  <figcaption>호텔 조식 참고 사진. 실제 힐튼 등급별 제공 메뉴가 아닙니다. 사진: <a href="https://www.pexels.com/photo/breakfast-table-setting-in-a-hotel-room-6466281/">cottonbro studio / Pexels</a> · <a href="https://www.pexels.com/license/">Pexels License</a> · 크기 조정</figcaption>
 </figure>
 
 ## 3. 숙박으로 등급을 얻는 법
@@ -71,9 +69,9 @@ last_modified_at: "2026-12-16 14:58:27 +0900"
 | 힐튼 아너스 아멕스 | 25만 원 | 실버 | 인정 이용실적 1,200만 원 → 골드 |
 | 힐튼 아너스 아멕스 프리미엄 | 50만 원 | 골드 | 인정 이용실적 2,400만 원 → 다이아몬드 |
 
-[롯데카드 상품 비교](https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14735-A14735)와 [힐튼 국내 제휴카드 안내](https://www.hilton.com/ko/hilton-honors/credit-cards/) 기준이에요. 롯데의 2026년 9월 1일~12월 31일 대상 행사에서는 **1차년도** 인정 금액을 일반형 600만 원, 프리미엄 1,200만 원으로 완화합니다. 이건 상시 기준이 아니며, 먼저 발급한 고객의 다른 행사 조건 또는 2027년 조건으로 자동 연장되지 않습니다. 주말 숙박권 조건도 등급 실적과 별도로 확인하세요. [롯데 대상 행사](https://m.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=10849) · [일반·완화 금액 비교 공지](https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8378)
+[롯데카드 상품 비교](https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14735-A14735)와 [힐튼 국내 제휴카드 안내](https://www.hilton.com/ko/hilton-honors/credit-cards/) 기준이에요. 롯데의 2026년 9월 1일~12월 31일 대상 행사에서는 **1차년도** 인정 금액을 일반형 600만 원, 프리미엄 1,200만 원으로 완화합니다. 이건 상시 기준이 아니며, 먼저 발급한 고객의 다른 행사 조건 또는 2027년 조건으로 자동 연장되지 않습니다. 주말 숙박권 조건도 등급 실적과 별도로 확인하세요.
 
-롯데 상품의 이름은 ‘힐튼 아너스 아멕스 **프리미엄**’입니다. **아메리칸 익스프레스 The Platinum Card**의 대상 회원에게 제공되는 힐튼 골드 등록은 별도의 프로그램이에요. ‘플래티넘’이라고 적힌 카드가 전부 해당되는 것은 아니니, 이미 가진 카드의 정확한 상품명과 발급사 등록 가능 여부를 먼저 확인하세요. [아멕스 코리아 혜택 안내](https://www.americanexpress.com/ko-kr/network/benefits/offers/offer011.html)
+롯데 상품의 이름은 ‘힐튼 아너스 아멕스 **프리미엄**’입니다. **아메리칸 익스프레스 The Platinum Card**의 대상 회원에게 제공되는 힐튼 골드 등록은 별도의 프로그램이에요. ‘플래티넘’이라고 적힌 카드가 전부 해당되는 것은 아니니, 이미 가진 카드의 정확한 상품명과 발급사 등록 가능 여부를 먼저 확인하세요.
 
 | 여행에서 자주 쓰는 혜택 | 먼저 볼 등급 |
 | --- | --- |

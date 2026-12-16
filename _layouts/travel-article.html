@@ -11,15 +11,27 @@ layout: travel-guide
     <div class="travel-learn"><h2>핵심 요약</h2><p>{{ page.summary | default: page.description | escape }}</p></div>
   </header>
   <div class="travel-prose">{{ content }}</div>
-  <section class="travel-sources" aria-labelledby="sources-title">
-    <h2 id="sources-title">공식 출처</h2>
-    <p>최종 확인 <time datetime="{{ page.reviewed_at | date: '%Y-%m-%d' }}">{{ page.reviewed_at | date: '%Y.%m.%d' }}</time></p>
-    <ul>{% for source in page.official_sources %}<li><a href="{{ source.url | escape }}">{{ source.name | escape }}</a></li>{% endfor %}</ul>
-  </section>
   <section class="travel-related" aria-labelledby="related-title">
     <h2 id="related-title">같이 읽으면 좋은 가이드</h2>
     <ul>{% assign related = site.pages | where: "travel_group", page.travel_group | sort: "travel_order" %}
       {% for guide in related %}{% unless guide.url == page.url %}<li><a href="{{ guide.url | relative_url }}">{{ guide.title | escape }} <span aria-hidden="true">→</span></a></li>{% endunless %}{% endfor %}
     </ul>
   </section>
+  <footer class="travel-credits">
+    {% if page.official_sources.size > 0 %}
+    <section class="travel-sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">공식 출처</h2>
+    <p>최종 확인 <time datetime="{{ page.reviewed_at | date: '%Y-%m-%d' }}">{{ page.reviewed_at | date: '%Y.%m.%d' }}</time></p>
+    <ul>{% for source in page.official_sources %}<li><a href="{{ source.url | escape }}">{{ source.name | escape }}</a></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% if page.photo_credits.size > 0 %}
+    <section class="travel-photo-credits" aria-labelledby="photo-credits-title">
+      <h2 id="photo-credits-title">사진 출처</h2>
+      <ul>{% for photo in page.photo_credits %}
+        <li><a href="{{ photo.source | escape }}">{{ photo.author | escape }}</a> (<a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a>{% if photo.edits %}, {{ photo.edits | escape }}{% endif %})</li>
+      {% endfor %}</ul>
+    </section>
+    {% endif %}
+  </footer>
 </article>
