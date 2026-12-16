@@ -23,11 +23,6 @@ permalink: /blog/
     {% endif %}
     {% endfor %}
   </nav>
-  {% else %}
-  <nav class="travel-jump" aria-label="항공·호텔 도구 바로가기">
-    <a class="travel-jump--air" href="/air/">마일지도 열기</a>
-    <a class="travel-jump--hotel" href="/hotel/">호텔지도 열기</a>
-  </nav>
   {% endif %}
 </section>
 {% for group in groups %}
@@ -44,7 +39,6 @@ permalink: /blog/
         <p>포인트와 숙박권으로 예약할 날짜를 골라요.</p>
         {% endif %}
       </div>
-      {% if group == "air" %}<a href="/air/" class="travel-text-link">마일지도 열기</a>{% else %}<a href="/hotel/" class="travel-text-link">호텔지도 열기</a>{% endif %}
     </div>
     <div class="travel-grid">
       {% for guide in guides %}

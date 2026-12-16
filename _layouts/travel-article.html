@@ -7,8 +7,7 @@ layout: travel-guide
   <header class="travel-article-head">
     <p class="travel-kicker">{{ section_title }} 가이드</p>
     <h1>{{ page.title | escape }}</h1>
-    <div class="travel-learn"><h2>이 글에서 해결할 것</h2><p>{{ page.description | escape }}</p></div>
-    <a class="travel-cta" href="{{ page.tool_url | relative_url }}">{{ page.tool_label | escape }} <span aria-hidden="true">↗</span></a>
+    <div class="travel-learn"><h2>핵심 요약</h2><p>{{ page.summary | default: page.description | escape }}</p></div>
   </header>
   <div class="travel-prose">{{ content }}</div>
   <section class="travel-sources" aria-labelledby="sources-title">

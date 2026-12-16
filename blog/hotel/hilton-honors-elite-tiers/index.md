@@ -1,6 +1,7 @@
 ---
 layout: "travel-article"
-title: "힐튼 아너스 등급 혜택: 2026 실버·골드·다이아몬드와 롯데 아멕스 비교"
+title: "2026년 힐튼 아너스 등급 혜택과 롯데 힐튼 아멕스 비교"
+summary: "힐튼 등급별 조식·라운지와 카드 승급 조건을 비교해요."
 description: "2026년 힐튼 아너스 실버·골드·다이아몬드·다이아몬드 리저브의 승급 기준과 조식·라운지 혜택을 비교합니다. 롯데 힐튼 아멕스 두 종류의 기본 등급, 연회비, 상시 실적과 한시 완화 조건, 일반 아멕스 플래티넘과의 차이도 확인하세요."
 lang: "ko"
 no_hreflang: true
@@ -13,8 +14,6 @@ date: "2026-12-16 14:51:40 +0900"
 permalink: "/blog/hotel/hilton-honors-elite-tiers/"
 category: "호텔"
 tags: ["힐튼아너스", "힐튼골드", "힐튼다이아몬드", "다이아몬드리저브", "힐튼등급", "롯데힐튼아멕스", "호텔포인트"]
-tool_url: "/hotel/"
-tool_label: "힐튼포숙지도 열기"
 og_image: "/assets/images/travel/hilton-tiers.jpg"
 og_image_type: "image/jpeg"
 og_image_width: 1100
@@ -22,6 +21,7 @@ og_image_height: 1650
 og_image_alt: "대형 계단과 샹들리에가 있는 호텔 로비"
 image: "/assets/images/travel/hilton-tiers.jpg"
 official_sources: [{"name": "힐튼 등급 개편 공식 안내", "url": "https://www.hilton.com/en/p/hilton-honors/tier-updates/"}, {"name": "힐튼 아너스 약관", "url": "https://www.hilton.com/en/hilton-honors/terms/"}, {"name": "롯데카드 상품 비교", "url": "https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14735-A14735"}, {"name": "힐튼 국내 제휴카드 안내", "url": "https://www.hilton.com/ko/hilton-honors/credit-cards/"}, {"name": "롯데 대상 행사", "url": "https://m.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=10849"}, {"name": "일반·완화 금액 비교 공지", "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8378"}, {"name": "아멕스 코리아 혜택 안내", "url": "https://www.americanexpress.com/ko-kr/network/benefits/offers/offer011.html"}]
+last_modified_at: "2026-12-16 14:58:27 +0900"
 ---
 
 힐튼 아너스 등급을 고를 때는 무엇을 자주 쓰는지부터 생각해 보세요. **포인트 5박이 목표라면 실버, 조식이나 식음료 크레딧이 중요하다면 골드, 운영 중인 이그제큐티브 라운지를 자주 쓴다면 다이아몬드**부터 보는 게 실용적이에요. 2026년에는 골드·다이아몬드 기준이 바뀌고 새 최상위 등급도 생겼습니다.
@@ -53,6 +53,11 @@ official_sources: [{"name": "힐튼 등급 개편 공식 안내", "url": "https:
 
 **다이아몬드 리저브**의 확정형 업그레이드는 적격 객실을 미리 확보하는 별도 리워드이며, 1회 최대 7박에 적용됩니다. 모든 예약에서 스위트가 자동 확정되는 건 아니에요. 평생 다이아몬드는 또 다른 제도로, 다이아몬드 10년과 함께 누적 1,000박 또는 인정 지출 20만 달러가 필요합니다.
 
+<figure class="travel-figure">
+  <img src="/assets/images/travel/tiers-extra.jpg" alt="호텔 조식 참고 사진. 실제 힐튼 등급별 제공 메뉴가 아닙니다." width="1050" height="699" loading="lazy" decoding="async">
+  <figcaption>호텔 조식 참고 사진. 실제 힐튼 등급별 제공 메뉴가 아닙니다. 사진: <a href="https://www.pexels.com/photo/breakfast-table-setting-in-a-hotel-room-6466281/">cottonbro studio / Pexels</a> · <a href="https://www.pexels.com/license/">Pexels License</a> · 크기 조정</figcaption>
+</figure>
+
 ## 3. 숙박으로 등급을 얻는 법
 
 1. 힐튼 웹·앱 등 약관상 인정되는 경로로 예약하고 예약에 본인 회원번호를 연결하세요. 외부 예약사이트 요금은 등급 혜택과 적격 숙박 적립에서 제외될 수 있어요.
@@ -70,10 +75,16 @@ official_sources: [{"name": "힐튼 등급 개편 공식 안내", "url": "https:
 
 롯데 상품의 이름은 ‘힐튼 아너스 아멕스 **프리미엄**’입니다. **아메리칸 익스프레스 The Platinum Card**의 대상 회원에게 제공되는 힐튼 골드 등록은 별도의 프로그램이에요. ‘플래티넘’이라고 적힌 카드가 전부 해당되는 것은 아니니, 이미 가진 카드의 정확한 상품명과 발급사 등록 가능 여부를 먼저 확인하세요. [아멕스 코리아 혜택 안내](https://www.americanexpress.com/ko-kr/network/benefits/offers/offer011.html)
 
+| 여행에서 자주 쓰는 혜택 | 먼저 볼 등급 |
+| --- | --- |
+| 포인트로 한 호텔에 5박 | 실버. 스탠다드 객실과 전액 포인트 조건 확인 |
+| 조식 또는 식음료 크레딧 | 골드. 브랜드와 지역 조건 확인 |
+| 이그제큐티브 라운지 | 다이아몬드. 해당 호텔의 라운지 운영 여부 확인 |
+
 ## 5. 실제로 쓰는 혜택이 연회비와 맞는지 보세요
 
 골드가 필요한지 판단할 때 객실 업그레이드는 기대치가 아니라 보너스로 두세요. 예를 들어 어차피 조식에 쓸 금액이 2인 합계 4만 원이고, 1년에 혜택이 적용되는 조식을 4회 이용한다면 절약액은 최대 16만 원 정도예요. 이미 조식 포함 요금을 선택했거나 현지에서 조식을 사지 않을 예정이면 이 금액도 줄어듭니다.
 
-[힐튼포숙지도](https://dailyfoodfighter.com/hotel/)에서 가려는 호텔과 포인트 날짜를 먼저 찾아보고, 숙박 전에는 등급 반영·MyWay 설정·라운지 운영 여부를 확인하세요. 다음 힐튼 여행에서 실제로 쓸 혜택은 조식인가요, 5박째 무료인가요, 아니면 라운지인가요?
+숙박 전에는 등급이 반영됐는지, MyWay는 어떻게 설정됐는지, 라운지를 운영하는지 확인하세요. 다음 힐튼 여행에서 실제로 쓸 혜택은 조식인가요, 5박째 무료인가요, 아니면 라운지인가요?
 
 *공식 약관·카드 안내 확인: 2026년 12월 16일. 호텔별 적용 범위와 카드 행사 대상은 최종 예약·신청 화면을 확인하세요.*
