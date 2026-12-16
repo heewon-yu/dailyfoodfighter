@@ -178,3 +178,24 @@ function tag(response, state, clientCache) {
     return response;
   }
 }
+
+/** Independent public calendar entries; keep the normal aggregate cache as the fast path. */
+export function scopeRowCache(request) {
+  if (cacheBypass(request) || !edgeCache()) return null;
+  const key = (scope, revision) => cacheKeyUrl(request, 'calendar-rows-v1', revision, { scope });
+  return {
+    async read(scope, revision) {
+      const hit = await edgeMatch(key(scope, revision));
+      if (!hit) return null;
+      try {
+        const rows = JSON.parse(hit.body);
+        return Array.isArray(rows) ? rows : null;
+      } catch {
+        return null;
+      }
+    },
+    write(scope, revision, rows) {
+      return edgePut(key(scope, revision), JSON.stringify(rows), 300);
+    }
+  };
+}

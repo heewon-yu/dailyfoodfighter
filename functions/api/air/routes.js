@@ -46,7 +46,7 @@
  * 스키마는 같은 폴더의 schema.sql 참고.
  */
 
-import { withEdgeCache } from '../../_lib/air-cache.js';
+import { scopeRowCache, withEdgeCache } from '../../_lib/air-cache.js';
 import { authorizeBearer } from '../../_shared/auth.js';
 import { json } from '../../_shared/http.js';
 import { iata, isoMonth } from '../../_shared/validation.js';
@@ -344,6 +344,86 @@ function parseScopes(raw) {
   return { list };
 }
 
+
+const calendarScopeKey = ({ origin, destination, month }) => `${origin}-${destination}-${month}`;
+
+function calendarScopeFilter(scopes) {
+  return {
+    clause: scopes.map(() => '(origin = ? AND destination = ? AND month = ?)').join(' OR '),
+    args: scopes.flatMap(({ origin, destination, month }) => [origin, destination, month])
+  };
+}
+
+async function readScopeRows(db, scopes) {
+  const { clause, args } = calendarScopeFilter(scopes);
+  const { results } = await db.prepare(
+    `SELECT * FROM air_award_dates
+      WHERE ${clause}
+      ORDER BY month ASC, origin ASC, destination ASC, departure_date ASC, cabin ASC
+      LIMIT ?`
+  ).bind(...args, SCOPES_ROW_LIMIT).all();
+  return results || [];
+}
+
+async function inBatches(items, fn) {
+  // Keep concurrent edge operations under the Workers connection limit.
+  for (let i = 0; i < items.length; i += 5) await Promise.all(items.slice(i, i + 5).map(fn));
+}
+
+async function readCachedScopeRows(request, db, scopes) {
+  const unique = [...new Map(scopes.map(scope => [calendarScopeKey(scope), scope])).values()];
+  const cache = unique.length <= 25 ? scopeRowCache(request) : null;
+  if (!cache) return null;
+
+  const { clause, args } = calendarScopeFilter(unique);
+  let metadata;
+  try {
+    const { results } = await db.prepare(
+      `SELECT origin, destination, month, MAX(id) AS revision,
+              MAX(CASE WHEN program = ? AND actor LIKE ? THEN collected_at END) AS checked_at
+         FROM air_ingest_runs WHERE ${clause}
+        GROUP BY origin, destination, month`
+    ).bind(PROGRAM_DEFAULT, `${COMPLETE_SCOPE_ACTOR_PREFIX}%`, ...args).all();
+    metadata = new Map((results || []).map(row => [calendarScopeKey(row), row]));
+  } catch {
+    return null; // Keep the original route when metadata is unavailable.
+  }
+
+  const byScope = new Map();
+  await inBatches(unique, async scope => {
+    const key = calendarScopeKey(scope);
+    const revision = metadata.get(key)?.revision;
+    if (!Number.isSafeInteger(revision) || revision < 1) return;
+    const rows = await cache.read(key, revision);
+    if (rows !== null) byScope.set(key, rows);
+  });
+
+  const misses = unique.filter(scope => !byScope.has(calendarScopeKey(scope)));
+  if (misses.length) {
+    const fresh = await readScopeRows(db, misses);
+    if (fresh.length >= SCOPES_ROW_LIMIT) return null; // Never store a truncated calendar.
+    const groups = new Map(misses.map(scope => [calendarScopeKey(scope), []]));
+    for (const row of fresh) groups.get(calendarScopeKey(row)).push(row);
+    for (const [key, rows] of groups) byScope.set(key, rows);
+    // At most 25 matches + 20 puts, leaving room for the aggregate cache and D1 calls.
+    const writes = [...groups].filter(([key]) => Number.isSafeInteger(metadata.get(key)?.revision)).slice(0, 20);
+    await inBatches(writes, ([key, rows]) => cache.write(key, metadata.get(key).revision, rows));
+  }
+
+  const fields = ['month', 'origin', 'destination', 'departure_date', 'cabin'];
+  const rows = [...byScope.values()].flat().sort((a, b) => {
+    for (const field of fields) {
+      if (a[field] < b[field]) return -1;
+      if (a[field] > b[field]) return 1;
+    }
+    return 0;
+  }).slice(0, SCOPES_ROW_LIMIT);
+  return {
+    rows,
+    checks: new Map([...metadata].map(([key, row]) => [key, row.checked_at]))
+  };
+}
+
 function scopedGet(request, env, raw) {
   const parsed = parseScopes(raw);
   if (parsed.error) return json({ ok: false, error: 'invalid_scopes', value: parsed.value }, 400);
@@ -354,28 +434,16 @@ function scopedGet(request, env, raw) {
   const db = env.AIR_DB;
   if (!db) return json({ ok: false, error: 'database_unavailable' }, 503);
 
-  const clause = scopes.map(() => '(origin = ? AND destination = ? AND month = ?)').join(' OR ');
-  const args = [];
-  for (const scope of scopes) args.push(scope.origin, scope.destination, scope.month);
-
   return withEdgeCache(request, env, {
     name: 'routes-scopes',
     ttl: 300,
     params: { scopes: scopes.map(scope => `${scope.origin}-${scope.destination}-${scope.month}`).join(',') },
     produce: async () => {
       try {
-        const { results } = await db
-          .prepare(
-            `SELECT * FROM air_award_dates
-              WHERE ${clause}
-              ORDER BY month ASC, origin ASC, destination ASC, departure_date ASC, cabin ASC
-              LIMIT ?`
-          )
-          .bind(...args, SCOPES_ROW_LIMIT)
-          .all();
-
-        const checks = await latestCompleteChecks(db, scopes);
-        const items = (results || []).map(row => rowToItem(
+        const cached = await readCachedScopeRows(request, db, scopes);
+        const rows = cached ? cached.rows : await readScopeRows(db, scopes);
+        const checks = cached ? cached.checks : await latestCompleteChecks(db, scopes);
+        const items = rows.map(row => rowToItem(
           row,
           checks.get(`${row.origin}-${row.destination}-${row.month}`) || null
         ));
