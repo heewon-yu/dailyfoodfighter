@@ -27,12 +27,6 @@
       {% assign alternate_path = '/en' | append: canonical_path %}
       {% assign alternate_lang = 'en' %}
     {% endif %}
-    {% case canonical_path %}
-      {% when '/blog/' %}{% assign alternate_path = '/en/' %}{% assign alternate_lang = 'en' %}
-      {% when '/en/' %}{% assign alternate_path = '/blog/' %}{% assign alternate_lang = 'ko' %}
-      {% when '/category/ingredients/' %}{% assign alternate_path = '/en/category/ingredients/' %}
-      {% when '/en/category/ingredients/' %}{% assign alternate_path = '/category/ingredients/' %}
-    {% endcase %}
     {% if alternate_path %}
       {% if page.layout == 'post' %}
         {% assign alternate_page = site.posts | where: 'url', alternate_path | first %}
@@ -111,7 +105,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": {% if page.layout == 'post' %}"BlogPosting"{% elsif canonical_path == '/' or canonical_path == '/en/' %}"WebSite"{% else %}"WebPage"{% endif %},
+    "@type": {% if page.layout == 'post' %}"BlogPosting"{% elsif canonical_path == '/' %}"WebSite"{% else %}"WebPage"{% endif %},
     "name": {% if page.portal_editorial %}{{ page.site_name | default: page.title | jsonify }}{% else %}{{ page.title | default: site.title | jsonify }}{% endif %},
     {% if page.alt_name %}"alternateName": "{{ page.alt_name | escape }}",{% endif %}
     "headline": {{ page.title | default: site.title | jsonify }},
@@ -130,15 +124,7 @@
     "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
     "inLanguage": "{% if page.lang %}{{ page.lang }}{% else %}ko{% endif %}",
     "isAccessibleForFree": true,
-    {% if page.nutrition %}
-    "about": {
-      "@type": "NutritionInformation",
-      "@id": "{{ page.url | absolute_url }}#nutrition",
-      {% for n in page.nutrition %}"{{ n[0] }}": {{ n[1] | jsonify }}{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    },
-    {% endif %}
-    "genre": "Nutrition Science & Food Chemistry",
+    "genre": "Reference & Utility Calculators",
     "author": {
       "@type": "Organization",
       "@id": "https://dailyfoodfighter.com/#organization",
@@ -170,14 +156,12 @@
   <!-- BreadcrumbList: 검색 결과 경로 표시 + 크롤러 계층 구조 인식 -->
   {% if page.lang == 'en' %}
     {% assign crumb_home_name = 'Home' %}
-    {% assign crumb_home_path = '/en/' %}
+    {% assign crumb_home_path = '/' %}
   {% else %}
     {% assign crumb_home_name = '홈' %}
     {% assign crumb_home_path = '/' %}
   {% endif %}
-  {% capture crumb_cat_path %}{% include seo-category-path.html category=page.category lang=page.lang %}{% endcapture %}
-  {% assign crumb_cat_path = crumb_cat_path | strip %}
-  {% if page.lang == 'en' %}{% assign crumb_cat_label = 'Food Guide · ' | append: page.category %}{% else %}{% assign crumb_cat_label = '식재료 백과 · ' | append: page.category %}{% endif %}
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -188,16 +172,10 @@
         "position": 1,
         "name": {{ crumb_home_name | jsonify }},
         "item": {{ crumb_home_path | absolute_url | jsonify }}
-      }{% if crumb_cat_path != '' %},
+      },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": {{ crumb_cat_label | jsonify }},
-        "item": {{ crumb_cat_path | absolute_url | uri_escape | jsonify }}
-      }{% endif %},
-      {
-        "@type": "ListItem",
-        "position": {% if crumb_cat_path != '' %}3{% else %}2{% endif %},
         "name": {{ page.title | jsonify }},
         "item": {{ page.url | absolute_url | jsonify }}
       }

@@ -1,0 +1,132 @@
+name: SEO validation and IndexNow submission
+
+on:
+  pull_request:
+    paths:
+      - 'blog/**'
+      - '_config.yml'
+      - '_layouts/**'
+      - '_includes/seo-*.html'
+      - '_plugins/**'
+      - 'feed*.xml'
+      - 'scripts/check_seo_assets.py'
+      - 'scripts/check_sitemap_coverage.py'
+      - 'scripts/check_internal_links.py'
+      - 'assets/css/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'llms.txt'
+      - 'scripts/ping-indexnow.sh'
+      - '.github/workflows/search-indexing.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'blog/**'
+      - '_config.yml'
+      - '_layouts/**'
+      - '_includes/seo-*.html'
+      - '_plugins/**'
+      - 'feed*.xml'
+      - 'scripts/check_seo_assets.py'
+      - 'scripts/check_sitemap_coverage.py'
+      - 'scripts/check_internal_links.py'
+      - 'assets/css/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'llms.txt'
+      - 'scripts/ping-indexnow.sh'
+      - '.github/workflows/search-indexing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: search-indexing-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build and validate search files
+        run: |
+          sudo gem install jekyll -v '~> 4.3' --no-document
+          jekyll build
+          bash -n scripts/ping-indexnow.sh
+          python3 scripts/check_seo_assets.py _site
+          python3 scripts/check_sitemap_coverage.py _site
+          python3 scripts/check_internal_links.py _site
+          python3 - <<'PY'
+          import json
+          import re
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canonical = []
+                  self.robots = None
+              def handle_starttag(self, tag, attributes):
+                  a = dict(attributes)
+                  if tag == 'link' and a.get('rel') == 'canonical':
+                      self.canonical.append(a['href'])
+                  if tag == 'meta' and (a.get('name') or '').lower() == 'robots':
+                      self.robots = a.get('content')
+
+          # 1) 모든 공개 HTML 페이지: canonical 정확히 1개 + JSON-LD 문법 통과
+          checked = 0
+          for path in sorted(Path('_site').rglob('*.html')):
+              rel = path.relative_to('_site').as_posix()
+              if rel.startswith(('assets/', 'apps/', 'docs/')) or rel == '404.html' or rel.startswith('offline'):
+                  continue
+              if re.match(r'^(google|naver)[0-9a-f]{8,}\.html$', rel):
+                  continue
+              html = path.read_text(encoding='utf-8', errors='replace')
+              page = Page()
+              page.feed(html)
+              if page.robots and 'noindex' in page.robots:
+                  continue
+              assert len(page.canonical) == 1, (rel, page.canonical)
+              assert page.canonical[0].startswith('https://dailyfoodfighter.com/'), (rel, page.canonical)
+              for block in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', html, re.S):
+                  json.loads(block)
+              checked += 1
+          assert checked > 100, checked
+
+          # 2) 사이트맵: 중복 없음·ASCII(URI 인코딩)·실체 있는 URL
+          root = ET.parse('_site/sitemap.xml').getroot()
+          locs = [loc.text for loc in root.findall('./{*}url/{*}loc')]
+          assert len(locs) == len(set(locs)), 'duplicate sitemap URL'
+          assert all(loc.isascii() for loc in locs), 'Sitemap URLs must be URI-encoded'
+          for loc in locs:
+              rel = loc.removeprefix('https://dailyfoodfighter.com').lstrip('/')
+              candidates = [Path('_site', rel, 'index.html'), Path('_site', rel), Path('_site', rel + '.html')]
+              assert any(c.is_file() for c in candidates), loc
+
+          # 3) robots.txt: AI 검색 크롤러 허용 토큰과 사이트맵 안내
+          robots = Path('_site/robots.txt').read_text()
+          assert 'User-agent: OAI-SearchBot' in robots and 'User-agent: Claude-SearchBot' in robots
+          assert 'Sitemap: https://dailyfoodfighter.com/sitemap.xml' in robots
+          # 4) 여행 가이드 자리(/blog/)가 비어 있지 않은지
+          assert Path('_site/blog/index.html').is_file()
+          print(f'validated {checked} pages, {len(locs)} sitemap URLs')
+          PY
+
+      - name: Submit the validated sitemap to IndexNow
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          # Cloudflare Pages deploys in parallel with this workflow.
+          sleep 30
+          for attempt in 1 2 3; do
+            if bash scripts/ping-indexnow.sh --sitemap-file _site/sitemap.xml; then
+              exit 0
+            else
+              result=$?
+              if [ "$result" -eq 3 ]; then exit "$result"; fi
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep 30; fi
+          done
+          exit 1

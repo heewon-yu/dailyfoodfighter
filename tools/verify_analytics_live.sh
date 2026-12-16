@@ -2,15 +2,11 @@
 # 실서버 전수 검증: 네이버 애널리틱스 + GA4 블록이 각 1회, 도메인 가드 포함
 URLS=(
 "/"
-"/en/"
 "/blog/"
-"/posts/lemon-nutrition-benefits/"
-"/en/posts/lemon-nutrition-benefits/"
 "/about/"
 "/privacy/"
 "/contact/"
 "/editorial-policy/"
-"/nutrition-calculator/"
 "/air/"
 "/air/calendar/"
 "/air/first/"
@@ -44,8 +40,6 @@ URLS=(
 "/benefits/"
 "/benefits/privacy/"
 "/benefits/business-funding/"
-"/category/ingredients/"
-"/tags/"
 )
 printf "%-36s %3s %3s %3s %3s %s\n" "URL" "WCS" "GJ" "CFG" "GRD" "verdict"
 fail=0
