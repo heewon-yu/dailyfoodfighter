@@ -1,90 +1,50 @@
 ---
-layout: default
-title: "영양학 블로그 | 식재료 영양성분과 건강한 식생활"
-description: "식재료별 영양성분과 고르는 법, 손질·보관, 조리법을 실제 조리 경험과 공식 성분표 출처로 정리한 영양학 블로그입니다. 100g 기준 수치와 비교 표를 확인하세요."
+layout: travel-guide
+title: "여행 가이드 | 대한항공 마일리지와 힐튼 포인트 실전 사용법"
+description: "대한항공 보너스 좌석과 일등석 달력, 힐튼 포인트 숙박과 무료 숙박권을 실제 예약 전에 비교하는 방법을 읽어보세요."
 lang: ko
+no_hreflang: true
+travel_guide: true
 permalink: /blog/
 ---
-
-<div class="blog-home">
-  <header class="blog-home__intro">
-    <p class="blog-home__eyebrow">DAILYFOODFIGHTER · FOOD & NUTRITION</p>
-    <h1>영양학 블로그</h1>
-    <p>식재료의 영양성분과 건강한 식생활을 살펴봅니다. 수치의 기준과 출처를 확인하고, 조리와 보관에 바로 활용할 수 있는 정보를 전합니다.</p>
-    <p><a href="/en/" lang="en">Read the English food and nutrition blog →</a></p>
-  </header>
-
-  {% include ingredient-search.html %}
-
-  <nav class="blog-home__categories" aria-label="식재료 주제">
-    <a href="/category/ingredients/">식재료 백과</a>
-    <a href="/tags/">태그로 찾기</a>
-    <a href="/nutrition-calculator/">식재료 영양 계산</a>
+<section class="travel-hero" aria-labelledby="guide-title">
+  <p class="travel-kicker" lang="en">EVERYDAY.ZIP / TRAVEL GUIDE</p>
+  <h1 id="guide-title">여행 가이드</h1>
+  <p>마일리지는 어느 날 쓰면 좋을까요? 호텔은 포인트와 현금 중 어느 쪽이 나을까요?<br class="travel-desktop"> 바쁜 예약 화면에 들어가기 전, 우리 도구로 후보를 좁히는 방법을 정리했어요.</p>
+  <nav class="travel-jump" aria-label="가이드 분류">
+    <a href="#air-guides"><span aria-hidden="true">✈</span> 항공 가이드</a>
+    <a href="#hotel-guides"><span aria-hidden="true">◇</span> 호텔 가이드</a>
   </nav>
-
-  {% assign pinned_posts = site.posts | where: "lang", "ko" | where: "pinned", true | sort: "pin_order" %}
-  {% if pinned_posts.size > 0 %}
-  <section class="pinned-section">
-    <h2 class="pinned-heading">📌 핵심 영양·비교 가이드</h2>
-    <p class="pinned-sub">자주 찾는 영양 주제와 식재료 비교를 모았습니다.</p>
-    <div class="pinned-grid">
-      {% for post in pinned_posts %}
-      <a href="{{ post.url | relative_url }}" class="pinned-card" data-search="{{ post.tags | join: ' ' | escape }}">
-        <span class="pinned-thumb-wrap"><img class="pinned-thumb" src="{{ post.image | default: '/assets/images/dailyfoodfighter-logo.png' | relative_url }}" alt="" loading="lazy" width="72" height="72"></span>
-        <span class="pinned-card-body">
-          <span class="pinned-badge">📌 TOP {{ post.pin_order }}</span>
-          <span class="pinned-card-title">{{ post.title | escape }}</span>
-          <span class="pinned-card-excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 120 | escape }}</span>
-        </span>
-      </a>
+</section>
+{% assign groups = "air,hotel" | split: "," %}
+{% for group in groups %}
+  {% assign guides = site.pages | where: "travel_group", group | sort: "travel_order" %}
+  {% if guides.size > 0 %}
+  <section class="travel-group" id="{{ group }}-guides" aria-labelledby="{{ group }}-heading">
+    <div class="travel-section-head">
+      <div>
+        {% if group == "air" %}
+        <p class="travel-kicker" lang="en">01 / IN THE AIR</p><h2 id="{{ group }}-heading">항공</h2>
+        <p>보너스 좌석을 찾고, 마일과 현금을 비교해요.</p>
+        {% else %}
+        <p class="travel-kicker" lang="en">02 / CHECK IN</p><h2 id="{{ group }}-heading">호텔</h2>
+        <p>포인트와 숙박권으로 예약할 날짜를 골라요.</p>
+        {% endif %}
+      </div>
+      {% if group == "air" %}<a href="/air/" class="travel-text-link">마일지도 열기 ↗</a>{% else %}<a href="/hotel/" class="travel-text-link">호텔지도 열기 ↗</a>{% endif %}
+    </div>
+    <div class="travel-grid">
+      {% for guide in guides %}
+      <article class="travel-card travel-card--{{ group }}">
+        <a href="{{ guide.url | relative_url }}">
+          <p class="travel-card-meta"><span>{% if group == "air" %}항공{% else %}호텔{% endif %} {{ guide.travel_order | prepend: '0' }}</span><span aria-hidden="true">↗</span></p>
+          <h3>{{ guide.title | escape }}</h3>
+          <p>{{ guide.description | escape }}</p>
+          <time datetime="{{ guide.reviewed_at | date: '%Y-%m-%d' }}">{{ guide.reviewed_at | date: '%Y.%m.%d' }} 확인</time>
+        </a>
+      </article>
       {% endfor %}
     </div>
   </section>
   {% endif %}
-
-  <section aria-labelledby="all-posts-title">
-    <h2 id="all-posts-title" class="blog-home__list-title">전체 글</h2>
-    <div class="post-list">
-      {% assign ko_posts = site.posts | where: "lang", "ko" %}
-      {% for post in ko_posts %}{% unless post.pinned %}
-      <a href="{{ post.url | relative_url }}" class="post-card" data-search="{{ post.tags | join: ' ' | escape }}">
-        <div class="post-card-footer" style="margin-bottom: 8px;">
-          <span style="color: #1e3c68; font-weight: 600;">{{ post.category | escape }}</span>
-          <span>·</span>
-          <span>{{ post.date | date: "%Y년 %m월 %d일" }}</span>
-        </div>
-        <h3 class="post-card-title">{{ post.title | escape }}</h3>
-        <p class="post-card-excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p>
-      </a>
-      {% endunless %}{% endfor %}
-    </div>
-  </section>
-
-  {% include tool-links.html variant="page" lang="ko" %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://dailyfoodfighter.com/blog/#faq","mainEntity":[{"@type":"Question","name":"어떤 글을 읽을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"식재료별 영양성분, 고르는 법, 손질·보관과 조리법을 소개합니다."}},{"@type":"Question","name":"영양성분 수치는 어디에서 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"식약처 식품영양성분 DB, 농촌진흥청 국가표준식품성분표 등 글에 표시한 자료를 참고합니다."}},{"@type":"Question","name":"영어로도 읽을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"영문 블로그나 각 글 상단의 English 링크를 이용하세요."}},{"@type":"Question","name":"식재료 영양을 계산할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"식재료 영양 계산기에 재료와 무게를 넣으면 열량과 주요 영양소를 확인할 수 있습니다."}}]}</script>
-<link rel="stylesheet" href="/assets/css/faq-disclosure-v2.css">
-<style>
-/* 서비스 FAQ — 2026-11-29 SEO 보강(페이지 팔레트의 --svc-accent만 페이지별로 바꿔 씀) */
-.svc-faq{--faq-width:var(--layout-width,1100px);--faq-edge:24px;--faq-edge-mobile:16px;--faq-radius:var(--radius,14px);--svc-line:var(--border,#e5e7eb);--svc-card:var(--bg-card,#fff);--svc-ink:var(--text,#18181b);--svc-accent:var(--primary,#047857);--faq-size:1rem;--faq-pad:15px 20px;--faq-shadow:none;--svc-muted:#6b7280;--svc-body:#3f3f46;max-width:var(--faq-width);margin:36px auto 0;padding:0 var(--faq-edge);color:var(--svc-ink,#202c36);line-height:1.7;font-size:15px}
-.svc-faq *{box-sizing:border-box}
-.svc-faq__inner{border-top:1px solid var(--svc-line,#e2e8f0);padding-top:26px}
-.svc-faq h2{font-size:1.32rem;line-height:1.35;margin:0 0 6px;color:var(--svc-ink,#202c36);letter-spacing:-.01em}
-.svc-faq__lead{margin:0 0 16px;font-size:.92rem;color:var(--svc-muted,#64748b)}
-.svc-faq__list{display:grid;gap:10px}
-.svc-faq__related{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
-.svc-faq__related a{color:var(--svc-accent,#0f766e);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-</style>
-<section class="svc-faq" id="svc-faq" aria-labelledby="svc-faq-title">
-  <div class="svc-faq__inner">
-    <h2 id="svc-faq-title">자주 묻는 질문</h2>
-    <div class="svc-faq__list">
-      <details class="svc-faq__item"><summary>어떤 글을 읽을 수 있나요?</summary><p>식재료별 영양성분, 고르는 법, 손질·보관과 조리법을 소개합니다.</p></details>
-      <details class="svc-faq__item"><summary>영양성분 수치는 어디에서 가져오나요?</summary><p>식약처 식품영양성분 DB, 농촌진흥청 국가표준식품성분표 등 글에 표시한 자료를 참고합니다.</p></details>
-      <details class="svc-faq__item"><summary>영어로도 읽을 수 있나요?</summary><p><a href="/en/">영문 블로그</a>나 각 글 상단의 English 링크를 이용하세요.</p></details>
-      <details class="svc-faq__item"><summary>식재료 영양을 계산할 수 있나요?</summary><p><a href="/nutrition-calculator/">식재료 영양 계산기</a>에 재료와 무게를 넣으면 열량과 주요 영양소를 확인할 수 있습니다.</p></details>
-    </div>
-    <nav class="svc-faq__related" aria-label="관련 서비스"><a href="/cal/">생활 계산기 12종</a><a href="/nutrition-calculator/">식재료 영양 계산</a><a href="/map/">맛집·숙소 지도</a></nav>
-  </div>
-</section>
-
-</div>
+{% endfor %}
