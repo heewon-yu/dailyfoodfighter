@@ -83,6 +83,8 @@
 
 ## 국제브랜드 등급 혜택 (`/card/network-benefits/`, 2026-12-09)
 
+- 2026-12-16 혜택 안내 갱신: [Mastercard 공식 안내장](https://www.mastercard.com/content/dam/mccom/ap/shared-regional-assets/Premium-Mastercard-Services-9-Nov-2026.pdf) 기준 Trip.com 호텔 15%·미화 100달러 한도, 전용 경로·USD 결제, 항공 3%·액티비티 5%, 12월 31일 또는 예산 소진 시 종료. 카드 목록의 기존 확인일과 종수는 유지한다.
+
 Visa Infinite · AMEX Platinum · Mastercard World의 브랜드 공통 혜택과 해당 등급 신용카드 목록을 분리한다. 페이지는 `card/network-benefits/index.html`, 진입 링크는 `card/index.html`의 14개 주제에 있다. 기존 카드지도 CSS와 `CollectionPage`, `BreadcrumbList`, `ItemList`, `FAQPage`를 유지한다.
 
 - **브랜드 공통표:** 카드사 전용 프로모션, 카드별 전월실적·발렛 횟수·바우처 금액은 수록하지 않는다. 아멕스 발급사 선택 서비스는 표·각주·FAQ에 “카드사가 제공하기로 한 경우에만”을 표시한다. 선택 서비스를 일반 플래티넘의 공통 혜택으로 표시하지 않는다.
