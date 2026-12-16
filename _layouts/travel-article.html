@@ -1,0 +1,25 @@
+---
+layout: travel-guide
+---
+<article class="travel-article travel-article--{{ page.travel_group }}">
+  {% assign section_title = "호텔" %}{% if page.travel_group == "air" %}{% assign section_title = "항공" %}{% endif %}
+  <nav class="travel-crumb" aria-label="현재 위치"><a href="/blog/" lang="en">Everyday Travel</a><span aria-hidden="true">/</span><a href="/blog/#{{ page.travel_group }}-guides">{{ section_title }}</a></nav>
+  <header class="travel-article-head">
+    <p class="travel-kicker">{{ section_title }} 가이드</p>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="travel-learn"><h2>이 글에서 해결할 것</h2><p>{{ page.description | escape }}</p></div>
+    <a class="travel-cta" href="{{ page.tool_url | relative_url }}">{{ page.tool_label | escape }} <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="travel-prose">{{ content }}</div>
+  <section class="travel-sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">공식 출처</h2>
+    <p>최종 확인 <time datetime="{{ page.reviewed_at | date: '%Y-%m-%d' }}">{{ page.reviewed_at | date: '%Y.%m.%d' }}</time></p>
+    <ul>{% for source in page.official_sources %}<li><a href="{{ source.url | escape }}">{{ source.name | escape }}</a></li>{% endfor %}</ul>
+  </section>
+  <section class="travel-related" aria-labelledby="related-title">
+    <h2 id="related-title">같이 읽으면 좋은 가이드</h2>
+    <ul>{% assign related = site.pages | where: "travel_group", page.travel_group | sort: "travel_order" %}
+      {% for guide in related %}{% unless guide.url == page.url %}<li><a href="{{ guide.url | relative_url }}">{{ guide.title | escape }} <span aria-hidden="true">→</span></a></li>{% endunless %}{% endfor %}
+    </ul>
+  </section>
+</article>

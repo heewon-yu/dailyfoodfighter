@@ -45,3 +45,12 @@
 .travel-shell a.travel-footer-home:focus-visible{outline:2px solid #50435a;outline-offset:3px}
 #site-info-main .guide-page__meta{color:#dedde0}
 #site-info-main .guide-page__meta span + span::before{content:none}
+
+/* Guide photos and comparison tables stay inside the reading column. */
+.travel-prose img{display:block;width:100%;height:auto;margin:22px 0 10px;border-radius:12px}
+.travel-prose em{color:var(--guide-muted)}
+.travel-prose table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.9rem;line-height:1.55}
+.travel-prose th,.travel-prose td{vertical-align:top;padding:8px 9px;border:1px solid var(--line)}
+.travel-prose th{background:var(--guide-air);color:var(--guide-air-ink);text-align:left}
+.travel-article--hotel .travel-prose th{background:var(--guide-stay);color:var(--guide-stay-ink)}
+@media(max-width:520px){.travel-prose th,.travel-prose td{padding:6px 5px}}
