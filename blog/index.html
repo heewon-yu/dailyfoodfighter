@@ -7,44 +7,36 @@ no_hreflang: true
 travel_guide: true
 permalink: /blog/
 ---
-{% assign groups = "air,hotel" | split: "," %}
+{% assign groups = site.data.travel_groups %}
 <section class="travel-hero" aria-labelledby="guide-title">
   <div class="travel-hero-copy">
     <h1 id="guide-title" lang="en">Everyday Travel</h1>
     <p>여행을 준비하고 다니며 얻은 팁을 나눠요. 항공 마일리지를 알뜰하게 쓰는 법부터 내게 맞는 호텔을 고르고 포인트로 예약하는 법까지 정리했어요.</p>
   </div>
-  {% assign all_guides = site.pages | where_exp: "guide", "guide.travel_group" %}
-  {% if all_guides.size > 0 %}
   <nav class="travel-jump" aria-label="글 모음 바로가기">
-    {% for group in groups %}
+    {% for category in groups %}
+    {% assign group = category.key %}
     {% assign group_guides = site.pages | where: "travel_group", group %}
-    {% if group_guides.size > 0 %}
-    <a class="travel-jump--{{ group }}" href="#{{ group }}-guides">{% if group == "air" %}항공{% else %}호텔{% endif %} 글 모음</a>
+    {% if group_guides.size > 0 or category.show_when_empty %}
+    <a class="travel-jump--{{ group }}" href="#{{ group }}-guides">{{ category.name | escape }} 글 모음</a>
     {% endif %}
     {% endfor %}
   </nav>
-  {% endif %}
 </section>
-{% for group in groups %}
+{% for category in groups %}
+  {% assign group = category.key %}
   {% assign guides = site.pages | where: "travel_group", group | sort: "travel_order" %}
-  {% if guides.size > 0 %}
+  {% if guides.size > 0 or category.show_when_empty %}
   <section class="travel-group" id="{{ group }}-guides" aria-labelledby="{{ group }}-heading">
     <div class="travel-section-head">
-      <div>
-        {% if group == "air" %}
-        <h2 id="{{ group }}-heading">항공</h2>
-        <p>보너스 좌석을 찾고, 마일과 현금을 비교해요.</p>
-        {% else %}
-        <h2 id="{{ group }}-heading">호텔</h2>
-        <p>포인트와 숙박권으로 예약할 날짜를 골라요.</p>
-        {% endif %}
-      </div>
+      <h2 id="{{ group }}-heading">{{ category.name | escape }}</h2>
     </div>
+    {% if guides.size > 0 %}
     <div class="travel-grid">
       {% for guide in guides %}
       <article class="travel-card travel-card--{{ group }}">
         <a href="{{ guide.url | relative_url }}">
-          <p class="travel-card-meta"><span>{% if group == "air" %}항공{% else %}호텔{% endif %}</span><span class="travel-card-read">읽기</span></p>
+          <p class="travel-card-meta"><span>{{ category.name | escape }}</span><span class="travel-card-read">읽기</span></p>
           <h3>{{ guide.title | escape }}</h3>
           <p>{{ guide.description | escape }}</p>
           <time datetime="{{ guide.reviewed_at | date: '%Y-%m-%d' }}">{{ guide.reviewed_at | date: '%Y.%m.%d' }} 확인</time>
@@ -52,6 +44,9 @@ permalink: /blog/
       </article>
       {% endfor %}
     </div>
+    {% else %}
+    <p class="travel-empty">아직 올라온 여행 TIP이 없어요.</p>
+    {% endif %}
   </section>
   {% endif %}
 {% endfor %}

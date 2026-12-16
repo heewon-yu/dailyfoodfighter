@@ -2,7 +2,8 @@
 layout: travel-guide
 ---
 <article class="travel-article travel-article--{{ page.travel_group }}">
-  {% assign section_title = "호텔" %}{% if page.travel_group == "air" %}{% assign section_title = "항공" %}{% endif %}
+  {% assign category = site.data.travel_groups | where: "key", page.travel_group | first %}
+  {% assign section_title = category.name | default: "여행" %}
   <nav class="travel-crumb" aria-label="현재 위치"><a href="/blog/" lang="en">Everyday Travel</a><span aria-hidden="true">/</span><a href="/blog/#{{ page.travel_group }}-guides">{{ section_title }}</a></nav>
   <header class="travel-article-head">
     <p class="travel-kicker">{{ section_title }} 가이드</p>
