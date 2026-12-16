@@ -105,6 +105,7 @@ def main() -> int:
                         "finishedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
                         "result": delivery, "date": day, "commit": result["commit"],
                         "deploymentStatus": DEPLOYMENT_PENDING, "pulled": pulled,
+                        "cashCoverage": payload["meta"]["cashCoverage"],
                     })
                     return 0
                 atomic_copy(observed_tmp, DATA / "observed_locations.json")

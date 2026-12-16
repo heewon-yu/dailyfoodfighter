@@ -8,7 +8,7 @@ from pathlib import Path
 
 from hotel_locations_common import (
     TRACKED_OUTPUTS, UpdateError, atomic_write_json, changed_paths,
-    ensure_clean_main, load_json, run, validate_app_data, validate_observation,
+    ensure_clean_main, load_json, preserve_previous_cash, run, validate_app_data, validate_observation,
 )
 
 
@@ -114,7 +114,10 @@ def publish_saved_snapshot(runtime: Path, day: str, python: str, no_push: bool) 
         current_at = observation_time(current)
         if current_at > collected_at:
             raise UpdateError("원격 main에 더 최신 관측값이 있어 덮어쓰지 않음")
+        payload = preserve_previous_cash(payload, current)
         if current_at == collected_at:
+            # Older snapshots predate the diagnostic-only coverage metadata.
+            current.setdefault('meta', {}).setdefault('cashCoverage', payload['meta']['cashCoverage'])
             if current != payload:
                 raise UpdateError("수집시각은 같지만 원격 관측 내용이 달라 덮어쓰지 않음")
             # Main already contains this exact source. Still allow repair of a

@@ -126,7 +126,7 @@ def main():
             cash_amount = o.get("cashAmount")
             cash_cur = o.get("cashCurrency")
             cash_krw = int(round(cash_amount * FX[cash_cur])) if cash_amount and cash_cur in FX else None
-            vpp = round(cash_krw / points, 2) if cash_krw and points else None
+            vpp = round(cash_krw / points, 2) if cash_krw and points and not o.get('cashCarriedForward') else None
         else:
             rt = "UNOBSERVED"
             points = None
@@ -160,6 +160,7 @@ def main():
             "cashKrw": cash_krw,
             "valuePerPoint": vpp,
             "cashObservedAt": (o or {}).get("cashObservedAt"),
+            **({"cashCarriedForward": True} if (o or {}).get("cashCarriedForward") else {}),
             "observedAt": (o.get("observedAt") or DEFAULT_OBS) if o else None,
             "observedAtLabel": (o.get("observedAtLabel") or DEFAULT_OBS_LABEL) if o else None,
             "excluded": code in EXCLUDED,

@@ -155,12 +155,22 @@ def main() -> int:
         for r in no_cash["records"]:
             r.pop("cashAmount", None)
         dump(path, no_cash)
-        expect_error("현금가 전면 미판독 중단", lambda: daily.validate_observation(path, expected))
+        assert daily.validate_observation(path, expected)["meta"]["cashCoverage"] == {"read": 0, "eligible": 2, "belowTarget": True}
 
         half_cash = json.loads(json.dumps(good))
         half_cash["records"][1].pop("cashAmount", None)
         dump(path, half_cash)
-        expect_error("현금가 판독률 저조 중단", lambda: daily.validate_observation(path, expected))
+        validated = daily.validate_observation(path, expected)
+        assert validated["meta"]["cashCoverage"] == {"read": 1, "eligible": 2, "belowTarget": True}
+        from hotel_locations_common import preserve_previous_cash
+        previous = json.loads(json.dumps(good))
+        previous["records"][1].update(observedAt="2026-11-27T08:30:00+09:00", cashCurrency="KRW")
+        fresh = preserve_previous_cash(validated, previous)
+        assert not fresh["records"][0].get("cashCarriedForward")
+        assert fresh["records"][1]["cashCarriedForward"] is True
+        assert fresh["records"][1]["cashObservedAt"] == "2026-11-27T08:30:00+09:00"
+        assert fresh["records"][1]["cashAmount"] == previous["records"][1]["cashAmount"]
+        assert fresh == preserve_previous_cash(daily.validate_observation(path, expected), fresh)
 
         collision = daily.find_cash_point_collisions(
             [{"code": "BERWAWA", "points": 80000, "cashAmount": 80000},
