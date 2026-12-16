@@ -14,6 +14,7 @@
 | 반응형 이미지 | `assets/images/responsive/*.webp` (위 이미지의 축소본) | 206 |
 | 자동 발행·템플릿 | `scripts/generate_new_posts.py`, `publish_20261109/11/12.py`, `update_and_publish.py`, `retitle_compact_20261127.py`, `_templates/post-template-{ko,en}.md`, 루트 `ingredients.md` | 9 |
 | 전용 include | `_includes/ingredient-search.html`(블로그 검색), `_includes/seo-category-path.html`(식재료 카테고리 경로) | 2 |
+| 식재료 계산기 | `nutrition-calculator/index.html`, `_includes/nutrition-calculator.html`, `_includes/nutrition-calculator-guide.html` | 3 |
 | 검사 스크립트 | `scripts/check_internal_links.py` 추가(내부 링크 전수 점검) | +1 |
 
 - 이미지 316개는 삭제 전 `_posts` 밖 참조를 전수 확인했습니다. 남아 있던 참조는 함께 삭제한 발행 스크립트뿐이었고, 로고·OG 이미지·서비스 아이콘·`assets/images/editorial-home/`은 그대로 둡니다.
@@ -29,7 +30,7 @@
 - 사이트 문구: `_config.yml`(제목·설명), 홈(`index.html`), `/about/`, `/editorial-policy/`, `/privacy/`, `/contact/`, `404.html`, `llms.txt`, `manifest.webmanifest`(수정 없음 — 영양 언급 없음), `_layouts/default.html`(헤더 메뉴·푸터·구조화 데이터), `README.md`, `.github/copilot-instructions.md`
 - 헤더 메뉴: `쓸모집 · 여행 가이드 · 소개` (구 `전체글 · 식재료 백과 · 태그 · English`)
 - 워크플로: `.github/workflows/search-indexing.yml` — 글 고정 검사(양파/토마토 글, 태그 페이지)를 제거하고 공개 페이지 canonical·JSON-LD·사이트맵 실체 검사로 교체. `_posts/**`·`tags.html` 트리거 삭제, `blog/**` 추가
-- 검사 스크립트: `scripts/check_seo_assets.py` — 글 0편이어도 통과하고, RSS·사이트맵에 `/posts/`·`/en/`·`/tags/`·`/category/` 잔존 시 실패
+- 검사 스크립트: `scripts/check_seo_assets.py` — 옛 영양 글 잔존 검사(`/posts/`·`/en/`·`/tags/`·`/category/` 금지 목록, 글 편수 기대값)를 걷어내고 공개 페이지 CSS 지문 + RSS 2종 검사만 남깁니다. `_seo/verify_calculator_seo_20261130.py`에서는 없어진 계산기 2종 서버 검사를 뺐습니다.
 
 ## 3. 이 브랜치에 넣지 못한 것 — 워크플로 수정
 
@@ -41,7 +42,7 @@
 
 ## 4. 남겨 둔 것
 
-- `/nutrition-calculator/`(55종 식재료 칼로리·단백질 계산기): 글과 독립된 계산 도구라 유지. 계산기 표에서 각 식재료 글(`/posts/…`)로 걸려 있던 링크 116개만 텍스트로 바꿈
+- `/nutrition-calculator/`(55종 식재료 칼로리·단백질 계산기): 1단계에서는 글과 독립된 도구라 남겼으나, 2026-12-16 사용자 지시(`도구도 삭제 그리고 필수검사이런거삭제`)로 페이지·전용 include 2개를 삭제했습니다.
 - `docs/`, `_seo/`의 과거 감사·기획 문서: 공개되지 않는 내부 기록이라 손대지 않음(과거 날짜의 보고서)
 - 티스토리 백패커스·마일지도·힐튼포숙지도 수집기와 그 워크플로: 손대지 않음
 

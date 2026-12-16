@@ -1,6 +1,6 @@
 # DailyFoodFighter (dailyfoodfighter.com) — GitHub Copilot & GPT Codex Master Instructions
 
-**2026-12-16 변경: 식재료 영양학 블로그를 종료했습니다.** 레포지토리에서 `_posts/`(한·영 영양 글 220편), `/en/` 영문 블로그, `/category/`, `/tags/`, 영양 글 이미지와 자동 발행 스크립트를 모두 삭제했습니다. 더 이상 `_posts/`에 영양 글을 만들지 말고, `ingredients.md` 추적기나 `/posts/{ingredient}/` 주소를 새로 만들지 마세요.
+**2026-12-16 변경: 식재료 영양학 블로그를 종료했습니다.** 레포지토리에서 `_posts/`(한·영 영양 글 220편), `/en/` 영문 블로그, `/category/`, `/tags/`, 영양 글 이미지와 자동 발행 스크립트를 모두 삭제했습니다. 식재료 칼로리 계산기(`/nutrition-calculator/`·전용 include)도 삭제했습니다. 더 이상 `_posts/`에 영양 글을 만들지 말고, `ingredients.md` 추적기나 `/posts/{ingredient}/` 주소를 새로 만들지 마세요. 식재료 칼로리 계산기를 되살리지 않습니다.
 
 ## 지금의 `/blog/`
 

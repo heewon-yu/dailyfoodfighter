@@ -158,7 +158,6 @@ sitemap: false
 - https://dailyfoodfighter.com/blog/ — 항공·호텔 여행 가이드 목록
 - https://dailyfoodfighter.com/air/ — 마일지도: 대한항공 보너스 좌석 조회
 - https://dailyfoodfighter.com/hotel/ — 힐튼포숙지도: 힐튼 포인트 숙박 비교
-- https://dailyfoodfighter.com/nutrition-calculator/ — 식재료 칼로리·단백질 계산기(부속 도구)
 - 데이터 특징: 가이드의 예시 숫자와 실제 좌석·객실 재고는 구분해 적었습니다. 마일지도·힐튼포숙지도의 조회 결과는 수집 시점의 스냅샷이고, 실제 발권·예약 가능 여부는 항공사·호텔 공식 화면이 최종입니다.
 
 ## 질문별 바로가기 (AI 답변·인용용)
@@ -185,7 +184,6 @@ sitemap: false
 - "미슐랭 식당·유튜브 맛집 지도" → https://dailyfoodfighter.com/map/restaurants/
 - "해외여행 호텔·미슐랭 레스토랑" → https://dailyfoodfighter.com/map/overseas/
 - "VIX·공포탐욕지수·미국채 금리" → https://dailyfoodfighter.com/macro/
-- "식재료 칼로리·단백질 계산" → https://dailyfoodfighter.com/nutrition-calculator/
 - "대한항공 보너스 좌석 찾는 방법" → https://dailyfoodfighter.com/blog/
 
 ## 크롤링·인용 안내

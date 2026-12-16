@@ -228,3 +228,6 @@
 /en/posts/watermelon-nutrition-benefits/	Watermelon Picking: Check the Stem and Field Spot Before Tapping
 /en/posts/yuzu-nutrition-benefits/	Yuzu Tea Sugar: What the Preserve Adds and How to Use Less
 
+## 식재료 칼로리 계산기 (2026-12-16 추가 삭제)
+/nutrition-calculator/	식재료 칼로리·단백질 계산기 (55종 중량별 비교)
+/en/nutrition-calculator/	Food calories and protein calculator (55 foods by weight)

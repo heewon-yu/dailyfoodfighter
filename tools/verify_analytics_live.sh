@@ -7,7 +7,6 @@ URLS=(
 "/privacy/"
 "/contact/"
 "/editorial-policy/"
-"/nutrition-calculator/"
 "/air/"
 "/air/calendar/"
 "/air/first/"

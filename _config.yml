@@ -38,7 +38,7 @@ exclude:
   - node_modules/
   # 2026-11-28 내부 문서·소스·보조 스크립트 웹 노출 차단.
   # 공개 페이지(/, /air/, /hotel/, /macro/, /card/, /cal/, /map/, /benefits/, /games/,
-  # /nutrition-calculator/, /blog/, 신뢰 4페이지, sitemap.xml·feed*.xml·robots.txt·
+  # /blog/, 신뢰 4페이지, sitemap.xml·feed*.xml·robots.txt·
   # ads.txt·app-ads.txt·IndexNow 키·검색 인증 파일)는 여기에 넣지 않는다.
   - docs/
   - data/

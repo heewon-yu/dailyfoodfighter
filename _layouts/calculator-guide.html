@@ -124,15 +124,7 @@
     "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
     "inLanguage": "{% if page.lang %}{{ page.lang }}{% else %}ko{% endif %}",
     "isAccessibleForFree": true,
-    {% if page.nutrition %}
-    "about": {
-      "@type": "NutritionInformation",
-      "@id": "{{ page.url | absolute_url }}#nutrition",
-      {% for n in page.nutrition %}"{{ n[0] }}": {{ n[1] | jsonify }}{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    },
-    {% endif %}
-    "genre": "Nutrition Science & Food Chemistry",
+    "genre": "Reference & Utility Calculators",
     "author": {
       "@type": "Organization",
       "@id": "https://dailyfoodfighter.com/#organization",

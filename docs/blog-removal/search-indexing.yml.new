@@ -58,19 +58,11 @@ jobs:
           python3 scripts/check_sitemap_coverage.py _site
           python3 scripts/check_internal_links.py _site
           python3 - <<'PY'
-          import glob
           import json
           import re
           import xml.etree.ElementTree as ET
           from html.parser import HTMLParser
           from pathlib import Path
-
-          # 2026-12-16: 영양 블로그 글을 정리한 뒤로는 글 수가 0일 수 있으므로,
-          # 글 페이지 검사는 '글이 있을 때만' 수행한다. 사이트 공통 검사는 항상 한다.
-          post_pages = sorted(
-              glob.glob('_site/posts/**/index.html', recursive=True) +
-              glob.glob('_site/en/posts/**/index.html', recursive=True)
-          ) if Path('_site/posts').is_dir() else []
 
           class Page(HTMLParser):
               def __init__(self):
@@ -104,16 +96,7 @@ jobs:
               checked += 1
           assert checked > 100, checked
 
-          # 2) 글 페이지(BlogPosting + BreadcrumbList) — 글이 남아 있을 때만
-          for path in post_pages:
-              html = Path(path).read_text(encoding='utf-8')
-              blocks = re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', html, re.S)
-              assert blocks, path
-              types = [json.loads(block)['@type'] for block in blocks]
-              assert types[0] == 'BlogPosting', (path, types)
-              assert 'BreadcrumbList' in types, (path, types)
-
-          # 3) 사이트맵: 중복 없음·ASCII(URI 인코딩)·실체 있는 URL
+          # 2) 사이트맵: 중복 없음·ASCII(URI 인코딩)·실체 있는 URL
           root = ET.parse('_site/sitemap.xml').getroot()
           locs = [loc.text for loc in root.findall('./{*}url/{*}loc')]
           assert len(locs) == len(set(locs)), 'duplicate sitemap URL'
@@ -123,13 +106,13 @@ jobs:
               candidates = [Path('_site', rel, 'index.html'), Path('_site', rel), Path('_site', rel + '.html')]
               assert any(c.is_file() for c in candidates), loc
 
-          # 4) robots.txt: AI 검색 크롤러 허용 토큰과 사이트맵 안내
+          # 3) robots.txt: AI 검색 크롤러 허용 토큰과 사이트맵 안내
           robots = Path('_site/robots.txt').read_text()
           assert 'User-agent: OAI-SearchBot' in robots and 'User-agent: Claude-SearchBot' in robots
           assert 'Sitemap: https://dailyfoodfighter.com/sitemap.xml' in robots
-          # 5) 영양 블로그 정리 상태 유지 — 새 글은 /blog/ 아래로만 들어간다
+          # 4) 여행 가이드 자리(/blog/)가 비어 있지 않은지
           assert Path('_site/blog/index.html').is_file()
-          print(f'validated {checked} pages, {len(post_pages)} post pages, {len(locs)} sitemap URLs')
+          print(f'validated {checked} pages, {len(locs)} sitemap URLs')
           PY
 
       - name: Submit the validated sitemap to IndexNow

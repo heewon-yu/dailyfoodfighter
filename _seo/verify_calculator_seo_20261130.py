@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""2026-11-30 배포 검증 — 계산기 12종·/air/guide/·영양계산기 2종.
+"""2026-11-30 배포 검증 — 계산기 12종·/air/guide/.
 
 확인 항목:
   1) HTTP 200 (리다이렉트 없음)
@@ -143,8 +143,6 @@ def main():
     targets = [(f"/cal/{slug}/", keyword, CAL_FAQ, True) for slug, keyword in CAL.items()]
     targets += [
         ("/air/guide/", "이용안내", DETAIL_FAQ, False),
-        ("/nutrition-calculator/", "식재료 칼로리", DETAIL_FAQ, True),
-        ("/en/nutrition-calculator/", "Food calories", DETAIL_FAQ, True),
     ]
     failed = 0
     for path, keyword, pattern, needs_webapp in targets:
