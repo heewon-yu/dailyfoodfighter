@@ -59,6 +59,10 @@ photo_credits: [{"author": "Palu Malerba / Pexels", "source": "https://www.pexel
 
 국내선의 일반 액체에는 국제선 100mL 기준을 그대로 적용하지 않습니다. 다만 위험물은 별도이고, 국내선에서 국제선으로 갈아타며 다시 검색을 받는다면 국제선 규정도 적용될 수 있어요.
 
+<figure class="travel-figure">
+  <img src="/assets/images/travel/tip-luggage-liquid-bag.webp" alt="기내 반입용 투명 지퍼백에 작은 액체 용기 두 개와 튜브 하나를 넣은 예시" width="1200" height="800" loading="lazy" decoding="async">
+</figure>
+
 ## 3. 보조배터리는 최대 두 개, 비행 중 사용·충전 금지
 
 **한국은 2026년 4월 20일부터 보조배터리를 1인 최대 두 개**로 제한합니다. 예전의 ‘100Wh 이하 다섯 개’ 안내는 현행 기준이 아니에요. 카메라 등에 쓰는 교체용 배터리는 보조배터리와 분류가 달라 해당 항공사의 기준을 따로 보세요.
