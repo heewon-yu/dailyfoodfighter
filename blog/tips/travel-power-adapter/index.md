@@ -16,7 +16,7 @@ permalink: "/blog/tips/travel-power-adapter/"
 category: "여행 TIP"
 tags: ["국가별전압", "해외콘센트", "여행용어댑터", "변압기", "일본전압", "미국전압", "유럽콘센트"]
 og_image: "/assets/images/travel/tip-power-adapter-pexels.webp"
-og_image_type: "image/jpeg"
+og_image_type: "image/webp"
 og_image_width: 1200
 og_image_height: 800
 og_image_alt: "대리석 위에 놓인 여러 플러그와 흰색 충전기, USB-C 케이블"

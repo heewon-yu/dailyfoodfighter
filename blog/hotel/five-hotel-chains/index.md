@@ -14,22 +14,25 @@ date: "2026-12-16 14:51:40 +0900"
 permalink: "/blog/hotel/five-hotel-chains/"
 category: "호텔"
 tags: ["5대호텔체인", "호텔브랜드", "힐튼", "메리어트", "하얏트", "IHG", "아코르", "호텔멤버십"]
-og_image: "/assets/images/travel/hotel-chains.jpg"
+og_image: "/assets/images/travel/hotel-chains-logo-cover.jpg"
 og_image_type: "image/jpeg"
-og_image_width: 1100
-og_image_height: 734
-og_image_alt: "흰색 소파와 검은 카펫이 놓인 현대적인 호텔 로비"
-image: "/assets/images/travel/hotel-chains.jpg"
+og_image_width: 1200
+og_image_height: 800
+og_image_alt: "힐튼, 메리어트 인터내셔널, 하얏트, IHG 호텔스 앤 리조트, 아코르 로고를 배치한 5대 호텔 체인 비교 표지"
+image: "/assets/images/travel/hotel-chains-logo-cover.jpg"
 official_sources: [{"name": "하얏트 일본 호텔", "url": "https://www.hyatt.com/en-US/promo/hotels-in-japan"}, {"name": "힐튼 몰디브 공식 목록", "url": "https://www.hilton.com/en/locations/maldives/resorts/"}, {"name": "인터컨티넨탈 다낭 공식 페이지", "url": "https://www.ihg.com/intercontinental/hotels/us/en/danang-city/dadha/hoteldetail"}, {"name": "아코르 파리 공식 목록", "url": "https://all.accor.com/a/en/destination/city/hotels-paris-v2996.html"}, {"name": "힐튼 호텔 목록", "url": "https://www.hilton.com/en/locations/"}, {"name": "메리어트 브랜드", "url": "https://www.marriott.com/brands.mi"}, {"name": "하얏트 브랜드·호텔 목록", "url": "https://www.hyatt.com/development/explore-hotels/"}, {"name": "IHG 브랜드", "url": "https://www.ihg.com/content/us/en/about/brands"}, {"name": "아코르 멤버십·브랜드", "url": "https://all.accor.com/loyalty-program/earn/stay/index.en.shtml"}]
 last_modified_at: "2026-12-16 15:52:17 +0900"
-photo_credits: [{"author": "Ranojit Chakraborty / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Conrad_Maldives_Rangali_Island_Resort_%E2%80%94_waterfront_and_terrace_(evening)_2016-06-23.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "Max Vakhtbovych / Pexels", "source": "https://www.pexels.com/photo/modern-spacious-lobby-of-luxury-hotel-6758532/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
+photo_credits: [{"author": "Ranojit Chakraborty / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Conrad_Maldives_Rangali_Island_Resort_%E2%80%94_waterfront_and_terrace_(evening)_2016-06-23.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}]
 ---
+
 
 호텔을 검색하다 보면 콘래드와 힐튼은 같은 체인인지, 파크 하얏트와 그랜드 하얏트는 뭐가 다른지부터 헷갈립니다. **체인은 호텔 여러 브랜드를 묶는 그룹이고, 브랜드는 실제 숙소의 성격을 알려주는 이름**이에요. 예약할 때는 체인 이름보다 내가 가는 도시의 위치와 객실 조건을 먼저 보세요.
 
 > 이 글에서는 여행자가 멤버십을 비교할 때 자주 마주치는 다섯 그룹을 다뤄요. 객실 수나 매출 순위로 뽑은 ‘세계 5위’ 목록은 아닙니다.
 
-![흰색 소파와 검은 카펫이 놓인 현대적인 호텔 로비](/assets/images/travel/hotel-chains.jpg)
+<figure class="travel-figure">
+  <img src="/assets/images/travel/hotel-chains-logo-cover.jpg" alt="힐튼, 메리어트 인터내셔널, 하얏트, IHG 호텔스 앤 리조트, 아코르 로고를 배치한 5대 호텔 체인 비교 표지" width="1200" height="800" decoding="async">
+</figure>
 {: loading="lazy" decoding="async" width="1100" height="734" }
 
 ## 1. 5대 호텔 체인 비교: 럭셔리와 실속형을 나눠 보기

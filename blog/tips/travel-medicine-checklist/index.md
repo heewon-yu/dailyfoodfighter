@@ -16,7 +16,7 @@ permalink: "/blog/tips/travel-medicine-checklist/"
 category: "여행 TIP"
 tags: ["여행상비약", "해외여행준비물", "가족여행", "처방약반입", "기내의약품", "여행건강", "일본의약품반입"]
 og_image: "/assets/images/travel/tip-medicine-kit-pexels.webp"
-og_image_type: "image/jpeg"
+og_image_type: "image/webp"
 og_image_width: 1200
 og_image_height: 800
 og_image_alt: "밴드와 약을 넣은 작은 구급 파우치를 손으로 펼친 모습"
