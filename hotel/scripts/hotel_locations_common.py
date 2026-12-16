@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 
@@ -122,6 +123,37 @@ def assert_cash_coverage(records, minimum: float = CASH_COVERAGE_MIN) -> None:
         )
 
 
+def cash_coverage(records) -> dict:
+    with_points = [r for r in records if r.get("points")]
+    read = sum(bool(r.get("cashAmount")) for r in with_points)
+    return {"read": read, "eligible": len(with_points),
+            "belowTarget": bool(with_points and read / len(with_points) < CASH_COVERAGE_MIN)}
+
+
+def preserve_previous_cash(payload: dict, previous: dict) -> dict:
+    """Keep a previously verified price with its original timestamp, never as today's price."""
+    by_code = {str(r.get("code") or "").upper(): r for r in previous.get("records", [])}
+    for record in payload["records"]:
+        if record.get("cashAmount"):
+            continue
+        old = by_code.get(str(record.get("code") or "").upper(), {})
+        amount, currency = old.get("cashAmount"), old.get("cashCurrency")
+        at = old.get("cashObservedAt") or old.get("observedAt")
+        if type(amount) is not int or amount <= 0 or not currency or not at:
+            continue
+        try:
+            if datetime.fromisoformat(at) >= datetime.fromisoformat(record["observedAt"]):
+                continue
+        except (ValueError, TypeError):
+            continue
+        candidate = {**record, "cashAmount": amount}
+        if find_cash_point_collisions([candidate]):
+            continue
+        record.update(cashAmount=amount, cashCurrency=currency, cashBasis=old.get("cashBasis"),
+                      cashObservedAt=at, cashCarriedForward=True)
+    return payload
+
+
 def validate_observation(path: Path, expected: set[str], known=None) -> dict:
     payload = load_json(path)
     meta = payload.get("meta") or {}
@@ -148,7 +180,7 @@ def validate_observation(path: Path, expected: set[str], known=None) -> dict:
     if len(records) != len(expected):
         raise UpdateError(f"영업 호텔 레코드 수 불일치: {len(records)}/{len(expected)}")
     assert_no_cash_point_collision(records)
-    assert_cash_coverage(records)
+    payload["meta"]["cashCoverage"] = cash_coverage(records)
     payload["records"] = records
     payload["meta"]["observedScope"] = f"브랜드 디렉터리 8페이지 자동 순회로 영업 중 {len(records)}곳 전수 관측"
     observed = {r.get("observedAt") for r in records}

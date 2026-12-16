@@ -272,7 +272,7 @@
         '<div class="calc__grid">' +
           '<div class="field"><label for="cash-' + esc(h.code) + '">세금 포함 현금가</label>' +
             '<input class="input" id="cash-' + esc(h.code) + '" inputmode="decimal" data-f="cash" value="' +
-              (h.cashAmount != null ? esc(h.cashAmount) : "") + '" placeholder="예: 512706"></div>' +
+              (h.cashAmount != null && !h.cashCarriedForward ? esc(h.cashAmount) : "") + '" placeholder="예: 512706"></div>' +
           '<div class="field"><label for="cur-' + esc(h.code) + '">통화</label>' +
             '<select class="select" id="cur-' + esc(h.code) + '" data-f="cur">' + opts + "</select></div>" +
           '<div class="field" data-fxwrap' + (cur === "KRW" ? " hidden" : "") + '>' +
@@ -323,7 +323,9 @@
     var cashLine = ctx === "weekend"
       ? '<p class="hcard__cash">' + esc(state.weekend.date || "") + " 실제 요금 확인 중</p>"
       : (h.cashAmount != null
-        ? '<p class="hcard__cash">최저 현금가 ' + esc(cashText(h.cashAmount, h.cashCurrency)) +
+        ? '<p class="hcard__cash">' +
+          (h.cashCarriedForward ? "이전 현금가 (" + esc(String(h.cashObservedAt || "").slice(0, 10)) + ") " : "최저 현금가 ") +
+          esc(cashText(h.cashAmount, h.cashCurrency)) +
           (h.cashKrw && h.cashCurrency !== "KRW" ? " ≈ " + won(h.cashKrw) : "") + "</p>"
         : '<p class="hcard__cash">현금가 미표시</p>');
     var vppLine = (ctx !== "weekend" && h.valuePerPoint != null)
