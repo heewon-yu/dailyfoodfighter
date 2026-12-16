@@ -34,3 +34,9 @@
 .travel-top-nav a{white-space:nowrap}
 @media(max-width:520px){.travel-top-nav a:first-child{font-size:.75rem}}
 @media(max-width:370px){.travel-mast{gap:6px}.travel-brand img{width:27px;height:27px}.travel-top-nav a:first-child{font-size:.69rem}}
+
+/* Shared home typography and readable text for informational pages. */
+#site-info-main .guide-page{font-family:inherit;max-width:850px;margin-inline:auto;padding-inline:0;overflow-wrap:anywhere}
+#site-info-main .guide-page__title{font-family:inherit;letter-spacing:-.045em;word-break:keep-all}
+#site-info-main .guide-page__lead,#site-info-main .guide-card{line-height:1.72}
+#site-info-main .guide-card a{text-decoration:underline;text-underline-offset:3px}
