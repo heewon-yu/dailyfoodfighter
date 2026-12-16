@@ -15,14 +15,14 @@ last_modified_at: "2026-12-16 15:52:17 +0900"
 permalink: "/blog/tips/carry-on-or-checked-baggage/"
 category: "여행 TIP"
 tags: ["기내반입품", "위탁수하물", "기내수하물", "보조배터리기내반입", "국제선액체", "면세품봉인", "인천공항"]
-og_image: "/assets/images/travel/tip-luggage-liquids.jpg"
+og_image: "/assets/images/travel/tip-luggage-liquids-pexels.webp"
 og_image_type: "image/jpeg"
 og_image_width: 720
 og_image_height: 960
 og_image_alt: "액체와 젤 용기를 투명 봉투에 넣은 예시. 공항에서는 용기에 표시된 용량을 확인하세요."
-image: "/assets/images/travel/tip-luggage-liquids.jpg"
+image: "/assets/images/travel/tip-luggage-liquids-pexels.webp"
 official_sources: [{"name": "인천공항 반입 금지 물품", "url": "https://www.airport.kr/ap_ko/905/subview.do"}, {"name": "한국교통안전공단 항공기 반입 물품 안내", "url": "https://main.kotsa.or.kr/portal/contents.do?menuCode=02010700"}, {"name": "대한항공 휴대 수하물", "url": "https://www.koreanair.com/contents/plan-your-travel/baggage/carry-on-baggage"}, {"name": "국토교통부 보조배터리 안전 기준", "url": "https://www.molit.go.kr/USR/NEWS/dtl.jsp?id=95091874"}, {"name": "대한항공 운송 제한 물품", "url": "https://www.koreanair.com/contents/plan-your-travel/baggage/restricted-item"}, {"name": "제주항공 운송 제한 물품", "url": "https://www.jejuair.net/ko/linkService/boardingProcessGuide/transportLimitation.do"}, {"name": "인천공항 액체 의약품 안내", "url": "https://www.airport.kr/ap_ko/907/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGYXBfa28lMkY5NDYlMkYxMzg0MjAlMkZhcnRjbFZpZXcuZG8lM0Y%3D"}, {"name": "인천공항 어린이 동반 안내", "url": "https://www.airport.kr/ap_ko/907/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGYXBfa28lMkY5NDYlMkYxMzg0MjIlMkZhcnRjbFZpZXcuZG8lM0Y%3D"}, {"name": "인천공항 면세 액체 안내", "url": "https://airinfo.airport.kr/ap_ko/906/subview.do"}, {"name": "항공보안365", "url": "https://www.avsec365.or.kr/avsc/main.do"}]
-photo_credits: [{"author": "David Lisbona / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:My_gels_and_liquids_%28max_100ml%29_in_a_regulation_plastic_bag_%281355852892%29.jpg", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "edits": "크기 조정"}, {"author": "Raimond Spekking / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Enko_Powerbank_4000mAh-4644.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}]
+photo_credits: [{"author": "Timur Weber / Pexels", "source": "https://www.pexels.com/photo/black-headphones-beside-bag-with-toiletries-9185824/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}, {"author": "Matheus Bertelli / Pexels", "source": "https://www.pexels.com/photo/teen-using-portable-charger-by-a-pond-41023630/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}]
 ---
 
 가방을 다 닫고 나서 “보조배터리는 캐리어에 넣었는데 괜찮을까?” 싶을 때가 있죠. 한국에서 출발한다면 **보조배터리는 직접 휴대하고, 국제선 액체는 용기 크기부터 확인**하세요. 샴푸와 보조배터리를 둘 다 캐리어에 넣어 부치면 공항에서 짐을 다시 열어야 할 수 있어요.
@@ -52,7 +52,7 @@ photo_credits: [{"author": "David Lisbona / Wikimedia Commons", "source": "https
 국내선의 일반 액체에는 국제선 100mL 기준을 그대로 적용하지 않습니다. 다만 위험물은 별도이고, 국내선에서 국제선으로 갈아타며 다시 검색을 받는다면 국제선 규정도 적용될 수 있어요.
 
 <figure class="travel-figure">
-  <img src="/assets/images/travel/tip-luggage-liquids.jpg" alt="액체와 젤 용기를 투명 봉투에 넣은 예시. 공항에서는 용기에 표시된 용량을 확인하세요." width="720" height="960" loading="lazy" decoding="async">
+  <img src="/assets/images/travel/tip-luggage-liquids-pexels.webp" alt="캐리어를 꾸리며 작은 세면용품을 파우치에 챙기는 모습" width="1200" height="800" loading="lazy" decoding="async">
 </figure>
 
 ## 3. 보조배터리는 최대 두 개, 비행 중 사용·충전 금지
@@ -70,7 +70,7 @@ photo_credits: [{"author": "David Lisbona / Wikimedia Commons", "source": "https
 서로의 단자가 닿지 않게 개별 포장하고, 객실 선반에는 올리지 마세요. 좌석 주변에 보관할 때는 승무원 안내를 따릅니다. 기내에서 보조배터리로 휴대전화를 충전하거나 보조배터리 자체를 충전하는 건 모두 금지입니다.
 
 <figure class="travel-figure">
-  <img src="/assets/images/travel/tip-luggage-powerbank.jpg" alt="보조배터리의 충전 단자 예시. 반입 기준을 확인하려면 제품에 표시된 Wh를 보세요." width="960" height="540" loading="lazy" decoding="async">
+  <img src="/assets/images/travel/tip-luggage-powerbank-pexels.webp" alt="손에 든 휴대용 보조배터리와 충전 케이블이 연결된 휴대전화" width="1200" height="800" loading="lazy" decoding="async">
 </figure>
 
 ## 4. 약·유아식·면세품은 예외 조건을 따로 보세요
