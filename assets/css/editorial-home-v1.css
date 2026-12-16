@@ -270,3 +270,14 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   .editorial-home__panel { width:min(390px,calc(100vw - 32px)); }
   .editorial-home__panel a, .editorial-home__panel summary:not(.editorial-home__menu > summary) { font-size:14px; }
 }
+
+/* Keep the Instagram link alongside the services, with a full touch area. */
+.editorial-home__quick .editorial-home__instagram{color:#733b63}
+.editorial-home__quick .editorial-home__instagram:hover{color:#471f3d}
+.editorial-home__instagram svg{display:block}
+@media(max-width:400px){
+  .editorial-home__mast--social{grid-template-columns:minmax(0,1fr) 48px}
+  .editorial-home__mast--social .editorial-home__brand{grid-area:1/1/2/2}
+  .editorial-home__mast--social .editorial-home__menu{grid-area:1/2/2/3}
+  .editorial-home__mast--social .editorial-home__quick{grid-area:2/1/3/3;justify-content:center}
+}
