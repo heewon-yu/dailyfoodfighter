@@ -246,7 +246,7 @@
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.data.seo_shared_css_version }}">
-  {% if page.portal_editorial %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=11">{% endif %}
+  {% if page.portal_editorial or page.travel_guide %}<link rel="stylesheet" href="/assets/css/editorial-home-v1.css?v=11">{% endif %}{% if page.travel_guide %}<link rel="stylesheet" href="/assets/css/travel-guide.css">{% endif %}
   
   <!-- Google Analytics 4 (GA4) + 네이버 애널리틱스 — 실서버 도메인에서만 로드·전송 -->
   {% include analytics.html %}
@@ -277,9 +277,9 @@
   </script>
   {% endif %}
 </head>
-<body{% if page.portal %} class="living-guide-site{% if page.portal_editorial %} editorial-home-site{% endif %}"{% endif %}>
+<body{% if page.travel_guide %} class="editorial-home-site"{% elsif page.portal %} class="living-guide-site{% if page.portal_editorial %} editorial-home-site{% endif %}"{% endif %}>
 
-  {% if page.portal_editorial %}
+  {% if page.portal_editorial or page.travel_guide %}
     {{ content }}
   {% else %}
   <!-- Header -->

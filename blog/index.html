@@ -1,13 +1,63 @@
 ---
-layout: default
-title: "여행 가이드 | 항공 마일리지·호텔 포인트"
-description: "항공 마일리지 발권과 호텔 포인트 숙박을 직접 확인하고 계산하는 방법을 정리하는 여행 가이드입니다. 마일지도와 힐튼포숙지도에서 실제 좌석·객실을 확인하세요."
+layout: travel-guide
+title: "Everyday Travel | 여행 팁·항공 마일리지·호텔 포인트"
+description: "여행 경험에서 얻은 실전 팁과 항공 마일리지·호텔 예약 정보를 전해요. 보너스 좌석을 찾고 호텔 포인트를 활용하는 방법을 확인하세요."
 lang: ko
+no_hreflang: true
+travel_guide: true
 permalink: /blog/
 ---
-
-<div class="home-intro">
-  <h1>✈️ 여행 가이드</h1>
-  <p>항공 마일리지 발권과 호텔 포인트 숙박을 직접 확인하고 계산하는 방법을 정리합니다. 글에서 안내하는 조회 절차는 같은 사이트의 도구에서 바로 따라 할 수 있습니다.</p>
-  <p><a href="/air/">마일지도 — 대한항공 보너스 좌석 조회</a> · <a href="/hotel/">힐튼포숙지도 — 포인트 숙박 비교</a></p>
-</div>
+{% assign groups = "air,hotel" | split: "," %}
+<section class="travel-hero" aria-labelledby="guide-title">
+  <div class="travel-hero-copy">
+    <h1 id="guide-title" lang="en">Everyday Travel</h1>
+    <p>여행을 준비하고 다니며 얻은 팁을 나눠요. 항공 마일리지를 알뜰하게 쓰는 법부터 내게 맞는 호텔을 고르고 포인트로 예약하는 법까지 정리했어요.</p>
+  </div>
+  {% assign all_guides = site.pages | where_exp: "guide", "guide.travel_group" %}
+  {% if all_guides.size > 0 %}
+  <nav class="travel-jump" aria-label="글 모음 바로가기">
+    {% for group in groups %}
+    {% assign group_guides = site.pages | where: "travel_group", group %}
+    {% if group_guides.size > 0 %}
+    <a class="travel-jump--{{ group }}" href="#{{ group }}-guides">{% if group == "air" %}항공{% else %}호텔{% endif %} 글 모음</a>
+    {% endif %}
+    {% endfor %}
+  </nav>
+  {% else %}
+  <nav class="travel-jump" aria-label="항공·호텔 도구 바로가기">
+    <a class="travel-jump--air" href="/air/">마일지도 열기</a>
+    <a class="travel-jump--hotel" href="/hotel/">호텔지도 열기</a>
+  </nav>
+  {% endif %}
+</section>
+{% for group in groups %}
+  {% assign guides = site.pages | where: "travel_group", group | sort: "travel_order" %}
+  {% if guides.size > 0 %}
+  <section class="travel-group" id="{{ group }}-guides" aria-labelledby="{{ group }}-heading">
+    <div class="travel-section-head">
+      <div>
+        {% if group == "air" %}
+        <h2 id="{{ group }}-heading">항공</h2>
+        <p>보너스 좌석을 찾고, 마일과 현금을 비교해요.</p>
+        {% else %}
+        <h2 id="{{ group }}-heading">호텔</h2>
+        <p>포인트와 숙박권으로 예약할 날짜를 골라요.</p>
+        {% endif %}
+      </div>
+      {% if group == "air" %}<a href="/air/" class="travel-text-link">마일지도 열기</a>{% else %}<a href="/hotel/" class="travel-text-link">호텔지도 열기</a>{% endif %}
+    </div>
+    <div class="travel-grid">
+      {% for guide in guides %}
+      <article class="travel-card travel-card--{{ group }}">
+        <a href="{{ guide.url | relative_url }}">
+          <p class="travel-card-meta"><span>{% if group == "air" %}항공{% else %}호텔{% endif %}</span><span class="travel-card-read">읽기</span></p>
+          <h3>{{ guide.title | escape }}</h3>
+          <p>{{ guide.description | escape }}</p>
+          <time datetime="{{ guide.reviewed_at | date: '%Y-%m-%d' }}">{{ guide.reviewed_at | date: '%Y.%m.%d' }} 확인</time>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}
