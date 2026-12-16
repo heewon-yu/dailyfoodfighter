@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "인천공항 스마트패스 등록 방법: 여권부터 탑승권까지"
-summary: "스마트패스 ID를 만든 뒤 이번 탑승권을 연결해요. 여권을 바꿨다면 ID부터 다시 등록하세요."
+summary: "인천공항 스마트패스는 여권과 얼굴로 ID를 만든 뒤 이번 탑승권을 연결해요. ID 유효기간은 5년이지만 여권을 다시 발급받으면 새 여권으로 등록하세요."
 description: "인천공항 스마트패스에서 여권과 얼굴로 ID를 만들고 출국편 탑승권을 연결하는 방법을 정리했습니다. 만 7세 이상 이용 기준, 법정대리인 동의, 5년 유효기간과 여권 재발급 시 재등록, 출국장과 탑승구의 차이까지 확인하세요."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 825
 og_image_alt: "인천공항 제1여객터미널 내부 전경"
 image: "/assets/images/travel/air-smartpass.jpg"
 official_sources: [{"name": "인천공항 스마트패스 공식 이용안내", "url": "https://airinfo.airport.kr/ap_ko/889/subview.do"}, {"name": "인천국제공항공사의 앱 등록 안내", "url": "https://www.airport.kr/co_ko/664/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGY29fa28lMkY4NCUyRjEzODU0MSUyRmFydGNsVmlldy5kbyUzRg%3D%3D"}, {"name": "인천공항 전용라인 안내", "url": "https://www.airport.kr/ap_en/1416/subview.do"}, {"name": "법무부 자동출입국심사", "url": "https://immigration.go.kr/moj/193/subview.do"}]
-last_modified_at: "2026-12-16 15:36:00 +0900"
+last_modified_at: "2026-12-16 15:52:17 +0900"
 photo_credits: [{"author": "Sgroey / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Incheon_airport_departure_gate_access.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "AirportTerminalGuy / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:ICN_T1_Terminal.jpg", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "edits": "크기 조정"}]
 ---
 
