@@ -96,10 +96,11 @@
 .travel-section-head h2,.travel-card h3,.travel-card--tips a{color:var(--ink)}
 .travel-shell .travel-card-meta{color:var(--guide-muted)}
 /* Editorial references are quiet, accessible end matter, never appended beneath photos. */
-.travel-credits{color:#625963;border-top:1px solid var(--line);padding:16px 0 0;margin-top:20px;font-size:.84rem;line-height:1.64;overflow-wrap:anywhere}
-.travel-credits h2{font-size:.93rem;font-weight:670;margin:0 0 5px;color:inherit}
+.travel-credits{color:#746e78;border-top:1px solid var(--line);padding:16px 0 0;margin-top:20px;font-size:.75rem;line-height:1.64;overflow-wrap:anywhere}
+.travel-credits h2{font-size:inherit;font-weight:600;margin:0 0 5px;color:inherit}
 .travel-credits .travel-sources,.travel-credits .travel-photo-credits{margin:0;padding:0;border:0}
 .travel-credits .travel-photo-credits{margin-top:12px}
+.travel-credits .travel-sources p{color:inherit}
 .travel-credits ul{padding:0;margin:3px 0 0;list-style:none}
 .travel-credits li{display:inline;margin:0}
 .travel-credits li:not(:last-child)::after{content:" · "}
