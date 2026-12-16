@@ -9,7 +9,7 @@ layout: travel-guide
     <p class="travel-kicker">{{ section_title }} 가이드</p>
     <h1>{{ page.title | escape }}</h1>
     <p class="travel-byline"><a href="/about/">Everyday.zip</a> · 게시 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
-    <div class="travel-learn"><h2>핵심 요약</h2><p>{{ page.summary | default: page.description | escape }}</p></div>
+    <div class="travel-learn"><h2>핵심 요약</h2><p>{% if page.summary_sentences.size > 0 %}{% for sentence in page.summary_sentences %}{% if forloop.first %}{{ sentence | escape }}{% else %} <span class="travel-summary-sentence">{{ sentence | escape }}</span>{% endif %}{% endfor %}{% else %}{{ page.summary | default: page.description | escape }}{% endif %}</p></div>
   </header>
   <div class="travel-prose">{{ content }}</div>
   <section class="travel-related" aria-labelledby="related-title">

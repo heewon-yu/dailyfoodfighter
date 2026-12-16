@@ -81,6 +81,8 @@
 .travel-learn{padding:12px 15px}
 .travel-learn h2{margin-bottom:5px}
 .travel-learn p{font-size:.95rem;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+/* Keep the next sentence together if it can fit a full line; long sentences still wrap. */
+.travel-summary-sentence{display:inline-block;max-inline-size:100%;vertical-align:top}
 
 /* Destination tips use a distinct but quiet color in the guide index. */
 .travel-shell{--guide-tips:#e9f0e9;--guide-tips-border:#cad9cb;--guide-tips-ink:#315443}
