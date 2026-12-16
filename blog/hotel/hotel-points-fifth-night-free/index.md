@@ -1,6 +1,6 @@
 ---
 layout: "travel-article"
-title: "호텔 포인트 숙박 4+1 비교: 힐튼·메리어트는 5박, IHG는 누구에게 4박?"
+title: "호텔 포인트 숙박 4+1 비교: 힐튼·메리어트·IHG의 차이"
 description: "호텔 포인트 숙박 4+1이 체인마다 어떻게 다른지 비교합니다. 힐튼의 다섯째 밤, 메리어트의 최저 포인트 밤, IHG 미국 제휴카드의 네 번째 밤을 구분하고 하얏트·아코르 포인트 사용법과 예약 화면에서 할인 확인하는 법을 알려드려요."
 lang: "ko"
 no_hreflang: true
@@ -13,8 +13,6 @@ date: "2026-12-16 14:51:40 +0900"
 permalink: "/blog/hotel/hotel-points-fifth-night-free/"
 category: "호텔"
 tags: ["포인트숙박", "호텔포인트", "5박째무료", "힐튼4플러스1", "메리어트본보이", "IHG4박", "하얏트", "아코르"]
-tool_url: "/hotel/"
-tool_label: "힐튼포숙지도 열기"
 og_image: "/assets/images/travel/hotel-points.jpg"
 og_image_type: "image/jpeg"
 og_image_width: 1100
@@ -22,6 +20,7 @@ og_image_height: 734
 og_image_alt: "침대와 창 옆 의자가 있는 밝은 호텔 객실"
 image: "/assets/images/travel/hotel-points.jpg"
 official_sources: [{"name": "힐튼 아너스 약관", "url": "https://www.hilton.com/en/hilton-honors/terms/"}, {"name": "메리어트 5박 규칙", "url": "https://help.marriott.com/s/article/stay-for-5-pay-for-4-benefit"}, {"name": "IHG 미국 제휴카드 안내", "url": "https://www.ihg.com/onerewards/content/us/en/card"}, {"name": "하얏트 어워드 차트", "url": "https://world.hyatt.com/content/gp/en/rewards/free-nights-upgrades.html"}, {"name": "브랜드 익스플로러 조건", "url": "https://world.hyatt.com/content/gp/en/landing/brand-explorer-award.html"}, {"name": "ALL Accor 이용 약관", "url": "https://all.accor.com/a/en/loyalty-program/legal/terms-and-conditions.html"}]
+last_modified_at: "2026-12-16 14:58:27 +0900"
 ---
 
 호텔을 포인트로 길게 예약할 때 ‘4박 값으로 5박’이라는 말을 자주 듣죠. **힐튼은 일정상 다섯 번째 밤, 메리어트는 5박 중 필요 포인트가 가장 낮은 밤**이 빠져요. IHG의 네 번째 밤 무료는 대상 카드 혜택이라 회원가입만으로는 받을 수 없습니다.
@@ -51,7 +50,13 @@ official_sources: [{"name": "힐튼 아너스 약관", "url": "https://www.hilto
 
 **메리어트**는 같은 호텔에서 하나의 예약번호로 연속 5박을 스탠다드 리워드(Standard Redemption Award) 또는 포인트세이버(PointSavers Award)로 잡으면, 그중 필요 포인트가 가장 낮은 밤을 빼 줍니다. 플래티넘 이상일 필요는 없지만 카드나 프로모션의 무료 숙박권으로 5박을 조합하는 건 이 포인트 혜택과 다릅니다. [메리어트 5박 규칙](https://help.marriott.com/s/article/stay-for-5-pay-for-4-benefit)
 
-계산만 비교해 볼게요. 다섯 밤이 가상으로 **6만·5만·7만·6만·8만 포인트**라면 원래 합계는 32만 포인트입니다. 힐튼의 방식으로는 다섯째 밤 8만을 빼 **24만**, 메리어트 방식으로는 가장 낮은 5만을 빼 **27만**이 됩니다. 각 체인의 포인트 가치는 서로 달라서, 이 예시는 계산 방식만 보여 줍니다.
+| 5박 계산 예시 | 차감 기준 | 최종 포인트 |
+| --- | --- | --- |
+| 할인 없음 | 6만·5만·7만·6만·8만 합계 | 32만 |
+| 힐튼 방식 | 다섯 번째 밤 8만 제외 | 24만 |
+| 메리어트 방식 | 가장 낮은 5만 제외 | 27만 |
+
+같은 가상 일정의 계산 방식만 비교한 표입니다. 각 프로그램의 포인트 가치는 서로 다릅니다.
 
 ## 3. IHG 네 번째 밤 무료와 하얏트·아코르의 차이
 
@@ -68,6 +73,11 @@ official_sources: [{"name": "힐튼 아너스 약관", "url": "https://www.hilto
 3. 4박과 5박 총포인트를 각각 확인해요. ‘1박부터’라는 검색 결과보다 최종 결제 화면의 전체 차감 포인트를 기준으로 잡으세요.
 4. 포인트 취소·반환 규칙과 현장에서 따로 내야 할 금액을 비교해요. 체크아웃 전에 기간을 줄이면 조건이 바뀔 수 있으니 변경 전에 다시 확인하세요.
 
+<figure class="travel-figure">
+  <img src="/assets/images/travel/points-extra.jpg" alt="리조트 수영장 참고 사진. 포인트 예약 가능 호텔을 뜻하지 않습니다." width="1050" height="696" loading="lazy" decoding="async">
+  <figcaption>리조트 수영장 참고 사진. 포인트 예약 가능 호텔을 뜻하지 않습니다. 사진: <a href="https://www.pexels.com/photo/scenic-view-of-a-resort-6789818/">Lelani Badenhorst / Pexels</a> · <a href="https://www.pexels.com/license/">Pexels License</a> · 크기 조정</figcaption>
+</figure>
+
 ## 5. 4+1을 쓸지 말지 결정하는 체크리스트
 
 - 원래 필요했던 일정인가요, 혜택 때문에 하루를 늘리는 건가요?
@@ -75,6 +85,6 @@ official_sources: [{"name": "힐튼 아너스 약관", "url": "https://www.hilto
 - 할인으로 빠지는 밤이 다섯 번째, 최저 포인트, 네 번째 중 어느 것인가요?
 - 객실 외 식비·이동비를 더해도 현금 예약보다 나은가요?
 
-[힐튼포숙지도](https://dailyfoodfighter.com/hotel/)에서 날짜별 후보를 찾아보되, 스탠다드 재고와 마지막 차감액은 힐튼 로그인 후 직접 확인하세요. 지금 가지고 있는 호텔 포인트라면 다음 여행에서 한 곳에 5박을 잡는 편이 좋을까요, 아니면 지역을 나눠 묵는 게 더 편할까요?
+힐튼에 로그인해 스탠다드 객실 재고와 마지막 차감액을 확인하세요. 지금 가지고 있는 호텔 포인트라면 다음 여행에서 한 곳에 5박을 잡는 편이 좋을까요, 아니면 지역을 나눠 묵는 게 더 편할까요?
 
 *공식 약관 및 카드 혜택 최종 확인: 2026년 12월 16일. 예시 포인트와 금액은 실시간 예약 정보가 아닙니다.*
