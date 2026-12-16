@@ -15,20 +15,20 @@ last_modified_at: "2026-12-16 15:52:17 +0900"
 permalink: "/blog/tips/travel-power-adapter/"
 category: "여행 TIP"
 tags: ["국가별전압", "해외콘센트", "여행용어댑터", "변압기", "일본전압", "미국전압", "유럽콘센트"]
-og_image: "/assets/images/travel/tip-power-adapter.jpg"
+og_image: "/assets/images/travel/tip-power-adapter-pexels.webp"
 og_image_type: "image/jpeg"
-og_image_width: 960
-og_image_height: 720
-og_image_alt: "서로 다른 플러그 규격을 연결하는 어댑터 외관. 모양만으로 변압 기능을 알 수 없습니다."
-image: "/assets/images/travel/tip-power-adapter.jpg"
+og_image_width: 1200
+og_image_height: 800
+og_image_alt: "대리석 위에 놓인 여러 플러그와 흰색 충전기, USB-C 케이블"
+image: "/assets/images/travel/tip-power-adapter-pexels.webp"
 official_sources: [{"name": "Electrical Safety First 해외 전기 안전 안내", "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/travel-advice"}, {"name": "애플 20W USB-C 충전기 전원 사양", "url": "https://support.apple.com/guide/iphone/important-safety-information-iph301fc905/ios"}, {"name": "일반 슈퍼소닉 안내", "url": "https://www.dyson.com/hair-care/hair-dryers/supersonic"}, {"name": "슈퍼소닉 트래블 사용 안내", "url": "https://www.dyson.com/support/journey/guides/Hair-care/Hair-dryer/hd19"}, {"name": "IEC 가정용 플러그·콘센트 규격 안내", "url": "https://webstore.iec.ch/en/publication/23628"}, {"name": "일본정부관광국", "url": "https://www.japan.travel/en/plan/plug-and-electricity/"}, {"name": "대만 관광청", "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064"}, {"name": "홍콩관광청", "url": "https://www.discoverhongkong.com/eng/travel-guide/traveller-essentials/immigrations-and-customs.html"}, {"name": "싱가포르 관광청", "url": "https://www.visitsingapore.com/travel-tips/essential-travel-information/"}, {"name": "호주정부관광청", "url": "https://www.australia.com/en-us/facts-and-planning/about-australia/key-facts-about-australia.html"}]
-photo_credits: [{"author": "Fructibus / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:AC_Converter_Adapter_USA-EU.jpg", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "edits": "크기 조정"}, {"author": "Fg2(추정) / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:JapanesePlug.jpg", "license": "퍼블릭 도메인", "license_url": "https://commons.wikimedia.org/wiki/File:JapanesePlug.jpg#Licensing", "edits": "크기 조정"}]
+photo_credits: [{"author": "ready made / Pexels", "source": "https://www.pexels.com/ko-kr/photo/c-3921630/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}, {"author": "Jan van der Wolf / Pexels", "source": "https://www.pexels.com/photo/electric-socket-with-plug-on-grey-wall-36272732/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크롭·크기 조정"}]
 ---
 
 한국에서 쓰던 충전기를 일본 호텔에서 꺼냈는데, 콘센트 구멍부터 다르죠. 그렇다고 꽂히는 모양으로 바꿨다고 다 써도 되는 건 아니에요. 여행용 어댑터는 **플러그 모양만**, 변압기는 **전압을** 바꿉니다. 목적지의 콘센트와 전압을 보고, 마지막으로 내 기기 라벨을 대조하면 챙길 물건이 정해져요.
 
 <figure class="travel-figure">
-  <img src="/assets/images/travel/tip-power-adapter.jpg" alt="서로 다른 플러그 규격을 연결하는 어댑터 외관. 모양만으로 변압 기능을 알 수 없습니다." width="960" height="720" loading="lazy" decoding="async">
+  <img src="/assets/images/travel/tip-power-adapter-pexels.webp" alt="대리석 위에 놓인 여러 플러그와 흰색 충전기, USB-C 케이블" width="1200" height="800" loading="lazy" decoding="async">
 </figure>
 
 ## 1. 여행용 어댑터와 변압기의 차이
@@ -55,7 +55,7 @@ photo_credits: [{"author": "Fructibus / Wikimedia Commons", "source": "https://c
 표는 일반 여행자가 만나는 전원 기준입니다. 같은 유럽이라는 이유로 어댑터 하나가 모든 곳에 맞는 건 아니에요. 호텔의 멀티 콘센트나 ‘면도기 전용’ 콘센트도 일반 전원과 다를 수 있으니 표기를 먼저 보세요. 일본에서도 도쿄는 대체로 50Hz, 오사카·교토는 60Hz예요.
 
 <figure class="travel-figure">
-  <img src="/assets/images/travel/tip-power-plug.jpg" alt="일본에서 흔히 쓰는 납작한 핀 두 개의 플러그. 미국과 모양이 같아도 전압은 다릅니다." width="960" height="688" loading="lazy" decoding="async">
+  <img src="/assets/images/travel/tip-power-plug-pexels.webp" alt="회색 벽의 콘센트에 꽂힌 검은색 전원 플러그" width="1200" height="800" loading="lazy" decoding="async">
 </figure>
 
 ## 3. 내 충전기에서 ‘INPUT’ 읽는 법

@@ -1,0 +1,41 @@
+/* Self-host the same typefaces as the Everyday.zip home on service and guide pages. */
+@font-face {
+  font-family:"Packed Hangul";
+  src:url("/assets/fonts/editorial-home/packed-hangul-v1.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+00B7,U+2197,U+AC00-D7A3;
+}
+@font-face {
+  font-family:"Editorial DM Sans";
+  src:url("/assets/fonts/editorial-home/dm-sans-home-v1.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 1000;
+  font-display:swap;
+  unicode-range:U+0020-007E;
+}
+/* Packed Hangul is a home-optimized subset. Use the same SUIT family for the
+   additional Korean syllables found in service data and long-form copy. */
+@font-face {
+  font-family:"Packed Hangul Extended";
+  src:url("/assets/fonts/travel/suit-variable-v2.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3;
+}
+
+html[data-dff-typography] {
+  --dff-site-font:"Packed Hangul","Editorial DM Sans","Packed Hangul Extended","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+
+html[data-dff-typography] body {
+  font-family:var(--dff-site-font);
+}
+
+/* Keep icon, emoji and code families intact; only ordinary text and native controls inherit. */
+html[data-dff-typography] :is(.travel-article,.travel-card,.dff-home-back),
+html[data-dff-typography] :where(button,input:not([type="button"]):not([type="reset"]):not([type="submit"]),select,textarea) {
+  font-family:inherit;
+}
