@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "인천공항·김포공항 다자녀 주차 할인 50% 받는 법"
-summary: "공항 주차 할인 50%. 등록 서류와 환불 기한을 확인하세요."
+summary: "공항별 다자녀 주차 할인 등록과 사후감면을 비교해요."
 description: "인천공항과 김포공항의 다자녀 주차 할인 50%를 비교합니다. 두 자녀와 막내 나이 기준, 공항별 사전등록 사이트, 필요한 차량·가족 서류, 차량 대수, 둘째가 태아일 때의 예외와 출차 후 30일 이내 사후감면 절차를 정리했습니다."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 825
 og_image_alt: "인천국제공항 제2여객터미널 주차장 측 전경"
 image: "/assets/images/travel/air-parking.jpg"
 official_sources: [{"name": "인천 주차요금 안내", "url": "https://www.airport.kr/ap_ko/969/subview.do"}, {"name": "김포 주차요금 안내", "url": "https://www.airport.co.kr/gimpo/cms/frCon/index.do?CONTENTS_NO=2&MENU_ID=1360"}, {"name": "인천공항 정기권 관리 시스템", "url": "https://parking.airport.kr/"}, {"name": "주차장 이용약관의 감면표", "url": "https://airport.kr/sites/ap_ko/down/ParkingLot_TOU.pdf#page=12"}, {"name": "인천 사후감면 안내", "url": "https://parking.airport.kr/wp/6110_01"}, {"name": "제주특별자치도가 안내하는 한국공항공사 통합 제도", "url": "https://www.jeju.go.kr/lifecycle/policy/list.htm?act=view&page=10&seq=116"}]
-last_modified_at: "2026-12-16 14:58:27 +0900"
+last_modified_at: "2026-12-16 15:36:00 +0900"
 photo_credits: [{"author": "Dquai / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Outdoor_car_parks_in_Incheon_International_Airport_01.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "Narubaru7 / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:인천공항T2_주차장측_2024.jpg", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "edits": "크기 조정"}]
 ---
 
@@ -78,6 +78,8 @@ photo_credits: [{"author": "Dquai / Wikimedia Commons", "source": "https://commo
 | 공통 | 출차 후 30일 이내 접수 |
 
 ## 출발 전 체크리스트
+
+**어디부터 확인할까요?** 출차 전이라면 이용할 공항의 등록 사이트에서 가족 증빙과 차량 명의를 확인하세요. 이미 결제했다면 영수증을 챙겨 해당 공항의 사후감면으로 가세요. 같은 차로 인천과 김포를 모두 이용해도 한쪽 승인만으로 다른 쪽까지 적용된다고 보지 마세요.
 
 - 출발 공항과 실제 입차할 차량번호를 확인했나요?
 - 차량 명의가 다르거나 리스차라면 추가 서류를 챙겼나요?

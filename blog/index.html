@@ -1,8 +1,9 @@
 ---
 layout: travel-guide
-title: "Everyday Travel | 여행 팁·항공 마일리지·호텔 포인트"
-description: "여행 경험에서 얻은 실전 팁과 항공 마일리지·호텔 예약 정보를 전해요. 보너스 좌석을 찾고 호텔 포인트를 활용하는 방법을 확인하세요."
+title: "Everyday Travel | 공항·호텔·여행 팁"
+description: "인천공항 스마트패스와 김포공항 바이오 등록, 다자녀 주차 할인부터 호텔 포인트 숙박과 등급 비교까지. 상비약, 국가별 전압, 기내 반입 규정처럼 여행 전에 바로 확인할 정보를 공식 자료와 예시로 정리했어요."
 lang: ko
+brand_suffix: false
 no_hreflang: true
 travel_guide: true
 permalink: /blog/
@@ -11,13 +12,14 @@ permalink: /blog/
 <section class="travel-hero" aria-labelledby="guide-title">
   <div class="travel-hero-copy">
     <h1 id="guide-title" lang="en">Everyday Travel</h1>
-    <p>여행을 준비하고 다니며 얻은 팁을 나눠요. 항공 마일리지를 알뜰하게 쓰는 법부터 내게 맞는 호텔을 고르고 포인트로 예약하는 법까지 정리했어요.</p>
+    <p>공항에 가기 전엔 주차 할인과 빠른 출국 준비를, 숙소를 고를 땐 호텔 포인트와 등급 혜택을 확인하세요. 상비약과 어댑터, 기내에 들고 탈 물건도 한곳에서 찾아볼 수 있어요.</p>
+    <p class="travel-hub-note">가이드마다 공식 출처와 확인 날짜를 적었어요. <a href="/editorial-policy/">콘텐츠 작성 원칙</a></p>
   </div>
   <nav class="travel-jump" aria-label="글 모음 바로가기">
     {% for category in groups %}
     {% assign group = category.key %}
     {% assign group_guides = site.pages | where: "travel_group", group %}
-    {% if group_guides.size > 0 or category.show_when_empty %}
+    {% if group_guides.size > 0 %}
     <a class="travel-jump--{{ group }}" href="#{{ group }}-guides">{{ category.name | escape }} 글 모음</a>
     {% endif %}
     {% endfor %}
@@ -26,12 +28,11 @@ permalink: /blog/
 {% for category in groups %}
   {% assign group = category.key %}
   {% assign guides = site.pages | where: "travel_group", group | sort: "travel_order" %}
-  {% if guides.size > 0 or category.show_when_empty %}
+  {% if guides.size > 0 %}
   <section class="travel-group" id="{{ group }}-guides" aria-labelledby="{{ group }}-heading">
     <div class="travel-section-head">
       <h2 id="{{ group }}-heading">{{ category.name | escape }}</h2>
     </div>
-    {% if guides.size > 0 %}
     <div class="travel-grid">
       {% for guide in guides %}
       <article class="travel-card travel-card--{{ group }}">
@@ -44,9 +45,6 @@ permalink: /blog/
       </article>
       {% endfor %}
     </div>
-    {% else %}
-    <p class="travel-empty">아직 올라온 여행 TIP이 없어요.</p>
-    {% endif %}
   </section>
   {% endif %}
 {% endfor %}

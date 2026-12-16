@@ -88,7 +88,7 @@
 .travel-jump--tips:hover,.travel-card--tips a,.travel-article--tips .travel-learn{background:var(--guide-tips)}
 .travel-article--tips .travel-learn{border-color:var(--guide-tips-border)}
 .travel-card--tips .travel-card-meta{color:var(--guide-tips-ink)}
-.travel-empty{margin:0;color:var(--guide-muted);padding:14px 16px;border:1px dashed var(--guide-tips-border);border-radius:8px}
+.travel-hero-copy .travel-hub-note{margin-top:10px;font-size:.86rem}.travel-hub-note a{text-decoration:underline;text-underline-offset:3px}
 
 /* The three categories share title/link colors. The subtle card fills still distinguish them. */
 .travel-shell .travel-jump a{border-color:var(--line);color:var(--ink)}
@@ -105,3 +105,5 @@
 .travel-credits li{display:inline;margin:0}
 .travel-credits li:not(:last-child)::after{content:" · "}
 .travel-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.travel-byline{margin:0 0 12px;color:var(--guide-muted);font-size:.82rem}.travel-byline a{text-decoration:underline;text-underline-offset:3px}

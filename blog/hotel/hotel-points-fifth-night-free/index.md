@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "호텔 포인트 숙박 4+1 비교: 힐튼·메리어트·IHG의 차이"
-summary: "힐튼·메리어트의 5박 혜택과 IHG의 4박 혜택을 비교해요."
+summary: "힐튼은 다섯째 밤, 메리어트는 포인트가 가장 낮은 밤을 빼요."
 description: "호텔 포인트 숙박 4+1이 체인마다 어떻게 다른지 비교합니다. 힐튼의 다섯째 밤, 메리어트의 최저 포인트 밤, IHG 미국 제휴카드의 네 번째 밤을 구분하고 하얏트·아코르 포인트 사용법과 예약 화면에서 할인 확인하는 법을 알려드려요."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 734
 og_image_alt: "침대와 창 옆 의자가 있는 밝은 호텔 객실"
 image: "/assets/images/travel/hotel-points.jpg"
 official_sources: [{"name": "힐튼 아너스 약관", "url": "https://www.hilton.com/en/hilton-honors/terms/"}, {"name": "메리어트 5박 규칙", "url": "https://help.marriott.com/s/article/stay-for-5-pay-for-4-benefit"}, {"name": "IHG 미국 제휴카드 안내", "url": "https://www.ihg.com/onerewards/content/us/en/card"}, {"name": "하얏트 어워드 차트", "url": "https://world.hyatt.com/content/gp/en/rewards/free-nights-upgrades.html"}, {"name": "브랜드 익스플로러 조건", "url": "https://world.hyatt.com/content/gp/en/landing/brand-explorer-award.html"}, {"name": "ALL Accor 이용 약관", "url": "https://all.accor.com/a/en/loyalty-program/legal/terms-and-conditions.html"}]
-last_modified_at: "2026-12-16 14:58:27 +0900"
+last_modified_at: "2026-12-16 15:36:00 +0900"
 photo_credits: [{"author": "Lelani Badenhorst / Pexels", "source": "https://www.pexels.com/photo/scenic-view-of-a-resort-6789818/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크기 조정"}, {"author": "Max Vakhtbovych / Pexels", "source": "https://www.pexels.com/photo/room-interior-in-hotel-with-bed-6186829/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
 ---
 
@@ -78,6 +78,8 @@ photo_credits: [{"author": "Lelani Badenhorst / Pexels", "source": "https://www.
 </figure>
 
 ## 5. 4+1을 쓸지 말지 결정하는 체크리스트
+
+**결제 직전 비교할 값:** 같은 호텔·객실·인원으로 4박과 5박의 총포인트를 각각 적어 보세요. 혜택이 적용된 5박이라도 추가 식사나 교통 비용까지 무료인 것은 아니에요. 5박을 채우려고 일정을 늘리는 경우에는 이 차이부터 비교하세요.
 
 - 원래 필요했던 일정인가요, 혜택 때문에 하루를 늘리는 건가요?
 - 전 기간 같은 호텔·대상 객실 유형으로 예약이 가능한가요?

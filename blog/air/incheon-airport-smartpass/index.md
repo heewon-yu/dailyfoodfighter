@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "인천공항 스마트패스 등록 방법: 여권부터 탑승권까지"
-summary: "여권·얼굴로 ID를 만들고 탑승권을 연결하세요."
+summary: "여권과 얼굴로 스마트패스 ID를 만들고 탑승권을 연결해요."
 description: "인천공항 스마트패스에서 여권과 얼굴로 ID를 만들고 출국편 탑승권을 연결하는 방법을 정리했습니다. 만 7세 이상 이용 기준, 법정대리인 동의, 5년 유효기간과 여권 재발급 시 재등록, 출국장과 탑승구의 차이까지 확인하세요."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 825
 og_image_alt: "인천공항 제1여객터미널 내부 전경"
 image: "/assets/images/travel/air-smartpass.jpg"
 official_sources: [{"name": "인천공항 스마트패스 공식 이용안내", "url": "https://airinfo.airport.kr/ap_ko/889/subview.do"}, {"name": "인천국제공항공사의 앱 등록 안내", "url": "https://www.airport.kr/co_ko/664/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGY29fa28lMkY4NCUyRjEzODU0MSUyRmFydGNsVmlldy5kbyUzRg%3D%3D"}, {"name": "인천공항 전용라인 안내", "url": "https://www.airport.kr/ap_en/1416/subview.do"}, {"name": "법무부 자동출입국심사", "url": "https://immigration.go.kr/moj/193/subview.do"}]
-last_modified_at: "2026-12-16 14:58:27 +0900"
+last_modified_at: "2026-12-16 15:36:00 +0900"
 photo_credits: [{"author": "Sgroey / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Incheon_airport_departure_gate_access.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "AirportTerminalGuy / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:ICN_T1_Terminal.jpg", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "edits": "크기 조정"}]
 ---
 
@@ -71,6 +71,8 @@ photo_credits: [{"author": "Sgroey / Wikimedia Commons", "source": "https://comm
 </figure>
 
 ## 가족 여행이라면 이렇게 확인하세요
+
+**오랜만에 출국한다면:** 스마트패스 ID가 남아 있는지와 이번 여행의 탑승권이 연결됐는지를 따로 확인하세요. 최근 여권을 바꿨다면 탑승권만 연결하기 전에 ID 재등록부터 확인하고, 스마트패스를 쓰더라도 여권과 탑승권은 챙기세요.
 
 보호자와 만 10세, 만 6세 아이가 함께 간다고 해볼게요. 만 10세 아이는 법정대리인 동의 후 등록할 수 있지만 만 6세 아이는 등록할 수 없습니다. 같이 이동하려면 처음부터 일반 출국장으로 가도 돼요. 반대로 모두 등록할 수 있는 나이라면 사람별 ID뿐 아니라 사람별 탑승권 상태도 확인하는 게 중요합니다.
 

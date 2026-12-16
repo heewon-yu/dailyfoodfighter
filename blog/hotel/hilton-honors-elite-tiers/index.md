@@ -21,7 +21,7 @@ og_image_height: 1650
 og_image_alt: "대형 계단과 샹들리에가 있는 호텔 로비"
 image: "/assets/images/travel/hilton-tiers.jpg"
 official_sources: [{"name": "힐튼 등급 개편 공식 안내", "url": "https://www.hilton.com/en/p/hilton-honors/tier-updates/"}, {"name": "힐튼 아너스 약관", "url": "https://www.hilton.com/en/hilton-honors/terms/"}, {"name": "롯데카드 상품 비교", "url": "https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14735-A14735"}, {"name": "힐튼 국내 제휴카드 안내", "url": "https://www.hilton.com/ko/hilton-honors/credit-cards/"}, {"name": "롯데 대상 행사", "url": "https://m.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=10849"}, {"name": "일반·완화 금액 비교 공지", "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8378"}, {"name": "아멕스 코리아 혜택 안내", "url": "https://www.americanexpress.com/ko-kr/network/benefits/offers/offer011.html"}]
-last_modified_at: "2026-12-16 14:58:27 +0900"
+last_modified_at: "2026-12-16 15:36:00 +0900"
 photo_credits: [{"author": "cottonbro studio / Pexels", "source": "https://www.pexels.com/photo/breakfast-table-setting-in-a-hotel-room-6466281/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크기 조정"}, {"author": "Faheem Ahamad / Pexels", "source": "https://www.pexels.com/photo/elegant-hotel-interior-with-grand-staircase-40495065/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
 ---
 
@@ -80,6 +80,8 @@ photo_credits: [{"author": "cottonbro studio / Pexels", "source": "https://www.p
 | 이그제큐티브 라운지 | 다이아몬드. 해당 호텔의 라운지 운영 여부 확인 |
 
 ## 5. 실제로 쓰는 혜택이 연회비와 맞는지 보세요
+
+**카드를 고르기 전:** 객실에 조식이 이미 포함된 날은 등급으로 아끼는 비용에서 빼세요. 라운지나 업그레이드도 호텔마다 다르니 보장된 금액처럼 더하지 말고, 이번 여행에서 실제로 쓸 혜택만 연회비와 비교하세요. 연박을 계획 중이라면 [힐튼 포인트 5박 조건](/blog/hotel/hotel-points-fifth-night-free/)도 함께 보세요.
 
 골드가 필요한지 판단할 때 객실 업그레이드는 기대치가 아니라 보너스로 두세요. 예를 들어 어차피 조식에 쓸 금액이 2인 합계 4만 원이고, 1년에 혜택이 적용되는 조식을 4회 이용한다면 절약액은 최대 16만 원 정도예요. 이미 조식 포함 요금을 선택했거나 현지에서 조식을 사지 않을 예정이면 이 금액도 줄어듭니다.
 
