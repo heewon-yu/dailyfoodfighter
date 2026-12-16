@@ -6,7 +6,7 @@ permalink: /feed-ko.xml
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Everyday.zip — 여행 가이드와 생활 도구 (한국어)</title>
-    <description>한국어 여행 가이드(항공·호텔)와 Everyday.zip 생활 도구 안내입니다.</description>
+    <description>한국어 여행 가이드(항공·호텔·여행 TIP)와 Everyday.zip 생활 도구 안내입니다.</description>
     <language>ko</language>
     <link>{{ site.url }}{{ site.baseurl }}/</link>
     <atom:link href="{{ '/feed-ko.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
@@ -37,6 +37,17 @@ permalink: /feed-ko.xml
       도구·서비스 페이지가 피드에 없으면 색인 요청을 일일이 손으로 해야 한다.
       목록은 _data/service_hubs.yml에서 관리한다.
     {%- endcomment -%}
+    {% assign travel_articles = site.pages | where: "layout", "travel-article" | sort: "date" | reverse %}
+    {% for guide in travel_articles %}{% unless guide.noindex %}
+      <item>
+        <title>{{ guide.title | xml_escape }}</title>
+        <description>{{ guide.description | xml_escape }}</description>
+        <pubDate>{{ guide.date | date_to_rfc822 }}</pubDate>
+        <link>{{ guide.url | absolute_url | xml_escape }}</link>
+        <guid isPermaLink="true">{{ guide.url | absolute_url | xml_escape }}</guid>
+        <category>{{ guide.category | xml_escape }}</category>
+      </item>
+    {% endunless %}{% endfor %}
     {% for hub in site.data.service_hubs %}
       <item>
         <title>{{ hub.ko_title | xml_escape }}</title>

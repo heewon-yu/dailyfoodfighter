@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "기내 반입품과 위탁 수하물: 액체·보조배터리는 어디에 넣을까?"
-summary: "액체·보조배터리·면세품, 어느 가방에 넣을지 확인하세요."
+summary: "국제선 액체는 용기 크기를 봐요. 보조배터리는 부치지 말고 기내 반입 용량과 개수를 확인하세요."
 description: "한국 출발편의 기내 반입품과 위탁 수하물을 품목별로 정리했습니다. 국제선 액체의 100mL 용기와 1L 지퍼백 기준, 보조배터리 최대 두 개와 100Wh 초과 승인, 처방약과 유아식 예외, 액체 면세품 봉인과 환승 때 확인할 조건까지 살펴보세요."
 lang: "ko"
 no_hreflang: true
@@ -11,6 +11,7 @@ travel_group: "tips"
 travel_order: 3
 reviewed_at: "2026-12-16"
 date: "2026-12-16 15:08:11 +0900"
+last_modified_at: "2026-12-16 15:36:00 +0900"
 permalink: "/blog/tips/carry-on-or-checked-baggage/"
 category: "여행 TIP"
 tags: ["기내반입품", "위탁수하물", "기내수하물", "보조배터리기내반입", "국제선액체", "면세품봉인", "인천공항"]

@@ -27,6 +27,9 @@ layout: null
     {%- assign page_skip = site.data.sitemap_exclude | where: 'url', page_url -%}
     {%- unless p.noindex or page_url == '/' or page_skip.size > 0 or page_url contains '.xml' or page_url contains '.txt' or page_url contains '.json' or page_url contains '.md' or page_url contains '/assets/' or page_url contains '/404' -%}
       {%- assign page_lm = site.data.sitemap_lastmod[page_url] -%}
+      {%- if p.layout == "travel-article" -%}
+        {%- assign page_lm = p.last_modified_at | default: p.date | date_to_xmlschema -%}
+      {%- endif -%}
   <url><loc>{{ page_url | absolute_url | uri_escape | xml_escape }}</loc>{% if page_lm %}<lastmod>{{ page_lm }}</lastmod>{% endif %}</url>
     {%- endunless -%}
   {%- endfor -%}

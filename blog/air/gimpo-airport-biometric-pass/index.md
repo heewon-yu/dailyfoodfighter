@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "김포공항 바이오 등록 방법: 손정맥 인증과 첫 이용 준비물"
-summary: "앱으로 신청하고 공항에서 손정맥을 등록하세요."
+summary: "김포공항에서는 앱 신청 뒤 현장에서 손정맥을 등록해요. 첫 이용 때 쓸 신분증도 챙기세요."
 description: "김포공항 바이오 등록을 앱 사전등록, 공항 손정맥 등록, 첫 게이트 신분증 확인 순서로 정리했습니다. 만 7~13세 자녀의 준비물, 외국인 등록 조건, 5년 유효기간 기준, 국내선과 국제선 이용 차이를 출발 전에 확인하세요."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 825
 og_image_alt: "김포공항 국내선 청사 전경"
 image: "/assets/images/travel/air-gimpo.jpg"
 official_sources: [{"name": "김포공항 빠른수속 안내", "url": "https://www.airport.co.kr/gimpo/cms/frCon/index.do?MENU_ID=1130"}, {"name": "김포공항 바이오 FAQ", "url": "https://www.airport.co.kr/gimpo/cms/frCon/index.do?MENU_ID=2710"}, {"name": "김포공항 등록·조회 안내", "url": "https://www.airport.co.kr/gimpo/cms/frCon/index.do?CONTENTS_NO=10&MENU_ID=1130"}]
-last_modified_at: "2026-12-16 14:58:27 +0900"
+last_modified_at: "2026-12-16 15:36:00 +0900"
 photo_credits: [{"author": "Ken Eckert / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Gimpo_International_Terminal.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "Hajoon0102 / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:GMP_domestic.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}]
 ---
 

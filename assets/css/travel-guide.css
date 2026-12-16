@@ -80,7 +80,7 @@
 
 .travel-learn{padding:12px 15px}
 .travel-learn h2{margin-bottom:5px}
-.travel-learn p{max-width:36em;font-size:.95rem;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.travel-learn p{max-width:27em;font-size:.95rem;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 
 /* Destination tips use a distinct but quiet color in the guide index. */
 .travel-shell{--guide-tips:#e9f0e9;--guide-tips-border:#cad9cb;--guide-tips-ink:#315443}
@@ -88,7 +88,7 @@
 .travel-jump--tips:hover,.travel-card--tips a,.travel-article--tips .travel-learn{background:var(--guide-tips)}
 .travel-article--tips .travel-learn{border-color:var(--guide-tips-border)}
 .travel-card--tips .travel-card-meta{color:var(--guide-tips-ink)}
-.travel-empty{margin:0;color:var(--guide-muted);padding:14px 16px;border:1px dashed var(--guide-tips-border);border-radius:8px}
+.travel-hero-copy .travel-hub-note{margin-top:10px;font-size:.86rem}.travel-hub-note a{text-decoration:underline;text-underline-offset:3px}
 
 /* The three categories share title/link colors. The subtle card fills still distinguish them. */
 .travel-shell .travel-jump a{border-color:var(--line);color:var(--ink)}
@@ -105,3 +105,24 @@
 .travel-credits li{display:inline;margin:0}
 .travel-credits li:not(:last-child)::after{content:" · "}
 .travel-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.travel-byline{margin:0 0 12px;color:var(--guide-muted);font-size:.82rem}.travel-byline a{text-decoration:underline;text-underline-offset:3px}
+
+/* Keep Korean words intact and avoid a lone word on the last line at phone widths. */
+@media (max-width:700px){
+  .travel-article-head h1,.travel-card h3,.travel-prose h2,.travel-prose h3{
+    word-break:keep-all;
+    line-break:strict;
+    text-wrap:balance;
+  }
+  .travel-hero-copy>p,.travel-card h3+p,.travel-learn p,.travel-byline,
+  .travel-prose p,.travel-prose li,.travel-related li{
+    word-break:keep-all;
+    line-break:strict;
+    text-wrap:pretty;
+  }
+  .travel-learn p{text-wrap:balance}
+  .travel-prose th,.travel-prose td{word-break:keep-all;line-break:strict}
+  .travel-credits{word-break:keep-all;line-break:strict}
+  .travel-article time,.travel-card time{white-space:nowrap}
+}

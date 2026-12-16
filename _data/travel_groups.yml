@@ -4,4 +4,3 @@
   name: 호텔
 - key: tips
   name: 여행 TIP
-  show_when_empty: true
