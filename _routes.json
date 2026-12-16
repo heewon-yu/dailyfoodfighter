@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "include": [
+    "/posts",
+    "/posts/*",
+    "/en",
+    "/en/*",
+    "/category",
+    "/category/*",
+    "/tags",
+    "/tags/*",
+    "/tags.html",
+    "/ingredients",
+    "/ingredients/*",
+    "/nutrition-calculator",
+    "/nutrition-calculator/*",
+    "/api/*",
+    "/benefits/api/*"
+  ],
+  "exclude": []
+}

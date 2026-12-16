@@ -24,11 +24,15 @@ adsense_ready: false
 markdown: kramdown
 permalink: /posts/:title/
 
-# Cloudflare Pages reads _headers (and _redirects) from the build output root.
+# Cloudflare Pages reads _headers, _redirects, _routes.json from the build output root.
 # Jekyll drops files beginning with an underscore, so list it explicitly.
 include:
   - _headers
   - _redirects
+  # 2026-12-17 Functions 호출 범위를 삭제한 옛 블로그 접두사(+API)로 좁힌다.
+  # 좁히지 않으면 정적 자산 요청까지 Functions를 타 요금·지연이 늘고,
+  # _redirects가 Functions 경로에는 적용되지 않아 기존 301 규칙이 깨질 수 있다.
+  - _routes.json
 
 # SvelteKit 소스(apps/benefits)는 Jekyll이 건드리면 안 된다.
 # apps/ 안의 package.json·*.ts·.svelte-kit 등이 _site로 복사되거나 깨지지 않도록 제외한다.
