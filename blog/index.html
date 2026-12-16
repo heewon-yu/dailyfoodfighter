@@ -1,22 +1,28 @@
 ---
 layout: travel-guide
-title: "여행 가이드 | 대한항공 마일리지와 힐튼 포인트 실전 사용법"
+title: "Everyday Travel | 대한항공 마일리지와 힐튼 포인트 실전 사용법"
 description: "대한항공 보너스 좌석과 일등석 달력, 힐튼 포인트 숙박과 무료 숙박권을 실제 예약 전에 비교하는 방법을 읽어보세요."
 lang: ko
 no_hreflang: true
 travel_guide: true
 permalink: /blog/
 ---
+{% assign groups = "air,hotel" | split: "," %}
 <section class="travel-hero" aria-labelledby="guide-title">
-  <p class="travel-kicker" lang="en">EVERYDAY.ZIP / TRAVEL GUIDE</p>
-  <h1 id="guide-title">여행 가이드</h1>
-  <p>마일리지는 어느 날 쓰면 좋을까요? 호텔은 포인트와 현금 중 어느 쪽이 나을까요?<br class="travel-desktop"> 바쁜 예약 화면에 들어가기 전, 우리 도구로 후보를 좁히는 방법을 정리했어요.</p>
-  <nav class="travel-jump" aria-label="가이드 분류">
-    <a href="#air-guides"><span aria-hidden="true">✈</span> 항공 가이드</a>
-    <a href="#hotel-guides"><span aria-hidden="true">◇</span> 호텔 가이드</a>
+  <div class="travel-hero-copy">
+    <h1 id="guide-title" lang="en">Everyday Travel</h1>
+    <p class="travel-hero-subtitle">항공 마일리지·호텔 포인트 여행 가이드</p>
+    <p>보너스 좌석을 찾고, 숙박에 포인트를 쓸지 결정하는 데 필요한 글을 모았어요.</p>
+  </div>
+  <nav class="travel-jump" aria-label="글 모음 바로가기">
+    {% for group in groups %}
+    {% assign group_guides = site.pages | where: "travel_group", group %}
+    {% if group_guides.size > 0 %}
+    <a class="travel-jump--{{ group }}" href="#{{ group }}-guides">{% if group == "air" %}항공{% else %}호텔{% endif %} 글 모음</a>
+    {% endif %}
+    {% endfor %}
   </nav>
 </section>
-{% assign groups = "air,hotel" | split: "," %}
 {% for group in groups %}
   {% assign guides = site.pages | where: "travel_group", group | sort: "travel_order" %}
   {% if guides.size > 0 %}
@@ -24,20 +30,20 @@ permalink: /blog/
     <div class="travel-section-head">
       <div>
         {% if group == "air" %}
-        <p class="travel-kicker" lang="en">01 / IN THE AIR</p><h2 id="{{ group }}-heading">항공</h2>
+        <h2 id="{{ group }}-heading">항공</h2>
         <p>보너스 좌석을 찾고, 마일과 현금을 비교해요.</p>
         {% else %}
-        <p class="travel-kicker" lang="en">02 / CHECK IN</p><h2 id="{{ group }}-heading">호텔</h2>
+        <h2 id="{{ group }}-heading">호텔</h2>
         <p>포인트와 숙박권으로 예약할 날짜를 골라요.</p>
         {% endif %}
       </div>
-      {% if group == "air" %}<a href="/air/" class="travel-text-link">마일지도 열기 ↗</a>{% else %}<a href="/hotel/" class="travel-text-link">호텔지도 열기 ↗</a>{% endif %}
+      {% if group == "air" %}<a href="/air/" class="travel-text-link">마일지도 열기</a>{% else %}<a href="/hotel/" class="travel-text-link">호텔지도 열기</a>{% endif %}
     </div>
     <div class="travel-grid">
       {% for guide in guides %}
       <article class="travel-card travel-card--{{ group }}">
         <a href="{{ guide.url | relative_url }}">
-          <p class="travel-card-meta"><span>{% if group == "air" %}항공{% else %}호텔{% endif %} {{ guide.travel_order | prepend: '0' }}</span><span aria-hidden="true">↗</span></p>
+          <p class="travel-card-meta"><span>{% if group == "air" %}항공{% else %}호텔{% endif %}</span><span class="travel-card-read">읽기</span></p>
           <h3>{{ guide.title | escape }}</h3>
           <p>{{ guide.description | escape }}</p>
           <time datetime="{{ guide.reviewed_at | date: '%Y-%m-%d' }}">{{ guide.reviewed_at | date: '%Y.%m.%d' }} 확인</time>
