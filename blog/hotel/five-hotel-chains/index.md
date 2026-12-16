@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "5대 호텔 체인 비교: 힐튼·메리어트·하얏트·IHG·아코르"
-summary: "5대 호텔 체인의 럭셔리·실속 브랜드를 비교해요. 위치, 객실 정원, 조식 조건도 함께 보세요."
+summary: "힐튼·메리어트·하얏트·IHG·아코르의 럭셔리·실속 브랜드를 비교했어요. 가족여행이라면 객실 정원부터 걸러내고, 조식과 이동 비용을 더해 같은 조건으로 비교하세요."
 description: "힐튼·메리어트·하얏트·IHG·아코르의 대표 럭셔리와 실속 브랜드를 한눈에 비교합니다. 일본 도심, 몰디브 리조트, 다낭, 파리처럼 여행지에 따라 먼저 볼 브랜드와, 위치·조식·객실 정원·포인트를 같은 조건으로 비교하는 예약 순서도 알려드려요."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 734
 og_image_alt: "흰색 소파와 검은 카펫이 놓인 현대적인 호텔 로비"
 image: "/assets/images/travel/hotel-chains.jpg"
 official_sources: [{"name": "하얏트 일본 호텔", "url": "https://www.hyatt.com/en-US/promo/hotels-in-japan"}, {"name": "힐튼 몰디브 공식 목록", "url": "https://www.hilton.com/en/locations/maldives/resorts/"}, {"name": "인터컨티넨탈 다낭 공식 페이지", "url": "https://www.ihg.com/intercontinental/hotels/us/en/danang-city/dadha/hoteldetail"}, {"name": "아코르 파리 공식 목록", "url": "https://all.accor.com/a/en/destination/city/hotels-paris-v2996.html"}, {"name": "힐튼 호텔 목록", "url": "https://www.hilton.com/en/locations/"}, {"name": "메리어트 브랜드", "url": "https://www.marriott.com/brands.mi"}, {"name": "하얏트 브랜드·호텔 목록", "url": "https://www.hyatt.com/development/explore-hotels/"}, {"name": "IHG 브랜드", "url": "https://www.ihg.com/content/us/en/about/brands"}, {"name": "아코르 멤버십·브랜드", "url": "https://all.accor.com/loyalty-program/earn/stay/index.en.shtml"}]
-last_modified_at: "2026-12-16 15:36:00 +0900"
+last_modified_at: "2026-12-16 15:52:17 +0900"
 photo_credits: [{"author": "Ranojit Chakraborty / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Conrad_Maldives_Rangali_Island_Resort_%E2%80%94_waterfront_and_terrace_(evening)_2016-06-23.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}, {"author": "Max Vakhtbovych / Pexels", "source": "https://www.pexels.com/photo/modern-spacious-lobby-of-luxury-hotel-6758532/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
 ---
 
