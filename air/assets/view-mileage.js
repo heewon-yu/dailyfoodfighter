@@ -151,12 +151,16 @@
 
   /* --------------------------------------------------------- 성수기 표 */
 
-  function periodCell(year, month, periods) {
+  function peakMonthCell(year, month, periods) {
     const yearTable = periods[year];
     if (!yearTable) return Air.el("td", { class: "peak-cell cell-muted", text: "—" });
 
     const ranges = yearTable[String(month)] || [];
-    if (!ranges.length) return Air.el("td", { class: "cell-muted", text: "성수기 없음" });
+    if (!ranges.length) {
+      return Air.el("td", { class: "cell-muted", text:
+        year === "2027" && month === 12 && periods === Air.award.peakPeriodsAll()["국제선_미주출발외"]
+          ? "미공지" : "성수기 없음" });
+    }
 
     return Air.el("td", { class: "peak-cell" }, ranges.map(range =>
       Air.el("span", { class: "peak-range", text: fmtRange(range) })
@@ -177,7 +181,7 @@
     const body = Air.el("tbody", null, MONTHS.map(month =>
       Air.el("tr", null, [
         Air.el("th", { scope: "row", text: `${month}월` }),
-        ...years.map(year => periodCell(year, month, periods))
+        ...years.map(year => peakMonthCell(year, month, periods))
       ])
     ));
 
@@ -189,6 +193,135 @@
       ])
     ]);
   }
+
+
+  function routePeakPeriods(origin, year) {
+    const { key, periods } = Air.award.peakPeriods(origin);
+    const months = periods[year];
+    if (!months) return { label: "공식 일정 미확인", ranges: [] };
+
+    const ranges = Object.values(months).flat().map(range => {
+      const [start, end] = String(range).split("~");
+      return { start: year + "-" + start, end: year + "-" + (end || start) };
+    }).sort((a, b) => a.start.localeCompare(b.start));
+    const joined = [];
+    for (const range of ranges) {
+      const previous = joined[joined.length - 1];
+      const nextDay = previous && new Date(Date.parse(previous.end + "T00:00:00Z") + 86400000).toISOString().slice(0, 10);
+      if (previous && range.start <= nextDay) {
+        if (range.end > previous.end) previous.end = range.end;
+      } else {
+        joined.push({ ...range });
+      }
+    }
+    return {
+      label: key === "국제선_미주출발" ? "미주 출발" : "미주 출발 외",
+      ranges: joined.map(range => fmtRange(range.start.slice(5) + "~" + range.end.slice(5))),
+      decemberPending: key === "국제선_미주출발외" && year === "2027" && (months["12"] || []).length === 0
+    };
+  }
+
+  function routePeakCell(period, same) {
+    return Air.el("td", same ? { colspan: "2" } : null, [
+      Air.el("span", { class: "route-peak__rule", text: same ? "가는 편·오는 편 동일" : period.label }),
+      Air.el("div", { class: "route-peak__dates" }, period.ranges.length
+        ? period.ranges.map(range => Air.el("span", { class: "route-peak__date", text: range }))
+        : [Air.el("span", { text: period.label === "공식 일정 미확인" ? "—" : "해당 연도 공개 기간 없음" })]),
+      period.decemberPending ? Air.el("span", { class: "route-peak__pending", text: "12월 미공지" }) : null
+    ]);
+  }
+
+  function routePeakSection(airports) {
+    const routes = Air.award.routes().filter(route => airports.has(route.origin) && airports.has(route.destination));
+    const periods = Air.award.peakPeriodsAll();
+    const years = [...new Set(["국제선_미주출발외", "국제선_미주출발"].flatMap(key => Object.keys(periods[key] || {})))].sort().reverse();
+    const title = Air.el("h2", { text: "전 노선 성수기 기간" });
+    if (!routes.length || !years.length) {
+      return Air.el("section", { class: "air-section" }, [title, Air.el("p", { text: "노선 또는 성수기 일정을 불러오지 못했습니다." })]);
+    }
+
+    routes.sort((a, b) => a.origin.localeCompare(b.origin) ||
+      (airports.get(a.destination).city || airports.get(a.destination).name || a.destination).localeCompare(
+        airports.get(b.destination).city || airports.get(b.destination).name || b.destination, "ko"
+      ) || a.destination.localeCompare(b.destination));
+    const select = Air.el("select", { id: "route-peak-year" }, years.map(year => Air.el("option", { value: year, text: year + "년" })));
+    const body = Air.el("tbody");
+    const caption = Air.el("caption", { class: "route-peak__caption" });
+
+    function renderYear() {
+      const year = select.value || years[0];
+      caption.textContent = year + "년 마일지도 국제선 " + routes.length + "개 노선 성수기 (현지 탑승일 기준)";
+      const cache = new Map();
+      function lookup(code) {
+        const key = Air.award.peakKey(code);
+        if (!cache.has(key)) cache.set(key, routePeakPeriods(code, year));
+        return cache.get(key);
+      }
+      body.replaceChildren(...routes.map(({ origin, destination }) => {
+        const out = lookup(origin);
+        const back = lookup(destination);
+        const same = out === back;
+        const from = airports.get(origin);
+        const to = airports.get(destination);
+        return Air.el("tr", null, [
+          Air.el("th", { scope: "row" }, [
+            Air.el("strong", { text: origin + " ↔ " + destination }),
+            Air.el("small", { text: (from.city || from.name || origin) + " ↔ " + (to.city || to.name || destination) })
+          ]),
+          routePeakCell(out, same),
+          same ? null : routePeakCell(back, false)
+        ]);
+      }));
+    }
+
+    select.addEventListener("change", renderYear);
+    renderYear();
+    return Air.el("section", { class: "air-section route-peak" }, [
+      title,
+      Air.el("p", { class: "air-inline-note", text: "노선 선택 없이 전체 날짜를 비교할 수 있습니다. 가는 편과 오는 편은 각 구간 출발지와 탑승일로 판정합니다." }),
+      Air.el("label", { class: "route-peak__year", for: "route-peak-year" }, ["연도", select]),
+      Air.el("div", { class: "route-peak__table" }, [
+        Air.el("table", { class: "air-table" }, [
+          caption,
+          Air.el("thead", null, Air.el("tr", null, [
+            Air.el("th", { scope: "col", text: "노선" }),
+            Air.el("th", { scope: "col", text: "가는 편" }),
+            Air.el("th", { scope: "col", text: "오는 편" })
+          ])),
+          body
+        ])
+      ])
+    ]);
+  }
+
+  function initMileageTabs(chart, peak) {
+    const buttons = [$("air-mileage-chart-tab"), $("air-mileage-peak-tab")];
+    if (buttons.some(button => !button)) return;
+    const panels = [chart, peak];
+    function selectTab(index, focus) {
+      buttons.forEach((button, i) => {
+        button.setAttribute("aria-selected", String(i === index));
+        button.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (focus) buttons[index].focus();
+    }
+    buttons.forEach((button, i) => {
+      button.addEventListener("click", () => selectTab(i));
+      button.addEventListener("keydown", event => {
+        let next;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = 1 - i;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = 1;
+        else return;
+        event.preventDefault();
+        selectTab(next, true);
+      });
+    });
+    selectTab(location.hash === "#air-mileage-peak" ? 1 : 0);
+    $("air-mileage-chart-tabs").hidden = false;
+  }
+
 
   /* ------------------------------------------------------------- 등급 안내 */
 
@@ -945,10 +1078,11 @@
 
   async function init() {
     Air.mountChrome();
+    let airports = new Map();
 
     try {
       await Air.award.load();
-      await Air.airports();
+      airports = await Air.airports();
     } catch (error) {
       console.warn("AIR: award data unavailable", error);
     }
@@ -962,7 +1096,8 @@
       ])
     ]));
 
-    $("air-mileage-chart").replaceChildren(chartSection());
+    const chart = $("air-mileage-chart");
+    chart.replaceChildren(chartSection());
 
     const calcSlot = $("air-mileage-calc");
     if (calcSlot) {
@@ -975,11 +1110,12 @@
     if (hotpickSlot && hotpick) hotpickSlot.replaceChildren(hotpick);
 
     const tables = $("air-mileage-peak");
-    tables.replaceChildren(
+    const sharedTables = Air.el("details", { class: "air-section inline-faq" }, [Air.el("summary", { text: "출발 지역별 월간 성수기 표 보기" })]);
+    sharedTables.append(
       peakTable(
         "국제선_미주출발외",
         "2026~2027 성수기 — 국제선(미주 출발 제외)",
-        "대한민국 출발·도착 여정은 각 구간 탑승일 기준으로 성수기를 적용합니다. 표에 없는 달은 성수기가 없는 평수기입니다."
+        "대한민국 출발·도착 여정은 각 구간 탑승일 기준으로 성수기를 적용합니다. 미공지 기간은 발권 전 공식 표를 다시 확인하세요."
       ),
       peakTable(
         "국제선_미주출발",
@@ -987,6 +1123,9 @@
         "미주 지역에서 출발하는 구간(예: 뉴욕→인천)은 이 표의 성수기 기간을 적용합니다."
       )
     );
+
+    tables.replaceChildren(routePeakSection(airports), sharedTables);
+    initMileageTabs(chart, tables);
 
     if (Air.award) {
       const rule = Air.award.peakRule();
