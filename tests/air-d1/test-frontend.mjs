@@ -286,6 +286,75 @@ async function main() {
     ok(payload.rows.length > 1000, 'D1 에서 행을 읽는다', payload.rows.length);
   }
 
+  /* Route detail keeps the same rows, while its D1 fallback never loads whole months. */
+  {
+    async function run(route) {
+      installCaches();
+      const { fetchImpl, calls } = makeFetch(env);
+      installBrowserGlobals(fetchImpl, '?data=d1');
+      const Air = await loadApp();
+      d1.resetStats();
+      const payload = await Air.data(route ? { route } : {});
+      const reads = d1.stats.log.filter(entry => entry.mode === 'all' &&
+        (/^SELECT \* FROM air_award_dates WHERE month =/i.test(entry.sql) ||
+         /^WITH requested\(origin, destination, month\) AS \(VALUES/i.test(entry.sql)))
+        .reduce((sum, entry) => sum + entry.scanned, 0);
+      return { rows: payload.rows, reads, allReads: d1.stats.rowsScanned, calls };
+    }
+    const route = { origin: 'ICN', destination: 'ORD' };
+    const match = (row, pair) => row.origin === pair.origin && row.destination === pair.destination;
+    const baseline = await run();
+    const scoped = await run(route);
+    const expected = baseline.rows.filter(row => match(row, route));
+    ok(expected.length > 0, 'route regression fixture is nonempty');
+    const signature = row => [row.date, row.cabinKey, row.status, row.collectedAt].join('|');
+    eq(JSON.stringify(scoped.rows.map(signature).sort()), JSON.stringify(expected.map(signature).sort()),
+      'route detail preserves date, cabin, availability and collection timestamp');
+    const routeCalls = scoped.calls.filter(url => url.startsWith('/api/air/routes?'));
+    ok(routeCalls.length > 0 && routeCalls.every(url => {
+      const scopes = new URL(url, 'https://dailyfoodfighter.test').searchParams.get('scopes');
+      return scopes && scopes.split(',').every(scope => scope.startsWith('ICN-ORD-'));
+    }), 'selected route fallback only requests its own scopes', routeCalls);
+    ok(scoped.reads > 0 && scoped.reads < baseline.reads / 5, 'selected route reads fewer than 20% of baseline', { baseline: baseline.reads, scoped: scoped.reads });
+    const reverse = await window.Air.data({ route: { origin: 'ORD', destination: 'ICN' } });
+    ok(reverse.rows.length > 0 && reverse.rows.every(row => row.origin === 'ORD' && row.destination === 'ICN'),
+      'route change is isolated from the previous route cache');
+    console.log(`[7] D1 route detail: ${baseline.reads} → ${scoped.reads} seat-table reads, ${scoped.rows.length} rows unchanged (all queries ${baseline.allReads} → ${scoped.allReads})`);
+  }
+
+  {
+    const savedPrepare = d1.prepare.bind(d1);
+    const plans = [];
+    d1.prepare = sql => {
+      const statement = savedPrepare(sql);
+      if (!sql.includes('CROSS JOIN air_award_dates')) return statement;
+      return { bind(...args) {
+        plans.push({ size: args.length, details: d1.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...args).map(row => row.detail) });
+        return statement.bind(...args);
+      } };
+    };
+    try {
+      const keys = d1.db.prepare('SELECT DISTINCT origin, destination, month FROM air_award_dates ORDER BY month, origin, destination LIMIT 50').all()
+        .map(row => `${row.origin}-${row.destination}-${row.month}`);
+      const ask = async scopes => {
+        const query = new URLSearchParams({ scopes: scopes.join(','), fresh: '1' });
+        const response = await routesHandler.onRequestGet({
+          request: new Request(`https://dailyfoodfighter.test/api/air/routes?${query}`), env
+        });
+        return response.json();
+      };
+      const full = await ask(keys);
+      ok(full.ok && full.scopes.length === 50 && full.items.length > 0, '50 scopes work within the D1 parameter bound');
+      eq(plans.length, 2, '50 scopes split across two SQL statements');
+      ok(plans.every(plan => plan.size <= 100 &&
+        plan.details.some(detail => /^SEARCH a USING INDEX .*origin=\? AND destination=\? AND month=\?/.test(detail)) &&
+        !plan.details.some(detail => /^SCAN a(?: |$)/.test(detail))), 'scope plan uses exact index probes, not an award-table scan', plans);
+      const repeated = await ask([...keys.slice(0, 49), keys[0]]);
+      const deduped = await ask(keys.slice(0, 49));
+      eq(repeated.items.length, deduped.items.length, 'repeated scopes do not duplicate seat rows');
+    } finally { d1.prepare = savedPrepare; }
+  }
+
   /* --------------------------------------------------------------- 결과 */
   if (failures.length) {
     console.error(`\n${failures.length}개 실패 / ${passed}개 통과`);

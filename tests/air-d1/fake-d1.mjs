@@ -69,6 +69,14 @@ export class MockD1 {
     let total = 0;
     try {
       const plan = this.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...args);
+      if (/WITH requested\(origin, destination, month\) AS \(VALUES/i.test(sql) &&
+          plan.some(step => /^SEARCH a USING INDEX .*origin=\? AND destination=\? AND month=\?/.test(step.detail)) &&
+          !plan.some(step => /^SCAN a(?: |$)/.test(step.detail))) {
+        for (let i = 0; i < args.length - 1; i += 3) {
+          total += this.db.prepare('SELECT COUNT(*) AS n FROM air_award_dates WHERE origin = ? AND destination = ? AND month = ?').get(...args.slice(i, i + 3)).n;
+        }
+        return total;
+      }
       for (const step of plan) {
         const detail = String(step.detail || '');
         const scan = /^SCAN (\w+)/.exec(detail);
