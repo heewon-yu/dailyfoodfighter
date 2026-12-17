@@ -1,0 +1,21 @@
+/* Shared home control. Keep each service’s existing palette and placement. */
+:root .dff-home-back[href="/"] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-bottom: 14px;
+  padding: 8px 15px;
+  border-color: currentColor;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+:root .dff-home-back[href="/"]:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+:root .dff-home-back[href="/"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
