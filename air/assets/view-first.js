@@ -1,14 +1,11 @@
-/* 마일지도 AIR — 일등석(F) 전용 뷰 (/air/first/)
-   index.json 에 등록된 전체 월별 JSON 을 읽어 cabin === "first" 이고 status === "available" 인
-   건만 날짜순으로 모아 보여준다. 화면을 막는 입력은 없고, 처음 열면 일등석 전체가 바로 보인다.
-   건마다 해당 레코드의 collected_at(없으면 source_updated_at)을 한국 시간으로 표시하고,
-   묶음 공유 텍스트에도 티켓(건)마다 그 조회 시각을 함께 적는다. */
+/* 기존 일일 조회와 사용자 조회를 합친 데이터에서 최근 12시간의 F 표식만 표시. */
 (() => {
   "use strict";
 
   const $ = id => document.getElementById(id);
 
-  const STALE_AFTER_HOURS = 12;
+  const FRESH_FOR_MS = 12 * 60 * 60 * 1000;
+  let expiryTimer;
 
   const KOREA = new Set(["ICN", "GMP"]);
 
@@ -47,8 +44,8 @@
   }
 
   const state = {
+    candidates: [],
     rows: [],
-    stats: null,
     meta: null,
     direction: "all",
     airport: "",
@@ -76,9 +73,14 @@
     return `${part("year")}.${part("month")}.${part("day")} ${part("hour")}:${part("minute")}`;
   }
 
-  /** 레코드의 최종 조회 일자 — collected_at 우선, 없으면 source_updated_at. */
+  // 배포 시각이나 다른 노선의 갱신 시각으로 좌석 기록을 최신 처리하지 않는다.
   function lastChecked(row) {
-    return row.collectedAt || row.sourceUpdatedAt || null;
+    return row.collectedAt || null;
+  }
+
+  function isRecentFirst(row, now) {
+    const time = Date.parse(lastChecked(row));
+    return row.cabinKey === "first" && time <= now && now - time < FRESH_FOR_MS;
   }
 
   /** 올해(한국 시간) 네 자리 — 짧은 표기에서 연도를 생략할지 판단할 때 쓴다. */
@@ -385,9 +387,14 @@
     shareButton.disabled = empty;
 
     shareButton.addEventListener("click", async () => {
-      if (!rows.length) return;
+      const now = Date.now();
+      const fresh = rows.filter(row => isRecentFirst(row, now));
+      if (!fresh.length) {
+        render();
+        return;
+      }
 
-      const text = shareText(rows);
+      const text = shareText(fresh);
 
       if (canNativeShare()) {
         try {
@@ -404,7 +411,7 @@
       }
 
       const ok = await copyText(text);
-      setStatus(ok ? COPY_DONE(rows.length) : COPY_FAIL, ok ? "ok" : "warn");
+      setStatus(ok ? COPY_DONE(fresh.length) : COPY_FAIL, ok ? "ok" : "warn");
     });
 
     return Air.el("div", { class: "air-share" }, [
@@ -428,9 +435,6 @@
   function card(row) {
     const lastCheckedAt = lastChecked(row);
     const checked = stamp(lastCheckedAt);
-    const ageHours = Air.hoursSince(lastCheckedAt);
-    // Compare the displayed row timestamp against now, not the snapshot timestamp.
-    const stale = ageHours !== null && ageHours >= STALE_AFTER_HOURS;
 
     return Air.el("article", {
       class: "flight-card",
@@ -446,9 +450,6 @@
                 title: "공식 조회 화면에서 보너스 좌석과 좌석승급이 하나의 일등석(F)으로 함께 표시된 건입니다. 공식 페이지에서 최종 확인하세요.",
                 text: "F 통합"
               })
-            : null,
-          stale
-            ? Air.el("span", { class: "badge badge--stale", title: "이 좌석의 마지막 조회로부터 12시간 이상 지났어요.", text: "오래된 데이터" })
             : null
         ])
       ]),
@@ -462,6 +463,11 @@
       Air.el("div", { class: "flight-card__bottom" }, [
         Air.priceNode(row),
         Air.el("div", { class: "flight-card__side" }, [
+          Air.monthCalendar.monthButton({ origin: row.origin, destination: row.destination, month: row.date.slice(0, 7) }, {
+            cabinKey: "first",
+            filter: seat => isRecentFirst(seat, Date.now()),
+            emptyText: "이 달에 최근 12시간 이내 확인된 일등석 기록이 없어요."
+          }),
           Air.liveSeatLink(row)
         ])
       ]),
@@ -474,7 +480,7 @@
           Air.el("b", { text: "최종 조회 " }),
           checked ? `${checked} KST` : "조회 시각 없음"
         ]),
-        Air.el("span", { text: "공식 월별 현황 수집" })
+        Air.el("span", { text: "최근 조회 기준" })
       ])
     ]);
   }
@@ -484,6 +490,13 @@
   function render() {
     const root = $("air-first-view");
     if (!root) return;
+
+    const now = Date.now();
+    state.rows = state.candidates.filter(row => isRecentFirst(row, now));
+    clearTimeout(expiryTimer);
+    const nextExpiry = state.rows.reduce((earliest, row) =>
+      Math.min(earliest, Date.parse(lastChecked(row)) + FRESH_FOR_MS), Infinity);
+    if (Number.isFinite(nextExpiry)) expiryTimer = setTimeout(render, nextExpiry - now);
 
     root.replaceChildren();
     renderFilters(root);
@@ -511,25 +524,19 @@
 
     if (!rows.length) {
       root.append(Air.emptyState(
-        "해당 조건의 일등석 예약 가능 좌석이 없습니다",
-        "방향·공항·권역 조건을 '전체'로 되돌리면 수집된 일등석 좌석을 모두 볼 수 있습니다. " +
-        "좌석이 없는 날짜와 아직 조회하지 않은 날짜는 이 화면에 표시하지 않습니다."
+        "최근 12시간 이내 확인된 일등석 좌석이 없어요",
+        "다른 방향·공항·권역을 선택하거나 대한항공에서 직접 확인해 주세요. " +
+        "표시할 기록이 없다는 뜻이며, 실제 좌석이 없다는 뜻은 아닙니다."
       ));
     } else {
       root.append(Air.el("div", { class: "air-result-grid" }, rows.map(card)));
     }
 
-    const collected = (state.stats && state.stats.firstTotal) || 0;
-    const scope = state.stats && state.stats.raw ? state.stats.raw : null;
-
     root.append(Air.el("div", { class: "air-notice air-notice--info", style: "margin-top:16px" }, [
       Air.el("span", { class: "air-notice__icon", "aria-hidden": "true", text: "ℹ" }),
       Air.el("div", null, [
         Air.el("strong", { text: "이 화면에 담긴 범위 · " }),
-        `수집된 일등석 기록 ${collected.toLocaleString("ko-KR")}건 가운데 좌석 있음 ` +
-        `${(state.stats && state.stats.firstAvailable) || 0}건만 표시합니다. `,
-        scope ? `전체 수집 ${scope.toLocaleString("ko-KR")}행 · ` : "",
-        "수집 범위는 인천(ICN)·김포(GMP) 출발·귀국 직항 노선이며, 새 배치가 반영되면 자동으로 늘어납니다. " +
+        "일일 조회와 사용자 조회에서 최근 12시간 이내 확인된 일등석(F) 표식만 표시합니다. " +
         "좌석 수는 제공하지 않고, 실제 발권 전 공식 채널에서 확인해야 합니다."
       ])
     ]));
@@ -548,12 +555,8 @@
       await Air.airports();
 
       const payload = await Air.data({});
-      const firstRows = payload.rows.filter(row => row.cabinKey === "first");
-      state.rows = firstRows.filter(row => row.status === "available");
-      state.stats = Object.assign({}, payload.stats, {
-        firstTotal: firstRows.length,
-        firstAvailable: state.rows.length
-      });
+      const now = Date.now();
+      state.candidates = payload.rows.filter(row => row.status === "available" && isRecentFirst(row, now));
       state.meta = await Air.manifestMeta();
 
       const live = new Set();
