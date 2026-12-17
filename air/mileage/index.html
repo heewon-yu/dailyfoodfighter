@@ -27,8 +27,8 @@
 <meta name="theme-color" content="#0f2340">
 <link rel="stylesheet" href="/air/assets/air-app.css?v=29-guide-popup">
 <script src="/air/assets/app.js?v=39-refresh-retry" defer></script>
-<script src="/air/assets/award.js?v=9-route-peak" defer></script>
-<script src="/air/assets/view-mileage.js?v=10-route-peak" defer></script>
+<script src="/air/assets/award.js?v=10-monthly-peak" defer></script>
+<script src="/air/assets/view-mileage.js?v=11-monthly-peak" defer></script>
 <link rel="canonical" href="https://dailyfoodfighter.com/air/mileage/">
 <script type="application/ld+json">
 {
@@ -165,22 +165,13 @@
   .mileage-tabs[hidden], #air-mileage-chart[hidden], #air-mileage-peak[hidden] { display:none; }
   .mileage-tabs button { min-height:44px; border:1px solid #a4b9d6; border-radius:10px; background:#fff; color:#1e3e64; font:inherit; font-weight:700; padding:8px 16px; cursor:pointer; }
   .mileage-tabs button[aria-selected="true"] { background:#14375f; color:#fff; border-color:#14375f; }
-  .mileage-tabs button:focus-visible, .route-peak__year select:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
-  .route-peak__year { display:flex; gap:8px; align-items:center; margin:12px 0; font-weight:700; }
-  .route-peak__year select { min-height:40px; font:inherit; border:1px solid #a4b9d6; border-radius:8px; background:#fff; padding:4px 8px; color:#1e3e64; }
-  .route-peak__table { overflow-x:auto; }
-  .route-peak__table table { width:100%; min-width:0; table-layout:fixed; }
-  .route-peak__table thead th:first-child { width:26%; }
-  .route-peak__table th, .route-peak__table td { overflow-wrap:anywhere; white-space:normal; vertical-align:top; }
-  .route-peak__table tbody th small { display:block; margin-top:3px; color:#50657a; font-weight:400; }
-  .route-peak__caption { text-align:left; padding:4px 4px 10px; color:#50657a; }
-  .route-peak__rule, .route-peak__pending { display:block; color:#4c6177; font-size:.86em; }
-  .route-peak__dates { display:flex; flex-wrap:wrap; gap:3px 7px; margin:4px 0; font-variant-numeric:tabular-nums; }
-  .route-peak__date { white-space:nowrap; }
-  @media (max-width:520px) {
-    .route-peak__table th, .route-peak__table td { padding:7px 5px; }
-    .route-peak__table tbody { font-size:12px; }
-  }
+  .mileage-tabs button:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+  #air-mileage-peak .peak-table-wrap { overflow-x:auto; }
+  #air-mileage-peak .peak-table-wrap .air-table--peak { width:100%; min-width:0; table-layout:fixed; }
+  #air-mileage-peak .peak-table-wrap th, #air-mileage-peak .peak-table-wrap td { width:auto; white-space:normal; overflow-wrap:anywhere; }
+  @media (max-width:420px) { #air-mileage-peak .peak-table-wrap th, #air-mileage-peak .peak-table-wrap td { padding-inline:6px; } }
+  #air-mileage-peak .peak-table-wrap th:first-child { width:20%; }
+  #air-mileage-peak .peak-table-wrap .peak-range { display:inline-block; }
 </style>
 </head>
 <body data-air-page="mileage">
