@@ -48,6 +48,9 @@ RUNTIME = HERE / ".runtime"
 COOLDOWN_FILE = RUNTIME / "hilton-cooldown.json"
 LOCK_FILE = RUNTIME / "hilton-worker.lock"
 STATUS_LOG = RUNTIME / "hilton-worker-status.json"
+D1_PAUSE_FILE = RUNTIME / "hilton-d1-queue-pause.json"
+IDLE_HEARTBEAT_SECONDS = 300
+_last_idle_heartbeat = None
 CDP_RECOVERY_FILE = RUNTIME / "hilton-cdp-recovery.json"
 CDP_RECOVERY_LIMIT = 3
 # 수집기·워커 코드 파일의 mtime — 바뀌면 워커가 스스로 재시작한다(깃허브 푸시만으로 반영).
@@ -265,7 +268,8 @@ def queue_url(path: str = "") -> str:
 
 
 def claim(token: str) -> tuple[int, dict]:
-    return collector.http_json(queue_url(), None, token)
+    # The main loop owns retries; do not send three requests per failed poll.
+    return collector.http_json(queue_url(), None, token, retries=0)
 
 
 def peek(token: str, limit: int = 5) -> tuple[int, dict]:
@@ -367,25 +371,76 @@ def handle_item(item: dict, fresh: dict | None, token: str, args) -> dict:
     return outcome
 
 
+def idle_heartbeat_due(monotonic_now: float) -> bool:
+    return _last_idle_heartbeat is None or monotonic_now - _last_idle_heartbeat >= IDLE_HEARTBEAT_SECONDS
+
+
+def retry_at_utc(payload: dict) -> datetime | None:
+    if payload.get("error") != "d1_daily_quota":
+        return None
+    try:
+        raw = datetime.fromisoformat(str(payload.get("retry_at", "")).replace("Z", "+00:00"))
+        now = datetime.now(timezone.utc)
+        return raw if raw.tzinfo is not None and now < raw <= now + timedelta(days=1) else None
+    except (ValueError, TypeError):
+        return None
+
+
+def write_d1_pause(retry_at: datetime) -> None:
+    # Keep the confirmed quota pause across launchd or code reloads.
+    try:
+        tmp = D1_PAUSE_FILE.with_suffix(".tmp")
+        tmp.write_text(retry_at.isoformat(), encoding="utf-8")
+        tmp.replace(D1_PAUSE_FILE)
+    except OSError:
+        pass
+
+
+def d1_pause_remaining() -> int:
+    try:
+        retry_at = datetime.fromisoformat(D1_PAUSE_FILE.read_text(encoding="utf-8"))
+        remaining = (retry_at - datetime.now(timezone.utc)).total_seconds()
+        return min(86400, max(0, int(remaining + 0.999)))
+    except (OSError, ValueError, TypeError):
+        return 0
+
+
+def retry_delay(failures: int) -> int:
+    return min(300, 60 * (2 ** min(3, max(0, failures - 1))))
+
+
 def run_round(token: str, args) -> dict:
     """한 차례: 힐튼 큐에서 바로 1건. 마일지도 상태는 보지 않는다(완전 독립)."""
+    global _last_idle_heartbeat
     code, payload = claim(token)
+    if not isinstance(payload, dict):
+        payload = {}
     if code in (401, 403):
+        _last_idle_heartbeat = None
         log(f"STOP: 큐 인증 실패(HTTP {code}) — 토큰 파일 확인")
         post_status(token, "stopped", reason=f"QUEUE_AUTH_{code}")
         return {"status": "stop", "reason": f"QUEUE_AUTH_{code}"}
     if code != 200:
         log(f"  QUEUE HTTP {code} {payload.get('error') or ''}")
-        return {"status": "failed", "reason": f"QUEUE_HTTP_{code}"}
+        _last_idle_heartbeat = None
+        retry_at = retry_at_utc(payload)
+        if retry_at:
+            write_d1_pause(retry_at)
+            return {"status": "quota_wait", "reason": "D1_DAILY_QUOTA", "retry_at": retry_at.isoformat()}
+        return {"status": "queue_retry", "reason": f"QUEUE_HTTP_{code}"}
 
     item = payload.get("item")
     counts = payload.get("counts") or {}
     if not item:
         log(f"  IDLE 힐튼 대기 0건 (pending {counts.get('pending', 0)})")
-        post_status(token, "running", pending=counts.get("pending"),
-                    processing=counts.get("processing"))
+        now = time.monotonic()
+        if idle_heartbeat_due(now):
+            _last_idle_heartbeat = now
+            post_status(token, "running", pending=counts.get("pending"),
+                        processing=counts.get("processing"))
         return {"status": "idle", "reason": "QUEUE_EMPTY"}
 
+    _last_idle_heartbeat = None
     log(f"  CLAIM #{item.get('id')} {item.get('hotelCode')} {item.get('month')} "
         f"(재시도 {item.get('retryCount', 0)})")
     outcome = handle_item(item, payload.get("fresh"), token, args)
@@ -459,9 +514,17 @@ def main(argv: list[str] | None = None) -> int:
             return 3
 
         processed = 0
+        queue_failures = 0
         while True:
             if not args.no_self_restart and code_changed():
                 restart_for_new_code()
+            remaining_quota = d1_pause_remaining()
+            if remaining_quota:
+                log(f"D1_QUOTA_WAIT — 다음 확인까지 최대 {remaining_quota}초")
+                if args.once:
+                    return 0
+                time.sleep(min(300, remaining_quota))
+                continue
             until = cooldown_until()
             if until is not None:
                 remaining = max(1, int((until - now_kst()).total_seconds()))
@@ -474,6 +537,20 @@ def main(argv: list[str] | None = None) -> int:
 
             result = run_round(token, args)
             state = result.get("status")
+            if state in ("queue_retry", "quota_wait"):
+                if args.once:
+                    print(json.dumps(result, ensure_ascii=False))
+                    return 0
+                queue_failures += 1
+                # The confirmed UTC reset takes precedence once the pause file is saved.
+                if state == "quota_wait":
+                    retry_at = datetime.fromisoformat(result["retry_at"])
+                    pause = max(1, (retry_at - datetime.now(timezone.utc)).total_seconds())
+                    time.sleep(min(300, pause) if d1_pause_remaining() else pause)
+                else:
+                    time.sleep(max(int(args.idle_seconds), retry_delay(queue_failures)))
+                continue
+            queue_failures = 0
             if state in ("stop", "cooldown"):
                 print(json.dumps(result, ensure_ascii=False))
                 if state == "cooldown":

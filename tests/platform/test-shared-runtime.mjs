@@ -66,3 +66,39 @@ assert.equal(mapInvalid.headers.get('x-content-type-options'), 'nosniff');
 assert.equal(mapInvalid.headers.get('cache-control'), 'public, max-age=0, s-maxage=0');
 
 console.log('PASS: shared runtime contracts');
+
+
+{
+  const { DatabaseSync } = await import('node:sqlite');
+  const { onRequestGet } = await import('../../functions/api/300-seconds/rankings.js');
+  const db = new DatabaseSync(':memory:');
+  let purgePlan;
+  const wrap = (sql, args = []) => ({
+    bind(...params) { return wrap(sql, params); },
+    execute() {
+      if (/^DELETE FROM mystery_rankings/.test(sql)) {
+        purgePlan = db.prepare('EXPLAIN QUERY PLAN ' + sql).all(...args).map(row => row.detail);
+      }
+      const stmt = db.prepare(sql);
+      if (/^SELECT/i.test(sql.trim())) return { results: stmt.all(...args) };
+      return stmt.run(...args);
+    },
+    first() { return db.prepare(sql).get(...args); }
+  });
+  const D1 = { prepare: wrap, async batch(statements) { return statements.map(st => st.execute()); } };
+  const get = () => onRequestGet({
+    request: new Request('https://dailyfoodfighter.test/api/300-seconds/rankings'), env: { DB: D1 }
+  });
+  assert.equal((await get()).status, 200);
+  const put = db.prepare('INSERT INTO mystery_rankings_v4(kst_day,nickname,score,solved) VALUES(?,?,?,?)');
+  put.run('1900-01-01', 'old', 1000, 10);
+  put.run('2999-01-01', 'future', 1000, 10);
+  const today = db.prepare("SELECT strftime('%Y-%m-%d','now','+9 hours') day").get().day;
+  for (let i = 0; i < 12; i++) put.run(today, 'player' + i, i * 100, i);
+  const body = await (await get()).json();
+  assert.equal(body.daily.length, 5);
+  assert.equal(body.daily[0].nickname, 'player11');
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM mystery_rankings_v4').get().n, 12);
+  assert.equal(purgePlan.filter(line => /SEARCH.*kst_day[<>]/.test(line)).length, 2, purgePlan.join(' / '));
+  console.log('PASS: 300-seconds rankings purge uses two day-index ranges and retains today’s scores');
+}

@@ -19,7 +19,8 @@ const SCHEMA=[
  `CREATE UNIQUE INDEX IF NOT EXISTS idx_mystery_v4_day_nick ON mystery_rankings_v4(kst_day,nickname)`,
  `CREATE INDEX IF NOT EXISTS idx_mystery_v4_day_score ON mystery_rankings_v4(kst_day,score DESC,solved DESC)`
 ];
-const PURGE=`DELETE FROM mystery_rankings_v4 WHERE kst_day <> strftime('%Y-%m-%d','now','+9 hours')`;
+// Two indexed ranges avoid scanning today's rows on every leaderboard refresh.
+const PURGE=`DELETE FROM mystery_rankings_v4 WHERE kst_day < strftime('%Y-%m-%d','now','+9 hours') OR kst_day > strftime('%Y-%m-%d','now','+9 hours')`;
 // 스키마 보장은 batch 한 번(왕복 1회)으로 끝낸다. 전부 IF NOT EXISTS라 매 요청 실행해도 안전하고,
 // DB를 새로 만들어도 다음 요청이 스스로 복구한다.
 async function ensure(db){await db.batch(SCHEMA.map(sql=>db.prepare(sql)))}
