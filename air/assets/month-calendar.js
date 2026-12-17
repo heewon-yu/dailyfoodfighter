@@ -8,7 +8,7 @@
     return "unavailable";
   }
 
-  function grid({ month, rows: monthRows, origin, meta, selectedDate, onSelect }) {
+  function grid({ month, rows: monthRows, origin, meta, selectedDate, onSelect, cabinKey }) {
     const [year, monthNumber] = month.split("-").map(Number);
     const grid = Air.el("div", { class: "calendar-grid", role: "grid", "aria-label": `${year}년 ${monthNumber}월 좌석 달력` });
 
@@ -29,6 +29,7 @@
 
     const today = Air.todayKst();
     const seasonOrigin = origin || "ICN";
+    const cabins = cabinKey ? Air.CABINS.filter(cabin => cabin.key === cabinKey) : Air.CABINS;
 
     for (let day = 1; day <= days; day++) {
       const date = `${month}-${String(day).padStart(2, "0")}`;
@@ -36,7 +37,7 @@
       const status = dayState(dayRows);
       const season = Air.award ? Air.award.seasonOf(date, seasonOrigin) : { peak: false, label: "" };
 
-      const availableCabins = Air.CABINS.filter(cabin =>
+      const availableCabins = cabins.filter(cabin =>
         dayRows.some(row => row.status === "available" && row.cabinKey === cabin.key)
       );
 
@@ -97,14 +98,15 @@
       legendItem("is-available", "좌석 있음"),
       legendItem("is-unavailable", "좌석 없음"),
       legendItem("is-peak", "성수기 기간"),
-      ...Air.CABINS.map(cabin => Air.el("span", null, [
+      ...cabins.map(cabin => Air.el("span", null, [
         Air.el("span", { class: `calendar-day__mark ${cabin.cls}`, text: cabin.letter }),
         cabin.name
       ]))
     ]);
 
-    return Air.el("div", null, [grid, legend, Air.el("p", { class: "air-map-note", text:
-        "달력에는 조회된 좌석 기록만 표시합니다. 회색 날짜는 예약 가능한 보너스 좌석이 없는 날이고, 표시가 없는 날은 그날의 조회 기록이 없는 날입니다. 성수기 표시는 대한민국 출발 기준 공식 성수기 기간입니다." })]);
+    return Air.el("div", null, [grid, legend, Air.el("p", { class: "air-map-note", text: cabinKey === "first"
+        ? "최근 조회한 일등석만 표시합니다. 빈칸은 최근 확인 기록이 없다는 뜻입니다."
+        : "달력에는 조회된 좌석 기록만 표시합니다. 회색 날짜는 예약 가능한 보너스 좌석이 없는 날이고, 표시가 없는 날은 그날의 조회 기록이 없는 날입니다. 성수기 표시는 대한민국 출발 기준 공식 성수기 기간입니다." })]);
   }
 
   function legendItem(cls, label) {
@@ -256,5 +258,87 @@
     return panel;
   }
 
-  Air.monthCalendar = { grid, monthTicketList, detail };
+  let monthDialog;
+  let openRequest = 0;
+
+  function calendarDialog() {
+    if (monthDialog) return monthDialog;
+    const title = Air.el("h2", { id: "today-month-title" });
+    const route = Air.el("p", { class: "air-results-summary" });
+    const close = Air.el("button", { type: "button", class: "air-btn air-btn--ghost air-btn--sm", text: "닫기", autofocus: true });
+    const body = Air.el("div", { class: "air-today-month__body" });
+    const dialog = Air.el("dialog", { class: "air-today-month", "aria-labelledby": title.id }, [
+      Air.el("div", { class: "air-today-month__head" }, [Air.el("div", null, [title, route]), close]),
+      body
+    ]);
+    close.addEventListener("click", () => dialog.close());
+    document.body.append(dialog);
+    monthDialog = { dialog, title, route, body };
+    return monthDialog;
+  }
+
+  async function openMonth(row, { filter, emptyText, cabinKey } = {}) {
+    const { dialog, title, route, body } = calendarDialog();
+    const request = ++openRequest;
+    title.textContent = Air.fmtMonth(row.month) + " 좌석 달력";
+    route.textContent = `${Air.airportShort(row.origin)} ${row.origin} → ${Air.airportShort(row.destination)} ${row.destination}`;
+    body.replaceChildren(Air.el("p", { class: "air-loading", role: "status", text: "저장된 월별 좌석을 불러오는 중입니다." }));
+    body.setAttribute("aria-busy", "true");
+    if (!dialog.open) dialog.showModal();
+    body.scrollTop = 0;
+
+    try {
+      const [{ rows, source }] = await Promise.all([Air.savedMonth(row), Air.award?.ready()]);
+      if (request !== openRequest || !dialog.open) return;
+
+      const observed = rows.filter(seat => seat.status !== "unknown" && (!filter || filter(seat)));
+      const generatedAt = (filter ? observed : rows).flatMap(seat => [seat.collectedAt, seat.sourceUpdatedAt])
+        .filter(stamp => Number.isFinite(Date.parse(stamp))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+      const summary = Air.el("p", { class: "air-inline-note", text: generatedAt
+        ? `${source === "static" ? "공개 스냅샷 · " : ""}마지막 기록 ${Air.fmtDateTime(generatedAt)}`
+        : emptyText || "확인된 좌석 기록이 없는 날짜는 빈칸으로 표시합니다." });
+      let selectedDate = "";
+      function render() {
+        const options = {
+          month: row.month, origin: row.origin, rows: observed, meta: { generatedAt }, selectedDate, cabinKey,
+          onSelect(date) {
+            const active = document.activeElement;
+            const gridcell = active?.getAttribute("role") === "gridcell";
+            const label = gridcell ? active.getAttribute("aria-label") : null;
+            renderDate(date, label);
+          }
+        };
+        body.replaceChildren(summary, Air.monthCalendar.grid(options),
+          ...(selectedDate ? [Air.monthCalendar.detail(selectedDate, observed, options)] : []));
+      }
+      function renderDate(date, focusLabel) {
+        selectedDate = date;
+        const scrollTop = body.scrollTop;
+        render();
+        body.scrollTop = scrollTop;
+        const target = Array.from(body.querySelectorAll('[role="gridcell"]')).find(cell =>
+          focusLabel ? cell.getAttribute("aria-label") === focusLabel : cell.getAttribute("aria-pressed") === "true");
+        target?.focus({ preventScroll: true });
+      }
+      render();
+    } catch {
+      if (request !== openRequest || !dialog.open) return;
+      const retry = Air.el("button", { class: "air-btn air-btn--ghost", type: "button", text: "다시 불러오기" });
+      retry.addEventListener("click", () => openMonth(row, { filter, emptyText, cabinKey }));
+      body.replaceChildren(Air.el("p", { role: "status", text: "저장된 월별 좌석을 불러오지 못했어요." }), retry);
+    } finally {
+      if (request === openRequest) body.setAttribute("aria-busy", "false");
+    }
+  }
+
+  function monthButton(row, options) {
+    const button = Air.el("button", {
+      class: "flight-card__link air-today-month-trigger", type: "button",
+      text: "월 전체 보기", "aria-haspopup": "dialog"
+    });
+    button.addEventListener("click", () => openMonth(row, options));
+    return button;
+  }
+
+  Air.monthCalendar = { grid, monthTicketList, detail, monthButton };
 })();
