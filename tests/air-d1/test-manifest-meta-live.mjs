@@ -117,6 +117,7 @@ async function loadApp() {
 
   assert.equal(Air.dataSource(), 'static', '본문 좌석 데이터는 정적 스냅숏 그대로');
   assert.ok(manifestCalls.length >= 1, '상단 시각용 D1 매니페스트를 한 번 부른다');
+  assert.equal(manifestCalls[0].search, '?view=stamp', 'header requests only the compact timestamp');
   assert.equal(manifestCalls[0].cache, 'no-store', 'D1 시각 조회는 cache: "no-store"');
   assert.equal(meta.generatedAt, D1_GENERATED, 'generatedAt 은 더 최근인 D1 시각');
   assert.match(meta.generatedLabel, /10:23/, '상단 표기는 10:23 KST', meta.generatedLabel);
@@ -140,3 +141,19 @@ async function loadApp() {
 }
 
 console.log('PASS: 정적 스냅숏을 읽어도 /air/ 상단 시각은 D1 최신(10:23 KST)으로 올라간다 (실행 검사)');
+
+
+const { MockD1 } = await import('./fake-d1.mjs');
+const { onRequestGet } = await import('../../functions/api/air/manifest.js');
+const db = new MockD1();
+db.exec("CREATE TABLE air_month_summary (collected_max TEXT)");
+db.db.prepare("INSERT INTO air_month_summary VALUES (?), (?)").run(staticIndex.generated_at, D1_GENERATED);
+const request = new Request("https://dailyfoodfighter.test/api/air/manifest?view=stamp&fresh=1");
+const response = await onRequestGet({ request, env: { AIR_DB: db } });
+assert.equal(response.status, 200);
+assert.equal((await response.json()).generated_at, D1_GENERATED);
+assert.equal(db.stats.queries, 1);
+assert.ok(db.stats.log.every(entry => !entry.sql.includes("air_award_dates") && !entry.sql.includes("air_routes")));
+const unavailable = await onRequestGet({ request, env: { AIR_DB: new MockD1() } });
+assert.equal(unavailable.status, 503);
+console.log("PASS: header reads summary only, with no full-table fallback");

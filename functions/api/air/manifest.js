@@ -169,6 +169,23 @@ export async function onRequestGet({ request, env }) {
   const db = env && env.AIR_DB;
   if (!db) return json({ ok: false, error: 'database_unavailable' }, 503);
 
+  if (new URL(request.url).searchParams.get('view') === 'stamp') {
+    return withEdgeCache(request, env, {
+      name: 'manifest-stamp', ttl: 3600, clientCache: 'no-store, must-revalidate',
+      produce: async () => {
+        try {
+          // The header already has a static timestamp. Never scan the seat table for a label.
+          const row = await db.prepare(
+            'SELECT MAX(collected_max) AS generated_at FROM air_month_summary'
+          ).first();
+          return json({ ok: true, source: 'd1', generated_at: row?.generated_at || null });
+        } catch {
+          return json({ ok: false, error: 'stamp_unavailable' }, 503);
+        }
+      }
+    });
+  }
+
   return withEdgeCache(request, env, {
     name: 'manifest',
     ttl: 3600,

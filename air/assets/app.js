@@ -923,13 +923,9 @@
      cache: "no-store" — 새로고침 때 브라우저 캐시에 남은 예전 시각을 쓰지 않는다. */
   function d1StampMeta() {
     if (!state.d1StampPromise) {
-      state.d1StampPromise = fetchJson(API_ROOT + "manifest", "no-store")
+      state.d1StampPromise = fetchJson(API_ROOT + "manifest?view=stamp", "no-store")
         .then(payload => (payload && payload.ok === true)
-          ? {
-            generated_at: payload.generated_at || null,
-            updated_at: payload.updated_at || null,
-            last_success_at: payload.last_success_at || null
-          }
+          ? { generated_at: payload.generated_at || null }
           : null)
         .catch(() => null);
     }

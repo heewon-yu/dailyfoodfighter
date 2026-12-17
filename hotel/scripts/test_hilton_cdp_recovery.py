@@ -58,5 +58,38 @@ class HiltonCdpRecoveryTests(unittest.TestCase):
         restart.assert_not_called()
 
 
+class HiltonQueueCostTests(unittest.TestCase):
+    def test_idle_heartbeats_are_bounded_without_slower_claims(self):
+        empty = (200, {"item": None, "counts": {"pending": 0}})
+        with mock.patch.object(hw, "_last_idle_heartbeat", None), \
+             mock.patch.object(hw, "claim", return_value=empty) as claim, \
+             mock.patch.object(hw, "post_status", return_value=200) as status, \
+             mock.patch.object(hw.time, "monotonic", side_effect=[0, 60, 120, 180, 240, 300]):
+            for _ in range(6):
+                self.assertEqual(hw.run_round("test", None)["status"], "idle")
+            self.assertEqual(claim.call_count, 6)
+            self.assertEqual(status.call_count, 2)
+
+    def test_quota_pause_survives_restart_and_generic_error_backs_off(self):
+        from datetime import datetime, timedelta, timezone
+        reset = (datetime.now(timezone.utc) + timedelta(minutes=90)).isoformat()
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(hw, "_last_idle_heartbeat", 0), \
+             mock.patch.object(hw, "D1_PAUSE_FILE", Path(tmp) / "pause.json"), \
+             mock.patch.object(hw, "claim", side_effect=[
+                 (503, {"error": "d1_daily_quota", "retry_at": reset}), (500, {"error": "other"})
+             ]), mock.patch.object(hw, "post_status") as heartbeat:
+            self.assertEqual(hw.run_round("test", None)["status"], "quota_wait")
+            self.assertGreater(hw.d1_pause_remaining(), 5300)
+            self.assertEqual(hw.run_round("test", None)["status"], "queue_retry")
+            heartbeat.assert_not_called()
+        self.assertEqual([hw.retry_delay(n) for n in range(1, 6)], [60, 120, 240, 300, 300])
+
+    def test_queue_claim_does_not_retry_inside_http_helper(self):
+        with mock.patch.object(hw.collector, "http_json", return_value=(500, {})) as fetch:
+            hw.claim("test")
+            self.assertEqual(fetch.call_args.kwargs["retries"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

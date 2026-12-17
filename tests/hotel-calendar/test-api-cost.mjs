@@ -42,3 +42,21 @@ assert.ok(db.stats.rowsScanned <= 100, `rows scanned must stay bounded: ${db.sta
 assert.ok(db.stats.log.some(entry => entry.sql.includes('idx_hotel_cal_month') || entry.sql.includes('hotel_calendar_observations')));
 
 console.log(`PASS: hotel month API scoped cost (returned=${db.stats.rowsReturned}, scanned=${db.stats.rowsScanned})`);
+
+
+const { onRequestGet: getQueue } = await import('../../functions/api/hotel/refresh-queue.js');
+const authenticated = new Request('https://dailyfoodfighter.test/api/hotel/refresh-queue',
+  { headers: { Authorization: 'Bearer offline-test-token' } });
+const broken = message => ({ prepare() { throw new Error(message); } });
+const quota = await getQueue({ request: authenticated,
+  env: { HOTEL_DB: broken('D1_DAILY_READ_LIMIT'), HOTEL_INGEST_TOKEN: 'offline-test-token' } });
+assert.equal(quota.status, 503);
+const quotaBody = await quota.json();
+assert.equal(quotaBody.error, 'd1_daily_quota');
+assert.equal(quotaBody.retry_at.slice(11), '00:00:00.000Z');
+assert.ok(Number(quota.headers.get('retry-after')) > 0);
+const transient = await getQueue({ request: authenticated,
+  env: { HOTEL_DB: broken('Temporary unavailable'), HOTEL_INGEST_TOKEN: 'offline-test-token' } });
+assert.equal(transient.status, 500);
+assert.equal((await transient.json()).error, 'queue_unavailable');
+console.log('PASS: exact daily quota is distinct from an ordinary queue error');

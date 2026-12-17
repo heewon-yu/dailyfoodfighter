@@ -196,7 +196,18 @@ export async function onRequestGet({ request, env }) {
     return json({ ok: true, item: null, fresh: null, counts: await activeQueueCounts(db),
                   stale_recovered: staleRecovered });
   } catch (err) {
-    return json({ ok: false, error: 'queue_unavailable', detail: String(err).slice(0, 200) }, 500);
+    const detail = String(err);
+    const quota = /D1_DAILY_(READ|WRITE)_LIMIT/i.test(detail) ||
+      (/D1/i.test(detail) && /daily/i.test(detail) &&
+       /row[s _-]*(?:read|writ)/i.test(detail) && /limit|quota|exceed/i.test(detail));
+    if (quota) {
+      const now = Date.now();
+      const reset = (Math.floor(now / 86400000) + 1) * 86400000;
+      const retry = Math.max(1, Math.ceil((reset - now) / 1000));
+      return json({ ok: false, error: 'd1_daily_quota', retry_at: new Date(reset).toISOString() },
+        503, 'no-store', { 'Retry-After': String(retry) });
+    }
+    return json({ ok: false, error: 'queue_unavailable', detail: detail.slice(0, 200) }, 500);
   }
 }
 
