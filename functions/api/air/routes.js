@@ -59,6 +59,7 @@ const READ_LIMIT_DEFAULT = 3000;
 const READ_LIMIT_MAX = 20000;
 const SCOPES_MAX = 50;
 const SCOPES_ROW_LIMIT = 20000;
+const SCOPES_SQL_CHUNK = 25;
 
 /* 오래된 행 정리 주기·보관 기간 (2026-12-10 D1 읽기 절감 — runMaintenance 참고) */
 const MAINTENANCE_INTERVAL_MS = 6 * 3600 * 1000;
@@ -354,15 +355,43 @@ function calendarScopeFilter(scopes) {
   };
 }
 
+const SCOPE_SORT_FIELDS = ['month', 'origin', 'destination', 'departure_date', 'cabin'];
+function compareScopeRows(a, b) {
+  for (const field of SCOPE_SORT_FIELDS) {
+    if (a[field] < b[field]) return -1;
+    if (a[field] > b[field]) return 1;
+  }
+  return 0;
+}
+
 async function readScopeRows(db, scopes) {
-  const { clause, args } = calendarScopeFilter(scopes);
-  const { results } = await db.prepare(
-    `SELECT * FROM air_award_dates
-      WHERE ${clause}
-      ORDER BY month ASC, origin ASC, destination ASC, departure_date ASC, cabin ASC
-      LIMIT ?`
-  ).bind(...args, SCOPES_ROW_LIMIT).all();
-  return results || [];
+  const unique = [...new Map(scopes.map(scope => [calendarScopeKey(scope), scope])).values()];
+  const rows = [];
+  for (let i = 0; i < unique.length; i += SCOPES_SQL_CHUNK) {
+    const chunk = unique.slice(i, i + SCOPES_SQL_CHUNK);
+    const values = chunk.map(() => '(?, ?, ?)').join(', ');
+    const args = chunk.flatMap(({ origin, destination, month }) => [origin, destination, month]);
+    // Drive from the requested keys so ORDER BY cannot select a full award-table index scan.
+    const { results } = await db.prepare(
+      `WITH requested(origin, destination, month) AS (VALUES ${values})
+       SELECT a.* FROM requested AS r CROSS JOIN air_award_dates AS a
+        WHERE a.origin = r.origin AND a.destination = r.destination AND a.month = r.month
+        ORDER BY a.month, a.origin, a.destination, a.departure_date, a.cabin
+        LIMIT ?`
+    ).bind(...args, SCOPES_ROW_LIMIT).all();
+    rows.push(...(results || []));
+  }
+  return rows.sort(compareScopeRows).slice(0, SCOPES_ROW_LIMIT);
+}
+
+async function readScopeChecks(db, scopes) {
+  const checks = new Map();
+  for (let i = 0; i < scopes.length; i += SCOPES_SQL_CHUNK) {
+    for (const [key, checkedAt] of await latestCompleteChecks(db, scopes.slice(i, i + SCOPES_SQL_CHUNK))) {
+      checks.set(key, checkedAt);
+    }
+  }
+  return checks;
 }
 
 async function inBatches(items, fn) {
@@ -410,14 +439,7 @@ async function readCachedScopeRows(request, db, scopes) {
     await inBatches(writes, ([key, rows]) => cache.write(key, metadata.get(key).revision, rows));
   }
 
-  const fields = ['month', 'origin', 'destination', 'departure_date', 'cabin'];
-  const rows = [...byScope.values()].flat().sort((a, b) => {
-    for (const field of fields) {
-      if (a[field] < b[field]) return -1;
-      if (a[field] > b[field]) return 1;
-    }
-    return 0;
-  }).slice(0, SCOPES_ROW_LIMIT);
+  const rows = [...byScope.values()].flat().sort(compareScopeRows).slice(0, SCOPES_ROW_LIMIT);
   return {
     rows,
     checks: new Map([...metadata].map(([key, row]) => [key, row.checked_at]))
@@ -442,7 +464,7 @@ function scopedGet(request, env, raw) {
       try {
         const cached = await readCachedScopeRows(request, db, scopes);
         const rows = cached ? cached.rows : await readScopeRows(db, scopes);
-        const checks = cached ? cached.checks : await latestCompleteChecks(db, scopes);
+        const checks = cached ? cached.checks : await readScopeChecks(db, scopes);
         const items = rows.map(row => rowToItem(
           row,
           checks.get(`${row.origin}-${row.destination}-${row.month}`) || null

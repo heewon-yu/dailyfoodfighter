@@ -19,6 +19,7 @@
   let comboDestination;
   let selectMonth;
   let slot;
+  let loadGeneration = 0;
 
   function readUrl() {
     const params = Air.params();
@@ -216,7 +217,7 @@
       state.month = "";
       comboOrigin.setValue(state.origin);
       comboDestination.setValue(state.destination);
-      render();
+      loadRoute();
     });
 
     return [
@@ -258,13 +259,13 @@
       comboOrigin = Air.airportCombo($("air-route-origin-combo"), {
         value: state.origin,
         placeholder: "도시·공항명·코드",
-        onSelect: value => { state.origin = value; state.month = ""; render(); }
+        onSelect: value => { state.origin = value; state.month = ""; loadRoute(); }
       });
 
       comboDestination = Air.airportCombo($("air-route-destination-combo"), {
         value: state.destination,
         placeholder: "도시·공항명·코드",
-        onSelect: value => { state.destination = value; state.month = ""; render(); }
+        onSelect: value => { state.destination = value; state.month = ""; loadRoute(); }
       });
 
       selectMonth.addEventListener("change", () => {
@@ -285,6 +286,7 @@
     selectMonth.replaceChildren(new Option("전체 기간", ""));
     for (const month of months) selectMonth.append(new Option(Air.fmtMonth(month), month));
     selectMonth.value = state.month;
+    selectMonth.disabled = false;
 
     syncUrl();
 
@@ -368,40 +370,60 @@
       "· 승급 전용 좌석(G·U)은 표시·합산에서 제외합니다. · 세금·유류할증료는 별도입니다." }));
   }
 
-  async function init() {
-    Air.mountChrome();
-    readUrl();
-
-    try {
-      const payload = await Air.data({});
-      state.rows = payload.rows;
-      state.meta = await Air.manifestMeta();
-
-      const live = new Set(state.rows.flatMap(row => [row.origin, row.destination]));
-      if (live.size && Air.award && Air.award.setLiveRoutes) Air.award.setLiveRoutes([...live]);
-    } catch (error) {
-      $("air-route-view").replaceChildren(Air.emptyState(
-        "좌석 데이터를 불러오지 못했습니다",
-        "잠시 후 새로고침해 주세요. 계속되면 이용안내를 확인해 주세요."
-      ));
+  async function loadRoute() {
+    const generation = ++loadGeneration;
+    const { origin, destination } = state;
+    state.rows = [];
+    if (![origin, destination].every(code => /^[A-Z]{3}$/.test(code)) || origin === destination) {
+      render();
       return;
     }
 
+    if (!state.mounted) {
+      const month = state.month;
+      render();
+      state.month = month;
+      syncUrl();
+    }
+    selectMonth.disabled = true;
+    slot.replaceChildren(Air.el("p", { class: "air-inline-note", text: "이 노선의 좌석 기록을 불러오는 중입니다…" }));
     try {
-      await Air.airports();
+      const payload = await Air.data({ route: { origin, destination } });
+      if (generation !== loadGeneration) return;
+      state.rows = payload.rows;
+      render();
     } catch {
-      /* 공항 사전이 없어도 기존 조건으로 표는 그린다. */
+      if (generation !== loadGeneration) return;
+      syncUrl();
+      slot.replaceChildren(Air.emptyState(
+        "좌석 데이터를 불러오지 못했습니다",
+        "다른 노선을 선택하거나 잠시 후 새로고침해 주세요."
+      ));
+    } finally {
+      if (generation === loadGeneration) selectMonth.disabled = false;
     }
+  }
 
-    if (!state.origin || !state.destination) {
-      const first = state.rows[0];
-      if (first) {
-        state.origin = first.origin;
-        state.destination = first.destination;
+  async function init() {
+    Air.mountChrome();
+    readUrl();
+    try {
+      state.meta = await Air.manifestMeta();
+      const routes = (state.meta.collectionRoutes || [])
+        .filter(route => /^[A-Z]{3}-[A-Z]{3}$/.test(route));
+      const live = new Set(routes.flatMap(route => route.split("-")));
+      if (live.size && Air.award && Air.award.setLiveRoutes) Air.award.setLiveRoutes([...live]);
+      if ((!state.origin || !state.destination) && routes.length) {
+        const preferred = routes.find(route => (!state.origin || route.startsWith(state.origin + "-")) &&
+          (!state.destination || route.endsWith("-" + state.destination)));
+        if (preferred) [state.origin, state.destination] = preferred.split("-");
       }
+    } catch {
+      /* 노선 후보가 없어도 사용자가 입력한 노선은 조회할 수 있다. */
     }
 
-    render();
+    try { await Air.airports(); } catch { /* 공항 사전 없이도 조회한다. */ }
+    await loadRoute();
   }
 
   if (document.readyState === "loading") {

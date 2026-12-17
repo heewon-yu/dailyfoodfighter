@@ -550,6 +550,10 @@
    *  · 파일에 없는 노선-월: 예전처럼 스냅숏 생성 이후 올라온 것만.
    * @returns {Promise<{scopes:Map<string,{origin,destination,month,items:Array}>}|null>}
    */
+  function routeMatches(row, route) {
+    return !route || (row && row.origin === route.origin && row.destination === route.destination);
+  }
+
   async function resolveOverlay(overlay, parts, filter) {
     if (!overlay || !overlay.candidates || !overlay.candidates.size) return null;
 
@@ -557,6 +561,7 @@
     const regions = new Map();
     for (const { file, items } of parts) {
       for (const raw of items) {
+        if (!routeMatches(raw, filter.route)) continue;
         const key = rawScopeKey(raw);
         if (file && file.region && !regions.has(key)) regions.set(key, file.region);
         const t = stampMs(raw && raw.collected_at);
@@ -569,6 +574,7 @@
     const sinceMs = stampMs(overlay.since);
     const stale = [];
     for (const [key, entry] of overlay.candidates) {
+      if (!routeMatches(entry, filter.route)) continue;
       if (filter.month && entry.month !== filter.month) continue;
       if (versions.has(key)) {
         const fileMs = versions.get(key);
@@ -690,10 +696,20 @@
   async function assembleRows(manifest, filter, overlayCandidates) {
     const files = manifest.files.filter(file => fileMatches(file, filter));
 
-    const parts = await Promise.all(files.map(async file => ({
-      file,
-      items: await loadPart(file)
-    })));
+    let parts;
+    if (filter.route && manifest.data_source === "d1") {
+      // A route detail never needs the other calendars in the same month.
+      const months = [...new Set(files.map(file => file.month))].sort();
+      const items = await fetchScopeItems(months.map(month => ({ ...filter.route, month })));
+      const byMonth = new Map(months.map(month => [month, []]));
+      for (const item of items) {
+        const month = String(item.month || item.departure_date || "").slice(0, 7);
+        byMonth.get(month)?.push(item);
+      }
+      parts = files.map(file => ({ file, items: byMonth.get(file.month) || [] }));
+    } else {
+      parts = await Promise.all(files.map(async file => ({ file, items: await loadPart(file) })));
+    }
 
     /* 파일 버전보다 새로운 노선-월만 D1 행으로 갈아 끼운다.
        D1 조회 실패는 스냅숏만으로 보여 주고, 너무 많으면 호출자가 D1 전체로 전환한다. */
@@ -730,6 +746,7 @@
 
     for (const { file, items } of parts) {
       for (const raw of items) {
+        if (!routeMatches(raw, filter.route)) continue;
         if (replaceScopes.size && replaceScopes.has(rawScopeKey(raw))) continue;
         const { row, reason } = normalize(raw, stats, file.region);
         if (row) rows.push(row);
@@ -875,7 +892,7 @@
   }
 
   function cacheKey(filter) {
-    return `${filter.region || "*"}|${filter.month || "*"}`;
+    return `${filter.region || "*"}|${filter.month || "*"}|${filter.route?.origin || "*"}|${filter.route?.destination || "*"}`;
   }
 
   /**
