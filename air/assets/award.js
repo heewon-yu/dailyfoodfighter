@@ -261,6 +261,10 @@
     );
   }
 
+  function routes() {
+    return (state.chart?.routes || []).map(({ o, d }) => ({ origin: o, destination: d }));
+  }
+
   function pendingRoutes() {
     return state.chart && Array.isArray(state.chart.pending) ? state.chart.pending : [];
   }
@@ -562,6 +566,7 @@
     isPeak,
     peakKey,
     regionTable,
+    routes,
     pendingRoutes,
     peakPeriods,
     peakPeriodsAll,
