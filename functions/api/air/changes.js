@@ -5,7 +5,7 @@
  *      선택: month=YYYY-MM, origin=ICN, destination=ORD, span=최근 스캔 행 상한(기본 2000)
  *   응답: { ok:true, source:"d1", generation, since, count, truncated,
  *           scanned:{from,max}, scopes:[ {origin, destination, month,
- *                                      collected_at, received_at, upserted, pruned, runs} ] }
+ *             collected_at, checked_at, content_at, received_at, upserted, pruned, runs} ] }
  *
  * 쓰임새
  *   /air/ 프론트는 기본 데이터를 정적 스냅숏(air/data/preview/index.json + snapshots,
@@ -27,9 +27,9 @@
  * 노선-월 데이터 버전 모드 (all=1, 2026-12-13)
  *   · 스냅숏 generated_at 은 '전체 파일을 다시 쓴 시각'이라, 다른 노선만 배포돼도 바뀐다.
  *     그러면 아직 파일에 반영되지 않은 노선-월 업로드가 since 보다 이르게 보여 빠진다.
- *   · all=1 이면 collected_at > since 필터 없이 스캔 창 안의 '모든' 노선-월과 그 최신
- *     collected_at 을 돌려준다. 프론트는 이것을 배포 파일에 실제 들어 있는 그 노선-월의
- *     데이터 버전(행 collected_at 최댓값)과 비교해 더 새로운 노선-월만 겹쳐 그린다.
+ *   · all=1 이면 collected_at > since 필터 없이 스캔 창 안의 '모든' 노선-월을 돌려준다.
+ *     checked_at 은 KE_SKYPASS 완전 조회 시각, content_at 은 실제 UPSERT/삭제 시각이다.
+ *     프론트는 content_at 만 파일 버전과 비교하고 checked_at 은 표시 신선도에만 쓴다.
  *   · D1 이 읽는 행은 같다(같은 id 창을 PK 범위로 훑는다). since 는 창이 스냅숏 이후를
  *     모두 덮는지 확인(truncated)하는 데만 쓴다. 응답 limit 상한만 창 크기에 맞춰 넓힌다.
  *
@@ -127,6 +127,10 @@ export async function onRequestGet({ request, env }) {
           .prepare(
             `SELECT origin, destination, month,
                     MAX(collected_at) AS collected_at,
+                    MAX(CASE WHEN program = 'KE_SKYPASS' AND actor LIKE 'full-scope:%'
+                             THEN collected_at END) AS checked_at,
+                    MAX(CASE WHEN program = 'KE_SKYPASS' AND (upserted > 0 OR pruned > 0)
+                             THEN collected_at END) AS content_at,
                     MAX(received_at) AS received_at,
                     SUM(upserted) AS upserted,
                     SUM(pruned) AS pruned,
@@ -147,6 +151,8 @@ export async function onRequestGet({ request, env }) {
           destination: row.destination,
           month: row.month,
           collected_at: row.collected_at || null,
+          checked_at: row.checked_at || null,
+          content_at: row.content_at || null,
           received_at: row.received_at || null,
           upserted: Number.isFinite(row.upserted) ? row.upserted : 0,
           pruned: Number.isFinite(row.pruned) ? row.pruned : 0,

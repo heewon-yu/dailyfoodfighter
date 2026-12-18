@@ -111,6 +111,19 @@ async function main() {
   ok(Array.isArray(routes1.payload.items), 'routes items');
   ok(routes1.payload.total >= 0, 'routes total');
 
+  const page1 = await callRoutes(env, `month=${month}&limit=5&offset=0&fresh=1`);
+  const page2 = await callRoutes(env, `month=${month}&limit=5&offset=5&fresh=1`);
+  const rowKey = row => [row.origin, row.destination, row.departure_date, row.cabin].join('|');
+  eq(page1.payload.items.length, 5, '월 조회 첫 페이지 경계 5행');
+  eq(page2.payload.items.length, 5, '월 조회 다음 페이지 경계 5행');
+  eq(page1.payload.has_more, true, '월 조회 첫 페이지 has_more');
+  eq(page1.payload.items.filter(row => page2.payload.items.some(next => rowKey(next) === rowKey(row))).length, 0,
+    'OFFSET 페이지 경계에 중복 행이 없다');
+
+  const emptyScope = await callRoutes(env, 'scopes=AAA-BBB-2099-01&fresh=1');
+  eq(emptyScope.payload.items.length, 0, '빈 스코프는 빈 배열을 반환한다');
+  eq(emptyScope.payload.total, 0, '빈 스코프 total=0');
+
   d1.resetStats();
   const routes2 = await callRoutes(env, scopeQuery);
   ok(routes2.cache === 'HIT', 'routes 두 번째 호출은 HIT', routes2.cache);

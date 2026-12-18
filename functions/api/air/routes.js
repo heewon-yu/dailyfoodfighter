@@ -82,6 +82,13 @@ function boolInt(value) {
   return value === true || value === 1 || value === '1' || value === 'true' ? 1 : 0;
 }
 
+function collectedAtForItem(rowAt, checkedAt) {
+  const checkedMs = Date.parse(String(checkedAt || ''));
+  if (!Number.isFinite(checkedMs)) return rowAt;
+  const rowMs = Date.parse(String(rowAt || ''));
+  return !Number.isFinite(rowMs) || checkedMs > rowMs ? checkedAt : rowAt;
+}
+
 function rowToItem(row, checkedAt = null) {
   return {
     program: row.program,
@@ -98,7 +105,7 @@ function rowToItem(row, checkedAt = null) {
     availability_type: row.availability_type || null,
     source: row.source || null,
     source_updated_at: row.source_updated_at || null,
-    collected_at: checkedAt || row.collected_at,
+    collected_at: collectedAtForItem(row.collected_at, checkedAt),
     updated_at: row.updated_at
   };
 }
@@ -408,11 +415,13 @@ async function readCachedScopeRows(request, db, scopes) {
   let metadata;
   try {
     const { results } = await db.prepare(
-      `SELECT origin, destination, month, MAX(id) AS revision,
-              MAX(CASE WHEN program = ? AND actor LIKE ? THEN collected_at END) AS checked_at
+      `SELECT origin, destination, month,
+              MAX(CASE WHEN program = 'KE_SKYPASS' AND (upserted > 0 OR pruned > 0) THEN id END) AS revision,
+              MAX(CASE WHEN program = 'KE_SKYPASS' AND actor LIKE 'full-scope:%'
+                       THEN collected_at END) AS checked_at
          FROM air_ingest_runs WHERE ${clause}
         GROUP BY origin, destination, month`
-    ).bind(PROGRAM_DEFAULT, `${COMPLETE_SCOPE_ACTOR_PREFIX}%`, ...args).all();
+    ).bind(...args).all();
     metadata = new Map((results || []).map(row => [calendarScopeKey(row), row]));
   } catch {
     return null; // Keep the original route when metadata is unavailable.
@@ -771,24 +780,26 @@ export async function onRequestPost({ request, env }) {
     statements.push(db.prepare(pruneSql).bind(program, origin, destination, month, ...dates));
   }
 
+  /* 완전 조회의 DELETE 바로 다음 문장에서 changes()를 읽으면 실제 삭제 수를 추가 쓰기 없이
+     변경 로그에 남길 수 있다. 그래야 삭제만 일어난 노선도 콘텐츠 버전이 바뀐다. */
+  const ingestSql = coverageComplete
+    ? `INSERT INTO air_ingest_runs
+         (program, origin, destination, month, upserted, pruned, collected_at, received_at, actor)
+       VALUES (?, ?, ?, ?, ?, changes(), ?, ?, ?)`
+    : `INSERT INTO air_ingest_runs
+         (program, origin, destination, month, upserted, pruned, collected_at, received_at, actor)
+       VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)`;
   statements.push(
-    db
-      .prepare(
-        `INSERT INTO air_ingest_runs
-           (program, origin, destination, month, upserted, pruned, collected_at, received_at, actor)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .bind(
-        program,
-        origin,
-        destination,
-        month,
-        rowsToWrite.length,
-        0,
-        collectedAt,
-        nowIso,
-        coverageComplete ? `${COMPLETE_SCOPE_ACTOR_PREFIX}${actor}`.slice(0, 120) : actor
-      )
+    db.prepare(ingestSql).bind(
+      program,
+      origin,
+      destination,
+      month,
+      rowsToWrite.length,
+      collectedAt,
+      nowIso,
+      coverageComplete ? `${COMPLETE_SCOPE_ACTOR_PREFIX}${actor}`.slice(0, 120) : actor
+    )
   );
 
   /* 월별 집계(air_month_summary)는 이번 노선-월의 '행 수 변화분'만 반영한다.
