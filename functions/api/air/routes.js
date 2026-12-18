@@ -82,6 +82,13 @@ function boolInt(value) {
   return value === true || value === 1 || value === '1' || value === 'true' ? 1 : 0;
 }
 
+function collectedAtForItem(rowAt, checkedAt) {
+  const checkedMs = Date.parse(String(checkedAt || ''));
+  if (!Number.isFinite(checkedMs)) return rowAt;
+  const rowMs = Date.parse(String(rowAt || ''));
+  return !Number.isFinite(rowMs) || checkedMs > rowMs ? checkedAt : rowAt;
+}
+
 function rowToItem(row, checkedAt = null) {
   return {
     program: row.program,
@@ -98,7 +105,7 @@ function rowToItem(row, checkedAt = null) {
     availability_type: row.availability_type || null,
     source: row.source || null,
     source_updated_at: row.source_updated_at || null,
-    collected_at: checkedAt || row.collected_at,
+    collected_at: collectedAtForItem(row.collected_at, checkedAt),
     updated_at: row.updated_at
   };
 }
@@ -409,11 +416,12 @@ async function readCachedScopeRows(request, db, scopes) {
   try {
     const { results } = await db.prepare(
       `SELECT origin, destination, month,
-              MAX(CASE WHEN upserted > 0 OR pruned > 0 THEN id END) AS revision,
-              MAX(CASE WHEN program = ? AND actor LIKE ? THEN collected_at END) AS checked_at
+              MAX(CASE WHEN program = 'KE_SKYPASS' AND (upserted > 0 OR pruned > 0) THEN id END) AS revision,
+              MAX(CASE WHEN program = 'KE_SKYPASS' AND actor LIKE 'full-scope:%'
+                       THEN collected_at END) AS checked_at
          FROM air_ingest_runs WHERE ${clause}
         GROUP BY origin, destination, month`
-    ).bind(PROGRAM_DEFAULT, `${COMPLETE_SCOPE_ACTOR_PREFIX}%`, ...args).all();
+    ).bind(...args).all();
     metadata = new Map((results || []).map(row => [calendarScopeKey(row), row]));
   } catch {
     return null; // Keep the original route when metadata is unavailable.
