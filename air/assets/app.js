@@ -746,7 +746,7 @@
     };
 
     const withCheckedAt = raw => {
-      const checkedMs = overlay && overlay.checks && overlay.checks.get(rawScopeKey(raw));
+      const checkedMs = overlay?.checks?.get(rawScopeKey(raw));
       const rawMs = stampMs(raw && raw.collected_at);
       return checkedMs !== undefined && (rawMs === null || checkedMs > rawMs)
         ? Object.assign({}, raw, { collected_at: new Date(checkedMs).toISOString() })
