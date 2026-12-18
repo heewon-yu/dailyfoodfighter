@@ -127,6 +127,7 @@ export async function onRequestGet({ request, env }) {
           .prepare(
             `SELECT origin, destination, month,
                     MAX(collected_at) AS collected_at,
+                    MAX(CASE WHEN upserted > 0 OR pruned > 0 THEN collected_at END) AS content_at,
                     MAX(received_at) AS received_at,
                     SUM(upserted) AS upserted,
                     SUM(pruned) AS pruned,
@@ -147,6 +148,7 @@ export async function onRequestGet({ request, env }) {
           destination: row.destination,
           month: row.month,
           collected_at: row.collected_at || null,
+          content_at: row.content_at || null,
           received_at: row.received_at || null,
           upserted: Number.isFinite(row.upserted) ? row.upserted : 0,
           pruned: Number.isFinite(row.pruned) ? row.pruned : 0,

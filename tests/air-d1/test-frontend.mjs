@@ -50,6 +50,14 @@ function installCaches() {
   return store;
 }
 
+function monthRouteCalls(calls) {
+  return calls.filter(value => {
+    if (!value.startsWith('/api/air/routes?')) return false;
+    const query = new URL(value, 'https://dailyfoodfighter.test').searchParams;
+    return query.has('month') && !query.has('scopes');
+  });
+}
+
 const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -68,6 +76,11 @@ function makeFetch(env, options = {}) {
 
     if (options.failD1 && target.pathname.startsWith('/api/air/')) {
       return new Response(JSON.stringify({ ok: false, error: 'database_unavailable' }), {
+        status: 503, headers: { 'content-type': 'application/json' }
+      });
+    }
+    if (options.failChanges && target.pathname === '/api/air/changes') {
+      return new Response(JSON.stringify({ ok: false, error: 'changes_unavailable' }), {
         status: 503, headers: { 'content-type': 'application/json' }
       });
     }
@@ -155,6 +168,8 @@ async function main() {
   const d1 = new MockD1();
   const seeded = seed(d1, repoRoot);
   const index = loadIndex(repoRoot);
+  const todayMonth = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7);
+  const activeMonthCount = new Set(index.files.filter(file => file.month >= todayMonth).map(file => file.month)).size;
   const env = { AIR_DB: d1, AIR_INGEST_TOKEN: 'test-token-1234567890' };
 
   /* ---------------------------------------------------- 1) 정적 스냅숏 우선 */
@@ -180,6 +195,26 @@ async function main() {
     ok(meta.generatedAt === index.generated_at, '기준 시각은 스냅숏 generated_at');
 
     console.log(`[1] 정적 우선: 행 ${payload.rows.length.toLocaleString()} · D1 ${d1Rows}행 · 요청 ${calls.length}건`);
+  }
+
+  /* 오래된 스냅숏의 변경 범위를 확인할 수 없을 때는 정확성을 위해 D1 전체로 전환한다. */
+  {
+    installCaches();
+    const staleIndex = { ...index, generated_at: new Date(Date.now() - 49 * 3600e3).toISOString() };
+    const network = makeFetch(env, { failChanges: true });
+    const fetchImpl = async (input, init) => {
+      const target = new URL(String(input), 'https://dailyfoodfighter.test');
+      if (target.pathname === '/air/data/preview/index.json') {
+        return new Response(JSON.stringify(staleIndex), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      return network.fetchImpl(input, init);
+    };
+    installBrowserGlobals(fetchImpl, '');
+    const Air = await loadApp();
+    await Air.loadRows({});
+    eq(Air.dataSource(), 'd1', '오래된 스냅숏의 변경 범위를 확인하지 못하면 D1 폴백');
+    eq(monthRouteCalls(network.calls).length, activeMonthCount,
+      '변경 로그 실패와 단순 노후 경로를 구분한다');
   }
 
   /* -------------------------------- 2) 재조회 큐가 한 노선-월을 D1 에만 올린 경우 */
@@ -243,7 +278,7 @@ async function main() {
   /* ------------------------------------- 4) 정적 파일 장애 — D1 전체 경로로 폴백 */
   {
     installCaches();
-    const { fetchImpl } = makeFetch(env, { failStatic: true });
+    const { fetchImpl, calls } = makeFetch(env, { failStatic: true });
     installBrowserGlobals(fetchImpl, '');
     const Air = await loadApp();
 
@@ -251,6 +286,7 @@ async function main() {
     const payload = await Air.loadRows({});
     ok(payload.rows.length > 1000, '정적 장애 시 D1 에서 읽어 화면을 채운다', payload.rows.length);
     eq(Air.dataSource(), 'd1', '폴백 시 출처 d1');
+    eq(monthRouteCalls(calls).length, activeMonthCount, '정적 파일 장애만 월 전체 조회를 일으킨다');
   }
 
   /* ------------------------------------- 5) ?data=static — D1 을 한 번도 부르지 않는다 */
@@ -264,12 +300,12 @@ async function main() {
     ok(!calls.some(url => url.startsWith('/api/air/')), '?data=static 은 D1 API 호출 0', calls);
   }
 
-  /* ------------------------------- 6) 오래된 스냅숏 — D1 매니페스트·전체 조회로 전환 */
+  /* -------------------------- 6) 오래된 스냅숏 — 변경 창이 덮으면 정적+오버레이 유지 */
   {
     installCaches();
     /* STATIC_MAX_AGE_HOURS(48시간)보다 오래된 스냅숏이어야 D1 로 넘어간다 */
     const staleIndex = { ...index, generated_at: new Date(Date.now() - 49 * 3600e3).toISOString() };
-    const { fetchImpl } = makeFetch(env);
+    const { fetchImpl, calls } = makeFetch(env);
     globalThis.fetch = async (input, init) => {
       const target = new URL(String(input), 'https://dailyfoodfighter.test');
       if (target.pathname === '/air/data/preview/index.json') {
@@ -282,8 +318,121 @@ async function main() {
 
     d1.resetStats();
     const payload = await Air.loadRows({});
-    eq(Air.dataSource(), 'd1', '오래된 스냅숏은 D1 우선');
-    ok(payload.rows.length > 1000, 'D1 에서 행을 읽는다', payload.rows.length);
+    eq(Air.dataSource(), 'static', '오래돼도 변경 로그 범위가 충분하면 정적 스냅숏 유지');
+    ok(payload.rows.length > 1000, '정적 스냅숏과 확인된 변경분으로 화면을 채운다', payload.rows.length);
+    eq(monthRouteCalls(calls).length, 0, '스냅숏 나이만으로 월 전체 D1 조회를 하지 않는다');
+  }
+
+  /* ------------------------- 명시적 D1 선택은 진단 계약대로 월 전체 경로를 유지 */
+  {
+    installCaches();
+    const { fetchImpl, calls } = makeFetch(env);
+    installBrowserGlobals(fetchImpl, '?data=d1');
+    const Air = await loadApp();
+    const payload = await Air.loadRows({});
+    eq(Air.dataSource(), 'd1', '?data=d1 은 D1 출처를 명시한다');
+    ok(payload.rows.length > 1000, '?data=d1 월 전체 결과 유지');
+    eq(monthRouteCalls(calls).length, activeMonthCount, '?data=d1 만 월별 조회를 명시적으로 실행한다');
+  }
+
+  /* 확인 시각만 바뀐 스코프는 좌석을 읽지 않고, 실제 변경 201개만 전체 폴백한다. */
+  {
+    const floodD1 = new MockD1();
+    seed(floodD1, repoRoot);
+    const floodEnv = { AIR_DB: floodD1, AIR_INGEST_TOKEN: 'test-token-1234567890' };
+    const scopes = floodD1.db.prepare(`SELECT DISTINCT origin, destination, month
+      FROM air_award_dates WHERE month >= ? ORDER BY month, origin, destination LIMIT 250`).all(todayMonth);
+    eq(scopes.length, 250, '확인 시각 폭주 회귀용 250스코프 준비');
+    const checkedAt = new Date(Date.parse(index.generated_at) + 4 * 3600e3).toISOString();
+    const insertRun = floodD1.db.prepare(`INSERT INTO air_ingest_runs
+      (program, origin, destination, month, upserted, pruned, collected_at, received_at, actor)
+      VALUES ('KE_SKYPASS', ?, ?, ?, ?, 0, ?, ?, 'full-scope:test')`);
+    for (const scope of scopes) insertRun.run(scope.origin, scope.destination, scope.month, 0, checkedAt, checkedAt);
+
+    installCaches();
+    let network = makeFetch(floodEnv);
+    installBrowserGlobals(network.fetchImpl, '');
+    let Air = await loadApp();
+    const checkOnly = await Air.loadRows({});
+    eq(monthRouteCalls(network.calls).length, 0, '확인 시각만 바뀐 250스코프는 월 전체 폴백하지 않는다');
+    ok(!network.calls.some(value => value.startsWith('/api/air/routes?scopes=')),
+      '확인 시각만 바뀌면 좌석 스코프도 다시 읽지 않는다');
+    const sample = checkOnly.rows.find(row => row.origin === scopes[0].origin &&
+      row.destination === scopes[0].destination && row.month === scopes[0].month);
+    eq(sample && sample.collectedAt, checkedAt, '좌석 재조회 없이 최신 확인 시각은 화면에 반영한다');
+
+    const changedAt = new Date(Date.parse(checkedAt) + 60_000).toISOString();
+    for (const scope of scopes.slice(0, 201)) {
+      insertRun.run(scope.origin, scope.destination, scope.month, 1, changedAt, changedAt);
+    }
+    installCaches();
+    network = makeFetch(floodEnv);
+    installBrowserGlobals(network.fetchImpl, '');
+    Air = await loadApp();
+    await Air.loadRows({});
+    eq(Air.dataSource(), 'd1', '실제 콘텐츠 변경 201스코프는 정확성을 위해 D1 폴백');
+    eq(monthRouteCalls(network.calls).length, activeMonthCount,
+      'OVERLAY_TOO_MANY 경로만 월 전체 조회를 실행한다');
+  }
+
+  /* 25스코프: 실제 행 탐색 비용과 확인 시각만 갱신된 뒤의 캐시 비용을 분리한다. */
+  {
+    installCaches();
+    const scopes = d1.db.prepare(`SELECT DISTINCT origin, destination, month
+      FROM air_award_dates ORDER BY month, origin, destination LIMIT 25`).all();
+    const scopeParam = scopes.map(scope => `${scope.origin}-${scope.destination}-${scope.month}`).join(',');
+    const request = () => routesHandler.onRequestGet({
+      request: new Request(`https://dailyfoodfighter.test/api/air/routes?scopes=${scopeParam}`), env
+    });
+    const probeReads = () => d1.stats.log.filter(entry => entry.mode === 'all' &&
+      /^WITH requested\(origin, destination, month\) AS \(VALUES/i.test(entry.sql))
+      .reduce((sum, entry) => sum + entry.scanned, 0);
+
+    d1.resetStats();
+    await request();
+    const cold = probeReads();
+    d1.resetStats();
+    await request();
+    const warm = probeReads();
+    const addChecks = stamp => {
+      const statement = d1.db.prepare(`INSERT INTO air_ingest_runs
+        (program, origin, destination, month, upserted, pruned, collected_at, received_at, actor)
+        VALUES ('KE_SKYPASS', ?, ?, ?, 0, 0, ?, ?, 'full-scope:test')`);
+      for (const scope of scopes) statement.run(scope.origin, scope.destination, scope.month, stamp, stamp);
+    };
+    addChecks(new Date(Date.now() + 60_000).toISOString());
+    d1.resetStats();
+    await request();
+    const firstCheckRefresh = probeReads();
+    addChecks(new Date(Date.now() + 120_000).toISOString());
+    d1.resetStats();
+    await request();
+    const settledCheckRefresh = probeReads();
+
+    const changedScope = scopes[0];
+    const contentAt = new Date(Date.now() + 180_000).toISOString();
+    d1.db.prepare(`UPDATE air_award_dates
+      SET status = CASE status WHEN 'available' THEN 'unavailable' ELSE 'available' END,
+          collected_at = ?, updated_at = ?
+      WHERE origin = ? AND destination = ? AND month = ? AND rowid = (
+        SELECT rowid FROM air_award_dates WHERE origin = ? AND destination = ? AND month = ? LIMIT 1
+      )`).run(contentAt, contentAt, changedScope.origin, changedScope.destination, changedScope.month,
+        changedScope.origin, changedScope.destination, changedScope.month);
+    d1.db.prepare(`INSERT INTO air_ingest_runs
+      (program, origin, destination, month, upserted, pruned, collected_at, received_at, actor)
+      VALUES ('KE_SKYPASS', ?, ?, ?, 1, 0, ?, ?, 'full-scope:test')`)
+      .run(changedScope.origin, changedScope.destination, changedScope.month, contentAt, contentAt);
+    d1.resetStats();
+    await request();
+    const contentRefresh = probeReads();
+
+    ok(cold > 0, '25스코프 콜드 조회는 요청한 좌석 행을 인덱스로 읽는다', cold);
+    eq(warm, 0, '25스코프 웜 조회는 좌석 표를 다시 읽지 않는다');
+    ok(firstCheckRefresh < cold, '첫 확인 시각 갱신은 미저장 5스코프만 보강한다', { cold, firstCheckRefresh });
+    eq(settledCheckRefresh, 0, '확인 시각만 다시 갱신해도 좌석 캐시를 무효화하지 않는다');
+    ok(contentRefresh > 0 && contentRefresh < cold,
+      '실제 신규 적재 뒤에는 바뀐 한 스코프만 다시 읽는다', { cold, contentRefresh });
+    console.log(`[8] 25스코프 좌석 읽기: cold ${cold} → warm ${warm} → check ${firstCheckRefresh} → settled ${settledCheckRefresh} → one-change ${contentRefresh}`);
   }
 
   /* Route detail keeps the same rows, while its D1 fallback never loads whole months. */
