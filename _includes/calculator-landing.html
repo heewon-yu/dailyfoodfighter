@@ -21,6 +21,16 @@
     {% if guide.rates.note %}<p class="guide-panel__note">{{ guide.rates.note | escape }}</p>{% endif %}
   </section>
   {% endif %}
+  {% if guide.tables %}
+  {% for table in guide.tables %}
+  <section class="guide-panel" aria-labelledby="calculator-guide-table-{{ forloop.index }}">
+    <h2 id="calculator-guide-table-{{ forloop.index }}">{{ table.heading | escape }}</h2>
+    {% if table.intro %}<p class="guide-panel__lead">{{ table.intro | escape }}</p>{% endif %}
+    <div class="guide-table-wrap"><table class="guide-table"><thead><tr>{% for column in table.columns %}<th scope="col">{{ column | escape }}</th>{% endfor %}</tr></thead><tbody>{% for row in table.rows %}<tr>{% for cell in row %}{% if forloop.first %}<th scope="row">{{ cell | escape }}</th>{% else %}<td>{{ cell | escape }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    {% if table.note %}<p class="guide-panel__note">{{ table.note | escape }}</p>{% endif %}
+  </section>
+  {% endfor %}
+  {% endif %}
   {% if guide.example %}
   <section class="guide-panel" aria-labelledby="calculator-guide-example">
     <h2 id="calculator-guide-example">{{ guide.example.heading | escape }}</h2>

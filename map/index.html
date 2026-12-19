@@ -1630,7 +1630,7 @@ function card(place) {
   const image = make('img');
   image.src = 'https://i.ytimg.com/vi/' + source.id + '/hqdefault.jpg';
   image.loading = 'lazy';
-  image.alt = '';
+  image.alt = place.name + ' ' + source.label + ' 리뷰 영상 썸네일';
   image.addEventListener('error',()=>image.remove());
   const play = make('span','play','▶');
   play.setAttribute('aria-hidden','true');

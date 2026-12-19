@@ -102,8 +102,11 @@ def html_files() -> list[tuple[str, str]]:
 
 def commit_dates() -> dict[str, str]:
     """HEAD에서 뒤로 훑어 파일별 마지막 커밋 시각을 한 번에 모은다."""
+    # --no-renames: 리네임 판정은 blob 내용(유사도)을 읽어야 해서 CI의 부분 클론에서 blob을
+    # 원격으로 받다가 느려지거나 실패한다(2026-12-18 실행 50400393240, exit 128).
+    # 파일별 마지막 커밋 경로만 필요하므로 리네임 판정을 끄고 트리만 읽게 한다.
     result = subprocess.run(
-        ["git", "-C", str(ROOT), "-c", "core.quotepath=false", "log", "--format=C%cI", "--name-only"],
+        ["git", "-C", str(ROOT), "-c", "core.quotepath=false", "log", "--format=C%cI", "--name-only", "--no-renames"],
         capture_output=True,
         text=True,
         check=True,

@@ -1327,7 +1327,7 @@
             class: "air-instagram", href: "https://www.instagram.com/cc071429/",
             target: "_blank", rel: "noopener noreferrer",
             "aria-label": "인스타그램 @cc071429 (새 창)", title: "인스타그램 @cc071429"
-          }, [el("img", { src: "/assets/icons/instagram-glyph.svg", alt: "", width: 20, height: 20 })])
+          }, [el("img", { src: "/assets/icons/instagram-glyph.svg", alt: "인스타그램 아이콘", width: 20, height: 20 })])
         ])
       ])
     ]);
