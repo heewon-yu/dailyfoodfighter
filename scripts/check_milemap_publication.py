@@ -88,6 +88,15 @@ def routes(root, expected=54):
     return result
 
 
+def all_directions(slugs):
+    """정방향 54개 노선의 출발편·귀국편 108개 슬러그."""
+    out = set()
+    for slug in slugs:
+        o, d = slug.split("-")
+        out.update((slug, f"{d}-{o}"))
+    return out
+
+
 def check_local(root, slugs):
     legs = set()
     for slug in slugs:
@@ -204,15 +213,17 @@ def main(argv=None):
         report.update(snapshot=snap, generated_at_kst=collected.astimezone(KST).isoformat(),
                       routes=len(slugs), directions=len(files_by_leg), files=len(hashes), rows=counts)
         if args.local_routes:
-            for page in ("", *sorted(slugs)):
+            pages = all_directions(slugs)
+            for page in ("", *sorted(pages)):
                 f = args.root / "air/route" / page / "index.html"
-                require(route_matches(f.read_bytes(), snap, slugs if not page else None),
+                require(route_matches(f.read_bytes(), snap, pages if not page else None),
                         f"Local route HTML does not match snapshot: {page or 'list'}")
         if args.public:
+            pages = all_directions(slugs)
             checks = report["public"] = []
             checks.append(verify_live(PREFIX + "index.json", lambda b: json.loads(b) == index))
-            checks.append(verify_live("/air/route/", lambda b: route_matches(b, snap, slugs)))
-            for slug in sorted(slugs) if args.all_routes else PRIORITY:
+            checks.append(verify_live("/air/route/", lambda b: route_matches(b, snap, pages)))
+            for slug in sorted(pages) if args.all_routes else PRIORITY:
                 checks.append(verify_live(f"/air/route/{slug}/", lambda b: route_matches(b, snap)))
             paths = sorted(hashes) if args.all_files else sorted(
                 {max(files_by_leg[slug.upper()]) for slug in PRIORITY}

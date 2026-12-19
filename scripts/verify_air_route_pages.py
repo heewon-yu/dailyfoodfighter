@@ -74,7 +74,10 @@ def main() -> int:
         route for route in chart["routes"]
         if route["o"] not in EXCLUDED_AIRPORTS and route["d"] not in EXCLUDED_AIRPORTS
     ]
-    expected = {f"{r['o'].lower()}-{r['d'].lower()}" for r in routes}
+    expected = set()
+    for r in routes:
+        expected.add(f"{r['o'].lower()}-{r['d'].lower()}")
+        expected.add(f"{r['d'].lower()}-{r['o'].lower()}")
 
     problems: list[str] = []
     pages = sorted(p for p in ROUTE.glob("*/index.html"))
@@ -84,7 +87,7 @@ def main() -> int:
         problems.append(f"생성되지 않은 노선: {sorted(expected - found)}")
     if found - expected:
         problems.append(f"노선표에 없는 페이지: {sorted(found - expected)}")
-    print(f"노선 페이지 {len(found)}개 / 노선표 {len(expected)}개")
+    print(f"노선 페이지 {len(found)}개 / 노선표 {len(expected)}개(출발 {len(routes)}·귀국 {len(routes)})")
 
     titles, descriptions = Counter(), Counter()
     index_html = (ROUTE / "index.html").read_text(encoding="utf-8")
@@ -115,6 +118,19 @@ def main() -> int:
             problems.append(f"{slug}: canonical 불일치({canonical.group(1) if canonical else '없음'})")
         if not h1:
             problems.append(f"{slug}: h1 없음")
+        else:
+            is_return = slug.split("-")[1] in ("icn", "gmp")
+            if is_return:
+                if "귀국편" not in h1.group(1):
+                    problems.append(f"{slug}: 귀국편 h1에 '귀국편' 없음")
+                if not title or "귀국편" not in title.group(1) or "→" not in title.group(1):
+                    problems.append(f"{slug}: 귀국편 title이 방향을 나타내지 않음")
+                if not desc or "귀국편" not in desc.group(1):
+                    problems.append(f"{slug}: 귀국편 description에 '귀국편' 없음")
+            a, b = slug.split("-")
+            opposite = f"{b}-{a}"
+            if f'href="/air/route/{opposite}/"' not in raw:
+                problems.append(f"{slug}: 반대 방향 링크 없음(/air/route/{opposite}/)")
         for prop in ("og:title", "og:description", "og:image", "og:url", "twitter:card"):
             if f'property="{prop}"' not in raw and f'name="{prop}"' not in raw:
                 problems.append(f"{slug}: {prop} 없음")
@@ -187,7 +203,6 @@ def main() -> int:
     print(f"목록 페이지 링크 {len(linked)}개")
     if expected - linked:
         problems.append(f"목록에 빠진 노선: {sorted(expected - linked)}")
-
     # 목록 페이지 자체 검사
     if index_html.count("<title>") != 1:
         problems.append("목록 페이지 title 개수 이상")

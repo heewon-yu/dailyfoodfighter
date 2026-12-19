@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from urllib.error import HTTPError
 
-from check_milemap_publication import check_local, manifest, Mismatch, route_matches, routes, verify_live
+from check_milemap_publication import all_directions, check_local, manifest, Mismatch, route_matches, routes, verify_live
 
 SNAP = "ab12ab12ab12ab12"
 MONTH = "2026-12"
@@ -73,10 +73,11 @@ class Publication(unittest.TestCase):
             manifest(json.dumps(self.index), LEGS)
 
     def test_marker_and_hub_link(self):
-        raw = f'<meta content="{SNAP}" name="milemap-snapshot"><a href="/air/route/icn-hkg/"></a>'.encode()
-        self.assertTrue(route_matches(raw, SNAP, SLUGS))
+        self.assertEqual(all_directions(SLUGS), {"icn-hkg", "hkg-icn"})
+        raw = f'<meta content="{SNAP}" name="milemap-snapshot"><a href="/air/route/icn-hkg/"></a><a href="/air/route/hkg-icn/"></a>'.encode()
+        self.assertTrue(route_matches(raw, SNAP, all_directions(SLUGS)))
         self.assertFalse(route_matches(raw, SNAP, SLUGS | {"icn-cnx"}))
-        self.assertFalse(route_matches(raw + raw, SNAP, SLUGS))
+        self.assertFalse(route_matches(raw + raw, SNAP, all_directions(SLUGS)))
 
     def test_revalidation_only_on_mismatch(self):
         calls = []

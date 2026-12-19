@@ -29,7 +29,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from air_route_notes import NOTES  # noqa: E402  노선별 해설(공항·도시 성격)
+from air_route_notes import NOTES, RETURN_NOTES  # noqa: E402  노선별 해설(공항·도시 성격)
 from air_page_parts import FOOTER  # noqa: E402  교차 카드 + 사이트 푸터(공통)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -302,8 +302,9 @@ def haversine_km(a: dict, b: dict) -> float:
     return 2 * 6371.0 * asin(sqrt(h))
 
 
-def build_route_record(route, airports, chart_regions, data, used, checked, peak, months, index, snap_dates):
-    o, d = route["o"], route["d"]
+def build_route_record(route, airports, chart_regions, data, used, checked, peak, months, index, snap_dates, is_return=False):
+    # 귀국편 레코드는 페이지 방향(해외 → 인천/김포)을 o→d 로 둔다. 공제 마일·권역은 같은 노선 값을 쓴다.
+    o, d = (route["d"], route["o"]) if is_return else (route["o"], route["d"])
     region_key = route["region"]
     region = chart_regions[region_key]
     miles = route["miles"]
@@ -356,6 +357,8 @@ def build_route_record(route, airports, chart_regions, data, used, checked, peak
     return {
         "o": o,
         "d": d,
+        "is_return": is_return,
+        "route_key": f"{route['o']}-{route['d']}",
         "region_key": region_key,
         "region_label": region["label"],
         "official_region": route.get("official_region", ""),
@@ -432,11 +435,15 @@ REGION_TIPS = {
 }
 
 
-def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str, str]]) -> str:
+def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str, str, str]]) -> str:
     o, d = rec["o"], rec["d"]
+    is_return = rec["is_return"]
     o_name, d_name = disp(o, airports), disp(d, airports)
-    route_name = f"{o_name}–{d_name}"
+    route_name = f"{o_name}{'→' if is_return else '–'}{d_name}"
     url = f"{ORIGIN}/air/route/{slug_of(o, d)}/"
+    opposite_slug = slug_of(d, o)
+    opposite_name = f"{d_name}–{o_name}" if is_return else f"{d_name}→{o_name}"
+    opposite_kind = "출발편" if is_return else "귀국편"
     miles = rec["miles"]
     months = rec["months"]
     index = rec["index"]
@@ -447,27 +454,32 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     window_text = f"{month_label(first_month)}~{month_label(last_month)}"
 
     # --- 제목/설명 ---------------------------------------------------------
-    title = f"대한항공 {route_name} 마일리지 좌석 | 공제표·보너스 좌석 표식 확인"
+    airline = "대한항공 귀국편" if is_return else "대한항공"
+    if is_return:
+        title = f"대한항공 {route_name} 귀국편 마일리지 좌석 | 공제표·보너스 좌석 표식 확인"
+    else:
+        title = f"대한항공 {route_name} 마일리지 좌석 | 공제표·보너스 좌석 표식 확인"
     if rec["p_out_obs"] == 0:
         description = (
-            f"{route_name} 대한항공 직항 노선의 마일리지 공제표(비즈니스 편도 {won(miles['P'][0])}마일)와 "
+            f"{route_name} {airline} 직항 노선의 마일리지 공제표(비즈니스 편도 {won(miles['P'][0])}마일)와 "
             f"성수기 기준을 정리했습니다. 공개 달력 스냅샷에 좌석 기록이 없어 실시간 조회 링크로 확인하세요."
         )
     elif rec["p_out_avail"] == 0:
         description = (
-            f"{route_name} 대한항공 마일리지 좌석(보너스 항공권·비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 확인했습니다. "
+            f"{route_name} {airline} 마일리지 좌석(보너스 항공권·비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 확인했습니다. "
             f"조회된 날짜에는 비즈니스(프레스티지) 좌석 표식이 없었고, 공제 마일은 편도 {won(miles['P'][0])}마일(성수기 {won(miles['P'][1])}마일)입니다."
         )
     else:
         p_months = len(rec["months_with_p"])
         description = (
-            f"{route_name} 대한항공 마일리지 좌석(보너스 항공권·비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 정리했습니다. "
+            f"{route_name} {airline} 마일리지 좌석(보너스 항공권·비즈니스·퍼스트 보너스 좌석)을 {window_text} 13개월 스냅샷으로 정리했습니다. "
             f"비즈니스(프레스티지) 편도 {won(miles['P'][0])}마일부터, 좌석 표식이 확인된 달 {p_months}개월과 월별 확인일수·성수기 공제표를 표로 비교하세요."
         )
 
-    h1 = f"대한항공 {route_name} 마일리지 좌석 조회"
+    h1 = f"대한항공 {route_name} {'귀국편 ' if is_return else ''}마일리지 좌석 조회"
     lead = (
-        f"마일리지 예매 전 비즈니스·퍼스트 예약 가능 날짜 확인 · "
+        (f"{o_name} 출발 {d_name}행 귀국편 · " if is_return else "")
+        + f"마일리지 예매 전 비즈니스·퍼스트 예약 가능 날짜 확인 · "
         f"공제표와 {window_text} 보너스 좌석 표식 확인 · {rec['region_label']} 노선"
     )
 
@@ -592,14 +604,29 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     <p class="route-note"><strong>13일 / 조회 31일</strong>처럼 읽습니다. 앞 숫자는 그 달 가운데 프레스티지 좌석 표식이 확인된 날 수, '조회'는 달력이 응답한 날 수입니다. <strong>미조회</strong>는 좌석이 없다는 뜻이 아니라 아직 그 날짜가 달력에 열리지 않았다는 뜻이고, <strong>자료 없음</strong>은 해당 노선·월의 스냅샷이 없다는 뜻입니다.</p>{first_partial}{fallback_note}"""
 
     # --- 성수기 ----------------------------------------------------------
+    def peak_label(key: str, is_back: bool = False) -> str:
+        """성수기 기준 이름. 미주 출발만 별도 기간을 쓰고, 미주 출발 외는 같은 기간을 쓴다."""
+        if key == "국제선_미주출발":
+            return "미주 출발 기준 성수기"
+        if is_back or not is_return:
+            return "대한민국 출발 기준 성수기"
+        return "미주 출발 외 구간 성수기"
+
     peak_out_text = peak_sentence(peak, rec["peak_key_out"], months)
+    peak_out_scope = f"{window_text}, {o_name} 출발 귀국편에 적용" if is_return else window_text
     peak_note = (
-        f"<p><strong>대한민국 출발 기준 성수기</strong>({window_text}): {esc(peak_out_text) if peak_out_text else '해당 기간 없음'}</p>"
+        f"<p><strong>{peak_label(rec['peak_key_out'])}</strong>({peak_out_scope}): {esc(peak_out_text) if peak_out_text else '해당 기간 없음'}</p>"
     )
     if rec["peak_key_back"] != rec["peak_key_out"]:
         peak_back_text = peak_sentence(peak, rec["peak_key_back"], months)
+        back_scope = f"{d_name}→{o_name} 출발편에 적용" if is_return else "귀국편에 적용"
         peak_note += (
-            f"<p><strong>미주 출발 기준 성수기</strong>(귀국편에 적용): {esc(peak_back_text) if peak_back_text else '해당 기간 없음'}</p>"
+            f"<p><strong>{peak_label(rec['peak_key_back'], is_back=True)}</strong>({back_scope}): {esc(peak_back_text) if peak_back_text else '해당 기간 없음'}</p>"
+        )
+    elif is_return:
+        peak_note += (
+            f"<p>대한항공 성수기 기간은 '미주 출발'과 '미주 출발 외'로 나뉘며, {esc(o_name)} 출발 귀국편은 대한민국 출발편과 같은 '미주 출발 외' 기준을 적용합니다. "
+            "각 구간의 <strong>탑승일</strong>을 기준으로 적용하고, 표의 성수기 일수는 대한항공이 공지한 기간을 월별로 센 값입니다.</p>"
         )
     else:
         peak_note += (
@@ -609,10 +636,12 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
 
     # --- 노선 팁 (데이터 기반) -------------------------------------------
     bullets = []
+    trip_word_out = "귀국편" if is_return else "가는 편"
+    trip_word_back = "출국편" if is_return else "오는 편"
     dist_km = rec["distance_km"]
     nearest = rec["region_closest"]
     farthest = rec["region_farthest"]
-    distance_bullet = f"{esc(o_name)}–{esc(d_name)} 직선거리는 약 {dist_km:,}km입니다. "
+    distance_bullet = f"{esc(route_name)} 직선거리는 약 {dist_km:,}km입니다. "
     count, rank = rec["region_route_count"], rec["rank_in_region"]
     if count == 1:
         distance_bullet += f"{esc(rec['region_label'])} 구간의 유일한 직항 노선입니다."
@@ -642,17 +671,21 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     bullets.append(distance_bullet)
 
     if rec["p_out_obs"] > 0 or rec["p_back_obs"] > 0:
+        round_trip_hint = (
+            "표의 두 방향을 함께 보고, 왕복은 출국편·귀국편을 각각 확인해야 합니다." if is_return
+            else "표의 두 방향을 함께 보고, 왕복은 가는 편·오는 편을 각각 확인해야 합니다."
+        )
         bullets.append(
-            f"같은 13개월 동안 가는 편({esc(o_name)}→{esc(d_name)})은 조회 {rec['p_out_obs']}일 중 좌석 표식 {rec['p_out_avail']}일, "
-            f"오는 편({esc(d_name)}→{esc(o_name)})은 조회 {rec['p_back_obs']}일 중 {rec['p_back_avail']}일이었습니다. "
-            "표의 두 방향을 함께 보고, 왕복은 가는 편·오는 편을 각각 확인해야 합니다."
+            f"같은 13개월 동안 {trip_word_out}({esc(o_name)}→{esc(d_name)})은 조회 {rec['p_out_obs']}일 중 좌석 표식 {rec['p_out_avail']}일, "
+            f"{trip_word_back}({esc(d_name)}→{esc(o_name)})은 조회 {rec['p_back_obs']}일 중 {rec['p_back_avail']}일이었습니다. "
+            + round_trip_hint
         )
 
     peak_counts = [(month, peak_day_count(peak, rec["peak_key_out"], month)) for month in months]
     peak_top = max(peak_counts, key=lambda item: item[1])
     if peak_top[1] > 0:
         bullets.append(
-            f"대한민국 출발 기준 성수기 일수가 가장 많은 달은 {month_label(peak_top[0])}({peak_top[1]}일)입니다. "
+            f"{peak_label(rec['peak_key_out'])} 일수가 가장 많은 달은 {month_label(peak_top[0])}({peak_top[1]}일)입니다. "
             f"이 달에 타면 프레스티지 편도 공제가 {won(miles['P'][1])}마일로 평수기보다 {won(miles['P'][1] - miles['P'][0])}마일 더 듭니다."
         )
     if rec["p_out_obs"] > 0:
@@ -704,19 +737,25 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     )
     tips_html = "".join(f"<li>{b}</li>" for b in bullets if b)
 
+    return_sentence = (
+        "이 페이지는 해외 출발지에서 인천·김포로 돌아오는 귀국편 방향을 기준으로 정리했습니다. "
+        if is_return else ""
+    )
     if rec["p_out_obs"] == 0 and rec["p_back_obs"] == 0:
         intro = (
             f"대한항공 {route_name} 노선은 출발지 {o_name}, 도착지 {d_name}인 {rec['region_label']} 직항 구간으로, 직선거리는 약 {dist_km:,}km입니다. "
-            f"공제표상 편도 비즈니스(프레스티지) {won(miles['P'][0])}마일·퍼스트(일등석) {won(miles['F'][0])}마일이며, 마일지도 스냅샷에는 이 노선의 좌석 기록이 아직 없습니다. 마일리지 예매 전에는 실시간 조회로 날짜를 확인하세요."
+            + return_sentence
+            + f"공제표상 편도 비즈니스(프레스티지) {won(miles['P'][0])}마일·퍼스트(일등석) {won(miles['F'][0])}마일이며, 마일지도 스냅샷에는 이 노선의 좌석 기록이 아직 없습니다. 마일리지 예매 전에는 실시간 조회로 날짜를 확인하세요."
         )
     else:
         intro = (
             f"대한항공 {route_name} 노선은 출발지 {o_name}, 도착지 {d_name}인 {rec['region_label']} 직항 구간으로, 직선거리는 약 {dist_km:,}km입니다. "
-            f"공제표상 편도 비즈니스(프레스티지) {won(miles['P'][0])}마일·퍼스트(일등석) {won(miles['F'][0])}마일이며, "
-            f"13개월 스냅샷에서 비즈니스 좌석 표식은 가는 편 {rec['p_out_avail']}일, 오는 편 {rec['p_back_avail']}일에 확인됐습니다. "
+            + return_sentence
+            + f"공제표상 편도 비즈니스(프레스티지) {won(miles['P'][0])}마일·퍼스트(일등석) {won(miles['F'][0])}마일이며, "
+            f"13개월 스냅샷에서 비즈니스 좌석 표식은 {trip_word_out} {rec['p_out_avail']}일, {trip_word_back} {rec['p_back_avail']}일에 확인됐습니다. "
             f"마일리지 예매(보너스 항공권)와 비즈니스·퍼스트 예약은 대한항공 공식 사이트·앱에서 진행합니다."
         )
-    note = NOTES[slug_of(o, d)]
+    note = RETURN_NOTES[slug_of(o, d)] if is_return else NOTES[slug_of(o, d)]
 
     # --- FAQ ------------------------------------------------------------
     faqs = []
@@ -741,14 +780,15 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         if also:
             faq1_a += f" {month_list_text(also)}도 조회된 날짜에 모두 좌석 표식이 있었습니다."
         faq1_a += " 좌석은 조회 시점에 따라 달라지므로 날짜를 지정해 다시 확인하는 편이 좋습니다."
-    faqs.append((f"{o_name}–{d_name} 프레스티지 보너스 좌석은 13개월 중 언제 가장 많았나요?", faq1_a))
+    faq_route = f"{route_name} 귀국편" if is_return else route_name
+    faqs.append((f"{faq_route} 프레스티지 보너스 좌석은 13개월 중 언제 가장 많았나요?", faq1_a))
 
     faq2_a = (
         f"대한항공 공제표 기준 {esc(rec['region_label'])} 노선 프레스티지석은 편도 평수기 {won(miles['P'][0])}마일, 성수기 {won(miles['P'][1])}마일입니다. "
         f"일반석은 편도 {won(miles['E'][0])}마일·{won(miles['E'][1])}마일, 일등석은 편도 {won(miles['F'][0])}마일·{won(miles['F'][1])}마일입니다. "
         "왕복은 가는 편과 오는 편의 탑승일을 각각 기준으로 성수기 여부를 적용해 합산하며, 세금과 유류할증료는 공제 마일에 포함되지 않습니다."
     )
-    faqs.append((f"{o_name}–{d_name} 편도 공제 마일은 얼마인가요?", faq2_a))
+    faqs.append((f"{route_name} 편도 공제 마일은 얼마인가요?", faq2_a))
 
     if has_first:
         faq3_a = (
@@ -761,22 +801,23 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
             f"{window_text} 스냅샷에서 이 노선의 일등석 좌석 표식은 한 번도 조회되지 않았습니다. "
             "대한항공 공개 달력에 일등석이 열리지 않는 노선일 수 있으며, 실제 일등석 기재와 운항 여부는 대한항공 예약 화면에서 확인해야 합니다."
         )
-    faqs.append((f"{o_name}–{d_name} 노선에 일등석 보너스 좌석도 있나요?", faq3_a))
+    faqs.append((f"{route_name} 노선에 일등석 보너스 좌석도 있나요?", faq3_a))
 
     faq4_a = (
         f"마일지도에서는 마일리지 좌석만 조회합니다. 마일리지 예매(보너스 항공권 예매·발권)와 비즈니스 예약·퍼스트 예약은 "
         f"대한항공 공식 사이트나 앱에서 SKYPASS 계정으로 진행하고, 필요 마일은 이 페이지 공제표의 "
         f"비즈니스 편도 {won(miles['P'][0])}마일(성수기 {won(miles['P'][1])}마일)을 기준으로 예상할 수 있습니다."
     )
-    faqs.append((f"대한항공 {o_name}–{d_name} 마일리지 예매·비즈니스 예약은 어떻게 하나요?", faq4_a))
+    faqs.append((f"대한항공 {faq_route} 마일리지 예매·비즈니스 예약은 어떻게 하나요?", faq4_a))
 
     faq_html = "".join(
         f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs
     )
 
     # --- 같은 권역 노선 ----------------------------------------------------
+    sibling_sep = "→" if is_return else "–"
     sibling_html = "".join(
-        f'<a href="/air/route/{slug_of(s[0], s[1])}/">{esc(disp(s[0], airports))}–{esc(disp(s[1], airports))}'
+        f'<a href="/air/route/{slug_of(s[0], s[1])}/">{esc(disp(s[0], airports))}{sibling_sep}{esc(disp(s[1], airports))}'
         f'<small>{esc(s[2])}</small></a>'
         for s in siblings
     )
@@ -788,7 +829,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
             {"@type": "ListItem", "position": 1, "name": "Everyday.zip", "item": f"{ORIGIN}/"},
             {"@type": "ListItem", "position": 2, "name": "마일지도", "item": f"{ORIGIN}/air/"},
             {"@type": "ListItem", "position": 3, "name": "노선별 보너스 좌석", "item": f"{ORIGIN}/air/route/"},
-            {"@type": "ListItem", "position": 4, "name": f"{route_name} 보너스 좌석", "item": url},
+            {"@type": "ListItem", "position": 4, "name": f"{route_name}{' 귀국편' if is_return else ''} 보너스 좌석", "item": url},
         ],
     }
     webpage = {
@@ -797,14 +838,14 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
         "url": url,
         "name": h1,
         "alternateName": [
-            f"대한항공 {route_name} 마일리지 좌석",
-            f"대한항공 {route_name} 마일리지 예매",
-            f"대한항공 {route_name} 비즈니스 예약",
-            f"대한항공 {route_name} 퍼스트 예약",
+            f"대한항공 {route_name}{' 귀국편' if is_return else ''} 마일리지 좌석",
+            f"대한항공 {route_name}{' 귀국편' if is_return else ''} 마일리지 예매",
+            f"대한항공 {route_name}{' 귀국편' if is_return else ''} 비즈니스 예약",
+            f"대한항공 {route_name}{' 귀국편' if is_return else ''} 퍼스트 예약",
         ],
         "description": description,
         "inLanguage": "ko",
-        "datePublished": "2026-12-01",
+        "datePublished": "2026-12-20" if is_return else "2026-12-01",
         "dateModified": data_modified_date(index),
         "isPartOf": {
             "@type": "WebApplication",
@@ -846,6 +887,13 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
     live_route = f"/air/route/?origin={o}&destination={d}&month={last_month}"
     live_search = f"/air/?origin={o}&destination={d}"
     live_calendar = f"/air/calendar/?origin={o}&destination={d}&month={last_month}"
+    opposite_note_html = (
+        f'<p class="route-note route-opposite" style="margin:6px 0 0">이 페이지는 '
+        f'<strong>{esc(o_name)}→{esc(d_name)}</strong>{" 귀국편" if is_return else ""} 기준입니다. '
+        f'반대 방향({opposite_kind}) 페이지: '
+        f'<a href="/air/route/{opposite_slug}/">{esc(opposite_name)} 마일리지 좌석</a></p>'
+    )
+    opposite_link_label = f"{opposite_kind} 보기 · {opposite_name}"
 
     body = f"""<body data-air-page="route-detail">
 <main id="air-main" class="air-main">
@@ -859,6 +907,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
   </div>
 
   <p class="air-data-note"><span class="air-dot air-dot--fresh" aria-hidden="true"></span>데이터 기준 {collected_text} 수집 스냅샷 · 대한항공 공개 보너스 좌석 달력 {window_text} 13개월</p>
+  {opposite_note_html}
 
   <div class="air-notice" role="note">
     <span class="air-notice__icon" aria-hidden="true">⚠</span>
@@ -910,6 +959,7 @@ def render_page(rec: dict, airports: dict, peak: dict, siblings: list[tuple[str,
       <a href="{esc(live_calendar)}">달력으로 보기</a>
       <a href="/air/mileage/">공제표 전체</a>
       <a href="/air/route/">전체 노선 목록</a>
+      <a href="/air/route/{opposite_slug}/">{esc(opposite_link_label)}</a>
     </div>
   </section>
 
@@ -934,36 +984,38 @@ ROUTE_INDEX_END = "<!-- ROUTE-INDEX-END -->"
 
 
 def render_index_block(records: list[dict], airports: dict) -> str:
-    by_region: dict[str, list[dict]] = defaultdict(list)
-    for rec in records:
-        by_region[rec["region_label"]].append(rec)
-
     region_order = ["일본", "중국·동북아시아", "동남아시아·괌", "유럽·중동", "북미", "대양주"]
-    ordered = [r for r in region_order if r in by_region] + [r for r in by_region if r not in region_order]
 
-    blocks = []
-    for label in ordered:
-        rows = sorted(by_region[label], key=lambda r: (r["o"], r["d"]))
-        body_rows = []
-        for rec in rows:
-            route_name = f"{disp(rec['o'], airports)}–{disp(rec['d'], airports)}"
-            slug = slug_of(rec["o"], rec["d"])
-            if rec["p_out_obs"] == 0:
-                seat = '<span class="cell-muted">좌석 기록 없음</span>'
-            elif rec["p_out_avail"] == 0:
-                seat = f'<span class="cell-muted">조회 {rec["p_out_obs"]}일 · 좌석 없음</span>'
-            else:
-                seat = f"{len(rec['months_with_p'])}개월 · {rec['p_out_avail']}일"
-            body_rows.append(
-                "<tr>"
-                f'<th scope="row"><a href="/air/route/{slug}/">{esc(route_name)}</a>'
-                f'<span class="cell-sub">{rec["o"]}–{rec["d"]} 직항</span></th>'
-                f'<td class="num">{won(rec["miles"]["P"][0])}</td>'
-                f'<td class="num">{seat}</td>'
-                "</tr>"
-            )
-        blocks.append(
-            f"""<h3 style="font-size:16px;margin:22px 0 8px;color:#0f2340">{esc(label)} <span class="air-count" style="font-weight:400;color:#64748b;font-size:13px">{len(rows)}개 노선</span></h3>
+    def region_blocks(rows_all: list[dict], is_return: bool) -> str:
+        by_region: dict[str, list[dict]] = defaultdict(list)
+        for rec in rows_all:
+            by_region[rec["region_label"]].append(rec)
+        ordered = [r for r in region_order if r in by_region] + [r for r in by_region if r not in region_order]
+        sep = "→" if is_return else "–"
+        blocks = []
+        for label in ordered:
+            rows = sorted(by_region[label], key=lambda r: (r["o"], r["d"]))
+            body_rows = []
+            for rec in rows:
+                route_name = f"{disp(rec['o'], airports)}{sep}{disp(rec['d'], airports)}"
+                slug = slug_of(rec["o"], rec["d"])
+                if rec["p_out_obs"] == 0:
+                    seat = '<span class="cell-muted">좌석 기록 없음</span>'
+                elif rec["p_out_avail"] == 0:
+                    seat = f'<span class="cell-muted">조회 {rec["p_out_obs"]}일 · 좌석 없음</span>'
+                else:
+                    seat = f"{len(rec['months_with_p'])}개월 · {rec['p_out_avail']}일"
+                sub = f"{rec['o']}–{rec['d']} " + ("귀국편 직항" if is_return else "직항")
+                body_rows.append(
+                    "<tr>"
+                    f'<th scope="row"><a href="/air/route/{slug}/">{esc(route_name)}</a>'
+                    f'<span class="cell-sub">{sub}</span></th>'
+                    f'<td class="num">{won(rec["miles"]["P"][0])}</td>'
+                    f'<td class="num">{seat}</td>'
+                    "</tr>"
+                )
+            blocks.append(
+                f"""<h4 style="font-size:15px;margin:18px 0 8px;color:#0f2340">{esc(label)} <span class="air-count" style="font-weight:400;color:#64748b;font-size:13px">{len(rows)}개 노선</span></h4>
     <div class="air-table-wrap">
       <table class="air-table">
         <thead><tr><th scope="col">노선</th><th scope="col" class="num">프레스티지 편도(평수기, 마일)</th><th scope="col" class="num">13개월 중 좌석 확인</th></tr></thead>
@@ -972,15 +1024,24 @@ def render_index_block(records: list[dict], airports: dict) -> str:
         </tbody>
       </table>
     </div>"""
-        )
+            )
+        return "".join(blocks)
 
+    outbound = [rec for rec in records if not rec["is_return"]]
+    inbound = [rec for rec in records if rec["is_return"]]
     total = len(records)
     return f"""{ROUTE_INDEX_START}
 <section class="air-section" id="air-route-list" aria-labelledby="air-route-list-title">
   <style>#air-route-list .cell-sub{{display:block;font-size:11.5px;font-weight:400;color:#94a3b8;margin-top:2px}}</style>
-  <h2 id="air-route-list-title">대한항공 직항 노선 전체 {total}개 — 노선별 보너스 좌석</h2>
-  <p style="font-size:14.5px;color:#475569;line-height:1.8;margin:0 0 6px">대한항공 직항 국제선 도시 노선 {total}곳을 한 목록에 모았습니다. 마일리지 예매·비즈니스 예약·퍼스트 예약 전에 노선을 눌러 그 노선의 공제표(일반석·프레스티지·일등석 편도/왕복), 성수기 기간, 13개월 월별 보너스 좌석 표식 확인표를 확인하세요. '13개월 중 좌석 확인'은 프레스티지 보너스 좌석 표식이 하루 이상 확인된 달과 날짜 수입니다.</p>
-  {''.join(blocks)}
+  <h2 id="air-route-list-title">대한항공 직항 노선 전체 {total}개 — 출발편 {len(outbound)}개·귀국편 {len(inbound)}개</h2>
+  <p style="font-size:14.5px;color:#475569;line-height:1.8;margin:0 0 6px">대한항공 직항 국제선 {len(outbound)}개 노선을 출발편(인천·김포 출발)과 귀국편(인천·김포 도착)으로 나눠 총 {total}개 방향을 한 목록에 모았습니다. 마일리지 예매·비즈니스 예약·퍼스트 예약 전에 노선을 눌러 그 노선의 공제표(일반석·프레스티지·일등석 편도/왕복), 성수기 기간, 13개월 월별 보너스 좌석 표식 확인표를 확인하세요. '13개월 중 좌석 확인'은 각 방향의 프레스티지 보너스 좌석 표식이 하루 이상 확인된 달과 날짜 수입니다.</p>
+  <p style="font-size:14px;margin:0 0 4px"><a href="#air-route-outbound" style="color:#2563eb">출발편 {len(outbound)}개 노선 보기</a> · <a href="#air-route-inbound" style="color:#2563eb">귀국편 {len(inbound)}개 노선 보기</a></p>
+  <h3 id="air-route-outbound" style="font-size:18px;margin:26px 0 4px;color:#0f2340">출발편 — 인천·김포 출발 {len(outbound)}개 노선</h3>
+  <p style="font-size:14px;color:#475569;line-height:1.75;margin:0 0 4px">인천(ICN)·김포(GMP)에서 출발해 해외 도시로 가는 방향입니다. 표의 '13개월 중 좌석 확인'은 출발편(한국→해외) 기준입니다.</p>
+  {region_blocks(outbound, False)}
+  <h3 id="air-route-inbound" style="font-size:18px;margin:30px 0 4px;color:#0f2340">귀국편 — 인천·김포 도착 {len(inbound)}개 노선</h3>
+  <p style="font-size:14px;color:#475569;line-height:1.75;margin:0 0 4px">해외 출발지에서 인천(ICN)·김포(GMP)로 돌아오는 방향입니다. 노선 이름은 출발지→도착지 순서이며, 표의 '13개월 중 좌석 확인'은 귀국편(해외→한국) 기준입니다.</p>
+  {region_blocks(inbound, True)}
 </section>
 {ROUTE_INDEX_END}"""
 
@@ -1032,30 +1093,43 @@ def main() -> None:
             len(manifest_legs) != 108 or set(manifest_legs) != {f"{o}-{d}" for o, d in legs}):
         raise ValueError("expected 54 active routes and 108 directional manifest routes")
     data, used, checked, snap_dates = collect_availability(index, legs)
-    records = [
-        build_route_record(route, airports, regions, data, used, checked, peak, months, index, snap_dates)
-        for route in active
-    ]
+    records = []
+    for route in active:
+        records.append(build_route_record(
+            route, airports, regions, data, used, checked, peak, months, index, snap_dates, is_return=False))
+        records.append(build_route_record(
+            route, airports, regions, data, used, checked, peak, months, index, snap_dates, is_return=True))
+    if len(records) != 108 or len({(r["o"], r["d"]) for r in records}) != 108:
+        raise ValueError("expected 54 outbound and 54 return route records")
 
-    # 같은 권역 이웃 노선 4개 (자기 자신 제외)
-    by_region: dict[str, list[dict]] = defaultdict(list)
+    # 같은 권역 이웃 노선 4개 (자기 자신 제외) — 정방향·귀국편을 따로 묶는다
+    by_region: dict[tuple[str, bool], list[dict]] = defaultdict(list)
     for rec in records:
-        by_region[rec["region_key"]].append(rec)
+        by_region[(rec["region_key"], rec["is_return"])].append(rec)
 
-    # 권역 안 거리 순위 (공항 좌표 기반 직선거리)
-    for group in by_region.values():
+    # 권역 안 거리 순위 (공항 좌표 기반 직선거리, 거리는 양방향이 같아 정방향 54개 기준)
+    by_region_out: dict[str, list[dict]] = defaultdict(list)
+    for rec in records:
+        if not rec["is_return"]:
+            by_region_out[rec["region_key"]].append(rec)
+    metrics = {}
+    for group in by_region_out.values():
         ordered = sorted(group, key=lambda r: r["distance_km"])
         for rank, rec in enumerate(ordered, 1):
-            rec["rank_in_region"] = rank
-            rec["region_route_count"] = len(ordered)
-            rec["region_closest"] = ordered[0]
-            rec["region_farthest"] = ordered[-1]
+            metrics[rec["route_key"]] = {
+                "rank_in_region": rank,
+                "region_route_count": len(ordered),
+                "region_closest": ordered[0],
+                "region_farthest": ordered[-1],
+            }
+    for rec in records:
+        rec.update(metrics[rec["route_key"]])
 
     outputs = {}
     for rec in records:
         siblings = []
-        pool = sorted(by_region[rec["region_key"]], key=lambda r: (r["o"], r["d"]))
-        start = pool.index(rec)
+        pool = sorted(by_region[(rec["region_key"], rec["is_return"])], key=lambda r: (r["o"], r["d"]))
+        start = next(i for i, item in enumerate(pool) if item is rec)
         for step in range(1, len(pool)):
             other = pool[(start + step) % len(pool)]
             if other is rec:
@@ -1080,7 +1154,7 @@ def main() -> None:
     for path in changed:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(outputs[path], encoding="utf-8")
-    print(f"ROUTE PAGES: {len(records)} routes, {len(changed)} files changed "
+    print(f"ROUTE PAGES: {len(records)} pages ({len(records) // 2} outbound + {len(records) // 2} return), {len(changed)} files changed "
           f"(snapshot {index['snapshot']}, latest collection {index['_latest_collected_at']})")
     no_seat = [slug_of(r['o'], r['d']) for r in records if r['p_out_obs'] == 0]
     print(f"좌석 기록 없는 노선: {', '.join(no_seat) if no_seat else '없음'}")

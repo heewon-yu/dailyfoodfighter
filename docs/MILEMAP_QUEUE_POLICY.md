@@ -184,7 +184,7 @@ git commit -am "revert(air): 큐 인출 순서 원복" && git push origin main
 
 ### 검증·복구 순서
 
-1. DFF 임시 worktree의 후보 커밋에서 `python3 scripts/generate_air_route_pages.py`, `python3 scripts/verify_air_route_pages.py`를 실행한다. 후보 포인터와 54개 상세·목록을 같은 변경에 넣는다. 생성/검증에 실패하면 해당 worktree에서만 복구한다.
+1. DFF 임시 worktree의 후보 커밋에서 `python3 scripts/generate_air_route_pages.py`, `python3 scripts/verify_air_route_pages.py`를 실행한다. 후보 포인터와 108개 상세(출발편 54·귀국편 54)·목록을 같은 변경에 넣는다. 생성/검증에 실패하면 해당 worktree에서만 복구한다.
 2. Cloudflare Pages 운영 배포 기록에서 해당 SHA가 성공인지 확인한다. 공개 JSON과 노선 HTML은 동일한 스냅숏인지 검증한다. HKG·LAX를 먼저 보고 이상이 없더라도 변경 배포의 전체 노선에서 같은 기준을 적용한다.
 3. 실패 유형을 데이터 검증, Git 원격 충돌, Pages 배포, 공개 포인터/HTML, 캐시로 구분한다. 배포용 후보는 새로 수집하지 않고 기존 로컬 outbox를 사용한다. 최신 정상 배포로 롤백할 필요가 있으면 Pages의 Production 배포 ID와 스냅숏을 먼저 대조한다. 원격 main을 강제 되돌리거나 현재 참조 파일을 지우지 않는다.
 4. 로컬 관측: `launchctl print gui/$(id -u)/com.milemap.daily-incremental`, `launchctl print gui/$(id -u)/com.milemap.queue-worker`. 로그는 `~/milemap-automation/scripts/live_dom_collector/.runtime/{daily,queue}/`의 `stdout.log`, `stderr.log`, 작업별 상태 JSON을 본다. 사이트 수정 없이 확인하는 운영 집계는 `~/service-health-monitor/latest.json`에 남는다.
