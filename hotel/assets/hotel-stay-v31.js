@@ -847,6 +847,21 @@
         : "연박 가능 여부·전체 요금은 힐튼 공식 조회에서 확인하세요.") + '</p>';
   }
 
+  function highlightFreshHotelCard(el) {
+    if (!el || el.hidden || el.classList.contains("hcard--fresh-lookup")) return;
+    el.classList.add("hcard--fresh-lookup");
+    setTimeout(function () { el.classList.remove("hcard--fresh-lookup"); }, 1050);
+  }
+
+  // A job may finish without collecting. The displayed day must itself be newer than our request.
+  function isNewLookupDay(day, progress) {
+    if (!day || !progress || !progress.completedOwnLookup) return false;
+    var observed = Date.parse(day.observedAt);
+    return Number.isFinite(observed) && observed >= progress.lookupRequestedAt &&
+      (day.points != null || day.cashKrw != null ||
+        ["standard", "premium", "sold_out"].indexOf(day.rewardType) !== -1);
+  }
+
   function renderStay(ctx, code, months) {
     var root = $("#" + ctx + "-cards");
     var cardEl = root && $('.hcard[data-code="' + code + '"]', root);
@@ -854,6 +869,10 @@
     if (!place) return;
     var rows = stayRows(D1SYNC.dates, months);
     place.innerHTML = stayRowsHtml(rows, nightCount(D1SYNC.checkIn, D1SYNC.checkOut), ctx, D1SYNC.adults);
+    if (rows.some(function (r) { return !r.stale && isNewLookupDay(r.day, months[r.date.slice(0, 7)]); })) {
+      highlightFreshHotelCard(cardEl);
+    }
+    Object.keys(months).forEach(function (month) { months[month].completedOwnLookup = false; });
     var cardState = state.cards[ctx] && state.cards[ctx][code];
     if (cardState) {
       cardState.standard = rows.some(function (r) { return r.day && !r.stale && r.day.rewardType === "standard"; });
@@ -875,7 +894,11 @@
       }
       var terminalParams = Object.assign({}, params, { refreshKey: (res.item && res.item.id) || Date.now() });
       return HotelApi.loadCalendar(terminalParams).then(function (data) {
-        if (isCurrent()) progress.done = true;
+        if (isCurrent()) {
+          progress.done = true;
+          progress.completedOwnLookup = res.status === "done" && !!res.item &&
+            res.item.id === progress.requestId && Number.isFinite(progress.lookupRequestedAt);
+        }
         return data;
       });
     });
@@ -902,6 +925,7 @@
           if (res.status === "queued" || res.status === "deduped" || res.status === "fresh_enough") {
             bucket.queued = true;
             bucket.requestId = res.item && res.item.id;
+            if (res.status === "queued" && bucket.requestId) bucket.lookupRequestedAt = Date.parse(res.item.requestedAt);
             return;
           }
           bucket.error = true; bucket.done = true;
@@ -946,6 +970,10 @@
         var applied = applyD1Day(ctx, code, day, !fresh);
         if (!applied) { st.settled = true; return; }   // 이 목록에 없는 카드
         if (fresh) {
+          if (isNewLookupDay(day, st)) {
+            var root = $("#" + ctx + "-cards");
+            highlightFreshHotelCard(root && $('.hcard[data-code="' + code + '"]', root));
+          }
           st.applied = true;
           st.settled = true;
           return;
@@ -969,6 +997,7 @@
         if (status === "queued" || status === "deduped" || status === "fresh_enough") {
           st.queued = true;
           st.requestId = res.item && res.item.id;
+          if (status === "queued" && st.requestId) st.lookupRequestedAt = Date.parse(res.item.requestedAt);
           return;
         }
         if (status === "failed_cooldown") { st.cooldown = true; return; }

@@ -1937,7 +1937,7 @@
     const dot = el("span", {class: "air-refresh__dot", "aria-hidden": "true"});
     const text = el("span", {class: "air-refresh__text"});
     const bar = el("div", {class: "air-refresh", role: "status", "aria-live": "polite"}, [dot, text]);
-    let timer = null; let tries = 0;
+    let timer = null; let tries = 0; let requestedItem = null;
     const stop = () => { if (timer) clearInterval(timer); timer = null; };
     function paint() {
       const info = refreshFreshness(options.rows, scope.origin, scope.destination, scope.month);
@@ -1978,7 +1978,12 @@
         try {
           const payload = remember(await refreshGet(scope));
           if (!["pending", "processing"].includes(payload.status)) stop();
-          if (payload.status === "done") location.reload();
+          if (payload.status === "done") {
+            if (bar.isConnected && requestedItem?.id != null && requestedItem.id === payload.item?.id) {
+              options.onRequestedComplete?.(scope, requestedItem.requested_at);
+            }
+            location.reload();
+          }
         } catch (error) {
           if (error.code === "DAILY_QUOTA") failed(error);
           // The accepted queue item remains valid across transient status errors.
@@ -1993,6 +1998,7 @@
       refreshMemory.set(key, {status: "submitting"}); paint();
       try {
         const payload = remember(await refreshPost(scope));
+        if (payload.status === "queued") requestedItem = payload.item || null;
         if (["queued", "deduped", "pending", "processing"].includes(payload.status)) poll();
       } catch (error) { failed(error); }
     }
