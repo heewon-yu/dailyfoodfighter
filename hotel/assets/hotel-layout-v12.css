@@ -501,10 +501,10 @@ img { max-width: 100%; }
 .hcard:hover { border-color: #d9cdf5; box-shadow: var(--shadow); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hcard.hcard--fresh-lookup { animation: hcard-fresh-lookup 1s ease-out; }
+  .hcard.hcard--fresh-lookup { animation: hcard-fresh-lookup 5s ease-out; }
 }
 @keyframes hcard-fresh-lookup {
-  0%, 26% { background-color: var(--p100); }
+  0%, 80% { background-color: var(--p100); }
   100% { background-color: var(--card); }
 }
 

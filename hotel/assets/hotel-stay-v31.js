@@ -850,7 +850,7 @@
   function highlightFreshHotelCard(el) {
     if (!el || el.hidden || el.classList.contains("hcard--fresh-lookup")) return;
     el.classList.add("hcard--fresh-lookup");
-    setTimeout(function () { el.classList.remove("hcard--fresh-lookup"); }, 1050);
+    setTimeout(function () { el.classList.remove("hcard--fresh-lookup"); }, 5100);
   }
 
   // A job may finish without collecting. The displayed day must itself be newer than our request.
