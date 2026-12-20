@@ -57,7 +57,7 @@ function popupLimitOf(html, label) {
   assert.match(html, /매일 새벽 1시 30분\(KST\)/, 'air popup states the 01:30 KST collection basis');
   assert.match(html, /일등석을 운영하는 <strong>9개 방향<\/strong>/, 'air popup states the nine first-class directions');
   assert.match(html, /guide-popup\.js\?v=/, 'air popup script is cache-busted');
-  assert.match(html, /air-app\.css\?v=31-popup-spacing/, 'air css version bumped');
+  assert.ok(Number(/air-app\.css\?v=(\d+)/.exec(html)?.[1]) >= 31, 'air CSS retains a version at least as recent as the popup release');
 
   assert.match(script, /air-guide-popup-dismissed/, 'air popup stores its dismissal under one localStorage key');
   assert.match(script, /9 \* 3600 \* 1000/, 'air popup decides "today" in KST');
@@ -89,7 +89,7 @@ function popupLimitOf(html, label) {
   assert.match(html, /향후 한 달\(<strong>30일<\/strong>\)/, 'hotel popup states the 30-day default window');
   assert.match(html, /매일 오전 6시\(KST\)/, 'hotel popup states the 06:00 KST observation');
   assert.match(html, /hotel-guide-popup\.js\?v=/, 'hotel popup script is cache-busted');
-  assert.match(html, /hotel-layout-v12\.css\?v=7-popup-spacing/, 'hotel css version bumped');
+  assert.ok(Number(/hotel-layout-v12\.css\?v=(\d+)/.exec(html)?.[1]) >= 7, 'hotel CSS retains a version at least as recent as the popup release');
 
   assert.match(script, /hotel-guide-popup-dismissed/, 'hotel popup stores its dismissal under one localStorage key');
   assert.match(script, /9 \* 3600 \* 1000/, 'hotel popup decides "today" in KST');

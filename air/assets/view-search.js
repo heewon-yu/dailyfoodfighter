@@ -8,6 +8,40 @@
   const $ = id => document.getElementById(id);
 
   const PAGE_SIZE = 20;
+  const RESULT_FLASH_KEY = "air-fresh-result-flash";
+
+  function resultKey(row) {
+    return `${row.date}|${row.cabinKey}`;
+  }
+
+  function rememberFreshResult(scope, requestedAt, rows, search) {
+    if (location.search !== search || !Number.isFinite(Date.parse(requestedAt))) return;
+    const statuses = Object.fromEntries(rows
+      .filter(row => row.origin === scope.origin && row.destination === scope.destination && row.month === scope.month)
+      .map(row => [resultKey(row), [row.status, row.firstCombined === true]]));
+    try {
+      sessionStorage.setItem(RESULT_FLASH_KEY, JSON.stringify({ scope, requestedAt, statuses, search, expiresAt: Date.now() + 30000 }));
+    } catch (error) { /* Optional feedback must not interfere with normal refresh. */ }
+  }
+
+  function takeFreshResult() {
+    try {
+      const raw = sessionStorage.getItem(RESULT_FLASH_KEY);
+      sessionStorage.removeItem(RESULT_FLASH_KEY);
+      const marker = JSON.parse(raw);
+      return marker?.search === location.search && marker.expiresAt > Date.now() ? marker : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function isFreshResultCard(row, marker) {
+    if (!marker || row.status !== "available" ||
+        row.origin !== marker.scope.origin || row.destination !== marker.scope.destination ||
+        row.month !== marker.scope.month || !(Date.parse(row.collectedAt) >= Date.parse(marker.requestedAt))) return false;
+    const before = marker.statuses[resultKey(row)];
+    return !before || before[0] !== row.status || before[1] !== (row.firstCombined === true);
+  }
 
   const state = {
     origin: "",
@@ -149,11 +183,11 @@
     if (btn) btn.textContent = "좌석 검색";
   }
 
-  function commit() {
+  function commit(userSearch = false) {
     clearDirty();
     apply(true);
     renderRoundTrip();
-    renderResults();
+    renderResults({ userSearch });
   }
 
   function readStateFromUrl() {
@@ -217,8 +251,9 @@
     return rows.slice().sort(compare);
   }
 
-  function card(row) {
+  function card(row, emphasize = false) {
     const cardClass = ["flight-card"];
+    if (emphasize) cardClass.push("flight-card--fresh-result");
     if (row.status === "unknown") cardClass.push("flight-card--unknown");
     if (row.status === "unavailable") cardClass.push("flight-card--unavailable");
 
@@ -373,7 +408,8 @@
     return month ? { origin: state.origin, destination: state.destination, month } : null;
   }
 
-  async function renderResults() {
+  async function renderResults({ userSearch = false, marker = null } = {}) {
+    const search = location.search;
     const results = $("air-results");
     const summary = $("air-result-summary");
 
@@ -443,7 +479,9 @@
     const scope = refreshScope(payload.rows);
     const refresh = scope
       ? Air.refreshBar({ origin: scope.origin, destination: scope.destination,
-          month: scope.month, rows: payload.rows })
+          month: scope.month, rows: payload.rows,
+          onRequestedComplete: userSearch ? (completed, requestedAt) =>
+            rememberFreshResult(completed, requestedAt, payload.rows, search) : null })
       : null;
 
     summary.replaceChildren(...[
@@ -516,7 +554,8 @@
 
     results.replaceChildren(
       ...(refresh ? [refresh] : []),
-      Air.el("div", { class: "air-result-grid" }, pageRows.map(card))
+      Air.el("div", { class: "air-result-grid" }, pageRows.map(row =>
+        card(row, location.search === search && isFreshResultCard(row, marker))))
     );
 
     renderPagination(sorted.length, state.page);
@@ -914,7 +953,7 @@
       } else if (!state.destination) {
         $("air-destination-input").focus();
       }
-      commit();
+      commit(true);
     });
 
     /* 출발·도착 공항 바꾸기: 편도·왕복 모두에서 입력값과 선택 코드를 즉시 교환한다. */
@@ -1045,6 +1084,7 @@
   /* ---------------------------------------------------------------- init */
 
   async function init() {
+    const marker = takeFreshResult();
     Air.mountChrome();
 
     readStateFromUrl();
@@ -1077,7 +1117,7 @@
       console.warn("AIR: airport catalog unavailable", error);
     }
 
-    renderResults();
+    renderResults({ marker });
     renderRoundTrip();
   }
 
