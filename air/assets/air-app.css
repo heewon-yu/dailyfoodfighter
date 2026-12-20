@@ -602,10 +602,10 @@ img { max-width: 100%; }
 .flight-card--unavailable { background: #fbfcfe; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flight-card--fresh-result { animation: air-fresh-result 1s ease-out; }
+  .flight-card--fresh-result { animation: air-fresh-result 5s ease-out; }
 }
 @keyframes air-fresh-result {
-  0%, 18% { background-color: #eaf4ff; }
+  0%, 80% { background-color: #eaf4ff; }
   100% { background-color: #fff; }
 }
 
