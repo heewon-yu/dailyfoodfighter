@@ -100,6 +100,21 @@ check("<h4>신한카드 The ACE BLUE LABEL</h4>" not in hub and "<h4>신한카�
 check("<h4>트래블로그 SKYPASS 신용카드</h4>" not in hub and "<h4>카드의정석 EVERY MILE SKYPASS</h4>" in hub, "허브: 트래블로그 발급 종료 반영")
 check("5개 플랫폼 동일 · LOCA LIKIT 1.5" not in hub and "지정 간편결제 35만원 이상 할부" in hub, "허브: 잘못된 이전 이벤트 최고액·할부 조건")
 check("The ACE BLUE LABEL</a>" not in read("card/network-benefits/index.html"), "국제브랜드: 단종 신규 모집 제외")
+
+# 11) 12/22 플랫폼 캐시백 상세 재검증: 10개 발급사·80칸, 참고값 최고액 금지.
+for rel in ["card/index.html", "card/cashback/index.html"]:
+    page = read(rel)
+    matrices = [re.search(r'id="' + matrix + r'".*?<tbody>(.*?)</tbody>', page, re.S).group(1)
+                for matrix in ["rate-matrix", "rate-matrix-extra"]]
+    for matrix, cols in zip(matrices, [6, 4]):
+        rows = re.findall(r"<tr>.*?</tr>", matrix, re.S)
+        check(len(rows) == 10 and all(len(re.findall(r"<td\b", row)) == cols for row in rows),
+              f"{rel}: 캐시백 비교표 10개 카드사 모두 표시")
+        check("확인 중" not in matrix and not re.search(r'<td class="num best">(?:(?!</td>).)*†', matrix, re.S),
+              f"{rel}: 미완성 표시 제거 및 참고값 최고액 제외")
+    check(all(f"card-gorilla.com/event/detail/{eid}" in matrices[0] for eid in [1,2,3,4,5,7,8,9,10,32]),
+          f"{rel}: 카드고릴라 10개 공식 행사 링크")
+
 print()
 if failures:
     print(f"{len(failures)} FAILED")
