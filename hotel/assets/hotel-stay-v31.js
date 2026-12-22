@@ -242,7 +242,7 @@
     list.forEach(function (c) {
       html += '<option value="' + esc(c.city) + '">' + esc(c.cityKo) +
         (c.cityKo !== c.city ? " " + esc(c.city) : "") +
-        " · " + c.count + "곳" + (standardOnly ? " (숙박권 " + c.standard + ")" : "") + "</option>";
+        " · " + (standardOnly ? "숙박권 " + c.standard : c.count) + "곳</option>";
     });
     select.innerHTML = html;
     if (keepValue && list.some(function (c) { return c.city === keepValue; })) select.value = keepValue;
@@ -357,7 +357,7 @@
     }
 
     var obs = ctx === "weekend"
-      ? (state.weekend.date ? state.weekend.date + " 기준 D1 조회 중" : "날짜 기준 조회 중")
+      ? (state.weekend.date ? state.weekend.date + " 요금 확인 중" : "날짜별 요금 확인 중")
       : (h.observedAtLabel
         ? "향후 30일 최저" + (state.obs.end ? "(" + shortDate(state.obs.end) + "까지)" : "")
         : "포인트 정보가 아직 없어요");
@@ -442,6 +442,7 @@
     if (e) $("#points-result").scrollIntoView({ behavior: "smooth", block: "start" });
 
     /* 체크인 월 달력을 D1에서 확인하고, 아직 없는 달만 웹큐에 넣는다. */
+    saveSelection("points", f);
     startD1Sync("points", f.city, f.checkIn, f.checkOut, f.adults);
   }
 
@@ -501,6 +502,7 @@
     if (e) $("#weekend-result").scrollIntoView({ behavior: "smooth", block: "start" });
 
     /* 체크인 달력을 D1에서 확인하고, 아직 없는 달만 웹큐에 넣는다. */
+    saveSelection("weekend", f);
     startD1Sync("weekend", f.city, f.date, f.checkOut, f.adults);
   }
 
@@ -624,12 +626,12 @@
     if (D1SYNC.dates.length) { showStayStatus(ctx, c, false); return; }
     var bits = [];
     if (c.waiting) bits.push("조회 요청 <b>" + c.waiting + "</b>건 등록됨 · 완료 시 자동 반영");
-    if (c.applied) bits.push("D1 " + shortDate(D1SYNC.checkIn) + " 값 <b>" + c.applied + "</b>곳 반영");
-    if (c.stale) bits.push("12시간 지난 값 <b>" + c.stale + "</b>곳");
+    if (c.applied) bits.push(shortDate(D1SYNC.checkIn) + " 요금 <b>" + c.applied + "</b>곳 반영");
+    if (c.stale) bits.push("이전 조회 결과 <b>" + c.stale + "</b>곳");
     if (c.missing) bits.push("공식 달력 미오픈 <b>" + c.missing + "</b>곳 제외");
     if (c.cooldown || c.failed) bits.push("확인 못 한 " + (c.cooldown + c.failed) + "곳");
     var kind = c.applied ? (c.waiting ? "queued" : "ok") : (c.queued || c.stale ? "queued" : "loading");
-    setSyncBox(ctx, bits.length ? bits.join(" · ") : D1SYNC.checkIn + " 달력을 D1에서 확인하고 있어요…", kind);
+    setSyncBox(ctx, bits.length ? bits.join(" · ") : D1SYNC.checkIn + " 요금을 확인하고 있어요…", kind);
   }
 
   /* 체크인 날짜의 D1 값으로 카드 한 장을 다시 그린다. */
@@ -665,7 +667,7 @@
     var note = $(".hcard__note", el);
     if (note) {
       var clock = kstStamp(day.observedAt, true);
-      note.textContent = day.date + " 기준 D1" + (clock ? " · " + clock + " KST" : "") +
+      note.textContent = day.date + " 1박" + (clock ? " · " + clock + " KST 조회" : "") +
         (stale ? " · 12시간 경과" : "") + " · " + rewardLabel(day.rewardType);
     }
     var save = $(".hcard__save", el);
@@ -719,9 +721,9 @@
     if (!note || note.getAttribute("data-d1-wait") === "1") return;
     note.setAttribute("data-d1-wait", "1");
     if (ctx === "weekend") {
-      note.textContent = D1SYNC.checkIn + " 기준 D1 수집 대기 중 (완료 시 자동 반영)";
+      note.textContent = D1SYNC.checkIn + " 조회 대기 중 (완료 시 자동 반영)";
     } else {
-      note.textContent = note.textContent + " · " + D1SYNC.checkIn + " 수집 대기";
+      note.textContent = note.textContent + " · " + D1SYNC.checkIn + " 요금은 조회 대기";
     }
   }
 
@@ -745,7 +747,7 @@
     D1SYNC.months = Array.from(new Set(D1SYNC.dates.map(function (date) { return date.slice(0, 7); })));
     D1SYNC.codes.forEach(function (code) { D1SYNC.item[code] = { months: {} }; });
 
-    setSyncBox(ctx, D1SYNC.dates.length ? "선택한 날짜를 확인하고 있어요…" : D1SYNC.checkIn + " 달력을 D1에서 확인하고 있어요…", "loading");
+    setSyncBox(ctx, D1SYNC.dates.length ? "선택한 날짜를 확인하고 있어요…" : D1SYNC.checkIn + " 요금을 확인하고 있어요…", "loading");
     runD1SyncPass(D1SYNC.token);
   }
 
@@ -767,7 +769,7 @@
       if (!d1Open(D1SYNC.codes).length) { finishD1Sync(); return; }
       D1SYNC.tries += 1;
       if (D1SYNC.tries > D1SYNC_POLL_MAX) {
-        setSyncBox(ctx, "아직 수집이 끝나지 않았어요. 잠시 뒤 [조회]를 다시 누르면 이어서 반영됩니다.", "warn");
+        setSyncBox(ctx, "아직 조회가 끝나지 않았어요. 잠시 뒤 [조회]를 다시 누르면 이어서 반영됩니다.", "warn");
         return;
       }
       if (D1SYNC.timer) clearTimeout(D1SYNC.timer);
@@ -783,17 +785,17 @@
     var c = d1Counts();
     if (D1SYNC.dates.length) { showStayStatus(ctx, c, true); return; }
     if (c.applied) {
-      setSyncBox(ctx, "D1 <b>" + D1SYNC.checkIn + "</b> 값을 <b>" + c.applied + "</b>곳에 반영했어요." +
+      setSyncBox(ctx, "<b>" + D1SYNC.checkIn + "</b> 요금을 <b>" + c.applied + "</b>곳에 반영했어요." +
         (c.missing ? " 공식 달력에 아직 열리지 않은 " + c.missing + "곳은 제외했습니다." : "") +
         (c.waiting ? " 조회 요청 " + c.waiting + "건은 완료 시 자동 반영됩니다." : "") +
         (c.cooldown || c.failed ? " (확인 못 한 " + (c.cooldown + c.failed) + "곳)" : ""), "ok");
     } else if (c.cooldown || c.failed) {
-      setSyncBox(ctx, "D1 조회가 지금 막혀 있어 날짜별 값을 못 받았습니다. 잠시 뒤 [조회]를 다시 눌러 주세요.", "warn");
+      setSyncBox(ctx, "날짜별 요금을 불러오지 못했습니다. 매진이라는 뜻이 아닙니다. 잠시 뒤 [조회]를 다시 눌러 주세요.", "warn");
     } else if (c.waiting || c.queued) {
-      setSyncBox(ctx, D1SYNC.checkIn + " 달력은 아직 D1에 없어 조회 요청으로 <b>" + (c.waiting || c.queued) +
-        "</b>건 등록했습니다. 수집이 끝나면 카드에 자동 반영됩니다.", "queued");
+      setSyncBox(ctx, D1SYNC.checkIn + " 요금은 아직 미조회라 조회 요청으로 <b>" + (c.waiting || c.queued) +
+        "</b>건 등록했습니다. 조회가 끝나면 카드에 자동 반영됩니다.", "queued");
     } else {
-      setSyncBox(ctx, D1SYNC.checkIn + " 날짜는 아직 D1 달력에 없습니다. [월별 달력]이나 공식 날짜 조회로 확인해 주세요.", "warn");
+      setSyncBox(ctx, D1SYNC.checkIn + " 날짜는 미조회입니다. [월별 달력]이나 공식 날짜 조회로 확인해 주세요.", "warn");
     }
   }
 
@@ -1231,8 +1233,58 @@
   var hotelsPromise;
   var hotelTabs = ["points", "weekend", "directory", "today", "guide"];
 
+  /* 포인트 조회 ↔ 주말숙박권: 고른 도시와 인원을 그대로 가져간다. 날짜는 요일 조건이 달라 각자 유지한다. */
+  function carrySelection(from, to) {
+    var prefix = { points: "p", weekend: "w" };
+    if (!prefix[from] || !prefix[to] || !state.cities.length) return;
+    pickCity(to, $("#" + prefix[from] + "-city").value);
+    $("#" + prefix[to] + "-adults").value = $("#" + prefix[from] + "-adults").value;
+  }
+
+  /* 목록에 있는 도시면 권역·도시 칸을 함께 맞춘다. */
+  function pickCity(tab, city) {
+    var p = tab === "weekend" ? "w" : "p";
+    var hit = state.cities.filter(function (c) { return c.city === city && (p === "p" || c.standard); })[0];
+    if (!hit) return false;
+    var region = $("#" + p + "-region");
+    if (region.value && region.value !== hit.region) region.value = hit.region;
+    fillCities($("#" + p + "-city"), region.value, city, p === "w");
+    return true;
+  }
+
+  /* 조회한 조건을 주소에 남긴다 — 새로고침·뒤로가기·링크 공유 때 다시 고르지 않게. */
+  function saveSelection(tab, f) {
+    var q = new URLSearchParams({ city: f.city, in: tab === "weekend" ? f.date : f.checkIn, out: f.checkOut, adults: f.adults });
+    try { history.replaceState(null, "", "?" + q + "#" + tab); } catch (err) { /* noop */ }
+  }
+
+  /* 주소의 조건을 칸에만 채운다. 조회 요청은 [조회]를 눌렀을 때만 보낸다. */
+  function restoreSelection() {
+    var q = new URLSearchParams(location.search);
+    var tab = state.tab === "weekend" ? "weekend" : "points";
+    if (!q.get("city") || !pickCity(tab, q.get("city"))) return;
+    var checkIn = q.get("in") || "", checkOut = q.get("out") || "";
+    var valid = /^\d{4}-\d{2}-\d{2}$/.test(checkIn) && /^\d{4}-\d{2}-\d{2}$/.test(checkOut) &&
+      checkIn >= kstToday() && checkOut > checkIn;
+    var adults = /^[1-4]$/.test(q.get("adults") || "") ? q.get("adults") : "2";
+    $(tab === "weekend" ? "#w-adults" : "#p-adults").value = adults;
+    if (!valid) return;
+    if (tab === "points") {
+      $("#p-checkin").value = checkIn;
+      $("#p-checkout").min = addDays(checkIn, 1);
+      $("#p-checkout").value = checkOut;
+    } else if (isWeekend(checkIn)) {
+      setWeekendDate(checkIn);
+      if (checkOut <= maxCheckout(checkIn)) state.weekend.checkOut = checkOut;
+      showWeekendMonthOf(checkIn);
+      syncWeekendInputs();
+      renderWeekendCalendar();
+    }
+  }
+
   function setTab(tab, push) {
     if (hotelTabs.indexOf(tab) === -1) tab = "points";
+    if (tab !== state.tab) carrySelection(state.tab, tab);
     /* 다른 탭으로 옮기면 D1·웹큐 폴링을 정리한다(새 검색이 다시 켠다). */
     if (D1SYNC.ctx && D1SYNC.ctx !== tab) stopD1Sync();
     state.tab = tab;
@@ -1888,7 +1940,8 @@
       fillCities($("#w-city"), "한국", "Seoul", true);
       if (!$("#p-city").value && $("#p-city").options.length > 1) $("#p-city").selectedIndex = 1;
       if (!$("#w-city").value && $("#w-city").options.length > 1) $("#w-city").selectedIndex = 1;
-      renderDirectory();
+      restoreSelection();
+      if (state.tab === "directory") renderDirectory();
       $("#data-status").textContent = (state.asOf || obsStamp(state.meta) || "") + " 기준";
 
       /* 상단 기준 시각은 웹큐가 D1 에 적재한 최신 시각까지 올라간다(/api/hotel/latest, 1행).

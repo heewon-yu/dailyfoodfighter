@@ -32,7 +32,7 @@ const scope = month => `origin=ICN&destination=DPS&month=${month}&cabin=business
 async function open(browser, width, { refresh = "queued", dataFail = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height: width < 600 ? 780 : 900 }, serviceWorkers: "block", locale: "ko-KR" });
   const page = await context.newPage();
-  const posts = [], api = [], errors = [];
+  const posts = [], api = [], files = [], errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.clock.install({ time: NOW });
   await page.addInitScript(() => {
@@ -56,15 +56,18 @@ async function open(browser, width, { refresh = "queued", dataFail = false } = {
     }
     if (url.pathname === "/air/data/preview/index.json") return dataFail ? route.fulfill({ status: 500 }) : route.fulfill({ json: {
       mode: "production", generated_at: NOW.toISOString(), collection: { routes: ["ICN-DPS", "DPS-ICN"] },
-      files: months.map(month => ({ month, region: "southeast-asia", path: `${month}.json` })) } });
-    const part = url.pathname.match(/^\/air\/data\/preview\/(\d{4}-\d{2})\.json$/);
-    if (part) return route.fulfill({ json: { items: items.filter(item => item.departure_date.startsWith(part[1])) } });
+      files: months.flatMap(month => ["southeast-asia", "europe"].map(region => ({ month, region, path: `snapshots/0123456789abcdef/${region}/${month}.json` }))) } });
+    const part = url.pathname.match(/^\/air\/data\/preview\/snapshots\/\w+\/([a-z-]+)\/(\d{4}-\d{2})\.json$/);
+    if (part) {
+      files.push(part[1]);
+      return route.fulfill({ json: { items: part[1] === "europe" ? [] : items.filter(item => item.departure_date.startsWith(part[2])) } });
+    }
     if (url.pathname === "/assets/analytics.js") return route.fulfill({ body: "", contentType: "text/javascript" });
     let file = path.join(root, url.pathname);
     if (url.pathname.endsWith("/")) file = path.join(file, "index.html");
     return fs.existsSync(file) && fs.statSync(file).isFile() ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });
-  return { page, context, posts, api, errors };
+  return { page, context, posts, api, files, errors };
 }
 
 const status = page => page.locator(".air-refresh");
@@ -196,6 +199,23 @@ async function states(browser) {
   await t.context.close();
 }
 
+/* 고른 노선의 권역만 받고, 전체 노선은 지도를 펼칠 때 받는다 */
+async function loading(browser) {
+  const t = await open(browser, 390);
+  await t.page.goto(`${app}/air/calendar/?${scope("2027-02")}`);
+  await t.page.locator(".calendar-grid").waitFor();
+  assert.deepEqual([...new Set(t.files)], ["southeast-asia"]);
+  assert.equal(t.files.length, months.length, "같은 파일을 두 번 받지 않는다");
+  await Promise.all([t.page.waitForResponse(/\/europe\//), t.page.locator(".air-map-card__toggle").click()]);
+  assert.match(await t.page.locator(".calendar-head").innerText(), /ICN[^]*DPS/);
+
+  t.files.length = 0;
+  await t.page.goto(`${app}/air/?${scope("2027-02")}`);
+  await t.page.locator(".flight-card").waitFor();
+  assert.deepEqual(t.files, ["southeast-asia"], "검색은 그 노선·월 파일 하나만 받는다");
+  await t.context.close();
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
@@ -203,6 +223,8 @@ async function states(browser) {
       await journey(browser, width);
       console.log(`${width}px: 첫 화면·달력·월/방향 유지·키보드·뒤로가기·요청 수·가로 넘침 PASS`);
     }
+    await loading(browser);
+    console.log("노선별 데이터 로딩 PASS");
     await states(browser);
     console.log("최근·이전·미조회·좌석 없음·요청 실패·파일 실패 구분 PASS");
   } finally { await browser.close(); }

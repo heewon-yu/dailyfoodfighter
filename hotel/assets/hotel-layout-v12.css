@@ -1309,3 +1309,37 @@ button.hcal__cell:focus-visible{outline:2px solid var(--p500);outline-offset:1px
   from { opacity: 0; transform: translateY(14px) scale(.985); }
   to { opacity: 1; transform: none; }
 }
+
+/* ==========================================================================
+   첫 화면에서 바로 조회 (2026-12-22)
+   ========================================================================== */
+.panel__submit { display: block; width: 100%; max-width: 320px; margin: 14px auto 0; min-height: 48px; }
+.hero-summary { margin-top: 14px; }
+#dir-filters .btn[aria-pressed="true"] { border-color: var(--p700); background: var(--p700); color: #fff; }
+#points-result > .notice + .cards { margin-top: 14px; }
+.hcard__note, .queue-banner { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .hotel-main { padding-top: 10px; }
+  .hotel-main .dff-home-back { margin-bottom: 8px; }
+  .hotel-hero { padding: 13px 16px 14px; border-radius: 16px; }
+  .hotel-hero__eyebrow, .hero-stats { display: none; }
+  .hotel-hero h1 { margin: 0 0 5px; font-size: 1.28rem; line-height: 1.25; letter-spacing: -.05em; word-break: keep-all; }
+  .hotel-hero h1 br { display: none; }
+  .hotel-hero p.hotel-hero__kw { margin-bottom: 4px; font-size: .78rem; line-height: 1.45; }
+  .hotel-hero__desc { font-size: .82rem; line-height: 1.5; word-break: keep-all; }
+  .panel { margin-top: 12px; }
+  .panel[data-quick] { padding: 13px; }
+  .panel[data-quick] .panel__title { margin-bottom: 8px; }
+  .panel[data-quick] > .panel__sub { display: none; }
+  .panel[data-quick] .fields { gap: 9px 8px; }
+  .panel[data-quick] .field { gap: 4px; }
+  .panel[data-quick] .field--region, .panel[data-quick] .field--city,
+  .panel[data-quick] .field--action { grid-column: span 1; }
+  #form-weekend .field--adults { grid-column: span 2; }
+  #dir-filters .fields { gap: 9px 8px; }
+  #dir-filters .field { gap: 4px; }
+  #dir-filters .field--action, #dir-filters .field--region { grid-column: span 1; }
+  #dir-filters .field--wide { grid-column: 1 / -1; }
+  .panel[data-quick] .hint { margin-top: 10px; }
+  .panel__submit { max-width: none; }
+}

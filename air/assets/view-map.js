@@ -146,14 +146,14 @@
    * 지도 패널을 host 안에 그린다.
    * @param {HTMLElement} host 패널을 붙일 컨테이너
    * @param {Object} options
-   *   rows: 전체 행 배열
+   *   loadRows: () => Promise<전체 행 배열> — 지도를 펼칠 때 한 번 부른다
    *   getSelection: () => ({origin, destination, month, cabin}) — 현재 달력의 선택 노선
    *   onSelect: (route) => void — 지도에서 노선을 골랐을 때
    *   collapsed: 처음부터 접어 둘지
    */
   function mount(host, options) {
     const opts = options || {};
-    const rows = Array.isArray(opts.rows) ? opts.rows : [];
+    let rows = [];
 
     let map = null;
     let layer = null;
@@ -219,7 +219,7 @@
 
     function renderStatus() {
       if (!summary || !summary.total) {
-        status.textContent = "지금은 좌석 표시가 확인된 노선이 없습니다. 아래 달력에서 출발지·도착지를 직접 골라 주세요.";
+        status.textContent = "지금은 좌석 표시가 확인된 노선이 없습니다. 위 달력에서 출발지·도착지를 직접 골라 주세요.";
         return;
       }
 
@@ -365,7 +365,8 @@
       started = true;
 
       try {
-        await Promise.all([
+        [rows] = await Promise.all([
+          opts.loadRows(),
           loadLeaflet(),
           window.Air && Air.airports ? Air.airports() : Promise.resolve()
         ]);
@@ -388,7 +389,7 @@
         draw();
       } catch (error) {
         started = false;
-        status.textContent = "지도를 불러오지 못했습니다. 지도 없이 아래 달력에서 출발지·도착지를 직접 고를 수 있습니다.";
+        status.textContent = "지도를 불러오지 못했습니다. 지도 없이 위 달력에서 출발지·도착지를 직접 고를 수 있습니다.";
       }
     }
 

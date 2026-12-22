@@ -16,6 +16,7 @@
     selectedDate: "",
     savedScope: "",
     savedOnly: false,
+    rowsPair: "",
     rows: [],
     meta: null,
     mounted: false,
@@ -207,7 +208,7 @@
     if (!host || !Air.mapPanel || typeof Air.mapPanel.mount !== "function") return;
 
     state.mapPanel = Air.mapPanel.mount(host, {
-      rows: state.rows,
+      loadRows: () => Air.data({}).then(payload => payload.rows),
       collectionRoutes: state.meta?.collectionRoutes || [],
       getSelection: () => ({ origin: state.origin, destination: state.destination, month: state.month, cabin: state.cabin }),
       onSelect: route => {
@@ -371,8 +372,7 @@
   }
 
   function collectedMonths() {
-    const todayMonth = Air.todayKst().slice(0, 7);
-    return [...new Set(state.rows.map(row => row.month).filter(m => m >= todayMonth))].sort();
+    return state.meta?.months || [];
   }
 
   function syncMonthSelect() {
@@ -406,6 +406,39 @@
 
   function render() {
     if (!state.mounted) mountControls();
+    const key = pairKey();
+    if (key === state.rowsPair) {
+      renderCalendarOnly();
+      return Promise.resolve();
+    }
+    return loadPair(key);
+  }
+
+  function pairKey() {
+    return state.origin && state.destination ? [state.origin, state.destination].sort().join("-") : "";
+  }
+
+  /* 고른 노선의 양방향만 읽는다. 전체 노선은 지도를 펼칠 때만 필요하다. */
+  function pairRows() {
+    return Air.data({ route: { origin: state.origin, destination: state.destination, both: true } });
+  }
+
+  async function loadPair(key) {
+    state.rowsPair = "";
+    state.rows = [];
+    if (key) {
+      slot.replaceChildren(Air.el("p", { class: "air-loading", role: "status", text: "저장된 좌석 달력을 불러오는 중" }));
+      syncUrl();
+      try {
+        const payload = await pairRows();
+        if (pairKey() !== key) return;
+        state.rows = payload.rows;
+      } catch {
+        if (pairKey() === key) slot.replaceChildren(Air.loadFailedState());
+        return;
+      }
+    }
+    state.rowsPair = key;
     renderCalendarOnly();
   }
 
@@ -415,9 +448,16 @@
     $("air-calendar-view").replaceChildren(Air.el("p", { class: "air-loading", role: "status", text: "저장된 좌석 달력을 불러오는 중" }));
 
     try {
-      const payload = await Air.data({});
+      /* 서로 기다릴 필요가 없는 요청은 함께 시작한다. */
+      const key = pairKey();
+      const [payload, meta] = await Promise.all([
+        key ? pairRows() : { rows: [] },
+        Air.manifestMeta(),
+        Air.airports().catch(() => { /* 공항 사전이 없어도 달력은 그린다 */ })
+      ]);
       state.rows = payload.rows;
-      state.meta = await Air.manifestMeta();
+      state.rowsPair = key;
+      state.meta = meta;
 
       const live = new Set();
       for (const route of state.meta.collectionRoutes || []) {
@@ -429,12 +469,6 @@
     } catch (error) {
       $("air-calendar-view").replaceChildren(Air.loadFailedState());
       return;
-    }
-
-    try {
-      await Air.airports();
-    } catch {
-      /* 공항 사전이 없어도 기존 조건으로 달력은 그린다. */
     }
 
     /* URL에 특정 월이 없으면 지도는 미래 전체 기간을 유지한다. */
