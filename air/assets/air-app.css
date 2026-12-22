@@ -2744,3 +2744,12 @@ body:has(.air-today-month[open]) { overflow: hidden; }
   .calendar-months button { font-size: 11px; letter-spacing: -.04em; }
   .calendar-months b { font-size: 11.5px; }
 }
+
+/* 상단 메뉴는 스크립트가 그린다. 그 전까지 같은 높이를 비워 두어 화면이 밀리지 않게 한다. */
+html:has(head script[src^="/air/assets/app.js"]) body:not(:has(.air-header))::before { content: ""; display: block; height: 69px; }
+#air-calendar-view:empty, #air-calendar-view:has(> .air-loading:only-child) { min-height: 100vh; }
+#air-calendar-slot > .air-loading { min-height: 60vh; }
+#air-route-view:empty, #air-route-view .air-loading { min-height: 100vh; }
+@media (max-width: 720px) {
+  html:has(head script[src^="/air/assets/app.js"]) body:not(:has(.air-header))::before { height: 105px; }
+}

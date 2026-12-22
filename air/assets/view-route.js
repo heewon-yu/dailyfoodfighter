@@ -393,7 +393,7 @@
       syncUrl();
     }
     selectMonth.disabled = true;
-    slot.replaceChildren(Air.el("p", { class: "air-inline-note", text: "이 노선의 좌석 기록을 불러오는 중입니다…" }));
+    slot.replaceChildren(Air.el("p", { class: "air-loading", role: "status", text: "이 노선의 좌석 기록을 불러오는 중입니다…" }));
     try {
       const payload = await Air.data({ route: { origin, destination } });
       if (generation !== loadGeneration) return;

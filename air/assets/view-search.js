@@ -422,6 +422,14 @@
   }
 
   /* 재조회 요청에 쓸 노선-월. 월을 고르지 않았으면(전체 기간) 다가오는 가장 이른 조회 월을 쓴다. */
+  /** 고른 노선의 양방향만 읽는다. 왕복은 귀국월이 다를 수 있어 전체 기간을 읽는다. */
+  function dataFilter() {
+    return {
+      month: state.trip === "round" ? "" : state.month,
+      route: { origin: state.origin, destination: state.destination, both: true }
+    };
+  }
+
   function refreshScope(rows) {
     if (!state.origin || !state.destination) return null;
 
@@ -468,7 +476,7 @@
     let payload;
 
     try {
-      payload = await Air.data({ month: state.month });
+      payload = await Air.data(dataFilter());
     } catch (error) {
       results.replaceChildren(Air.loadFailedState());
       summary.textContent = "";
@@ -750,7 +758,7 @@
     let rows = [];
 
     try {
-      const payload = await Air.data({});
+      const payload = await Air.data(dataFilter());
       rows = payload.rows;
       state.loadFailed = false;
     } catch {
@@ -1173,6 +1181,10 @@
     state.savedOnly = history.state?.airSavedOnly === true;
 
     cabinSegment();
+
+    /* 서로 기다릴 필요가 없는 요청은 함께 시작한다. */
+    Air.airports().catch(() => {});
+    if (state.origin && state.destination) Air.data(dataFilter()).catch(() => {});
 
     try {
       await readMeta();

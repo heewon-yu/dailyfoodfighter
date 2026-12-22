@@ -224,6 +224,7 @@
     parts: new Map(),
     rows: null,
     rowsKey: "",
+    rowsPending: new Map(),
     stats: null,
     airports: null,
     airportPromise: null,
@@ -396,7 +397,8 @@
 
     const promise = (file.source === "d1"
       ? loadD1Month(file.month)
-      : fetchJson(safePath(file.path)).then(part => {
+      /* 경로에 내용 해시가 들어 있어 바뀌지 않는 파일 — 브라우저 캐시를 그대로 쓴다. */
+      : fetchJson(safePath(file.path), /^snapshots\/[0-9a-f]{8,}\//.test(file.path) ? "default" : "no-store").then(part => {
           if (!Array.isArray(part.items)) throw new Error("INVALID_DATA_PART");
           return part.items;
         }))
@@ -407,6 +409,21 @@
 
     state.parts.set(key, promise);
     return promise;
+  }
+
+  /* 한 노선(양방향)은 권역 파일 하나에만 들어 있다. 노선을 알면 그 권역만 받는다.
+     표에 없거나 어긋난 노선은 loadRows 가 전체 권역을 다시 읽으므로 좌석이 빠지지 않는다. */
+  const FILE_REGION = new Map(Object.entries({
+    "china": "HKG MFM PEK PKX PVG SHA TPE",
+    "europe": "AMS BCN BUD CDG FCO FRA IST LHR LIS MAD MXP PRG VIE",
+    "japan": "CTS HND KIX NRT OKA",
+    "north-america": "ATL BOS DFW HNL IAD JFK LAS LAX ORD SEA SFO YVR YYZ",
+    "oceania": "AKL BNE GUM SYD",
+    "southeast-asia": "BKK CEB CXR DAD DPS HKT MNL PQC SGN SIN"
+  }).flatMap(([region, codes]) => codes.split(" ").map(code => [code, region])));
+
+  function fileRegion(route) {
+    return route ? FILE_REGION.get(["ICN", "GMP"].includes(route.origin) ? route.destination : route.origin) || "" : "";
   }
 
   function fileMatches(file, filter) {
@@ -545,7 +562,10 @@
    * @returns {Promise<{scopes:Map<string,{origin,destination,month,items:Array}>}|null>}
    */
   function routeMatches(row, route) {
-    return !route || (row && row.origin === route.origin && row.destination === route.destination);
+    if (!route) return true;
+    if (!row) return false;
+    return (row.origin === route.origin && row.destination === route.destination) ||
+      Boolean(route.both && row.origin === route.destination && row.destination === route.origin);
   }
 
   async function resolveOverlay(overlay, parts, filter) {
@@ -620,6 +640,15 @@
    * @returns {Promise<{rows:Array, stats:Object}>}
    */
   async function loadRows(filter = {}) {
+    const region = filter.region ? "" : fileRegion(filter.route);
+    if (region) {
+      const result = await readRows({ ...filter, region });
+      if (result.rows.length) return result;
+    }
+    return readRows(filter);
+  }
+
+  async function readRows(filter) {
     const manifest = await getManifest();
 
     if (manifest.data_source === "d1") {
@@ -657,7 +686,8 @@
       }
     };
 
-    /* 정적 스냅숏 + D1 변경분 오버레이 */
+    /* 정적 스냅숏 + D1 변경분 오버레이 — 변경 로그를 기다리는 동안 파일도 함께 받는다. */
+    for (const file of manifest.files) if (fileMatches(file, filter)) loadPart(file).catch(() => {});
     let overlay = null;
 
     try {
@@ -701,7 +731,10 @@
     if (filter.route && manifest.data_source === "d1") {
       // A route detail never needs the other calendars in the same month.
       const months = [...new Set(files.map(file => file.month))].sort();
-      const items = await fetchScopeItems(months.map(month => ({ ...filter.route, month })));
+      const items = await fetchScopeItems(months.flatMap(month => {
+        const { origin, destination, both } = filter.route;
+        return [{ origin, destination, month }, ...(both ? [{ origin: destination, destination: origin, month }] : [])];
+      }));
       const byMonth = new Map(months.map(month => [month, []]));
       for (const item of items) {
         const month = String(item.month || item.departure_date || "").slice(0, 7);
@@ -901,7 +934,7 @@
   }
 
   function cacheKey(filter) {
-    return `${filter.region || "*"}|${filter.month || "*"}|${filter.route?.origin || "*"}|${filter.route?.destination || "*"}`;
+    return `${filter.region || "*"}|${filter.month || "*"}|${filter.route?.origin || "*"}|${filter.route?.destination || "*"}|${filter.route?.both ? "both" : ""}`;
   }
 
   /**
@@ -913,7 +946,11 @@
       return { rows: state.rows, stats: state.stats };
     }
 
-    const result = await loadRows(filter);
+    /* 같은 조건을 동시에 부르면 한 번만 읽는다. */
+    if (!state.rowsPending.has(key)) {
+      state.rowsPending.set(key, loadRows(filter).finally(() => state.rowsPending.delete(key)));
+    }
+    const result = await state.rowsPending.get(key);
     state.rowsKey = key;
     state.rows = result.rows;
     state.stats = result.stats;
