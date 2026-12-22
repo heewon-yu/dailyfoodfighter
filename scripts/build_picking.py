@@ -273,6 +273,15 @@ def _finalize(cards: list[dict]) -> list[dict]:
             by_name[new] = card
     for card in by_name.values():
         name = card["name"]
+        retired = {
+            "신한카드 The ACE BLUE LABEL": "신규·갱신 발급 중단(2026-12-22 16:20)",
+            "트래블로그 SKYPASS 신용카드": "신규·추가 발급 중단(2026-12-17 18:00), 일반 갱신 가능",
+            "NOL 카드": "구 NOL 신규 발급 중단(2026-12-14)",
+        }
+        if name in retired:
+            card["existingOnly"] = True
+            card["issuanceStatus"] = retired[name] + " · 기존 보유자 참고"
+            card["officialNote"] = (card.get("officialNote") or "") + " · " + card["issuanceStatus"]
         if name in FEES:
             card["annualFee"] = FEES[name]
             card["feeText"] = f"{FEES[name]:,}원"
@@ -529,7 +538,7 @@ def short_won(n: float) -> str:
 
 def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | None = None) -> str:
     ranked = sorted(cards, key=lambda c: (-c["layers"]["confirmedRate"], -c["layers"]["confirmedMonthly"], c["name"]))
-    ranked.sort(key=lambda c: (c["layers"]["confirmedMonthly"] <= 0,))
+    ranked.sort(key=lambda c: (bool(c.get("existingOnly")), c["layers"]["confirmedMonthly"] <= 0))
     if limit:
         ranked = ranked[:limit]
     rows = []
@@ -538,7 +547,7 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
         lay = c["layers"]
         if r.get("detailStatus") == DET_NEED:
             rows.append(
-                f'<tr data-card="{esc(c["name"])}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedRate"]}" data-max-rate="{lay["conditionalRate"]}"><td data-label="순위">—</td>'
+                f'<tr data-card="{esc(c["name"])}" data-existing-only="{int(bool(c.get("existingOnly")))}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedRate"]}" data-max-rate="{lay["conditionalRate"]}"><td data-label="순위">—</td>'
                 f'<td data-label="카드"><strong>{esc(c["name"])}</strong></td>'
                 f'<td colspan="7" data-label="조건"><a href="#detail-{esc(c["txRule"]["id"])}">상세 입력 필요</a> · '
                 f'<a href="{esc(c["detailUrl"])}">카드사 공식 조건</a></td></tr>'
@@ -547,10 +556,10 @@ def table(cards: list[dict], results: dict, include_voucher: bool, limit: int | 
         badge = "" if r["met"] else '<span class="pick-badge pick-badge--warn">당월 이용 기준 미달</span>'
         gap = f'<span class="pick-gap">+{won(lay["conditionGap"])}</span>' if lay["conditionGap"] > 0 else '<span class="pick-note">—</span>'
         rows.append(
-            f'<tr data-card="{esc(c["name"])}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedRate"]}" data-max-rate="{lay["conditionalRate"]}">'
-            f'<td data-label="순위" class="cmp-rank-col"><span class="cmp-rank">{i if lay["confirmedMonthly"] > 0 else "—"}</span></td>'
+            f'<tr data-card="{esc(c["name"])}" data-existing-only="{int(bool(c.get("existingOnly")))}" data-confirmed="{lay["confirmedMonthly"]}" data-max="{lay["conditionalMaxMonthly"]}" data-confirmed-rate="{lay["confirmedRate"]}" data-max-rate="{lay["conditionalRate"]}">'
+            f'<td data-label="순위" class="cmp-rank-col"><span class="cmp-rank">{i if lay["confirmedMonthly"] > 0 and not c.get("existingOnly") else "—"}</span></td>'
             f'<td data-label="카드"><strong>{esc(c["name"])}</strong><span class="cmp-issuer">{esc(c["issuer"])} · {esc(benefit_label(c))}</span>{badge}'
-            f'<span class="pick-cond">{esc(lay["conditionSummary"])}</span></td>'
+            f'<span class="pick-cond">{esc(c.get("issuanceStatus", ""))}{" · " if c.get("existingOnly") else ""}{esc(lay["conditionSummary"])}</span></td>'
             f'<td data-label="확정 월 혜택"><b>{won(lay["confirmedMonthly"])}</b></td>'
             f'<td data-label="조건부 최대">{won(lay["conditionalMaxMonthly"])} {gap}</td>'
             f'<td data-label="확정 피킹률">{lay["confirmedRate"]:.2f}%</td>'
@@ -573,7 +582,7 @@ TIE_LIMIT = 10
 
 def sheets(cards: list[dict], results: dict, top: int = 5) -> str:
     """카드 1장당 1개 통합 장표 — 피킹률·연회비·월/연 혜택·전월실적·장단점·유의사항."""
-    ranked = sorted((c for c in cards if c["layers"]["confirmedMonthly"] > 0),
+    ranked = sorted((c for c in cards if c["layers"]["confirmedMonthly"] > 0 and not c.get("existingOnly")),
                     key=lambda c: (-c["layers"]["confirmedRate"], -c["layers"]["confirmedMonthly"], c["name"]))
     eligible, families = [], set()
     for c in ranked:
@@ -902,7 +911,7 @@ def render(data: dict) -> str:
 <details class="pick-more" id="pick-catalog"><summary>전체 {len(cards)}장 예시 계산 결과 보기</summary>
 <h3 id="pick-catalog-title">전체 {len(cards)}장 · 확정 혜택순</h3>
 {table(cards, results, True, None)}
-<p class="pick-note">기존 45장과 카드고릴라 월간 TOP100의 중복을 제거한 {len(cards)}장입니다. 118장 모두 확정·최대 피킹률을 계산합니다. 최대 순위는 화면에 적힌 문구가 아니라 입력한 소비 금액과 현재 반영된 카드별 혜택 산식으로 결정됩니다. 추가 산식이 확인되지 않은 혜택이나 입력으로 구분할 수 없는 혜택은 추정해 더하지 않습니다.</p>
+<p class="pick-note">기존 45장과 카드고릴라 월간 TOP100의 중복을 제거한 {len(cards)}장입니다. 118장 모두 확정·최대 피킹률을 계산합니다. 신규 발급 중단 상품은 TOP 5에서 제외하고, 전체 표에서 기존 고객 계산용으로 표시합니다. 최대 순위는 화면에 적힌 문구가 아니라 입력한 소비 금액과 현재 반영된 카드별 혜택 산식으로 결정됩니다. 추가 산식이 확인되지 않은 혜택이나 입력으로 구분할 수 없는 혜택은 추정해 더하지 않습니다.</p>
 </details></section>
 
 
@@ -925,7 +934,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=17" defer></script>
+<script src="/card/assets/picking.js?v=18" defer></script>
 </body></html>
 """
     return page

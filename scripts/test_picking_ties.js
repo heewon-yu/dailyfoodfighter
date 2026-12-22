@@ -52,7 +52,14 @@ function ranked(spends) {
   ok(plain.rows.length === 5 && plain.rows.map(r => r.rank).join(",") === "1,2,3,4,5" && !plain.rows.some(r => r.tied),
      "예시 소비: 동점 없음 → 5장, 1~5위");
 
-  // 3) 빈 입력은 결과 없음.
+  // 3) 신규 발급 중단 상품은 높은 혜택이어도 추천에서 제외, 기존 고객 계산값은 유지.
+  const retired = cfg.cards.filter(c => c.existingOnly);
+  ok(retired.length === 3 && retired.every(c => c.issuanceStatus && c.issuanceStatus.includes("기존 보유자")), "단종 3장 기존 보유자 표시");
+  const fabricated = Object.assign({}, plain.rows[0], {name:"단종 테스트", existingOnly:true, rankFamily:null, layers:{confirmed:99999999}});
+  ok(!api.pickTop([fabricated,...ranked(cfg.preset)]).rows.some(r => r.name === "단종 테스트"), "단종 카드가 최고 혜택이어도 신규 TOP5 제외");
+  ok(retired.every(c => Number.isFinite(api.layerCalc(c, cfg.preset).confirmed)), "단종 카드 기존 계산 유지");
+
+  // 4) 빈 입력은 결과 없음.
   ok(api.pickTop(ranked({})).rows.length === 0, "빈 입력: 결과 없음");
 
   console.log("\n" + pass + " tie checks passed");

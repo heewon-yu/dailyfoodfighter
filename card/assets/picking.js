@@ -347,7 +347,7 @@
     var firstNet = annualNet + cash;
     var yearSpend = total * 12;
     return {
-      name: card.name, rankFamily:card.rankFamily, issuer: card.issuer, preText: card.preMonthText, preMonth: card.preMonth,
+      name: card.name, rankFamily:card.rankFamily, existingOnly:!!card.existingOnly, issuer: card.issuer, preText: card.preMonthText, preMonth: card.preMonth,
       monthly: monthlyMet, rows: rows, detailStatus:detailStatus, met: met, counted: counted, excluded: excluded, disc: disc,
       fee: card.annualFee, voucher: v, voucherNote: card.voucherNote || "", voucherItems: card.voucherItems || [],
       voucherVariable: !!card.voucherVariable,
@@ -377,7 +377,7 @@
     var families = {}, eligible = [];
     res.forEach(function (r) {
       var score = Math.round(sortMode === "max" ? r.layers.max : r.layers.confirmed);
-      if (score <= 0 || (r.rankFamily && families[r.rankFamily])) return;
+      if (r.existingOnly || score <= 0 || (r.rankFamily && families[r.rankFamily])) return;
       if (r.rankFamily) families[r.rankFamily] = true;
       eligible.push({ r: r, score: score });
     });
@@ -570,12 +570,12 @@
     var rate = function (r) { return Number(r.getAttribute(field + "-rate") || 0); };
     rows.sort(function (a, b) {
       var an = a.getAttribute("data-card"), bn = b.getAttribute("data-card");
-      return Number(amount(b) > 0) - Number(amount(a) > 0) || rate(b) - rate(a) || amount(b) - amount(a) || (an < bn ? -1 : an > bn ? 1 : 0);
+      return Number(a.getAttribute("data-existing-only") === "1") - Number(b.getAttribute("data-existing-only") === "1") || Number(amount(b) > 0) - Number(amount(a) > 0) || rate(b) - rate(a) || amount(b) - amount(a) || (an < bn ? -1 : an > bn ? 1 : 0);
     });
     rows.forEach(function (row, i) {
       body.appendChild(row);
       var cell = row.querySelector(".cmp-rank");
-      if (cell) cell.textContent = amount(row) > 0 ? String(i + 1) : "—";
+      if (cell) cell.textContent = amount(row) > 0 && row.getAttribute("data-existing-only") !== "1" ? String(i + 1) : "—";
     });
     var label = mode === "max" ? "최대 혜택순" : "확정 혜택순";
     var caption = q("pick-table-mode"), heading = q("pick-catalog-title");

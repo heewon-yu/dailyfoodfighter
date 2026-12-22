@@ -104,7 +104,7 @@ def card_row(card: dict, cols: str = "full") -> str:
         f'<td data-label="전월실적">{esc(card["preMonth"] or "카드사 확인")}</td>'
         f'<td data-label="전월실적 포함·제외·할인건">{perf_html(card, compact=True)}</td>'
         f'<td data-label="주요 혜택">{esc(benefit)}</td>'
-        f'<td data-label="확인일">{card_data.CONFIRM}</td>'
+        f'<td data-label="확인일">{esc(card.get("verifiedAt","확인 필요"))}</td>'
         "</tr>"
     )
 
@@ -242,12 +242,12 @@ def sources_section(cards: list[dict], extra: str = "") -> str:
     rows = "".join(
         f'<tr><th scope="row">{esc(c["name"])}</th><td>{esc(c["issuer"])}</td>'
         f'<td>{source_link(c)}</td>'
-        f"<td>{card_data.CONFIRM}</td></tr>"
+        f"<td>{esc(c.get('verifiedAt', '확인 필요'))}</td></tr>"
         for c in cards
     )
     return (
         '<section class="topic-guide" aria-labelledby="src-h"><h2 id="src-h">출처와 최종 확인일</h2>'
-        f"<p>카드 종류·연회비·전월실적·혜택은 카드고릴라 상품 정보(카드사 공시·상품설명서 기반)와 카드사 공식 안내를 대조해 {card_data.CONFIRM}에 확인했습니다. "
+        "<p>카드 종류·연회비·전월실적·혜택은 카드고릴라 상품 정보와 카드사 공식 안내를 대조합니다. 카드별 기존 확인일 및 최신 변경분 날짜를 별도 표시합니다. "
         "표에 적힌 실적 포함·제외는 카드사 상품설명서의 전월 이용실적 제외 조항을 카드별로 옮긴 것이며, 약관 원문을 확인하지 못한 항목은 추측하지 않고 ‘확인 필요’로 남깁니다.</p>"
         + extra
         + '<div class="cmp-wrap"><table class="cmp-table cmp-table--compact"><caption class="cmp-caption">카드별 출처·확인일</caption>'
@@ -509,6 +509,10 @@ def main() -> int:
 
     data = card_data.load()
     card_data.CONFIRM = data["confirmDate"]
+    verification = json.loads((ROOT / "card" / "_src" / "card-verification.json").read_text(encoding="utf-8"))
+    vmap = {v["name"]: v for v in verification["cards"]}
+    for card in data["cards"]:
+        card["verifiedAt"] = vmap.get(card["name"], {}).get("checkedAt", "확인 필요")
     problems: list[str] = []
     written = []
 

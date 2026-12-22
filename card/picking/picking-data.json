@@ -584,7 +584,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=10원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산."
+    "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=10원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산. · 신규·추가 발급 중단(2026-12-17 18:00), 일반 갱신 가능 · 기존 보유자 참고"
    ],
    "perfOut": [],
    "perfIn": [],
@@ -601,7 +601,9 @@
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=10원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산.",
+   "officialNote": "Mastercard 4만8천원(국내전용도 동일). 전월실적·월 한도 없이 적격 국내외 신용 결제의 정상 납부 청구 월 합계 1,500원당 1마일. 공식 안내에 소수 처리 명시가 없어 비교는 1,500원 완성 단위만 적용(1마일=10원 비교 기준). 외화 하나머니 모드는 적립 대상이 아니며 신규 해외 결제 기본 설정입니다. 세금·공과금·관리비·4대보험·학비·상품권/충전·임대료·무이자할부·미납분 등 공식 제외건은 빼세요. 기획전과 해외 수수료 면제는 미합산. · 신규·추가 발급 중단(2026-12-17 18:00), 일반 갱신 가능 · 기존 보유자 참고",
+   "existingOnly": true,
+   "issuanceStatus": "신규·추가 발급 중단(2026-12-17 18:00), 일반 갱신 가능 · 기존 보유자 참고",
    "condCats": {},
    "confCats": {},
    "condExcluded": [],
@@ -3432,7 +3434,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "verifiedOn": "2026-12-08",
-   "officialNote": "해외 대상 결제 10%, 전월 인정액 40만·80만원 경계에서 월 5천·8천 NOL포인트 한도. 해외 원화 결제는 제외. 국내 지정 가맹점 적립은 미포함. 전월 인정액을 직접 입력하면 할인받은 결제 제외의 과도한 추정을 피할 수 있습니다. 4개 영역 각 10%, 월 최대 2만5천P(80만원 이상 3만6천P)입니다.",
+   "officialNote": "해외 대상 결제 10%, 전월 인정액 40만·80만원 경계에서 월 5천·8천 NOL포인트 한도. 해외 원화 결제는 제외. 국내 지정 가맹점 적립은 미포함. 전월 인정액을 직접 입력하면 할인받은 결제 제외의 과도한 추정을 피할 수 있습니다. · 구 NOL 신규 발급 중단(2026-12-14) · 기존 보유자 참고 4개 영역 각 10%, 월 최대 2만5천P(80만원 이상 3만6천P)입니다.",
    "reviewOnly": false,
    "components": [
     {
@@ -3463,6 +3465,8 @@
    "knownTransit": null,
    "componentSharedCapTiers": [],
    "benefitStatus": "verified_base",
+   "existingOnly": true,
+   "issuanceStatus": "구 NOL 신규 발급 중단(2026-12-14) · 기존 보유자 참고",
    "condCats": {
     "online": {
      "rate": 10,
@@ -6139,7 +6143,7 @@
    "preMonthText": "없음",
    "cats": {},
    "benefits": [
-    "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영."
+    "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영. · 신규·갱신 발급 중단(2026-12-22 16:20) · 기존 보유자 참고"
    ],
    "perfOut": [
     "국세·지방세·4대보험, 초중고·대학 등록금, 공공임대료·부동산임대료, 상품권·선불카드 충전, 현금서비스·카드론, 연회비·수수료"
@@ -6160,7 +6164,9 @@
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
-   "officialNote": "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영.",
+   "officialNote": "VISA 스카이패스형 기준. 기본 마일은 적격 총 청구액을 1,500원으로 나누고 반올림, 비교용 1마일=10원. 무이자/부분무이자 및 할인 적용 건, 국세·지방세·수도, 오토리스·선불충전·Gift카드·수수료·포인트액 제외. 단종 아시아나 신규발급과 프리미엄 옵션은 미반영. · 신규·갱신 발급 중단(2026-12-22 16:20) · 기존 보유자 참고",
+   "existingOnly": true,
+   "issuanceStatus": "신규·갱신 발급 중단(2026-12-22 16:20) · 기존 보유자 참고",
    "condCats": {},
    "confCats": {},
    "condExcluded": [],
@@ -9671,17 +9677,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 3000.0,
-    "conditionalMaxMonthly": 27666.6666666667,
+    "conditionalMaxMonthly": 27666.666666666697,
     "confirmedRate": 0.1986754966887417,
-    "conditionalRate": 1.8322295805739537,
+    "conditionalRate": 1.8322295805739532,
     "conditionSummary": "국내 1% 기본 + 생활 7영역 10~30% · 통합 2만",
-    "conditionGap": 24666.6666666667
+    "conditionGap": 24666.666666666697
    },
    "confirmedMonthly": 3000.0,
-   "conditionalMaxMonthly": 27666.6666666667,
+   "conditionalMaxMonthly": 27666.666666666697,
    "confirmedRate": 0.1986754966887417,
-   "conditionalRate": 1.8322295805739537,
-   "conditionGap": 24666.6666666667
+   "conditionalRate": 1.8322295805739532,
+   "conditionGap": 24666.666666666697
   },
   {
    "discoveryRank": 33,
@@ -14797,17 +14803,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 12999.999999999998,
+    "conditionalMaxMonthly": 13000.0,
     "confirmedRate": 0.0,
     "conditionalRate": 0.8609271523178808,
     "conditionSummary": "음식점·배달·커피·멤버십 60% · 통합 1.3만",
-    "conditionGap": 12999.999999999998
+    "conditionGap": 13000.0
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 12999.999999999998,
+   "conditionalMaxMonthly": 13000.0,
    "confirmedRate": 0.0,
    "conditionalRate": 0.8609271523178808,
-   "conditionGap": 12999.999999999998
+   "conditionGap": 13000.0
   },
   {
    "discoveryRank": 73,
@@ -17505,17 +17511,17 @@
    "basicStatus": "modeled",
    "layers": {
     "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 7000.0,
+    "conditionalMaxMonthly": 6999.999999999999,
     "confirmedRate": 0.0,
-    "conditionalRate": 0.4635761589403974,
+    "conditionalRate": 0.46357615894039733,
     "conditionSummary": "교통 15%·OTT 10%·카페/편의점/통신 5% · 통합 1만",
-    "conditionGap": 7000.0
+    "conditionGap": 6999.999999999999
    },
    "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 7000.0,
+   "conditionalMaxMonthly": 6999.999999999999,
    "confirmedRate": 0.0,
-   "conditionalRate": 0.4635761589403974,
-   "conditionGap": 7000.0
+   "conditionalRate": 0.46357615894039733,
+   "conditionGap": 6999.999999999999
   },
   {
    "discoveryRank": 93,

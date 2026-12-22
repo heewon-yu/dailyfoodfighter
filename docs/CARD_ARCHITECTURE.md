@@ -101,21 +101,21 @@ Visa Infinite · AMEX Platinum · Mastercard World의 브랜드 공통 혜택과
 
 AVENUEL은 SAPPHIRE·PURPLE·ORANGE 개별 신청만 확인했다. BLACK·EMERALD 및 우리 ROYAL BLUE M은 신규 발급 근거 미확인으로 구분한다. 기존 안내장과 현재 발급은 서로 다른 증거다.
 
-### 카드사별 수록 목록 (2026-12-09)
+### 카드사별 수록 목록 (2026-12-09 기준 · 2026-12-22 변경분)
 
 | 카드사 | Visa Infinite | AMEX Platinum 계열 | Mastercard World |
 | --- | --- | --- | --- |
 | 현대카드 | 5종: the Purple; 대한항공카드 the First Edition2; 제네시스 현대카드 the Honors; the Red Stripe Edition2; SC제일은행-the Red Stripe Edition2 | 1종: American Express The Platinum Card® Edition2 | 신규 발급 확인 없음 |
 | 하나카드 | 2종: JADE First Centum; JADE First | 3종: 하나 스카이패스아멕스 플래티늄; CLUB H 아메리칸익스프레스 리저브; JADE Classic | 6종: JADE Classic; CLUB Leaders 10; CLUB Leaders 5; CLUB Leaders 8; CLUB Leaders 15; CLUB1 200 (스카이패스형) |
-| 삼성카드 | 1종: THE iD. TITANIUM (포인트) | 2종: American Express® Reserve; & MILEAGE PLATINUM (스카이패스) | 2종: THE iD. 1st; THE iD. PLATINUM (포인트) |
-| 신한카드 | 1종: The ACE BLUE LABEL | 2종: Air One; The CLASSIC Air | 4종: 싱가포르항공 크리스플라이어 더 베스트; The BEST+ (스카이패스형); The BEST-XO (포인트형·스카이패스형); Remember BLACK 신한카드 The BEST-XO |
+| 삼성카드 | 2종: THE iD. TITANIUM (포인트); 메리어트 본보이 더 프레스티지 삼성카드 | 2종: American Express® Reserve; & MILEAGE PLATINUM (스카이패스) | 3종: THE iD. 1st; THE iD. PLATINUM (포인트); 신세계 THE S PRESTIGE |
+| 신한카드 | 1종: THE BOON SVIP | 2종: Air One; The CLASSIC Air | 4종: 싱가포르항공 크리스플라이어 더 베스트; The BEST+ (스카이패스형); The BEST-XO (포인트형·스카이패스형); Remember BLACK 신한카드 The BEST-XO |
 | KB국민카드 | 1종: HERITAGE Exclusive | 1종: HERITAGE Reserve (포인트형·스카이패스형) | 4종: HERITAGE Smart; HERITAGE Classic (스카이패스형); BeV Ⅴ (스카이패스형); BeV Ⅴ (포인트형) |
 | 롯데카드 | 신규 발급 확인 없음 | 3종: 힐튼 아너스 아멕스 프리미엄; 힐튼 아너스 아멕스; 롯데백화점 Flex 카드 | 2종: 롯데백화점 AVENUEL; 롯데백화점 Flex 카드 |
 | 우리카드 | 2종: TWO CHAIRS W; ALL 우리카드 Infinite | 신규 발급 확인 없음 | 2종: the OPUS blue; the OPUS silver |
 | NH농협카드 | 신규 발급 확인 없음 | 신규 발급 확인 없음 | 3종: 위카드; 위 레아카드 (포인트); 위 레아카드 (스카이패스) |
-| BC카드 및 제휴은행 | 신규 발급 확인 없음 | 1종: REXⅡ (TOP형) | 2종: 더 아우름 카드; REXⅡ 카드 |
+| BC카드 및 제휴은행 | 신규 발급 확인 없음 | 1종: REXⅡ (TOP형) | 3종: 더 아우름 카드; REXⅡ 카드; 광주전남愛사랑 HONORS V2 CARD |
 
-수록 행 합계: 12 / 13 / 25 (50행). 카드명 링크는 페이지 본문에 둔다.
+수록 행 합계: 13 / 13 / 27 (53행). 12/22 확인 변경분: 에블라 단종 및 메리어트 삼성·THE BOON SVIP·THE S PRESTIGE·HONORS V2 추가. World Elite 등급인 신한 ACE Elite는 정확한 World 목록에서 제외. 카드명 링크는 페이지 본문에 둔다.
 
 
 ## 피킹률 계산기(`/card/picking/`) — 확정·조건부 2층 구조 (2026-12-10)

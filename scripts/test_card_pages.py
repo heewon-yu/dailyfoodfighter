@@ -67,7 +67,7 @@ for name, cond in [("힐튼 아너스 아멕스 프리미엄", "공항라운지�
 hub = read("card/index.html")
 check("모두의카드 삼성카드" in hub and "<h4>K-패스 삼성카드</h4>" not in hub, "허브: K-패스 삼성카드 → 모두의카드 삼성카드")
 check("국내 49,000원 / 해외 51,000원" in hub, "허브: Air One 해외겸용 연회비 51,000원")
-for name in ["하나 스카이패스 아멕스 플래티늄 카드", "THE 1 (스카이패스)", "신한카드 The ACE BLUE LABEL", "JADE Classic", "삼성 iD GLOBAL 카드"]:
+for name in ["하나 스카이패스 아멕스 플래티늄 카드", "THE 1 (스카이패스)", "카드의정석 EVERY MILE SKYPASS", "JADE Classic", "삼성 iD GLOBAL 카드"]:
     check(name in nospend, f"무실적 페이지: 핵심 혜택 무실적 {name}")
 
 # 8) 유형별 TOP5는 편집 선정이다. 금액(피킹률) 순위나 플랫폼 인기순처럼 소개하지 않는다.
@@ -85,17 +85,21 @@ check("첫해 50만원 이상, 이듬해부터 전년 600만원 이상" in hub, 
 check("스트리밍 10%(월 2,000P) 적립은 전월 30만원 이상일 때" in hub and "카카오페이에서만 신청 가능" in hub, "허브: 카카오페이 신용카드 통신·스트리밍 실적 조건·신청 채널")
 check("스타벅스 50% 할인(커피 패키지 선택 시 월 1만원 한도)" in hub, "허브: taptap O 스타벅스·교통 월 한도")
 check("구 K-패스 삼성카드" not in hub and "‘K-패스’가 적힌 디자인으로 발급될 수 있음" in hub, "허브: 모두의카드 개명 표기를 공식 문구로")
-check("NOL·인터파크·트리플 10% 적립(월 1만P" in hub and "<li>NOL포인트 10% 적립</li>" not in hub, "허브: NOL 카드 영역별 월 한도")
+check("<h4>NOL 카드</h4>" not in hub and "<h4>카드의정석2 SHOPPER</h4>" in hub, "허브: 발급 종료 구 NOL 카드 교체")
 check("10만 MR" not in hub and "연 1회 85만원 상당 바우처" in hub, "허브: Amex Platinum Ed2 연간 혜택은 85만원 상당 바우처")
 check("첫해 400만원, 이후 전년 4,000만원 이상 이용 시" in hub, "허브: the Purple 바우처 이용 조건")
 check("해외 1,000원당 2마일은 전월 50만원 이상일 때" in hub, "허브: 스카이패스 아멕스 해외 2마일 실적 조건")
 check("통합 월 5만 하나머니 한도" in hub, "허브: 트래블로그 3% 영역 통합 월 5만 하나머니")
 check("백화점 결제 포함" not in hub and "FLEX 영역(신세계백화점·아울렛·면세점·W컨셉) 이용금액은 실적 제외" in hub, "허브: SEVEN FLEX FLEX 영역 실적 제외")
-check("23만원 (VISA 3만원 상품권은 조건부 · 출처 확인 중)" in hub and "20만원 (카드론 동의 3만원은 조건부 · 출처 확인 중)" in hub, "허브: 출처 미확인 3만원 혜택을 기본 캐시백과 분리")
+check("20만원 (카드론·마케팅 추가 동의 3만원 별도)" in hub and "캐시백 10만 + 삼성월렛 포인트 8만" in hub, "허브: 12/21 행사 기본액 및 추가 조건 분리")
 check('<td class="num best">24.5</td>' not in hub and "모니모페이카드 24.5만" not in hub, "허브: 추가 채널 표 실수령에서 조건부 3만원 제외")
 for slug in ["events", "cashback"]:
-    check("조건부 · 출처 확인 중" in read(f"card/{slug}/index.html"), f"{slug}: 조건부 3만원 분리 반영")
+    check("카드론·마케팅 추가 동의 3만원 별도" in read(f"card/{slug}/index.html"), f"{slug}: 조건부 3만원 분리 반영")
 
+check("<h4>신한카드 The ACE BLUE LABEL</h4>" not in hub and "<h4>신한카드 The ACE Elite</h4>" in hub, "허브: 에블라 단종 반영")
+check("<h4>트래블로그 SKYPASS 신용카드</h4>" not in hub and "<h4>카드의정석 EVERY MILE SKYPASS</h4>" in hub, "허브: 트래블로그 발급 종료 반영")
+check("5개 플랫폼 동일 · LOCA LIKIT 1.5" not in hub and "지정 간편결제 35만원 이상 할부" in hub, "허브: 잘못된 이전 이벤트 최고액·할부 조건")
+check("The ACE BLUE LABEL</a>" not in read("card/network-benefits/index.html"), "국제브랜드: 단종 신규 모집 제외")
 print()
 if failures:
     print(f"{len(failures)} FAILED")
