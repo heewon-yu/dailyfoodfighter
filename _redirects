@@ -13,6 +13,13 @@
 /air/journey/    /air/            301
 /air/map         /air/calendar/   301
 /air/map/        /air/calendar/   301
+# 정부지원금 지역 인덱스(2026-12-22): /benefits/region/* 17개 지역 페이지는 2026-12-13 애드센스
+# 재검토 준비로 noindex 처리되어(색인 제외·링크 유지) 인덱스 페이지가 없다. 루트로 들어오는
+# 요청만 404 대신 정부지원금·복지 찾기 허브(/benefits/)로 보낸다.
+/benefits/region /benefits/ 301
+/benefits/region/ /benefits/ 301
+/benefits/region/index.html /benefits/ 301
+
 # 검증용 임시 프리뷰 정리(2026-11-27)
 /card/preview-mobile        /card/   301
 /card/preview-mobile.html   /card/   301
