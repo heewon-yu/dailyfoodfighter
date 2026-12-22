@@ -769,7 +769,7 @@ img { max-width: 100%; }
 .calendar-nav { display: flex; align-items: center; gap: 8px; }
 .calendar-nav strong { font-size: 15px; font-variant-numeric: tabular-nums; }
 .calendar-nav button {
-  width: 38px; height: 38px;
+  width: 44px; height: 44px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: #fff;
@@ -2587,4 +2587,160 @@ body:has(.air-today-month[open]) { overflow: hidden; }
 @keyframes air-pop-rise {
   from { opacity: 0; transform: translateY(14px) scale(.985); }
   to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   좌석 탐색 — 첫 화면 조건·달력 진입, 방향 전환, 월별 좌석일수 (2026-12-22)
+   ========================================================================== */
+
+/* 조회 상태 줄: 첫 줄은 이 결과를 언제 확인했는지, 둘째 줄은 새 조회의 진행 상태 */
+.air-refresh { align-items: flex-start; }
+.air-refresh__dot { margin-top: 6px; }
+.air-refresh__text { white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+.air-refresh__text::first-line { font-weight: 800; color: var(--navy); }
+
+.air-empty__actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+
+/* 가는 편·오는 편 */
+.air-dir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.air-dir button {
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 2px 8px;
+  min-height: 52px; padding: 8px 12px; text-align: left;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: #fff; color: var(--ink-2); font: inherit; font-size: 13px; line-height: 1.35; cursor: pointer;
+}
+.air-dir b { font-size: 14px; color: var(--navy); }
+.air-dir small { margin-left: auto; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.air-dir button:hover { border-color: #b9c7dd; }
+.air-dir button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #d7e4f8; cursor: default; }
+.air-dir button[aria-pressed="true"] b { color: #fff; }
+
+/* 월별 좌석 있는 날짜 수 */
+.calendar-months { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px; }
+.calendar-months button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-width: 0; min-height: 46px; padding: 4px 0;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: #fff; color: var(--ink-3); font: inherit; font-size: 12px; line-height: 1.3; cursor: pointer;
+}
+.calendar-months b { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.calendar-months .is-open { background: var(--green-50); border-color: #a9dfbd; }
+.calendar-months .is-open span { color: var(--green); font-weight: 800; }
+.calendar-months .is-unknown { border-style: dashed; }
+.calendar-months button:hover { border-color: #93a7c4; }
+.calendar-months button[aria-pressed="true"] { background: var(--navy); border: 1px solid var(--navy); }
+.calendar-months button[aria-pressed="true"] :is(b, span) { color: #fff; }
+
+.air-dir button:focus-visible,
+.calendar-months button:focus-visible,
+.calendar-day:focus-visible,
+.air-actions__sub button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* 달력: 좌석 있는 날만 눈에 띄게, 없는 날은 조용하게 */
+.calendar-day.is-available { background: var(--green-50); border-color: #86cfa2; }
+.calendar-day.is-available .calendar-day__state { color: var(--green); font-weight: 800; }
+.calendar-day.is-unavailable .calendar-day__state { font-weight: 500; }
+.calendar-day.is-stale { border-color: #e0a94a; box-shadow: none; }
+.calendar-day.is-stale[aria-pressed="true"],
+.calendar-day[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37, 99, 235, .3); }
+
+/* 검색 폼 버튼 */
+.air-btn--outline { background: #fff; border: 1px solid var(--blue); color: var(--blue-700); }
+.air-btn--outline:hover { background: var(--blue-50); color: var(--blue-700); }
+.air-actions__sub { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.air-actions__sub button {
+  min-height: 44px; padding: 6px 10px; border: 0; background: none;
+  color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  text-decoration: underline; text-decoration-color: #b9c7dd; text-underline-offset: 4px;
+}
+#air-more-toggle { display: none; }
+.air-notice--slim { margin-top: 18px; }
+.air-quick--calendar { grid-template-columns: minmax(0, 1.3fr) 44px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+.air-quick--route { grid-template-columns: minmax(0, 1.3fr) 44px minmax(0, 1.3fr) minmax(0, 1fr); }
+:is(.air-quick--calendar, .air-quick--route) > .air-field--swap { align-self: end; }
+.route-head-card .air-refresh { margin: 14px 0 0; }
+.calendar-head { flex-wrap: nowrap; }
+.calendar-head > div:first-child { min-width: 0; }
+.calendar-nav { flex: none; }
+[data-air-page="calendar"] #air-route-map { margin-top: 24px; }
+[data-air-page="first"] .air-data-note { margin-bottom: 12px; }
+[data-air-page="calendar"] .air-actions { margin-top: 12px; }
+
+@media (max-width: 720px) {
+  :is([data-air-page="search"], [data-air-page="calendar"], [data-air-page="route"]) {
+    .air-main { padding-top: 10px; }
+    .dff-home-back { margin-bottom: 8px; }
+    .air-breadcrumb { margin-bottom: 6px !important; }
+    .air-hero { padding: 13px 16px 14px; margin-bottom: 10px; }
+    .air-hero__eyebrow, .air-hero__meta { display: none; }
+    .air-hero h1 { font-size: 20px; line-height: 1.25; letter-spacing: -.05em; margin-bottom: 5px; word-break: keep-all; }
+    .air-hero__h1kw { font-size: 12.5px; letter-spacing: 0; }
+    .air-hero p { font-size: 13px; line-height: 1.5; word-break: keep-all; }
+    .air-page-head { margin: 0 0 10px; }
+    .air-page-head h1 { font-size: 21px; margin-bottom: 4px; }
+    .air-page-head h1 > span { margin-top: 2px !important; }
+    .air-page-head p { font-size: 13px; line-height: 1.55; word-break: keep-all; }
+  }
+
+  /* 노선(2줄) + 바꾸기 / 월·여정 / 등급 / 버튼 */
+  .air-panel--quick { padding: 12px; }
+  .air-quick, .air-filters--search.air-quick {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) 44px; gap: 8px;
+  }
+  .air-quick > .air-field.air-field--origin,
+  .air-quick > .air-field.air-field--destination { grid-column: 1 / 3; }
+  .air-quick > .air-field.air-field--origin,
+  .air-quick > .air-field.air-field--destination,
+  .air-quick > .air-field.air-field--wide { display: flex; align-items: center; gap: 8px; }
+  .air-quick > .air-field--origin { grid-row: 1; }
+  .air-quick > .air-field--destination { grid-row: 2; }
+  .air-quick > .air-field.air-field--swap { grid-column: 3; grid-row: 1 / 3; align-self: center; margin: 0; }
+  .air-quick .air-combo { flex: 1 1 auto; min-width: 0; }
+  .air-quick .air-combo input { padding: 10px; text-overflow: ellipsis; }
+  .air-quick > .air-field:is(.air-field--origin, .air-field--destination, .air-field--wide) > :is(label, .air-field__label) {
+    flex: 0 0 50px; margin: 0; font-size: 12px; white-space: nowrap;
+  }
+  .air-quick > .air-field.air-field--month { grid-column: 1; grid-row: 3; }
+  .air-quick > .air-field.air-field--trip,
+  .air-quick--calendar > .air-field.air-field--cabin { grid-column: 2 / 4; grid-row: 3; }
+  .air-quick .air-select { padding: 8px; font-size: 14px; }
+  .air-quick > .air-field:is(.air-field--month, .air-field--trip, .air-field--cabin:not(.air-field--wide)) > :is(label, .air-field__label) {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .air-quick > .air-field.air-field--wide { grid-column: 1 / -1; grid-row: 4; }
+  .air-quick--route > .air-field.air-field--wide { grid-row: 3; }
+  .air-quick .air-seg--cabin { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; gap: 5px; }
+  .air-quick .air-seg--cabin button { flex: 1 1 auto; min-height: 44px; min-width: 0; white-space: nowrap; }
+  .air-quick .air-seg--cabin button.cabin-all { padding: 3px 10px; }
+  .air-quick .air-seg--trip button { min-height: 38px; }
+
+  /* 날짜·상태·정렬은 접어 두고, 적용 중인 값은 버튼 옆에 적는다 */
+  #air-more-toggle { display: inline-block; }
+  #air-more-toggle::after { content: " ▾"; }
+  #air-more-toggle[aria-expanded="true"]::after { content: " ▴"; }
+  #air-search-form:not(.is-more) :is(.air-field--more, .air-round) { display: none; }
+  #air-search-form .air-quick > .air-field--status { grid-column: 1 / 2; grid-row: 5; }
+  #air-search-form .air-quick > .air-field--sort { grid-column: 2 / 4; grid-row: 5; }
+  .air-round { margin-top: 8px; }
+  .air-panel--quick .air-actions { margin-top: 10px; }
+  .air-panel--quick .air-actions > .air-btn { flex: 1 1 0; padding-inline: 8px; white-space: nowrap; }
+  .air-actions__sub { flex: 1 1 100%; justify-content: space-between; margin-bottom: -6px; }
+  .air-actions__sub button { padding-inline: 4px; text-align: left; }
+
+  .calendar-months { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .calendar-months button { min-height: 44px; }
+  .air-dir button { padding: 7px 10px; }
+  .round-legs { grid-template-columns: minmax(0, 1fr); }
+  .round-leg .flight-card__link { white-space: normal; }
+}
+
+@media (max-width: 359px) {
+  /* 라벨을 두 줄(출발/공항)로 좁혀 긴 공항명이 잘리지 않게 한다 */
+  .air-quick > .air-field:is(.air-field--origin, .air-field--destination):not(#x) > label { flex-basis: 26px; white-space: normal; line-height: 1.3; }
+  .air-panel .air-quick .air-combo input { padding: 8px !important; font-size: 14px; }
+  .air-quick > .air-field.air-field--cabin.air-field--wide > .air-field__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .calendar-months button { font-size: 11px; letter-spacing: -.04em; }
+  .calendar-months b { font-size: 11.5px; }
 }

@@ -26,11 +26,11 @@
 <meta name="description" content="마일지도에서 대한항공 보너스 좌석을 로그인 없이 조회하세요. 인천·김포 출발 국제선 직항의 프레스티지·일등석 좌석 현황과 평수기·성수기 공제 마일을 노선·날짜별로 확인할 수 있습니다.">
 <meta name="theme-color" content="#0f2340">
 <style>.air-hero__h1kw{display:block;margin-top:5px;font-size:.44em;font-weight:700;letter-spacing:0;color:rgba(255,255,255,.8)}</style>
-<link rel="stylesheet" href="/air/assets/air-app.css?v=33-fresh-result-hold">
-<script src="/air/assets/app.js?v=42-fresh-result" defer></script>
+<link rel="stylesheet" href="/air/assets/air-app.css?v=34-quick-search">
+<script src="/air/assets/app.js?v=43-scope-status" defer></script>
 <script src="/air/assets/guide-popup.js?v=1" defer></script>
 <script src="/air/assets/award.js?v=8" defer></script>
-<script src="/air/assets/view-search.js?v=18-fresh-result" defer></script>
+<script src="/air/assets/view-search.js?v=19-quick-search" defer></script>
 <link rel="canonical" href="https://dailyfoodfighter.com/air/">
 <script type="application/ld+json">
 {
@@ -113,28 +113,15 @@
   <section class="air-hero">
     <p class="air-hero__eyebrow">대한항공 SKYPASS</p>
     <h1>마일지도 · 대한항공 마일리지 좌석 조회 <span class="air-hero__h1kw">국제선 프레스티지·일등석</span></h1>
-    <p>대한항공 마일리지로 예약할 수 있는 보너스 좌석을 로그인 없이 찾아보세요. 인천·김포 출발 직항의 좌석 현황과 날짜별 공제 마일을 확인할 수 있습니다.</p>
+    <p>대한항공 마일리지 보너스 좌석을 로그인 없이 찾아보세요. 인천·김포 직항의 날짜별 좌석과 공제 마일을 보여줍니다.</p>
     <p class="air-hero__meta">
       <span>대한항공 국제선 전용</span>
       <span>예약 보장 서비스 아님</span>
     </p>
   </section>
 
-  <div class="air-notice" role="note">
-    <span class="air-notice__icon" aria-hidden="true">⚠</span>
-    <div>
-      <strong>수집 시점 기준 현황 · 실제 예약은 대한항공에서 확인.</strong>
-      대한항공 공개 좌석 정보 01:30(KST) 기준 · 12시간 내 조회된 노선·월은 바로 표시
-      <small class="queue-notice-copy" style="display:block;margin-top:4px;font-size:.8rem;line-height:1.55">
-        조회는 순차적으로 진행되며, 일시적으로 제한되면 늦어질 수 있어요.<br>
-        최신 결과는 <a href="/air/today/#queue-refresh">‘오늘의 좌석’의 ‘최근 12시간 조회 결과’</a>에서 확인해 주세요.
-      </small>
-      <button type="button" class="air-notice__popup" data-air-pop-open>이용 안내·요청 한도 보기</button>
-    </div>
-  </div>
-
-  <form class="air-panel" id="air-search-form" role="search" aria-label="보너스 좌석 검색">
-    <div class="air-filters air-filters--search">
+  <form class="air-panel air-panel--quick" id="air-search-form" role="search" aria-label="보너스 좌석 검색">
+    <div class="air-filters air-filters--search air-quick">
 
       <div class="air-field air-field--origin">
         <label for="air-origin-input">출발 공항</label>
@@ -176,7 +163,7 @@
         </select>
       </div>
 
-      <div class="air-field air-field--status">
+      <div class="air-field air-field--status air-field--more">
         <label for="air-status">좌석 상태</label>
         <select class="air-select" id="air-status">
           <option value="">전체 상태</option>
@@ -188,7 +175,7 @@
         </select>
       </div>
 
-      <div class="air-field air-field--sort">
+      <div class="air-field air-field--sort air-field--more">
         <label for="air-sort">정렬</label>
         <select class="air-select" id="air-sort">
           <option value="date-asc">출발일 빠른 순</option>
@@ -198,7 +185,7 @@
         </select>
       </div>
 
-      <div class="air-field air-field--wide">
+      <div class="air-field air-field--wide air-field--cabin">
         <span class="air-field__label" id="air-cabin-label">좌석 등급</span>
         <div class="air-seg air-seg--cabin" role="group" aria-labelledby="air-cabin-label" id="air-cabin"></div>
       </div>
@@ -221,14 +208,14 @@
 
     <div class="air-actions">
       <button class="air-btn" type="submit" id="air-submit">좌석 검색</button>
-      <button class="air-btn air-btn--ghost" type="button" id="air-reset">조건 초기화</button>
-      <button class="air-btn air-btn--ghost" type="button" id="air-share">링크 복사</button>
+      <a class="air-btn air-btn--outline" id="air-open-calendar" href="/air/calendar/">달력으로 보기</a>
+      <div class="air-actions__sub">
+        <button type="button" id="air-more-toggle" aria-expanded="false" aria-controls="air-search-form">상세 조건<span id="air-more-picked"></span></button>
+        <button type="button" id="air-reset">조건 초기화</button>
+        <button type="button" id="air-share">링크 복사</button>
+      </div>
     </div>
   </form>
-
-  <p class="air-data-note" id="air-updated" aria-live="polite">
-    <span class="air-dot" aria-hidden="true"></span><!-- AIR-DATA-NOTE-START -->데이터 기준 <strong>2026년 12월 17일 10:09 KST</strong> 수집 스냅숏 · 2026년 12월~2027년 12월 13개월 · 아래 표는 인기 노선 요약입니다<!-- AIR-DATA-NOTE-END -->
-  </p>
 
   <section id="air-search-results" aria-labelledby="air-results-title" class="air-section">
     <div class="air-results-head">
@@ -239,6 +226,19 @@
     <div id="air-results"></div>
     <nav class="air-pagination" id="air-pagination" aria-label="검색 결과 페이지"></nav>
   </section>
+
+  <p class="air-data-note" id="air-updated" aria-live="polite">
+    <span class="air-dot" aria-hidden="true"></span><!-- AIR-DATA-NOTE-START -->데이터 기준 <strong>2026년 12월 17일 10:09 KST</strong> 수집 스냅숏 · 2026년 12월~2027년 12월 13개월 · 아래 표는 인기 노선 요약입니다<!-- AIR-DATA-NOTE-END -->
+  </p>
+
+  <div class="air-notice air-notice--slim" role="note">
+    <span class="air-notice__icon" aria-hidden="true">⚠</span>
+    <div>
+      <strong>예약 전 대한항공에서 최종 확인하세요.</strong>
+      <span class="queue-notice-copy">화면은 저장된 조회 결과입니다. 새 조회 요청은 순서대로 처리돼 바로 반영되지 않을 수 있어요. 처리된 결과는 <a href="/air/today/#queue-refresh">최근 12시간 조회 결과</a>에 모입니다.</span>
+      <button type="button" class="air-notice__popup" data-air-pop-open>이용 안내·요청 한도 보기</button>
+    </div>
+  </div>
 
 <style>
 /* 마일지도 메인 — 초기 HTML 인기 노선 요약 (scripts/generate_air_home_summary.py) */

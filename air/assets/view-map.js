@@ -180,7 +180,7 @@
       Air.el("div", { class: "air-map-card__title" }, [
         Air.el("h2", { id: "air-map-title", text: "노선 지도" }),
         Air.el("p", {
-          text: "인천·김포 출발 직항 노선 · 지도 선택 시 하단 달력 자동 연동"
+          text: "인천·김포 출발 직항 노선 · 지도에서 고르면 위 달력이 바뀝니다"
         })
       ]),
       toggle

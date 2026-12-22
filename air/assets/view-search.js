@@ -54,7 +54,10 @@
     trip: "one",
     outDate: "",
     inDate: "",
-    meta: null
+    meta: null,
+    dirty: false,      // 폼에서 바꿨지만 아직 검색하지 않은 조건이 있다
+    savedOnly: false,  // 저장된 결과만 본다. 새 조회 요청은 [좌석 검색]에서만 보낸다
+    loadFailed: false
   };
 
   let comboOrigin;
@@ -175,16 +178,46 @@
 
   function markDirty() {
     const btn = $("air-submit");
-    if (btn) btn.textContent = "좌석 검색 (변경 적용)";
+    if (btn) btn.textContent = "변경 조건으로 검색";
+    state.dirty = true;
+    syncQuick();
+  }
+
+  /* 달력 링크와 접힌 상세 조건 요약을 지금 고른 값에 맞춘다. */
+  function calendarHref() {
+    const query = new URLSearchParams();
+    for (const key of ["origin", "destination", "month", "cabin"]) if (state[key]) query.set(key, state[key]);
+    const scope = query.toString();
+    return `${Air.ROOT}calendar/${scope ? "?" + scope : ""}${state.origin && state.destination ? "#air-calendar-slot" : ""}`;
+  }
+
+  function syncQuick() {
+    $("air-open-calendar").setAttribute("href", calendarHref());
+
+    const picked = [
+      state.status ? $("air-status").selectedOptions[0]?.text : "",
+      state.sort !== "date-asc" ? $("air-sort").selectedOptions[0]?.text : "",
+      state.outDate ? Air.fmtDate(state.outDate) : "",
+      state.trip === "round" && state.inDate ? Air.fmtDate(state.inDate) : ""
+    ].filter(Boolean);
+    $("air-more-picked").textContent = picked.length ? ` · ${picked.join(" · ")}` : "";
+  }
+
+  function showMore(open) {
+    $("air-search-form").classList.toggle("is-more", open);
+    $("air-more-toggle").setAttribute("aria-expanded", String(open));
   }
 
   function clearDirty() {
     const btn = $("air-submit");
     if (btn) btn.textContent = "좌석 검색";
+    state.dirty = false;
+    syncQuick();
   }
 
   function commit(userSearch = false) {
     clearDirty();
+    state.savedOnly = false;
     apply(true);
     renderRoundTrip();
     renderResults({ userSearch });
@@ -437,10 +470,7 @@
     try {
       payload = await Air.data({ month: state.month });
     } catch (error) {
-      results.replaceChildren(Air.emptyState(
-        "데이터를 불러오지 못했습니다",
-        "잠시 후 다시 시도해 주세요. 계속되면 새로고침 후 이용안내를 확인해 주세요."
-      ));
+      results.replaceChildren(Air.loadFailedState());
       summary.textContent = "";
       return;
     }
@@ -477,8 +507,18 @@
 
     /* 이 노선-월을 최근 12시간 안에 확인하지 않았으면 조용히 재조회를 요청하고 상태를 보여 준다. */
     const scope = refreshScope(payload.rows);
+    const tabs = Air.directionTabs({
+      origin: state.origin, destination: state.destination, month: state.month, cabin: state.cabin, rows: payload.rows,
+      onSelect: async (origin, destination) => {
+        state.savedOnly = true;
+        await setRoute(origin, destination);
+        results.querySelector('.air-dir [aria-pressed="true"]')?.focus({ preventScroll: true });
+      }
+    });
+
     const refresh = scope
-      ? Air.refreshBar({ origin: scope.origin, destination: scope.destination,
+      ? Air.refreshBar({ auto: !state.savedOnly,
+          idleNote: state.savedOnly ? "저장된 결과입니다. ‘좌석 검색’을 누르면 최신 확인을 요청합니다" : "", origin: scope.origin, destination: scope.destination,
           month: scope.month, rows: payload.rows,
           onRequestedComplete: userSearch ? (completed, requestedAt) =>
             rememberFreshResult(completed, requestedAt, payload.rows, search) : null })
@@ -515,12 +555,15 @@
       const unknownOnly = !pairMissing && !dateFilter && state.status !== "unknown" &&
         scopeRows.length > 0 && scopeRows.every(row => row.status === "unknown");
 
-      const box = Air.el("div", { class: "air-stack" });
+      /* 고른 날짜가 모두 미조회면 '좌석 없음'이라고 말하지 않는다. */
+      const dateUnknown = dateNoSeat && dateRows.every(row => row.status === "unknown");
+      const box = Air.el("div", { class: "air-stack" }, [tabs]);
 
       if (refresh) box.append(refresh);
 
       box.append(Air.emptyState(
         pairMissing ? "이 노선의 좌석 데이터는 아직 수집되지 않았습니다" :
+          dateUnknown ? "이 날짜는 미조회입니다" :
           dateNoSeat ? "예약 가능한 좌석 없음" :
           state.status === "new" ? "확인된 신규 좌석이 없습니다" :
           state.status === "unknown" ? "미조회 기록이 없습니다" :
@@ -531,6 +574,8 @@
           "조건에 맞는 기록이 없습니다",
         pairMissing
           ? "좌석 유무는 데이터가 수집된 뒤 표시됩니다. 좌석이 없다는 뜻이 아니며, 공제 마일은 아래 공식 공제표로 확인할 수 있습니다."
+          : dateUnknown
+            ? "아직 좌석 상태가 확인되지 않았습니다. 좌석 없음과는 다릅니다. 달력에서 다른 날짜를 보거나 대한항공에서 확인해 주세요."
           : dateNoSeat
             ? "선택한 날짜는 조회 결과 예약 가능한 보너스 좌석이 없습니다. 좌석 유무는 대한항공 공개 표식(기준 시각) 기준이며 실시간과 다를 수 있습니다."
           : state.status === "unknown"
@@ -538,13 +583,18 @@
             : unknownOnly
               ? "이 조건은 아직 확인된 좌석 기록이 없습니다. 다른 등급(예: 프레스티지)이나 기간을 선택해 주세요."
               : monthNoSeat
-                ? "이 조건의 탑승월 전체에 예약 가능한 보너스 좌석이 없습니다. 좌석 상태에서 '좌석 없음'을 고르면 조회된 날짜를 볼 수 있습니다."
-                : "필터를 바꾸거나 조건 초기화를 눌러 다시 검색해 주세요."
+                ? "조회된 날짜에는 보너스 좌석 표시가 없었습니다. 달력에서 좌석이 있는 달을 확인해 보세요."
+                : "필터를 바꾸거나 조건 초기화를 눌러 다시 검색해 주세요.",
+        [
+          Air.el("a", { class: "air-btn air-btn--sm", href: calendarHref(), text: "달력에서 다른 달 보기" }),
+          Air.el("a", { class: "air-btn air-btn--ghost air-btn--sm", href: Air.KE_AWARD_URL,
+            target: "_blank", rel: "noopener noreferrer", text: "대한항공 공식 조회 ↗" })
+        ]
       ));
 
       if (pairMissing || dateNoSeat) {
         box.append(chartPanel(state.origin, state.destination, dateFilter,
-          dateNoSeat && dateRows.length ? "no-seat" : "uncollected"));
+          dateNoSeat && !dateUnknown && dateRows.length ? "no-seat" : "uncollected"));
       }
 
       results.replaceChildren(box);
@@ -553,6 +603,7 @@
     }
 
     results.replaceChildren(
+      tabs,
       ...(refresh ? [refresh] : []),
       Air.el("div", { class: "air-result-grid" }, pageRows.map(row =>
         card(row, location.search === search && isFreshResultCard(row, marker))))
@@ -635,7 +686,8 @@
     if (availableRow) {
       wrapper.append(Air.el("div", { class: "round-leg__seat" }, [
         Air.el("span", { class: "air-field__label", text: "좌석" }),
-        Air.statusBadge(availableRow, state.meta)
+        Air.statusBadge(availableRow, state.meta),
+        availableRow.collectedAt ? Air.el("small", { class: "air-inline-note", text: `${Air.fmtDateTime(availableRow.collectedAt)} 조회` }) : null
       ]));
     } else {
       const hasRoute = rows.some(row => row.origin === origin && row.destination === destination);
@@ -643,12 +695,14 @@
       // 지정한 날짜에 예약 가능한 좌석이 0건이면 '예약 가능한 좌석 없음'으로 표기한다.
       wrapper.append(Air.el("div", { class: "round-leg__seat" }, [
         Air.el("span", { class: "air-field__label", text: "좌석" }),
-        Air.el("span", { class: "badge badge--idle", text: hasRoute ? "예약 가능한 좌석 없음" : "귀국편 미수집" }),
-        Air.el("small", { class: "air-inline-note", text: !hasRoute
+        Air.el("span", { class: "badge badge--idle", text: state.loadFailed ? "불러오기 실패" : checkedRow ? "예약 가능한 좌석 없음" : "미조회" }),
+        Air.el("small", { class: "air-inline-note", text: state.loadFailed
+          ? "좌석 데이터를 불러오지 못했습니다. 좌석 없음이 아닙니다. 공제 마일은 공식 공제표 기준입니다."
+          : !hasRoute
           ? "이 방향 좌석 데이터는 아직 수집되지 않았습니다. 공제 마일은 공식 공제표 기준입니다."
           : checkedRow
             ? "선택한 날짜는 조회 결과 예약 가능한 보너스 좌석이 없습니다."
-            : "선택한 날짜의 좌석 기록이 없어 확인된 좌석이 없습니다." })
+            : "선택한 날짜는 아직 조회되지 않았습니다. 좌석 없음과는 다릅니다." })
       ]));
     }
 
@@ -698,8 +752,10 @@
     try {
       const payload = await Air.data({});
       rows = payload.rows;
+      state.loadFailed = false;
     } catch {
       rows = [];
+      state.loadFailed = true;
     }
 
     if (state.trip !== "round") return;
@@ -817,8 +873,16 @@
       ])
     ]);
 
+    /* 달을 고른 경우에만 그 노선·월의 조회 시각을 적는다(기간 전체는 달마다 다르다). */
+    if (state.month && scoped.length) {
+      const checked = Air.refreshFreshness(rows, origin, destination, state.month).collectedAt;
+      if (checked) box.append(Air.el("p", { class: "air-inline-note", text: `조회 ${Air.fmtDateTime(checked)} (${Air.fmtAge(checked)})` }));
+    }
+
     if (!list.length) {
-      box.append(Air.el("p", { class: "air-inline-note", text: scoped.length
+      box.append(Air.el("p", { class: "air-inline-note", text: state.loadFailed
+        ? "좌석 데이터를 불러오지 못했습니다. 좌석 없음이 아닙니다. 새로고침해 주세요."
+        : scoped.length
         ? "예약 가능한 좌석 없음 — 이 기간에 예약 가능한 보너스 좌석이 없습니다."
         : isOut
           ? "이 노선·등급의 좌석 기록이 아직 없습니다(미수집)."
@@ -926,6 +990,19 @@
 
   /* ------------------------------------------------------------- 이벤트 */
 
+  /** 월·등급·날짜는 그대로 두고 노선만 바꿔 다시 그린다. */
+  function setRoute(origin, destination) {
+    state.origin = origin;
+    state.destination = destination;
+    state.page = 1;
+    if (comboOrigin) comboOrigin.setValue(origin);
+    if (comboDestination) comboDestination.setValue(destination);
+    clearDirty();
+    apply(true);
+    renderRoundTrip();
+    return renderResults();
+  }
+
   function bind() {
     $("air-month").addEventListener("change", event => {
       state.month = event.target.value;
@@ -967,12 +1044,8 @@
         return;
       }
 
-      state.origin = destination;
-      state.destination = origin;
-      state.page = 1;
-
-      if (comboOrigin) comboOrigin.setValue(state.origin);
-      if (comboDestination) comboDestination.setValue(state.destination);
+      state.savedOnly = false;
+      setRoute(destination, origin);
 
       const button = $("air-swap");
       button.classList.toggle("is-swapped");
@@ -980,10 +1053,16 @@
         const live = $("air-swap-live");
         if (live) live.textContent = `${state.origin || "출발"} → ${state.destination || "도착"}`;
       }
+    });
 
-      apply(true);
-      renderResults();
-      renderRoundTrip();
+    $("air-more-toggle").addEventListener("click", () =>
+      showMore($("air-more-toggle").getAttribute("aria-expanded") !== "true"));
+
+    /* 검색을 누르지 않고 달력으로 가도, 뒤로 돌아왔을 때 고른 조건이 남아 있게 한다. */
+    $("air-open-calendar").addEventListener("click", () => {
+      if (!state.dirty) return;
+      apply(false);
+      history.replaceState({ airSavedOnly: true }, "", location.href);
     });
 
     $("air-reset").addEventListener("click", () => {
@@ -1038,6 +1117,7 @@
       if (inField) inField.hidden = false;
       $("air-trip-one").setAttribute("aria-pressed", "false");
       $("air-trip-round").setAttribute("aria-pressed", "true");
+      showMore(true);
       markDirty();
     });
 
@@ -1063,7 +1143,9 @@
 
     Air.onPopState(() => {
       readStateFromUrl();
+      state.savedOnly = history.state?.airSavedOnly === true;
       syncControls();
+      clearDirty();
       renderResults();
       renderRoundTrip();
     });
@@ -1088,16 +1170,14 @@
     Air.mountChrome();
 
     readStateFromUrl();
+    state.savedOnly = history.state?.airSavedOnly === true;
 
     cabinSegment();
 
     try {
       await readMeta();
     } catch (error) {
-      $("air-results").replaceChildren(Air.emptyState(
-        "데이터 목록을 불러오지 못했습니다",
-        "데이터 목록(index.json)을 읽을 수 없습니다. 잠시 후 새로고침해 주세요."
-      ));
+      $("air-results").replaceChildren(Air.loadFailedState());
       bind();
       return;
     }
@@ -1109,6 +1189,8 @@
     $("air-sort").value = state.sort;
 
     bind();
+    showMore(state.trip === "round" || Boolean(state.status || state.outDate));
+    syncQuick();
 
     try {
       await loadAirports();

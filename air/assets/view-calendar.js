@@ -15,6 +15,7 @@
     previewMonth: "",
     selectedDate: "",
     savedScope: "",
+    savedOnly: false,
     rows: [],
     meta: null,
     mounted: false,
@@ -39,9 +40,7 @@
     const todayMonth = Air.todayKst().slice(0, 7);
     state.month = /^\d{4}-\d{2}$/.test(monthParam) && monthParam >= todayMonth ? monthParam : "";
     state.selectedDate = "";
-    if (location.hash === "#air-calendar-slot" && state.origin && state.destination && state.month) {
-      state.savedScope = scopeKey(state.month);
-    }
+    state.savedOnly = location.hash === "#air-calendar-slot" && Boolean(state.origin && state.destination);
   }
 
   function syncUrl() {
@@ -112,10 +111,9 @@
     });
 
     const swap = Air.el("button", {
-      type: "button",
-      class: "air-btn air-btn--ghost air-btn--sm",
-      text: "⇄ 방향 바꾸기"
-    });
+      type: "button", class: "air-swap", id: "air-cal-swap",
+      "aria-label": "출발 공항과 도착 공항 바꾸기", title: "출발·도착 공항 바꾸기"
+    }, [Air.el("span", { "aria-hidden": "true", text: "⇄" })]);
 
     swap.addEventListener("click", () => {
       const origin = state.origin;
@@ -128,9 +126,9 @@
       render();
     });
 
-    return Air.el("div", { class: "air-panel", style: "margin-bottom:16px" }, [
-      Air.el("div", { class: "air-filters", style: "grid-template-columns:repeat(auto-fit,minmax(190px,1fr))" }, [
-        Air.el("div", { class: "air-field" }, [
+    return Air.el("div", { class: "air-panel air-panel--quick", style: "margin-bottom:12px" }, [
+      Air.el("div", { class: "air-filters air-quick air-quick--calendar" }, [
+        Air.el("div", { class: "air-field air-field--origin" }, [
           Air.el("label", { for: "air-cal-origin-input", text: "출발 공항" }),
           Air.el("div", { class: "air-combo", id: "air-cal-origin-combo" }, [
             Air.el("input", {
@@ -139,7 +137,8 @@
             })
           ])
         ]),
-        Air.el("div", { class: "air-field" }, [
+        Air.el("div", { class: "air-field air-field--swap" }, [swap]),
+        Air.el("div", { class: "air-field air-field--destination" }, [
           Air.el("label", { for: "air-cal-destination-input", text: "도착 공항" }),
           Air.el("div", { class: "air-combo", id: "air-cal-destination-combo" }, [
             Air.el("input", {
@@ -148,22 +147,22 @@
             })
           ])
         ]),
-        Air.el("div", { class: "air-field" }, [
-          Air.el("label", { for: "air-cal-cabin", text: "좌석 등급" }),
-          cabinSelect
-        ]),
-        Air.el("div", { class: "air-field" }, [
+        Air.el("div", { class: "air-field air-field--month" }, [
           Air.el("label", { for: "air-cal-month", text: "출발월" }),
           monthSelect
+        ]),
+        Air.el("div", { class: "air-field air-field--cabin" }, [
+          Air.el("label", { for: "air-cal-cabin", text: "좌석 등급" }),
+          cabinSelect
         ])
       ]),
-      Air.el("div", { class: "air-actions" }, [submitBtn, swap])
+      Air.el("div", { class: "air-actions" }, [submitBtn])
     ]);
   }
 
   function markDirty() {
     const btn = $("air-cal-submit");
-    if (btn) btn.textContent = "달력 조회 (변경 적용)";
+    if (btn) btn.textContent = "변경 조건으로 달력 조회";
   }
 
   function clearDirty() {
@@ -174,7 +173,7 @@
   function mountControls() {
     const root = $("air-calendar-view");
 
-    root.append(controls());
+    root.replaceChildren(controls());
 
     comboOrigin = Air.airportCombo($("air-cal-origin-combo"), {
       value: state.origin,
@@ -222,8 +221,66 @@
         if (comboOrigin) comboOrigin.setValue(state.origin);
         if (comboDestination) comboDestination.setValue(state.destination);
         render();
+        scrollToSlot();
       }
     });
+  }
+
+  function scrollToSlot() {
+    const headerHeight = document.querySelector(".air-header")?.getBoundingClientRect().height || 0;
+    slot.style.scrollMarginTop = `${Math.ceil(headerHeight) + 12}px`;
+    slot.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+
+  /* 저장된 데이터를 훑어보는 이동. 새 조회 요청은 [달력 조회]를 눌렀을 때만 보낸다. */
+  function browse({ origin = state.origin, destination = state.destination, month }) {
+    state.origin = origin;
+    state.destination = destination;
+    state.month = month;
+    state.previewMonth = "";
+    state.selectedDate = "";
+    state.savedOnly = true;
+    comboOrigin.setValue(origin);
+    comboDestination.setValue(destination);
+    clearDirty();
+    render();
+  }
+
+  /* 어느 달에 좌석이 있는지 한눈에. 0일은 '없음', 조회 기록이 없으면 '미조회'로 구분한다. */
+  function monthStrip(current) {
+    const buttons = collectedMonths().map(month => {
+      const days = Air.seatDays(state.rows, { origin: state.origin, destination: state.destination, month, cabin: state.cabin });
+      const text = !days.known ? "미조회" : days.available ? `${days.available}일` : "없음";
+      const button = Air.el("button", {
+        type: "button",
+        class: !days.known ? "is-unknown" : days.available ? "is-open" : "is-none",
+        "aria-pressed": String(month === current),
+        "aria-label": `${Air.fmtMonth(month)}, ${days.available ? "좌석 있는 날 " + text : days.known ? "좌석 없음" : text}`,
+        dataset: { focusKey: `month:${month}` }
+      }, [
+        Air.el("b", { text: `${month.slice(2, 4)}.${Number(month.slice(5))}` }),
+        Air.el("span", { text })
+      ]);
+      button.addEventListener("click", () => browse({ month }));
+      return button;
+    });
+
+    return Air.el("div", { class: "calendar-months", role: "group", "aria-label": "월별 좌석 있는 날짜 수" }, buttons);
+  }
+
+  function searchHref(month) {
+    const query = new URLSearchParams({ origin: state.origin, destination: state.destination, month });
+    if (state.cabin) query.set("cabin", state.cabin);
+    return `${Air.ROOT}?${query}`;
+  }
+
+  function unknownMonth(month) {
+    return Air.emptyState(`${Air.fmtMonth(month)}은 미조회입니다`,
+      "선택한 등급으로 확인된 기록이 없습니다. 좌석 없음과는 다릅니다. 다른 달·등급을 고르거나 검색 화면에서 새 조회를 요청해 주세요.", [
+        Air.el("a", { class: "air-btn air-btn--sm", href: searchHref(month), text: "검색 화면에서 조회 요청" }),
+        Air.el("a", { class: "air-btn air-btn--ghost air-btn--sm", href: Air.KE_AWARD_URL,
+          target: "_blank", rel: "noopener noreferrer", text: "대한항공 공식 조회 ↗" })
+      ]);
   }
 
   function calendar() {
@@ -238,24 +295,33 @@
     const todayMonth = Air.todayKst().slice(0, 7);
     const month = state.month || (months.includes(state.previewMonth) ? state.previewMonth : "") || months.find(m => m >= todayMonth);
 
+    const tabs = Air.directionTabs({
+      origin: state.origin, destination: state.destination, month, cabin: state.cabin, rows: state.rows,
+      onSelect: (origin, destination) => browse({ origin, destination, month: state.month || month })
+    });
+
     if (!month) {
-      return Air.emptyState("달력으로 표시할 기록이 없습니다", "잠시 후 새로고침해 주세요.");
+      return Air.el("div", null, [tabs, Air.emptyState("달력으로 표시할 기록이 없습니다",
+        "이 노선은 선택한 등급으로 조회된 달이 없습니다. 좌석 없음과는 다릅니다. 등급이나 노선을 바꿔 보세요.")]);
     }
+
+    /* 결과 가까이에서 온 화면(링크·월 띠·방향 탭)은 저장된 결과만 보여 준다. */
+    if (state.savedOnly) state.savedScope = scopeKey(month);
+    state.savedOnly = false;
 
     // 전체 기간 선택은 유지하고 실제 달력은 한 달만 표시한다.
     state.previewMonth = month;
 
     // 선택한 등급에 확인된 기록이 하나도 없으면(예: 일등석 F가 전부 미조회) 달력 대신 안내를 낸다.
     if (!filteredRows().some(row => row.month === month)) {
-      return Air.emptyState("확인된 좌석 기록이 없습니다",
-        "이 등급은 공개 달력에 확인된 좌석 기록이 없습니다. 등급을 프레스티지(P)로 바꾸거나 다른 달을 선택해 주세요.");
+      return Air.el("div", null, [tabs, monthStrip(month), unknownMonth(month)]);
     }
 
     const [year, monthNumber] = month.split("-").map(Number);
     const index = months.indexOf(month);
 
-    const prev = Air.el("button", { type: "button", "aria-label": "이전 달", text: "‹" });
-    const next = Air.el("button", { type: "button", "aria-label": "다음 달", text: "›" });
+    const prev = Air.el("button", { type: "button", "aria-label": "이전 달", dataset: { focusKey: "nav:prev" }, text: "‹" });
+    const next = Air.el("button", { type: "button", "aria-label": "다음 달", dataset: { focusKey: "nav:next" }, text: "›" });
 
     prev.disabled = index <= 0;
     next.disabled = index >= months.length - 1 || index < 0;
@@ -276,27 +342,27 @@
       Air.el("div", null, [
         Air.el("h2", { text: `${year}년 ${monthNumber}월` }),
         Air.el("p", { class: "air-results-summary", text:
-          `${Air.airportShort(state.origin)} ${state.origin} → ${Air.airportShort(state.destination)} ${state.destination}` })
+          `${Air.airportShort(state.origin)} ${state.origin} → ${Air.airportShort(state.destination)} ${state.destination} · ${state.cabin ? Air.CABIN_BY_KEY.get(state.cabin)?.name || "" : "전체 등급"}` })
       ]),
-      Air.el("div", { class: "calendar-nav" }, [
-        prev,
-        Air.el("strong", { text: `${months.length}개 조회 월` }),
-        next
-      ])
+      Air.el("div", { class: "calendar-nav" }, [prev, next])
     ]);
 
     const monthRows = filteredRows().filter(row => row.month === month);
     const options = {
-      month, rows: monthRows, origin: state.origin, meta: state.meta, selectedDate: state.selectedDate,
+      month, rows: monthRows, origin: state.origin, destination: state.destination, meta: state.meta, selectedDate: state.selectedDate,
       onSelect(date) {
         state.selectedDate = date;
         renderCalendarOnly();
+        if (date) slot.querySelector(".air-card")?.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
     };
 
     return Air.el("div", null, [
+      tabs,
+      monthStrip(month),
       Air.refreshBar({ origin: state.origin, destination: state.destination,
-        month, rows: state.rows, auto: scopeKey(month) !== state.savedScope }) || null,
+        month, rows: state.rows, auto: scopeKey(month) !== state.savedScope,
+        idleNote: scopeKey(month) === state.savedScope ? "저장된 결과입니다. ‘달력 조회’를 누르면 최신 확인을 요청합니다" : "" }) || null,
       head,
       Air.monthCalendar.grid(options),
       state.selectedDate ? Air.monthCalendar.detail(state.selectedDate, monthRows, options) :
@@ -304,11 +370,15 @@
     ]);
   }
 
+  function collectedMonths() {
+    const todayMonth = Air.todayKst().slice(0, 7);
+    return [...new Set(state.rows.map(row => row.month).filter(m => m >= todayMonth))].sort();
+  }
+
   function syncMonthSelect() {
     if (!monthSelect) return;
-    const todayMonth = Air.todayKst().slice(0, 7);
     // 지도는 모든 출국편을 비교하므로 월 선택지도 전체 수집 월을 제공한다.
-    const months = [...new Set(state.rows.map(row => row.month).filter(m => m >= todayMonth))].sort();
+    const months = collectedMonths();
     monthSelect.replaceChildren(new Option("전체 기간", ""));
     monthSelect.disabled = false;
     for (const m of months) {
@@ -324,11 +394,14 @@
   function renderCalendarOnly() {
     if (!slot) return;
     const y = window.scrollY;
+    const focusKey = slot.contains(document.activeElement) ? document.activeElement.dataset.focusKey : "";
     slot.replaceChildren(calendar());
     syncMonthSelect();
     syncUrl();
     if (state.mapPanel) state.mapPanel.refresh();
     window.scrollTo({ top: y });
+    /* 달력을 다시 그려도 키보드 위치를 잃지 않는다. */
+    if (focusKey) slot.querySelector(`[data-focus-key="${focusKey}"]`)?.focus({ preventScroll: true });
   }
 
   function render() {
@@ -339,6 +412,7 @@
   async function init() {
     Air.mountChrome();
     readUrl();
+    $("air-calendar-view").replaceChildren(Air.el("p", { class: "air-loading", role: "status", text: "저장된 좌석 달력을 불러오는 중" }));
 
     try {
       const payload = await Air.data({});
@@ -353,10 +427,7 @@
       }
       if (live.size && Air.award && Air.award.setLiveRoutes) Air.award.setLiveRoutes([...live]);
     } catch (error) {
-      $("air-calendar-view").replaceChildren(Air.emptyState(
-        "좌석 데이터를 불러오지 못했습니다",
-        "잠시 후 새로고침해 주세요."
-      ));
+      $("air-calendar-view").replaceChildren(Air.loadFailedState());
       return;
     }
 
@@ -371,13 +442,7 @@
     mountMap();
     render();
 
-    if (state.savedScope) {
-      requestAnimationFrame(() => {
-        const headerHeight = document.querySelector(".air-header")?.getBoundingClientRect().height || 0;
-        slot.style.scrollMarginTop = `${Math.ceil(headerHeight) + 12}px`;
-        slot.scrollIntoView({ block: "start", behavior: "instant" });
-      });
-    }
+    if (state.savedScope) requestAnimationFrame(scrollToSlot);
   }
 
   if (document.readyState === "loading") {
