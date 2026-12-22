@@ -185,7 +185,7 @@
   const dtf = new Intl.DateTimeFormat("ko-KR", {
     timeZone: "Asia/Seoul",
     year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", hour12: false
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
   });
 
   function fmtDateTime(iso) {
@@ -1228,7 +1228,15 @@
     if (push) history.pushState(null, "", url);
     else history.replaceState(null, "", url);
 
+    syncNavLinks();
     renderHeaderUpdated();
+  }
+
+  /* 상단 메뉴 링크는 처음 만든 뒤에도 지금 고른 노선·월·등급을 따라가야 한다. */
+  function syncNavLinks() {
+    document.querySelectorAll?.(".air-nav a").forEach((link, index) => {
+      if (NAV[index]) link.setAttribute("href", viewLink(NAV[index].href));
+    });
   }
 
   /**
@@ -1280,13 +1288,15 @@
 
       target.append(
         el("span", {
-          class: `air-dot ${stale ? "air-dot--stale" : "air-dot--fresh"}`,
+          class: `air-dot${stale ? " air-dot--stale" : ""}`,
           "aria-hidden": "true"
         }),
+        /* 전체 파일을 만든 시각일 뿐이다. 노선별 조회 시각으로 읽히지 않게 구분해 적는다. */
         el("span", null, [
-          "마지막 데이터 생성 ",
+          "전체 데이터 파일 생성 ",
           el("strong", { text: meta.generatedLabel || "미확인" }),
-          stale ? " · 오래된 데이터" : ""
+          stale ? " · 오래된 데이터" : "",
+          " · 노선마다 실제 조회 시각은 다릅니다"
         ])
       );
     } catch {
@@ -1838,11 +1848,65 @@
     ]);
   }
 
-  function emptyState(title, description) {
+  function emptyState(title, description, actions) {
     return el("div", { class: "air-empty" }, [
       el("strong", { text: title }),
-      description ? el("p", { text: description }) : null
+      description ? el("p", { text: description }) : null,
+      actions ? el("div", { class: "air-empty__actions" }, actions) : null
     ]);
+  }
+
+  /** 파일을 읽지 못했을 때 — '좌석 없음'과 섞이지 않게 실패라고 적고 다시 시도할 길을 준다. */
+  function loadFailedState() {
+    const retry = el("button", { type: "button", class: "air-btn air-btn--sm", text: "다시 불러오기" });
+    retry.addEventListener("click", () => location.reload());
+    return emptyState("좌석 데이터를 불러오지 못했습니다",
+      "불러오기에 실패한 것이며 좌석이 없다는 뜻이 아닙니다. 잠시 후 다시 시도하거나 대한항공에서 확인해 주세요.", [
+        retry,
+        el("a", { class: "air-btn air-btn--ghost air-btn--sm", href: KE_AWARD_URL,
+          target: "_blank", rel: "noopener noreferrer", text: "대한항공 공식 조회 ↗" })
+      ]);
+  }
+
+  /* ----------------------------------------- 저장된 행으로만 만드는 탐색 도구 */
+
+  /** 노선·월·등급의 날짜 수. known 이 0이면 '좌석 없음'이 아니라 '미조회'다. */
+  function seatDays(rows, { origin, destination, month, cabin }) {
+    const known = new Set();
+    const available = new Set();
+    for (const row of rows || []) {
+      if (row.origin !== origin || row.destination !== destination || row.status === "unknown") continue;
+      if ((month && row.month !== month) || (cabin && row.cabinKey !== cabin)) continue;
+      known.add(row.date);
+      if (row.status === "available") available.add(row.date);
+    }
+    return { known: known.size, available: available.size };
+  }
+
+  function seatDaysText({ known, available }) {
+    if (!known) return "미조회";
+    return available ? `좌석 ${available}일` : "좌석 없음";
+  }
+
+  /** 가는 편·오는 편 전환. 한국 출발을 항상 '가는 편'에 두어 눌러도 자리가 바뀌지 않는다. */
+  function directionTabs({ origin, destination, month, cabin, rows, onSelect }) {
+    const korea = code => code === "ICN" || code === "GMP";
+    const reversed = korea(destination) && !korea(origin);
+    const legs = reversed ? [[destination, origin], [origin, destination]] : [[origin, destination], [destination, origin]];
+
+    return el("div", { class: "air-dir", role: "group", "aria-label": "가는 편·오는 편 전환" },
+      legs.map(([from, to], index) => {
+        const current = from === origin;
+        const button = el("button", {
+          type: "button", "aria-pressed": String(current), dataset: { focusKey: `dir:${index}` }
+        }, [
+          el("b", { text: index ? "오는 편" : "가는 편" }),
+          el("span", { text: `${from} → ${to}` }),
+          el("small", { text: seatDaysText(seatDays(rows, { origin: from, destination: to, month, cabin })) })
+        ]);
+        button.addEventListener("click", () => { if (!current) onSelect(from, to); });
+        return button;
+      }));
   }
 
   /* 두 화면 공통: 노선·월 전체 자동 갱신 — 최근 12시간 안에 확인하지 않은 범위만 요청. 수동 요청 버튼 없음. */
@@ -1942,20 +2006,27 @@
     function paint() {
       const info = refreshFreshness(options.rows, scope.origin, scope.destination, scope.month);
       const saved = refreshMemory.get(key) || {};
-      const stamp = info.collectedAt ? `마지막 확인: ${fmtDateTime(info.collectedAt)} · ${fmtAge(info.collectedAt)}` : "아직 확인한 좌석 정보가 없습니다";
-      let state = "stale"; let message;
-      if (info.fresh) { state = "fresh"; message = "12시간 내 조회 완료"; }
-      else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
-      else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "최신 좌석 확인 중"; }
-      else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "조회 요청이 접수됐어요. 다른 요청도 순차적으로 처리하고 있어 조회까지 시간이 걸릴 수 있어요."; }
+      /* 첫 줄은 '지금 보이는 결과가 언제 것인지', 둘째 줄은 '새 조회가 어떻게 됐는지'만 말한다. */
+      const known = seatDays(options.rows, scope).known > 0;
+      const stamp = known && info.collectedAt
+        ? `${info.fresh ? "최근 조회 결과" : "이전 조회 결과"} · ${fmtDateTime(info.collectedAt)} (${fmtAge(info.collectedAt)})`
+        : info.collectedAt
+          ? `미조회 · 좌석 상태가 확인되지 않았습니다 (${fmtDateTime(info.collectedAt)} 시도)`
+          : "미조회 · 아직 확인한 좌석 정보가 없습니다";
+      const kept = known ? "이전 조회 정보를 표시합니다" : "표시할 조회 기록이 없습니다";
+      let state = known ? "stale" : "missing"; let message;
+      if (info.fresh) { state = known ? "fresh" : "missing"; message = "12시간 내 조회 완료"; }
+      else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = `갱신 보류 · 자동 갱신이 지연되어 ${kept}`; }
+      else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "갱신 중 · 최신 좌석 확인 중"; }
+      else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "갱신 대기 · 조회 요청이 접수됐어요. 순서대로 처리해 시간이 걸릴 수 있어요."; }
       else if (saved.status === "done") { state = "done"; message = "월 전체 최신 좌석 확인이 완료되었습니다"; }
       else if (refreshRateLimitedUntil()) { state = "limited"; message = refreshRateLimitedMessage(refreshRateLimitedUntil()); }
       else if (saved.status === "rate_limited") { state = "limited"; message = "잠시 후 다시 요청해 주세요 (10분 2건 · 하루 10건 제한)"; }
-      else if (["failed", "failed_cooldown", "error", "daily_limit_reached", "rate_limited"].includes(saved.status)) { state = "failed"; message = "자동 갱신이 지연되어 이전 조회 정보를 표시합니다"; }
-      else if (saved.status === "submitting") { state = "processing"; message = "최신 좌석 확인을 자동 요청하고 있습니다"; }
-      else message = "조회 시 12시간 지난 노선만 자동 갱신";
+      else if (["failed", "failed_cooldown", "error", "daily_limit_reached"].includes(saved.status)) { state = "failed"; message = `갱신 실패 · 새로 확인하지 못해 ${kept}. 좌석이 없다는 뜻이 아닙니다.`; }
+      else if (saved.status === "submitting") { state = "processing"; message = "최신 좌석 확인을 요청하고 있습니다"; }
+      else message = options.idleNote || "조회 시 12시간 지난 노선만 자동 갱신";
       bar.dataset.state = state; dot.dataset.state = state;
-      text.textContent = `${stamp} · ${message}`;
+      text.textContent = `${stamp}\n${airportShort(scope.origin)} → ${airportShort(scope.destination)} ${fmtMonth(scope.month)} · ${message}`;
     }
     function remember(payload) {
       if (!payload || payload.ok !== true) throw new Error("REFRESH_FAILED");
@@ -2026,7 +2097,8 @@
     CABINS, CABIN_BY_KEY, CABIN_BY_LETTER, NAV, REGION_LABEL,
     el, fmtMiles, fmtDate, fmtMonth, fmtDateTime, fmtAge, hoursSince, todayKst,
     getManifest, loadRows, data, allData, savedMonth, manifestMeta, isStaleRow, safePath,
-    priceOf, payableMiles, statusBadge, cabinChip, priceNode, emptyState,
+    priceOf, payableMiles, statusBadge, cabinChip, priceNode, emptyState, loadFailedState,
+    seatDays, seatDaysText, directionTabs,
     seasonBadge, milesText, hotpickBadge, hotpickNote,
     airports, routeCatalog, airportLabel, airportShort, searchText, airport, routeHref, routeHead,
     params, param, setParams, viewLink, onPopState,

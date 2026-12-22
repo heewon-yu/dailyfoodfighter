@@ -27,6 +27,9 @@
       grid.append(Air.el("div", { class: "calendar-day is-blank", "aria-hidden": "true" }));
     }
 
+    /* 달 전체가 오래됐으면 위 조회 시각으로 충분하다. 최근·이전 결과가 섞인 달만 칸을 구분한다. */
+    const isStale = row => Boolean(meta && Air.isStaleRow(row, meta.generatedAt));
+    const mixedAge = monthRows.some(isStale) && !monthRows.every(isStale);
     const today = Air.todayKst();
     const seasonOrigin = origin || "ICN";
     const cabins = cabinKey ? Air.CABINS.filter(cabin => cabin.key === cabinKey) : Air.CABINS;
@@ -42,9 +45,7 @@
       );
 
       const hasNew = dayRows.some(row => row.isNew);
-      const stale = meta && dayRows.length &&
-        dayRows.every(row => row.status === "unavailable") &&
-        dayRows.some(row => Air.isStaleRow(row, meta.generatedAt));
+      const stale = dayRows.some(isStale);
 
       const cell = Air.el("button", {
         type: "button",
@@ -53,9 +54,10 @@
           `is-${status}`,
           season.peak ? "is-peak" : "",
           date === today ? "is-today" : "",
-          stale ? "is-stale" : ""
+          stale && mixedAge ? "is-stale" : ""
         ].filter(Boolean).join(" "),
         role: "gridcell",
+        dataset: { focusKey: `day:${date}` },
         "aria-pressed": String(selectedDate === date)
       });
 
@@ -76,16 +78,14 @@
 
       cell.append(Air.el("span", {
         class: "calendar-day__state",
-        text: status === "available" ? `${availableCabins.length}개 등급` :
-          status === "nodata" ? "" :
-          stale ? "없음·오래됨" : "없음"
+        text: status === "available" ? "있음" : status === "nodata" ? "" : "없음"
       }));
 
       if (season.peak) cell.append(Air.el("span", { class: "calendar-day__peak", text: "성수기" }));
 
       cell.setAttribute("aria-label",
         `${date} ${season.peak ? "성수기 " : "평수기 "}${status === "available" ? availableCabins.map(cabin => cabin.name).join(", ") + " 좌석 표시" :
-          status === "nodata" ? "좌석 정보 없음" : "좌석 표시 없음"}`);
+          status === "nodata" ? "미조회" : "좌석 없음"}${stale ? ", 이전 조회 결과" : ""}`);
 
       cell.addEventListener("click", () => {
         onSelect(selectedDate === date ? "" : date);
@@ -97,6 +97,8 @@
     const legend = Air.el("div", { class: "calendar-legend" }, [
       legendItem("is-available", "좌석 있음"),
       legendItem("is-unavailable", "좌석 없음"),
+      legendItem("is-nodata", "빈칸 = 미조회"),
+      ...(mixedAge ? [legendItem("is-stale", `이전 조회 결과(${Air.FRESH_HOURS}시간 지남)`)] : []),
       legendItem("is-peak", "성수기 기간"),
       ...cabins.map(cabin => Air.el("span", null, [
         Air.el("span", { class: `calendar-day__mark ${cabin.cls}`, text: cabin.letter }),
@@ -106,12 +108,14 @@
 
     return Air.el("div", null, [grid, legend, Air.el("p", { class: "air-map-note", text: cabinKey === "first"
         ? "최근 조회한 일등석만 표시합니다. 빈칸은 최근 확인 기록이 없다는 뜻입니다."
-        : "달력에는 조회된 좌석 기록만 표시합니다. 회색 날짜는 예약 가능한 보너스 좌석이 없는 날이고, 표시가 없는 날은 그날의 조회 기록이 없는 날입니다. 성수기 표시는 대한민국 출발 기준 공식 성수기 기간입니다." })]);
+        : "조회 시점의 표식이라 예약 전 대한항공에서 최종 확인해 주세요. 성수기는 대한민국 출발 기준입니다." })]);
   }
 
   function legendItem(cls, label) {
     const color = cls === "is-available" ? "#bfe8cf" :
       cls === "is-unavailable" ? "#e2e8f0" :
+      cls === "is-nodata" ? "#ffffff" :
+      cls === "is-stale" ? "#fff;border-color:#e0a94a" :
       cls === "is-peak" ? "#fda4af" : "#f6e3c4";
 
     return Air.el("span", null, [
@@ -129,13 +133,13 @@
 
     const panel = Air.el("section", { class: "air-card", style: "margin-top:16px" });
     panel.append(Air.el("div", { style: "display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px" }, [
-      Air.el("h2", { style: "font-size:17px;margin:0", text: `${year}년 ${monthNumber}월 예약 가능 티켓 (${availableRows.length}건)` }),
-      Air.el("span", { class: "air-inline-note", text: "날짜순 · 달력 날짜를 누르면 해당일 상세로 봅니다" })
+      Air.el("h2", { style: "font-size:17px;margin:0", text: `${year}년 ${monthNumber}월 좌석 있는 날짜 (${availableRows.length}건)` }),
+      Air.el("span", { class: "air-inline-note", text: "달력 날짜를 누르면 그날만 봅니다" })
     ]));
 
     if (!availableRows.length) {
       panel.append(Air.el("p", { class: "air-inline-note", text:
-        "이 달에는 예약 가능한 보너스 좌석이 없습니다." }));
+        `조회된 ${new Set(monthRows.map(row => row.date)).size}일 모두 보너스 좌석 표시가 없었습니다. 위 월 목록에서 좌석이 있는 달을 고르거나 가는 편·오는 편을 바꿔 보세요.` }));
       return panel;
     }
 
@@ -182,7 +186,8 @@
     return panel;
   }
 
-  function detail(date, monthRows, { origin, meta, onSelect }) {
+  function detail(date, monthRows, { origin, destination, meta, onSelect }) {
+    const panelOrigin = origin;
     const rows = monthRows.filter(row => row.date === date);
     const panel = Air.el("section", { class: "air-card", style: "margin-top:16px" });
     const season = Air.award ? Air.award.seasonOf(date, origin || "ICN") : null;
@@ -206,7 +211,10 @@
 
     if (!rows.length) {
       panel.append(Air.el("p", { class: "air-inline-note", text:
-        "이 날짜는 확인된 좌석 기록이 없습니다." }));
+        "미조회 — 이 날짜는 확인된 좌석 기록이 없습니다. 좌석 없음과 다릅니다." }));
+      const live = Air.liveSeatUrl?.({ origin: panelOrigin, destination, date });
+      if (live) panel.append(Air.el("a", { class: "flight-card__link", href: live,
+        target: "_blank", rel: "noopener noreferrer", text: "대한항공에서 이 날짜 확인 ↗" }));
       return panel;
     }
 

@@ -207,23 +207,23 @@
     selectMonth = monthSelect;
 
     const swap = Air.el("button", {
-      type: "button", class: "air-btn air-btn--ghost air-btn--sm", text: "⇄ 방향 바꾸기"
-    });
+      type: "button", class: "air-swap", id: "air-route-swap",
+      "aria-label": "출발 공항과 도착 공항 바꾸기", title: "출발·도착 공항 바꾸기"
+    }, [Air.el("span", { "aria-hidden": "true", text: "⇄" })]);
 
     swap.addEventListener("click", () => {
       const origin = state.origin;
       state.origin = state.destination;
       state.destination = origin;
-      state.month = "";
       comboOrigin.setValue(state.origin);
       comboDestination.setValue(state.destination);
       loadRoute();
     });
 
     return [
-      Air.el("div", { class: "air-panel", style: "margin-bottom:16px" }, [
-        Air.el("div", { class: "air-filters", style: "grid-template-columns:repeat(auto-fit,minmax(190px,1fr))" }, [
-          Air.el("div", { class: "air-field" }, [
+      Air.el("div", { class: "air-panel air-panel--quick", style: "margin-bottom:12px" }, [
+        Air.el("div", { class: "air-filters air-quick air-quick--route" }, [
+          Air.el("div", { class: "air-field air-field--origin" }, [
             Air.el("label", { for: "air-route-origin-input", text: "출발 공항" }),
             Air.el("div", { class: "air-combo", id: "air-route-origin-combo" }, [
               Air.el("input", {
@@ -232,7 +232,8 @@
               })
             ])
           ]),
-          Air.el("div", { class: "air-field" }, [
+          Air.el("div", { class: "air-field air-field--swap" }, [swap]),
+          Air.el("div", { class: "air-field air-field--destination" }, [
             Air.el("label", { for: "air-route-destination-input", text: "도착 공항" }),
             Air.el("div", { class: "air-combo", id: "air-route-destination-combo" }, [
               Air.el("input", {
@@ -241,12 +242,11 @@
               })
             ])
           ]),
-          Air.el("div", { class: "air-field" }, [
+          Air.el("div", { class: "air-field air-field--wide" }, [
             Air.el("label", { for: "air-route-month", text: "탑승월" }),
             monthSelect
           ])
-        ]),
-        Air.el("div", { class: "air-actions" }, [swap])
+        ])
       ])
     ];
   }
@@ -259,13 +259,13 @@
       comboOrigin = Air.airportCombo($("air-route-origin-combo"), {
         value: state.origin,
         placeholder: "도시·공항명·코드",
-        onSelect: value => { state.origin = value; state.month = ""; loadRoute(); }
+        onSelect: value => { state.origin = value; loadRoute(); }
       });
 
       comboDestination = Air.airportCombo($("air-route-destination-combo"), {
         value: state.destination,
         placeholder: "도시·공항명·코드",
-        onSelect: value => { state.destination = value; state.month = ""; loadRoute(); }
+        onSelect: value => { state.destination = value; loadRoute(); }
       });
 
       selectMonth.addEventListener("change", () => {
@@ -324,11 +324,18 @@
             rel: "noopener noreferrer",
             text: "대한항공 공식 조회 ↗"
           }),
-          state.meta && state.meta.generatedLabel
-            ? Air.el("span", { class: "air-inline-note route-head__stamp", text: `데이터 생성 ${state.meta.generatedLabel}` })
-            : null
+          Air.el("a", {
+            class: "air-btn air-btn--ghost air-btn--sm",
+            href: `${Air.ROOT}calendar/?${new URLSearchParams({ origin: state.origin, destination: state.destination, ...(state.month ? { month: state.month } : {}) })}#air-calendar-slot`,
+            text: "달력으로 보기"
+          })
         ])
-      ])
+      ]),
+      /* 이 화면은 새 조회를 요청하지 않는다. 선택한 노선·월을 실제로 확인한 시각만 보여 준다. */
+      state.month
+        ? Air.refreshBar({ origin: state.origin, destination: state.destination, month: state.month,
+            rows, auto: false, idleNote: "저장된 결과입니다. 예약 전 대한항공에서 최종 확인해 주세요" })
+        : Air.el("p", { class: "air-inline-note", text: "조회 시각은 달마다 다릅니다. 탑승월을 고르면 그 달의 조회 시각을 보여줍니다." })
     ]);
 
     slot.append(head);
@@ -395,10 +402,7 @@
     } catch {
       if (generation !== loadGeneration) return;
       syncUrl();
-      slot.replaceChildren(Air.emptyState(
-        "좌석 데이터를 불러오지 못했습니다",
-        "다른 노선을 선택하거나 잠시 후 새로고침해 주세요."
-      ));
+      slot.replaceChildren(Air.loadFailedState());
     } finally {
       if (generation === loadGeneration) selectMonth.disabled = false;
     }
