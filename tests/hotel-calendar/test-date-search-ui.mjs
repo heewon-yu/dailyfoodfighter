@@ -53,7 +53,7 @@ has(code, 'summaryChips("weekend")', 'the weekend summary is built from the card
 has(code, 'function kstStamp(', 'a KST timestamp formatter exists');
 has(code, 'function obsStamp(', 'a data reference stamp helper exists');
 has(code, 'kstStamp(day.observedAt, true)', 'card notes print the collection time in KST');
-has(code, '" 기준 D1"', 'card notes keep the selected date beside the D1 label');
+has(code, 'day.date + " 1박"', 'card notes keep the selected date beside its lookup time');
 has(code, 'esc(stamp)', 'the hero badge shows the full reference stamp');
 has(code, 'obsStamp(state.meta)', 'the data status line shows the full reference stamp');
 assert.ok(!code.includes('observedAt || "").slice(0, 10)'),
