@@ -221,37 +221,6 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   .editorial-home__gallery--shuffled .editorial-home__flight { width:88%; --scatter-x:clamp(5px,2vw,10px); }
 }
 
-/* First-screen introduction: site summary, all nine services, and three core questions. */
-.editorial-home__hero { padding:clamp(16px,2.6vh,30px) 0 4px; border-top:1px solid var(--line); }
-.editorial-home__eyebrow { margin:0 0 8px; font-size:12px; letter-spacing:.07em; font-weight:650; color:#6a6274; }
-.editorial-home__hero h1 { margin:0 0 10px; font-size:clamp(28px,3.4vw,44px); line-height:1.18; letter-spacing:-.035em; font-weight:820; color:var(--ink); }
-.editorial-home__lead { margin:0 0 16px; max-width:780px; font-size:clamp(15px,1.2vw,17px); line-height:1.72; color:#49444f; word-break:keep-all; }
-.editorial-home__services { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 26px; margin:0 0 14px; }
-.editorial-home__service { display:flex; flex-direction:column; justify-content:center; gap:2px; min-height:52px; padding:9px 2px 8px; border-top:1px solid var(--line); }
-.editorial-home__service b { font-size:15.5px; font-weight:760; letter-spacing:-.02em; color:var(--ink); }
-.editorial-home__service span { font-size:12.5px; line-height:1.5; color:#6f6977; word-break:keep-all; }
-.editorial-home__service:hover b { color:#5f4584; text-decoration:underline; text-underline-offset:4px; }
-.editorial-home__qa { margin:0 0 6px; padding-top:13px; border-top:1px solid var(--line); }
-.editorial-home__qa h2 { margin:0 0 9px; font-size:12px; letter-spacing:.07em; font-weight:750; color:#62536d; }
-.editorial-home__faq { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 26px; margin:0; }
-.editorial-home__faq div { margin:0; }
-.editorial-home__faq dt { margin:0 0 3px; font-size:13.5px; font-weight:730; line-height:1.5; color:#2d2836; }
-.editorial-home__faq dd { margin:0; font-size:12.5px; line-height:1.65; color:#5e5965; word-break:keep-all; }
-.editorial-home__faq a { color:inherit; text-decoration:underline; text-decoration-color:#a39ba9; text-underline-offset:3px; }
-.editorial-home__faq a:hover { color:#5f4584; }
-@media (max-width:760px) {
-  .editorial-home__services { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
-  .editorial-home__faq { grid-template-columns:1fr; gap:9px; }
-}
-@media (max-width:540px) {
-  .editorial-home__hero { padding-top:14px; }
-  .editorial-home__hero h1 { font-size:24px; }
-  .editorial-home__lead { font-size:14px; margin-bottom:12px; }
-  .editorial-home__service { min-height:48px; padding:8px 1px 7px; }
-  .editorial-home__service b { font-size:13.5px; }
-  .editorial-home__service span { font-size:11.5px; }
-}
-
 /* Compact site information beneath the gallery; keep semantic, readable live text. */
 .editorial-home__intro {
   display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
@@ -259,8 +228,8 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
   color:#5e5965; font-size:12px; line-height:1.7; word-break:keep-all;
 }
 .editorial-home__intro-summary { display:flex; align-items:baseline; gap:8px; min-width:0; }
-.editorial-home__intro-brand,.editorial-home__intro p { margin:0; font-size:inherit; line-height:inherit; }
-.editorial-home__intro-brand { font-weight:750; white-space:nowrap; }
+.editorial-home__intro h1,.editorial-home__intro p { margin:0; font-size:inherit; line-height:inherit; }
+.editorial-home__intro h1 { font-weight:750; white-space:nowrap; }
 .editorial-home__more { display:flex; flex-wrap:wrap; gap:3px 11px; }
 .editorial-home__more a {
   white-space:nowrap; color:inherit; text-decoration:underline; text-decoration-color:#a39ba9;
@@ -270,7 +239,7 @@ body.editorial-home-site { font-family:"Packed Hangul","Editorial DM Sans",var(-
 @media (max-width:540px) {
   .editorial-home__intro { padding:12px 0 18px; gap:7px; }
   .editorial-home__intro-summary { display:block; }
-  .editorial-home__intro-brand { display:inline; margin-inline-end:5px; }
+  .editorial-home__intro h1 { display:inline; margin-inline-end:5px; }
   .editorial-home__intro p { display:inline; }
 }
 
