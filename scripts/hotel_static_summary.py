@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""힐튼포숙지도(/hotel/) 초기 HTML 요약 블록 생성기.
+"""힐튼포숙지도(/hotel/) 초기 HTML 요약 블록·폴백 날짜 생성기.
 
 `hotel/data/hotels.json`(매일 06:00 갱신 스냅샷)을 읽어 hotel/index.html 안의
-아래 두 블록을 다시 쓴다. JS가 없는 크롤러·초기 렌더에서도 영업 중인 전체 호텔의
-최저 포인트·세금 포함 현금가·1포인트 가치와 기준 시각이 바로 읽히게 한다.
+아래 두 블록과, JS가 로드되기 전 초기 HTML에 보이는 폴백 날짜를 다시 쓴다.
+JS가 없는 크롤러·초기 렌더에서도 영업 중인 전체 호텔의 최저 포인트·세금 포함
+현금가·1포인트 가치와 기준 시각이 바로 읽히게 한다.
 
   <!-- HOTEL-STATIC-SUMMARY:START --> ... <!-- HOTEL-STATIC-SUMMARY:END -->
   <!-- HOTEL-CITY-GUIDE:START --> ... <!-- HOTEL-CITY-GUIDE:END -->
+  <span data-obs-range> · <span data-obs-window> · <span data-observed-at> · #data-status
+
+호출 위치: 매일 스냅숏을 커밋하는 `hotel/scripts/hotel_locations_publish.py`
+(같은 커밋에서 hotel/index.html 도 갱신)와 일일 백업 워크플로
+`.github/workflows/sitemap-lastmod.yml`.
 
 사용:
     python3 scripts/hotel_static_summary.py            # 파일 갱신
@@ -15,7 +21,9 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -201,6 +209,50 @@ def replace_block(text: str, start: str, end: str, new: str) -> str:
     return text[:i] + new + text[j:]
 
 
+def obs_window(meta: dict) -> dict:
+    """관측일 기준 30일 창 — hotel-stay-v31.js 의 obsWindow() 와 같은 규칙.
+
+    예) 2026-12-23 06:00 KST 관측 → 2026.12.23~2027.01.22
+    """
+    stamp = str(meta.get("observedAt") or "").strip()
+    start = stamp[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
+        raise SystemExit(f"hotels.json meta.observedAt 날짜 형식 오류: {stamp!r}")
+    end = (date.fromisoformat(start) + timedelta(days=30)).isoformat()
+    return {
+        "stamp": stamp,
+        "range": f"{start.replace('-', '.')}~{end.replace('-', '.')}",
+    }
+
+
+def apply_dates(page: str, meta: dict) -> str:
+    """JS 로딩 전 초기 HTML에 남는 폴백 날짜를 최신 스냅숏으로 맞춘다.
+
+    브라우저에서는 hotel-stay-v31.js 의 fillObsWindow()·setAsOf() 가 같은 값을
+    다시 쓰지만, 크롤러와 첫 렌더(초기 HTML)는 이 정적 값만 본다.
+    """
+    window = obs_window(meta)
+    stamp, span = window["stamp"], window["range"]
+    counts = (meta.get("counts") or {})
+    open_count = int(counts.get("open") or 0)
+
+    def swap(pattern: str, value: str, label: str) -> None:
+        nonlocal page
+        page, hits = re.subn(pattern, lambda m: m.group(1) + value + m.group(2), page, flags=re.S)
+        if not hits:
+            raise SystemExit(f"hotel/index.html 에서 {label} 자리를 찾지 못했습니다")
+
+    swap(r"(<span data-obs-range>).*?(</span>)", span, "data-obs-range")
+    swap(r"(<span data-obs-window>).*?(</span>)", f"향후 30일({span})", "data-obs-window")
+    swap(r"(<span data-observed-at>).*?(</span>)", stamp, "data-observed-at")
+    swap(
+        r'(<span id="data-status"[^>]*>).*?(</span>)',
+        f"{stamp} 기준 · 콘래드·월도프 아스토리아·LXR {open_count}곳",
+        "#data-status",
+    )
+    return page
+
+
 def main() -> int:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     meta = data["meta"]
@@ -210,12 +262,13 @@ def main() -> int:
     page = PAGE.read_text(encoding="utf-8")
     updated = replace_block(page, SUMMARY_START, SUMMARY_END, build_summary(meta, by_code))
     updated = replace_block(updated, CITY_START, CITY_END, build_city(meta, hotels))
+    updated = apply_dates(updated, meta)
 
     if "--check" in sys.argv:
         if updated != page:
             print("stale: hotel/index.html 요약 블록이 hotels.json 과 다릅니다")
             return 1
-        print("ok: 요약 블록이 최신 스냅샷과 일치합니다")
+        print("ok: 요약 블록과 폴백 날짜가 최신 스냅샷과 일치합니다")
         return 0
 
     if updated == page:

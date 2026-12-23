@@ -46,8 +46,8 @@ sitemap: false
 - https://dailyfoodfighter.com/air/first/ — 일등석(F) 보너스 좌석만 날짜순으로 모아 보기
 - https://dailyfoodfighter.com/air/mileage/ — 대한항공 국제선 프레스티지·일등석 마일리지 공제표(권역별 평수기·성수기, 편도·왕복)와 2026~2027 성수기 날짜
 - https://dailyfoodfighter.com/air/new/ — 이전 조회 이후 새로 확인된 보너스 좌석 표식
-- https://dailyfoodfighter.com/air/route/ — 노선 상세(전체 54개 직항 노선 목록)
-- https://dailyfoodfighter.com/air/route/icn-kix/ — 노선별 상세 페이지(예: 인천–오사카). 월별 보너스 좌석 표식·성수기 공제표·노선 FAQ를 함께 보여 주며 /air/route/{출발}-{도착}/ 형식으로 54개 노선이 있습니다.
+- https://dailyfoodfighter.com/air/route/ — 노선 상세(직항 54개 노선·왕복 108개 방향 목록)
+- https://dailyfoodfighter.com/air/route/icn-kix/ — 노선별 상세 페이지(예: 인천–오사카). 월별 보너스 좌석 표식·성수기 공제표·노선 FAQ를 함께 보여 주며 /air/route/{출발}-{도착}/ 형식으로 직항 54개 노선·왕복 108개 방향(출발 54·귀국 54)의 페이지가 있습니다.
 - https://dailyfoodfighter.com/air/calendar/ — 달력·노선 지도에서 날짜별 좌석 보기
 - https://dailyfoodfighter.com/air/guide/ — 이용안내·FAQ
 - 데이터 특징: 대한항공 직항 국제선만 대상, 로그인·회원가입 불필요, 좌석은 실제 예약 화면이 아닌 정기 수집 스냅숏이므로 최종 확인은 대한항공 공식 사이트에서 해야 합니다.

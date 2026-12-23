@@ -34,6 +34,9 @@ class ReplayTests(unittest.TestCase):
                     write(repo/"hotel/scripts/data/hotels_luxury.json",
                           {"hotels":[{"code":"HOTEL", "status":"open"}]})
                     write(repo/"hotel/scripts/data/observed_locations.json", remote)
+                    summary=repo/"scripts/hotel_static_summary.py"
+                    summary.parent.mkdir(parents=True, exist_ok=True)
+                    summary.write_text("# fixture summary generator\n", encoding="utf-8")
                 if cmd[:3] == ["git","branch","--show-current"]: out="main\n"
                 if cmd[:3] == ["git","status","--porcelain"] and change and any(c[0]=="fixture-python" for c in calls):
                     out=" M "+change+"\n"
@@ -57,6 +60,9 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(result["result"],"REPLAY_PUSHED")
         self.assertEqual(result["deploymentStatus"], daily.DEPLOYMENT_PENDING)
         self.assertIn(["git","push","origin","HEAD:main"],calls)
+        self.assertIn(["git","sparse-checkout","set","hotel","scripts"],calls)
+        self.assertTrue(any("scripts/hotel_static_summary.py" in " ".join(c) for c in calls),
+                        "publish regenerates hotel/index.html fallback with the same snapshot")
         self.assertEqual(public,0)
 
     def test_no_push_no_public_check(self):

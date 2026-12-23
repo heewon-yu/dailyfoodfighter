@@ -84,7 +84,8 @@ python3 hotel/scripts/daily_locations_update.py \
 4. 빌드 후 영업 중 119곳에 미관측 레코드가 없음
 5. **현금가가 포인트와 같은 레코드가 0건**(`|cashAmount - points| < 10` → 즉시 실패)
 6. **포인트가 읽힌 호텔의 90% 이상에서 현금가도 읽힘**(전면 미판독 스냅숏 배포 방지)
-7. 변경 파일이 세 개의 정적 JSON으로만 제한됨
+7. 변경 파일이 정적 JSON 세 개와 생성된 `hotel/index.html`(초기 HTML 요약 표·폴백 날짜)로만 제한됨
+   — 스냅숏을 빌드한 뒤 `scripts/hotel_static_summary.py` 를 같은 클론에서 실행해 같은 커밋에 넣는다.
 
 실패하면 이전 정상 JSON과 GitHub를 유지하고 `last-status.json`에 원인을 기록한다.
 일별 원본은 Git 저장소 밖 `runtime/snapshots/YYYY-MM-DD.json`에 보존한다.

@@ -4,7 +4,7 @@
  *   · 팝업의 방문자 한도 숫자(10분 2건 · 24시간 10건)가 각 API 의 RATE_LIMIT 과 같아야 한다.
  *   · '12시간' 신선도가 각 신선도 모듈의 FRESH_HOURS 와 같아야 한다.
  *   · 수집 기준 시각(01:30 KST / 06:00 KST)이 실제 관측 기준과 같아야 한다.
- *   · 두 팝업 모두 '오늘 하루 보지 않기'·'닫기' 두 버튼과 localStorage 키를 가진다.
+ *   · 두 팝업 모두 '닫기' 버튼을 가지며, 첫 방문에 자동으로 열지 않고 '이용 안내' 버튼을 누를 때만 연다(2026-12-23).
  *   · '웹큐' 같은 내부 용어를 팝업 문구에 쓰지 않는다(2026-12-15 표현 통일).
  *
  *   node tests/air-d1/test-guide-popup.mjs
@@ -40,7 +40,8 @@ function popupLimitOf(html, label) {
 
   assert.match(html, /id="air-pop"/, 'air popup markup exists');
   assert.match(html, /role="dialog"[^>]*aria-modal="true"/, 'air popup is a modal dialog');
-  assert.match(html, /data-air-pop-today[^>]*>오늘 하루 보지 않기</, 'air popup has 오늘 하루 보지 않기');
+  assert.match(html, /data-air-pop-open[^>]*>이용 안내/, 'air page has the 이용 안내 trigger button');
+  assert.doesNotMatch(html, /data-air-pop-today|오늘 하루 보지 않기/, 'air popup no longer offers 오늘 하루 보지 않기 (manual open only)');
   assert.match(html, /data-air-pop-close[^>]*>닫기</, 'air popup has 닫기');
   assert.doesNotMatch(html, /웹큐/, "air popup avoids the internal word '웹큐'");
 
@@ -59,8 +60,8 @@ function popupLimitOf(html, label) {
   assert.match(html, /guide-popup\.js\?v=/, 'air popup script is cache-busted');
   assert.ok(Number(/air-app\.css\?v=(\d+)/.exec(html)?.[1]) >= 31, 'air CSS retains a version at least as recent as the popup release');
 
-  assert.match(script, /air-guide-popup-dismissed/, 'air popup stores its dismissal under one localStorage key');
-  assert.match(script, /9 \* 3600 \* 1000/, 'air popup decides "today" in KST');
+  assert.match(script, /target\.closest\("\[data-air-pop-open\]"\)/, 'air popup opens from the 이용 안내 button');
+  assert.doesNotMatch(script, /setTimeout\(open|DOMContentLoaded|localStorage/, 'air popup never auto-opens on first visit and stores no dismissal state');
 }
 
 /* -------------------------------------------------------------- /hotel/ */
@@ -71,7 +72,8 @@ function popupLimitOf(html, label) {
 
   assert.match(html, /id="hotel-pop"/, 'hotel popup markup exists');
   assert.match(html, /role="dialog"[^>]*aria-modal="true"/, 'hotel popup is a modal dialog');
-  assert.match(html, /data-hotel-pop-today[^>]*>오늘 하루 보지 않기</, 'hotel popup has 오늘 하루 보지 않기');
+  assert.match(html, /data-hotel-pop-open[^>]*>이용 안내/, 'hotel page has the 이용 안내 trigger button');
+  assert.doesNotMatch(html, /data-hotel-pop-today|오늘 하루 보지 않기/, 'hotel popup no longer offers 오늘 하루 보지 않기 (manual open only)');
   assert.match(html, /data-hotel-pop-close[^>]*>닫기</, 'hotel popup has 닫기');
   assert.doesNotMatch(html, /웹큐/, "hotel page avoids the internal word '웹큐'");
 
@@ -91,8 +93,8 @@ function popupLimitOf(html, label) {
   assert.match(html, /hotel-guide-popup\.js\?v=/, 'hotel popup script is cache-busted');
   assert.ok(Number(/hotel-layout-v12\.css\?v=(\d+)/.exec(html)?.[1]) >= 7, 'hotel CSS retains a version at least as recent as the popup release');
 
-  assert.match(script, /hotel-guide-popup-dismissed/, 'hotel popup stores its dismissal under one localStorage key');
-  assert.match(script, /9 \* 3600 \* 1000/, 'hotel popup decides "today" in KST');
+  assert.match(script, /target\.closest\("\[data-hotel-pop-open\]"\)/, 'hotel popup opens from the 이용 안내 button');
+  assert.doesNotMatch(script, /setTimeout\(open|DOMContentLoaded|localStorage/, 'hotel popup never auto-opens on first visit and stores no dismissal state');
 
   /* 상단 기준 시각의 부가 문구도 '웹큐' 없이 '오늘 조회 결과 반영'으로 — 화면에 그려지는 문자열 */
   const stay = read('hotel/assets/hotel-stay-v31.js');
@@ -149,4 +151,4 @@ function popupLimitOf(html, label) {
   assert.match(hotelMeta.observedBasis, /30일/, 'hotels.json basis is the next-30-day lowest (popup says 30일)');
 }
 
-console.log('PASS: /air/ · /hotel/ guide popups — light dim only (no full-screen illustration), compact centered card min(92vw, 480px)/76dvh on PC and mobile, palette kept in the card header (which never shrinks), two buttons, one localStorage key per service, KST day boundary, and every number (10분 2건 · 24시간 10건 · 12시간 · 01:30/06:00 KST · 9개 방향 · 30일) matches the code and snapshot it describes');
+console.log('PASS: /air/ · /hotel/ guide popups — light dim only (no full-screen illustration), compact centered card min(92vw, 480px)/76dvh on PC and mobile, palette kept in the card header (which never shrinks), opens only from the 이용 안내 button (no first-visit auto-open, no scroll lock on load), 닫기 button, no stored dismissal, and every number (10분 2건 · 24시간 10건 · 12시간 · 01:30/06:00 KST · 9개 방향 · 30일) matches the code and snapshot it describes');

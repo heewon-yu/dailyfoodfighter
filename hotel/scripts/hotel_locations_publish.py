@@ -100,7 +100,8 @@ def publish_saved_snapshot(runtime: Path, day: str, python: str, no_push: bool) 
         repo = Path(work) / "repo"
         run(["git", "clone", "--branch", "main", "--single-branch", "--depth=1",
              "--filter=blob:none", "--sparse", PUBLISH_ORIGIN, str(repo)], cwd=Path(work))
-        run(["git", "sparse-checkout", "set", "hotel"], cwd=repo)
+        # scripts/: 호텔 정적 요약 생성기(scripts/hotel_static_summary.py)를 쓰기 위해서다.
+        run(["git", "sparse-checkout", "set", "hotel", "scripts"], cwd=repo)
         ensure_clean_main(repo)
         scripts = repo / "hotel/scripts"
         data = scripts / "data"
@@ -129,6 +130,13 @@ def publish_saved_snapshot(runtime: Path, day: str, python: str, no_push: bool) 
             atomic_write_json(observed, payload)
         run([python, str(scripts / "build_hotel_data.py"), "--observed", str(observed)], cwd=repo)
         validate_app_data(derived[0], expected)
+        # 같은 스냅숏으로 hotel/index.html 초기 HTML(요약 표·폴백 날짜)도 다시 쓴다.
+        # JS 로딩 전 크롤러·초기 렌더가 이전 날짜를 보지 않게 같은 커밋에 포함한다.
+        summary = repo / "scripts/hotel_static_summary.py"
+        if not summary.is_file():
+            raise UpdateError("호텔 정적 요약 생성기 없음: scripts/hotel_static_summary.py")
+        run([python, str(summary)], cwd=repo)
+        run([python, str(summary), "--check"], cwd=repo)
         for path, original in originals.items():
             if comparable_artifact(load_json(path)) == comparable_artifact(json.loads(original)):
                 path.write_bytes(original)

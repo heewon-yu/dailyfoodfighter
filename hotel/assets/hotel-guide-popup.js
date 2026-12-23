@@ -1,7 +1,8 @@
 /* ==========================================================================
-   힐튼포숙지도 — 이용·요청 한도 안내 팝업 (2026-12-15)
-   - /hotel/ 진입 시 1회 표시. '오늘 하루 보지 않기' 를 누르면 그날(KST)은 다시 뜨지 않는다.
-     저장은 localStorage 키 하나(hotel-guide-popup-dismissed = 'YYYY-MM-DD')뿐이고 서버로 보내지 않는다.
+   힐튼포숙지도 — 이용·요청 한도 안내 팝업 (2026-12-15, 2026-12-23 동작 변경)
+   - 2026-12-23: 첫 방문 시 자동으로 열지 않고 스크롤을 잠그지 않는다.
+     화면의 '이용 안내' 버튼([data-hotel-pop-open])을 눌렀을 때만 열리고,
+     닫기 버튼·배경·ESC 로 닫힌다. 팝업이 열려 있는 동안에만 배경 스크롤을 잠근다.
    - 안내 문구 안의 수치는 실제 코드와 맞춰 둔다:
        · 재조회 신선도 12시간 → functions/_lib/hotel-calendar.js (FRESH_HOURS = 12, rolling_12h)
        · 방문자 한도 10분 2건·24시간 10건 → functions/api/hotel/refresh-request.js (RATE_LIMIT)
@@ -11,8 +12,6 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "hotel-guide-popup-dismissed";
-  const SHOW_DELAY_MS = 350;
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
   const root = document.getElementById("hotel-pop");
@@ -21,27 +20,6 @@
   let lastFocus = null;
   let scrollLockY = 0;
   let locked = false;
-
-  /** 한국 시간 기준 오늘 날짜(YYYY-MM-DD). */
-  function kstToday() {
-    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-  }
-
-  function dismissedToday() {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY) === kstToday();
-    } catch (error) {
-      return false;   /* 저장소를 못 쓰는 브라우저는 그냥 보여 준다. */
-    }
-  }
-
-  function rememberToday() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, kstToday());
-    } catch (error) {
-      /* 저장이 막혀도 닫기는 그대로 동작해야 한다. */
-    }
-  }
 
   function lockScroll() {
     if (locked) return;
@@ -81,15 +59,20 @@
     lastFocus = null;
   }
 
+  /* 팝업 안의 닫기 버튼·배경을 누르면 닫는다. */
   root.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    if (target.closest("[data-hotel-pop-today]")) {
-      rememberToday();
-      close();
-      return;
-    }
     if (target.closest("[data-hotel-pop-close]")) close();
+  });
+
+  /* '이용 안내' 버튼([data-hotel-pop-open])을 눌렀을 때만 연다 — 자동으로 열지 않는다. */
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest("[data-hotel-pop-open]")) {
+      event.preventDefault();
+      open();
+    }
   });
 
   document.addEventListener("keydown", (event) => {
@@ -100,6 +83,7 @@
       return;
     }
     if (event.key !== "Tab") return;
+    /* 초점이 팝업 밖으로 나가지 않게 가둔다. */
     const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => el.offsetParent !== null);
     if (!items.length) return;
     const first = items[0];
@@ -112,21 +96,4 @@
       first.focus();
     }
   });
-
-  /* 안내 다시 보기 — '오늘 하루 보지 않기' 를 눌렀던 날에도 열 수 있는 작은 버튼(.notice). */
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (target instanceof Element && target.closest("[data-hotel-pop-open]")) {
-      event.preventDefault();
-      open();
-    }
-  });
-
-  function start() {
-    if (dismissedToday()) return;
-    window.setTimeout(open, SHOW_DELAY_MS);
-  }
-
-  if (document.readyState === "complete" || document.readyState === "interactive") start();
-  else document.addEventListener("DOMContentLoaded", start, { once: true });
 })();
