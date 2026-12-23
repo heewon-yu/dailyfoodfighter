@@ -40,6 +40,7 @@
 - 생성: `python3 scripts/generate_air_home_summary.py`
 - 검사: `python3 scripts/generate_air_home_summary.py --check` (스냅숏과 다르면 exit 1)
 - 스냅숏이 갱신되면(`air/data/preview/index.json` 의 `snapshot` 변경) 노선 페이지(`scripts/generate_air_route_pages.py`)와 **함께** 다시 돌린다. 두 스크립트는 같은 판독 규칙(`collect_availability`)을 쓰므로 기준 시각이 일치한다.
+- **2026-12-23부터 자동**: 스냅숏 발행기(`milemap-collector` `scripts/live_dom_collector/publication.py`)가 스냅숏 커밋을 만들 때 `generate_air_route_pages.py` 와 함께 `generate_air_home_summary.py`(및 `--check`)를 실행하고 `air/index.html` 도 같은 커밋에 넣는다. 수동으로 돌렸을 때와 결과가 같으며, `--check` 가 실패하면 발행을 멈추고 기존 배포를 유지한다(새 크론·D1 읽기 없음).
 - D1 을 읽지 않는다. 커밋된 스냅숏 JSON 만 읽으므로 `rows_read` 부하가 0 이다.
 - JS 로딩 뒤의 검색·필터·달력 기능은 이 블록과 무관하다(블록은 `#air-bonus-summary` 섹션 하나만 추가).
 
