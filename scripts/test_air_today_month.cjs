@@ -129,6 +129,8 @@ function dataRow(origin, destination, month, day, cabin, status) {
         assert.match(await page.locator(".calendar-head").textContent(), /ICN.*ATL/);
         assert.match(await page.locator(".calendar-grid [aria-label^='2026-12-14 ']").getAttribute("class"), /is-available/);
       }
+      // A transport failure intentionally pauses D1 for 60 seconds across navigation.
+      if (scopeOffline) await page.clock.setFixedTime(new Date("2026-12-11T15:57:01Z"));
       for (const [mode, label] of [["empty", /최근 12시간 조회 결과가 아직 확인되지/], ["offline", /시각을 확인할 수 없어요/]]) {
         todayMode = mode;
         await page.goto(app + "/air/today/");

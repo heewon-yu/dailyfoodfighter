@@ -631,6 +631,9 @@ def http_json(url: str, body: dict | None = None, token: str | None = None,
             payload = {"error": "invalid_json"}
         if status and not 500 <= status <= 599:
             return status, payload
+        quota_detail = " ".join(str(payload.get(k) or "") for k in ("error", "detail", "message")) if isinstance(payload,dict) else ""
+        if re.search(r"d1_daily_(quota|read_limit|write_limit)|daily row (read|write) limit", quota_detail, re.I):
+            return status, payload
         if attempt < retries:
             import time as _time
             _time.sleep((2, 4)[min(attempt, 1)])
@@ -638,10 +641,10 @@ def http_json(url: str, body: dict | None = None, token: str | None = None,
 
 
 def post_ingest(hotel: str, month: str, adults: int, days: list[dict],
-                token: str | None, api_base: str | None = None) -> tuple[int, dict]:
+                token: str | None, api_base: str | None = None, observed_at: str | None = None) -> tuple[int, dict]:
     """수집한 날짜 배열을 D1 로 올린다. 서버가 과거 날짜·범위를 다시 검사한다."""
     body = {"hotelCode": hotel.upper(), "month": month, "adults": int(adults),
-            "days": days, "source": "HILTON_CDP", "observedAt": iso_now()}
+            "days": days, "source": "HILTON_CDP", "observedAt": observed_at or iso_now()}
     return http_json((api_base or API_BASE).rstrip("/") + "/ingest", body, token)
 
 
@@ -1509,19 +1512,20 @@ def collect_and_ingest(hotel: str, month: str, adults: int, cdp: str | None,
     if json_out:
         path = Path(json_out)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+        from hotel_locations_common import atomic_write_json
+        atomic_write_json(path, result, indent=1)
         report["json_out"] = str(path)
 
     if dry_run:
         report["dry_run"] = True
         return report
 
-    status, payload = post_ingest(hotel, month, adults, result["days"], token, api_base)
+    status, payload = post_ingest(hotel, month, adults, result["days"], token, api_base, observed_at=result["observedAt"])
     report["ingest_http"] = status
     report["upserted"] = payload.get("upserted")
     if status != 200 or not payload.get("ok"):
         report.update({"status": "failed", "reason": f"INGEST_HTTP_{status}",
-                       "detail": str(payload.get("error") or "")[:200],
+                       "detail": " ".join(str(payload.get(k) or "") for k in ("error", "detail", "message"))[:500],
                        "blocked": status in (401, 403)})
     return report
 

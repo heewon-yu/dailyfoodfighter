@@ -152,11 +152,70 @@
     };
   }
 
+  var d1Pause = 0;
+  var backupPromise = null;
+  function storedUntil(key) {
+    try { return Number(window.localStorage.getItem(key)) || 0; } catch (_) { return 0; }
+  }
+  function pausedUntil() {
+    var until = Math.max(d1Pause, storedUntil("hotel-d1-pause-until"), storedUntil("dff-d1-quota-until"));
+    return until > Date.now() ? until : 0;
+  }
+  function d1Unavailable() {
+    var err = new Error("D1_UNAVAILABLE"); err.code = "D1_UNAVAILABLE"; return err;
+  }
+  function noteD1Failure(payload) {
+    var detail = [payload && payload.error, payload && payload.detail, payload && payload.message].join(" ");
+    var quota = /d1_daily_(quota|read_limit|write_limit)|daily row (read|write) limit/i.test(detail);
+    var until = Date.now() + 60000;
+    if (quota) {
+      var reset = new Date(); reset.setUTCHours(24, 0, 0, 0); until = reset.getTime();
+      try { window.localStorage.setItem("dff-d1-quota-until", String(until)); } catch (_) {}
+    }
+    d1Pause = Math.max(d1Pause, until);
+    try { window.localStorage.setItem("hotel-d1-pause-until", String(d1Pause)); } catch (_) {}
+  }
+  function fetchWithD1Gate(url, options) {
+    var api = String(url).indexOf("/api/hotel/") === 0;
+    if (api && pausedUntil()) return Promise.reject(d1Unavailable());
+    return fetch(url, options).then(function (res) {
+      if (!api || res.status < 500) return res;
+      return (res.clone ? res.clone().json().catch(function () { return null; }) : Promise.resolve(null))
+        .then(function (body) { noteD1Failure(body); return res; });
+    }, function (err) {
+      if (api) noteD1Failure(null);
+      throw err;
+    });
+  }
+  function backupCalendar(params) {
+    if (!backupPromise) backupPromise = withTimeout("/hotel/data/calendar-backup.json", 8000)
+      .then(function (r) { if (!r.ok) throw d1Unavailable(); return r.json(); })
+      .catch(function (err) { backupPromise = null; throw err; });
+    return backupPromise.then(function (body) {
+      var code = String(params.hotelCode || "").toUpperCase(), month = String(params.month || ""), adults = Number(params.adults || 2);
+      var entry = body && body.version === 1 && body.calendars && body.calendars[code + "|" + month + "|" + adults];
+      if (!entry || entry.hotelCode !== code || entry.month !== month || entry.adults !== adults ||
+          !Array.isArray(entry.days) || !Number.isFinite(Date.parse(entry.observedAt))) throw d1Unavailable();
+      var today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+      var days = entry.days.filter(function (d) { return d.date >= today && d.date.slice(0, 7) === month; });
+      var counts = { days: days.length, standard: 0, premium: 0, soldOut: 0, unknown: 0, withCash: 0, minPoints: null };
+      days.forEach(function (d) {
+        if (d.rewardType === "sold_out") counts.soldOut++;
+        else if (["standard","premium","unknown"].indexOf(d.rewardType) !== -1) counts[d.rewardType]++;
+        if (d.cashKrw != null) counts.withCash++;
+        if (d.points != null) counts.minPoints = counts.minPoints == null ? d.points : Math.min(counts.minPoints,d.points);
+      });
+      return {ok:true, source:"static-backup", hotelCode:code, month:month, adults:adults,
+        days:days, counts:counts, empty:days.length === 0,
+        freshness:{rows:days.length, collected_at:entry.observedAt, hours:Math.max(0,(Date.now()-Date.parse(entry.observedAt))/3600000),
+          fresh:false, fresh_policy:"backup", fresh_hours:12}};
+    });
+  }
   function withTimeout(url, ms) {
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || HOTEL_API_CONFIG.timeoutMs);
     var opt = ctrl ? { signal: ctrl.signal, credentials: "same-origin" } : { credentials: "same-origin" };
-    return fetch(url, opt).then(function (res) {
+    return fetchWithD1Gate(url, opt).then(function (res) {
       clearTimeout(timer);
       return res;
     }, function (err) {
@@ -230,12 +289,13 @@
       .then(function (json) {
         if (!json || json.ok !== true) throw new Error((json && json.error) || "calendar_failed");
         return json;
-      });
+      }).catch(function (err) { if (pausedUntil()) return backupCalendar(params); throw err; });
   }
 
   /* 월별 달력 웹큐 등록 — 12시간 안에 확인된 건은 fresh_enough 로 바로 끝난다.
      POST /api/hotel/refresh-request  { hotelCode, month, adults } */
   function requestCalendar(params) {
+    if (pausedUntil()) return Promise.reject(d1Unavailable());
     /* 이미 한도에 걸려 있으면 네트워크를 부르지 않고 바로 멈춘다(같은 429 를 반복하지 않음). */
     if (rateLimitedUntil()) {
       var blocked = new Error("rate_limited");
@@ -254,7 +314,7 @@
                 headers: { "Content-Type": "application/json" },
                 body: body };
     if (ctrl) opt.signal = ctrl.signal;
-    return fetch(url, opt).then(function (res) {
+    return fetchWithD1Gate(url, opt).then(function (res) {
       clearTimeout(timer);
       return res.json();
     }, function (err) {
@@ -318,6 +378,7 @@
     requestCalendar: requestCalendar,
     calendarStatus: calendarStatus,
     rateLimitedUntil: rateLimitedUntil,
+    pausedUntil: pausedUntil,
     normalizeRecord: normalizeRecord,
     officialUrl: officialUrl,
     searchUrl: searchUrl,

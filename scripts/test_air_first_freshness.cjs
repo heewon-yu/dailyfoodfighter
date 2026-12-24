@@ -8,18 +8,21 @@ const now = Date.parse("2026-12-09T03:00:00Z");
 const Air = {
   hoursSince: iso => !iso || !Number.isFinite(Date.parse(iso)) ? null : (now - Date.parse(iso)) / 3600000,
   el: (tag, attrs, children) => ({tag, attrs, children}),
+  monthCalendar: { monthButton() {} },
   routeHead() {}, fmtDate() {}, seasonBadge() {}, hotpickBadge() {}, cabinChip() {}, priceNode() {}, liveSeatLink() {}
 };
 const bootstrap = '  if (document.readyState === "loading")';
 assert(source.includes(bootstrap));
 const context = {Air, document:{readyState:"loading", addEventListener(){}}};
-vm.runInNewContext(source.replace(bootstrap, "  globalThis.renderCard = card;\n" + bootstrap), context);
-const badge = (row) => JSON.stringify(context.renderCard({origin:"ICN",destination:"LAX",date:"2027-01-01",...row})).includes("badge--stale");
-assert.equal(badge({collectedAt:"2026-12-08T15:00:01Z"}), false);
-assert.equal(badge({collectedAt:"2026-12-08T15:00:00Z"}), true);
-assert.equal(badge({collectedAt:"2026-12-08T14:59:59Z"}), true);
-assert.equal(badge({sourceUpdatedAt:"2026-12-08T15:00:00Z"}), true);
-assert.equal(badge({collectedAt:"2026-12-08T16:00:00Z",sourceUpdatedAt:"2026-12-08T14:00:00Z"}), false);
-assert.equal(badge({collectedAt:"invalid"}), false);
-assert.equal(badge({}), false);
-console.log("PASS: 7 first-class row age boundaries and source fallbacks");
+vm.runInNewContext(source.replace(bootstrap, "  globalThis.visibleFirst = isRecentFirst;\n" + bootstrap), context);
+const visible = row => context.visibleFirst({cabinKey:"first",...row},now);
+assert.equal(visible({collectedAt:"2026-12-08T15:00:01Z"}), true);
+assert.equal(visible({collectedAt:"2026-12-08T15:00:00Z"}), false);
+assert.equal(visible({collectedAt:"2026-12-08T14:59:59Z"}), false);
+assert.equal(visible({sourceUpdatedAt:"2026-12-08T15:00:00Z"}), false);
+assert.equal(visible({collectedAt:"2026-12-08T16:00:00Z",sourceUpdatedAt:"2026-12-08T14:00:00Z"}), true);
+assert.equal(visible({collectedAt:"invalid"}), false);
+assert.equal(visible({}), false);
+assert.equal(visible({collectedAt:"2026-12-09T03:00:01Z"}), false);
+assert.equal(visible({cabinKey:"business",collectedAt:"2026-12-09T02:59:00Z"}), false);
+console.log("PASS: first-class exact 12h eligibility, non-observation timestamps, future and cabin boundaries");

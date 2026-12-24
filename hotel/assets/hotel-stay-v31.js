@@ -919,7 +919,7 @@
         bucket.days = Object.create(null);
         ((data && data.days) || []).forEach(function (day) { bucket.days[day.date] = day; });
         bucket.fresh = !!(data && data.freshness && data.freshness.fresh === true);
-        if (data && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
+        if (data && data.source !== "static-backup" && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
         if (bucket.fresh) { bucket.done = true; return; }
         if (bucket.queued || bucket.done) return;
         return HotelApi.requestCalendar(params).then(function (res) {
@@ -967,7 +967,7 @@
         if (days[i].date === D1SYNC.checkIn) { day = days[i]; break; }
       }
       var fresh = Boolean(data && data.freshness && data.freshness.fresh === true);
-      if (data && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
+      if (data && data.source !== "static-backup" && data.freshness && data.freshness.collected_at) noteD1Stamp(data.freshness.collected_at);
       if (day) {
         var applied = applyD1Day(ctx, code, day, !fresh);
         if (!applied) { st.settled = true; return; }   // 이 목록에 없는 카드
@@ -1475,8 +1475,13 @@
       if (!calIsCurrent(ctx)) return;
       renderCalendar(data);
       var freshness = data.freshness;
-      if (freshness && freshness.collected_at) noteD1Stamp(freshness.collected_at);
+      if (data.source !== "static-backup" && freshness && freshness.collected_at) noteD1Stamp(freshness.collected_at);
       var hasRows = !!(data.days && data.days.length);
+      if (data.source === "static-backup") {
+        calStatus((hasRows ? "마지막 조회 결과입니다. " + calFreshLabel(freshness) : "저장된 날짜가 없어요.") + " · 신규 조회는 일시 지연 중입니다.", "warn");
+        calRefreshButton(false);
+        return;
+      }
       if (freshness && freshness.fresh === true) {
         calStatus(hasRows ? calFreshLabel(freshness) : "최근 확인한 달력에 표시할 객실이 없어요.", hasRows ? "ok" : "warn");
         return;
@@ -1495,7 +1500,7 @@
       }).catch(function () { if (calIsCurrent(ctx)) calRefreshButton(true); });
     }).catch(function () {
       if (!calIsCurrent(ctx)) return;
-      calStatus("저장된 달력을 불러오지 못했어요. 월을 다시 선택해 주세요.", "err");
+      calStatus(HotelApi.pausedUntil() ? "저장된 백업 달력이 없어요. 신규 조회는 일시 지연 중입니다." : "저장된 달력을 불러오지 못했어요. 월을 다시 선택해 주세요.", "err");
     });
   }
 
@@ -1556,7 +1561,7 @@
         } else {
           pollCalendar(ctx);
         }
-      }).catch(function () { if (calIsCurrent(ctx)) pollCalendar(ctx); });
+      }).catch(function () { if (calIsCurrent(ctx)) { if (HotelApi.pausedUntil()) { calStatus("신규 조회 일시 지연 중입니다. 기존 조회 결과를 유지합니다.", "warn"); calRefreshButton(false); } else pollCalendar(ctx); } });
     }, CAL_POLL_MS);
   }
 

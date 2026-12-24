@@ -12,6 +12,8 @@ from hotel_locations_common import (
 )
 
 
+from hotel_calendar_backup import BACKUP_PATH, update_backup
+
 PUBLISH_ORIGIN = "https://github.com/heewon-yu/dailyfoodfighter.git"
 
 
@@ -140,6 +142,10 @@ def publish_saved_snapshot(runtime: Path, day: str, python: str, no_push: bool) 
         for path, original in originals.items():
             if comparable_artifact(load_json(path)) == comparable_artifact(json.loads(original)):
                 path.write_bytes(original)
+        # Merge the previously collected month records into the same daily Pages
+        # publish; no extra D1 query, browser run, or deploy schedule.
+        update_backup(runtime.parent / "repo/hotel/scripts/.runtime/runs",
+                      repo / BACKUP_PATH, known)
         run(["git", "diff", "--check"], cwd=repo)
         changed = changed_paths(repo)
         if not changed <= set(TRACKED_OUTPUTS):
@@ -151,7 +157,7 @@ def publish_saved_snapshot(runtime: Path, day: str, python: str, no_push: bool) 
         if no_push:
             return {"result": "REPLAY_VALIDATED_NO_PUSH", "date": day,
                     "changed": sorted(map(str, changed))}
-        run(["git", "add", *map(str, TRACKED_OUTPUTS)], cwd=repo)
+        run(["git", "add", *map(str, sorted(changed))], cwd=repo)
         run(["git", "commit", "-m", f"chore(hotel): replay validated locations snapshot {day}"], cwd=repo)
         # No force or conflict overwrite. Another writer advancing main makes
         # this fail; re-running starts from the new main and repeats validation.

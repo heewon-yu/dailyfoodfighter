@@ -30,6 +30,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -328,15 +329,32 @@ def handle_item(item: dict, fresh: dict | None, token: str, args) -> dict:
         return {"status": "ok" if status == 200 else "failed",
                 "reason": None if status == 200 else f"QUEUE_REPORT_{status}"}
 
-    log(f"  COLLECT {label} — 1건 수집 시작")
-    if not ensure_chrome(args.attach, log):
-        report(token, item["id"], "failed", reason="CHROME_NOT_READY")
-        return {"status": "failed", "reason": "CHROME_NOT_READY"}
-    result = collector.collect_and_ingest(
-        hotel, month, adults, args.attach, token, args.api_base,
-        dry_run=args.dry_run, timeout_ms=args.timeout_ms,
-        json_out=str(RUNTIME / "runs" / f"{now_kst().strftime('%Y%m%d-%H%M%S')}-{hotel}-{month}.json"),
-        log=log)
+    # One durable receipt path per queue id. A recovered claim replays the
+    # original collected observation without a new browser request.
+    path = RUNTIME / "runs" / f"queue-{int(item['id'])}-{hotel}-{month}-{adults}.json"
+    from hotel_calendar_backup import normalize, read_json, stamp
+    saved = read_json(path) if not args.dry_run else None
+    valid = normalize(saved)
+    if (valid and valid["hotelCode"] == hotel and valid["month"] == month and valid["adults"] == adults
+            and now_kst() - stamp(valid["observedAt"]) < timedelta(hours=48)):
+        log(f"  REPLAY {label} — 저장된 원본 시각 {valid['observedAt']}")
+        status, payload = collector.post_ingest(hotel, month, adults, saved["days"], token,
+                                               args.api_base, observed_at=saved["observedAt"])
+        result = {"status":"ok" if status == 200 and payload.get("ok") else "failed",
+                  "reason":None if status == 200 and payload.get("ok") else f"INGEST_HTTP_{status}",
+                  "detail":" ".join(str(payload.get(k) or "") for k in ("error","detail","message"))[:500],
+                  "blocked":status in (401,403), "days":len(saved["days"]), "meta":saved.get("meta"),
+                  "json_out":str(path), "ingest_http":status}
+    else:
+        log(f"  COLLECT {label} — 1건 수집 시작")
+        if not ensure_chrome(args.attach, log):
+            report(token, item["id"], "failed", reason="CHROME_NOT_READY")
+            return {"status": "failed", "reason": "CHROME_NOT_READY"}
+        result = collector.collect_and_ingest(
+            hotel, month, adults, args.attach, token, args.api_base,
+            dry_run=args.dry_run, timeout_ms=args.timeout_ms,
+            json_out=None if args.dry_run else str(path),
+            log=log)
 
     if result.get("status") == "ok":
         meta = result.get("meta") or {}
@@ -355,6 +373,15 @@ def handle_item(item: dict, fresh: dict | None, token: str, args) -> dict:
         return {"status": "ok", "reason": None, "report": result}
 
     reason = str(result.get("reason") or "COLLECT_FAILED")
+    if reason.startswith("INGEST_HTTP_") and re.search(
+            r"d1_daily_(quota|read_limit|write_limit)|daily row (read|write) limit",
+            str(result.get("detail") or ""), re.I):
+        # No failed report/retry storm on exhausted D1. Stale claim recovery
+        # will reclaim this id after the reset and replay the saved payload.
+        now = datetime.now(timezone.utc)
+        retry_at = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+        write_d1_pause(retry_at)
+        return {"status":"quota_wait","reason":"D1_DAILY_QUOTA","retry_at":retry_at.isoformat()}
     log(f"  FAIL {label} — {reason} {result.get('detail') or ''}")
     status, payload = report(token, item["id"], "failed", reason=reason,
                              note=str(result.get("detail") or "")[:200] or None)
@@ -452,8 +479,9 @@ def run_round(token: str, args) -> dict:
                     detail=outcome.get("detail"))
         return {"status": "cooldown", "reason": outcome["reason"], "not_before": not_before}
 
-    post_status(token, "running", pending=counts.get("pending"),
-                processing=counts.get("processing"))
+    if outcome["status"] != "quota_wait":
+        post_status(token, "running", pending=counts.get("pending"),
+                    processing=counts.get("processing"))
     return outcome
 
 

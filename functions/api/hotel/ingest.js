@@ -182,7 +182,8 @@ export async function onRequestPost({ request, env }) {
          tax_included = excluded.tax_included,
          source = excluded.source,
          observed_at = excluded.observed_at,
-         updated_at = excluded.updated_at`
+         updated_at = excluded.updated_at
+       WHERE excluded.observed_at > hotel_calendar_observations.observed_at`
     );
 
     const statements = days.map(day =>
@@ -193,14 +194,16 @@ export async function onRequestPost({ request, env }) {
       )
     );
 
-    await db.batch(statements);
+    const written = await db.batch(statements);
+    const changed = written.reduce((n, result) => n + Number(result?.meta?.changes || 0), 0);
 
     return json({
       ok: true,
       hotelCode: code,
       month,
       adults,
-      upserted: days.length,
+      upserted: changed,
+      accepted: days.length,
       skipped,
       observedAt,
       valueDays: days.filter(day => day.valuePerPoint !== null).length,

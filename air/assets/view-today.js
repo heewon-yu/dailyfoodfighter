@@ -107,9 +107,8 @@
     const root = document.getElementById("air-today-view");
     const queueLastSuccess = document.getElementById("air-queue-last-success");
     try {
-      const [response] = await Promise.all([fetch("/api/air/today"), Air.airports().catch(() => {})]);
-      const data = await response.json();
-      if (!response.ok || !data.ok || !Array.isArray(data.items)) throw new Error("unavailable");
+      const [data] = await Promise.all([Air.fetchJson("/api/air/today"), Air.airports().catch(() => {})]);
+      if (!data.ok || !Array.isArray(data.items)) throw new Error("unavailable");
       const queue = data.items.filter(row => row.source === "queue");
       const latest = queue.reduce((max, row) => {
         const time = Date.parse(row.checked_at);

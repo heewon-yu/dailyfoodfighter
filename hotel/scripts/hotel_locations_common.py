@@ -20,6 +20,7 @@ TRACKED_OUTPUTS = (
     Path("hotel/scripts/data/observed_locations.json"),
     # 2026-12-23: 초기 HTML 폴백 날짜·요약을 같은 스냅숏으로 함께 갱신한다(scripts/hotel_static_summary.py).
     Path("hotel/index.html"),
+    Path("hotel/data/calendar-backup.json"),
 )
 
 # 2026-11-28 #28 오염 재발 방지 가드

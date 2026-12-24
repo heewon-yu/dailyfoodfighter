@@ -242,8 +242,50 @@
     d1StampPromise: null
   };
 
+  // Fail closed for live calls, not for static assets. A short per-browser circuit
+  // avoids polling a failing D1; a confirmed daily quota lasts until UTC reset.
+  let d1PauseUntil = 0;
+  function d1HoldUntil() {
+    const until = Math.max(d1PauseUntil, refreshStored("air-d1-pause-until"),
+      refreshStored("dff-d1-quota-until"), refreshStored("air-refresh-quota-until"));
+    return until > Date.now() ? until : 0;
+  }
+  function d1Failure(payload) {
+    const detail = [payload?.error, payload?.detail, payload?.message].join(" ");
+    const quota = /d1_daily_(quota|read_limit|write_limit)|daily row (read|write) limit/i.test(detail);
+    let until = Date.now() + 60000;
+    if (quota) {
+      const reset = new Date(); reset.setUTCHours(24, 0, 0, 0);
+      until = reset.getTime();
+      refreshStore("dff-d1-quota-until", until);
+    }
+    d1PauseUntil = Math.max(d1PauseUntil, until);
+    refreshStore("air-d1-pause-until", d1PauseUntil);
+    const target = typeof document !== "undefined" && document.getElementById?.("air-updated");
+    if (target && !target.querySelector?.("[data-d1-degraded]")) {
+      target.append(el("span", {"data-d1-degraded": "", text: " · 저장된 조회 결과 표시 · 신규 조회 일시 지연"}));
+    }
+  }
+  function d1PauseError() {
+    const error = new Error("D1_UNAVAILABLE");
+    error.code = "DAILY_QUOTA"; // existing refresh UI uses its non-retrying limited state
+    return error;
+  }
+  async function fetchD1(url, options) {
+    if (d1HoldUntil()) throw d1PauseError();
+    let response;
+    try { response = await fetch(url, options); }
+    catch (error) { d1Failure(null); throw error; }
+    if (response.status >= 500 || response.status === 429) {
+      // 429 from the per-visitor refresh limiter is handled separately.
+      const payload = await response.clone?.().json().catch(() => null);
+      if (response.status >= 500 || /d1_daily_/i.test(String(payload?.error || ""))) d1Failure(payload);
+    }
+    return response;
+  }
   async function fetchJson(url, cacheMode) {
-    const response = await fetch(url, cacheMode ? { cache: cacheMode } : { cache: "no-store" });
+    const options = cacheMode ? { cache: cacheMode } : { cache: "no-store" };
+    const response = await (url.startsWith(API_ROOT) ? fetchD1(url, options) : fetch(url, options));
     if (!response.ok) {
       const error = new Error(`HTTP ${response.status}`);
       error.status = response.status;
@@ -501,7 +543,7 @@
    */
   function getOverlay(manifest) {
     const since = manifest && (manifest.generated_at || manifest.last_success_at);
-    if (!since || sourceOverride() === "static") return Promise.resolve(null);
+    if (!since || sourceOverride() === "static" || d1HoldUntil()) return Promise.resolve(null);
 
     const cached = state.overlay;
     if (cached && cached.since === since && Date.now() - cached.at < OVERLAY_TTL_MS) {
@@ -993,7 +1035,7 @@
 
     /* 정적 스냅숏을 읽고 있으면 D1 최신 시각과 비교해 더 최근 것으로 상단 시각을 올린다.
        ?data=static (정적만) 으로 열었을 때는 D1 을 부르지 않는다. */
-    if (manifest.data_source !== "d1" && sourceOverride() !== "static") {
+    if (manifest.data_source !== "d1" && sourceOverride() !== "static" && !d1HoldUntil()) {
       const live = await d1StampMeta();
       if (live) generatedAt = laterStamp(generatedAt, live.generated_at);
     }
@@ -1333,7 +1375,8 @@
           "전체 데이터 파일 생성 ",
           el("strong", { text: meta.generatedLabel || "미확인" }),
           stale ? " · 오래된 데이터" : "",
-          " · 노선마다 실제 조회 시각은 다릅니다"
+          " · 노선마다 실제 조회 시각은 다릅니다",
+          ...(d1HoldUntil() ? [el("span", {"data-d1-degraded": "", text: " · 저장된 조회 결과 표시 · 신규 조회 일시 지연"})] : [])
         ])
       );
     } catch {
@@ -1972,7 +2015,7 @@
   }
   function refreshQuotaUntil() {
     const at = refreshStored("air-refresh-quota-until");
-    return at > Date.now() ? at : 0;
+    return Math.max(at > Date.now() ? at : 0, d1HoldUntil());
   }
   /* 방문자 레이트 리밋(10분 2건·하루 10건)에 걸린 뒤 서버가 알려 준 재요청 가능 시각. */
   let rateLimitDeadline = 0;
@@ -2024,11 +2067,11 @@
   }
   async function refreshPost(scope) {
     const headers = { "Content-Type": "application/json" };
-    return refreshResponse(await fetch(API_ROOT + "refresh-request", { method: "POST",
+    return refreshResponse(await fetchD1(API_ROOT + "refresh-request", { method: "POST",
       headers, body: JSON.stringify(scope), cache: "no-store" }));
   }
   async function refreshGet(scope) {
-    return refreshResponse(await fetch(API_ROOT + "refresh-request?" + new URLSearchParams(scope), { cache: "no-store" }));
+    return refreshResponse(await fetchD1(API_ROOT + "refresh-request?" + new URLSearchParams(scope), { cache: "no-store" }));
   }
   function refreshBar(options) {
     const scope = {origin: String(options.origin || "").toUpperCase(),
@@ -2052,7 +2095,8 @@
           : "미조회 · 아직 확인한 좌석 정보가 없습니다";
       const kept = known ? "이전 조회 정보를 표시합니다" : "표시할 조회 기록이 없습니다";
       let state = known ? "stale" : "missing"; let message;
-      if (info.fresh) { state = known ? "fresh" : "missing"; message = "12시간 내 조회 완료"; }
+      if (d1HoldUntil()) { state = "limited"; message = `신규 조회 일시 지연 · ${kept}`; }
+      else if (info.fresh) { state = known ? "fresh" : "missing"; message = "12시간 내 조회 완료"; }
       else if (refreshQuotaUntil() || saved.status === "quota") { state = "limited"; message = `갱신 보류 · 자동 갱신이 지연되어 ${kept}`; }
       else if (saved.status === "processing" || (saved.item && saved.item.status === "processing")) { state = "processing"; message = "갱신 중 · 최신 좌석 확인 중"; }
       else if (["queued", "deduped", "pending"].includes(saved.status)) { state = "queued"; message = "갱신 대기 · 조회 요청이 접수됐어요. 순서대로 처리해 시간이 걸릴 수 있어요."; }
@@ -2133,7 +2177,7 @@
     KE_AWARD_URL, KE_HOTPICK_URL, liveSeatUrl, liveSeatLink,
     CABINS, CABIN_BY_KEY, CABIN_BY_LETTER, NAV, REGION_LABEL,
     el, fmtMiles, fmtDate, fmtMonth, fmtDateTime, fmtAge, hoursSince, todayKst,
-    getManifest, loadRows, data, allData, savedMonth, manifestMeta, isStaleRow, safePath,
+    getManifest, loadRows, data, allData, savedMonth, manifestMeta, isStaleRow, safePath, fetchJson,
     priceOf, payableMiles, statusBadge, cabinChip, priceNode, emptyState, loadFailedState,
     seatDays, seatDaysText, directionTabs,
     seasonBadge, milesText, hotpickBadge, hotpickNote,
