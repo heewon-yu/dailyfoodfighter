@@ -5,6 +5,7 @@
     <p class="air-hero__eyebrow">{{ guide.category | escape }} · 생활 계산 도구</p>
     <h1>{{ guide.icon }} {{ guide.h1 | default: guide.heading | escape }}</h1>
     <p class="calculator-guide__intro">{{ guide.intro | escape }}</p>
+    {% if guide.direct_answer %}<p class="calculator-guide__answer"><strong>한눈에 답:</strong> {{ guide.direct_answer | escape }}{% if guide.reviewed_at %} <span class="calculator-guide__reviewed">기준 확인 <time datetime="{{ guide.reviewed_at }}">{{ guide.reviewed_at | replace: '-', '.' }}</time></span>{% endif %}</p>{% endif %}
     <a class="calculator-guide__action" href="/cal/#{{ page.calculator_guide }}">{{ guide.heading | escape }} 바로 사용</a>
   </header>
   {% if guide.principle %}

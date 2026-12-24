@@ -24,6 +24,7 @@ Allow: /games/
 Allow: /benefits/
 Allow: /hotel/
 Allow: /macro/
+Allow: /blog/
 
 # 광고·사이트맵·AI 안내 파일은 크롤러가 항상 읽을 수 있어야 한다
 Allow: /ads.txt

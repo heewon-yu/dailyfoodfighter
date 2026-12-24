@@ -488,7 +488,7 @@ def render(slug: str, cfg: dict, data: dict) -> tuple[str, str]:
 {"".join(body_parts)}
 <div class="dff-share" data-dff-share="{share_prompt}" data-dff-share-note="링크를 복사해 카카오톡·단톡방에 붙여넣으면 같은 비교표가 열립니다."></div>
 <script src="/assets/dff-share.js" defer></script>
-<footer class="card-foot">정보 제공 목적의 비공식 비교 서비스입니다. 카드 발급·결제 대행을 하지 않습니다. 혜택·실적·지급 조건은 변경될 수 있으며 최종 판단은 카드사 공식 약관을 기준으로 합니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">콘텐츠 검증 기준</a> · <a href="/">Everyday.zip</a></footer>
+<footer class="card-foot">정보 제공 목적의 비공식 비교 서비스입니다. 카드 발급·결제 대행을 하지 않습니다. 혜택·실적·지급 조건은 변경될 수 있으며 최종 판단은 카드사 공식 약관을 기준으로 합니다. <a href="/card/">카드지도 홈</a> · <a href="/blog/">여행 가이드</a> · <a href="/editorial-policy/">콘텐츠 검증 기준</a> · <a href="/">Everyday.zip</a></footer>
 </main></body></html>
 """
     return page, url

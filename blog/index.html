@@ -11,8 +11,9 @@ permalink: /blog/
 {% assign groups = site.data.travel_groups %}
 <section class="travel-hero" aria-labelledby="guide-title">
   <div class="travel-hero-copy">
-    <h1 id="guide-title" lang="en">Everyday Travel</h1>
+    <h1 id="guide-title"><span lang="en">Everyday Travel</span><span class="travel-hero-subtitle" lang="ko">공항·호텔·여행 준비 가이드 9편</span></h1>
     <p>공항에 가기 전엔 주차 할인과 빠른 출국 준비를, 숙소를 고를 땐 호텔 포인트와 등급 혜택을 확인하세요. 상비약과 어댑터, 기내에 들고 탈 물건도 한곳에서 찾아볼 수 있어요.</p>
+    <div class="travel-learn travel-hub-answer"><h2>한눈에 답</h2><p>Everyday Travel은 인천·김포공항 이용(스마트패스·바이오 등록·다자녀 주차 50% 할인), 호텔 포인트 숙박 4+1과 힐튼 아너스 등급, 여행 준비(상비약·국가별 전압·기내 반입 100mL)를 다루는 공식 자료 기반 여행 가이드 9편입니다. 2026년 12월 16일 공식 자료로 확인했고, 글마다 최종 확인일과 공식 출처를 표기합니다.</p></div>
     <p class="travel-hub-note">가이드마다 공식 출처와 확인 날짜를 적었어요. <a href="/editorial-policy/">콘텐츠 작성 원칙</a></p>
   </div>
   <nav class="travel-jump" aria-label="글 모음 바로가기">
@@ -48,3 +49,24 @@ permalink: /blog/
   </section>
   {% endif %}
 {% endfor %}
+<section class="travel-group travel-hub-faq" aria-labelledby="travel-hub-faq-heading">
+  <div class="travel-section-head"><h2 id="travel-hub-faq-heading">자주 묻는 질문</h2></div>
+  <details class="travel-hub-faq__item"><summary>Everyday Travel은 어떤 내용을 다루나요?</summary><p>공항 이용(인천공항 스마트패스·김포공항 바이오 등록·다자녀 주차 할인), 호텔 포인트와 등급(5대 호텔 체인·호텔 포인트 4+1·힐튼 아너스 등급), 여행 준비(상비약·국가별 전압과 콘센트·기내 반입과 위탁 수하물) 세 갈래로 9편을 제공합니다.</p></details>
+  <details class="travel-hub-faq__item"><summary>가이드 내용이 최신인지 어떻게 확인하나요?</summary><p>글마다 게시일과 최종 확인일(reviewed_at)을 표시하고, 근거로 사용한 공식 약관·공항공사·항공사 자료를 ‘공식 출처’에 링크합니다. 9편 모두 2026년 12월 16일 기준으로 확인했습니다.</p></details>
+  <details class="travel-hub-faq__item"><summary>가이드와 함께 쓸 수 있는 도구는 무엇인가요?</summary><p>대한항공 보너스 좌석은 마일지도(/air/), 힐튼 하이엔드 호텔 119곳의 포인트 숙박과 주말숙박권은 힐튼포숙지도(/hotel/), 단위 환산은 단위 변환 계산기(/cal/unit/), 정부지원금·복지 검색은 혜택찾기(/benefits/)에서 바로 확인할 수 있습니다.</p></details>
+  <details class="travel-hub-faq__item"><summary>이용 요금이나 회원가입이 필요한가요?</summary><p>아니요. Everyday Travel의 가이드 9편과 연결된 도구는 모두 무료이며 회원가입·로그인 없이 볼 수 있습니다.</p></details>
+</section>
+<section class="travel-group" id="travel-tools" aria-labelledby="travel-tools-heading">
+  <div class="travel-section-head"><h2 id="travel-tools-heading">가이드와 함께 쓰는 도구</h2></div>
+  <ul class="travel-tool-list">
+    <li><a href="/air/"><strong>마일지도</strong> — 대한항공 보너스 좌석 조회, 직항 54개 노선의 프레스티지·일등석 좌석 현황</a></li>
+    <li><a href="/hotel/"><strong>힐튼포숙지도</strong> — 월도프 아스토리아·콘래드·LXR 119곳의 포인트 숙박 필요 포인트와 1포인트 가치</a></li>
+    <li><a href="/hotel/weekend-reward/"><strong>힐튼 주말숙박권</strong> — 주말숙박권(Free Night Reward)을 쓸 수 있는 호텔과 날짜</a></li>
+    <li><a href="/cal/unit/"><strong>단위 변환 계산기</strong> — 평·㎡·인치·온스·근·컵·화씨·KB/KiB 환산표와 FAQ</a></li>
+    <li><a href="/card/"><strong>이달의 카드지도</strong> — 카드 발급 캐시백·마일리지·공항라운지 혜택 비교</a></li>
+    <li><a href="/benefits/government-support/"><strong>정부지원금·복지 혜택 찾기</strong> — 출산·육아·청년·주거·생활·건강·돌봄 지원 안내</a></li>
+  </ul>
+</section>
+{% assign all_guides = site.pages | where: "layout", "travel-article" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Everyday Travel 여행 가이드","url":"https://dailyfoodfighter.com/blog/","numberOfItems":{{ all_guides.size }},"itemListElement":[{% for item in all_guides %}{"@type":"ListItem","position":{{ forloop.index }},"url":{{ item.url | absolute_url | jsonify }},"name":{{ item.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://dailyfoodfighter.com/blog/#faq","mainEntity":[{"@type":"Question","name":"Everyday Travel은 어떤 내용을 다루나요?","acceptedAnswer":{"@type":"Answer","text":"공항 이용(인천공항 스마트패스·김포공항 바이오 등록·다자녀 주차 할인), 호텔 포인트와 등급(5대 호텔 체인·호텔 포인트 4+1·힐튼 아너스 등급), 여행 준비(상비약·국가별 전압과 콘센트·기내 반입과 위탁 수하물) 세 갈래로 9편을 제공합니다."}},{"@type":"Question","name":"가이드 내용이 최신인지 어떻게 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"글마다 게시일과 최종 확인일(reviewed_at)을 표시하고, 근거로 사용한 공식 약관·공항공사·항공사 자료를 ‘공식 출처’에 링크합니다. 9편 모두 2026년 12월 16일 기준으로 확인했습니다."}},{"@type":"Question","name":"가이드와 함께 쓸 수 있는 도구는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"대한항공 보너스 좌석은 마일지도(/air/), 힐튼 하이엔드 호텔 119곳의 포인트 숙박과 주말숙박권은 힐튼포숙지도(/hotel/), 단위 환산은 단위 변환 계산기(/cal/unit/), 정부지원금·복지 검색은 혜택찾기(/benefits/)에서 바로 확인할 수 있습니다."}},{"@type":"Question","name":"이용 요금이나 회원가입이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. Everyday Travel의 가이드 9편과 연결된 도구는 모두 무료이며 회원가입·로그인 없이 볼 수 있습니다."}}]}</script>

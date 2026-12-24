@@ -21,7 +21,7 @@ og_image_height: 800
 og_image_alt: "힐튼, 메리어트 인터내셔널, 하얏트, IHG 호텔스 앤 리조트, 아코르 로고를 배치한 5대 호텔 체인 비교 표지"
 image: "/assets/images/travel/hotel-chains-logo-cover.jpg"
 official_sources: [{"name": "하얏트 일본 호텔", "url": "https://www.hyatt.com/en-US/promo/hotels-in-japan"}, {"name": "힐튼 몰디브 공식 목록", "url": "https://www.hilton.com/en/locations/maldives/resorts/"}, {"name": "인터컨티넨탈 다낭 공식 페이지", "url": "https://www.ihg.com/intercontinental/hotels/us/en/danang-city/dadha/hoteldetail"}, {"name": "아코르 파리 공식 목록", "url": "https://all.accor.com/a/en/destination/city/hotels-paris-v2996.html"}, {"name": "힐튼 호텔 목록", "url": "https://www.hilton.com/en/locations/"}, {"name": "메리어트 브랜드", "url": "https://www.marriott.com/brands.mi"}, {"name": "하얏트 브랜드·호텔 목록", "url": "https://www.hyatt.com/development/explore-hotels/"}, {"name": "IHG 브랜드", "url": "https://www.ihg.com/content/us/en/about/brands"}, {"name": "아코르 멤버십·브랜드", "url": "https://all.accor.com/loyalty-program/earn/stay/index.en.shtml"}]
-last_modified_at: "2026-12-16 15:52:17 +0900"
+last_modified_at: "2026-12-25 07:40:00 +0900"
 photo_credits: [{"author": "Ranojit Chakraborty / Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Conrad_Maldives_Rangali_Island_Resort_%E2%80%94_waterfront_and_terrace_(evening)_2016-06-23.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "edits": "크기 조정"}]
 ---
 

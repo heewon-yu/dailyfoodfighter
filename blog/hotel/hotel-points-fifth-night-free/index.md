@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "호텔 포인트 숙박 4+1 비교: 힐튼·메리어트·IHG의 차이"
-summary_sentences: ["힐튼은 실버 이상이 스탠다드 객실을 전액 포인트로 연박하면 다섯째 밤이 빠져요.", "메리어트는 최저 포인트 밤, IHG는 대상 카드로 네 번째 밤이 빠져요."]
+summary_sentences: ["힐튼은 실버 이상이 스탠다드 객실을 전액 포인트로 5박 이상 연박하면 다섯째 밤이 무료예요.", "메리어트는 5박 중 필요 포인트가 가장 낮은 밤, IHG는 미국 제휴카드로 4박 중 네 번째 밤이 빠져요.", "5박 포인트가 6만·5만·7만·6만·8만(합계 32만)이면 힐튼 방식은 24만, 메리어트 방식은 27만 포인트가 됩니다."]
 description: "호텔 포인트 숙박 4+1이 체인마다 어떻게 다른지 비교합니다. 힐튼의 다섯째 밤, 메리어트의 최저 포인트 밤, IHG 미국 제휴카드의 네 번째 밤을 구분하고 하얏트·아코르 포인트 사용법과 예약 화면에서 할인 확인하는 법을 알려드려요."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 734
 og_image_alt: "침대와 창 옆 의자가 있는 밝은 호텔 객실"
 image: "/assets/images/travel/hotel-points.jpg"
 official_sources: [{"name": "힐튼 아너스 약관", "url": "https://www.hilton.com/en/hilton-honors/terms/"}, {"name": "메리어트 5박 규칙", "url": "https://help.marriott.com/s/article/stay-for-5-pay-for-4-benefit"}, {"name": "IHG 미국 제휴카드 안내", "url": "https://www.ihg.com/onerewards/content/us/en/card"}, {"name": "하얏트 어워드 차트", "url": "https://world.hyatt.com/content/gp/en/rewards/free-nights-upgrades.html"}, {"name": "브랜드 익스플로러 조건", "url": "https://world.hyatt.com/content/gp/en/landing/brand-explorer-award.html"}, {"name": "ALL Accor 이용 약관", "url": "https://all.accor.com/a/en/loyalty-program/legal/terms-and-conditions.html"}]
-last_modified_at: "2026-12-16 15:52:17 +0900"
+last_modified_at: "2026-12-25 07:40:00 +0900"
 photo_credits: [{"author": "Lelani Badenhorst / Pexels", "source": "https://www.pexels.com/photo/scenic-view-of-a-resort-6789818/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크기 조정"}, {"author": "Max Vakhtbovych / Pexels", "source": "https://www.pexels.com/photo/room-interior-in-hotel-with-bed-6186829/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
 ---
 

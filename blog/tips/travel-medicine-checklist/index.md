@@ -11,7 +11,7 @@ travel_group: "tips"
 travel_order: 1
 reviewed_at: "2026-12-16"
 date: "2026-12-16 15:08:11 +0900"
-last_modified_at: "2026-12-16 15:52:17 +0900"
+last_modified_at: "2026-12-25 07:40:00 +0900"
 permalink: "/blog/tips/travel-medicine-checklist/"
 category: "여행 TIP"
 tags: ["여행상비약", "해외여행준비물", "가족여행", "처방약반입", "기내의약품", "여행건강", "일본의약품반입"]

@@ -100,6 +100,7 @@
 
   <nav class="bt-related" aria-label="관련 항목">
     <a href="/benefits/?topic={{ t.topic }}{% if t.facet %}&amp;facet={{ t.facet }}{% endif %}">조건 맞춤 검색</a>
+    <a href="/benefits/government-support/">정부지원금·복지 혜택 찾기 전체 안내</a>
     {% for r in t.related %}<a href="{{ r.url }}">{{ r.label | escape }}</a>{% endfor %}
   </nav>
   {% include share-bar.html text="이 지원금 정보, 필요할 사람에게 보내주세요" note="링크를 복사해 가족·지인에게 보내면 같은 조건으로 다시 확인할 수 있습니다." accent="#2c7655" %}

@@ -11,7 +11,7 @@ travel_group: "tips"
 travel_order: 3
 reviewed_at: "2026-12-16"
 date: "2026-12-16 15:08:11 +0900"
-last_modified_at: "2026-12-16 15:52:17 +0900"
+last_modified_at: "2026-12-25 07:40:00 +0900"
 permalink: "/blog/tips/carry-on-or-checked-baggage/"
 category: "여행 TIP"
 tags: ["기내반입품", "위탁수하물", "기내수하물", "보조배터리기내반입", "국제선액체", "면세품봉인", "인천공항"]

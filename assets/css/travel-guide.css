@@ -127,3 +127,19 @@
   .travel-credits{word-break:keep-all;line-break:strict}
   .travel-article time,.travel-card time{white-space:nowrap}
 }
+
+/* 2026-12-25: 허브 서두 직답·FAQ·연결 도구 (AEO·내부 링크) */
+.travel-hero-copy .travel-hub-answer{margin:14px 0 0;background:var(--guide-surface);border:1px solid var(--line)}
+.travel-hub-answer h2{font-size:.92rem;color:var(--guide-accent)}
+.travel-hub-answer p{font-size:.98rem;line-height:1.62}
+.travel-hub-faq{padding-top:30px}
+.travel-hub-faq__item{border:1px solid var(--line);border-radius:8px;background:var(--guide-surface);padding:10px 14px;margin:0 0 8px}
+.travel-hub-faq__item summary{cursor:pointer;font-weight:750;line-height:1.55}
+.travel-hub-faq__item p{margin:8px 0 0;color:var(--guide-muted);line-height:1.7}
+.travel-tool-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.travel-tool-list li{margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--guide-surface);line-height:1.55;font-size:.93rem}
+.travel-tool-list a{text-decoration:none;display:block;min-height:44px}
+.travel-tool-list strong{color:var(--ink)}
+@media(max-width:700px){.travel-tool-list{grid-template-columns:1fr}}
+.travel-learn .travel-learn__meta{margin:6px 0 0;font-size:.8rem;color:var(--guide-muted)}
+.travel-hero h1 .travel-hero-subtitle{display:block;margin-top:8px;font-size:clamp(1rem,1.8vw,1.25rem);font-weight:750;letter-spacing:-.01em;line-height:1.45;color:var(--ink)}

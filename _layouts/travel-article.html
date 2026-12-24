@@ -9,9 +9,29 @@ layout: travel-guide
     <p class="travel-kicker">{{ section_title }} 가이드</p>
     <h1>{{ page.title | escape }}</h1>
     <p class="travel-byline"><a href="/about/">Everyday.zip</a> · 게시 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
-    <div class="travel-learn"><h2>핵심 요약</h2><p>{% if page.summary_sentences.size > 0 %}{% for sentence in page.summary_sentences %}{% if forloop.first %}{{ sentence | escape }}{% else %} <span class="travel-summary-sentence">{{ sentence | escape }}</span>{% endif %}{% endfor %}{% else %}{{ page.summary | default: page.description | escape }}{% endif %}</p></div>
+    <div class="travel-learn"><h2>핵심 요약</h2><p>{% if page.summary_sentences.size > 0 %}{% for sentence in page.summary_sentences %}{% if forloop.first %}{{ sentence | escape }}{% else %} <span class="travel-summary-sentence">{{ sentence | escape }}</span>{% endif %}{% endfor %}{% else %}{{ page.summary | default: page.description | escape }}{% endif %}</p>{% if page.reviewed_at %}<p class="travel-learn__meta">공식 자료 기준 최종 확인 <time datetime="{{ page.reviewed_at }}">{{ page.reviewed_at | replace: '-', '.' }}</time></p>{% endif %}</div>
   </header>
   <div class="travel-prose">{{ content }}</div>
+  <section class="travel-related travel-tools" aria-labelledby="travel-tools-title">
+    <h2 id="travel-tools-title">이 가이드와 함께 쓰는 도구</h2>
+    <ul>
+      {% if page.travel_group == 'air' %}
+      <li><a href="/air/">마일지도 — 대한항공 보너스 좌석 조회</a></li>
+      <li><a href="/air/calendar/">대한항공 마일리지 좌석 달력·노선 지도</a></li>
+      <li><a href="/air/route/">대한항공 직항 54개 노선 전체 보기</a></li>
+      <li><a href="/air/guide/">마일지도 이용안내</a></li>
+      {% elsif page.travel_group == 'hotel' %}
+      <li><a href="/hotel/">힐튼포숙지도 — 힐튼 포인트 숙박 조회</a></li>
+      <li><a href="/hotel/points-stay/">힐튼 포인트 숙박 호텔 — 1포인트 가치</a></li>
+      <li><a href="/hotel/weekend-reward/">힐튼 주말숙박권 사용 가능 호텔</a></li>
+      <li><a href="/card/hotel/">호텔 제휴 신용카드 비교</a></li>
+      {% elsif page.travel_group == 'tips' %}
+      <li><a href="/cal/unit/">단위 변환 계산기 — 평·인치·온스·화씨·GB</a></li>
+      <li><a href="/card/lounge/">공항라운지 무료 카드 비교</a></li>
+      <li><a href="/air/guide/">마일지도 이용안내</a></li>
+      {% endif %}
+    </ul>
+  </section>
   <section class="travel-related" aria-labelledby="related-title">
     <h2 id="related-title">같이 읽으면 좋은 가이드</h2>
     <ul>{% assign related = site.pages | where: "travel_group", page.travel_group | sort: "travel_order" %}

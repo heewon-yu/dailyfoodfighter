@@ -1,7 +1,7 @@
 ---
 layout: "travel-article"
 title: "2026년 힐튼 아너스 등급 혜택과 롯데 힐튼 아멕스 비교"
-summary_sentences: ["힐튼 골드는 호텔에 따라 조식이나 식음료 크레딧을 받고, 다이아몬드는 대상 호텔의 라운지를 이용해요.", "제휴카드는 연회비와 실적도 비교하세요."]
+summary_sentences: ["힐튼 아너스는 실버 10박(또는 4회·미화 2,500달러), 골드 25박, 다이아몬드 50박이 한 해 달성 기준이에요.", "골드는 호텔에 따라 조식이나 식음료 크레딧을 받고, 다이아몬드는 대상 호텔의 라운지를 이용해요. 롯데 힐튼 아멕스는 연회비와 실적을 함께 보세요."]
 description: "2026년 힐튼 아너스 실버·골드·다이아몬드·다이아몬드 리저브의 승급 기준과 조식·라운지 혜택을 비교합니다. 롯데 힐튼 아멕스 두 종류의 기본 등급, 연회비, 상시 실적과 한시 완화 조건, 일반 아멕스 플래티넘과의 차이도 확인하세요."
 lang: "ko"
 no_hreflang: true
@@ -21,7 +21,7 @@ og_image_height: 1650
 og_image_alt: "대형 계단과 샹들리에가 있는 호텔 로비"
 image: "/assets/images/travel/hilton-tiers.jpg"
 official_sources: [{"name": "힐튼 등급 개편 공식 안내", "url": "https://www.hilton.com/en/p/hilton-honors/tier-updates/"}, {"name": "힐튼 아너스 약관", "url": "https://www.hilton.com/en/hilton-honors/terms/"}, {"name": "롯데카드 상품 비교", "url": "https://www.lottecard.co.kr/app/LPCDXAA_V022.lc?vtCdKndC=P14735-A14735"}, {"name": "힐튼 국내 제휴카드 안내", "url": "https://www.hilton.com/ko/hilton-honors/credit-cards/"}, {"name": "롯데 대상 행사", "url": "https://m.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=10849"}, {"name": "일반·완화 금액 비교 공지", "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8378"}, {"name": "아멕스 코리아 혜택 안내", "url": "https://www.americanexpress.com/ko-kr/network/benefits/offers/offer011.html"}]
-last_modified_at: "2026-12-16 15:52:17 +0900"
+last_modified_at: "2026-12-25 07:40:00 +0900"
 photo_credits: [{"author": "cottonbro studio / Pexels", "source": "https://www.pexels.com/photo/breakfast-table-setting-in-a-hotel-room-6466281/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": "크기 조정"}, {"author": "Faheem Ahamad / Pexels", "source": "https://www.pexels.com/photo/elegant-hotel-interior-with-grand-staircase-40495065/", "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "edits": ""}]
 ---
 

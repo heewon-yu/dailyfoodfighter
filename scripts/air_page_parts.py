@@ -16,6 +16,7 @@ CROSS_CARDS: tuple[tuple[str, str, str], ...] = (
     ("/hotel/", "힐튼포숙지도", "포인트 숙박 vs 세금 포함 현금가"),
     ("/map/overseas/", "해외지도", "도착지 호텔·미슐랭 식당 지도"),
     ("/card/picking/", "내 소비 피킹률 계산기", "연회비 빼고 실제 혜택 순위"),
+    ("/blog/", "공항·호텔 여행 가이드", "스마트패스·다자녀 주차·기내 반입 규정"),
 )
 
 AIR_LINKS: tuple[tuple[str, str], ...] = (
@@ -28,6 +29,7 @@ AIR_LINKS: tuple[tuple[str, str], ...] = (
     ("/air/guide/", "이용안내"),
     ("/air/award-seat-opening/", "좌석 오픈일"),
     ("/cal/miles/", "마일 가치 계산기"),
+    ("/blog/", "여행 가이드"),
 )
 
 SITE_LINKS: tuple[tuple[str, str], ...] = (

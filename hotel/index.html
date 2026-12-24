@@ -34,6 +34,10 @@
 /* 힐튼포숙지도 — 큰 제목 아래 검색용 한 줄 부제 (2026-11-30) */
 .hotel-hero p.hotel-hero__kw{margin:0 0 12px;color:#e4d8ff;font-size:.9rem;font-weight:700;letter-spacing:.01em;line-height:1.55;word-break:keep-all}
 @media(max-width:600px){.hotel-hero p.hotel-hero__kw{font-size:.84rem;line-height:1.6}}
+/* 2026-12-25: 서두 직답 요약(AEO) — 문맥 없이 떼어가도 숫자와 기준 시각이 남게 */
+.hotel-hero__answer{max-width:680px;margin:12px 0 0;padding:11px 14px;border-left:3px solid #c4b5fd;border-radius:8px;background:rgba(255,255,255,.08);color:#f4f0ff;font-size:.93rem;line-height:1.62;word-break:keep-all}
+.hotel-hero__answer b{color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.hotel-hero__answer{font-size:.86rem;line-height:1.58}}
 /* 전체 호텔 요약 — 기본 접힘, 펼친 표만 스크롤 */
 .hero-summary{margin:20px 0 0}
 .hero-summary__details{border:1px solid var(--line,#e8e3f5);border-radius:var(--radius-lg,20px);background:var(--card,#fff);box-shadow:var(--shadow)}
@@ -107,6 +111,7 @@
     <p class="hotel-hero__desc">
       콘래드·월도프 아스토리아·LXR의 숙박 포인트와 세금 포함 현금가를 비교하고, 숙박권을 쓸 호텔을 찾아보세요.
     </p>
+    <p class="hotel-hero__answer"><b>한눈에 답:</b> 힐튼포숙지도는 월도프 아스토리아·콘래드·LXR 영업 중 <b>119곳</b>의 힐튼 아너스 포인트 숙박 필요 포인트와 세금 포함 현금가를 비교해 1포인트 가치(원/P)를 보여 주는 무료 도구입니다. 주말숙박권(Free Night Reward)은 Standard Room Reward 객실에만 쓸 수 있고, 사용 가능한 호텔과 날짜를 함께 조회합니다. 데이터 기준 <span data-observed-at>2026-12-25 06:00 KST</span>.</p>
     <ul class="hero-stats" id="hero-stats">
       <li><b>119</b>곳 하이엔드</li>
       <li><b>119</b>곳 포인트 확인</li>
@@ -402,6 +407,16 @@
     </div>
   </section>
 
+  <section class="panel" aria-labelledby="hotel-blog-guides">
+      <h2 class="panel__title" id="hotel-blog-guides">호텔 포인트·등급 더 알아보기 — Everyday Travel 여행 가이드</h2>
+      <ul class="plain-list">
+        <li class="hint" style="margin:0">· <a href="/blog/hotel/hotel-points-fifth-night-free/">호텔 포인트 숙박 4+1 비교: 힐튼·메리어트·IHG의 차이</a> — 5박 중 어느 밤이 빠지는지 체인별로 정리</li>
+        <li class="hint" style="margin:0">· <a href="/blog/hotel/hilton-honors-elite-tiers/">2026년 힐튼 아너스 등급 혜택과 롯데 힐튼 아멕스 비교</a> — 실버·골드·다이아몬드 기준과 제휴카드</li>
+        <li class="hint" style="margin:0">· <a href="/blog/hotel/five-hotel-chains/">5대 호텔 체인 비교: 힐튼·메리어트·하얏트·IHG·아코르</a> — 여행지별로 먼저 볼 브랜드</li>
+        <li class="hint" style="margin:0">· <a href="/blog/">Everyday Travel 전체 글 보기</a> — 공항 이용·호텔·여행 준비 가이드 9편</li>
+      </ul>
+    </section>
+
   <div class="notice">
     <span class="notice__icon" aria-hidden="true">i</span>
     <div>
@@ -596,6 +611,10 @@
       <ul>
         <li><a href="/hotel/points-stay/">힐튼 포인트 숙박 호텔 조회 — 1포인트 가치</a></li>
         <li><a href="/hotel/weekend-reward/">힐튼 주말숙박권 사용 가능 호텔</a></li>
+        <li><a href="/blog/hotel/hotel-points-fifth-night-free/">호텔 포인트 숙박 4+1 비교 — 힐튼·메리어트·IHG</a></li>
+        <li><a href="/blog/hotel/hilton-honors-elite-tiers/">2026년 힐튼 아너스 등급 혜택과 롯데 힐튼 아멕스</a></li>
+        <li><a href="/blog/hotel/five-hotel-chains/">5대 호텔 체인 비교 — 힐튼·메리어트·하얏트·IHG·아코르</a></li>
+        <li><a href="/blog/">Everyday Travel — 공항·호텔·여행 가이드 전체</a></li>
         <li><a href="/air/">마일지도 — 대한항공 보너스좌석 조회</a></li>
         <li><a href="/macro/">경제지표지도 — 공포·탐욕·금리·물가</a></li>
         <li><a href="/cal/">한번에 계산기 — 12가지 계산기</a></li>

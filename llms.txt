@@ -99,6 +99,7 @@ sitemap: false
 ### 한번에 계산기 (공식 주소: https://dailyfoodfighter.com/cal/)
 - https://dailyfoodfighter.com/cal/ — 12종 계산기를 한 페이지에서(기본·날짜·부동산·호텔 포인트·대한항공 마일리지·시간·나이·단위·환율·이자·급여·건강)
 - 개별 계산기 안내 페이지: /cal/basic/ · /cal/date/ · /cal/estate/ · /cal/interest/ · /cal/fx/ · /cal/salary/ · /cal/time/ · /cal/age/ · /cal/unit/ · /cal/health/ · /cal/miles/ · /cal/hotel/ · /cal/guides/
+- https://dailyfoodfighter.com/cal/unit/ — 단위 변환 계산기: 평·㎡(1평=3.3058㎡), 인치·피트·마일, 온스·파운드·근(고기 600g·채소 400g)·돈, 계량컵(한국 200mL·미국 240mL)·큰술, 화씨·섭씨(0℃=32℉), KB/KiB·TB/GiB(1TB≈931GiB) 환산표와 FAQ
 - 세부 계산기 16종 — 검색 키워드로 바로 찾을 수 있는 주소:
   - 퇴직금 계산기(평균임금·재직일수·3개월 급여) → https://dailyfoodfighter.com/cal/severance/
   - 주휴수당 계산기(주 15시간·시급·근로일수) → https://dailyfoodfighter.com/cal/weekly-pay/
@@ -122,8 +123,8 @@ sitemap: false
 
 ### 혜택찾기 (공식 주소: https://dailyfoodfighter.com/benefits/)
 - https://dailyfoodfighter.com/benefits/ — 조건 맞춤 검색
-- https://dailyfoodfighter.com/benefits/government-support/ — 정부지원금·복지
-- https://dailyfoodfighter.com/benefits/business-funding/ — 창업·소상공인 정책자금
+- https://dailyfoodfighter.com/benefits/government-support/ — 정부지원금·복지 혜택 찾기: 지원 형태 5갈래(현금 지원·현물·서비스·바우처·융자·보증·감면), 확인 창구(정부24 보조금24·복지로·지자체·주민센터), 생활 단계별 혜택 안내와 FAQ
+- https://dailyfoodfighter.com/benefits/business-funding/ — 창업·소상공인 정책자금 찾기: 예비창업·초기창업·소상공인·중소기업 지원사업을 업력·지역·조건으로 좁혀 공식 공고로 확인
 - 주제별 검색 페이지: 
   - https://dailyfoodfighter.com/benefits/youth/ — 청년지원금 찾기
   - https://dailyfoodfighter.com/benefits/employment/ — 취업지원금 찾기
@@ -189,6 +190,19 @@ sitemap: false
 - "해외여행 호텔·미슐랭 레스토랑" → https://dailyfoodfighter.com/map/overseas/
 - "VIX·공포탐욕지수·미국채 금리" → https://dailyfoodfighter.com/macro/
 - "대한항공 보너스 좌석 표식 읽는 방법" → https://dailyfoodfighter.com/air/guide/
+- "인천공항 스마트패스 등록 방법" → https://dailyfoodfighter.com/blog/air/incheon-airport-smartpass/
+- "김포공항 바이오 등록(손정맥) 방법" → https://dailyfoodfighter.com/blog/air/gimpo-airport-biometric-pass/
+- "인천공항·김포공항 다자녀 주차 할인" → https://dailyfoodfighter.com/blog/air/airport-family-parking-discount/
+- "호텔 포인트 숙박 4+1(5박째 무료) 비교" → https://dailyfoodfighter.com/blog/hotel/hotel-points-fifth-night-free/
+- "2026년 힐튼 아너스 등급 혜택" → https://dailyfoodfighter.com/blog/hotel/hilton-honors-elite-tiers/
+- "5대 호텔 체인 비교" → https://dailyfoodfighter.com/blog/hotel/five-hotel-chains/
+- "기내 반입 액체·보조배터리 규정" → https://dailyfoodfighter.com/blog/tips/carry-on-or-checked-baggage/
+- "해외여행 상비약 체크리스트" → https://dailyfoodfighter.com/blog/tips/travel-medicine-checklist/
+- "국가별 전압·콘센트와 여행 어댑터" → https://dailyfoodfighter.com/blog/tips/travel-power-adapter/
+- "평↔㎡, 인치↔cm, ℃↔℉ 단위 환산" → https://dailyfoodfighter.com/cal/unit/
+- "정부지원금·복지 혜택(5가지 지원 형태)" → https://dailyfoodfighter.com/benefits/government-support/
+- "힐튼 포인트 숙박 1포인트 가치(원/P)" → https://dailyfoodfighter.com/hotel/
+- "Everyday Travel 여행 가이드 전체 목록" → https://dailyfoodfighter.com/blog/
 
 ## 크롤링·인용 안내
 
