@@ -4720,7 +4720,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4734,7 +4734,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4742,13 +4742,13 @@
       "destination": "ICN",
       "departure_date": "2026-12-25",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4762,7 +4762,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4776,7 +4776,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4790,7 +4790,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4804,7 +4804,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4818,7 +4818,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4832,7 +4832,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4846,7 +4846,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4860,7 +4860,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4874,7 +4874,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4888,7 +4888,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4902,7 +4902,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4916,7 +4916,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4930,7 +4930,7 @@
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-24T01:30:00+09:00",
-      "collected_at": "2026-12-23T21:27:57.714Z"
+      "collected_at": "2026-12-24T10:47:14.147Z"
     },
     {
       "program": "KE_SKYPASS",
