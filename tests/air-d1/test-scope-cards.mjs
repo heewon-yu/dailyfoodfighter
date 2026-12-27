@@ -115,6 +115,21 @@ const compareAll = async () => {
     `from=${future[0]}-10&to=${future[0]}-12`, 'limit=100&offset=250', 'limit=7', 'limit=100&offset=999999', '']) {
     await same('한 달 달력(조건)', routes, `/api/air/routes?month=${future[0]}&${q}`);
   }
+  /* 노선을 한쪽만 정한 달 조회도 카드로 답한다. */
+  for (const q of [`origin=${scopeList[0].origin}`, `destination=${scopeList[0].destination}&cabin=first`, 'origin=ZZZ']) {
+    await same('한 달 달력(한쪽 공항)', routes, `/api/air/routes?month=${future[0]}&${q}`);
+  }
+  /* 달도 노선도 없는 조회는 표를 읽지 않고 거절한다. */
+  for (const q of ['', '?limit=1', '?origin=ICN', '?destination=LAX', '?cabin=first', '?status=available', '?cabin=business&status=available',
+    '?program=KE_SKYPASS', '?from=2026-01-01&to=2030-01-01', '?offset=20000&limit=20000', '?month=', '?scopes=']) {
+    for (const db of [plain, carded]) {
+      const r = await get(db, routes, `/api/air/routes${q}`);
+      assert.equal(r.status, 400, q); assert.equal(r.body.error, 'filter_required', q); assert.equal(r.read, 0, q);
+    }
+  }
+  /* 달 없이도 받는 두 가지 */
+  assert.equal((await get(carded, routes, '/api/air/routes?cabin=first&status=available')).status, 200);
+  assert.equal((await get(carded, routes, `/api/air/routes?origin=${scopeList[0].origin}&destination=${scopeList[0].destination}`)).status, 200);
   for (let i = 0; i + 25 <= scopeList.length && i < 500; i += 100) {
     const text = list => list.map(s => `${s.origin}-${s.destination}-${s.month}`).join(',');
     await same('노선 묶음', routes, `/api/air/routes?scopes=${text(scopeList.slice(i, i + 25))}`);

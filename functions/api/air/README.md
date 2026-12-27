@@ -23,6 +23,11 @@ GET /api/air/routes?origin=ICN&destination=ORD&month=2026-12&cabin=business
 (`program, origin, destination, departure_date, month, cabin, status, seat_count, points,
 first_combined, source_updated_at, collected_at, updated_at`).
 
+
+**달(`month`)이나 노선(`origin`+`destination`), `scopes` 가운데 하나는 꼭 있어야 한다.** 없으면 표를 읽지 않고
+400 `filter_required` 로 답한다. 조건 없는 조회 한 번이 정렬 때문에 약 16만 행을 읽어, 30번이면 계정 하루
+무료 한도(500만 행)를 다 쓰기 때문이다. 예외는 색인으로 수십 행만 읽는 `cabin=first&status=available` 뿐이다.
+
 ## 쓰기 (수집기 전용)
 
 ```
