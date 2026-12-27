@@ -274,14 +274,24 @@ export async function onRequestGet({ request, env }) {
   const scopesParam = url.searchParams.get('scopes');
   if (scopesParam) return scopedGet(request, env, scopesParam);
 
+  /* 달도 노선도 없는 조회는 정렬하느라 표 전체(한 번에 16만 행)를 읽는다. 30번이면 계정 하루 한도가 찬다.
+     색인으로 몇십 행만 읽는 '일등석 좌석 있음'만 달 없이 받는다. */
+  const firstOpen = where.includes('cabin = ?') && String(cabin).trim().toLowerCase() === 'first' &&
+    where.includes('status = ?') && String(status).trim().toLowerCase() === 'available';
+  if (!month && !(origin && destination) && !firstOpen) {
+    return json({ ok: false, error: 'filter_required', detail: 'month=YYYY-MM 또는 origin과 destination을 함께 지정하세요.' }, 400);
+  }
+
   const clause = where.length ? ` WHERE ${where.join(' AND ')}` : '';
   /* COUNT(*) 는 같은 조건을 한 번 더 훑는다(달 단위 조회면 전체 표 8만 행).
      노선-월을 모두 지정한 수집기 verify 만 정확한 total 이 필요하므로 그때만 센다. */
   const needTotal = Boolean(origin && destination && month);
 
-  /* 달만 고른 조회(노선 전체)는 노선-월 카드로 답한다 — 6천 행 대신 노선 수(약 100행)만 읽는다. */
-  const monthOnly = month && !origin && !destination ? isoMonth(month) : null;
+  /* 노선을 다 정하지 않은 달 조회는 노선-월 카드로 답한다 — 6천 행 대신 노선 수(약 100행)만 읽는다. */
+  const monthOnly = month && !(origin && destination) ? isoMonth(month) : null;
   const matches = row =>
+    (!origin || row.origin === iata(origin)) &&
+    (!destination || row.destination === iata(destination)) &&
     (!cabin || row.cabin === String(cabin).trim().toLowerCase()) &&
     (!status || row.status === String(status).trim().toLowerCase()) &&
     (!program || row.program === String(program).trim().toUpperCase()) &&
