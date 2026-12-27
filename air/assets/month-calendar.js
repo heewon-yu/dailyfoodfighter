@@ -8,7 +8,7 @@
     return "unavailable";
   }
 
-  function grid({ month, rows: monthRows, origin, meta, selectedDate, onSelect, cabinKey }) {
+  function grid({ month, rows: monthRows, referenceRows = [], origin, meta, selectedDate, onSelect, cabinKey }) {
     const [year, monthNumber] = month.split("-").map(Number);
     const grid = Air.el("div", { class: "calendar-grid", role: "grid", "aria-label": `${year}년 ${monthNumber}월 좌석 달력` });
 
@@ -38,6 +38,7 @@
       const date = `${month}-${String(day).padStart(2, "0")}`;
       const dayRows = monthRows.filter(row => row.date === date);
       const status = dayState(dayRows);
+      const refs = referenceRows.filter(row => row.departure_date === date);
       const season = Air.award ? Air.award.seasonOf(date, seasonOrigin) : { peak: false, label: "" };
 
       const availableCabins = cabins.filter(cabin =>
@@ -71,6 +72,10 @@
           title: `${cabin.name} 좌석 표시`
         }));
       }
+      for (const row of refs) {
+        const letter = row.cabin === "first" ? "F" : "P";
+        marks.append(Air.el("span", {class:"calendar-day__mark",style:"color:#754b08;background:#fff5da;border:1px dashed #b98a48",text:letter, title:`이전 조회 결과 · ${Air.fmtDateTime(row.observed_at)}`}));
+      }
       if (hasNew) {
         marks.append(Air.el("span", { class: "badge badge--new", style: "font-size:9.5px;padding:1px 4px", text: "NEW" }));
       }
@@ -78,14 +83,14 @@
 
       cell.append(Air.el("span", {
         class: "calendar-day__state",
-        text: status === "available" ? "있음" : status === "nodata" ? "" : "없음"
+        text: status === "available" ? "있음" : status === "nodata" ? (refs.length ? "참고" : "") : (refs.length ? "직접 없음" : "없음")
       }));
 
       if (season.peak) cell.append(Air.el("span", { class: "calendar-day__peak", text: "성수기" }));
 
       cell.setAttribute("aria-label",
         `${date} ${season.peak ? "성수기 " : "평수기 "}${status === "available" ? availableCabins.map(cabin => cabin.name).join(", ") + " 좌석 표시" :
-          status === "nodata" ? "미조회" : "좌석 없음"}${stale ? ", 이전 조회 결과" : ""}`);
+          status === "nodata" ? "미조회" : "좌석 없음"}${stale ? ", 이전 조회 결과" : ""}${refs.length ? ", 별도 참고 좌석" : ""}`);
 
       cell.addEventListener("click", () => {
         onSelect(selectedDate === date ? "" : date);
@@ -100,6 +105,7 @@
       legendItem("is-nodata", "빈칸 = 미조회"),
       ...(mixedAge ? [legendItem("is-stale", `이전 조회 결과(${Air.FRESH_HOURS}시간 지남)`)] : []),
       legendItem("is-peak", "성수기 기간"),
+      ...(referenceRows.length ? [Air.el("span", {text:"금색 점선 P/F = 이전 조회 결과"})] : []),
       ...cabins.map(cabin => Air.el("span", null, [
         Air.el("span", { class: `calendar-day__mark ${cabin.cls}`, text: cabin.letter }),
         cabin.name
