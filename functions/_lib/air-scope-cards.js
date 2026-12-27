@@ -87,19 +87,20 @@ export async function readScopeCards(db, scopes) {
   }
 }
 
+/** scope-cards.sql 의 채우기(③)가 끝났는가 — 그 뒤로는 모든 업로드가 카드를 함께 쓴다. */
+const cardsReady = db => db.prepare("SELECT 1 AS ok FROM air_shared_results WHERE key = 'cards-ready'").first();
+
 /**
  * 한 달의 모든 행(출발일·출발지·도착지·등급 순 — 원본 표 ORDER BY 와 같은 순서).
- * 카드 행 수 합이 월별 집계(air_month_summary.total)와 다르면 덜 채워진 것이므로 null.
+ * 채우기가 끝나지 않았으면 null. (월별 집계 total 과 견주지 않는다 — 동시 업로드로 몇 행 어긋날 수 있다.)
  */
 export async function readMonthRows(db, month) {
   try {
-    const summary = await db.prepare('SELECT total FROM air_month_summary WHERE month = ?').bind(month).first();
-    if (!summary) return null;
+    if (!await cardsReady(db)) return null;
     const { results } = await db.prepare(
-      'SELECT month, origin, destination, n, body FROM air_scope_cards WHERE month = ? ORDER BY origin, destination'
+      'SELECT month, origin, destination, body FROM air_scope_cards WHERE month = ? ORDER BY origin, destination'
     ).bind(month).all();
     const cards = results || [];
-    if (cards.reduce((sum, card) => sum + card.n, 0) !== summary.total) return null;
     /* 카드는 (출발지, 도착지) 순, 카드 안은 (출발일, 등급) 순이므로 날짜별로 담기만 하면 정렬이 끝난다. */
     const byDate = new Map();
     for (const card of cards) {
@@ -118,8 +119,7 @@ export async function readMonthRows(db, month) {
 /** 이력 id 창 (from, to] 에 마지막 업로드가 든 노선-월 — 색인만 읽는다. 준비 전이면 null. */
 export async function readChangedCards(db, from, to) {
   try {
-    const ready = await db.prepare("SELECT 1 AS ok FROM air_shared_results WHERE key = 'cards-ready'").first();
-    if (!ready) return null;
+    if (!await cardsReady(db)) return null;
     const { results } = await db.prepare(
       `SELECT origin, destination, month, collected_at, received_at,
               CASE WHEN checked_run_id > ? THEN checked_at END AS checked_at,
