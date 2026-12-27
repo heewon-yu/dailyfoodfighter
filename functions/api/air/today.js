@@ -1,5 +1,6 @@
 // Read-only activity list. No crawler, queue, writes, or deployment per refresh.
 import { cacheKeyUrl } from '../../_lib/air-cache.js';
+import { cardKey, cardRows, readScopeCards } from '../../_lib/air-scope-cards.js';
 import { FRESH_HOURS } from '../../_lib/air-refresh-freshness.js';
 import { json } from '../../_shared/http.js';
 
@@ -66,19 +67,89 @@ FROM ranked r JOIN seats s USING (origin,destination,month)
 WHERE r.rn = 1 ORDER BY r.received_at DESC, r.id DESC
 `;
 
+// 위 SQL 과 같은 규칙에서 창 안의 이력과 큐 판정만 읽는다. 순위·좌석은 아래 JS 와 노선-월 카드가 맡는다
+// (임시 표·정렬도 D1 읽기로 세어져 같은 결과에 열 배 가까이 든다).
+const RUNS_SQL = `
+SELECT r.id, r.origin, r.destination, r.month, r.collected_at, r.received_at, r.upserted, r.actor,
+       datetime(r.collected_at) >= datetime(?) AS in_queue_window,
+       (r.received_at >= ? AND datetime(r.collected_at) >= datetime(?)) AS in_day,
+       (SELECT q.status FROM air_refresh_queue q
+         WHERE q.origin = r.origin AND q.destination = r.destination AND q.month = r.month
+           AND q.started_at IS NOT NULL AND q.started_at <= r.received_at
+           AND (q.finished_at >= r.received_at OR q.finished_at IS NULL)
+         ORDER BY q.requested_at DESC, q.id DESC LIMIT 1) AS queue_status
+  FROM air_ingest_runs r
+ WHERE r.id > ? AND r.id <= ? AND r.program = 'KE_SKYPASS'
+   AND r.received_at >= ? AND r.received_at < ?
+   AND datetime(r.collected_at) >= datetime(?) AND datetime(r.collected_at) < datetime(?)
+   AND r.actor LIKE 'full-scope:%'
+   AND r.origin NOT IN ('CNX','MEL') AND r.destination NOT IN ('CNX','MEL')`;
+
+/** 노선-월마다 큐 완료 1건·일반 수집 1건씩, 가장 최근 것만 최신순으로. */
+function latestRuns(rows) {
+  const seen = new Set();
+  return rows
+    .filter(r => (r.queue_status === 'done' ? r.in_queue_window : r.queue_status === null && r.in_day))
+    .sort((a, b) => (a.received_at < b.received_at ? 1 : a.received_at > b.received_at ? -1 : b.id - a.id))
+    .filter(r => {
+      const key = `${cardKey(r)}|${r.queue_status === 'done'}`;
+      return !seen.has(key) && seen.add(key);
+    })
+    .map(r => ({
+      origin: r.origin, destination: r.destination, month: r.month, checked_at: r.collected_at,
+      source: r.queue_status === 'done' ? 'queue'
+        : r.actor === 'full-scope:near-term-first' ? 'near_term_first' : 'collection',
+      rows_written: Number(r.upserted > 0)
+    }));
+}
+
+function seatSummary(card, today) {
+  const rows = cardRows(card).filter(r => r.program === 'KE_SKYPASS' && r.departure_date >= today);
+  const open = cabin => rows.filter(r => r.cabin === cabin && r.status === 'available');
+  const seen = cabin => Number(rows.some(r => r.cabin === cabin && r.status === 'unavailable'));
+  return { business_date: open('business')[0]?.departure_date ?? null, first_date: open('first')[0]?.departure_date ?? null,
+    business_seen: seen('business'), first_seen: seen('first'), first_combined: Number(open('first').some(r => r.first_combined === 1)) };
+}
+
+/** 카드로 만든 목록. 카드가 하나라도 없으면 null(원본 표 조회로 되돌아간다). */
+async function itemsFromCards(db, floor, max, w) {
+  const { results: runs = [] } = await db.prepare(RUNS_SQL)
+    .bind(w.queueStart, w.dailyStart, w.dailyStart, floor, max, w.start, w.end, w.start, w.end).all();
+  const results = latestRuns(runs);
+  const scopes = [...new Map(results.map(row => [cardKey(row), row])).values()];
+  const cards = await readScopeCards(db, scopes);
+  if (!cards || scopes.some(scope => !cards.has(cardKey(scope)))) return null;
+  const seats = new Map([...cards].map(([key, card]) => [key, seatSummary(card, w.date)]));
+  return results.map(row => ({ ...row, ...seats.get(cardKey(row)) }));
+}
+
+/** 창 시작보다 확실히 오래된 가장 가까운 이력 id — 최근 800건을 다 읽지 않는다(한 번에 1행씩). */
+async function windowFloor(db, max, min, start) {
+  const safe = new Date(Date.parse(start) - 10 * 60000).toISOString();
+  for (const back of [100, 200, 400]) {
+    if (max - back <= min) break;
+    const row = await db.prepare('SELECT id, received_at FROM air_ingest_runs WHERE id <= ? ORDER BY id DESC LIMIT 1')
+      .bind(max - back).first();
+    if (row && row.received_at < safe) return row.id;
+  }
+  return min;
+}
+
 export async function loadToday(db, window) {
   const head = await db.prepare('SELECT MAX(id) AS id FROM air_ingest_runs').first();
   const max = Number(head?.id) || 0;
   const min = Math.max(0, max - RUN_WINDOW);
-  const { results = [] } = await db.prepare(SQL)
-    .bind(min, max, window.start, window.end, window.start, window.end, window.queueStart, window.dailyStart, window.dailyStart, window.date).all();
+  const floor = await windowFloor(db, max, min, window.start);
+  const items = await itemsFromCards(db, floor, max, window) || (await db.prepare(SQL)
+    .bind(floor, max, window.start, window.end, window.start, window.end, window.queueStart, window.dailyStart, window.dailyStart, window.date)
+    .all()).results || [];
   let partial = false;
   if (min > 0) {
     const edge = await db.prepare('SELECT received_at FROM air_ingest_runs WHERE id <= ? ORDER BY id DESC LIMIT 1')
       .bind(min).first();
     partial = Boolean(edge?.received_at && edge.received_at >= window.start);
   }
-  return { ok: true, date: window.date, partial, items: results };
+  return { ok: true, date: window.date, partial, items };
 }
 
 function respond(data, w) {

@@ -33,10 +33,17 @@
  *   · D1 이 읽는 행은 같다(같은 id 창을 PK 범위로 훑는다). since 는 창이 스냅숏 이후를
  *     모두 덮는지 확인(truncated)하는 데만 쓴다. 응답 limit 상한만 창 크기에 맞춰 넓힌다.
  *
+ * 노선-월 카드 (2026-12-27)
+ *   · all=1 이고 노선·월 필터가 없으면 이력 표를 묶지 않고 카드 색인(노선-월당 1행)을 읽고,
+ *     그 결과를 데이터 세대마다 한 번만 계산해 모든 접속 지점이 함께 쓴다(air_shared_results 1행).
+ *     이때 upserted·pruned·runs(프론트가 쓰지 않는 합계)는 응답에 없다.
+ *   · 카드가 준비되지 않았으면 아래 GROUP BY 로 답한다.
+ *
  * D1 바인딩(AIR_DB)이 없으면 503 database_unavailable.
  */
 
 import { withEdgeCache } from '../../_lib/air-cache.js';
+import { readChangedCards, readShared, writeShared } from '../../_lib/air-scope-cards.js';
 import { json, routeHandler } from '../../_shared/http.js';
 import { iata, isoMonth } from '../../_shared/validation.js';
 
@@ -48,6 +55,8 @@ const MAX_ALL_LIMIT = 2000;
    스냅숏(생성 후 최대 48시간)보다 새로운 변경은 모두 들어온다. */
 const DEFAULT_SPAN = 800;
 const MAX_SPAN = 8000;
+/* 프론트가 쓰는 두 창(기본·재시도)만 공용 결과로 둔다 — 임의 span 으로 표가 늘지 않게. */
+const SHARED_SPANS = new Set([DEFAULT_SPAN, MAX_SPAN]);
 
 function isoStamp(value) {
   const v = String(value || '').trim();
@@ -101,6 +110,36 @@ export async function onRequestGet({ request, env }) {
         const head = await db.prepare('SELECT MAX(id) AS max_id FROM air_ingest_runs').first();
         const maxId = head && Number.isFinite(head.max_id) ? head.max_id : 0;
         const windowStart = Math.max(0, maxId - span);
+
+        if (all && !origin && !destination && !month && SHARED_SPANS.has(span)) {
+          const key = `changes:${span}`;
+          let shared = await readShared(db, key, maxId);
+          if (!shared) {
+            const cards = await readChangedCards(db, windowStart, maxId);
+            if (cards) {
+              const edge = windowStart > 0
+                ? await db.prepare('SELECT collected_at FROM air_ingest_runs WHERE id = ?').bind(windowStart + 1).first()
+                : null;
+              cards.sort((a, b) => (a.received_at < b.received_at ? 1 : a.received_at > b.received_at ? -1 : 0));
+              shared = { edgeAt: (edge && edge.collected_at) || null, scopes: cards };
+              await writeShared(db, key, maxId, shared);
+            }
+          }
+          if (shared) {
+            const scopes = shared.scopes.slice(0, limit);
+            return json({
+              ok: true,
+              source: 'd1',
+              since,
+              mode: 'all',
+              count: scopes.length,
+              truncated: shared.scopes.length > limit ||
+                Boolean(shared.edgeAt && Date.parse(shared.edgeAt) > Date.parse(since)),
+              scanned: { from: windowStart, max: maxId, span },
+              scopes
+            }, 200, 'public, max-age=60');
+          }
+        }
 
         /* id 상한(maxId)을 함께 주면 갱신 이력 표 전체를 훑지 않고 PK 범위(창)만 읽는다.
            상한이 없으면 SQLite 가 GROUP BY 인덱스를 골라 표 전체(수천 행)를 스캔했다. */

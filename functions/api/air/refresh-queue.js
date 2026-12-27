@@ -96,6 +96,23 @@ function claimOrderSql(starvationCutoff) {
   };
 }
 
+/**
+ * 대기 행 전체를 claimOrderSql 과 같은 순서로. 인출 한 번에 한 번만 읽는다 —
+ * SQL 정렬은 임시 표 읽기까지 세어져 대기 행의 두 배가 들고, 대기 수 COUNT 도 같은 행을 또 읽는다.
+ */
+async function pendingInClaimOrder(db) {
+  const { results } = await db
+    .prepare(`SELECT id, origin, destination, month, requested_at, started_at
+                FROM air_refresh_queue WHERE status = 'pending'`)
+    .all();
+  const cutoff = sinceIso(STARVATION_MINUTES);
+  const since = row => row.started_at ?? row.requested_at;
+  const rank = row => (since(row) <= cutoff ? 0 : 2) +
+    (FIRST_CLASS_DESTINATIONS.includes(row.destination) || FIRST_CLASS_DESTINATIONS.includes(row.origin) ? 0 : 1);
+  return (results || []).sort((a, b) => rank(a) - rank(b) ||
+    (since(a) < since(b) ? -1 : since(a) > since(b) ? 1 : a.id - b.id));
+}
+
 function itemOf(row) {
   if (!row) return null;
   return {
@@ -117,12 +134,15 @@ function itemOf(row) {
  * 큐 현황. 워커는 pending·processing 만 쓴다(heartbeat 보고·IDLE 로그).
  * 끝난 행 24시간 집계(done_24h·failed_24h)는 그 구간 행을 전부 읽는데 쓰는 곳이 없어
  * 점검용 peek 에서만 센다(2026-12-13 — 워커가 90초마다 폴링하며 하루 960번 읽던 값).
- * @param {{ recent?: boolean }} [options]
+ * @param {{ recent?: boolean, pending?: number }} [options]
  */
-async function counts(db, { recent = false } = {}) {
+async function counts(db, { recent = false, pending: known = null } = {}) {
   const number = row => (row && Number.isFinite(row.n) ? row.n : 0);
+  /* 인출 조회가 대기 수를 이미 셌으면(known) 같은 행을 다시 읽지 않는다. */
   const active = [
-    db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'pending'`).first(),
+    Number.isFinite(known)
+      ? { n: known }
+      : db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'pending'`).first(),
     db.prepare(`SELECT COUNT(*) AS n FROM air_refresh_queue WHERE status = 'processing'`).first()
   ];
   if (!recent) {
@@ -231,19 +251,11 @@ export async function onRequestGet({ request, env }) {
     }
 
     const staleRecovered = await recoverStale(db);
-    await prunePendingQueue(db);
+    let pruned = false;
 
-    const order = claimOrderSql(sinceIso(STARVATION_MINUTES));
+    let waiting = await pendingInClaimOrder(db);
     for (let attempt = 0; attempt < CLAIM_ATTEMPTS; attempt += 1) {
-      const candidate = await db
-        .prepare(
-          `SELECT * FROM air_refresh_queue
-            WHERE status = 'pending'
-            ${order.sql}
-            LIMIT 1`
-        )
-        .bind(...order.params)
-        .first();
+      const candidate = waiting.shift();
 
       if (!candidate) {
         return json({
@@ -253,6 +265,16 @@ export async function onRequestGet({ request, env }) {
           counts: await counts(db),
           stale_recovered: staleRecovered
         });
+      }
+
+      /* 지난 달·제외 공항 요청이 맨 앞에 왔을 때만 한꺼번에 정리한다(폴링마다 대기 행 전체를 읽지 않게). */
+      const thisMonth = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 7);
+      if (!pruned && (candidate.month < thisMonth ||
+          EXCLUDED_AIRPORTS.has(candidate.origin) || EXCLUDED_AIRPORTS.has(candidate.destination))) {
+        pruned = true;
+        await prunePendingQueue(db);
+        waiting = await pendingInClaimOrder(db);
+        continue;
       }
 
       const nowIso = new Date().toISOString();
@@ -293,7 +315,7 @@ export async function onRequestGet({ request, env }) {
         ok: true,
         item: itemOf(row),
         fresh,
-        counts: await counts(db),
+        counts: await counts(db, { pending: waiting.length }),
         stale_recovered: staleRecovered
       });
     }
