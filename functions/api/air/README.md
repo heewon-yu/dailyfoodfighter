@@ -277,7 +277,7 @@ D1 은 읽은 **행 수**로 센다. 좌석 표의 노선-월(약 60행)을 `air
 
 (로컬 D1 엔진 `rows_read`, 저장소 스냅숏 기준)
 
-- 원본은 `air_award_dates` 다. 카드는 `POST /api/air/routes` 가 같은 batch 에서 다시 만든다. **좌석 표를 다른 경로로 고치면 카드는 따라가지 않는다** — `DELETE FROM air_scope_cards` 후 `scope-cards.sql` 의 ③ 을 다시 실행한다.
-- 카드가 없거나 월별 집계와 행 수가 다르면 원본 표를 읽는다.
+- 원본은 `air_award_dates` 다. 카드는 `POST /api/air/routes` 가 같은 batch 에서 다시 만든다. **좌석 표를 다른 경로로 고치면 카드는 따라가지 않는다** — 아래 되돌리기 후 `scope-cards.sql` 의 ③ 을 다시 실행한다.
+- 카드가 없거나 채우기가 끝나지 않았으면(`air_shared_results` 의 `cards-ready` 없음) 원본 표를 읽는다.
 - 표 만들기·채우기: `scope-cards.sql`. 되돌리기: `DELETE FROM air_scope_cards; DELETE FROM air_shared_results;` (원본 표로 답한다)
 - 확인: `node tests/air-d1/test-scope-cards.mjs`

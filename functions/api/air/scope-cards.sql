@@ -47,5 +47,5 @@ SELECT s.month, s.origin, s.destination, s.n, COALESCE(r.run_id, 0), COALESCE(r.
                FROM air_ingest_runs GROUP BY month, origin, destination) r
     ON r.month = s.month AND r.origin = s.origin AND r.destination = s.destination;
 
--- ④ 준비 표시 (이때부터 /api/air/changes 가 카드를 쓴다)
+-- ④ 준비 표시 (이때부터 한 달 조회와 /api/air/changes 가 카드를 쓴다)
 INSERT OR REPLACE INTO air_shared_results (key, gen, body) VALUES ('cards-ready', 1, '1');

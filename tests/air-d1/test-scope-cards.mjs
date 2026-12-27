@@ -84,6 +84,9 @@ const snapshot = carded.db.prepare('SELECT * FROM air_scope_cards ORDER BY month
 carded.exec(fillSql);
 assert.deepEqual(carded.db.prepare('SELECT * FROM air_scope_cards ORDER BY month, origin, destination').all(), snapshot);
 
+/* 월별 집계가 몇 행 어긋나 있어도 카드로 답한다(운영 DB 에 실제로 있던 상태). */
+carded.exec('UPDATE air_month_summary SET total = total + 2');
+
 const report = {};
 const note = (name, a, b) => { const r = report[name] ||= [0, 0]; r[0] += a.read; r[1] += b.read; };
 const same = async (name, mod, url, { seats = false } = {}) => {
