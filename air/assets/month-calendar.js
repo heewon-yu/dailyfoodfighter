@@ -52,7 +52,7 @@
         type: "button",
         class: [
           "calendar-day",
-          `is-${status}`,
+          `is-${refs.length ? "available" : status}`,
           season.peak ? "is-peak" : "",
           date === today ? "is-today" : "",
           stale && mixedAge ? "is-stale" : ""
@@ -83,14 +83,14 @@
 
       cell.append(Air.el("span", {
         class: "calendar-day__state",
-        text: status === "available" ? "있음" : status === "nodata" ? (refs.length ? "참고" : "") : (refs.length ? "직접 없음" : "없음")
+        text: status === "available" ? "있음" : refs.length ? "이전 조회" : status === "nodata" ? "" : "없음"
       }));
 
       if (season.peak) cell.append(Air.el("span", { class: "calendar-day__peak", text: "성수기" }));
 
       cell.setAttribute("aria-label",
         `${date} ${season.peak ? "성수기 " : "평수기 "}${status === "available" ? availableCabins.map(cabin => cabin.name).join(", ") + " 좌석 표시" :
-          status === "nodata" ? "미조회" : "좌석 없음"}${stale ? ", 이전 조회 결과" : ""}${refs.length ? ", 별도 참고 좌석" : ""}`);
+          refs.length ? "이전 조회 좌석" : status === "nodata" ? "미조회" : "좌석 없음"}${stale ? ", 이전 조회 결과" : ""}${refs.length && status === "available" ? ", 이전 조회 좌석 포함" : ""}`);
 
       cell.addEventListener("click", () => {
         onSelect(selectedDate === date ? "" : date);

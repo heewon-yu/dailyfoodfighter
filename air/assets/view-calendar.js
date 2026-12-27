@@ -65,11 +65,18 @@
     });
   }
 
-  function referenceRows(month) {
+  function referenceRows(month, origin = state.origin, destination = state.destination) {
     const items = window.AirExternalReference.eligible(state.referenceItems, state.rows, {
-      origin: state.origin, destination: state.destination, cabin: state.cabin, today: Air.todayKst()
+      origin, destination, cabin: state.cabin, today: Air.todayKst()
     });
     return month ? items.filter(r => r.month === month) : items;
+  }
+
+  // UI counts only: keep the canonical source rows unchanged and never feed these to refresh/NEW.
+  function countRows(month) {
+    const auxiliary = [...referenceRows(month), ...referenceRows(month,state.destination,state.origin)];
+    return state.rows.concat(auxiliary.map(r=>({origin:r.origin,destination:r.destination,
+      date:r.departure_date,month:r.month,cabinKey:r.cabin,status:"available"})));
   }
 
   function availableMonths() {
@@ -80,8 +87,8 @@
     const selected = state.selectedDate ? rows.filter(r => r.departure_date === state.selectedDate) : rows;
     if (!selected.length) return null;
     const panel = Air.el("section", {class:"air-card", style:"margin-top:16px;border:1px dashed #b98a48"});
-    panel.append(Air.el("h2", {style:"font-size:17px", text:"참고 좌석 · 이전 조회 데이터"}),
-      Air.el("p", {class:"air-inline-note",text:"별도 참고 조회 결과입니다. 실시간 좌석이 아니며 예약 전 대한항공에서 다시 확인해 주세요."}));
+    panel.append(Air.el("h2", {style:"font-size:17px", text:"이전 조회 좌석"}),
+      Air.el("p", {class:"air-inline-note",text:"이전 조회 데이터입니다. 실시간 좌석이 아니며 예약 전 대한항공에서 다시 확인해 주세요."}));
     for (const row of selected.slice().sort((a,b)=>a.departure_date.localeCompare(b.departure_date)||a.cabin.localeCompare(b.cabin))) {
       panel.append(Air.el("div", {style:"padding:8px 0;border-bottom:1px solid #eef2f7;display:flex;flex-wrap:wrap;gap:8px;align-items:center"}, [
         Air.el("strong", {text:Air.fmtDate(row.departure_date)}), Air.cabinChip(row.cabin),
@@ -271,15 +278,15 @@
 
   /* 어느 달에 좌석이 있는지 한눈에. 0일은 '없음', 조회 기록이 없으면 '미조회'로 구분한다. */
   function monthStrip(current) {
+    const displayRows = countRows();
     const buttons = collectedMonths().map(month => {
-      const days = Air.seatDays(state.rows, { origin: state.origin, destination: state.destination, month, cabin: state.cabin });
-      const hasReference = referenceRows(month).length > 0;
-      const text = !days.known ? (hasReference ? "참고" : "미조회") : days.available ? `${days.available}일` : (hasReference ? "참고" : "없음");
+      const days = Air.seatDays(displayRows, { origin: state.origin, destination: state.destination, month, cabin: state.cabin });
+      const text = !days.known ? "미조회" : days.available ? `${days.available}일` : "없음";
       const button = Air.el("button", {
         type: "button",
         class: !days.known ? "is-unknown" : days.available ? "is-open" : "is-none",
         "aria-pressed": String(month === current),
-        "aria-label": `${Air.fmtMonth(month)}, ${days.available ? "좌석 있는 날 " + text : hasReference ? "참고 조회 결과" : days.known ? "좌석 없음" : text}`,
+        "aria-label": `${Air.fmtMonth(month)}, ${days.available ? "좌석 있는 날 " + text : days.known ? "좌석 없음" : text}`,
         dataset: { focusKey: `month:${month}` }
       }, [
         Air.el("b", { text: `${month.slice(2, 4)}.${Number(month.slice(5))}` }),
@@ -320,7 +327,7 @@
     const month = state.month || (months.includes(state.previewMonth) ? state.previewMonth : "") || months.find(m => m >= todayMonth);
 
     const tabs = Air.directionTabs({
-      origin: state.origin, destination: state.destination, month, cabin: state.cabin, rows: state.rows,
+      origin: state.origin, destination: state.destination, month, cabin: state.cabin, rows: countRows(month),
       onSelect: (origin, destination) => browse({ origin, destination, month: state.month || month })
     });
 
@@ -391,8 +398,8 @@
       head,
       Air.monthCalendar.grid(options),
       referencePanel(references),
-      monthRows.length ? (state.selectedDate ? Air.monthCalendar.detail(state.selectedDate, monthRows, options) :
-        Air.monthCalendar.monthTicketList(month, monthRows, options)) : unknownMonth(month)
+      monthRows.length && (!references.some(r => !state.selectedDate || r.departure_date === state.selectedDate) || monthRows.some(r => r.status === "available" && (!state.selectedDate || r.date === state.selectedDate))) ? (state.selectedDate ? Air.monthCalendar.detail(state.selectedDate, monthRows, options) :
+        Air.monthCalendar.monthTicketList(month, monthRows, options)) : !references.length ? unknownMonth(month) : null
     ]);
   }
 
