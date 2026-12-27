@@ -47,6 +47,9 @@
  */
 
 import { scopeRowCache, withEdgeCache } from '../../_lib/air-cache.js';
+import {
+  cardKey, cardRefreshStatement, cardRows, isCardTableError, readMonthRows, readScopeCards
+} from '../../_lib/air-scope-cards.js';
 import { authorizeBearer } from '../../_shared/auth.js';
 import { json } from '../../_shared/http.js';
 import { iata, isoMonth } from '../../_shared/validation.js';
@@ -276,29 +279,38 @@ export async function onRequestGet({ request, env }) {
      노선-월을 모두 지정한 수집기 verify 만 정확한 total 이 필요하므로 그때만 센다. */
   const needTotal = Boolean(origin && destination && month);
 
+  /* 달만 고른 조회(노선 전체)는 노선-월 카드로 답한다 — 6천 행 대신 노선 수(약 100행)만 읽는다. */
+  const monthOnly = month && !origin && !destination ? isoMonth(month) : null;
+  const matches = row =>
+    (!cabin || row.cabin === String(cabin).trim().toLowerCase()) &&
+    (!status || row.status === String(status).trim().toLowerCase()) &&
+    (!program || row.program === String(program).trim().toUpperCase()) &&
+    (!from || row.departure_date >= isoDate(from)) &&
+    (!to || row.departure_date <= isoDate(to));
+
   return withEdgeCache(request, env, {
     name: 'routes',
     ttl: 300,
     params: { origin, destination, month, cabin, status, program, from, to, limit, offset },
     produce: async () => {
       try {
-        const queries = [
-          db
+        const monthRows = monthOnly ? await readMonthRows(db, monthOnly) : null;
+        const page = monthRows
+          ? { results: monthRows.filter(matches).slice(offset, offset + limit + 1) }
+          : await db
             .prepare(
               `SELECT * FROM air_award_dates${clause}
                ORDER BY departure_date ASC, origin ASC, destination ASC, cabin ASC
                LIMIT ? OFFSET ?`
             )
             .bind(...args, limit + 1, offset)
-            .all()
-        ];
-        if (needTotal) {
-          queries.push(db.prepare(`SELECT COUNT(*) AS n FROM air_award_dates${clause}`).bind(...args).first());
-        }
-
-        const [page, countRow] = await Promise.all(queries);
+            .all();
         const fetched = (page && page.results) || [];
         const hasMore = fetched.length > limit;
+        /* 끝까지 읽었으면 행 수가 곧 total 이다. 더 남았거나 offset 이 끝을 넘었을 때만 따로 센다. */
+        const countRow = needTotal && (hasMore || (offset > 0 && !fetched.length))
+          ? await db.prepare(`SELECT COUNT(*) AS n FROM air_award_dates${clause}`).bind(...args).first()
+          : null;
         let checkedAt = null;
         if (origin && destination && month) {
           const normalizedOrigin = iata(origin);
@@ -406,6 +418,21 @@ async function inBatches(items, fn) {
   for (let i = 0; i < items.length; i += 5) await Promise.all(items.slice(i, i + 5).map(fn));
 }
 
+/** 노선-월 카드로 답한다(노선-월당 1행). 카드가 없는 노선-월만 원본 표에서 읽는다. */
+async function readCardScopeRows(db, scopes) {
+  const unique = [...new Map(scopes.map(scope => [calendarScopeKey(scope), scope])).values()];
+  const cards = await readScopeCards(db, unique);
+  if (!cards || !cards.size) return null;
+  const misses = unique.filter(scope => !cards.has(cardKey(scope)));
+  const rows = [...cards.values()].flatMap(cardRows);
+  const checks = new Map([...cards].map(([key, card]) => [key, card.checked_at]));
+  if (misses.length) {
+    rows.push(...await readScopeRows(db, misses));
+    for (const [key, checkedAt] of await readScopeChecks(db, misses)) checks.set(key, checkedAt);
+  }
+  return { rows: rows.sort(compareScopeRows).slice(0, SCOPES_ROW_LIMIT), checks };
+}
+
 async function readCachedScopeRows(request, db, scopes) {
   const unique = [...new Map(scopes.map(scope => [calendarScopeKey(scope), scope])).values()];
   const cache = unique.length <= 25 ? scopeRowCache(request) : null;
@@ -471,7 +498,7 @@ function scopedGet(request, env, raw) {
     params: { scopes: scopes.map(scope => `${scope.origin}-${scope.destination}-${scope.month}`).join(',') },
     produce: async () => {
       try {
-        const cached = await readCachedScopeRows(request, db, scopes);
+        const cached = await readCardScopeRows(db, scopes) || await readCachedScopeRows(request, db, scopes);
         const rows = cached ? cached.rows : await readScopeRows(db, scopes);
         const checks = cached ? cached.checks : await readScopeChecks(db, scopes);
         const items = rows.map(row => rowToItem(
@@ -808,7 +835,14 @@ export async function onRequestPost({ request, env }) {
   const beforeStats = await routeMonthStats(db, program, origin, destination, month);
 
   try {
-    const results = await db.batch(statements);
+    let results;
+    try {
+      results = await db.batch([...statements, cardRefreshStatement(db)]);
+    } catch (err) {
+      /* 카드 표가 없는 DB — batch 는 통째로 되돌아갔으므로 카드 없이 다시 쓴다. */
+      if (!isCardTableError(err)) throw err;
+      results = await db.batch(statements);
+    }
     const changedRows = results.slice(0, rowsToWrite.length)
       .reduce((total, result) => total + Number(result?.meta?.changes || 0), 0);
     const pruneResult = coverageComplete ? results[rowsToWrite.length] : null;
