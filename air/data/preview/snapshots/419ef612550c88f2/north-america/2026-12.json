@@ -519,8 +519,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-27T01:30:00+09:00",
-      "collected_at": "2026-12-27T08:35:03.706Z"
+      "source_updated_at": "2026-12-28T01:30:00+09:00",
+      "collected_at": "2026-12-28T15:12:08.379Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -528,13 +528,13 @@
       "destination": "BOS",
       "departure_date": "2026-12-29",
       "cabin": "first",
-      "status": "unavailable",
+      "status": "unknown",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-28T01:30:00+09:00",
-      "collected_at": "2026-12-27T16:51:55.078Z"
+      "collected_at": "2026-12-28T15:12:08.379Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -547,8 +547,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-27T01:30:00+09:00",
-      "collected_at": "2026-12-27T08:35:03.706Z"
+      "source_updated_at": "2026-12-28T01:30:00+09:00",
+      "collected_at": "2026-12-28T15:12:08.379Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -556,13 +556,13 @@
       "destination": "BOS",
       "departure_date": "2026-12-30",
       "cabin": "first",
-      "status": "unavailable",
+      "status": "unknown",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-28T01:30:00+09:00",
-      "collected_at": "2026-12-27T16:51:55.078Z"
+      "collected_at": "2026-12-28T15:12:08.379Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -570,13 +570,13 @@
       "destination": "BOS",
       "departure_date": "2026-12-31",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-27T01:30:00+09:00",
-      "collected_at": "2026-12-27T08:35:03.706Z"
+      "source_updated_at": "2026-12-28T01:30:00+09:00",
+      "collected_at": "2026-12-28T15:12:08.379Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -584,13 +584,13 @@
       "destination": "BOS",
       "departure_date": "2026-12-31",
       "cabin": "first",
-      "status": "unavailable",
+      "status": "unknown",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
       "source_updated_at": "2026-12-28T01:30:00+09:00",
-      "collected_at": "2026-12-27T16:51:55.078Z"
+      "collected_at": "2026-12-28T15:12:08.379Z"
     },
     {
       "program": "KE_SKYPASS",
