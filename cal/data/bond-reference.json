@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-30",
-  "rate": 13.139,
+  "date": "2026-12-31",
+  "rate": 13.0815,
   "source": "우리채권 (이오플러스)",
   "url": "https://wooribond.com/sub/1_2.htm?code=today&ptype=list",
-  "crossCheck": "https://bond.bmtong.co.kr/web/rate_list.do (2026-12-30 13.1390%, 일치); https://www.lawss.co.kr/lawpro/newpro/bondrate/bondrate_list.php (2026-12-30 13.1389%, 0.0001%p 차이); 우리은행 (2026-12-30 13.13904%, 소수점 넷째 자리 일치)",
+  "crossCheck": "https://bond.bmtong.co.kr/web/rate_list.do (2026-12-31 13.0815%, 일치); https://www.lawss.co.kr/lawpro/newpro/bondrate/bondrate_list.php (2026-12-31 13.0815%, 일치); 우리은행 (2026-12-31 13.08154%, 소수점 넷째 자리 일치)",
   "type": "third-party-reference"
 }
