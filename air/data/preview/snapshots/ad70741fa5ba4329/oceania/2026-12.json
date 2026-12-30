@@ -183,8 +183,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-28T01:30:00+09:00",
-      "collected_at": "2026-12-28T04:32:12.098Z"
+      "source_updated_at": "2026-12-31T01:30:00+09:00",
+      "collected_at": "2026-12-30T23:46:32.306Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -197,8 +197,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-28T01:30:00+09:00",
-      "collected_at": "2026-12-28T04:32:12.098Z"
+      "source_updated_at": "2026-12-31T01:30:00+09:00",
+      "collected_at": "2026-12-30T23:46:32.306Z"
     },
     {
       "program": "KE_SKYPASS",
