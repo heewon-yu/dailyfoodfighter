@@ -211,8 +211,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-27T01:30:00+09:00",
-      "collected_at": "2026-12-27T09:56:20.270Z"
+      "source_updated_at": "2026-12-31T01:30:00+09:00",
+      "collected_at": "2026-12-31T10:32:43.494Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -225,8 +225,8 @@
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-27T01:30:00+09:00",
-      "collected_at": "2026-12-27T09:56:20.270Z"
+      "source_updated_at": "2026-12-31T01:30:00+09:00",
+      "collected_at": "2026-12-31T10:32:43.494Z"
     }
   ]
 }
