@@ -836,13 +836,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:11:56.272Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -990,13 +990,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-07",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-20T01:30:00+09:00",
-      "collected_at": "2026-12-19T17:14:00.219Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1186,13 +1186,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-14",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1298,13 +1298,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-18",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1326,13 +1326,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-19",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1438,13 +1438,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-23",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1550,13 +1550,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-27",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1606,13 +1606,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-29",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1634,13 +1634,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-30",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1662,13 +1662,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-31",
       "cabin": "business",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -1676,13 +1676,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T04:20:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:04.374Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4196,13 +4196,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T09:55:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:28.027Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4546,13 +4546,13 @@
       "destination": "ATL",
       "departure_date": "2027-01-14",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-31T01:30:00+09:00",
-      "collected_at": "2026-12-31T03:52:28.887Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:26.830Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4686,13 +4686,13 @@
       "destination": "ATL",
       "departure_date": "2027-01-19",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-30T01:30:00+09:00",
-      "collected_at": "2026-12-29T16:41:16.474Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:26.830Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4798,13 +4798,13 @@
       "destination": "ATL",
       "departure_date": "2027-01-23",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-31T01:30:00+09:00",
-      "collected_at": "2026-12-31T03:52:28.887Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:26.830Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -4882,13 +4882,13 @@
       "destination": "ATL",
       "departure_date": "2027-01-26",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-27T01:30:00+09:00",
-      "collected_at": "2026-12-27T12:38:38.239Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:26.830Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5036,13 +5036,13 @@
       "destination": "ATL",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-27T01:30:00+09:00",
-      "collected_at": "2026-12-27T12:38:38.239Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:26.830Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5064,13 +5064,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-02",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5092,13 +5092,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-03",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5120,13 +5120,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-04",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5148,13 +5148,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-05",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5176,13 +5176,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-06",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5204,13 +5204,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-07",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5232,13 +5232,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-08",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5260,13 +5260,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-09",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5288,13 +5288,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-10",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5316,13 +5316,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-11",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5344,13 +5344,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-12",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5372,13 +5372,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-13",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5400,13 +5400,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-14",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5428,13 +5428,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-15",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5456,13 +5456,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-16",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5484,13 +5484,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-17",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5512,13 +5512,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-18",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5540,13 +5540,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-19",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5568,13 +5568,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-20",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5596,13 +5596,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-21",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5624,13 +5624,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-22",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5652,13 +5652,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-23",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5680,13 +5680,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-24",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5708,13 +5708,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-25",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5736,13 +5736,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-26",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5764,13 +5764,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-27",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5792,13 +5792,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-28",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5820,13 +5820,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-29",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5848,13 +5848,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-30",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -5876,13 +5876,13 @@
       "destination": "BOS",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T07:44:20.438Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:35.603Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8046,13 +8046,13 @@
       "destination": "IAD",
       "departure_date": "2027-01-19",
       "cabin": "business",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-31T01:30:00+09:00",
-      "collected_at": "2026-12-31T03:53:27.263Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:59.557Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8396,13 +8396,13 @@
       "destination": "IAD",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T11:02:06+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:40:59.557Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8424,13 +8424,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-02",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8452,13 +8452,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-03",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8480,13 +8480,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-04",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8508,13 +8508,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-05",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8536,13 +8536,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-06",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8564,13 +8564,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-07",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8592,13 +8592,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-08",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8620,13 +8620,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-09",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8648,13 +8648,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-10",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8676,13 +8676,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-11",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8704,13 +8704,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-12",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8732,13 +8732,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-13",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8760,13 +8760,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-14",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8788,13 +8788,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-15",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8816,13 +8816,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-16",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8844,13 +8844,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-17",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8872,13 +8872,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-18",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8900,13 +8900,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-19",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8928,13 +8928,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-20",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8956,13 +8956,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-21",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -8984,13 +8984,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-22",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9012,13 +9012,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-23",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9040,13 +9040,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-24",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9068,13 +9068,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-25",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9096,13 +9096,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-26",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9124,13 +9124,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-27",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9152,13 +9152,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-28",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9180,13 +9180,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-29",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9208,13 +9208,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-30",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -9236,13 +9236,13 @@
       "destination": "JFK",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T10:30:02.357Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:07.291Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10104,13 +10104,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-02",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10132,13 +10132,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-03",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10160,13 +10160,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-04",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10188,13 +10188,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-05",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10216,13 +10216,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-06",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10244,13 +10244,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-07",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10272,13 +10272,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-08",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10300,13 +10300,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-09",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10328,13 +10328,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-10",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10356,13 +10356,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-11",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10384,13 +10384,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-12",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10412,13 +10412,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-13",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10440,13 +10440,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-14",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10496,13 +10496,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-16",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10524,13 +10524,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-17",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10552,13 +10552,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-18",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10580,13 +10580,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-19",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10608,13 +10608,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-20",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10636,13 +10636,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-21",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10664,13 +10664,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-22",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10692,13 +10692,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-23",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10748,13 +10748,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-25",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10776,13 +10776,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-26",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10804,13 +10804,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-27",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10832,13 +10832,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-28",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10860,13 +10860,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-29",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10888,13 +10888,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-30",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10916,13 +10916,13 @@
       "destination": "LAX",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T05:44:36.808Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:14.924Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10944,13 +10944,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-02",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -10972,13 +10972,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-03",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11000,13 +11000,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-04",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11028,13 +11028,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-05",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11056,13 +11056,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-06",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11112,13 +11112,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-08",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11140,13 +11140,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-09",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11168,13 +11168,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-10",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11224,13 +11224,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-12",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11308,13 +11308,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-15",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11336,13 +11336,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-16",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11364,13 +11364,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-17",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11392,13 +11392,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-18",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11420,13 +11420,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-19",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11448,13 +11448,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-20",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11476,13 +11476,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-21",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11504,13 +11504,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-22",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11532,13 +11532,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-23",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11560,13 +11560,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-24",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11588,13 +11588,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-25",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11616,13 +11616,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-26",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11644,13 +11644,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-27",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11672,13 +11672,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-28",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11700,13 +11700,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-29",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11728,13 +11728,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-30",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -11756,13 +11756,13 @@
       "destination": "ORD",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:19:34.298Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T16:41:30.002Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -15956,13 +15956,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-29T01:30:00+09:00",
-      "collected_at": "2026-12-29T10:49:57.094Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:36.601Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -16824,13 +16824,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-02",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -16852,13 +16852,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-03",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -16880,13 +16880,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-04",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -16908,13 +16908,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-05",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -16936,13 +16936,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-06",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -16992,13 +16992,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-08",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17020,13 +17020,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-09",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17076,13 +17076,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-11",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17132,13 +17132,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-13",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17160,13 +17160,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-14",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17188,13 +17188,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-15",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17216,13 +17216,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-16",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17244,13 +17244,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-17",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17272,13 +17272,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-18",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17300,13 +17300,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-19",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17328,13 +17328,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-20",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17356,13 +17356,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-21",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17384,13 +17384,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-22",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17412,13 +17412,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-23",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17440,13 +17440,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-24",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17468,13 +17468,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-25",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17496,13 +17496,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-26",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17524,13 +17524,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-27",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17552,13 +17552,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-28",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17580,13 +17580,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-29",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17608,13 +17608,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-30",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17636,13 +17636,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "source_updated_at": "2027-01-01T01:30:00+09:00",
-      "collected_at": "2027-01-01T06:41:15.025Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:12:45.310Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17664,13 +17664,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-02",
       "cabin": "first",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
-      "first_combined": false,
+      "first_combined": true,
       "flights": [],
-      "source_updated_at": "2026-12-13T01:30:00+09:00",
-      "collected_at": "2026-12-13T02:01:47.195Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:13:00.454Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17720,13 +17720,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-04",
       "cabin": "first",
-      "status": "unavailable",
+      "status": "available",
       "seat_count": null,
       "points": null,
-      "first_combined": false,
+      "first_combined": true,
       "flights": [],
-      "source_updated_at": "2026-12-31T01:30:00+09:00",
-      "collected_at": "2026-12-31T04:27:19.428Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:13:00.454Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17888,13 +17888,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-10",
       "cabin": "first",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
-      "first_combined": true,
+      "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-31T01:30:00+09:00",
-      "collected_at": "2026-12-31T04:27:19.428Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:13:00.454Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -17972,13 +17972,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-13",
       "cabin": "first",
-      "status": "available",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
-      "first_combined": true,
+      "first_combined": false,
       "flights": [],
-      "source_updated_at": "2026-12-29T01:30:00+09:00",
-      "collected_at": "2026-12-28T17:33:09.133Z"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:13:00.454Z"
     },
     {
       "program": "KE_SKYPASS",
@@ -18476,13 +18476,13 @@
       "destination": "ICN",
       "departure_date": "2027-01-31",
       "cabin": "first",
-      "status": "unknown",
+      "status": "unavailable",
       "seat_count": null,
       "points": null,
       "first_combined": false,
       "flights": [],
-      "collected_at": "2026-11-27T14:11:00+09:00",
-      "source_updated_at": "2026-11-27T01:30:00+09:00"
+      "source_updated_at": "2027-01-02T01:30:00+09:00",
+      "collected_at": "2027-01-01T17:13:00.454Z"
     },
     {
       "program": "KE_SKYPASS",
