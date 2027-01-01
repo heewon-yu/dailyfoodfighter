@@ -53,13 +53,14 @@ msyrhwa|The Roosevelt New Orleans, A Waldorf Astoria Hotel|wa|New Orleans, Louis
 orlbcwa|Waldorf Astoria Orlando - An Official Walt Disney World Hotel|wa|Orlando, Florida|USA|US|미주|open
 cunwawa|Waldorf Astoria Riviera Maya, an All-Inclusive Experience|wa|Cancún (Riviera Maya)|Mexico|MX|미주|open
 lirguwa|Waldorf Astoria Costa Rica Punta Cacique|wa|Guanacaste|Costa Rica|CR|미주|open
-lirrswa|Waldorf Astoria Residences Costa Rica Punta Cacique|wa|Guanacaste|Costa Rica|CR|미주|residence_only
+lirrswa|Waldorf Astoria Residences Costa Rica Punta Cacique|wa|Guanacaste|Costa Rica|CR|미주|open
 ptytpwa|Waldorf Astoria Panama|wa|Panama City|Panama|PA|미주|open
 selcici|Conrad Seoul|co|Seoul|South Korea|KR|한국|open
 dlczdci|Conrad Dalian|co|Dalian|China|CN|중국·동남아|open
 sheyaci|Conrad Shenyang|co|Shenyang|China|CN|중국·동남아|open
 osacici|Conrad Osaka|co|Osaka|Japan|JP|일본|open
 shawsci|Conrad Shanghai|co|Shanghai|China|CN|중국·동남아|open
+shacaci|Shanghai Sheshan Quarry Hotel|co|Shanghai|China|CN|중국·동남아|open
 tsntnci|Conrad Tianjin|co|Tianjin|China|CN|중국·동남아|open
 ngocici|Conrad Nagoya|co|Nagoya|Japan|JP|일본|open
 bjscici|Conrad Beijing|co|Beijing|China|CN|중국·동남아|open
@@ -81,7 +82,7 @@ bkkqpci|Conrad Bangkok Sukhumvit Queen's Park|co|Bangkok|Thailand|TH|중국·동
 bkkreci|Conrad Bangkok Residences|co|Bangkok|Thailand|TH|중국·동남아|open
 bkkcici|Conrad Bangkok|co|Bangkok|Thailand|TH|중국·동남아|open
 usmksci|Conrad Koh Samui|co|Koh Samui|Thailand|TH|중국·동남아|open
-kulskci|Conrad Kuala Lumpur|co|Kuala Lumpur|Malaysia|MY|중국·동남아|coming_soon
+kulskci|Conrad Kuala Lumpur|co|Kuala Lumpur|Malaysia|MY|중국·동남아|open
 sincici|Conrad Singapore Marina Bay|co|Singapore|Singapore|SG|중국·동남아|open
 sinodci|Conrad Singapore Orchard|co|Singapore|Singapore|SG|중국·동남아|open
 bpncici|Conrad Bali|co|Bali|Indonesia|ID|중국·동남아|open
@@ -147,10 +148,11 @@ STATUS_LABEL = {
 STATUS_NOTE = {
     "lonenwa": "Waldorf Astoria London – Admiralty Arch, 2027년 개관 예정",
     "bkkqpci": "Conrad Bangkok Sukhumvit Queen's Park, 개관 예정(Coming Soon 표기)",
-    "kulskci": "Conrad Kuala Lumpur, 2027-02-01부터 예약 접수(Coming Soon)",
+    "kulskci": "Conrad Kuala Lumpur — 힐튼 공식 2026-12-28부터 예약 및 2027-01-02 Standard Room Reward 관측",
     "cfumoci": "Conrad Corfu, 2027-05-15 개관 예정(Coming Soon)",
-    "lirrswa": "Waldorf Astoria Residences Costa Rica — 분양 레지던스, 숙박 예약 대상 아님",
+    "lirrswa": "Waldorf Astoria Residences Costa Rica — 별도 코드의 숙박형 레지던스, 공식 예약 및 Premium Room Reward 확인",
     "bkkreci": "Conrad Bangkok Residences — 레지던스형 객실, 힐튼 예약 대상",
+    "shacaci": "Shanghai Sheshan Quarry Hotel — 콘래드 공식 디렉터리 신규 등재 및 2027-01-02 Standard Room Reward 확인",
     "syxsaci": "Conrad 브랜드로 힐튼 디렉터리에 등재된 파트너 호텔(쓰야오지 시그니처)",
 }
 
@@ -187,8 +189,8 @@ open_by_brand = collections.Counter(h["brand"] for h in hotels if h["status"] ==
 out = {
     "meta": {
         "project": "힐튼포숙지도 (/hotel/) 1차 하이엔드 라인업",
-        "generatedAt": "2026-11-27T14:45:00+09:00",
-        "observedAt": "2026-11-27 14:20~14:45 KST (비로그인 브라우저)",
+        "generatedAt": "2027-01-02T08:46:09+09:00",
+        "observedAt": "2027-01-02 08:46 KST (비로그인 브라우저)",
         "source": "hilton.com 브랜드별 Locations 디렉터리 (Waldorf Astoria / Conrad / LXR) — 로그인 없이 조회한 공식 목록",
         "sourceUrls": [
             "https://www.hilton.com/en/locations/resorts/waldorf-astoria/",
@@ -206,13 +208,13 @@ out = {
             "openTotal": sum(1 for h in hotels if h["status"] == "open"),
         },
         "notes": [
-            "힐튼 디렉터리 표기 수: Waldorf 45 / Conrad 58 / LXR 21 = 124건. 브리프 예상(80~90곳)보다 많은 것은 힐튼이 개관 예정·레지던스까지 디렉터리에 넣기 때문.",
-            "실제 '영업 중' 호텔은 119건. 제외 5건: 개관예정 4(lonenwa·bkkqpci·kulskci·cfumoci), 레지던스 1(lirrswa).",
+            "힐튼 디렉터리 표기 수: Waldorf 45 / Conrad 59 / LXR 21 = 125건. 2027-01-02 공식 디렉터리 8페이지 실측.",
+            "실제 예약 가능한 숙박시설은 122건. 개관예정 3(lonenwa·bkkqpci·cfumoci)은 제외. 상하이 서산 쿼리 신규 등록, 콘래드 쿠알라룸푸르 및 코스타리카 레지던스 예약 가능 확인.",
             "2026-11-27 15:39 KST 재확인: Waldorf Astoria Riviera Maya(cunwawa, 올인클루시브)는 당초 2027-01 개관 예정으로 두었으나, 힐튼 디렉터리 카드에 140,000P Standard Room Reward·₩988,254가 표시되고 리뷰 1,189건이 쌓여 있어 영업 중으로 전환했다(사용자 확인).",
             "권역 구분은 브리프의 한국·일본·중국/동남아·미주·유럽/중동 틀을 8개(한국/일본/중국·동남아/남아시아·몰디브/중동·아프리카/유럽/미주/오세아니아·카리브)로 세분.",
             "브랜드 표기가 회사명과 다른 호텔 포함: Al Husn Hotel Muscat(WA), Grand Wailea·Ho'olei(WA), The Roosevelt New Orleans(WA), Rome Cavalieri(WA), Gajoen Tokyo·Imperial Hotel Gold Coast(LXR), Sunshine Yi Hotel Haitang Bay(Conrad).",
             "호텔 코드는 hilton.com URL의 7자리 코드(대문자 변환 시 ctyhocn). 예: SELCICI, BKKWAWA, ITMOLOL.",
-            "추가 확인: 힐튼 Locations 목록에서 'Use Points'를 켜면 20곳/페이지로 'Points/night + Standard Room Reward/Premium Room Rewards' 라벨이 나온다(브랜드 8페이지로 124건 스캔). 단 이 값은 '향후 30일 최저'이며 날짜 지정값이 아니다.",
+            "추가 확인: 힐튼 Locations 목록에서 'Use Points'를 켜면 20곳/페이지로 'Points/night + Standard Room Reward/Premium Room Rewards' 라벨이 나온다(브랜드 8페이지로 125건 스캔). 단 이 값은 '향후 30일 최저'이며 날짜 지정값이 아니다.",
             "날짜별 상세 요금은 /book/ 경로인데 hilton.com/robots.txt가 User-agent:*에 /book/·/find-hotels/·/search/를 Disallow 한다 — 대량 자동 수집 설계 전 확인 필요(measurement_hilton_com_2026-11-27.md 참조).",
             "브랜드 이탈 검증 예: Waldorf Astoria Edinburgh(구 Caledonian)는 2024-06 Curio로 이동해 이 목록에 없음(외부 보도 교차 확인).",
         ],

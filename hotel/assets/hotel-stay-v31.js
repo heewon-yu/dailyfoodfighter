@@ -1891,7 +1891,7 @@
     if (!el) return;
     var stamp = state.asOf || obsStamp(state.meta);
     el.innerHTML = '' +
-      '<li><b>' + num(state.meta.masterCount || 119) + "</b>곳 하이엔드</li>" +
+      '<li><b>' + num(state.meta.masterCount || 122) + "</b>곳 하이엔드</li>" +
       '<li><b>' + num((c.standard || 0) + (c.premium || 0) + (c.other || 0)) + "</b>곳 포인트 확인</li>" +
       '<li><b>' + num(c.standard || 0) + "</b>곳 숙박권 가능</li>" +
       '<li><b data-asof>' + esc(stamp) + "</b> 기준</li>";

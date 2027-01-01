@@ -2,7 +2,7 @@
 """매일 Hilton Locations 스냅숏을 검증한 뒤 GitHub main에 반영한다.
 
 LLM/API 호출 없이 Python, 실제 Chrome, Git만 사용한다. 전체 8페이지와 영업 중
-호텔 119곳이 모두 새로 관측된 경우에만 앱 JSON을 교체하고 커밋한다. 차단,
+마스터에 등록된 호텔이 모두 새로 관측된 경우에만 앱 JSON을 교체하고 커밋한다. 차단,
 캡차, 부분 수집, Git 충돌이 있으면 기존 데이터와 원격 저장소를 그대로 둔다.
 """
 from __future__ import annotations

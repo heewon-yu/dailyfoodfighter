@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """hotel/scripts → dailyfoodfighter/hotel/data/hotels.json 빌드.
 
-입력: scripts/data/hotels_luxury.json (124건 마스터 · 영업 중 119곳)
-      scripts/data/observed_sample.json (디렉터리에서 판독한 영업 중 119곳 전수)
+입력: scripts/data/hotels_luxury.json (마스터 · 영업 중 숙박시설)
+      scripts/data/observed_sample.json (디렉터리에서 판독한 영업 중 숙박시설 전수)
 출력: scripts/data/hotels_points_summary.json (관측 요약 · 감사용)
       hotel/data/hotels.json (앱이 실제로 읽는 데이터)
 
@@ -205,7 +205,7 @@ def main():
         "generatedAt": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "observedAt": obs_meta.get("observedAtLabel") or DEFAULT_OBS_LABEL,
         "observedBasis": "hilton.com 브랜드별 Locations 디렉터리 · Use Points 체크 · 향후 30일 현재 재고 최저 포인트",
-        "observedScope": obs_meta.get("observedScope") or "영업 중 119곳 전수(1차 80곳 + 2차 잔여 4페이지 40곳 + 재확인 1곳)",
+        "observedScope": obs_meta.get("observedScope") or f"영업 중 {sum(h['status'] == 'open' for h in master['hotels'])}곳 전수",
         "notice": "표시 포인트·현금가는 관측 시점의 디렉터리 '향후 30일 최저' 값이며, 선택한 날짜의 실시간 요금이 아닙니다.",
         "masterCount": sum(1 for r in hotels if r["status"] == "open"),
         "directoryCount": len(hotels),
@@ -232,10 +232,10 @@ def main():
     # 프로젝트 기록용 요약 (관측 호텔만)
     summary = {
         "meta": {
-            "project": "힐튼포숙지도 (/hotel/) 포인트 요약 — 영업 중 119곳 전수 관측",
+            "project": f"힐튼포숙지도 (/hotel/) 포인트 요약 — 영업 중 {meta['masterCount']}곳 전수 관측",
             "generatedAt": meta["generatedAt"],
             "observedAt": meta["observedAt"],
-            "sampleNote": f"영업 중 119곳 전수 관측 스냅샷({observed_date}). 매일 새 정적 스냅샷으로 교체한다.",
+            "sampleNote": f"영업 중 {meta['masterCount']}곳 전수 관측 스냅샷({observed_date}). 매일 새 정적 스냅샷으로 교체한다.",
             "method": "브랜드별 /en/locations/ 디렉터리에서 Use Points 체크 후 카드의 Points/night + Standard Room Reward / Premium Room Rewards 라벨, From* 현금가 판독",
             "valueMeaning": "향후 30일 현재 재고 기준 최저 포인트·최저 현금가(특정 날짜 값 아님)",
             "fx": meta["fx"],
