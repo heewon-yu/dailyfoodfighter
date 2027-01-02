@@ -1,5 +1,7 @@
 # 모여 · 모두의여행 개발 요청과 작업 기록
 
+> **1차 배포 완료** · [서비스](https://dailyfoodfighter.com/plan/) · [검증 결과와 남은 개선점](RELEASE.md) · [공개 화면 조사](research/references.md)
+
 ## 서비스와 목표
 
 **모두의여행(모여)** 은 도시와 몇 박 며칠만 정해도 날짜별 코스를 만들고 여행 중 쓴 돈을 원화로 확인하는 모바일 중심의 한국어 여행 앱이다. [DailyFoodFighter](https://dailyfoodfighter.com/)의 독립 서브페이지 [dailyfoodfighter.com/plan/](https://dailyfoodfighter.com/plan/)로 배포한다. **회원가입과 로그인 없이 이용**하고 일정과 지출은 이 기기의 브라우저에 저장한다.

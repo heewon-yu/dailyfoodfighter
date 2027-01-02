@@ -1,7 +1,6 @@
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const base = process.argv[2] || 'http://127.0.0.1:4186/plan/'
-const isLocal = new URL(base).hostname === '127.0.0.1'
 const btn = (loc, name) => loc.getByRole('button', { name, exact: true })
 const dialog = (p) => p.locator('dialog[open]').last()
 const close = (p) => btn(dialog(p), '닫기').click()
@@ -33,12 +32,7 @@ async function scenario(b, width) {
     if (u.hostname === 'api.fxratesapi.com') lookup.push('FX ' + r.status())
     if (u.hostname === 'routing.openstreetmap.de') lookup.push('OSRM ' + r.status())
     if (u.pathname.includes('/api/plan/food')) lookup.push('food ' + r.status())
-    if (
-      u.hostname === new URL(base).hostname &&
-      r.status() >= 400 &&
-      !(isLocal && u.pathname.includes('/api/plan/food'))
-    )
-      bad.push([u.pathname, r.status()])
+    if (u.hostname === new URL(base).hostname && r.status() >= 400) bad.push([u.pathname, r.status()])
   })
   try {
     await p.goto(base)

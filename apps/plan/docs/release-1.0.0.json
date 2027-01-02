@@ -1,0 +1,162 @@
+{
+  "version": "1.0.0",
+  "git": {
+    "source": "bd2352aa5283a0e2e3a6888175881a1e24a981eb",
+    "release": "d85cf742fa27ab2ad6ce600c83fd2102f7b2dbd4",
+    "planTree": "03c67ee8c480bad31af196fd3e022af40945243a"
+  },
+  "pages": {
+    "deployment": "bf128428-e9c9-4d39-aa86-3cab5de5eaff",
+    "verifiedStatus": "success",
+    "completedAt": "2027-01-02T11:12:51Z",
+    "entry": "https://dailyfoodfighter.com/plan/",
+    "requestPath": "/plan",
+    "statuses": [
+      308,
+      200
+    ]
+  },
+  "appShell": "71cdd2ee5efb37",
+  "checks": {
+    "unit": 13,
+    "cities": 23,
+    "plans": 115,
+    "days": 345,
+    "productionWidths": [
+      390,
+      1360
+    ],
+    "deviceRestartOffline": true,
+    "backupImport": true
+  },
+  "at": "2027-01-02T11:13:44.697Z",
+  "assets": [
+    {
+      "path": "/plan/manifest.webmanifest",
+      "ok": true,
+      "same": true,
+      "sha256": "eb5bd065590770cc6330d0f8f868791343b25a70da5ae04baf341f3cda22ef27"
+    },
+    {
+      "path": "/plan/mark.svg",
+      "ok": true,
+      "same": true,
+      "sha256": "4f975807401e54c234890b19d76836a968c5c2df4e23330c1ccaf0968261a444"
+    },
+    {
+      "path": "/plan/app-192.png",
+      "ok": true,
+      "same": true,
+      "sha256": "d597091162ce4363f38164672131ef5aa459e5e77b6e0b5e3ccc1a29d12ff79a"
+    },
+    {
+      "path": "/plan/app-512.png",
+      "ok": true,
+      "same": true,
+      "sha256": "6d2bd5c953bb18ced9efc9e23601f2f689862fff6dd631d13d15d5d8e30503a9"
+    },
+    {
+      "path": "/plan/pretendard.woff2",
+      "ok": true,
+      "same": true,
+      "sha256": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4"
+    },
+    {
+      "path": "/plan/images/photos/hong-kong.webp",
+      "ok": true,
+      "same": true,
+      "sha256": "83ecee2be2825fb50a03e97ca40ec30d7841ff6838f003df16910c3c42a99ece"
+    },
+    {
+      "path": "/plan/assets/m-Maps-D0J3oC5T.css",
+      "ok": true,
+      "same": true,
+      "sha256": "2f2fba2acc0246ba6bd663b3604e04fe141261dc46d5e6db3cff81bdb4009338"
+    },
+    {
+      "path": "/plan/assets/m-Maps-cOzV1Ipn.js",
+      "ok": true,
+      "same": true,
+      "sha256": "409fd13bd1ef9ff3cf43eaa61dfc3bfe7fd293770dafb0a0cdc77fa295c9198e"
+    },
+    {
+      "path": "/plan/assets/m-catalog-Dxz6kL3A.js",
+      "ok": true,
+      "same": true,
+      "sha256": "0863e6a6f4139b84ead4fa57ca78ec5900897ad47e4f9a23d5f450b0a1afcf8a"
+    },
+    {
+      "path": "/plan/assets/m-index-CspRHMH-.js",
+      "ok": true,
+      "same": true,
+      "sha256": "6804ca190864be745b244e855d2a414e19af686185dbfd6a2b027cf505e49dc0"
+    },
+    {
+      "path": "/plan/assets/m-index-NGm3V5Ys.css",
+      "ok": true,
+      "same": true,
+      "sha256": "3f18bc4ee1e010354de775ebfec4a95da9e92fa81931ee11915292edee555687"
+    },
+    {
+      "path": "/plan/assets/m-layers-2x-Bpkbi35X.png",
+      "ok": true,
+      "same": true,
+      "sha256": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf"
+    },
+    {
+      "path": "/plan/assets/m-marker-icon-hN30_KVU.png",
+      "ok": true,
+      "same": true,
+      "sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437"
+    },
+    {
+      "path": "/plan/assets/m-react-BXrxkg7V.js",
+      "ok": true,
+      "same": true,
+      "sha256": "7cd58d775be5fc4836f1b5b620ecf274a249dd890a3513736ff34dcd2df8d0b7"
+    },
+    {
+      "path": "/plan/assets/m-rolldown-runtime-Dl_DZoUm.js",
+      "ok": true,
+      "same": true,
+      "sha256": "7a1c0346b11423c38dcbc809c9d58e8fe4ec9729b5485a68ba43b83bcbff0a89"
+    },
+    {
+      "path": "/plan/sw.js",
+      "ok": true,
+      "same": true,
+      "sha256": "866154b72123cd316a04596e69f50c78e095c6dda166690c1b72dbc089239a02"
+    }
+  ],
+  "links": {
+    "/plan/credits": [
+      200,
+      "text/html; charset=utf-8"
+    ],
+    "/plan/food/hong-kong.json": [
+      200,
+      "application/json"
+    ],
+    "/plan/licenses/Pretendard.txt": [
+      200,
+      "text/plain; charset=utf-8"
+    ],
+    "/plan/food/da-nang.json": [
+      200,
+      "application/json"
+    ],
+    "/api/plan/food?city=unknown": [
+      400,
+      "application/json; charset=utf-8"
+    ]
+  },
+  "remote": {
+    "city": "hong-kong",
+    "checked": 1798888383421,
+    "count": 36,
+    "checkedUI": "최근 조회 · 2027. 1. 2. 오후 8:13",
+    "uiFirst": "Lin Heung Tea House",
+    "uiCount": 36
+  },
+  "cacheMatch": true
+}
