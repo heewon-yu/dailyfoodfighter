@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>모여 · 모두의여행</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="여행할 도시와 며칠 머물지만 정하세요. 모여에서 아시아 도시별 추천 코스와 교통, 맛집, 숙소를 찾고 여행 경비를 원화로 기록해요."
+    />
+    <link rel="canonical" href="https://dailyfoodfighter.com/plan/" />
+    <meta property="og:title" content="모여 · 모두의여행" />
+    <meta property="og:description" content="도시와 기간을 고르면 날짜별 동선부터 여행 가계부까지." />
+    <meta property="og:image" content="https://dailyfoodfighter.com/plan/images/photos/hong-kong.webp" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="website" />
+    <link rel="preload" href="/plan/pretendard.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/plan/mark.svg" />
+    <link rel="apple-touch-icon" href="/plan/app-192.png" />
+    <link rel="manifest" href="/plan/manifest.webmanifest" />
+    <script>
+      try {
+        const choice = localStorage.getItem('moyeo-theme')
+        if (
+          choice === 'dark' ||
+          (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        )
+          document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>모여에서 일정을 만들려면 자바스크립트를 켜 주세요.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

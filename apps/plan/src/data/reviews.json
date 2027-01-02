@@ -1,0 +1,182 @@
+{
+  "hong-kong/regent": {
+    "title": "리젠트 홍콩",
+    "city": "홍콩",
+    "channel": "탤스테이",
+    "id": "rPeCHxbXjx8"
+  },
+  "hong-kong/jw": {
+    "title": "JW 메리어트 홍콩",
+    "city": "홍콩",
+    "channel": "매일둥",
+    "id": "_VE-RH9x7AU"
+  },
+  "hong-kong/hyatt": {
+    "title": "그랜드 하얏트 홍콩",
+    "city": "홍콩",
+    "channel": "트래블러 최여사 여행",
+    "id": "hohlSXb_ZMI"
+  },
+  "hong-kong/peninsula": {
+    "title": "페닌슐라 홍콩",
+    "city": "홍콩",
+    "channel": "비밀이야",
+    "id": "gDJ9s-amZM8"
+  },
+  "hong-kong/lung": {
+    "title": "룽킹힌 龍景軒",
+    "city": "홍콩",
+    "channel": "비밀이야",
+    "id": "2zygy34bBuk"
+  },
+  "macau/jw": {
+    "title": "JW 메리어트 마카오",
+    "city": "마카오",
+    "channel": "퇴근한가드니",
+    "id": "4JSfKTzYkJA"
+  },
+  "macau/conrad": {
+    "title": "콘래드 마카오",
+    "city": "마카오",
+    "channel": "맛쫑tour",
+    "id": "0wF1VrfYkVU"
+  },
+  "macau/hyatt": {
+    "title": "그랜드 하얏트 마카오",
+    "city": "마카오",
+    "channel": "느스너 NSNER",
+    "id": "iNiuNlAi05k"
+  },
+  "macau/sofitel": {
+    "title": "소피텔 마카오 폰테 16",
+    "city": "마카오",
+    "channel": "위캔부부 - 집순이 아내와 역마살 남편",
+    "id": "xVebTCY0OQo"
+  },
+  "macau/eight": {
+    "title": "디 에이트 The Eight",
+    "city": "마카오",
+    "channel": "조제, 호랑이 그리고 피트스탑",
+    "id": "LVaEd69_JHE"
+  },
+  "tokyo/intercontinental": {
+    "title": "ANA 인터컨티넨탈 도쿄",
+    "city": "일본 도쿄",
+    "channel": "돈캣 PL․EX",
+    "id": "cSAFja4ma9Y"
+  },
+  "tokyo/hachigou": {
+    "title": "긴자 하치고 銀座八五",
+    "city": "일본 도쿄",
+    "channel": "꼬모맹고",
+    "id": "EXqzbWeVANM"
+  },
+  "osaka/intercontinental": {
+    "title": "인터컨티넨탈 오사카",
+    "city": "일본 오사카",
+    "channel": "여행인가 출장인가",
+    "id": "F-ocuQh0vOg"
+  },
+  "kyoto/hyatt": {
+    "title": "하얏트 리젠시 교토",
+    "city": "일본 교토",
+    "channel": "오리히코 일본생활orihiko life",
+    "id": "PJnMGW_F9NE"
+  },
+  "fukuoka/grand-hyatt": {
+    "title": "그랜드 하얏트 후쿠오카",
+    "city": "일본 후쿠오카",
+    "channel": "시나쓰 유튜브SHINASU",
+    "id": "PiNHnIDyTAU"
+  },
+  "fukuoka/ritz": {
+    "title": "리츠칼튼 후쿠오카",
+    "city": "일본 후쿠오카",
+    "channel": "또 떠나는 남자",
+    "id": "AZmScUVHLcM"
+  },
+  "bangkok/erawan": {
+    "title": "그랜드 하얏트 에라완 방콕",
+    "city": "태국 방콕",
+    "channel": "태초의태국정보 Taecho's Thai Info",
+    "id": "VvVqn1QU_l8"
+  },
+  "bangkok/intercontinental": {
+    "title": "인터컨티넨탈 방콕",
+    "city": "태국 방콕",
+    "channel": "팡팡한하루",
+    "id": "4SmRqCkH3Ck"
+  },
+  "chiang-mai/mae-ping": {
+    "title": "인터컨티넨탈 치앙마이 매핑",
+    "city": "태국 치앙마이",
+    "channel": "탤스테이",
+    "id": "WJnAm7zbvrY"
+  },
+  "phuket/raya": {
+    "title": "라야 Raya Restaurant",
+    "city": "태국 푸켓",
+    "channel": "수유아재",
+    "id": "2MTQKpgPmso"
+  },
+  "phuket/ic": {
+    "title": "인터컨티넨탈 푸켓",
+    "city": "태국 푸켓",
+    "channel": "여행인가 출장인가",
+    "id": "2_is_nB5rDQ"
+  },
+  "hanoi/metropole": {
+    "title": "소피텔 레전드 메트로폴 하노이",
+    "city": "베트남 하노이",
+    "channel": "HELL리미",
+    "id": "fal5AIY--XY"
+  },
+  "hanoi/jw-marriott": {
+    "title": "JW 메리어트 하노이",
+    "city": "베트남 하노이",
+    "channel": "쑤쑤티비 SUSUTV",
+    "id": "49miKYu2uEQ"
+  },
+  "hanoi/westlake": {
+    "title": "인터컨티넨탈 하노이",
+    "city": "베트남 하노이",
+    "channel": "느스너 NSNER",
+    "id": "vIr4BbQz7mQ"
+  },
+  "ho-chi-minh/park-hyatt": {
+    "title": "파크 하얏트 사이공",
+    "city": "베트남 호치민",
+    "channel": "여행인가 출장인가",
+    "id": "UCJJISEalUk"
+  },
+  "da-nang/hyatt-regency": {
+    "title": "하얏트 리젠시 다낭",
+    "city": "베트남 다낭",
+    "channel": "디고TV",
+    "id": "WOjqHsRNuEg"
+  },
+  "nha-trang/ic": {
+    "title": "인터컨티넨탈 나트랑",
+    "city": "베트남 나트랑",
+    "channel": "트립온 trip on",
+    "id": "IxWlFxakl30"
+  },
+  "phu-quoc/jw": {
+    "title": "JW 메리어트 푸꾸옥",
+    "city": "베트남 푸꾸옥",
+    "channel": "또 떠나는 남자",
+    "id": "L3Wye1P4EWw"
+  },
+  "phu-quoc/regent": {
+    "title": "리젠트 푸꾸옥",
+    "city": "베트남 푸꾸옥",
+    "channel": "또 떠나는 남자",
+    "id": "zo5KiTNpCRs"
+  },
+  "phu-quoc/hilton": {
+    "title": "라 페스타 푸꾸옥 큐리오 컬렉션",
+    "city": "베트남 푸꾸옥",
+    "channel": "숙소왕",
+    "id": "XLFxv-EJbE0"
+  }
+}
