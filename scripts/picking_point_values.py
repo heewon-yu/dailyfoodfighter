@@ -2,8 +2,8 @@
 from decimal import Decimal
 
 MILE_WON = 10
-EUR_KRW_AS_OF = "2026-12-09"
-EUR_KRW = Decimal("1435.52")
+EUR_KRW_AS_OF = "2026-12-31"
+EUR_KRW = Decimal("1406.06")
 ALL_WON = float(EUR_KRW * Decimal("20") / Decimal("1000"))
 HOTEL_POINT_WON = {"Hyatt": 24, "Marriott": 9.5, "Hilton": 5.4, "IHG": 8.1}
 # display_name, won/unit, use type. 'restricted' is face value, not bank cash.
@@ -49,18 +49,19 @@ SOURCES = {
     "blue":"https://www.hyundai.com/kr/ko/service-membership/bluemembers/bluemembers-point/point-saveuse?type=02",
 }
 PRODUCTS = {
-    "myshinhan": ("신한카드 Hi-Point Plan+", "신한카드 Point Plan", "신한카드 SOL트래블", "신한카드 The CLASSIC-Y", "신한카드 처음(ANNIVERSE)"),
+    "pointree": ("BeV Ⅲ 카드",),
+    "myshinhan": ("신한카드 Hi-Point Plan+", "신한카드 Point Plan", "신한카드 SOL트래블", "신한카드 The CLASSIC-Y", "신한카드 처음(ANNIVERSE)","신한카드 The BEST-XO"),
     "samsung": ("THE iD. 1st", "THE iD. PLATINUM(포인트)"),
     "hanamoney": ("JADE Classic","JADE First","JADE First Centum","JADE Prime","트래블로그 신용카드","트래블로그+(플러스) 신용카드","MOVING카드 ALLDAY모드","MOVING카드 ONLINE모드","MOVING카드 LIFE모드","MOVING카드 GLOBAL모드","MOVING카드 PLAY모드"),
     "woori": ("THE SHOPPER","the OPUS silver"),
     "nh": ("zgm Easy","클래시 트래블카드","zgm.일본여행중 카드"),
     "ibk": ("IBK포인트3.8 (신용)","IBK포인트(신용)"),
-    "mpoint": ("현대카드M","현대카드 Summit","현대카드 the Purple","the Green Edition4"),
+    "mpoint": ("현대카드M","현대카드 Summit","현대카드 the Purple","the Green Edition4","the Orange"),
     "mr": ("American Express The Platinum Card® Edition2","American Express® Gold Card Edition2","American Express® Green Card Edition2"),
-    "skypass": ("삼성카드 & MILEAGE PLATINUM (스카이패스)","신한카드 Air One","하나 스카이패스 아멕스 플래티늄 카드","트래블로그 SKYPASS 신용카드","THE 1 (스카이패스)","신한카드 The ACE BLUE LABEL","대한항공카드 300","대한항공카드 the First Edition2","대한항공카드 060","대한항공카드 120","카드의정석 EVERY MILE SKYPASS","HERITAGE Smart [대한항공 마일리지형]","카드의정석2 MILE&POINT","BeV V카드(스카이패스형)","I-Mileage (대한항공)"),
+    "skypass": ("삼성카드 & MILEAGE PLATINUM (스카이패스)","신한카드 Air One","하나 스카이패스 아멕스 플래티늄 카드","트래블로그 SKYPASS 신용카드","THE 1 (스카이패스)","신한카드 The ACE BLUE LABEL","대한항공카드 300","대한항공카드 the First Edition2","대한항공카드 060","대한항공카드 120","카드의정석 EVERY MILE SKYPASS","HERITAGE Smart [대한항공 마일리지형]","카드의정석2 MILE&POINT","BeV V카드(스카이패스형)","I-Mileage (대한항공)","DIGILOCA SKYPASS"),
     "marriott": ("메리어트 본보이™ 더 베스트 신한카드","메리어트 본보이 더 프레스티지™ 삼성카드"),
     "hilton": ("힐튼 아너스 아멕스","힐튼 아너스 아멕스 프리미엄"),
-    "accor": ("ALL 우리카드 Premium",),
+    "accor": ("ALL 우리카드 Premium","ALL 우리카드 Infinite"),
     "npay": ("네이버페이 라인프렌즈 신한카드","네이버 현대카드 Edition3","네이버페이 taptap"),
     "kakaopay": ("카카오페이 신용카드",),
     "coupang": ("쿠팡 와우카드",),

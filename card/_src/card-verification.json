@@ -51,16 +51,16 @@
    "issuanceScreenedAt": "2026-12-22"
   },
   {
-   "name": "THE 1 (스카이패스)",
-   "issuer": "삼성카드",
+   "name": "DIGILOCA SKYPASS",
+   "issuer": "롯데카드",
    "type": "mileage",
    "cardType": "신용",
-   "category_source": "카드고릴라 상품 상세(카드사 공시 기반) 분류값",
-   "gorillaId": "1909",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/1909",
-   "checkedAt": "2026-12-02",
-   "note": "",
-   "issuanceScreenedAt": "2026-12-22"
+   "category_source": "롯데카드 공식 상품 상세·카드고릴라 신용카드 월간 차트",
+   "gorillaId": "2888",
+   "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15673-A15673",
+   "checkedAt": "2027-01-02",
+   "note": "신규 후보 20,000원·무실적·해외 AMEX 2마일 무제한. THE 1 스카이패스보다 연회비 부담 및 해외 적립 조건 우수; 신규 추천 교체(기존 보유자 안내 아님).",
+   "issuanceScreenedAt": "2027-01-02"
   },
   {
    "name": "ALL 우리카드 Premium",
@@ -69,10 +69,10 @@
    "cardType": "신용",
    "category_source": "카드고릴라 상품 상세(카드사 공시 기반) 분류값",
    "gorillaId": "2612",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/2612",
+   "detailUrl": "https://all.accor.com/a/ko/loyalty-program/partners/credit-card-rewards/payment-cards-woori.html",
    "checkedAt": "2026-12-02",
-   "note": "",
-   "issuanceScreenedAt": "2026-12-22"
+   "note": "아코르 공식 한국어 제휴카드 안내의 Premium/GOLD 및 Infinite/PLATINUM 기준 재확인. 상품설명서 전수 재검증 아님.",
+   "issuanceScreenedAt": "2027-01-02"
   },
   {
    "name": "메리어트 본보이™ 더 베스트 신한카드",
@@ -107,8 +107,8 @@
    "gorillaId": "2786",
    "detailUrl": "https://www.card-gorilla.com/card/detail/2786",
    "checkedAt": "2026-12-16",
-   "note": "숙박권: 첫해 행사와 2년차 이후 직전 연회비 주기 구분. 다이아몬드: 2년차 이후 1~12월 실적.",
-   "issuanceScreenedAt": "2026-12-22"
+   "note": "2027-01-01~06-30 첫해 행사 10849 공식 확인. 기타 상품약관 기존 확인일 유지.",
+   "issuanceScreenedAt": "2027-01-02"
   },
   {
    "name": "JADE Classic",
@@ -207,16 +207,16 @@
    "issuanceScreenedAt": "2026-12-22"
   },
   {
-   "name": "K-패스 (신용)",
+   "name": "모두의카드(신용)",
    "issuer": "IBK기업은행",
    "type": "fuel",
    "cardType": "신용",
    "category_source": "카드고릴라 상품 상세(카드사 공시 기반) 분류값",
    "gorillaId": "2559",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/2559",
-   "checkedAt": "2026-12-02",
-   "note": "",
-   "issuanceScreenedAt": "2026-12-22"
+   "detailUrl": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258",
+   "checkedAt": "2027-01-02",
+   "note": "2026-12-01 상품명 변경, 공식 최신 상품안내 및 신청 페이지 확인.",
+   "issuanceScreenedAt": "2027-01-02"
   },
   {
    "name": "에너지플러스 현대카드",
@@ -479,7 +479,7 @@
    "gorillaId": null,
    "detailUrl": "https://www.shinhancard.com/pconts/html/card/apply/premium/2014901_2205.html",
    "checkedAt": "2026-12-22",
-   "note": "12/22 16:20 신규·갱신 중단 ACE BLUE LABEL 대신 신규 발급 The ACE Elite 추천. Mastercard World Elite는 World와 다른 등급. 공식 신한 고지 https://www.shinhancard.com/pconts/html/helpdesk/dataRoom/MOBFM164N/2015108_1119.html",
+   "note": "2026-12-31 최초 발급 캐시백 신청 종료 확인. 기존 상품 혜택 및 발급 상태 기준 유지.",
    "issuanceScreenedAt": "2026-12-22"
   },
   {
@@ -489,10 +489,10 @@
    "cardType": "신용",
    "category_source": "카드고릴라 상품 상세(카드사 공시 기반) 분류값",
    "gorillaId": "13",
-   "detailUrl": "https://www.card-gorilla.com/card/detail/13",
-   "checkedAt": "2026-12-02",
-   "note": "",
-   "issuanceScreenedAt": "2026-12-22"
+   "detailUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html",
+   "checkedAt": "2027-01-02",
+   "note": "공식 월납 할인 실적 제외 목록 대조. 관리비 할인 미대상, 실적 인정 여부 별도 확인.",
+   "issuanceScreenedAt": "2027-01-02"
   },
   {
    "name": "LOCA 365 카드",

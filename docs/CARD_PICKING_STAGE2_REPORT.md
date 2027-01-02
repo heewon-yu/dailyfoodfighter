@@ -101,3 +101,9 @@ PATH=/workspace/.tools/node/bin:$PATH node scripts/test_picking_parity.js
 - 새로 확인해 최대 산식에 반영한 8장: [디지로카 Las Vegas](https://m.lottecard.co.kr/app/LPCDXAA_V020.lc)(건당 구간, 월 10만원), [IBK포인트(신용)](https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0001&PDGR_CD=11&PDLN_CD=12&PDTM_CD=347)(건당 구간, 월 5만P), [zgm Easy](https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=99910635)(국내 온라인 2%, 월 10만P), [I-Mileage](https://www.bccard.com/app/card/view/common/CreditCardMain.do?gdsno=103401&mbkNo=003)(월 별도 합계 반올림 및 추가 2천 마일), [삼성 & MILEAGE PLATINUM](https://www.americanexpress.com/ko-kr/network/credit-cards/samsung/and-mileage-platinum-card.html)(지정 업종 특별 적립), [현대 대한항공카드](https://www.hyundaicard.com/koreanair/pc/html/hub_kal1.html) 060·120·the First Edition2(해외 및 확인 가능한 지정 업종).
 - 118장 중 추가 최대 산식 98장, 현재 추가 산식 없는 비교 카드 20장. 예시 소비에서는 79장 최대 혜택이 확정 혜택보다 높았다. 이는 전체 118장의 모든 공식 부가혜택을 재확인했다는 뜻이 아니다. 기본층과 같아진 카드를 ‘추가 혜택 없음’으로 단정하지 않는다. 16개 입력으로 별도 구분되지 않는 대한항공 원화 직판 항공권, 일부 특급호텔·골프, 미확인 실적별·가맹점별 조건은 검토 대상으로 남겨 둔다.
 - 전수 회귀는 118장 × 77개 입력(9,086건)에서 계산·비율·연회비 불변과 Python/브라우저 일치성을 비교한다. 실제 브라우저에서 표시하는 세부 금액 합계도 해당 층의 월 혜택과 대조한다. 두 모드 모두 연회비·바우처·신규 발급 캐시백을 비교 피킹률에 반영하지 않는다.
+
+## 2027-01-02 월간 후보 갱신
+
+- 카드고릴라 2026-12-01~31 확정 TOP100(공식 [월간 차트](https://www.card-gorilla.com/chart/top100?date=2026-12-01&term=monthly)), 상품 ID 100개, 원래 45장과 중복 제거 후 118장. 후보 교체 7종(기존 7종은 차트 이탈이지 단종이 아님). 신한 The BEST-XO, DIGILOCA SKYPASS, LOCA LIKIT, LOCA Professional, BeV Ⅲ, the Orange, ALL 우리카드 Infinite 공식 상품 안내 및 조건 확인. 이전 7장 산식은 회귀 테스트에 보존. 신규 발급 중단 3종은 그대로 기존 보유자 참고. IBK K-패스는 IBK 모두의카드(신용)으로 공식명 갱신.
+- 카드별 공식 근거와 신규 확인일은 생성 JSON `detailUrl`·`verifiedOn`. 16개 입력으로 구분할 수 없는 BEST-XO 간편결제·택시, ALL 호텔, Orange 웰니스 등은 안내만 남김. 상품권·신규 이벤트·연간 보너스는 월 산식에 합산하지 않음.
+- ECB 2026-12-31 EUR/KRW 1406.06 적용, ALL 1P=28.1212원.

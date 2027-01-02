@@ -119,7 +119,7 @@ def extract_cards(panel_html: str) -> list[dict]:
             "perf": perf,
             "benefits": benefits,
             "badges": badges,
-            "detailUrl": link_m.group(1) if link_m else None,
+            "detailUrl": htmllib.unescape(link_m.group(1)) if link_m else None,
         })
     return cards
 

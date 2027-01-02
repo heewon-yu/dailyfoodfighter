@@ -1,5 +1,5 @@
 {
- "confirmDate": "2026-12-10",
+ "confirmDate": "2027-01-02",
  "mileWon": 10,
  "categories": [
   {
@@ -198,7 +198,7 @@
   },
   "accor": {
    "label": "아코르 ALL",
-   "won": 28.7104,
+   "won": 28.1212,
    "basis": "적격 숙박 차감·기준환율"
   },
   "npay": {
@@ -410,7 +410,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 466,
-   "discoveryRank": 36,
+   "discoveryRank": 35,
    "verifiedOn": "2026-12-08",
    "officialNote": "적립 대상 국내 결제와 해외 일시불 기준. 해외 추가 적립은 월 2천 마일까지만 계산합니다. 항공·면세 특별 적립, 기간 한정 포인트와 미확인 신규 캐시백은 미반영합니다. 전월 실적에 아파트 관리비 등이 잡혀도 마일리지는 적립되지 않습니다. 연회비 국내전용 49,000원·해외겸용 51,000원(비교는 해외겸용 기준) 연회비 국내전용 49,000원·해외겸용 51,000원. 항공·면세 추가 1마일(월 2,000마일), 해외 일시불 추가 1마일(월 2,000마일)은 조건부 혜택으로 분리했습니다.",
    "reviewOnly": false,
@@ -507,7 +507,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2237,
-   "discoveryRank": 80,
+   "discoveryRank": 82,
    "verifiedOn": "2026-12-08",
    "officialNote": "실적·한도 없이 기본 적립 1천원당 1마일. 국내·해외 각각의 결제월 적립 대상 총 청구금액을 합산해 마일 미만 올림. 해외 특별 적립은 이번 기본 비교에서 제외. 무이자할부·공공요금·학비·상품권·충전 등 약관 적립 제외 금액은 입력에서 제외하세요. 해외 2마일은 조건부 혜택으로 분리했습니다(1마일=10원).",
    "reviewOnly": false,
@@ -790,7 +790,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 1909,
-   "discoveryRank": 15,
+   "discoveryRank": 24,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
@@ -960,24 +960,24 @@
    "officialNote": "Visa Platinum 15만원. 기본 적립 대상 국내 청구액 월 합계를 3,000원으로 나누고 소수점 버림, 실적·월 한도 없음. 100 ALL 포인트는 적격 사용 시 EUR 2 가치로, 입력한 원화 환산액만 비교에 사용합니다. 해외·아코르·지정 업종 특별적립 대상은 입력하지 마세요. 관리비·임대료·세금·공과금·학비·상품권/충전·고속버스·무이자할부 등 공식 제외건은 빼세요. 할부는 공식 조건의 첫 회 청구월만 해당하며, 연간 기프트 및 보너스는 미합산.",
    "condCats": {
     "general": {
-     "rate": 1.9140266666666665,
+     "rate": 1.874746666666667,
      "cap": null,
      "assumedCap": null,
      "basis": "적격 아코르 3P 중 일반 기본 1P를 제외한 추가 2P",
      "capAssumed": false,
      "group": "all-premium",
      "stacking": true,
-     "groupCap": 57420.8
+     "groupCap": 56242.4
     },
     "dept": {
-     "rate": 0.9570133333333333,
+     "rate": 0.9373733333333335,
      "cap": null,
      "assumedCap": null,
      "basis": "지정 백화점·애슬레저 2P 중 일반 기본 1P를 제외한 추가 1P",
      "capAssumed": false,
      "group": "all-premium",
      "stacking": true,
-     "groupCap": 57420.8
+     "groupCap": 56242.4
     }
    },
    "confCats": {},
@@ -1007,27 +1007,27 @@
       "general"
      ],
      "unit": 3000,
-     "value": 28.7104,
+     "value": 28.1212,
      "rounding": "floor"
     }
    ],
    "componentExcluded": [],
    "pointUnit": "accor",
-   "pointConversion": "아코르 ALL 1P≈28.71원 · 적격 숙박 차감·기준환율 · 환율 기준일 2026-12-09",
+   "pointConversion": "아코르 ALL 1P≈28.12원 · 적격 숙박 차감·기준환율 · 환율 기준일 2026-12-31",
    "basicStatus": "modeled",
    "layers": {
-    "confirmedMonthly": 11197.056,
-    "conditionalMaxMonthly": 16939.136,
-    "confirmedRate": 0.7415268874172186,
-    "conditionalRate": 1.1217970860927151,
+    "confirmedMonthly": 10967.268,
+    "conditionalMaxMonthly": 16591.508,
+    "confirmedRate": 0.7263091390728477,
+    "conditionalRate": 1.0987753642384108,
     "conditionSummary": "기본 1P/3천원 · 아코르·해외·커피 2~3P(월 2,000P)",
-    "conditionGap": 5742.079999999998
+    "conditionGap": 5624.240000000002
    },
-   "confirmedMonthly": 11197.056,
-   "conditionalMaxMonthly": 16939.136,
-   "confirmedRate": 0.7415268874172186,
-   "conditionalRate": 1.1217970860927151,
-   "conditionGap": 5742.079999999998
+   "confirmedMonthly": 10967.268,
+   "conditionalMaxMonthly": 16591.508,
+   "confirmedRate": 0.7263091390728477,
+   "conditionalRate": 1.0987753642384108,
+   "conditionGap": 5624.240000000002
   },
   {
    "name": "메리어트 본보이™ 더 베스트 신한카드",
@@ -1055,7 +1055,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 716,
-   "discoveryRank": 72,
+   "discoveryRank": 78,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
@@ -1789,7 +1789,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2657,
-   "discoveryRank": 12,
+   "discoveryRank": 14,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
@@ -1965,7 +1965,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2676,
-   "discoveryRank": 19,
+   "discoveryRank": 18,
    "verifiedOn": "2026-12-08",
    "officialNote": "Mastercard 기본 조건: 대상 국내 결제 0.5%, 해외 대상 결제 2%(통합 월 30만원), 무실적. 해외수수료 할인·삼성페이 해외 오프라인·생활 영역 특별 할인은 별도이므로 미반영합니다.",
    "reviewOnly": false,
@@ -2225,7 +2225,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2882,
-   "discoveryRank": 84,
+   "discoveryRank": 92,
    "verifiedOn": "2026-12-08",
    "officialNote": "Visa Platinum 기준. 국내 적격 결제 0.7%, 해외 가맹점 승인 적격 결제 2%, 실적·한도 없음. 국내 승인 해외 간편결제·PG는 해외액으로 분류하지 마세요. 임대료·공공요금·학비·상품권·충전·하이패스·고속버스·무이자할부·다른 할인 적용 건 제외. 해외 수수료 할인은 별도라 비교액에 합산하지 않습니다.",
    "reviewOnly": false,
@@ -2496,7 +2496,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 39,
-   "discoveryRank": 24,
+   "discoveryRank": 21,
    "reviewOnly": false,
    "officialNote": "Mastercard 기준. 등록된 정유사 한 곳의 휘발유·경유·등유만 적고 다른 주유소·LPG는 빼세요. 전월 인정액에는 모든 주유소와 LPG 이용금액이 제외됩니다.",
    "verifiedOn": "2026-12-08",
@@ -2602,7 +2602,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 106,
-   "discoveryRank": 6,
+   "discoveryRank": 5,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_no_base",
@@ -2692,10 +2692,10 @@
    "conditionGap": 29250.0
   },
   {
-   "name": "K-패스 (신용)",
+   "name": "IBK 모두의카드(신용)",
    "issuer": "IBK기업은행",
    "type": "fuel",
-   "detailUrl": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDCD=0004&PDGR_CD=11&PDLN_CD=12&PDTM_CD=258&WHBN_VCD=%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A%2A&pageId=CA01020000",
+   "detailUrl": "https://one.ibk.co.kr/cyber/newibkDetailCyber.ibk?category=1&srno=317336",
    "annualFee": 4000,
    "feeText": "4,000원",
    "preMonth": 200000,
@@ -2721,11 +2721,11 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2559,
-   "discoveryRank": 30,
+   "discoveryRank": 26,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_no_base",
-   "officialNote": "Mastercard 4천원(BC 국내전용 2천원). 지정 후불교통·일반교통과 GS칼텍스·휴대폰 자동이체·외식·영화 등 특화 할인만 제공. 일반 가맹점 공통 할인·적립은 없습니다. 정부 환급과 연회비 면제는 별도이며 월 피킹률에 합산하지 않습니다.",
+   "officialNote": "Mastercard 4천원(BC 국내전용 2천원). 지정 후불교통·일반교통과 GS칼텍스·휴대폰 자동이체·외식·영화 등 특화 할인만 제공. 일반 가맹점 공통 할인·적립은 없습니다. 정부 환급과 연회비 면제는 별도이며 월 피킹률에 합산하지 않습니다. · 공식 상품명 모두의카드(신용). 기존 K-패스(신용)과 동일 상품.",
    "condCats": {
     "transit": {
      "rate": 10,
@@ -2808,7 +2808,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2942,
-   "discoveryRank": 94,
+   "discoveryRank": 95,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_no_base",
@@ -3079,7 +3079,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2881,
-   "discoveryRank": 9,
+   "discoveryRank": 6,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
@@ -3585,7 +3585,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2609,
-   "discoveryRank": 26,
+   "discoveryRank": 37,
    "verifiedOn": "2026-12-08",
    "officialNote": "상시 기준 쿠팡·쿠팡이츠·쿠팡플레이 2%(월 2만원), 그 밖 0.2%(월 2천원), 실적 없음. 쿠팡 대상액을 직접 입력해야 별도 2%를 계산합니다. 종료일·자격이 있는 이벤트 적립은 미반영합니다.",
    "reviewOnly": false,
@@ -3801,7 +3801,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2980,
-   "discoveryRank": 10,
+   "discoveryRank": 11,
    "verifiedOn": "2026-12-08",
    "officialNote": "관리비·공과금·세금·4대보험 및 상품권·충전, 무이자할부 등은 제외됩니다. 교통 입력에는 할인 대상 결제만 포함하세요.",
    "benefitStatus": "verified_base",
@@ -4536,7 +4536,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2975,
-   "discoveryRank": 5,
+   "discoveryRank": 4,
    "verifiedOn": "2026-12-08",
    "officialNote": "국내외 겸용 기준. 관리비·공과금·세금·4대보험, 버스·지하철·택시, 상품권·충전, 무이자할부 등은 제외됩니다.",
    "benefitStatus": "verified_base",
@@ -4604,7 +4604,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 51,
-   "discoveryRank": 21,
+   "discoveryRank": 15,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
@@ -4888,7 +4888,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 666,
-   "discoveryRank": 13,
+   "discoveryRank": 32,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
@@ -5015,7 +5015,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2759,
-   "discoveryRank": 17,
+   "discoveryRank": 10,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
@@ -5251,7 +5251,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2664,
-   "discoveryRank": 58,
+   "discoveryRank": 54,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_base",
@@ -6390,7 +6390,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2330,
-   "discoveryRank": 18,
+   "discoveryRank": 9,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
@@ -6509,7 +6509,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2969,
-   "discoveryRank": 34,
+   "discoveryRank": 28,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
@@ -6648,7 +6648,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 718,
-   "discoveryRank": 98,
+   "discoveryRank": 99,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
@@ -6784,7 +6784,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2305,
-   "discoveryRank": 37,
+   "discoveryRank": 67,
    "verifiedOn": "2026-12-08",
    "reviewOnly": false,
    "benefitStatus": "verified_conditional",
@@ -6838,7 +6838,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2646,
-   "discoveryRank": 38,
+   "discoveryRank": 53,
    "issuer": "현대카드",
    "detailUrl": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3",
    "annualFee": 15000,
@@ -7024,7 +7024,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2427,
-   "discoveryRank": 97,
+   "discoveryRank": 84,
    "issuer": "NH농협카드",
    "detailUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010178&WRS_TUP_C=F10085",
    "annualFee": 12000,
@@ -7210,7 +7210,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2632,
-   "discoveryRank": 31,
+   "discoveryRank": 25,
    "issuer": "롯데카드",
    "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14718-A14718",
    "annualFee": 20000,
@@ -7386,7 +7386,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2987,
-   "discoveryRank": 11,
+   "discoveryRank": 12,
    "issuer": "롯데카드",
    "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835",
    "annualFee": 20000,
@@ -7562,7 +7562,7 @@
    "cashback": 0,
    "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
    "discoveryId": 2950,
-   "discoveryRank": 29,
+   "discoveryRank": 30,
    "issuer": "신한카드",
    "detailUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1237252_2207.html?empSeq=544",
    "annualFee": 50000,
@@ -8009,7 +8009,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 4,
+   "discoveryRank": 16,
    "discoveryId": 3025,
    "name": "BC 바로 케이뱅크 히든카드",
    "issuer": "BC카드",
@@ -8085,7 +8085,7 @@
    "conditionGap": 9000.0
   },
   {
-   "discoveryRank": 8,
+   "discoveryRank": 13,
    "discoveryId": 2441,
    "name": "KB국민 My WE:SH 카드",
    "issuer": "KB국민카드",
@@ -8198,7 +8198,7 @@
    "conditionGap": 17500.0
   },
   {
-   "discoveryRank": 14,
+   "discoveryRank": 17,
    "discoveryId": 3015,
    "name": "모니모페이카드",
    "issuer": "삼성카드",
@@ -8283,7 +8283,7 @@
    "conditionGap": 14999.999999999998
   },
   {
-   "discoveryRank": 16,
+   "discoveryRank": 8,
    "discoveryId": 2711,
    "name": "대한항공카드 300",
    "issuer": "현대카드",
@@ -8381,7 +8381,7 @@
    "conditionGap": 6000.0
   },
   {
-   "discoveryRank": 20,
+   "discoveryRank": 19,
    "discoveryId": 2663,
    "name": "American Express® Gold Card Edition2",
    "issuer": "현대카드",
@@ -8664,7 +8664,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 22,
+   "discoveryRank": 23,
    "discoveryId": 2835,
    "name": "신한카드 Discount Plan+",
    "issuer": "신한카드",
@@ -8840,7 +8840,7 @@
    "conditionGap": 40000.0
   },
   {
-   "discoveryRank": 23,
+   "discoveryRank": 22,
    "discoveryId": 2964,
    "name": "KB NEED Pay 카드",
    "issuer": "KB국민카드",
@@ -8941,7 +8941,7 @@
    "conditionGap": 14999.999999999998
   },
   {
-   "discoveryRank": 25,
+   "discoveryRank": 39,
    "discoveryId": 3090,
    "name": "THE SHOPPER",
    "issuer": "우리카드",
@@ -9224,7 +9224,7 @@
    "conditionGap": 600.0
   },
   {
-   "discoveryRank": 27,
+   "discoveryRank": 20,
    "discoveryId": 2886,
    "name": "삼성 iD SELECT ON 카드",
    "issuer": "삼성카드",
@@ -9298,7 +9298,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 28,
+   "discoveryRank": 52,
    "discoveryId": 2986,
    "name": "삼성 iD SELECT UP 카드",
    "issuer": "삼성카드",
@@ -9552,7 +9552,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 32,
+   "discoveryRank": 46,
    "discoveryId": 2706,
    "name": "zgm 할인카드",
    "issuer": "NH농협카드",
@@ -9690,7 +9690,7 @@
    "conditionGap": 24666.666666666697
   },
   {
-   "discoveryRank": 33,
+   "discoveryRank": 27,
    "discoveryId": 2930,
    "name": "KB YOU Prime 카드",
    "issuer": "KB국민카드",
@@ -9821,7 +9821,7 @@
    "conditionGap": 38000.0
   },
   {
-   "discoveryRank": 35,
+   "discoveryRank": 40,
    "discoveryId": 3027,
    "name": "신한카드 Hi-Point Plan+",
    "issuer": "신한카드",
@@ -9910,7 +9910,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 39,
+   "discoveryRank": 34,
    "discoveryId": 2666,
    "name": "신한카드 Point Plan",
    "issuer": "신한카드",
@@ -10009,7 +10009,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 40,
+   "discoveryRank": 33,
    "discoveryId": 2996,
    "name": "MOVING카드 ONLINE모드",
    "issuer": "하나카드",
@@ -10216,7 +10216,7 @@
    "conditionGap": 4959.090909090901
   },
   {
-   "discoveryRank": 41,
+   "discoveryRank": 44,
    "discoveryId": 3042,
    "name": "네이버 현대카드 Edition3",
    "issuer": "현대카드",
@@ -10499,7 +10499,7 @@
    "conditionGap": 300.0
   },
   {
-   "discoveryRank": 42,
+   "discoveryRank": 29,
    "discoveryId": 2707,
    "name": "디지로카 Las Vegas",
    "issuer": "롯데카드",
@@ -10895,7 +10895,7 @@
    "conditionGap": 6250.0
   },
   {
-   "discoveryRank": 43,
+   "discoveryRank": 42,
    "discoveryId": 2970,
    "name": "KB YOU Wish 카드",
    "issuer": "KB국민카드",
@@ -11008,7 +11008,7 @@
    "conditionGap": 17500.0
   },
   {
-   "discoveryRank": 44,
+   "discoveryRank": 41,
    "discoveryId": 2712,
    "name": "대한항공카드 the First Edition2",
    "issuer": "현대카드",
@@ -11101,7 +11101,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 45,
+   "discoveryRank": 36,
    "discoveryId": 2998,
    "name": "MOVING카드 LIFE모드",
    "issuer": "하나카드",
@@ -11227,7 +11227,7 @@
    "conditionGap": 75000.0
   },
   {
-   "discoveryRank": 46,
+   "discoveryRank": 50,
    "discoveryId": 2709,
    "name": "대한항공카드 060",
    "issuer": "현대카드",
@@ -11311,7 +11311,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 47,
+   "discoveryRank": 31,
    "discoveryId": 2690,
    "name": "신한 모두의카드",
    "issuer": "신한카드",
@@ -11442,7 +11442,7 @@
    "conditionGap": 7000.0
   },
   {
-   "discoveryRank": 48,
+   "discoveryRank": 49,
    "discoveryId": 2999,
    "name": "MOVING카드 GLOBAL모드",
    "issuer": "하나카드",
@@ -11566,7 +11566,7 @@
    "conditionGap": 15400.0
   },
   {
-   "discoveryRank": 49,
+   "discoveryRank": 45,
    "discoveryId": 2710,
    "name": "대한항공카드 120",
    "issuer": "현대카드",
@@ -11650,7 +11650,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 50,
+   "discoveryRank": 55,
    "discoveryId": 2687,
    "name": "카드의정석2 SHOPPING+",
    "issuer": "우리카드",
@@ -11749,7 +11749,7 @@
    "conditionGap": 19000.0
   },
   {
-   "discoveryRank": 51,
+   "discoveryRank": 43,
    "discoveryId": 2880,
    "name": "알파벳카드O",
    "issuer": "현대카드",
@@ -11844,7 +11844,7 @@
    "conditionGap": 15000.0
   },
   {
-   "discoveryRank": 52,
+   "discoveryRank": 47,
    "discoveryId": 2997,
    "name": "MOVING카드 PLAY모드",
    "issuer": "하나카드",
@@ -11946,7 +11946,7 @@
    "conditionGap": 36000.0
   },
   {
-   "discoveryRank": 53,
+   "discoveryRank": 68,
    "discoveryId": 2961,
    "name": "트래블로그+(플러스) 신용카드",
    "issuer": "하나카드",
@@ -12015,7 +12015,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 54,
+   "discoveryRank": 59,
    "discoveryId": 2993,
    "name": "카드의정석2 ROUTINE",
    "issuer": "우리카드",
@@ -12131,7 +12131,7 @@
    "conditionGap": 25000.0
   },
   {
-   "discoveryRank": 55,
+   "discoveryRank": 51,
    "discoveryId": 2553,
    "name": "카드의정석 EVERY MILE SKYPASS",
    "issuer": "우리카드",
@@ -12412,7 +12412,7 @@
    "conditionGap": 18120.0
   },
   {
-   "discoveryRank": 59,
+   "discoveryRank": 48,
    "discoveryId": 2879,
    "name": "알파벳카드H",
    "issuer": "현대카드",
@@ -12507,7 +12507,7 @@
    "conditionGap": 15000.0
   },
   {
-   "discoveryRank": 60,
+   "discoveryRank": 56,
    "discoveryId": 2451,
    "name": "HERITAGE Smart [대한항공 마일리지형]",
    "issuer": "KB국민카드",
@@ -12891,7 +12891,7 @@
    "conditionGap": 6000.0
   },
   {
-   "discoveryRank": 62,
+   "discoveryRank": 60,
    "discoveryId": 2779,
    "name": "IBK포인트(신용)",
    "issuer": "IBK기업은행",
@@ -13430,7 +13430,7 @@
    "conditionGap": 2800.0
   },
   {
-   "discoveryRank": 63,
+   "discoveryRank": 58,
    "discoveryId": 2967,
    "name": "알파벳카드B",
    "issuer": "현대카드",
@@ -13525,107 +13525,7 @@
    "conditionGap": 15000.0
   },
   {
-   "discoveryRank": 64,
-   "discoveryId": 2544,
-   "name": "zgm.play카드",
-   "issuer": "NH농협카드",
-   "type": "unclassified",
-   "reviewOnly": false,
-   "detailUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010467",
-   "officialNote": "Mastercard 실물 1만2천원. 선택한 온라인 또는 오프라인 타입 한 가지만 입력하세요. 전월 인정액 30/70만원에서 선택형 월 5천/1만원, 영화 월 5천/1만원, 기타 네 공통 그룹 각 월 5천원. 사용등록일부터 다음달 말일까지 최소 구간 적용. 할인된 결제의 전액과 세금·공과금·임대료·관리비·학비·충전/상품권·수수료 등은 전월 인정액에서 제외. 미용실·올리브영·편의점은 합쳐 날짜별 첫 대상 건만 남기고 입력하세요. 영화는 올해 남은 횟수×5천원을 입력하세요. 놀이공원 현장 할인은 월 피킹률에 합산하지 않습니다.",
-   "annualFee": 12000,
-   "feeText": "12,000원",
-   "preMonth": 300000,
-   "preMonthText": "30만원",
-   "cats": {},
-   "benefits": [
-    "Mastercard 실물 1만2천원. 선택한 온라인 또는 오프라인 타입 한 가지만 입력하세요. 전월 인정액 30/70만원에서 선택형 월 5천/1만원, 영화 월 5천/1만원, 기타 네 공통 그룹 각 월 5천원. 사용등록일부터 다음달 말일까지 최소 구간 적용. 할인된 결제의 전액과 세금·공과금·임대료·관리비·학비·충전/상품권·수수료 등은 전월 인정액에서 제외. 미용실·올리브영·편의점은 합쳐 날짜별 첫 대상 건만 남기고 입력하세요. 영화는 올해 남은 횟수×5천원을 입력하세요. 놀이공원 현장 할인은 월 피킹률에 합산하지 않습니다."
-   ],
-   "perfOut": [],
-   "perfIn": [],
-   "perfDiscount": "",
-   "perfExcluded": [],
-   "discountCounts": null,
-   "voucherFixed": 0,
-   "voucherVariable": false,
-   "voucherConservative": 0,
-   "voucherNote": "",
-   "voucherItems": [],
-   "cashback": 0,
-   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "benefitStatus": "verified_conditional",
-   "condCats": {
-    "general": {
-     "rate": 10,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "선택형: 인앱결제·PC게임·피트니스·교통 10%",
-     "capAssumed": false,
-     "group": "play-select",
-     "groupCap": 5000
-    },
-    "cafe": {
-     "rate": 30,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "커피 30%(건당 5천↑, 월 2회)",
-     "capAssumed": false,
-     "group": null
-    },
-    "dining": {
-     "rate": 20,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "외식 20%(건당 5천↑, 월 2회)",
-     "capAssumed": false,
-     "group": null
-    },
-    "cvs": {
-     "rate": 5,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "CU·GS25 5%",
-     "capAssumed": false,
-     "group": null
-    },
-    "online": {
-     "rate": 5,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "쿠팡·티몬·서점 5%",
-     "capAssumed": false,
-     "group": null
-    }
-   },
-   "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [
-    "선택형(온라인/오프라인)",
-    "일 1회·월 2회",
-    "월 3만"
-   ],
-   "conditionSummary": "선택 영역 10%·커피 30%·외식 20% · 월 3만",
-   "basicAssumedPrior": 300000,
-   "basicNoManualTransit": true,
-   "components": [],
-   "basicStatus": "modeled",
-   "layers": {
-    "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 21000.0,
-    "confirmedRate": 0.0,
-    "conditionalRate": 1.390728476821192,
-    "conditionSummary": "선택 영역 10%·커피 30%·외식 20% · 월 3만",
-    "conditionGap": 21000.0
-   },
-   "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 21000.0,
-   "confirmedRate": 0.0,
-   "conditionalRate": 1.390728476821192,
-   "conditionGap": 21000.0
-  },
-  {
-   "discoveryRank": 65,
+   "discoveryRank": 73,
    "discoveryId": 3079,
    "name": "zgm Easy",
    "issuer": "NH농협카드",
@@ -13819,98 +13719,7 @@
    "conditionGap": 2300.0
   },
   {
-   "discoveryRank": 66,
-   "discoveryId": 2428,
-   "name": "zgm.streaming카드",
-   "issuer": "NH농협카드",
-   "type": "unclassified",
-   "reviewOnly": false,
-   "detailUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010179",
-   "officialNote": "Mastercard 실물 기준 1만2천원(모바일 단독 6천원). 전월 인정액 40만원, 최초 사용등록월과 다음 달 유예. 전월 인정액에서 할인 받은 거래 전액, 세금·공과금·관리비·임대료·학교납입·상품권/충전·수수료 등은 제외합니다. 멤버십 월 7천원, 스트리밍 월 5천원, 사이렌오더 월 5천원, 온라인 간편결제 월 3천원. 지정 정기결제만 입력하고 인앱·제외 PG·제외 간편결제와 무이자할부는 빼세요. 두 혜택에 해당하는 거래는 중복 적용되지 않으므로 해당 월 한도를 고려해 실제 적용되는 혜택 칸에 한 번만 넣으세요. 적용 영역을 모르는 중복 거래는 상세 계산에서 제외합니다.",
-   "annualFee": 12000,
-   "feeText": "12,000원",
-   "preMonth": 400000,
-   "preMonthText": "40만원",
-   "cats": {},
-   "benefits": [
-    "Mastercard 실물 기준 1만2천원(모바일 단독 6천원). 전월 인정액 40만원, 최초 사용등록월과 다음 달 유예. 전월 인정액에서 할인 받은 거래 전액, 세금·공과금·관리비·임대료·학교납입·상품권/충전·수수료 등은 제외합니다. 멤버십 월 7천원, 스트리밍 월 5천원, 사이렌오더 월 5천원, 온라인 간편결제 월 3천원. 지정 정기결제만 입력하고 인앱·제외 PG·제외 간편결제와 무이자할부는 빼세요. 두 혜택에 해당하는 거래는 중복 적용되지 않으므로 해당 월 한도를 고려해 실제 적용되는 혜택 칸에 한 번만 넣으세요. 적용 영역을 모르는 중복 거래는 상세 계산에서 제외합니다."
-   ],
-   "perfOut": [],
-   "perfIn": [],
-   "perfDiscount": "",
-   "perfExcluded": [],
-   "discountCounts": null,
-   "voucherFixed": 0,
-   "voucherVariable": false,
-   "voucherConservative": 0,
-   "voucherNote": "",
-   "voucherItems": [],
-   "cashback": 0,
-   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "benefitStatus": "verified_conditional",
-   "condCats": {
-    "subscription": {
-     "rate": 50,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "넷플릭스·웨이브·티빙 등 50%(건당 1만↑, 가맹점별 월 1회)",
-     "capAssumed": false,
-     "group": null
-    },
-    "general": {
-     "rate": 0,
-     "cap": 7000,
-     "assumedCap": null,
-     "basis": "네이버플러스·쿠팡와우 등 멤버십 7,000원",
-     "capAssumed": false,
-     "group": null
-    },
-    "cafe": {
-     "rate": 50,
-     "cap": 5000,
-     "assumedCap": null,
-     "basis": "스타벅스 사이렌오더 50%(월 2회)",
-     "capAssumed": false,
-     "group": null
-    },
-    "online": {
-     "rate": 5,
-     "cap": 3000,
-     "assumedCap": null,
-     "basis": "온라인 간편결제 5%(건당 2만↑, 일 1회)",
-     "capAssumed": false,
-     "group": null
-    }
-   },
-   "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [
-    "구독 정기결제",
-    "가맹점별 월 1회",
-    "월 2만"
-   ],
-   "conditionSummary": "스트리밍 50%·멤버십 7천·스타벅스 50% · 월 2만",
-   "basicAssumedPrior": 400000,
-   "basicNoManualTransit": true,
-   "components": [],
-   "basicStatus": "modeled",
-   "layers": {
-    "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 13000.0,
-    "confirmedRate": 0.0,
-    "conditionalRate": 0.8609271523178808,
-    "conditionSummary": "스트리밍 50%·멤버십 7천·스타벅스 50% · 월 2만",
-    "conditionGap": 13000.0
-   },
-   "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 13000.0,
-   "confirmedRate": 0.0,
-   "conditionalRate": 0.8609271523178808,
-   "conditionGap": 13000.0
-  },
-  {
-   "discoveryRank": 67,
+   "discoveryRank": 38,
    "discoveryId": 2915,
    "name": "THE iD. 1st",
    "issuer": "삼성카드",
@@ -14087,7 +13896,7 @@
    "conditionGap": 1500.0
   },
   {
-   "discoveryRank": 68,
+   "discoveryRank": 70,
    "discoveryId": 2898,
    "name": "카드의정석2 MILE&POINT",
    "issuer": "우리카드",
@@ -14165,7 +13974,7 @@
    "conditionGap": 0
   },
   {
-   "discoveryRank": 69,
+   "discoveryRank": 66,
    "discoveryId": 2662,
    "name": "American Express® Green Card Edition2",
    "issuer": "현대카드",
@@ -14448,7 +14257,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 70,
+   "discoveryRank": 63,
    "discoveryId": 458,
    "name": "네이버페이 taptap",
    "issuer": "삼성카드",
@@ -14722,7 +14531,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 71,
+   "discoveryRank": 62,
    "discoveryId": 2262,
    "name": "LOCA LIKIT Eat",
    "issuer": "롯데카드",
@@ -14816,7 +14625,7 @@
    "conditionGap": 13000.0
   },
   {
-   "discoveryRank": 73,
+   "discoveryRank": 77,
    "discoveryId": 2376,
    "name": "삼성 iD SIMPLE 카드",
    "issuer": "삼성카드",
@@ -15004,7 +14813,7 @@
    "conditionGap": 5830.0
   },
   {
-   "discoveryRank": 74,
+   "discoveryRank": 65,
    "discoveryId": 2692,
    "name": "현대카드 Summit",
    "issuer": "현대카드",
@@ -15192,75 +15001,7 @@
    "conditionGap": 7000.0
   },
   {
-   "discoveryRank": 75,
-   "discoveryId": 2633,
-   "name": "디지로카 Paris",
-   "issuer": "롯데카드",
-   "type": "simple",
-   "reviewOnly": false,
-   "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14728-A14728",
-   "officialNote": "국내외 기본 0.7%만 계산합니다. 지정 쇼핑몰 및 회원 자격에 따른 추가 할인은 일반 온라인 합계에서 계산하지 않습니다. 공과금·관리비·세금·교통·충전·상품권·무이자할부 등은 대상이 아닙니다.",
-   "annualFee": 20000,
-   "feeText": "20,000원",
-   "preMonth": 0,
-   "preMonthText": "없음",
-   "cats": {},
-   "benefits": [
-    "국내외 기본 0.7%만 계산합니다. 지정 쇼핑몰 및 회원 자격에 따른 추가 할인은 일반 온라인 합계에서 계산하지 않습니다. 공과금·관리비·세금·교통·충전·상품권·무이자할부 등은 대상이 아닙니다."
-   ],
-   "perfOut": [],
-   "perfIn": [],
-   "perfDiscount": "",
-   "perfExcluded": [],
-   "discountCounts": true,
-   "voucherFixed": 0,
-   "voucherVariable": false,
-   "voucherConservative": 0,
-   "voucherNote": "",
-   "voucherItems": [],
-   "cashback": 0,
-   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "components": [
-    {
-     "unit": 1000,
-     "value": 7,
-     "label": "국내외 기본 할인"
-    }
-   ],
-   "componentExcluded": [
-    "rent",
-    "utility",
-    "tax",
-    "transit"
-   ],
-   "knownTransit": null,
-   "componentSharedCapTiers": [],
-   "benefitStatus": "verified_base",
-   "condCats": {},
-   "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
-   "basicAssumedPrior": 0,
-   "basicNoManualTransit": true,
-   "basicStatus": "modeled",
-   "layers": {
-    "confirmedMonthly": 8190.0,
-    "conditionalMaxMonthly": 8190.0,
-    "confirmedRate": 0.5423841059602649,
-    "conditionalRate": 0.5423841059602649,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
-   },
-   "confirmedMonthly": 8190.0,
-   "conditionalMaxMonthly": 8190.0,
-   "confirmedRate": 0.5423841059602649,
-   "conditionalRate": 0.5423841059602649,
-   "conditionGap": 0.0
-  },
-  {
-   "discoveryRank": 77,
+   "discoveryRank": 89,
    "discoveryId": 2591,
    "name": "BC 바로 On&Off 카드",
    "issuer": "BC카드",
@@ -15365,7 +15106,7 @@
    "conditionGap": 26000.0
   },
   {
-   "discoveryRank": 78,
+   "discoveryRank": 72,
    "discoveryId": 2263,
    "name": "LOCA LIKIT Play",
    "issuer": "롯데카드",
@@ -15450,7 +15191,7 @@
    "conditionGap": 13000.0
   },
   {
-   "discoveryRank": 79,
+   "discoveryRank": 81,
    "discoveryId": 3037,
    "name": "the Green Edition4",
    "issuer": "현대카드",
@@ -15654,7 +15395,7 @@
    "conditionGap": 11666.666666666668
   },
   {
-   "discoveryRank": 81,
+   "discoveryRank": 97,
    "discoveryId": 2786,
    "name": "힐튼 아너스 아멕스 프리미엄",
    "issuer": "롯데카드",
@@ -15928,308 +15669,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 82,
-   "discoveryId": 131,
-   "name": "BeV V카드(스카이패스형)",
-   "issuer": "KB국민카드",
-   "type": "unclassified",
-   "reviewOnly": false,
-   "detailUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306",
-   "officialNote": "Mastercard 30만원(K-World UPI 29만5천원). 전월 인정액 50만원, 최초 등록월~익월 유예. 납부 완료한 적격 건의 금액을 1,500원 단위로 반올림하고 기본 비교 단가 월~목 1.2 / 금~일 1.5마일 적용, 월 합산 3만 마일 한도. 1마일=10원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산.",
-   "annualFee": 300000,
-   "feeText": "300,000원",
-   "preMonth": 500000,
-   "preMonthText": "50만원",
-   "cats": {
-    "rent": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "telecom": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "cafe": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "cvs": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "subscription": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "dining": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "delivery": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "online": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "mart": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "dept": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "fuel": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "overseas": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "general": {
-     "rate": 0.8,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": "base",
-     "groupCap": 300000,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    }
-   },
-   "benefits": [
-    "Mastercard 30만원(K-World UPI 29만5천원). 전월 인정액 50만원, 최초 등록월~익월 유예. 납부 완료한 적격 건의 금액을 1,500원 단위로 반올림하고 기본 비교 단가 월~목 1.2 / 금~일 1.5마일 적용, 월 합산 3만 마일 한도. 1마일=10원 비교값이며, 최종 항공사 정수 조정은 별도입니다. 세금·공과금·학비·상품권/충전·무이자할부·수수료는 적립 제외. 전월 실적의 별도 무승인 제외건도 확인하세요. 지정 특별 적립과 쿠폰은 미합산."
-   ],
-   "perfOut": [],
-   "perfIn": [],
-   "perfDiscount": "",
-   "perfExcluded": [],
-   "discountCounts": null,
-   "voucherFixed": 0,
-   "voucherVariable": false,
-   "voucherConservative": 0,
-   "voucherNote": "",
-   "voucherItems": [],
-   "cashback": 0,
-   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "benefitStatus": "verified_base",
-   "condCats": {
-    "rent": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 아파트관리비",
-     "group": null
-    },
-    "telecom": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 통신·인터넷",
-     "group": null
-    },
-    "transit": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 대중교통",
-     "group": null
-    },
-    "cafe": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 카페",
-     "group": null
-    },
-    "cvs": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 편의점",
-     "group": null
-    },
-    "subscription": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 구독(OTT·멤버십)",
-     "group": null
-    },
-    "dining": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 외식",
-     "group": null
-    },
-    "delivery": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 배달앱",
-     "group": null
-    },
-    "online": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 온라인쇼핑",
-     "group": null
-    },
-    "mart": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 마트",
-     "group": null
-    },
-    "dept": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 백화점",
-     "group": null
-    },
-    "fuel": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 주유",
-     "group": null
-    },
-    "overseas": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 해외결제",
-     "group": null
-    },
-    "general": {
-     "rate": 1.0,
-     "cap": null,
-     "assumedCap": null,
-     "capAssumed": false,
-     "unlimited": true,
-     "basis": "조건 충족 시 금~일 기본적립 적격 카드사 인정 대상 기타 일반결제",
-     "group": null
-    }
-   },
-   "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [],
-   "conditionSummary": "아파트관리비 1% · 통신·인터넷 1% · 대중교통 1% 외 11개 업종 (조건 충족 시)",
-   "basicAssumedPrior": 500000,
-   "basicNoManualTransit": true,
-   "components": [],
-   "pointUnit": "skypass",
-   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
-   "basicStatus": "modeled",
-   "layers": {
-    "confirmedMonthly": 10960.0,
-    "conditionalMaxMonthly": 14300.0,
-    "confirmedRate": 0.7258278145695365,
-    "conditionalRate": 0.9470198675496689,
-    "conditionSummary": "아파트관리비 1% · 통신·인터넷 1% · 대중교통 1% 외 11개 업종 (조건 충족 시)",
-    "conditionGap": 3340.0
-   },
-   "confirmedMonthly": 10960.0,
-   "conditionalMaxMonthly": 14300.0,
-   "confirmedRate": 0.7258278145695365,
-   "conditionalRate": 0.9470198675496689,
-   "conditionGap": 3340.0
-  },
-  {
-   "discoveryRank": 83,
+   "discoveryRank": 86,
    "discoveryId": 8,
    "name": "신한카드 The CLASSIC-Y",
    "issuer": "신한카드",
@@ -16347,7 +15787,7 @@
    "conditionGap": 17200.0
   },
   {
-   "discoveryRank": 85,
+   "discoveryRank": 90,
    "discoveryId": 2844,
    "name": "현대카드 ZERO Up(할인형)",
    "issuer": "현대카드",
@@ -16558,7 +15998,7 @@
    "conditionGap": 6640.0
   },
   {
-   "discoveryRank": 86,
+   "discoveryRank": 85,
    "discoveryId": 2446,
    "name": "원더카드 2.0 FREE",
    "issuer": "하나카드",
@@ -16645,7 +16085,7 @@
    "conditionGap": 4530.0
   },
   {
-   "discoveryRank": 87,
+   "discoveryRank": 80,
    "discoveryId": 2482,
    "name": "I-ALL",
    "issuer": "IBK기업은행",
@@ -16836,7 +16276,7 @@
    "conditionGap": 22350.0
   },
   {
-   "discoveryRank": 88,
+   "discoveryRank": 64,
    "discoveryId": 2674,
    "name": "I-Mileage (대한항공)",
    "issuer": "IBK기업은행",
@@ -16921,7 +16361,7 @@
    "conditionGap": 3000
   },
   {
-   "discoveryRank": 89,
+   "discoveryRank": 74,
    "discoveryId": 2386,
    "name": "티머니 Pay & GO 신한카드",
    "issuer": "신한카드",
@@ -17034,7 +16474,7 @@
    "conditionGap": 12000.0
   },
   {
-   "discoveryRank": 90,
+   "discoveryRank": 69,
    "discoveryId": 2685,
    "name": "WE:SH Travel",
    "issuer": "KB국민카드",
@@ -17138,7 +16578,7 @@
    "conditionGap": 20000.0
   },
   {
-   "discoveryRank": 91,
+   "discoveryRank": 100,
    "discoveryId": 2460,
    "name": "THE iD. PLATINUM(포인트)",
    "issuer": "삼성카드",
@@ -17412,7 +16852,7 @@
    "conditionGap": 0.0
   },
   {
-   "discoveryRank": 92,
+   "discoveryRank": 71,
    "discoveryId": 2557,
    "name": "모두의카드",
    "issuer": "BC 바로카드",
@@ -17524,7 +16964,7 @@
    "conditionGap": 6999.999999999999
   },
   {
-   "discoveryRank": 93,
+   "discoveryRank": 87,
    "discoveryId": 2703,
    "name": "JADE Prime",
    "issuer": "하나카드",
@@ -17789,204 +17229,7 @@
    "conditionGap": 600.0
   },
   {
-   "discoveryRank": 95,
-   "discoveryId": 2669,
-   "name": "현대카드M",
-   "issuer": "현대카드",
-   "type": "unclassified",
-   "reviewOnly": false,
-   "detailUrl": "https://www.hyundaicard.com/upload/card/M%20%EC%83%81%ED%92%88%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf#page=6",
-   "officialNote": "직전 월 인정액 50만원 이상 또는 신규 등록월~익월 유예. M포인트 1.5% 기본 적립 · H-Coin 차감가로 환산, 기본 한도 없음. 전월 1일~말일 카드사 인정액으로 입력. 국내외 적격 매입을 건별로 입력하세요. 공과금·임대료·학비·상품권·충전·고속도로/하이패스/고속버스·수수료·무이자할부·타 할인 적용액 등 약관상 제외. Visa/Amex 공통. 1 M포인트를 2/3원으로 비교하며 실제 H-Coin 전환 단위와 제휴 사용 가치는 별도입니다. 지정 사용처의 추가 적립은 보강 대상.",
-   "annualFee": 30000,
-   "feeText": "30,000원",
-   "preMonth": 500000,
-   "preMonthText": "50만원",
-   "cats": {
-    "telecom": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "cafe": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "cvs": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "subscription": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "dining": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "delivery": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "online": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "mart": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "dept": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "fuel": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "overseas": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    },
-    "general": {
-     "rate": 1.0,
-     "cap": null,
-     "unlimited": true,
-     "assumedCap": null,
-     "group": null,
-     "groupCap": null,
-     "basis": "카드사 공식 기본율 · 비교 환산 및 월 합계 추정(건별 절사·반올림과 다를 수 있음)"
-    }
-   },
-   "benefits": [
-    "직전 월 인정액 50만원 이상 또는 신규 등록월~익월 유예. M포인트 1.5% 기본 적립 · H-Coin 차감가로 환산, 기본 한도 없음. 전월 1일~말일 카드사 인정액으로 입력. 국내외 적격 매입을 건별로 입력하세요. 공과금·임대료·학비·상품권·충전·고속도로/하이패스/고속버스·수수료·무이자할부·타 할인 적용액 등 약관상 제외. Visa/Amex 공통. 1 M포인트를 2/3원으로 비교하며 실제 H-Coin 전환 단위와 제휴 사용 가치는 별도입니다. 지정 사용처의 추가 적립은 보강 대상."
-   ],
-   "perfOut": [],
-   "perfIn": [],
-   "perfDiscount": "",
-   "perfExcluded": [],
-   "discountCounts": null,
-   "voucherFixed": 0,
-   "voucherVariable": false,
-   "voucherConservative": 0,
-   "voucherNote": "",
-   "voucherItems": [],
-   "cashback": 0,
-   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "benefitStatus": "verified_base",
-   "condCats": {
-    "online": {
-     "rate": 3.3333333333333335,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "네이버쇼핑·쿠팡·G마켓 등 5%(전월 100만↑) — M 2/3원 환산",
-     "capAssumed": false,
-     "group": "hyun-m",
-     "groupCap": 6666.666666666667
-    },
-    "dining": {
-     "rate": 3.3333333333333335,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "일반음식점 5%",
-     "capAssumed": false,
-     "group": "hyun-m",
-     "groupCap": 6666.666666666667
-    },
-    "overseas": {
-     "rate": 3.3333333333333335,
-     "cap": null,
-     "assumedCap": null,
-     "basis": "해외 온·오프라인 5%",
-     "capAssumed": false,
-     "group": "hyun-m",
-     "groupCap": 6666.666666666667
-    }
-   },
-   "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [
-    "전월 100만↑",
-    "온라인·음식점·해외 5%",
-    "월 1만 M"
-   ],
-   "conditionSummary": "기본 1.5% + 온라인·음식점·해외 5%(월 1만 M)",
-   "basicAssumedPrior": 500000,
-   "basicNoManualTransit": true,
-   "components": [],
-   "pointUnit": "mpoint",
-   "pointConversion": "현대 M포인트 1P≈0.6667원 · H-Coin 전환 기준",
-   "basicStatus": "modeled",
-   "layers": {
-    "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 16366.666666666668,
-    "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 1.0838852097130245,
-    "conditionSummary": "기본 1.5% + 온라인·음식점·해외 5%(월 1만 M)",
-    "conditionGap": 4666.666666666668
-   },
-   "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 16366.666666666668,
-   "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 1.0838852097130245,
-   "conditionGap": 4666.666666666668
-  },
-  {
-   "discoveryRank": 96,
+   "discoveryRank": 75,
    "discoveryId": 2555,
    "name": "K-패스카드",
    "issuer": "KB국민카드",
@@ -18083,183 +17326,6 @@
    "confirmedRate": 0.0,
    "conditionalRate": 1.1258278145695364,
    "conditionGap": 17000.0
-  },
-  {
-   "discoveryRank": 99,
-   "discoveryId": 2902,
-   "name": "the OPUS silver",
-   "issuer": "우리카드",
-   "type": "simple",
-   "reviewOnly": false,
-   "detailUrl": "https://m.wooricard.com/ai-data/cardDetail_TheOpusSilver.html",
-   "officialNote": "전월실적 없이 국내 적립 대상 1%. 실적·가맹점 조건이 있는 특별 적립·해외 적립과 선택형 바우처 등은 이 결과에 미포함합니다.",
-   "annualFee": 150000,
-   "feeText": "150,000원",
-   "preMonth": 0,
-   "preMonthText": "없음",
-   "cats": {},
-   "benefits": [
-    "전월실적 없이 국내 적립 대상 1%. 실적·가맹점 조건이 있는 특별 적립·해외 적립과 선택형 바우처 등은 이 결과에 미포함합니다."
-   ],
-   "perfOut": [],
-   "perfIn": [],
-   "perfDiscount": "",
-   "perfExcluded": [],
-   "discountCounts": true,
-   "voucherFixed": 0,
-   "voucherVariable": false,
-   "voucherConservative": 0,
-   "voucherNote": "",
-   "voucherItems": [],
-   "cashback": 0,
-   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "components": [
-    {
-     "unit": 100,
-     "value": 1,
-     "label": "국내 기본 적립"
-    }
-   ],
-   "componentExcluded": [
-    "rent",
-    "utility",
-    "tax",
-    "overseas"
-   ],
-   "knownTransit": false,
-   "componentSharedCapTiers": [],
-   "benefitStatus": "verified_base",
-   "condCats": {},
-   "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [],
-   "conditionSummary": "현재 반영된 추가 산식 없음",
-   "basicAssumedPrior": 0,
-   "basicNoManualTransit": true,
-   "pointUnit": "woori",
-   "pointConversion": "모아포인트·우리WON꿀머니 1P=1원 · 카드사 사용가",
-   "basicStatus": "modeled",
-   "layers": {
-    "confirmedMonthly": 11700.0,
-    "conditionalMaxMonthly": 11700.0,
-    "confirmedRate": 0.7748344370860927,
-    "conditionalRate": 0.7748344370860927,
-    "conditionSummary": "현재 반영된 추가 산식 없음",
-    "conditionGap": 0.0
-   },
-   "confirmedMonthly": 11700.0,
-   "conditionalMaxMonthly": 11700.0,
-   "confirmedRate": 0.7748344370860927,
-   "conditionalRate": 0.7748344370860927,
-   "conditionGap": 0.0
-  },
-  {
-   "discoveryRank": 100,
-   "discoveryId": 2851,
-   "name": "카드의정석2 7CORE",
-   "issuer": "우리카드",
-   "type": "unclassified",
-   "reviewOnly": false,
-   "detailUrl": "https://m.wooricard.com/ai-data/cardDetail_standard7Core.html",
-   "officialNote": "본인·가족 합산, 전월 인정 국내 실적. 카드사 지정 가맹점의 일반 결제만 확인해 입력하세요. 해외·무이자할부·상품권과 할인받은 이용액은 전월실적에서 제외되는 항목입니다.",
-   "annualFee": 50000,
-   "feeText": "50,000원",
-   "preMonth": 500000,
-   "preMonthText": "50만원",
-   "cats": {},
-   "benefits": [
-    "본인·가족 합산, 전월 인정 국내 실적. 카드사 지정 가맹점의 일반 결제만 확인해 입력하세요. 해외·무이자할부·상품권과 할인받은 이용액은 전월실적에서 제외되는 항목입니다."
-   ],
-   "perfOut": [],
-   "perfIn": [],
-   "perfDiscount": "",
-   "perfExcluded": [],
-   "discountCounts": null,
-   "voucherFixed": 0,
-   "voucherVariable": false,
-   "voucherConservative": 0,
-   "voucherNote": "",
-   "voucherItems": [],
-   "cashback": 0,
-   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
-   "verifiedOn": "2026-12-08",
-   "benefitStatus": "verified_conditional",
-   "condCats": {
-    "online": {
-     "rate": 10,
-     "cap": 4000,
-     "assumedCap": null,
-     "basis": "지정 온라인몰 10%(건당 2만↑)",
-     "capAssumed": false,
-     "group": null
-    },
-    "mart": {
-     "rate": 10,
-     "cap": 4000,
-     "assumedCap": null,
-     "basis": "지정 대형마트 10%(건당 2만↑)",
-     "capAssumed": false,
-     "group": null
-    },
-    "delivery": {
-     "rate": 10,
-     "cap": 4000,
-     "assumedCap": null,
-     "basis": "배달앱 10%(건당 2만↑)",
-     "capAssumed": false,
-     "group": null
-    },
-    "cafe": {
-     "rate": 10,
-     "cap": 4000,
-     "assumedCap": null,
-     "basis": "지정 커피 10%",
-     "capAssumed": false,
-     "group": null
-    },
-    "general": {
-     "rate": 10,
-     "cap": 4000,
-     "assumedCap": null,
-     "basis": "학원·서점·병원 10%",
-     "capAssumed": false,
-     "group": null
-    },
-    "fuel": {
-     "rate": 10,
-     "cap": 4000,
-     "assumedCap": null,
-     "basis": "지정 주유 10%",
-     "capAssumed": false,
-     "group": null
-    }
-   },
-   "confCats": {},
-   "condExcluded": [],
-   "conditionTags": [
-    "건당 2만↑",
-    "7영역 분산",
-    "영역별 4천"
-   ],
-   "conditionSummary": "7대 영역 10% · 영역별 4천(최대 2.8만)",
-   "basicAssumedPrior": 500000,
-   "basicNoManualTransit": true,
-   "components": [],
-   "basicStatus": "modeled",
-   "layers": {
-    "confirmedMonthly": 0.0,
-    "conditionalMaxMonthly": 24000.0,
-    "confirmedRate": 0.0,
-    "conditionalRate": 1.5894039735099337,
-    "conditionSummary": "7대 영역 10% · 영역별 4천(최대 2.8만)",
-    "conditionGap": 24000.0
-   },
-   "confirmedMonthly": 0.0,
-   "conditionalMaxMonthly": 24000.0,
-   "confirmedRate": 0.0,
-   "conditionalRate": 1.5894039735099337,
-   "conditionGap": 24000.0
   },
   {
    "name": "모두의카드 삼성카드",
@@ -18365,7 +17431,7 @@
    "conditionGap": 13000.0
   },
   {
-   "discoveryRank": 56,
+   "discoveryRank": 88,
    "discoveryId": 2560,
    "name": "NH 모두의카드(신용)",
    "issuer": "NH농협카드",
@@ -18474,6 +17540,1697 @@
    "confirmedRate": 0.0,
    "conditionalRate": 1.1920529801324504,
    "conditionGap": 18000.0
+  },
+  {
+   "name": "신한카드 The BEST-XO",
+   "issuer": "신한카드",
+   "detailUrl": "https://www.shinhancard.com/pconts/html/card/apply/premium/1231479_2205.html?EntryLoc2=3521&btnApp=DP1W&empSeq=505",
+   "annualFee": 300000,
+   "feeText": "300,000원(포인트 해외겸용)",
+   "preMonth": 500000,
+   "preMonthText": "50만원 / 최대 300만원",
+   "verifiedOn": "2027-01-02",
+   "officialNote": "마이신한포인트형 기준. 실적 50만원 기본 1%; 300만원 최대 기본 1.5%, 해외 일시불 추가 1%, 주유 추가 3%(2만P), 지정 커피 4천원 이상 월 5회. 할인 받은 거래 리워드 제외. 간편결제 0.5%(3만P)·택시 7%(2만원)는 16개 입력에서 결제수단·택시를 구분할 수 없어 별도 안내. 스카이패스형과 합산하지 않음.",
+   "conditionSummary": "마이신한포인트형 기준. 실적 50만원 기본 1%; 300만원 최대 기본 1.5%, 해외 일시불 추가 1%, 주유 추가 3%(2만P), 지정 커피 4천원 이상 월 5회. 할인 받은 거래 리워드 제외. 간편결제 0.5%(3만P)·택시 7%(2만원)는 16개 입력에서 결제수단·택시를 구분할 수 없어 별도 안내. 스카이패스형과 합산하지 않음.",
+   "conditionTags": [],
+   "benefits": [
+    "마이신한포인트형 기준. 실적 50만원 기본 1%; 300만원 최대 기본 1.5%, 해외 일시불 추가 1%, 주유 추가 3%(2만P), 지정 커피 4천원 이상 월 5회. 할인 받은 거래 리워드 제외. 간편결제 0.5%(3만P)·택시 7%(2만원)는 16개 입력에서 결제수단·택시를 구분할 수 없어 별도 안내. 스카이패스형과 합산하지 않음."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.0,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "condCats": {
+    "overseas": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "해외 일시불 추가 1%",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 3,
+     "cap": 20000,
+     "assumedCap": null,
+     "basis": "휘발유·경유·등유 추가 3%",
+     "capAssumed": false,
+     "group": null,
+     "stacking": true
+    },
+    "cafe": {
+     "rate": 50,
+     "cap": 10000,
+     "assumedCap": null,
+     "basis": "지정 커피 4천원 이상 건당 2천원, 월 5회",
+     "capAssumed": false,
+     "group": null,
+     "minimumSpend": 4000,
+     "rewardStepSpend": 4000,
+     "rewardStepGain": 2000
+    }
+   },
+   "confCats": {},
+   "condExcluded": [],
+   "reviewOnly": false,
+   "benefitStatus": "verified_base",
+   "components": [],
+   "type": "simple",
+   "perfOut": [
+    "관리비·공과금·세금·4대보험·상품권·충전·학교납입금 제외"
+   ],
+   "perfIn": [],
+   "perfDiscount": "",
+   "perfExcluded": [
+    "rent",
+    "tax",
+    "utility"
+   ],
+   "discountCounts": null,
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
+   "maxBaseCats": {
+    "telecom": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "discoveryId": 2807,
+   "discoveryRank": 79,
+   "basicAssumedPrior": 500000,
+   "basicNoManualTransit": true,
+   "pointUnit": "myshinhan",
+   "pointConversion": "마이신한포인트 1P=1원 · 카드사 사용가",
+   "basicStatus": "modeled",
+   "layers": {
+    "confirmedMonthly": 12300.0,
+    "conditionalMaxMonthly": 32650.0,
+    "confirmedRate": 0.814569536423841,
+    "conditionalRate": 2.162251655629139,
+    "conditionSummary": "마이신한포인트형 기준. 실적 50만원 기본 1%; 300만원 최대 기본 1.5%, 해외 일시불 추가 1%, 주유 추가 3%(2만P), 지정 커피 4천원 이상 월 5회. 할인 받은 거래 리워드 제외. 간편결제 0.5%(3만P)·택시 7%(2만원)는 16개 입력에서 결제수단·택시를 구분할 수 없어 별도 안내. 스카이패스형과 합산하지 않음.",
+    "conditionGap": 20350.0
+   },
+   "confirmedMonthly": 12300.0,
+   "conditionalMaxMonthly": 32650.0,
+   "confirmedRate": 0.814569536423841,
+   "conditionalRate": 2.162251655629139,
+   "conditionGap": 20350.0
+  },
+  {
+   "name": "DIGILOCA SKYPASS",
+   "issuer": "롯데카드",
+   "detailUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15673-A15673",
+   "annualFee": 20000,
+   "feeText": "20,000원",
+   "preMonth": 0,
+   "preMonthText": "없음",
+   "verifiedOn": "2027-01-02",
+   "officialNote": "AMEX 기준 전월실적·적립한도 없이 국내 1천원당 1마일·해외 2마일. MASTER 해외 월 2천마일 초과 1마일. 건당 1천원 미만 적립 제외·월 절사액 합산으로 실제 적립 차이 가능. 1마일=10원.",
+   "conditionSummary": "AMEX 기준 전월실적·적립한도 없이 국내 1천원당 1마일·해외 2마일. MASTER 해외 월 2천마일 초과 1마일. 건당 1천원 미만 적립 제외·월 절사액 합산으로 실제 적립 차이 가능. 1마일=10원.",
+   "conditionTags": [],
+   "benefits": [
+    "AMEX 기준 전월실적·적립한도 없이 국내 1천원당 1마일·해외 2마일. MASTER 해외 월 2천마일 초과 1마일. 건당 1천원 미만 적립 제외·월 절사액 합산으로 실제 적립 차이 가능. 1마일=10원."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "AMEX 해외 1천원당 2마일",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "condCats": {},
+   "confCats": {},
+   "condExcluded": [],
+   "reviewOnly": false,
+   "benefitStatus": "verified_base",
+   "components": [],
+   "type": "simple",
+   "perfOut": [
+    "대중교통·택시·관리비·세금·공과금·상품권·충전·무이자할부 등 적립 제외"
+   ],
+   "perfIn": [],
+   "perfDiscount": "",
+   "perfExcluded": [
+    "rent",
+    "tax",
+    "transit",
+    "utility"
+   ],
+   "discountCounts": null,
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
+   "discoveryId": 2888,
+   "discoveryRank": 83,
+   "basicAssumedPrior": 0,
+   "basicNoManualTransit": true,
+   "pointUnit": "skypass",
+   "pointConversion": "대한항공 마일 1마일=10원 · 비교 추정가",
+   "basicStatus": "modeled",
+   "layers": {
+    "confirmedMonthly": 11700.0,
+    "conditionalMaxMonthly": 11700.0,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 0.7748344370860927,
+    "conditionSummary": "AMEX 기준 전월실적·적립한도 없이 국내 1천원당 1마일·해외 2마일. MASTER 해외 월 2천마일 초과 1마일. 건당 1천원 미만 적립 제외·월 절사액 합산으로 실제 적립 차이 가능. 1마일=10원.",
+    "conditionGap": 0.0
+   },
+   "confirmedMonthly": 11700.0,
+   "conditionalMaxMonthly": 11700.0,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 0.7748344370860927,
+   "conditionGap": 0.0
+  },
+  {
+   "name": "LOCA LIKIT",
+   "issuer": "롯데카드",
+   "detailUrl": "https://m.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=P13746-A13746&bId=52988",
+   "annualFee": 10000,
+   "feeText": "10,000원",
+   "preMonth": 400000,
+   "preMonthText": "40만원",
+   "verifiedOn": "2027-01-02",
+   "officialNote": "공통 적립 없음. 전월 40만원, 스타벅스 최대 60%(1만원), 버스·지하철 10%(5천원), 지정 이동통신 자동납부 10%(5천원), 배민·쿠팡이츠 5%(5천원). 영화는 별도 입력이 없어 미합산. 할인된 결제 전액 실적 제외.",
+   "conditionSummary": "공통 적립 없음. 전월 40만원, 스타벅스 최대 60%(1만원), 버스·지하철 10%(5천원), 지정 이동통신 자동납부 10%(5천원), 배민·쿠팡이츠 5%(5천원). 영화는 별도 입력이 없어 미합산. 할인된 결제 전액 실적 제외.",
+   "conditionTags": [],
+   "benefits": [
+    "공통 적립 없음. 전월 40만원, 스타벅스 최대 60%(1만원), 버스·지하철 10%(5천원), 지정 이동통신 자동납부 10%(5천원), 배민·쿠팡이츠 5%(5천원). 영화는 별도 입력이 없어 미합산. 할인된 결제 전액 실적 제외."
+   ],
+   "cats": {},
+   "condCats": {
+    "cafe": {
+     "rate": 60,
+     "cap": 10000,
+     "assumedCap": null,
+     "basis": "스타벅스 간편결제 조건 60%",
+     "capAssumed": false,
+     "group": null
+    },
+    "transit": {
+     "rate": 10,
+     "cap": 5000,
+     "assumedCap": null,
+     "basis": "시내버스·지하철 10%",
+     "capAssumed": false,
+     "group": null
+    },
+    "telecom": {
+     "rate": 10,
+     "cap": 5000,
+     "assumedCap": null,
+     "basis": "SKT·KT·LGU+ 이동통신 자동납부",
+     "capAssumed": false,
+     "group": null
+    },
+    "delivery": {
+     "rate": 5,
+     "cap": 5000,
+     "assumedCap": null,
+     "basis": "배민·쿠팡이츠 직접 앱 결제",
+     "capAssumed": false,
+     "group": null
+    }
+   },
+   "confCats": {},
+   "condExcluded": [],
+   "reviewOnly": false,
+   "benefitStatus": "verified_conditional",
+   "components": [],
+   "type": "simple",
+   "perfOut": [
+    "관리비·공과금·세금, 상품권·충전 등 제외 기준은 공식 약관 참조"
+   ],
+   "perfIn": [],
+   "perfDiscount": "",
+   "perfExcluded": [
+    "rent",
+    "tax",
+    "transit",
+    "utility"
+   ],
+   "discountCounts": false,
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
+   "discoveryId": 2228,
+   "discoveryRank": 91,
+   "basicAssumedPrior": 400000,
+   "basicNoManualTransit": true,
+   "basicStatus": "modeled",
+   "layers": {
+    "confirmedMonthly": 0.0,
+    "conditionalMaxMonthly": 22500.0,
+    "confirmedRate": 0.0,
+    "conditionalRate": 1.490066225165563,
+    "conditionSummary": "공통 적립 없음. 전월 40만원, 스타벅스 최대 60%(1만원), 버스·지하철 10%(5천원), 지정 이동통신 자동납부 10%(5천원), 배민·쿠팡이츠 5%(5천원). 영화는 별도 입력이 없어 미합산. 할인된 결제 전액 실적 제외.",
+    "conditionGap": 22500.0
+   },
+   "confirmedMonthly": 0.0,
+   "conditionalMaxMonthly": 22500.0,
+   "confirmedRate": 0.0,
+   "conditionalRate": 1.490066225165563,
+   "conditionGap": 22500.0
+  },
+  {
+   "name": "LOCA Professional",
+   "issuer": "롯데카드",
+   "detailUrl": "https://m.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=P14715-A14715",
+   "annualFee": 300000,
+   "feeText": "300,000원",
+   "preMonth": 0,
+   "preMonthText": "없음",
+   "verifiedOn": "2027-01-02",
+   "officialNote": "국내외 1% 캐시백; 적격 일시불 즉시결제(5영업일 이내) 또는 Weekly 자동결제(주 합계 5만원 이상 정상 출금)로 추가 1%, 중복 없음. 세금·관리비·공과금·교통·택시·상품권·무이자할부·LOCA 나누기 제외.",
+   "conditionSummary": "국내외 1% 캐시백; 적격 일시불 즉시결제(5영업일 이내) 또는 Weekly 자동결제(주 합계 5만원 이상 정상 출금)로 추가 1%, 중복 없음. 세금·관리비·공과금·교통·택시·상품권·무이자할부·LOCA 나누기 제외.",
+   "conditionTags": [],
+   "benefits": [
+    "국내외 1% 캐시백; 적격 일시불 즉시결제(5영업일 이내) 또는 Weekly 자동결제(주 합계 5만원 이상 정상 출금)로 추가 1%, 중복 없음. 세금·관리비·공과금·교통·택시·상품권·무이자할부·LOCA 나누기 제외."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "condCats": {
+    "telecom": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 2,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "적격 이용 후 즉시결제 또는 Weekly 자동결제",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "confCats": {},
+   "condExcluded": [],
+   "reviewOnly": false,
+   "benefitStatus": "verified_base",
+   "components": [],
+   "type": "simple",
+   "perfOut": [
+    "관리비·공과금·세금, 상품권·충전 등 제외 기준은 공식 약관 참조"
+   ],
+   "perfIn": [],
+   "perfDiscount": "",
+   "perfExcluded": [
+    "rent",
+    "tax",
+    "transit",
+    "utility"
+   ],
+   "discountCounts": null,
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
+   "discoveryId": 2636,
+   "discoveryRank": 93,
+   "basicAssumedPrior": 0,
+   "basicNoManualTransit": true,
+   "basicStatus": "modeled",
+   "layers": {
+    "confirmedMonthly": 11700.0,
+    "conditionalMaxMonthly": 23400.0,
+    "confirmedRate": 0.7748344370860927,
+    "conditionalRate": 1.5496688741721854,
+    "conditionSummary": "국내외 1% 캐시백; 적격 일시불 즉시결제(5영업일 이내) 또는 Weekly 자동결제(주 합계 5만원 이상 정상 출금)로 추가 1%, 중복 없음. 세금·관리비·공과금·교통·택시·상품권·무이자할부·LOCA 나누기 제외.",
+    "conditionGap": 11700.0
+   },
+   "confirmedMonthly": 11700.0,
+   "conditionalMaxMonthly": 23400.0,
+   "confirmedRate": 0.7748344370860927,
+   "conditionalRate": 1.5496688741721854,
+   "conditionGap": 11700.0
+  },
+  {
+   "name": "BeV Ⅲ 카드",
+   "issuer": "KB국민카드",
+   "detailUrl": "https://card.kbcard.com/cards/products/premium-cards/bev3-card",
+   "annualFee": 210000,
+   "feeText": "210,000원(MASTER)",
+   "preMonth": 500000,
+   "preMonthText": "50만원 / 주유 최대 100만원",
+   "verifiedOn": "2027-01-02",
+   "officialNote": "MASTER 21만원. 전월 50만원 주중 1.1%·주말 1.3% 포인트리; 지정 주말 프리미엄 쇼핑 1.5%; 주유 전월 50/100만원, 이용액 20/40만원까지 리터당 100원, 주유 포인트 미적립. 주유가 1700원/L 추정. 월~목 일상쇼핑 1.3%는 최대 기본과 동일. 세금·공과금·무이자할부 제외.",
+   "conditionSummary": "MASTER 21만원. 전월 50만원 주중 1.1%·주말 1.3% 포인트리; 지정 주말 프리미엄 쇼핑 1.5%; 주유 전월 50/100만원, 이용액 20/40만원까지 리터당 100원, 주유 포인트 미적립. 주유가 1700원/L 추정. 월~목 일상쇼핑 1.3%는 최대 기본과 동일. 세금·공과금·무이자할부 제외.",
+   "conditionTags": [],
+   "benefits": [
+    "MASTER 21만원. 전월 50만원 주중 1.1%·주말 1.3% 포인트리; 지정 주말 프리미엄 쇼핑 1.5%; 주유 전월 50/100만원, 이용액 20/40만원까지 리터당 100원, 주유 포인트 미적립. 주유가 1700원/L 추정. 월~목 일상쇼핑 1.3%는 최대 기본과 동일. 세금·공과금·무이자할부 제외."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.1,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "condCats": {
+    "dept": {
+     "rate": 1.5,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "주말 지정 면세점·아울렛",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 5.88235294117647,
+     "cap": 23529.41176470588,
+     "assumedCap": null,
+     "basis": "전월 100만원 주유 40만원까지 리터당 100원; 1700원/L 가정",
+     "capAssumed": false,
+     "group": null
+    }
+   },
+   "confCats": {},
+   "condExcluded": [],
+   "reviewOnly": false,
+   "benefitStatus": "verified_base",
+   "components": [],
+   "type": "simple",
+   "perfOut": [
+    "관리비·공과금·세금, 상품권·충전 등 제외 기준은 공식 약관 참조"
+   ],
+   "perfIn": [],
+   "perfDiscount": "",
+   "perfExcluded": [
+    "rent",
+    "tax",
+    "transit",
+    "utility"
+   ],
+   "discountCounts": null,
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
+   "maxBaseCats": {
+    "telecom": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.3,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "discoveryId": 133,
+   "discoveryRank": 94,
+   "basicAssumedPrior": 500000,
+   "basicNoManualTransit": true,
+   "pointUnit": "pointree",
+   "pointConversion": "KB 포인트리 1P=1원 · 일부 적립분 현금 환급 가능",
+   "basicStatus": "modeled",
+   "layers": {
+    "confirmedMonthly": 11880.0,
+    "conditionalMaxMonthly": 22863.529411764706,
+    "confirmedRate": 0.7867549668874173,
+    "conditionalRate": 1.5141410206466694,
+    "conditionSummary": "MASTER 21만원. 전월 50만원 주중 1.1%·주말 1.3% 포인트리; 지정 주말 프리미엄 쇼핑 1.5%; 주유 전월 50/100만원, 이용액 20/40만원까지 리터당 100원, 주유 포인트 미적립. 주유가 1700원/L 추정. 월~목 일상쇼핑 1.3%는 최대 기본과 동일. 세금·공과금·무이자할부 제외.",
+    "conditionGap": 10983.529411764706
+   },
+   "confirmedMonthly": 11880.0,
+   "conditionalMaxMonthly": 22863.529411764706,
+   "confirmedRate": 0.7867549668874173,
+   "conditionalRate": 1.5141410206466694,
+   "conditionGap": 10983.529411764706
+  },
+  {
+   "name": "the Orange",
+   "issuer": "현대카드",
+   "detailUrl": "https://www.hyundaicard.com/upload/card/20260330_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_the%20Orange.pdf",
+   "annualFee": 200000,
+   "feeText": "200,000원",
+   "preMonth": 500000,
+   "preMonthText": "50만원 / 최대 100만원",
+   "verifiedOn": "2027-01-02",
+   "officialNote": "전월 50만원 국내외 1% M포인트(2/3원 환산), 전월 100만원 지정 온라인몰·음식점·웰니스·테크 10% M포인트, 영역별 1만P. 통신·구독은 테크 한도 공유. 한도 초과 기본 적립. 웰니스·앱마켓 별도 입력 없음. 관리비·공과금·세금·상품권·무이자할부 등 제외.",
+   "conditionSummary": "전월 50만원 국내외 1% M포인트(2/3원 환산), 전월 100만원 지정 온라인몰·음식점·웰니스·테크 10% M포인트, 영역별 1만P. 통신·구독은 테크 한도 공유. 한도 초과 기본 적립. 웰니스·앱마켓 별도 입력 없음. 관리비·공과금·세금·상품권·무이자할부 등 제외.",
+   "conditionTags": [],
+   "benefits": [
+    "전월 50만원 국내외 1% M포인트(2/3원 환산), 전월 100만원 지정 온라인몰·음식점·웰니스·테크 10% M포인트, 영역별 1만P. 통신·구독은 테크 한도 공유. 한도 초과 기본 적립. 웰니스·앱마켓 별도 입력 없음. 관리비·공과금·세금·상품권·무이자할부 등 제외."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 0.6666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "condCats": {
+    "online": {
+     "rate": 6.666666666666666,
+     "cap": 6666.666666666666,
+     "assumedCap": null,
+     "basis": "지정 온라인몰 10% M포인트",
+     "capAssumed": false,
+     "group": null
+    },
+    "dining": {
+     "rate": 6.666666666666666,
+     "cap": 6666.666666666666,
+     "assumedCap": null,
+     "basis": "일반음식점 10% M포인트",
+     "capAssumed": false,
+     "group": null
+    },
+    "subscription": {
+     "rate": 6.666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 구독 10% M포인트",
+     "capAssumed": false,
+     "group": "orange-tech",
+     "unlimited": true,
+     "groupCap": 6666.666666666666
+    },
+    "telecom": {
+     "rate": 6.666666666666666,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "지정 통신 자동납부 10% M포인트",
+     "capAssumed": false,
+     "group": "orange-tech",
+     "unlimited": true,
+     "groupCap": 6666.666666666666
+    }
+   },
+   "confCats": {},
+   "condExcluded": [],
+   "reviewOnly": false,
+   "benefitStatus": "verified_base",
+   "components": [],
+   "type": "simple",
+   "perfOut": [
+    "관리비·공과금·세금, 상품권·충전 등 제외 기준은 공식 약관 참조"
+   ],
+   "perfIn": [],
+   "perfDiscount": "",
+   "perfExcluded": [
+    "rent",
+    "tax",
+    "utility"
+   ],
+   "discountCounts": null,
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
+   "discoveryId": 2944,
+   "discoveryRank": 96,
+   "basicAssumedPrior": 500000,
+   "basicNoManualTransit": true,
+   "pointUnit": "mpoint",
+   "pointConversion": "현대 M포인트 1P≈0.6667원 · H-Coin 전환 기준",
+   "basicStatus": "modeled",
+   "layers": {
+    "confirmedMonthly": 8200.0,
+    "conditionalMaxMonthly": 26200.0,
+    "confirmedRate": 0.543046357615894,
+    "conditionalRate": 1.7350993377483444,
+    "conditionSummary": "전월 50만원 국내외 1% M포인트(2/3원 환산), 전월 100만원 지정 온라인몰·음식점·웰니스·테크 10% M포인트, 영역별 1만P. 통신·구독은 테크 한도 공유. 한도 초과 기본 적립. 웰니스·앱마켓 별도 입력 없음. 관리비·공과금·세금·상품권·무이자할부 등 제외.",
+    "conditionGap": 18000.0
+   },
+   "confirmedMonthly": 8200.0,
+   "conditionalMaxMonthly": 26200.0,
+   "confirmedRate": 0.543046357615894,
+   "conditionalRate": 1.7350993377483444,
+   "conditionGap": 18000.0
+  },
+  {
+   "name": "ALL 우리카드 Infinite",
+   "issuer": "우리카드",
+   "detailUrl": "https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do?cdPrdCd=103187",
+   "annualFee": 500000,
+   "feeText": "500,000원",
+   "preMonth": 0,
+   "preMonthText": "없음 / 특별 50만원",
+   "verifiedOn": "2027-01-02",
+   "officialNote": "국내 일반 3000원당 1.3 ALL P 무실적, 전월 50만원 해외 3P·아코르 호텔 숙박/식음 5P, 특별 합산 4000P 한도 초과 기본 적립. 호텔은 16개 입력에서 분리가 안되어 미합산. 월 청구 구분별 적립 반올림과 실제 결과 차이 가능, ALL 1P=€0.02 비교환산. 연간 보너스 미합산.",
+   "conditionSummary": "국내 일반 3000원당 1.3 ALL P 무실적, 전월 50만원 해외 3P·아코르 호텔 숙박/식음 5P, 특별 합산 4000P 한도 초과 기본 적립. 호텔은 16개 입력에서 분리가 안되어 미합산. 월 청구 구분별 적립 반올림과 실제 결과 차이 가능, ALL 1P=€0.02 비교환산. 연간 보너스 미합산.",
+   "conditionTags": [],
+   "benefits": [
+    "국내 일반 3000원당 1.3 ALL P 무실적, 전월 50만원 해외 3P·아코르 호텔 숙박/식음 5P, 특별 합산 4000P 한도 초과 기본 적립. 호텔은 16개 입력에서 분리가 안되어 미합산. 월 청구 구분별 적립 반올림과 실제 결과 차이 가능, ALL 1P=€0.02 비교환산. 연간 보너스 미합산."
+   ],
+   "cats": {
+    "telecom": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "condCats": {
+    "overseas": {
+     "rate": 2.81212,
+     "cap": 112484.8,
+     "assumedCap": null,
+     "basis": "전월 50만원 해외 3000원당 3 ALL P, 4000P 한도",
+     "capAssumed": false,
+     "group": null
+    }
+   },
+   "confCats": {},
+   "condExcluded": [],
+   "reviewOnly": false,
+   "benefitStatus": "verified_base",
+   "components": [],
+   "type": "simple",
+   "perfOut": [
+    "관리비·공과금·세금, 상품권·충전 등 제외 기준은 공식 약관 참조"
+   ],
+   "perfIn": [],
+   "perfDiscount": "",
+   "perfExcluded": [
+    "rent",
+    "tax",
+    "utility"
+   ],
+   "discountCounts": null,
+   "voucherFixed": 0,
+   "voucherVariable": false,
+   "voucherConservative": 0,
+   "voucherNote": "",
+   "voucherItems": [],
+   "cashback": 0,
+   "cashbackNote": "지급 조건을 충족한 캐시백만 직접 계산에서 1년차에 입력",
+   "maxBaseCats": {
+    "telecom": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "transit": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cafe": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "cvs": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "subscription": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dining": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "delivery": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "online": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "mart": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "dept": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "fuel": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "overseas": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    },
+    "general": {
+     "rate": 1.2185853333333334,
+     "cap": null,
+     "assumedCap": null,
+     "basis": "공식 기본율 · 적격 월 합계 추정",
+     "capAssumed": false,
+     "group": null,
+     "unlimited": true
+    }
+   },
+   "discoveryId": 2613,
+   "discoveryRank": 98,
+   "basicAssumedPrior": 0,
+   "basicNoManualTransit": true,
+   "pointUnit": "accor",
+   "pointConversion": "아코르 ALL 1P≈28.12원 · 적격 숙박 차감·기준환율 · 환율 기준일 2026-12-31",
+   "basicStatus": "modeled",
+   "layers": {
+    "confirmedMonthly": 14988.599600000001,
+    "conditionalMaxMonthly": 14988.599600000001,
+    "confirmedRate": 0.9926224900662253,
+    "conditionalRate": 0.9926224900662253,
+    "conditionSummary": "국내 일반 3000원당 1.3 ALL P 무실적, 전월 50만원 해외 3P·아코르 호텔 숙박/식음 5P, 특별 합산 4000P 한도 초과 기본 적립. 호텔은 16개 입력에서 분리가 안되어 미합산. 월 청구 구분별 적립 반올림과 실제 결과 차이 가능, ALL 1P=€0.02 비교환산. 연간 보너스 미합산.",
+    "conditionGap": 0.0
+   },
+   "confirmedMonthly": 14988.599600000001,
+   "conditionalMaxMonthly": 14988.599600000001,
+   "confirmedRate": 0.9926224900662253,
+   "conditionalRate": 0.9926224900662253,
+   "conditionGap": 0.0
   }
  ],
  "discoverySources": [
@@ -18492,109 +19249,109 @@
  ],
  "discovery": {
   "gorilla": {
-   "month": "2026-11",
-   "url": "https://www.card-gorilla.com/chart/top100?date=2026-11-01&term=monthly",
+   "month": "2026-12",
+   "url": "https://www.card-gorilla.com/chart/top100?date=2026-12-01&term=monthly",
    "productIdsByRank": [
     13,
     2885,
     49,
-    3025,
     2975,
     106,
-    2995,
-    2441,
     2881,
+    2995,
+    2711,
+    2330,
+    2759,
     2980,
     2987,
+    2441,
     2657,
-    666,
+    51,
+    3025,
     3015,
-    1909,
-    2711,
-    2759,
-    2330,
     2676,
     2663,
-    51,
-    2835,
-    2964,
-    39,
-    3090,
-    2609,
     2886,
-    2986,
-    2950,
-    2559,
+    39,
+    2964,
+    2835,
+    1909,
     2632,
-    2706,
+    2559,
     2930,
     2969,
-    3027,
-    466,
-    2305,
-    2646,
-    2666,
-    2996,
-    3042,
     2707,
-    2970,
-    2712,
-    2998,
-    2709,
+    2950,
     2690,
-    2999,
-    2710,
-    2687,
-    2880,
-    2997,
-    2961,
-    2993,
-    2553,
-    2560,
-    2846,
-    2664,
-    2879,
-    2451,
-    2593,
-    2779,
-    2967,
-    2544,
-    3079,
-    2428,
+    666,
+    2996,
+    2666,
+    466,
+    2998,
+    2609,
     2915,
-    2898,
-    2662,
-    458,
+    3090,
+    3027,
+    2712,
+    2970,
+    2880,
+    3042,
+    2710,
+    2706,
+    2997,
+    2879,
+    2999,
+    2709,
+    2553,
+    2986,
+    2646,
+    2664,
+    2687,
+    2451,
+    2846,
+    2967,
+    2993,
+    2779,
+    2593,
     2262,
-    716,
-    2376,
+    458,
+    2674,
     2692,
-    2633,
-    2778,
-    2591,
+    2662,
+    2305,
+    2961,
+    2685,
+    2898,
+    2557,
     2263,
+    3079,
+    2386,
+    2555,
+    2778,
+    2376,
+    716,
+    2807,
+    2482,
     3037,
     2237,
-    2786,
-    131,
-    8,
-    2882,
-    2844,
-    2446,
-    2482,
-    2674,
-    2386,
-    2685,
-    2460,
-    2557,
-    2703,
-    2942,
-    2669,
-    2555,
+    2888,
     2427,
+    2446,
+    8,
+    2703,
+    2560,
+    2591,
+    2844,
+    2228,
+    2882,
+    2636,
+    133,
+    2942,
+    2944,
+    2786,
+    2613,
     718,
-    2902,
-    2851
+    2460
    ]
   },
   "banksaladBenefitsTop10": [
@@ -18625,5 +19382,5 @@
    "KB 금융포인트리카드"
   ]
  },
- "note": "2026-12-10 2차 상세 혜택 반영판입니다. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 월 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다."
+ "note": "2027-01-02 12월 확정 월간 차트와 변경 상품 공식 확인 반영판입니다. 기존 상품은 이전 카드별 확인일 유지. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 월 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다."
 }

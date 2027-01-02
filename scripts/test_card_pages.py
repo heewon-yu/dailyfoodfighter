@@ -67,7 +67,7 @@ for name, cond in [("힐튼 아너스 아멕스 프리미엄", "공항라운지�
 hub = read("card/index.html")
 check("모두의카드 삼성카드" in hub and "<h4>K-패스 삼성카드</h4>" not in hub, "허브: K-패스 삼성카드 → 모두의카드 삼성카드")
 check("국내 49,000원 / 해외 51,000원" in hub, "허브: Air One 해외겸용 연회비 51,000원")
-for name in ["하나 스카이패스 아멕스 플래티늄 카드", "THE 1 (스카이패스)", "카드의정석 EVERY MILE SKYPASS", "JADE Classic", "삼성 iD GLOBAL 카드"]:
+for name in ["하나 스카이패스 아멕스 플래티늄 카드", "DIGILOCA SKYPASS", "카드의정석 EVERY MILE SKYPASS", "JADE Classic", "삼성 iD GLOBAL 카드"]:
     check(name in nospend, f"무실적 페이지: 핵심 혜택 무실적 {name}")
 
 # 8) 유형별 TOP5는 편집 선정이다. 금액(피킹률) 순위나 플랫폼 인기순처럼 소개하지 않는다.
@@ -81,7 +81,7 @@ check("특별 적립 2~3P는 50만원 이상" in hub, "허브: ALL Premium 특�
 
 # 10) 2026-12-14 공식 원문 대조(감사 문서 §10)로 고친 표기
 check("통합 월 2,000마일 한도, 전월실적 무관" in hub, "허브: &MILEAGE PLATINUM 추가 적립 통합 월 2,000마일 한도")
-check("첫해 50만원 이상, 이듬해부터 전년 600만원 이상" in hub, "허브: THE 1 기프트 옵션 이용 조건")
+check("DIGILOCA SKYPASS" in hub and "Mastercard 해외 월 2,000마일 한도 이후" in hub and "<h4>THE 1 (스카이패스)</h4>" not in hub, "허브: 1월 마일리지 추천 교체 및 브랜드별 추가 적립 한도")
 check("스트리밍 10%(월 2,000P) 적립은 전월 30만원 이상일 때" in hub and "카카오페이에서만 신청 가능" in hub, "허브: 카카오페이 신용카드 통신·스트리밍 실적 조건·신청 채널")
 check("스타벅스 50% 할인(커피 패키지 선택 시 월 1만원 한도)" in hub, "허브: taptap O 스타벅스·교통 월 한도")
 check("구 K-패스 삼성카드" not in hub and "‘K-패스’가 적힌 디자인으로 발급될 수 있음" in hub, "허브: 모두의카드 개명 표기를 공식 문구로")
@@ -91,14 +91,14 @@ check("첫해 400만원, 이후 전년 4,000만원 이상 이용 시" in hub, "�
 check("해외 1,000원당 2마일은 전월 50만원 이상일 때" in hub, "허브: 스카이패스 아멕스 해외 2마일 실적 조건")
 check("통합 월 5만 하나머니 한도" in hub, "허브: 트래블로그 3% 영역 통합 월 5만 하나머니")
 check("백화점 결제 포함" not in hub and "FLEX 영역(신세계백화점·아울렛·면세점·W컨셉) 이용금액은 실적 제외" in hub, "허브: SEVEN FLEX FLEX 영역 실적 제외")
-check("20만원 (카드론·마케팅 추가 동의 3만원 별도)" in hub and "캐시백 10만 + 삼성월렛 포인트 8만" in hub, "허브: 12/21 행사 기본액 및 추가 조건 분리")
+check("카드론·마케팅 추가 동의 3만원 별도" in hub and "리볼빙 1만 제외" in hub, "허브: 행사의 기본액 및 추가 조건 분리")
 check('<td class="num best">24.5</td>' not in hub and "모니모페이카드 24.5만" not in hub, "허브: 추가 채널 표 실수령에서 조건부 3만원 제외")
 for slug in ["events", "cashback"]:
     check("카드론·마케팅 추가 동의 3만원 별도" in read(f"card/{slug}/index.html"), f"{slug}: 조건부 3만원 분리 반영")
 
 check("<h4>신한카드 The ACE BLUE LABEL</h4>" not in hub and "<h4>신한카드 The ACE Elite</h4>" in hub, "허브: 에블라 단종 반영")
 check("<h4>트래블로그 SKYPASS 신용카드</h4>" not in hub and "<h4>카드의정석 EVERY MILE SKYPASS</h4>" in hub, "허브: 트래블로그 발급 종료 반영")
-check("5개 플랫폼 동일 · LOCA LIKIT 1.5" not in hub and "지정 간편결제 35만원 이상 할부" in hub, "허브: 잘못된 이전 이벤트 최고액·할부 조건")
+check("5개 플랫폼 동일 · LOCA LIKIT 1.5" not in hub and "지정 간편결제 일시불 25만원" in hub and "추가 10만원 할부" in hub, "허브: 잘못된 이전 이벤트 최고액·할부 조건")
 check("The ACE BLUE LABEL</a>" not in read("card/network-benefits/index.html"), "국제브랜드: 단종 신규 모집 제외")
 
 # 11) 12/22 플랫폼 캐시백 상세 재검증: 10개 발급사·80칸, 참고값 최고액 금지.
@@ -110,7 +110,7 @@ for rel in ["card/index.html", "card/cashback/index.html"]:
         rows = re.findall(r"<tr>.*?</tr>", matrix, re.S)
         check(len(rows) == 10 and all(len(re.findall(r"<td\b", row)) == cols for row in rows),
               f"{rel}: 캐시백 비교표 10개 카드사 모두 표시")
-        check("확인 중" not in matrix and not re.search(r'<td class="num best">(?:(?!</td>).)*†', matrix, re.S),
+        check("확인 중" not in matrix and not re.search(r'<td class="num best">(?:(?!</td>).)*(?:†|원문 미확인)', matrix, re.S),
               f"{rel}: 미완성 표시 제거 및 참고값 최고액 제외")
     check(all(f"card-gorilla.com/event/detail/{eid}" in matrices[0] for eid in [1,2,3,4,5,7,8,9,10,32]),
           f"{rel}: 카드고릴라 10개 공식 행사 링크")

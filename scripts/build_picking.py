@@ -34,6 +34,7 @@ from picking_basic_projection import project, MILE_WON, HOTEL_POINT_WON
 from picking_point_values import ALL_WON, VALUES, BY_PRODUCT
 
 from picking_benefit_layers import LAYERS, condition_summary, condition_tags, layer_for
+from picking_monthly_2027_01_02 import refresh as refresh_latest_chart, RANKS as LATEST_CHART_RANKS
 from picking_corrections_2026_12_10 import (
     CAT_FIX, FEES, FEE_NOTES, NOTES_ADD, PREMONTH, PREMONTH_TEXT, RENAMES,
 )
@@ -44,8 +45,8 @@ ANALYTICS = (ROOT / "_includes" / "analytics.html").read_text(encoding="utf-8").
 SITE = card_data.SITE
 URL = f"{SITE}/card/picking/"
 CSS_VERSION = "8"
-PICKING_CONFIRM = "2026-12-10"          # /card/picking/ 118장 2차 상세 조사 확인일
-PICKING_CONFIRM_TEXT = "최종 확인 2026년 12월 10일"
+PICKING_CONFIRM = "2027-01-02"          # 최신 월간 후보·변경 상품 검토일
+PICKING_CONFIRM_TEXT = "후보·변경 상품 갱신 2027년 1월 2일"
 
 DEFAULT_SCENARIO = {c["key"]: 0 for c in CATEGORIES}
 EXAMPLE = dict(PRESET)
@@ -70,7 +71,7 @@ def pre_of(card: dict) -> int:
     return int(m.group(1)) * 10000 if m else 0
 
 
-def build_cards(data: dict, include_union: bool = True) -> list[dict]:
+def build_cards(data: dict, include_union: bool = True, historical_chart: bool = False) -> list[dict]:
     out = []
     anchor = Path(__file__).with_name("picking_original_catalog.json")
     base = json.loads(anchor.read_text(encoding="utf-8"))["cards"] if include_union else data["cards"]
@@ -217,7 +218,8 @@ def build_cards(data: dict, include_union: bool = True) -> list[dict]:
     for c in by_name.values():
         c.setdefault("benefitStatus", "official_not_ranked" if c.get("reviewOnly") and c["name"] in verified_names
                      else "pending" if c.get("reviewOnly") else "verified_base" if c.get("verifiedOn") else "legacy_estimate")
-    return _finalize(list(by_name.values()))
+    cards = _finalize(list(by_name.values()))
+    return cards if historical_chart else refresh_latest_chart(cards)
 
 
 def _auto_conditional(card: dict) -> dict:
@@ -360,6 +362,8 @@ def evaluate(card: dict, spends: dict, include_voucher: bool, overrides: dict | 
             continue
         cap = r["cap"] if r["cap"] is not None else (None if r.get("unlimited") else r["assumedCap"])
         raw = spend * r["rate"] / 100
+        if r.get("rewardStepSpend"):
+            raw = int(spend // r["rewardStepSpend"]) * r["rewardStepGain"]
         gain = raw if cap is None else min(raw, cap)
         row = {"key": k, "label": cat["label"], "spend": spend, "rate": r["rate"], "cap": cap,
                "capAssumed": r["cap"] is None and not r.get("unlimited"), "gain": gain, "basis": r["basis"], "group": r.get("group")}
@@ -456,8 +460,12 @@ def layer_eval(card: dict, spends: dict) -> dict:
             rate = max(rate for minimum, rate in spec["spendTiers"] if spends.get(key, 0) >= minimum)
             conditional[key] = {**spec, "rate": rate}
     maximum = confirmed
+    maxbase = deepcopy(base)
+    if card.get("maxBaseCats"):
+        maxbase["cats"] = card["maxBaseCats"]
+        maximum = max(confirmed, evaluate(maxbase, spends, False)["monthly"])
     if conditional:
-        selected = deepcopy(base)
+        selected = deepcopy(maxbase)
         selected["components"] = []
         selected["cats"] = conditional
         selected_rows = evaluate(selected, spends, False)["rows"]
@@ -469,12 +477,12 @@ def layer_eval(card: dict, spends: dict) -> dict:
                 # the standard rate; spending past its cap can still earn base.
                 used = min(row["spend"], row["gain"] * 100 / row["rate"])
                 remaining[row["key"]] = max(0.0, round(remaining.get(row["key"], 0) - used, 8))
-        alternative_base = deepcopy(base)
+        alternative_base = deepcopy(maxbase)
         if card.get("basicCurrentMin"):
             alternative_base["basicCurrentMin"] = 0
         residual = (evaluate(alternative_base, remaining, False)["monthly"]
                     if not card.get("basicCurrentMin") or confirmed > 0 else 0.0)
-        maximum = max(confirmed, residual + sum(row["gain"] for row in selected_rows))
+        maximum = max(maximum, residual + sum(row["gain"] for row in selected_rows))
     if mileage := card.get("maximumMileage"):
         eligible = sum(spends.get(key, 0) for key in mileage["keys"])
         maximum += min(mileage["capMiles"], int(eligible / 1000 + 0.5)) * MILE_WON
@@ -934,7 +942,7 @@ def render(data: dict) -> str:
 
 <footer class="card-foot">정보 제공 목적의 비공식 계산 도구입니다. 카드 발급·결제를 대행하지 않습니다. 비교용 환산: 대한항공 1마일={MILE_WON}원 · 호텔 1P 하얏트 24원, 메리어트 9.5원, 힐튼 5.4원, IHG 8.1원, 아코르 ALL 약 {ALL_WON:.2f}원. 제휴 포인트는 해당 사용처에서 쓸 때의 가치이며 현금과 다를 수 있습니다. 상품권·충전·무이자할부 등 카드사 공통 제외 결제를 입력하지 마세요. 월 합계 추정치는 실제 건별 반올림과 다를 수 있습니다. 실제 혜택은 카드사 공식 약관이 기준입니다. <a href="/card/">카드지도 홈</a> · <a href="/editorial-policy/">검증 기준</a></footer>
 </main>
-<script src="/card/assets/picking.js?v=18" defer></script>
+<script src="/card/assets/picking.js?v=19" defer></script>
 </body></html>
 """
     return page
@@ -1006,14 +1014,14 @@ def main() -> int:
         "cards": payload_cards,
         "discoverySources": [{"name": name, "url": url} for name, url in SOURCES],
         "discovery": {
-            "gorilla": {"month": GORILLA_SNAPSHOT,
-                        "url": "https://www.card-gorilla.com/chart/top100?date=2026-11-01&term=monthly",
-                        "productIdsByRank": GORILLA_PRODUCT_IDS},
+            "gorilla": {"month": "2026-12",
+                        "url": "https://www.card-gorilla.com/chart/top100?date=2026-12-01&term=monthly",
+                        "productIdsByRank": list(LATEST_CHART_RANKS)},
             "banksaladBenefitsTop10": BANKSALAD_BENEFITS_TOP10,
             "banksaladNoMinimumEditorial": BANKSALAD_NO_MINIMUM,
             "ajeongdangEditorial": AJEONGDANG_EDITORIAL,
         },
-        "note": "2026-12-10 2차 상세 혜택 반영판입니다. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 월 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다.",
+        "note": "2027-01-02 12월 확정 월간 차트와 변경 상품 공식 확인 반영판입니다. 기존 상품은 이전 카드별 확인일 유지. 118장 전체를 확정 혜택(전월실적 충족·무조건)과 조건부 최대 혜택(상세 조건 충족 시)으로 나눴고, 각각의 월 피킹률과 조건 요약을 제공합니다. 신규 발급 캐시백·첫해 전용 혜택은 반복 월간 혜택과 분리합니다.",
     }
     (ROOT / "card" / "picking" / "picking-data.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -297,6 +297,7 @@
       var unknownCap = (r.cap === null || r.cap === undefined) && !r.unlimited;
       var cap = unknownCap ? r.assumedCap : (r.cap == null ? null : r.cap);
       var raw = spend * r.rate / 100;
+      if (r.rewardStepSpend) raw = Math.floor(spend / r.rewardStepSpend) * r.rewardStepGain;
       var gain = cap == null ? raw : Math.min(raw, cap);
       var row = { key: c.key, label: c.label, spend: spend, rate: r.rate, cap: cap, assumed: unknownCap, gain: gain, basis: r.basis };
       rows.push(row);
@@ -467,8 +468,13 @@
       cond[k] = Object.assign({}, rule, {rate: rate});
     });
     var maximum = confirmed;
+    var maxBase = Object.assign({}, base, {cats: card.maxBaseCats || base.cats});
+    if (card.maxBaseCats) {
+      var maxBaseResult = calc(maxBase, spends, {}, {});
+      if (maxBaseResult.monthly > maximum) { maximum = maxBaseResult.monthly; maxRows = maxBaseResult.rows; }
+    }
     if (Object.keys(cond).length) {
-      var selected = Object.assign({}, base, {components: [], cats: cond});
+      var selected = Object.assign({}, maxBase, {components: [], cats: cond});
       var chosen = calc(selected, spends, {}, {}).rows;
       var remaining = Object.assign({}, spends);
       chosen.forEach(function(row) {
@@ -477,10 +483,10 @@
           remaining[row.key] = Math.max(0, Math.round((n(remaining[row.key]) - used) * 1e8) / 1e8);
         }
       });
-      var alternativeBase = Object.assign({}, base, {basicCurrentMin: 0});
+      var alternativeBase = Object.assign({}, maxBase, {basicCurrentMin: 0});
       var residual = !card.basicCurrentMin || confirmed > 0 ? calc(alternativeBase, remaining, {}, {}) : {monthly: 0, rows: []};
       var alternative = residual.monthly + chosen.reduce(function(sum, row) {return sum + row.gain;}, 0);
-      if (alternative > confirmed) {
+      if (alternative > maximum) {
         maximum = alternative;
         maxRows = residual.rows.concat(chosen);
       }

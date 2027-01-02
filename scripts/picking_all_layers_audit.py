@@ -60,6 +60,14 @@ check("대한항공카드 060", {"overseas":3_000_000}, 30000, 50000)
 check("대한항공카드 120", {"overseas":100_000}, 1000, 2000)
 check("대한항공카드 the First Edition2", {"overseas":100_000,"dept":100_000}, 2000, 6000)
 
+# New monthly candidates, independently checked representative boundaries.
+check("DIGILOCA SKYPASS", {"general":100_000,"overseas":100_000,"rent":100_000}, 3000,3000)
+check("LOCA Professional", {"general":100_000,"transit":50_000}, 1000,2000)
+check("LOCA LIKIT", {"transit":50_000,"delivery":100_000,"telecom":100_000}, 0,15000)
+check("신한카드 The BEST-XO", {"general":100_000}, 1000,1500)
+check("신한카드 The BEST-XO", {"cafe":6500}, 65,2037.5)
+check("BeV Ⅲ 카드", {"general":100_000}, 1100,1300)
+check("the Orange", {"telecom":100_000,"subscription":100_000}, 200000*.01*2/3, 10000*2/3+100000*.01*2/3)
 js = r"""
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const cfgFixture=JSON.parse(fs.readFileSync('card/picking/picking-data.json'));

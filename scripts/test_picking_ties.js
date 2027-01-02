@@ -37,8 +37,8 @@ function ranked(spends) {
   const top = api.pickTop(ranked({ overseas: 1000000 }));
   const names = top.rows.map(r => r.name);
   ok(top.rows.length > 5, "해외 100만원: 5위 동점 카드가 함께 노출 (" + top.rows.length + "장)");
-  ok(names.includes("삼성 iD GLOBAL 카드") && names.includes("알파벳카드T"),
-     "해외 100만원: 삼성 iD GLOBAL·알파벳카드T가 이름 순으로 잘리지 않음");
+  const eligibleNames = ranked({overseas:1000000}).filter(r=>!r.existingOnly && Math.round(r.layers.confirmed)===Math.round(top.rows[4].layers.confirmed));
+  ok(top.hidden > 0 || eligibleNames.every(r=>names.includes(r.name) || (r.rankFamily && top.rows.some(x=>x.rankFamily===r.rankFamily))), "5위 동점은 전부 표시하거나 10장 상한 초과 건수를 알림");
   const cut = Math.round(top.rows[4].layers.confirmed);
   ok(top.rows.slice(5).every(r => Math.round(r.layers.confirmed) === cut), "추가 노출은 5위와 같은 금액만");
   ok(top.rows.filter(r => Math.round(r.layers.confirmed) === cut).every(r => r.tied && r.rank === top.rows.find(x => Math.round(x.layers.confirmed) === cut).rank),

@@ -38,7 +38,7 @@ expect("메리어트 본보이™ 더 베스트 신한카드", {"general":100_00
 expect("신한카드 Deep Oil", {"fuel":100_000}, 0)
 expect("현대카드M", {"general":100_000}, 1000)
 expect("ALL 우리카드 Premium", {"general":2_999}, 0)
-expect("ALL 우리카드 Premium", {"general":3_000}, 28.7104)
+expect("ALL 우리카드 Premium", {"general":3_000}, 28.1212)
 expect("ALL 우리카드 Premium", {"general":30_000}, 287.104)
 expect("신한카드 Hi-Point Plan+", {"general":100_000}, 500)
 assert payload["pointValuations"]["pointree"]["won"] == 1

@@ -7,15 +7,21 @@ import subprocess
 
 import card_data
 from build_picking import EXAMPLE, build_cards, evaluate
-from card_picking_verified import GORILLA_PRODUCT_IDS
+from picking_monthly_2027_01_02 import RANKS as LATEST_CHART_RANKS
+GORILLA_PRODUCT_IDS = tuple(LATEST_CHART_RANKS)
 from picking_transaction_rules import SAMSUNG_KAKAOPAY, KB_BEV5_SKY, HYUN_MOBILITY_PLATINUM, LOTTE_HILTON_AMEX, LOTTE_HILTON_PREMIUM, SAMSUNG_BONVOY_PRESTIGE, SAMSUNG_ID_PLATINUM, SHIN_BONVOY_BEST, WOORI_ALL_PREMIUM, NH_CLASSY_TRAVEL, HANA_TRAVLOG_SKY, SHIN_ANNIVERSE, SEVEN, OIL, STORE, TMONEY, BC_ALL, BC_SEVEN_FLEX, WOORI_SHOPPER, WOORI_MILEPOINT, SAMSUNG_TAPTAP_O, SAMSUNG_SELECT_ALL, SAMSUNG_SELECT_ON, SAMSUNG_SELECT_UP, SAMSUNG_ID_FIRST, SHIN_ACE, SHIN_DISCOUNT_PLUS, SAMSUNG_TAP_NAVER, SAMSUNG_THE_ONE, SAMSUNG_KPASS, AMEX_GREEN, AMEX_GOLD, AMEX_PLATINUM, ROUTINE, ALPHAS, ALPHAR, ALPHAH, ALPHAO, ALPHAB, KBANK_HIDDEN, LINE_FRIENDS, SAMSUNG_SIMPLE, MONIMO_PAY, SAMSUNG_WELFARE, LOCA_EAT, LOCA_PLAY, ZERO_UP, BC_ONOFF, TX_VEGAS, TX_LONDON, IBK_IMILE, IBK_POINT, IBK_POINT38, NH_EASY, NH_JAPAN, LOCA365, NH_STREAMING, NH_FLEX, NH_BD, NH_PLAY, NH_DISCOUNT, MOVING_PLAY, MOVING_LIFE, MOVING_GLOBAL, MOVING_ALLDAY, MOVING_ONLINE, JADE_CLASSIC, JADE_PRIME, JADE_FIRST, JADE_CENTUM, KB_HERITAGE_SMART, HYUN_NAVER3, HYUN_M, HYUN_SUMMIT, HYUN_GREEN4, HYUN_PURPLE
 from picking_issuer_components import AIR_ONE, EVERY_MILE, PARIS, SAMSUNG_MILEAGE, VEGAS, OPUS, NOL, TRAVLOG, TRAVLOG_PLUS, COUPANG_WOW, SAMSUNG_GLOBAL, SHIN_SOL_TRAVEL, SHIN_HIPOINT_PLUS, SHIN_POINT_PLAN, IBK_IALL, KA060, KA120, KA300, KAFIRST, HANA_AMEX_SKY, HANA_WONDER, ISSUER_NO_GENERAL, HYUN_ALPHA_T, SHIN_CLASSIC_Y
 
 ROOT = Path(__file__).resolve().parent.parent
 p = ROOT / "card/picking/picking-data.json"
-from picking_corrections_2026_12_10 import RENAMES as _RENAMES
+from picking_corrections_2026_12_10 import RENAMES as _OLD_RENAMES
+_RENAMES = {**_OLD_RENAMES, "K-패스 (신용)":"IBK 모두의카드(신용)"}
 candidates = build_cards(card_data.load())
-cards = {c["name"]: c for c in candidates}
+legacy = build_cards(card_data.load(), historical_chart=True)
+# Retired chart candidates remain in independent old-model regression, not the displayed catalog.
+legacy_only = [c for c in legacy if c["name"] not in {r["name"] for r in candidates} and c["name"] != "K-패스 (신용)"]
+cards = {c["name"]: c for c in legacy_only+candidates}
+cards["K-패스 (신용)"] = cards["IBK 모두의카드(신용)"]
 for _old, _new in _RENAMES.items():
     if _new in cards and _old not in cards:
         cards[_old] = cards[_new]
@@ -494,7 +500,7 @@ import tempfile
 with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as qa_file:
     from picking_issuer_components import QUALIFIED_FIELDS as _QF
     json.dump({"categories": [c for c in __import__("card_picking_data").CATEGORIES],
-               "qualifiedFields": {k: list(v[1]) for k, v in _QF.items()}, "cards": candidates}, qa_file, ensure_ascii=False)
+               "qualifiedFields": {k: list(v[1]) for k, v in _QF.items()}, "cards": legacy_only+candidates}, qa_file, ensure_ascii=False)
     qa_cards_path = qa_file.name
 NODE = shutil.which("node") or "/workspace/.tools/node/bin/node"
 cross = subprocess.run([NODE, str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path], input=json.dumps(vectors, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
@@ -505,7 +511,12 @@ for (name, spend, prev, transit, special, txdetail), br in zip(vectors, browser_
     for k in ("monthly", "counted", "monthlyRate", "maintainRate", "annualNet"):
         assert math.isclose(py[k], br[k], abs_tol=1e-7), (name,spend,k,py[k],br[k])
 
-comp = subprocess.run([NODE, str(ROOT/"scripts/picking_union_qa.cjs"), qa_cards_path, "--compare"], input=json.dumps(scenarios, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
+# The comparison report is for the current catalog only; legacy cases were already checked above.
+with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as current_file:
+    json.dump({"categories": [c for c in __import__("card_picking_data").CATEGORIES],
+               "qualifiedFields": {k: list(v[1]) for k,v in _QF.items()}, "cards": candidates}, current_file, ensure_ascii=False)
+    current_cards_path = current_file.name
+comp = subprocess.run([NODE, str(ROOT/"scripts/picking_union_qa.cjs"), current_cards_path, "--compare"], input=json.dumps(scenarios, ensure_ascii=False), cwd=ROOT, capture_output=True, check=True, text=True)
 (ROOT/"scripts/picking_evidence/scenario-comparison.json").write_text(json.dumps(json.loads(comp.stdout), ensure_ascii=False, indent=2)+"\n")
 print(f"PASS: {len(candidates)} candidates, {len(cases) + len(qualified_cases) + len(transaction_cases)} independent issuer assertions, {len(vectors)} Python/browser JS comparisons")
 print({s:sum(c.get("benefitStatus")==s for c in candidates) for s in sorted({c["benefitStatus"] for c in candidates})})
